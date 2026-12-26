@@ -57946,9 +57946,9 @@ clips:
     status: pass
 - item: s.cf04.3
   speed: normal
-  file: clips/39944eca9060d624.mp3
-  sha256: 40b6b5353fcdadbfdc5e879c55105d8c49345a1df39479a6489964401a8bc72e
-  durationMs: 2510
+  file: clips/9ffba8b089ecdbad.mp3
+  sha256: 1c32839b0141a86eea4e5373757dffa73a20cc50753a51f724872934d63724f2
+  durationMs: 2480
   license: CC-BY-NC-4.0
   provenance:
     author: generated:omnivoice@k2-fsa/OmniVoice#c5fdb5ccb189668d56333f77ba2629f4cd7535f4+omnivoice-0.2.1
@@ -57958,7 +57958,7 @@ clips:
     provider: omnivoice
     version: k2-fsa/OmniVoice#c5fdb5ccb189668d56333f77ba2629f4cd7535f4+omnivoice-0.2.1
     voice: coral-m
-    input: Ella habla español y inglés.
+    input: Ella habla inglés y español.
     rate: 1.0
     settings:
       language: es
@@ -57966,29 +57966,24 @@ clips:
       guidanceScale: 2.0
       dtype: bfloat16
       reference: 22d8cd1a6eb6cd2bc30178717a017d454c41c6f7a49c4c1e006eb817f55d65c1
-    inputHash: 39944eca9060d6241eedad98667899cdb274ec186464fb12e5466aba257c37af
+    inputHash: 9ffba8b089ecdbad2d7a3addb0ab8309cf82b8da47845ed1ad8594fe96f97b6b
   timings:
   - token: 0
-    startMs: 341
-    endMs: 663
+    startMs: 686
+    endMs: 938
   - token: 2
-    startMs: 663
-    endMs: 863
+    startMs: 938
+    endMs: 1180
   - token: 4
-    startMs: 863
-    endMs: 1576
+    startMs: 1180
+    endMs: 1694
   - token: 6
-    startMs: 1576
-    endMs: 1616
+    startMs: 1694
+    endMs: 1744
   - token: 8
-    startMs: 1616
-    endMs: 2289
+    startMs: 1744
+    endMs: 2319
   timingSource: alignment
-  qa:
-    asrModel: whisper-large-v3-turbo
-    asrText: ¡Ella habla español e inglés!
-    cer: 0.043
-    status: pass
 - item: s.cf04.4
   speed: normal
   file: clips/f2a9177e504e2274.mp3

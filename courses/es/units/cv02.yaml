@@ -658,12 +658,12 @@ sentences:
   gate: true
   forms:
     es-Latn/standard:
-      text: Los sillones son viejos.
-      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: sillones, lexemes: [{lexeme: sillón, surface: sillon, base: true}, {lexeme: pl, surface: es}]},
-        {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: viejos, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
-      reverse: Los sillones son viejos
+      text: Los edificios tienen balcones.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: edificios, lexemes: [{lexeme: edificio, surface: edificio, base: true}, {lexeme: pl, surface: s}]},
+        {surface: tienen, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: balcones, lexemes: [{lexeme: balcón, surface: balcon, base: true}, {lexeme: pl, surface: es}]}]
+      reverse: Los edificios tienen balcones
   translations:
-    en: The armchairs are old.
+    en: The buildings have balconies.
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
