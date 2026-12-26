@@ -1506,9 +1506,9 @@ sentences:
   node: hbo.cv08.second-words
   forms:
     hbo-Hebr/tiberian:
-      text: וַיַּרְא אֶת־מִקְנֶיהָ׃
-      tokens: [{surface: וַיַּרְא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: raah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyarʾ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: מִקְנֶיהָ, lexemes: [{lexeme: miqneh, surface: מִקְנֶי, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הָ}], readings: {tiberian: miqnếhā}}]
-      reverse: וירא את מקניה
+      text: וַיַּרְא אֶת־מִקְנֶהָ׃
+      tokens: [{surface: וַיַּרְא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: raah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyarʾ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: מִקְנֶהָ, lexemes: [{lexeme: miqneh, surface: מִקְנֶ, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הָ}], readings: {tiberian: miqnéhā}}]
+      reverse: וירא את מקנה
   translations:
     en: And he saw her livestock.
   provenance:
@@ -1531,12 +1531,14 @@ sentences:
   node: hbo.cv08.second-words
   forms:
     hbo-Hebr/tiberian:
-      text: מַרְאֶיהָ טוֹב׃
-      tokens: [{surface: מַרְאֶיהָ, lexemes: [{lexeme: marah, surface: מַרְאֶי, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הָ}], readings: {tiberian: marʾếhā}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+      text: שָׂדֶהָ טוֹב׃
+      tokens: [{surface: שָׂדֶהָ, lexemes: [{lexeme: sadeh, surface: שָׂדֶ, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הָ}], readings: {tiberian: śāḏéhā}}, {surface: טוֹב, lexemes: [{lexeme: tov,
               base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
-      reverse: מראיה טוב
+      reverse: |-
+        שדה טוב
+        טוב שדה
   translations:
-    en: Her appearance was good.
+    en: Her field is good.
   provenance:
     author: llm:claude@hbo-rule-gaps-501
     status: draft
