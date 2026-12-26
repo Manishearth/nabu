@@ -30,7 +30,8 @@ by the profile's binding join (hbo's maqaf: שְׁמָר־לִי). Punctuation
 at a word's start or end, as the spec's marks: each orthography writes them by its profile's
 `writing` (none given: the mark itself). With no closing mark the sentence ends with `?` or `!`
 where its English does, else `.`; where the orthography opens such a sentence with a mark of its own
-(`writing.opens`: Spanish ¿ ¡), a sentence the spec opens with none takes it. Tags: `addressee=sg`, `speaker=f`, `address=polite` (persons),
+(`writing.opens`: Spanish ¿ ¡), a sentence the spec opens with none takes it.
+Tags: `addressee=sg`, `speaker=f`, `address=polite` (persons),
 `register=<id>` (one entry each).
 
 How a sentence is written (`assemble`): words joined by the profile's `wordMark` or its
@@ -374,9 +375,7 @@ def assemble(
             s = up
         else:
             caps.append(False)
-        openings.append(
-            opened + "".join(write_mark(profile, m, before)[0] for m in w.opening)
-        )
+        openings.append(opened + "".join(write_mark(profile, m, before)[0] for m in w.opening))
         closing = ""
         join: str | None = None
         for m in w.closing:
