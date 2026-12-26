@@ -14,7 +14,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   brought on its tokens by `masc` or `fem` where its entry says `chooses: [Gender]` (tío, tía). A noun's token lists its
   number's lexeme (casa + `sg`); every agreeing adjective, determiner and numeral lists a gender and a number by its
   agreement in the line (mi casa: mi + `fem` + `sg`), never by its ending alone; a new sentence's tokens need them.
-  Pronouns store theirs (él, ella, ellos, nosotros a gender and a number; ustedes and nos a number, no gender); lo and le standing
+  Pronouns store theirs (él, ella, ellos, ellas, nosotros, nosotras a gender and a number; ustedes and nos a number, no gender); lo and le standing
   alone list theirs (la: lo + `fem` + `sg`; les: le + `pl`), and beside a verb too (buscarlos: buscar + `inf` + lo +
   `pl`, the `pl` merging onto lo: a token's word that cannot take a lexeme leaves it to another, core `tokenHosts`).
 - es-Latn/standard: accents are required marks (ADR 0148): a missing one is WRONG_WORD, never CORRECT_MARKS; one that
@@ -26,6 +26,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 - es's closed-first track: units/cf01-cf13 and cv01-cv08, first written by a generator never kept in the library
   (`nabu/notes/es/closed` holds only a note): the YAML is the source (#106, #107, 2026-12-15); edit it directly.
   docs/rules/es-closed.md lists every closed lexeme (no grammar in the library: uncited). 2pl (vosotros) is `except`.
+- *We* and *they* with nothing to say their gender take both (#667): (Nosotros|Nosotras), (Ellos|Ellas), by hand in every
+  new `reverse`; where a word agrees, a whole line for each (Ellos son cubanos, Ellas son cubanas). *Brothers*, *sisters*
+  or a `speaker` tag decides, and then only one is right.
 
 ## Merging
 - es merges (2026-12-01, packages/katantra/languages/es/notes/rules.md): its twelve realisation rules are affixes' allomorphs, written from them in
