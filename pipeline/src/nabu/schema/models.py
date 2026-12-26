@@ -3795,6 +3795,15 @@ class NeverItem(BaseModel):
     next: Annotated[str, Field(min_length=1)]
 
 
+class Open(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    marks: Annotated[str, Field(min_length=1)]
+    write: Annotated[str, Field(min_length=1)]
+
+
 class BesideWord(BaseModel):
     """
     What stands before the word (`previous`) or after it (`next`) in its sentence, a word with no mark between or not. Every key given must hold; a key other than `word` holds only of a word.
@@ -8598,6 +8607,13 @@ class Writing(BaseModel):
         list[PunctuationWriting] | None,
         Field(
             description="What a spec's marks are written as: for each mark, the first entry naming it whose `after` the word before it ends in. A mark no entry names is written as itself."
+        ),
+    ] = None
+    opens: Annotated[
+        list[Open] | None,
+        Field(
+            description="Marks a sentence opens with where it closes with another: for each closing mark (`marks`, as a spec writes it), what is written before the first word (es ¿ before a question that closes with ?). Absent: a sentence opens with its first word.",
+            min_length=1,
         ),
     ] = None
     joins: Annotated[

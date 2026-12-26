@@ -69,14 +69,14 @@ sentences:
   node: es.cf04.speak
   forms:
     es-Latn/standard:
-      text: Ella habla español y inglés.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]},
-        {surface: y, lexeme: y}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
+      text: Ella habla inglés y español.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]},
+        {surface: y, lexeme: y}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ella habla español y inglés
-        habla español y inglés
+        Ella habla inglés y español
+        habla inglés y español
   translations:
-    en: She speaks Spanish and English.
+    en: She speaks English and Spanish.
   provenance:
     author: llm:claude@es-closed-first-v1
     status: draft
@@ -506,7 +506,7 @@ sentences:
       address: polite
   forms:
     es-Latn/standard:
-      text: Usted trabaja aquí?
+      text: ¿Usted trabaja aquí?
       tokens: [{surface: Usted, lexeme: usted}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
         Usted trabaja aquí
@@ -524,7 +524,7 @@ sentences:
       addressee: pl
   forms:
     es-Latn/standard:
-      text: Ustedes comen aquí?
+      text: ¿Ustedes comen aquí?
       tokens: [{surface: Ustedes, lexeme: ustedes}, {surface: comen, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: en}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
         Ustedes comen aquí
@@ -557,7 +557,7 @@ sentences:
       addressee: sg
   forms:
     es-Latn/standard:
-      text: Tú estás en la casa?
+      text: ¿Tú estás en la casa?
       tokens: [{surface: Tú, lexeme: tú}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
       reverse: |-

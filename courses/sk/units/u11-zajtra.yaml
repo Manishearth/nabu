@@ -674,10 +674,10 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Lucka kúpi darček sa.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
-        {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: dat}]}]
-      reverse: Lucka kúpi darček sa
+      text: Lucka si kúpi darček.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
+        {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka si kúpi darček
   translations:
     en: Lucka will buy a present for herself.
   provenance:
@@ -688,10 +688,9 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Lucka kúpi sa knihu.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
-        {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: dat}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka kúpi sa knihu
+      text: Lucka si kúpi knihu.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka si kúpi knihu
   translations:
     en: Lucka will buy herself a book.
   provenance:
@@ -702,10 +701,10 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Samko kúpi darček sa.
-      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
-        {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: dat}]}]
-      reverse: Samko kúpi darček sa
+      text: Samko si kúpi darček.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
+        {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}]
+      reverse: Samko si kúpi darček
   translations:
     en: Samko will buy a present for himself.
   provenance:

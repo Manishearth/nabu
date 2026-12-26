@@ -420,12 +420,11 @@ sentences:
   gate: true
   forms:
     es-Latn/standard:
-      text: ¿Quienes son ellos?
-      tokens: [{surface: Quienes, lexemes: [{lexeme: quién, surface: Quien, base: true}, {lexeme: pl, surface: es}]}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+      text: ¿Quiénes son ellos?
+      tokens: [{surface: Quiénes, lexemes: [{lexeme: quién, surface: Quién, base: true}, {lexeme: pl, surface: es}]}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
         {surface: ellos, lexeme: ellos}]
       reverse: |-
-        Quienes son (ellos|ellas)
-        ¿Quienes son
+        Quiénes son [ellos|ellas]
   translations:
     en: Who are they?
   provenance:
@@ -500,7 +499,7 @@ sentences:
       addressee: sg
   forms:
     es-Latn/standard:
-      text: Cuál es tu cuarto?
+      text: ¿Cuál es tu cuarto?
       tokens: [{surface: Cuál, lexeme: cuál}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: masc}, {lexeme: sg}]},
         {surface: cuarto, lexemes: [{lexeme: cuarto, base: true}, {lexeme: sg}]}]
       reverse: Cuál es tu cuarto
@@ -651,6 +650,20 @@ sentences:
       reverse: Mi papi está en la sala
   translations:
     en: My (dad|father) is in the living room.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.41
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Los sillones son viejos.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: sillones, lexemes: [{lexeme: sillón, surface: sillon, base: true}, {lexeme: pl, surface: es}]},
+        {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: viejos, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: Los sillones son viejos
+  translations:
+    en: The armchairs are old.
   provenance:
     author: llm:claude@es-gates-v1
     status: draft

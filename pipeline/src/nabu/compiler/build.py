@@ -397,6 +397,18 @@ def _outside_script(ctx: Ctx, orth: str, text: str, marked: bool) -> list[str]:
     return outside_script(ctx.profiles[orth], _script(ctx, orth), ctx.exemplars, text, marked)
 
 
+def unopened(profile: OrthographyProfile, text: str) -> bool:
+    """Whether a sentence of `text` closes with a mark its orthography opens a sentence for, and
+    opens with none (`writing.opens`: Spanish ?, with no ¿). Any of the opening marks serves any of
+    the closing ones, as a question that is also an exclamation may take one of each."""
+    rules = (profile.writing.opens or []) if profile.writing is not None else []
+    if not rules:
+        return False
+    closing = "".join(regex.escape(c) for r in rules for c in r.marks)
+    *closed, _ = regex.split(f"[{closing}]+", text)
+    return any(not any(r.write in part for r in rules) for part in closed)
+
+
 def _hygiene(
     ctx: Ctx,
     profile: OrthographyProfile,
@@ -426,6 +438,13 @@ def _hygiene(
                 + " ".join(foreign_punct),
                 loc,
             )
+    if unopened(profile, text):
+        diags.report(
+            "text.unopened",
+            "a question or an exclamation closes and does not open: write "
+            + " or ".join(r.write for r in (profile.writing and profile.writing.opens) or []),
+            loc,
+        )
     for tok in toks:
         if tok.get("kind", "lexical") == "lexical":
             foreign = tx.foreign_letters(tok["surface"], script)

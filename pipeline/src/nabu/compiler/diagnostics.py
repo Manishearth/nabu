@@ -191,6 +191,13 @@ _LINTS = [
         "Punctuation from another writing system (e.g. ? instead of ؟).",
     ),
     Lint(
+        "text.unopened",
+        "error",
+        2,
+        "A question or an exclamation that closes with its mark and does not open with one, in an "
+        "orthography that opens it (`writing.opens`: Spanish ¿ and ¡).",
+    ),
+    Lint(
         "text.mixed-script",
         "error",
         2,

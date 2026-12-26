@@ -104,6 +104,23 @@ def test_latin_capitalises_the_first_word_in_its_locale() -> None:
     assert assemble(latn, _words(".", "."), ["iya", "aku"]).text == "Iya. Aku."
 
 
+def test_a_sentence_opens_with_the_mark_its_orthography_opens_it_with() -> None:
+    # `writing.opens` (es): by the mark that closes it.
+    es = PROFILES["es-Latn/standard"]
+    assert assemble(es, _words("", "?"), ["qué", "quieres"]).text == "¿Qué quieres?"
+    assert assemble(es, _words("", "!"), ["qué", "calor"]).text == "¡Qué calor!"
+    assert assemble(es, _words("", "."), ["tengo", "hambre"]).text == "Tengo hambre."
+    # Each sentence by its own closing mark.
+    two = assemble(es, _words("", ".", "", "?"), ["yo", "bien", "y", "tú"])
+    assert two.text == "Yo bien. ¿Y tú?"
+    # A spec that writes the mark keeps it where it stands, once.
+    words = _words(",", "", "?")
+    words[1].opening = "¿"
+    assert assemble(es, words, ["mami", "qué", "quieres"]).text == "Mami, ¿qué quieres?"
+    # An orthography that states none writes none.
+    assert assemble(PROFILES["sk-Latn/standard"], _words("?"), ["kto"]).text == "Kto?"
+
+
 def test_an_orthography_in_lower_case_is_not_capitalised() -> None:
     # `writing.capitalise: false` (tok-Latn): sentences in lower case, as the course writes them.
     latn = PROFILES["tok-Latn/standard"]
