@@ -361,6 +361,15 @@ export type Unmarked = readonly {
  */
 export type UdFeatures3 = Readonly<Record<string, string>>;
 /**
+ * In a phrase, with `agrees`: the lexemes that are, between them, the one word that stands here, each written for some values of what it agrees in (es me, te, nos and se, a reflexive verb's pronoun). Only one of them merges here. A value one of them has must be the one it agrees with; a feature it has no value of says nothing (es se: the third person, one or several). Where a swap changes what it agrees with (`swapsAt`, `putsAt`), the first of them that fits takes its place: tú te levantas, él se levanta. `findHeads` finds one under the nearest head whose `frame` has a slot of this relation.
+ *
+ * @minItems 2
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Among".
+ */
+export type Among = readonly LexemeId[];
+/**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
 export type UdFeatures4 = Readonly<Record<string, string>>;
@@ -1200,6 +1209,7 @@ export interface NabuSchemaIndex {
   readonly Spdx: Spdx;
   readonly TextSource: TextSource;
   readonly ImageAsset: ImageAsset;
+  readonly Among: Among;
   readonly ComposedReview: ComposedReview;
   readonly ComposedSignOff: ComposedSignOff;
   readonly ComposedRejection: ComposedRejection;
@@ -3154,6 +3164,7 @@ export interface MergeOn {
     readonly complete?: true;
     readonly rel?: UdRelation;
     readonly controller?: UdRelation;
+    readonly among?: Among;
     readonly required?: true;
     readonly opens?: UdFeatures1;
     /**
@@ -3187,6 +3198,7 @@ export interface MergeOn {
    */
   readonly controller?: string;
   readonly opens?: UdFeatures4;
+  readonly among?: Among;
   /**
    * In a phrase, with `rel` and `controller`: a head these conditions hold of, read with its dependent by `controller`, must have a word by this relation (ADR 0188, Proposed: sk's -l form with a first or second person subject takes its auxiliary, ja som bola, never ja bola; a third person none). As a verb frame's `required` slot, but asked by what the head and its subject are, not by the head's lexeme. Says nothing where the head has no dependent by `controller` (a subject left out).
    */
