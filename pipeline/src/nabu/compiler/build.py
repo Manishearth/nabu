@@ -2610,25 +2610,12 @@ def _curriculum(
     return out
 
 
-def said_in(lang: lx.Language, ident: str) -> set[str] | None:
-    """The registers a lexeme is said in (ADR 0175), or None where it is said in every one: its own
-    `scope`, else what the language's `scopes` give for its feature values (jv nedha, Polite=Form:
-    the krama registers), else everywhere."""
-    entry = lang.get(ident)
-    if entry is None:
-        return None
-    if entry.scope is not None and entry.scope.registers:
-        return {str(r) for r in entry.scope.registers}
-    scopes = lang.declared.scopes or {}
-    values = lang.lexical(entry)
-    out: set[str] | None = None
-    for feature, by_value in scopes.items():
-        value = values.get(str(feature))
-        if value is None or value not in by_value:
-            continue
-        registers = {str(r) for r in by_value[value]}
-        out = registers if out is None else out & registers
-    return out
+def said_in(ctx: Ctx, lexemes: Sequence[Sequence[str]]) -> list[list[str] | None]:
+    """For each list of lexemes, the registers they are all said in, or None where that is every one
+    (ADR 0175; the engine's `registers`)."""
+    if not lexemes:
+        return []
+    return ctx.cli.result("registers", **lexical_forms.language_args(ctx.lang), of=lexemes)
 
 
 def _register_scopes(
@@ -2646,7 +2633,10 @@ def _register_scopes(
     if not lang.declared.scopes:
         return
     taught = [str(r) for r in course.registers or []]
-    cache: dict[str, set[str] | None] = {}
+    written = [t for by in forms.values() for form in by.values() for t in form["tokens"]]
+    written += [t for line in story_lines for t in line.tokens]
+    idents = list(dict.fromkeys(ident for t in written for ident in tk.ids_of(t)))
+    where = dict(zip(idents, said_in(ctx, [[i] for i in idents]), strict=True))
 
     def check(
         item: str, orth: str, tokens: list[dict[str, Any]], registers: list[str], loc: Loc
@@ -2654,9 +2644,7 @@ def _register_scopes(
         reported: set[str] = set()
         for t in tokens:
             for ident in tk.ids_of(t):
-                if ident not in cache:
-                    cache[ident] = said_in(lang, ident)
-                said = cache[ident]
+                said = where[ident]
                 if said is None or ident in reported:
                     continue
                 outside = [r for r in registers if r not in said]

@@ -53,6 +53,8 @@ class ComposedToken:
     readings: dict[str, str] = field(default_factory=lambda: {})
     #: Its lexical form, as the merge makes it (what a vocalization layer spells its marks from).
     form: str | None = None
+    #: Its surface without the capital it has for opening its sentence, where core gave it that.
+    uncapitalised: str | None = None
 
 
 @dataclass(frozen=True)
@@ -243,10 +245,29 @@ def _tokens(
     return out
 
 
-def _variants(given: Sequence[Mapping[str, Any]]) -> list[tuple[str, dict[int, str | None]]]:
+def _variants(
+    given: Sequence[Mapping[str, Any]], words: Mapping[int, str]
+) -> list[tuple[str, dict[int, str | None]]]:
     """A sentence's variants as core gives them: each text, and the words it writes otherwise by
-    number (None: left out)."""
-    return [(str(v["text"]), {int(w["n"]): w["text"] for w in v["words"]}) for v in given]
+    number (None: left out). A word that now opens the sentence goes without the capital core gave
+    it, as an accept set's lines write it (si brat, beside Ty si brat), and is none of those where
+    the sentence's `words` write it so already: the author's alternatives for it stay."""
+    return [
+        (
+            str(v.get("uncapitalised", v["text"])),
+            {
+                int(w["n"]): w.get("uncapitalised", w["text"])
+                for w in v["words"]
+                if "uncapitalised" not in w or w["uncapitalised"] != words.get(int(w["n"]))
+            },
+        )
+        for v in given
+    ]
+
+
+def _words(sentence: Iterable[Mapping[str, Any]]) -> dict[int, str]:
+    """A sentence's words as core counts them: its tokens that write lexemes, from 1."""
+    return {n: str(t["text"]) for n, t in enumerate((t for t in sentence if "lexemes" in t), 1)}
 
 
 def variants(
@@ -259,7 +280,8 @@ def variants(
     out: list[list[tuple[str, dict[int, str | None]]]] = []
     for item in items:
         r: dict[str, Any] = next(got) if item in body.at else {"ok": False}
-        out.append(_variants(r["value"]) if r["ok"] else [])
+        own = _words(body.args["sentences"][body.at[item]]) if item in body.at else {}
+        out.append(_variants(r["value"], own) if r["ok"] else [])
     return out
 
 
@@ -433,7 +455,10 @@ def compose(
             if _id(lexeme) not in here:
                 continue
             text = str(made["text"])
-            others = _variants(made["variants"])
+            now = {int(w["n"]): str(w["text"]) for w in made["words"]}
+            others = _variants(
+                made["variants"], {**_words(body.args["sentences"][body.at[f.item]]), **now}
+            )
             needed = {lexeme, *(str(a) for a in made["added"])}
             out.append(
                 Composed(
@@ -447,7 +472,12 @@ def compose(
                     text,
                     [
                         ComposedToken(
-                            int(w["n"]), w["text"], w["lexemes"], dict(w["readings"]), w["form"]
+                            int(w["n"]),
+                            w["text"],
+                            w["lexemes"],
+                            dict(w["readings"]),
+                            w["form"],
+                            w.get("uncapitalised"),
                         )
                         for w in made["words"]
                     ],

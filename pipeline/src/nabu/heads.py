@@ -10,7 +10,7 @@ list a composed sentence (a subject swapped) will stand on. Never matched or rea
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Iterator, Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -45,10 +45,9 @@ class FormHeads:
     #: own to state: not among `unsettled` (#30, the owner's ruling of 2026-12-24).
     joined: list[tuple[int, list[Relation]]] = field(default_factory=lambda: [])
     error: str | None = None
-    #: Words whose head the source states, or core found in their own clause, that could also take
-    #: another head with no word of theirs by that relation: one subject of two verbs (bar Mir essn
-    #: Brot und trinkn Milch). A swap of such a word would remake one head and leave the other as it
-    #: was, so none is made.
+    #: Words, their head stated or found, that another head could take too (core
+    #: `HeadSearch.shared`): one subject of two verbs (bar Mir essn Brot und trinkn Milch). A swap
+    #: of such a word would remake one head and leave the other as it was, so none is made.
     shared: frozenset[int] = frozenset()
     #: Its tokens, word by word (word n is `sites[n - 1]`).
     sites: list[Site] = field(default_factory=lambda: [], compare=False, repr=False)
@@ -106,15 +105,6 @@ def stated_heads(sites: list[Site]) -> dict[int, tuple[int, str]]:
     return out
 
 
-def _left_alone(
-    found: Sequence[Relation], rel: str, heads: Iterable[dict[str, Any]], own: int
-) -> bool:
-    """Whether a word under `own` by `rel` could stand under another of `heads` that has no word by
-    that relation: the two heads share it."""
-    others = (int(h["head"]) for h in heads if str(h["rel"]) == rel)
-    return any(h != own and not any(r.head == h and r.rel == rel for r in found) for h in others)
-
-
 def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
     """Every form of the course in `orth`, with the heads core finds for its words. A language
     that states no `phrase` merges nothing across words: its forms carry only the heads their
@@ -146,22 +136,8 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
         }
         for sites in forms
     ]
-    # Where the source states a head, the heads core would find without it: a stated word another
-    # head could take as well, which has no word of its own by that relation, is shared.
-    unstated = [
-        {
-            "op": "find-heads",
-            **source,
-            "words": [word_of(n, s) for n, s in enumerate(sites, 1)],
-            "spellings": False,
-        }
-        for sites in forms
-        if stated_heads(sites)
-    ]
-    alone: Iterator[dict[str, Any]] = iter(cli.batch(unstated) if unstated else [])
     out: list[FormHeads] = []
     for sites, result in zip(forms, cli.batch(requests), strict=True):
-        without: dict[str, Any] | None = next(alone) if stated_heads(sites) else None
         first = sites[0]
         where = (first.item, first.orth, first.file, first.line, [s.surface for s in sites])
         if not result["ok"]:
@@ -189,31 +165,13 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
             for u in heads["unsettled"]
             if u.get("joined")
         ]
-        stated = stated_heads(sites)
-        shared: set[int] = set()
-
-        # A word core places in its own clause, that a verb of another clause could take too (es yo
-        # era pobre pero soy rico), is shared as a stated one is.
-        for f in heads["found"]:
-            if _left_alone(found, str(f["rel"]), f.get("across", []), int(f["head"])):
-                shared.add(int(f["n"]))
-        if without is not None and without["ok"]:
-            for u in [*without["value"]["unsettled"], *without["value"]["found"]]:
-                n = int(u["n"])
-                if n not in stated:
-                    continue
-                own, rel = stated[n]
-                # Unsettled, every head it could take; found, its head and those of other clauses.
-                could = u["heads"] if "heads" in u else [u, *u.get("across", [])]
-                if _left_alone(found, rel, could, own):
-                    shared.add(n)
         out.append(
             FormHeads(
                 *where,
                 found=found,
                 unsettled=unsettled,
                 joined=joined,
-                shared=frozenset(shared),
+                shared=frozenset(int(n) for n in heads.get("shared", [])),
                 sites=sites,
             )
         )
