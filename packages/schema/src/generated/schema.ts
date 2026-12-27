@@ -2564,7 +2564,7 @@ export interface BundleLabel {
   };
 }
 /**
- * A rule the course names, with what a learner is shown for it. Until rules are written (docs/migration-design.md, "Not designed here") a rule is its name and its gloss: what a `construction:` KC was.
+ * A rule the course names, with what a learner is shown for it: its name and its gloss (what a `construction:` KC was).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "BundleRule".
@@ -3223,7 +3223,7 @@ export interface MergeOn {
   readonly opens?: UdFeatures4;
   readonly among?: Among;
   /**
-   * In a phrase, with `rel` and `controller`: a head these conditions hold of, read with its dependent by `controller`, must have a word by this relation (ADR 0188, Proposed: sk's -l form with a first or second person subject takes its auxiliary, ja som bola, never ja bola; a third person none). As a verb frame's `required` slot, but asked by what the head and its subject are, not by the head's lexeme. Says nothing where the head has no dependent by `controller` (a subject left out).
+   * In a phrase, with `rel` and `controller`: a head these conditions hold of, read with its dependent by `controller`, must have a word by this relation (ADR 0188: sk's -l form with a first or second person subject takes its auxiliary, ja som bola, never ja bola; a third person none). As a verb frame's `required` slot, but asked by what the head and its subject are, not by the head's lexeme. Says nothing where the head has no dependent by `controller` (a subject left out).
    */
   readonly required?: true;
   /**
@@ -3668,7 +3668,7 @@ export interface SentenceSource {
   readonly provenance?: Provenance;
   readonly license?: Spdx;
   /**
-   * What the sentence is an example of beyond its tokens' lexemes: a rule, or a listed item with slots (what a `construction:` KC became; ADR 0145). Until rules are written the compiler cannot find these itself.
+   * What the sentence is an example of beyond its tokens' lexemes: a rule, or a listed item with slots (what a `construction:` KC became; ADR 0145).
    */
   readonly uses?: readonly TeachableId[];
   /**
