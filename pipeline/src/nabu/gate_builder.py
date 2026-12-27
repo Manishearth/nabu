@@ -34,13 +34,12 @@ where its English does, else `.`; where the orthography opens such a sentence wi
 Tags: `addressee=sg`, `speaker=f`, `address=polite` (persons),
 `register=<id>` (one entry each).
 
-How a sentence is written (`assemble`): words joined by the profile's `wordMark` or its
-`writing.space` (a space unless it says otherwise), a written mark followed by that space, a
-word joined to the next by the profile's `writing.joins`, the first word (and each after
-`. ? !`) capitalised where the profile states a case locale and `writing.capitalise` is not
-false (ICU's upper case in that locale; a word the course writes in the right case is copied as
-written). The reverse set is the text and
-each other wording, final punctuation left off, as the composer writes one; where the text
+How a sentence is written (`assemble`, core's `write-sentence`): words joined by the profile's
+`wordMark` or its `writing.space` (a space unless it says otherwise), a written mark followed by
+that space, a word joined to the next by the profile's `writing.joins`, the first word (and each
+after `. ? !`) capitalised where the profile states a case locale and `writing.capitalise` is not
+false (the engine's upper case in that locale; a word the course writes in the right case is copied
+as written). The reverse set is the text and each other wording, final punctuation left off, as the composer writes one; where the text
 carries its vowel marks (hbo), the text's letters without them (issue #370). A reading marked
 bound to the next word (tiberian's final "-") follows the sentence: a word copied bound where no
 maqaf follows is read as the course reads it unbound, else as the scheme's `drafted` plug-in reads
@@ -69,8 +68,9 @@ from typing import TYPE_CHECKING, Any, cast
 
 import regex
 
-from nabu import sandhi, yamlio
-from nabu.compose import beside_ids, beside_settled, lexeme_key
+from nabu import writing, yamlio
+from nabu.compose import lexeme_key
+from nabu.corecli import CoreCli
 from nabu.forms import language_args
 from nabu.lexicon import LEXEME, Language
 from nabu.paradigms import is_zero
@@ -81,13 +81,11 @@ if TYPE_CHECKING:
     from nabu.atoms import Report
     from nabu.compiler.build import Compiled
     from nabu.corecli import CoreCli
-    from nabu.schema.models import BesideWriting, OrthographyProfile
+    from nabu.schema.models import OrthographyProfile
 
 MAIN = "main"
 #: Opening and closing marks a spec may write (beside quotes and brackets, by category).
 SPEC_MARKS = frozenset(".,;:?!¿¡…")
-#: Marks after which the next word opens a sentence.
-STOPS = frozenset(".?!")
 PERSONS = ("speaker", "addressee", "address")
 #: The ids `- id: s.<unit>.<n>` the unit files give their sentences.
 _ID = re.compile(r"^- id: (s\.[^.\s]+)\.(\d+)$", re.M)
@@ -250,16 +248,6 @@ def parse_spec(text: str) -> list[SpecLine]:
 # --------------------------------------------------------------------------- writing a sentence
 
 
-def _upper_first(word: str, locale: str) -> str:
-    """`word` with its first letter in upper case, as ICU writes it in `locale`."""
-    import icu  # pyright: ignore[reportMissingTypeStubs]
-
-    if not word:
-        return word
-    first = str(icu.UnicodeString(word[0]).toUpper(icu.Locale(locale)))  # pyright: ignore
-    return first + word[1:]
-
-
 def case_locale(profile: OrthographyProfile) -> str | None:
     """The locale the orthography's case is in, where it has case and capitalises a sentence
     (`writing.capitalise`)."""
@@ -279,55 +267,6 @@ def space(profile: OrthographyProfile) -> str:
     nothing in a script written without spaces), else a space."""
     written = profile.writing.space if profile.writing is not None else None
     return " " if written is None else str(getattr(written, "value", written))
-
-
-def write_mark(profile: OrthographyProfile, mark: str, before: str) -> tuple[str, str | None]:
-    """What the orthography writes for one of the spec's marks after the word `before`, and what
-    it writes at that word's end where the mark is written as nothing."""
-    writing = profile.writing
-    for rule in writing.punctuation or [] if writing is not None else []:
-        if mark in rule.marks and (rule.after is None or before[-1:] in rule.after):
-            return rule.write, rule.join
-    return mark, None
-
-
-def opening_mark(profile: OrthographyProfile, words: Sequence[Word], start: int) -> str:
-    """What the orthography opens the sentence of `words` that begins at `start` with, by the mark
-    that closes it (`writing.opens`): nothing where it states none, or where the spec opens the
-    sentence itself, anywhere in it (y tú, ¿qué quieres?)."""
-    rules = (profile.writing.opens or []) if profile.writing is not None else []
-    openers = {r.write for r in rules}
-    for w in words[start:]:
-        if any(m in openers for m in w.opening):
-            return ""
-        close = next((m for m in w.closing if m in STOPS), None)
-        if close is not None:
-            return next((r.write for r in rules if close in r.marks), "")
-    return ""
-
-
-def joined(profile: OrthographyProfile, before: str, after: str) -> str | None:
-    writing = profile.writing
-    for join in writing.joins or [] if writing is not None else []:
-        if re.search(join.before, before) and re.search(join.after, after):
-            return join.insert
-    return None
-
-
-def bound(profile: OrthographyProfile, tail: str) -> bool:
-    """Whether a join written at a word's end binds it to the next with no word mark between
-    (`bound`: hbo's maqaf)."""
-    writing = profile.writing
-    return bool(tail) and any(
-        j.insert == tail and j.bound for j in (writing.joins or [] if writing is not None else [])
-    )
-
-
-def binding(profile: OrthographyProfile) -> str:
-    """The mark that binds a word to the next (the first of `writing.joins` that is `bound`), or
-    nothing where the orthography writes none."""
-    writing = profile.writing
-    return next((j.insert for j in (writing.joins or [] if writing else []) if j.bound), "")
 
 
 def trailing_joins(profile: OrthographyProfile) -> str:
@@ -355,63 +294,28 @@ class Written:
 
 
 def assemble(
-    profile: OrthographyProfile, words: Sequence[Word], surfaces: Sequence[str]
+    cli: CoreCli, profile: OrthographyProfile, words: Sequence[Word], surfaces: Sequence[str]
 ) -> Written:
-    """A sentence in `profile`'s orthography from its words' surfaces and the spec's marks."""
-    locale = case_locale(profile)
-    out: list[str] = []
-    caps: list[bool] = []
-    tails: list[str] = []
-    binds: list[str] = []
-    openings: list[str] = []
-    closings: list[str] = []
-    opens = True
-    for i, (w, s) in enumerate(zip(words, surfaces, strict=True)):
-        before = out[-1] if out else ""
-        opened = opening_mark(profile, words, i) if opens else ""
-        if opens and locale is not None:
-            up = _upper_first(s, locale)
-            caps.append(up != s)
-            s = up
-        else:
-            caps.append(False)
-        openings.append(opened + "".join(write_mark(profile, m, before)[0] for m in w.opening))
-        closing = ""
-        join: str | None = None
-        for m in w.closing:
-            written, j = write_mark(profile, m, s)
-            closing += written
-            if not written and j is not None:
-                join = j
-        closings.append(closing)
-        tail = ""
-        if i + 1 < len(surfaces):
-            if w.closing and not closing:
-                tail = join or ""
-            elif not w.closing and not words[i + 1].opening:
-                tail = joined(profile, s, surfaces[i + 1]) or (
-                    # A word the spec says is bound (`word~bound`: hbo's שְׁמָר־) binds the next.
-                    binding(profile) if w.context == "bound" else ""
-                )
-        if bound(profile, tail):
-            # A join that binds the words (hbo's maqaf) stands between them, outside both tokens.
-            binds.append(tail)
-            tail = ""
-        else:
-            binds.append("")
-        tails.append(tail)
-        out.append(s + tail)
-        opens = any(m in STOPS for m in w.closing)
-    mark = word_mark(profile)
-    text = ""
-    for i, s in enumerate(out):
-        if i:
-            if closings[i - 1] or openings[i]:
-                text += space(profile)
-            else:
-                text += binds[i - 1] or mark
-        text += openings[i] + s + closings[i]
-    return Written(text, out, caps, tails, binds)
+    """A sentence in `profile`'s orthography from its words' surfaces and the spec's marks, as its
+    `writing` says (core-cli `write-sentence`). A word the spec says is bound (`word~bound`: hbo's
+    שְׁמָר־) binds the next."""
+    got = cli.result(
+        "write-sentence",
+        profile=str(profile.id),
+        wordMark=word_mark(profile),
+        words=[
+            {"text": s, "opening": w.opening, "closing": w.closing, "bound": w.context == "bound"}
+            for w, s in zip(words, surfaces, strict=True)
+        ],
+    )
+    made = cast(list[dict[str, Any]], got["words"])
+    return Written(
+        str(got["text"]),
+        [str(w["text"]) for w in made],
+        [bool(w["capitalised"]) for w in made],
+        [str(w["tail"]) for w in made],
+        [str(w["binds"]) for w in made],
+    )
 
 
 def unmarked(profile: OrthographyProfile, text: str) -> str:
@@ -426,6 +330,7 @@ def unmarked(profile: OrthographyProfile, text: str) -> str:
 
 
 def reversed_line(
+    cli: CoreCli,
     profile: OrthographyProfile,
     orth: str,
     words: Sequence[Word],
@@ -444,7 +349,7 @@ def reversed_line(
         written = str(t.by_orth[orth]["surface"])
         return unmarked(profile, written) if orth in t.plain else written
 
-    return assemble(profile, words, [surface(t) for t in tokens]).text
+    return assemble(cli, profile, words, [surface(t) for t in tokens]).text
 
 
 def unpunctuated(text: str) -> str:
@@ -714,6 +619,7 @@ class Words:
                 if sid in every and plugins(sid).drafted is not None
             )
         self._spellings: dict[tuple[str, str], dict[str, Any]] = {}
+        self._varies: dict[str, writing.Varies] = {}
         self._scripts: dict[str, Any] = {}
         self._exemplars: dict[str, dict[str, list[str]]] | None = None
 
@@ -756,8 +662,8 @@ class Words:
         return str(self.spelling(profile, form, layer)["spelling"])
 
     def enclitic(self, lx: Sequence[Mapping[str, Any]], r: Mapping[str, Any]) -> tuple[bool, str]:
-        """Whether the word is enclitic, and the form it is written from (`sandhi.enclitic`)."""
-        return sandhi.enclitic(self.lang, lx, r)
+        """Whether the word is enclitic, and the form it is written from (`writing.enclitic`)."""
+        return writing.enclitic(self.cli, self.args, lx, r)
 
     def marks_written(self, orth: str) -> str | None:
         """The vocalization layer a course writes in its text, where it does: a layer that
@@ -1299,22 +1205,23 @@ class Words:
         where the orthography states `writing.beside`. In place."""
         tokens = [tk for _, tk in row]
         self.in_context(tokens, orth)
-        entries = self.beside(orth)
-        if entries and tokens:
-            self._sandhi(orth, entries, [w for w, _ in row], tokens)
+        if self.beside(orth) and tokens:
+            self._sandhi(orth, [w for w, _ in row], tokens)
+
+    def varies(self, orth: str) -> writing.Varies:
+        """What the orthography varies beside its neighbours, in the text the course writes."""
+        if orth not in self._varies:
+            self._varies[orth] = writing.varies(self.cli, orth, self.marks_written(orth))
+        return self._varies[orth]
 
     def settled(self, orth: str) -> bool:
         """Whether `writing.beside` says every variation the orthography's words take there."""
-        return bool(self.beside(orth)) and beside_settled(
-            self.profiles[orth], self.marks_written(orth)
-        )
+        return self.beside(orth) and self.varies(orth).settled
 
-    def beside(self, orth: str) -> list[BesideWriting]:
-        """The orthography's `writing.beside` entries, where it spells (else none)."""
+    def beside(self, orth: str) -> bool:
+        """Whether the orthography spells and states `writing.beside`."""
         profile = self.profiles[orth]
-        if profile.spell is None or profile.writing is None:
-            return []
-        return list(profile.writing.beside or [])
+        return profile.spell is not None and bool(profile.writing and profile.writing.beside)
 
     def sandhi(self, words: Sequence[Word], tokens: list[Token]) -> None:
         """Each word written as its neighbours call for (`writing.beside`): the variations of its
@@ -1326,23 +1233,16 @@ class Words:
         if len(words) != len(tokens):
             return
         for orth in self.course.orthographies:
-            entries = self.beside(orth)
-            if entries:
-                self._sandhi(orth, entries, words, tokens)
+            if self.beside(orth):
+                self._sandhi(orth, words, tokens)
 
-    def _sandhi(
-        self,
-        orth: str,
-        entries: Sequence[BesideWriting],
-        words: Sequence[Word],
-        tokens: list[Token],
-    ) -> None:
-        """`sandhi` in one orthography (`nabu.sandhi`)."""
-        ids = beside_ids(self.profiles[orth], self.marks_written(orth))
+    def _sandhi(self, orth: str, words: Sequence[Word], tokens: list[Token]) -> None:
+        """`sandhi` in one orthography (`nabu.writing`)."""
         n = len(tokens)
-        written = sandhi.sandhi(
-            entries,
-            ids,
+        written = writing.beside(
+            self.cli,
+            orth,
+            self.marks_written(orth),
             [t.spellings.get(orth) for t in tokens],
             [t.enclitic for t in tokens],
             [[w.context] if w.context else [] for w in words],
@@ -1351,12 +1251,12 @@ class Words:
         for t, w in zip(tokens, written, strict=True):
             t.unvaried.pop(orth, None)
             if w is not None:
-                self._write(orth, t, w.surface, w.by, ids)
+                self._write(orth, t, w.surface, w.by)
                 if w.plain is not None:
                     # The reverse set takes the line written without the optional variations.
                     t.unvaried[orth] = w.plain
 
-    def _write(self, orth: str, t: Token, surface: str, by: Sequence[str], ids: set[str]) -> None:
+    def _write(self, orth: str, t: Token, surface: str, by: Sequence[str]) -> None:
         """The token written `surface` (core's spelling with the variations `by`) in `orth`: as
         the course writes it so, else made afresh, its readings taking the same variations."""
         was = t.by_orth[orth]
@@ -1366,7 +1266,9 @@ class Words:
             # or one core's spellings of the word alone do not have (hbo's et bound by a maqaf).
             spelled = t.spellings.get(orth) or {}
             others = cast(list[dict[str, Any]], spelled.get("alternatives") or [])
-            ways = {_nfc(str(x["spelling"])) for x in others if ids & set(x["by"])}
+            ways = {
+                _nfc(str(x["spelling"])) for x in others if self.varies(orth).ids & set(x["by"])
+            }
             now = _nfc(str(was["surface"]))
             if now == _nfc(surface) or now not in ways:
                 return
@@ -1385,18 +1287,7 @@ class Words:
         lx, form, r = t.made
         readings = {lid: self.spell(answer, form) for lid, answer in self.layers[orth]}
         for sid, spelled in t.reading_spellings.get(orth, {}).items():
-            exact = [
-                (str(x["spelling"]), list(x["by"]))
-                for x in cast(list[dict[str, Any]], spelled.get("alternatives") or [])
-                if set(cast(list[str], x["by"])) == set(by)
-            ]
-            if not by:
-                readings[sid] = str(spelled["spelling"])
-            elif exact:
-                readings[sid] = exact[0][0]
-            else:
-                picked = sandhi.choose(spelled, list(by), ids)
-                readings[sid] = picked[0] if picked else str(spelled["spelling"])
+            readings[sid] = writing.choose(self.cli, orth, self.marks_written(orth), spelled, by)
         t.by_orth[orth] = self._fresh(orth, lx, form, r, surface, readings)
         t.copied[orth] = False
 
@@ -1428,7 +1319,7 @@ def _strip(token: dict[str, Any], chars: str) -> None:
 
 
 def _cased_token(
-    token: dict[str, Any], surface: str, capitalised: bool, tail: str, locale: str | None
+    token: dict[str, Any], surface: str, capitalised: bool, tail: str
 ) -> dict[str, Any]:
     """The token as its sentence writes it: its surface (a capital, a join at its end), its first
     piece capitalised with it and its last piece ending with the join."""
@@ -1436,8 +1327,11 @@ def _cased_token(
     t["surface"] = surface
     pieces = [p for p in cast(list[dict[str, Any]], t.get("lexemes") or []) if p.get("surface")]
     if pieces:
-        if capitalised and locale is not None:
-            pieces[0]["surface"] = _upper_first(str(pieces[0]["surface"]), locale)
+        if capitalised:
+            # The capital as the sentence writes it: what stands before the word's other letters.
+            others = len(str(token["surface"])) - 1
+            capital = surface[: len(surface.removesuffix(tail)) - others]
+            pieces[0]["surface"] = capital + str(pieces[0]["surface"])[1:]
         if tail:
             pieces[-1]["surface"] = str(pieces[-1]["surface"]) + tail
     return t
@@ -1650,8 +1544,9 @@ def build(
             row = rows[orth]
             ws = [w for w, _ in row]
             ts_here = [tk for _, tk in row]
-            written = assemble(profile, ws, [str(t.by_orth[orth]["surface"]) for t in ts_here])
-            locale = case_locale(profile)
+            written = assemble(
+                words.cli, profile, ws, [str(t.by_orth[orth]["surface"]) for t in ts_here]
+            )
             cased: list[dict[str, Any]] = []
             for w, t, s, c, tail, binds in zip(
                 ws,
@@ -1662,23 +1557,27 @@ def build(
                 written.binds,
                 strict=True,
             ):
-                one = _cased_token(t.by_orth[orth], s, c, tail, locale)
+                one = _cased_token(t.by_orth[orth], s, c, tail)
                 words.bound_readings(orth, one, tail + binds, t.key)
                 if w.context is not None:
                     one["context"] = w.context
                 cased.append(one)
             toks = FlowList(flow(x) for x in cased)
             keep = orth in course.keeps_marks
-            first = reversed_line(profile, orth, ws, ts_here)
+            first = reversed_line(words.cli, profile, orth, ws, ts_here)
             reverse = [first if keep else unpunctuated(first)]
             if any(orth in t.unvaried for t in ts_here):
-                plain = reversed_line(profile, orth, ws, ts_here, unvaried=True)
+                plain = reversed_line(words.cli, profile, orth, ws, ts_here, unvaried=True)
                 plain = plain if keep else unpunctuated(plain)
                 if plain not in reverse:
                     reverse.append(plain)
             for other in others:
                 alt = reversed_line(
-                    profile, orth, [w for w, _ in other[orth]], [tk for _, tk in other[orth]]
+                    words.cli,
+                    profile,
+                    orth,
+                    [w for w, _ in other[orth]],
+                    [tk for _, tk in other[orth]],
                 )
                 line = alt if keep else unpunctuated(alt)
                 if line not in reverse:

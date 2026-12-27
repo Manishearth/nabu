@@ -7,14 +7,13 @@ import unicodedata
 from pathlib import Path
 from typing import cast
 
-from nabu import yamlio
+from nabu import writing, yamlio
 from nabu.compiler.build import load_profiles
 from nabu.compiler.gates import gate_texts, says
 from nabu.compose import (
     Composed,
     add_to_reverse,
     beside_choice,
-    beside_ids,
     candidates,
     compose,
     plain_line,
@@ -391,14 +390,13 @@ def test_a_word_beside_a_changed_one_is_written_as_the_course_writes_them() -> N
     assert beside_choice(stream, {2: ["νύξ"]}, {2: False}, surfaces, set()) == {2: "νύξ"}
 
 
-def test_a_pointed_course_reads_beside_from_its_vocalization_layer() -> None:
+def test_a_pointed_course_reads_beside_from_its_vocalization_layer(core_cli: CoreCli) -> None:
     # hbo spells its words in its vocalized layer (`pointed`): the spirant after a vowel and the
     # conjunctive dagesh are chosen by the word before (#298); וָ is by the word's own stress (#461),
     # and plene and defective are free.
-    profile = load_profiles()["hbo-Hebr/tiberian"]
-    chosen = {"spirant", "dagesh-conjunctive"}
-    assert beside_ids(profile, "vocalized") == chosen
-    assert beside_ids(profile) == set()
+    pointed = writing.varies(core_cli, "hbo-Hebr/tiberian", "vocalized")
+    assert pointed == writing.Varies(frozenset({"spirant", "dagesh-conjunctive"}), settled=False)
+    assert writing.varies(core_cli, "hbo-Hebr/tiberian").ids == frozenset()
 
 
 def test_grc_composes_its_graves_and_enclitics_by_writing_beside(core_cli: CoreCli) -> None:
