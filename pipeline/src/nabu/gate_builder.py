@@ -39,7 +39,8 @@ How a sentence is written (`assemble`, core's `write-sentence`): words joined by
 that space, a word joined to the next by the profile's `writing.joins`, the first word (and each
 after `. ? !`) capitalised where the profile states a case locale and `writing.capitalise` is not
 false (the engine's upper case in that locale; a word the course writes in the right case is copied
-as written). The reverse set is the text and each other wording, final punctuation left off, as the composer writes one; where the text
+as written). The reverse set is the text and each other wording, final punctuation left off, as
+the composer writes one; where the text
 carries its vowel marks (hbo), the text's letters without them (issue #370). A reading marked
 bound to the next word (tiberian's final "-") follows the sentence: a word copied bound where no
 maqaf follows is read as the course reads it unbound, else as the scheme's `drafted` plug-in reads
