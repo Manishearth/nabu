@@ -24,6 +24,7 @@ Kept as they were written. Their paths, commands and counts are of their time, a
 - The lexical model: [migration-design.md](migration-design.md), [migration/](migration/), [lexical-forms/](lexical-forms/),
   [lexemes.md](lexemes.md), [lexeme-model.md](lexeme-model.md), [sources-of-truth.md](sources-of-truth.md).
 - Reviews: [2026-11-12](review-2026-11-12.html), [ADRs 0145 to 0151](review-adr-0145-0151.md),
-  [irregulars](review-2026-12-08-irregulars.md), [atoms](review-2026-12-09-atoms.md), [gates](review-2026-12-10-gates.md).
+  [irregulars](review-2026-12-08-irregulars.md), [atoms](review-2026-12-09-atoms.md), [gates](review-2026-12-10-gates.md),
+  [who a pronoun means](review-2026-12-27-reference.md) (#601, awaiting the owner's rulings).
 - [prototypes/](prototypes/README.md), and [explainers/](explainers/): dated pages the owner decided from. The system
   overview is [explainers/architecture.html](explainers/architecture.html), of 2026-12-15.

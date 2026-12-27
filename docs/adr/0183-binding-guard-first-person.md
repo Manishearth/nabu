@@ -1,7 +1,8 @@
 # 0183. The composer's binding guard is the first person's, by person alone
 
 - Status: Proposed. Not accepted yet (the owner, 2026-12-22, #552: "this needs more analysis. Anaphora/reflexives/deixis
-  is really complicated, and the rules are tough. Let's do a deep-dive on how we actually want to handle this"): [#601](https://github.com/iwsfutcmd/nabu/issues/601).
+  is really complicated, and the rules are tough. Let's do a deep-dive on how we actually want to handle this"): [#601](https://github.com/iwsfutcmd/nabu/issues/601),
+  whose page to rule on is [review-2026-12-27-reference.md](../review-2026-12-27-reference.md).
   Built, and left as built meanwhile
 - Date: 2026-12-20
 - Amends: [0171](0171-composed-sentences.md) (the fix of issue #104: "`swapsAt` puts in no first or second person
