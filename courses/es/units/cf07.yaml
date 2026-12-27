@@ -195,7 +195,10 @@ sentences:
       text: ¿Las casas? Yo las veo allá.
       tokens: [{surface: Las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: casas, lexemes: [{lexeme: casa, base: true}, {lexeme: pl}]}, {surface: Yo, lexeme: yo}, {surface: las,
           lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: veo, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: allá, lexeme: allá}]
-      reverse: Las casas [Yo] las veo allá
+      reverse: |-
+        Las casas [Yo] las veo allá
+        Las casas [Yo] las veo ahí
+        Las casas las veo ahí
   translations:
     en: |-
       The houses? I see them over there.

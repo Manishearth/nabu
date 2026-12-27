@@ -339,11 +339,17 @@ sentences:
     uz-Latn/standard:
       text: Bu mening buvim.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: mening, lexemes: [{lexeme: men, surface: men, base: true}, {lexeme: gen, surface: ing}]}, {surface: buvim, lexemes: [{lexeme: buvi, surface: buvi, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}]
-      reverse: Bu [mening] buvim
+      reverse: |-
+        Bu [mening] buvim
+        Shu [mening] buvim
+        Shu buvim
     uz-Cyrl/standard:
       text: Бу менинг бувим.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: менинг, lexemes: [{lexeme: men, surface: мен, base: true}, {lexeme: gen, surface: инг}]}, {surface: бувим, lexemes: [{lexeme: buvi, surface: буви, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}]
-      reverse: Бу [менинг] бувим
+      reverse: |-
+        Бу [менинг] бувим
+        Шу [менинг] бувим
+        Шу бувим
   translations:
     en: This is my (grandmother|grandma|granny).
 - id: s.numbers.22

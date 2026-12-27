@@ -184,7 +184,9 @@ sentences:
     sk-Latn/standard:
       text: To je darček pre teba.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: nom.sg}]}, {surface: pre, lexeme: pre}, {surface: teba, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: acc}]}]
-      reverse: To je darček pre teba
+      reverse: |-
+        To je darček pre teba
+        Toto je darček pre teba
   translations:
     en: |-
       This is a present for you.
@@ -1720,7 +1722,9 @@ sentences:
       text: To je jeho lopta.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jeho,
           lexeme: jeho.poss}, {surface: lopta, lexemes: [{lexeme: lopta, surface: lopt, base: true}, {lexeme: nom.sg, surface: a}]}]
-      reverse: To je jeho lopta
+      reverse: |-
+        To je jeho lopta
+        Toto je jeho lopta
   translations:
     en: (That's|That is|This is|It's|It is) his ball.
   provenance:
@@ -1734,7 +1738,9 @@ sentences:
       text: To je jej lopta.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jej, lexeme: jej.poss},
         {surface: lopta, lexemes: [{lexeme: lopta, surface: lopt, base: true}, {lexeme: nom.sg, surface: a}]}]
-      reverse: To je jej lopta
+      reverse: |-
+        To je jej lopta
+        Toto je jej lopta
   translations:
     en: (That's|That is|This is|It's|It is) her ball.
   provenance:
@@ -1748,7 +1754,9 @@ sentences:
       text: To je ich lopta.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ich, lexeme: ich.poss},
         {surface: lopta, lexemes: [{lexeme: lopta, surface: lopt, base: true}, {lexeme: nom.sg, surface: a}]}]
-      reverse: To je ich lopta
+      reverse: |-
+        To je ich lopta
+        Toto je ich lopta
   translations:
     en: (That's|That is|This is|It's|It is) their ball.
   provenance:
@@ -1762,7 +1770,9 @@ sentences:
       text: Čia je táto lopta?
       tokens: [{surface: Čia, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: fem}, {lexeme: nom.sg, surface: ia}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
         {surface: táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: lopta, lexemes: [{lexeme: lopta, surface: lopt, base: true}, {lexeme: nom.sg, surface: a}]}]
-      reverse: Čia je táto lopta
+      reverse: |-
+        Čia je táto lopta
+        Čia je tá lopta
   translations:
     en: Whose ball is this?
   provenance:

@@ -120,7 +120,11 @@ sentences:
     lzh-Hant/standard:
       text: 是王也。
       tokens: [{surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (是|此)王也
+      reverse: |-
+        (是|此)王也
+        彼王也
+        斯王也
+        茲王也
   translations:
     en: |-
       (This|That|He) is the king.
@@ -132,7 +136,11 @@ sentences:
     lzh-Hant/standard:
       text: 是吾朋也。
       tokens: [{surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 朋, lexeme: 朋, readings: {pinyin: péng, jyutping: pang4, baxter: bong}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (是|此)(吾|我)朋也
+      reverse: |-
+        (是|此)(吾|我)朋也
+        彼吾朋也
+        斯吾朋也
+        茲吾朋也
   translations:
     en: |-
       (This|That|He) is my friend.
@@ -144,7 +152,10 @@ sentences:
     lzh-Hant/standard:
       text: 此魯人也。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 魯, lexeme: 魯, readings: {pinyin: lǔ, jyutping: lou5, baxter: luX}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (此|是)魯人也
+      reverse: |-
+        (此|是)魯人也
+        斯魯人也
+        茲魯人也
   translations:
     en: |-
       This is (a man|a person|someone) (of|from) Lu.
@@ -159,6 +170,8 @@ sentences:
       reverse: |-
         (此|是)非(吾|我)朋也
         此非吾朋
+        斯非吾朋也
+        茲非吾朋也
   translations:
     en: |-
       (This|That|He) is not my friend.
@@ -232,7 +245,10 @@ sentences:
     lzh-Hant/standard:
       text: 此何人也？
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 何, lexeme: 何, readings: {pinyin: hé, jyutping: ho4, baxter: ha}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (此|是)何人也
+      reverse: |-
+        (此|是)何人也
+        斯何人也
+        茲何人也
   translations:
     en: |-
       Who is this (man|person)?
@@ -386,7 +402,11 @@ sentences:
     lzh-Hant/standard:
       text: 是小人也。
       tokens: [{surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 小人, lexeme: 小人, readings: {pinyin: xiǎo rén, jyutping: siu2 jan4, baxter: sjewX nyin}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (是|此)小人也
+      reverse: |-
+        (是|此)小人也
+        彼小人也
+        斯小人也
+        茲小人也
   translations:
     en: |-
       (This|That|He) is a (petty man|small man|petty person|small person|mean person).
@@ -461,7 +481,11 @@ sentences:
     lzh-Hant/standard:
       text: 是知也。
       tokens: [{surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 知, lexeme: 知.zhi, readings: {pinyin: zhì, jyutping: zi3, baxter: trjeH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (是|此)(知|智)也
+      reverse: |-
+        (是|此)(知|智)也
+        彼知也
+        斯知也
+        茲知也
   translations:
     en: |-
       (This|That) is (wisdom|knowledge|being wise|true knowledge).
@@ -585,6 +609,8 @@ sentences:
       reverse: |-
         此魯王也
         是魯王也
+        斯魯王也
+        茲魯王也
   translations:
     en: This is the king of Lu.
   provenance:
@@ -602,6 +628,8 @@ sentences:
         此吾朋也
         是吾朋也
         此我朋也
+        斯吾朋也
+        茲吾朋也
   translations:
     en: This is my friend.
   provenance:
@@ -634,6 +662,8 @@ sentences:
         此吾子也
         是我子也
         此我子也
+        斯吾子也
+        茲吾子也
   translations:
     en: This is my son.
   provenance:
@@ -1143,6 +1173,8 @@ sentences:
       reverse: |-
         是非君子也
         此非君子也
+        斯非君子也
+        茲非君子也
   translations:
     en: This is not a gentleman.
   provenance:

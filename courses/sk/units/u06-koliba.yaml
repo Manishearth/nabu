@@ -20,7 +20,9 @@ sentences:
     sk-Latn/standard:
       text: To je koliba.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: koliba, lexemes: [{lexeme: koliba, base: true}, {lexeme: nom.sg}]}]
-      reverse: (To je|Je to) koliba
+      reverse: |-
+        (To je|Je to) koliba
+        Toto je koliba
   translations:
     en: (That's|That is|This is|It's|It is) a (koliba|mountain restaurant|mountain inn).
 - id: s.u06.2

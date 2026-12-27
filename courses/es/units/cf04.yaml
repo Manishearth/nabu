@@ -398,7 +398,9 @@ sentences:
       text: Mi abuelo vive allá.
       tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: vive, lexemes: [{lexeme: vivir,
               base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: allá, lexeme: allá}]
-      reverse: Mi abuelo vive allá
+      reverse: |-
+        Mi abuelo vive allá
+        Mi abuelo vive ahí
   translations:
     en: My grandfather lives (there|over there).
   provenance:

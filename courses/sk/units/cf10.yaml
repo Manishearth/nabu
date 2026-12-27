@@ -42,7 +42,9 @@ sentences:
       text: Ten dom je väčší.
       tokens: [{surface: Ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je,
           lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčší, lexemes: [{lexeme: veľký, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
-      reverse: Ten dom je väčší
+      reverse: |-
+        Ten dom je väčší
+        Tento dom je väčší
   translations:
     en: |-
       That house is bigger.
@@ -75,7 +77,9 @@ sentences:
       text: Táto kniha je lepšia.
       tokens: [{surface: Táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
             {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lepšia, lexemes: [{lexeme: dobrý, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}]
-      reverse: Táto kniha je lepšia
+      reverse: |-
+        Táto kniha je lepšia
+        Tá kniha je lepšia
   translations:
     en: This book is better.
   provenance:
@@ -161,7 +165,9 @@ sentences:
       text: Ten dom je najmenší.
       tokens: [{surface: Ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je,
           lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najmenší, lexemes: [{lexeme: malý, base: true}, {lexeme: sup}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
-      reverse: Ten dom je najmenší
+      reverse: |-
+        Ten dom je najmenší
+        Tento dom je najmenší
   translations:
     en: |-
       That house is the smallest.

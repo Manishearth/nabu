@@ -49,7 +49,9 @@ sentences:
       tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}},
         {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचले, lexemes: [{lexeme: vac, base: true}, {lexeme: pst}, {lexeme: n},
             {lexeme: 3sg}], readings: {marathi-transcription: vācle}}]
-      reverse: त्याने पुस्तक वाचले.
+      reverse: |-
+        त्याने पुस्तक वाचले.
+        याने पुस्तक वाचले.
   translations:
     en: He read (the|a) book.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -59,7 +61,9 @@ sentences:
     mr-Deva/standard:
       text: तिने काय केले?
       tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
-      reverse: तिने काय केले?
+      reverse: |-
+        तिने काय केले?
+        हिने काय केले?
   translations:
     en: What did she do?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -161,7 +165,9 @@ sentences:
       tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}},
         {surface: काही, lexemes: [{lexeme: kahi, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāhī}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {
             marathi-transcription: kele}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
-      reverse: त्याने काही केले का?
+      reverse: |-
+        त्याने काही केले का?
+        याने काही केले का?
   translations:
     en: Did he do (something|anything)?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -277,6 +283,7 @@ sentences:
       reverse: |-
         तो इथे का आहे?
         इथे का आहे?
+        हा इथे का आहे?
   translations:
     en: (Why is he|Why's he) here?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -287,7 +294,9 @@ sentences:
       text: तिने असे केले.
       tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: असे,
           lexeme: ase, readings: {marathi-transcription: ase}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
-      reverse: तिने असे केले.
+      reverse: |-
+        तिने असे केले.
+        हिने असे केले.
   translations:
     en: She did (it|that) (like this|this way).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -410,6 +419,7 @@ sentences:
       reverse: |-
         ती पुस्तके वाचेल.
         पुस्तके वाचेल.
+        ही पुस्तके वाचेल.
   translations:
     en: (She will read (the books|books)|She'll read (the books|books)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -524,7 +534,9 @@ sentences:
       tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {
           surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}}, {surface: वाचली, lexemes: [{lexeme: vac, base: true}, {lexeme: pst}, {
               lexeme: n}, {lexeme: 3pl}], readings: {marathi-transcription: vāclī}}]
-      reverse: तिने पुस्तके वाचली.
+      reverse: |-
+        तिने पुस्तके वाचली.
+        हिने पुस्तके वाचली.
   translations:
     en: She read (the books|books).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -732,6 +744,7 @@ sentences:
       reverse: |-
         ती कशी बोलते?
         कशी बोलते?
+        ही कशी बोलते?
   translations:
     en: How does she (speak|talk)?
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -746,6 +759,7 @@ sentences:
       reverse: |-
         तो कसा आहे?
         कसा आहे?
+        हा कसा आहे?
   translations:
     en: How is he?
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

@@ -55,7 +55,9 @@ sentences:
     es-Latn/standard:
       text: Muchos cubanoamericanos no se sienten ni de aquí ni de allá.
       tokens: [{surface: Muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: cubanoamericanos, lexemes: [{lexeme: cubanoamericano, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: 'no', lexeme: 'no'}, {surface: se, lexeme: se}, {surface: sienten, lexemes: [{lexeme: sentirse, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: ni, lexeme: ni}, {surface: de, lexeme: de}, {surface: aquí, lexeme: aquí}, {surface: ni, lexeme: ni}, {surface: de, lexeme: de}, {surface: allá, lexeme: allá}]
-      reverse: Muchos cubanoamericanos no se sienten ni de aquí ni de allá
+      reverse: |-
+        Muchos cubanoamericanos no se sienten ni de aquí ni de allá
+        Muchos cubanoamericanos no se sienten ni de aquí ni de ahí
   translations:
     en: |-
       Many Cuban-Americans feel [that] (they're|they are) neither from here nor from there.
@@ -77,7 +79,10 @@ sentences:
     es-Latn/standard:
       text: 'Yo no soy ni de aquí ni de allá: soy cubanoamericana.'
       tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ni, lexeme: ni}, {surface: de, lexeme: de}, {surface: aquí, lexeme: aquí}, {surface: ni, lexeme: ni}, {surface: de, lexeme: de}, {surface: allá, lexeme: allá}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubanoamericana, lexemes: [{lexeme: cubanoamericano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
-      reverse: '[Yo] no soy ni de aquí ni de allá [yo] soy cubanoamericana'
+      reverse: |-
+        [Yo] no soy ni de aquí ni de allá [yo] soy cubanoamericana
+        Yo no soy ni de aquí ni de ahí: soy cubanoamericana
+        no soy ni de aquí ni de ahí: soy cubanoamericana
   translations:
     en: |-
       (I'm|I am) neither from here nor from there: (I'm|I am) Cuban-American.

@@ -462,8 +462,6 @@ settled in a profile or the grader than in the sets.
 | `s.06.29` (u06-the-sword-and-the-boat.yaml) | From where he had marked, he went into the water to look for it. | `自其所契者入水求之` | 自 'from', paired with 從 (s.06.27) |
 | `s.06.34` (u06-the-sword-and-the-boat.yaml) | 上善若水。 | `The highest virtue is like water.` | 善 'virtue' |
 | `s.06.34` (u06-the-sword-and-the-boat.yaml) | The highest good is like water. | `上善如水` | 如 'be like', as 若 |
-| `s.08.26` (u08-spear-and-shield.yaml) | How is this spear? | `是矛何如` | 是 as a demonstrative before a noun |
-| `s.08.4` (u08-spear-and-shield.yaml) | This spear is sharp. | `是矛利` | 是 as a demonstrative before a noun ('this spear') |
 | `s.09.31` (u09-fish-and-bears-paw.yaml) | 義，亦我所欲也。 | `What is right is also what I want.` | 義 'what is right' |
 | `s.09.32` (u09-fish-and-bears-paw.yaml) | 舍生而取義者也。 | `I would sacrifice my life for righteousness.` | 'give up life and choose righteousness' |
 | `s.10.11` (u10-moonlight.yaml) | 疑是地上霜。 | `Could it be frost on the ground?` | a common rendering of 疑是 |
@@ -590,14 +588,10 @@ settled in a profile or the grader than in the sets.
 | `s.26` (intro.yaml) | What's your name? | `Исмингиз ким` | colloquial 'what is your name' with kim; heard often, less standard than nima |
 | `s.home.5` (u03-home.yaml) | Your house is very beautiful! | `Uyingiz juda goʻzal` | go'zal = beautiful; fine of a house but less usual than chiroyli |
 | `s.home.5` (u03-home.yaml) | Your house is very beautiful! | `Уйингиз жуда гўзал` | go'zal = beautiful; fine of a house but less usual than chiroyli |
-| `s.food.22` (u05-food.yaml) | I'll take this apple. | `Shu olmani olaman` | shu = this (the one here), natural when buying |
-| `s.food.22` (u05-food.yaml) | I'll take this apple. | `Шу олмани оламан` | shu = this (the one here), natural when buying |
 | `s.city.19` (u06-city.yaml) | Excuse me, where's the bazaar? | `Kechirasiz, bozor qani` | qani = qayerda, as s.11 and s.home.14 take; a little blunt for asking a stranger |
 | `s.city.19` (u06-city.yaml) | Excuse me, where's the bazaar? | `Кечирасиз, бозор қани` | qani = qayerda, as s.11 and s.home.14 take; a little blunt for asking a stranger |
 | `s.city.30` (u06-city.yaml) | Where's the metro station? | `Metro bekati qani` | qani = qayerda |
 | `s.city.30` (u06-city.yaml) | Where's the metro station? | `Метро бекати қани` | qani = qayerda |
-| `s.bazaar.9` (u08-bazaar.yaml) | These grapes are very sweet. | `Shu uzum juda shirin` | shu = this |
-| `s.bazaar.9` (u08-bazaar.yaml) | These grapes are very sweet. | `Шу узум жуда ширин` | shu = this |
 | `s.past.10` (u09-past.yaml) | My friend and I had tea. | `Oʻrtogʻim bilan choy ichdik` | o'rtoq = friend (colloquial) |
 | `s.past.10` (u09-past.yaml) | My friend and I had tea. | `Ўртоғим билан чой ичдик` | o'rtoq = friend (colloquial) |
 | `s.travel.2` (u10-travel.yaml) | What's the weather like today? | `Bugun havo qalay` | qalay = qanday 'how', colloquial |

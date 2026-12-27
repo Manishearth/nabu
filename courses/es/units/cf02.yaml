@@ -321,7 +321,9 @@ sentences:
       text: La casa está allá.
       tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
               base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: allá, lexeme: allá}]
-      reverse: La casa está allá
+      reverse: |-
+        La casa está allá
+        La casa está ahí
   translations:
     en: |-
       The house is over there.
@@ -368,7 +370,9 @@ sentences:
       text: Mi hermana está ahí.
       tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: está,
           lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ahí, lexeme: ahí}]
-      reverse: Mi hermana está ahí
+      reverse: |-
+        Mi hermana está ahí
+        Mi hermana está allá
   translations:
     en: |-
       My sister is there.
@@ -399,7 +403,9 @@ sentences:
     es-Latn/standard:
       text: ¿Qué hay allá?
       tokens: [{surface: Qué, lexeme: qué}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: allá, lexeme: allá}]
-      reverse: Qué hay allá
+      reverse: |-
+        Qué hay allá
+        Qué hay ahí
   translations:
     en: |-
       What is over there?
@@ -461,6 +467,7 @@ sentences:
       reverse: |-
         Hay una casa allá
         Allá hay una casa
+        Hay una casa ahí
   translations:
     en: |-
       There is a house over there.

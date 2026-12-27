@@ -891,7 +891,9 @@ sentences:
       text: La farmacia está allá.
       tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{
               lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: allá, lexeme: allá}]
-      reverse: La farmacia está allá
+      reverse: |-
+        La farmacia está allá
+        La farmacia está ahí
   translations:
     en: The pharmacy is over there.
   provenance:

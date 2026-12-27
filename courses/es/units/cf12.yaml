@@ -397,7 +397,9 @@ sentences:
       text: Mi primo trabaja ahí.
       tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: trabaja,
           lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ahí, lexeme: ahí}]
-      reverse: Mi primo trabaja ahí
+      reverse: |-
+        Mi primo trabaja ahí
+        Mi primo trabaja allá
   translations:
     en: My cousin works there.
   provenance:

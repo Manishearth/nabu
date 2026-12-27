@@ -44,7 +44,9 @@ sentences:
       text: To je dom.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dom, lexemes: [
             {lexeme: dom, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je dom
+      reverse: |-
+        To je dom
+        Toto je dom
   translations:
     en: |-
       That is a house.
@@ -60,7 +62,9 @@ sentences:
       text: To je kniha.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kniha,
           lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je kniha
+      reverse: |-
+        To je kniha
+        Toto je kniha
   translations:
     en: |-
       That is a book.
@@ -106,7 +110,9 @@ sentences:
       text: Táto kniha je tu.
       tokens: [{surface: Táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
             {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
-      reverse: Táto kniha je tu
+      reverse: |-
+        Táto kniha je tu
+        Tá kniha je tu
   translations:
     en: This book is here.
   provenance:
@@ -135,7 +141,9 @@ sentences:
       text: Čo je to?
       tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut},
             {lexeme: nom.sg}]}]
-      reverse: Čo je to
+      reverse: |-
+        Čo je to
+        Čo je toto
   translations:
     en: |-
       What is that?
@@ -403,7 +411,9 @@ sentences:
       text: Čo je toto?
       tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: toto, lexemes: [{lexeme: tento, base: true}, {
               lexeme: neut}, {lexeme: nom.sg}]}]
-      reverse: Čo je toto
+      reverse: |-
+        Čo je toto
+        Čo je to
   translations:
     en: |-
       What is this?

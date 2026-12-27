@@ -20,7 +20,9 @@ sentences:
     sk-Latn/standard:
       text: To je byt.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
-      reverse: (To je|Je to) byt
+      reverse: |-
+        (To je|Je to) byt
+        Toto je byt
   translations:
     en: (That's|That is|This is|It's|It is) (a|the) (flat|apartment).
 - id: s.u03.2
@@ -107,7 +109,9 @@ sentences:
     sk-Latn/standard:
       text: To je veľký byt.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľký, lexemes: [{lexeme: veľký, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
-      reverse: (To je|Je to) veľký byt
+      reverse: |-
+        (To je|Je to) veľký byt
+        Toto je veľký byt
   translations:
     en: (That's|That is|This is|It's|It is) a (big|large) (flat|apartment).
 - id: s.u03.11
@@ -172,7 +176,9 @@ sentences:
     sk-Latn/standard:
       text: To je pekné kreslo.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pekné, lexemes: [{lexeme: pekný, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: kreslo, lexemes: [{lexeme: kreslo, base: true}, {lexeme: nom.sg}]}]
-      reverse: (To je|Je to) pekné kreslo
+      reverse: |-
+        (To je|Je to) pekné kreslo
+        Toto je pekné kreslo
   translations:
     en: (That's|That is|This is|It's|It is) a (nice|lovely|pretty) armchair.
 - id: s.u03.18
@@ -190,7 +196,9 @@ sentences:
     sk-Latn/standard:
       text: To je môj byt.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: môj, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
-      reverse: (To je|Je to) môj byt
+      reverse: |-
+        (To je|Je to) môj byt
+        Toto je môj byt
   translations:
     en: (That's|That is|This is|It's|It is) my (flat|apartment).
 - id: s.u03.20
@@ -208,7 +216,9 @@ sentences:
     sk-Latn/standard:
       text: Je to tvoja kuchyňa?
       tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kuchyňa, lexemes: [{lexeme: kuchyňa, base: true}, {lexeme: nom.sg}]}]
-      reverse: (Je to|To je) (tvoja|vaša) kuchyňa
+      reverse: |-
+        (Je to|To je) (tvoja|vaša) kuchyňa
+        Je toto tvoja kuchyňa
   translations:
     en: Is (that|this|it) your kitchen?
 - id: s.u03.22
@@ -217,7 +227,9 @@ sentences:
     sk-Latn/standard:
       text: To je náš dom.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: náš, lexemes: [{lexeme: náš, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
-      reverse: (To je|Je to) náš dom
+      reverse: |-
+        (To je|Je to) náš dom
+        Toto je náš dom
   translations:
     en: (That's|That is|This is|It's|It is) our house.
 - id: s.u03.23
@@ -244,7 +256,9 @@ sentences:
     sk-Latn/standard:
       text: To je jeho izba.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jeho, lexeme: jeho.poss}, {surface: izba, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.sg}]}]
-      reverse: (To je|Je to) jeho izba
+      reverse: |-
+        (To je|Je to) jeho izba
+        Toto je jeho izba
   translations:
     en: (That's|That is|This is|It's|It is) his room.
 - id: s.u03.26
@@ -262,7 +276,9 @@ sentences:
     sk-Latn/standard:
       text: To je ich dom.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ich, lexeme: ich.poss}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
-      reverse: (To je|Je to) ich dom
+      reverse: |-
+        (To je|Je to) ich dom
+        Toto je ich dom
   translations:
     en: (That's|That is|This is|It's|It is) their house.
 - id: s.u03.28
@@ -271,7 +287,9 @@ sentences:
     sk-Latn/standard:
       text: Čí je to stôl?
       tokens: [{surface: Čí, lexemes: [{lexeme: čí, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: stôl, lexemes: [{lexeme: stôl, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čí (je to stôl|stôl je to)
+      reverse: |-
+        Čí (je to stôl|stôl je to)
+        Čí je toto stôl
   translations:
     en: Whose table is (that|this|it)?
 - id: s.u03.29
@@ -280,7 +298,9 @@ sentences:
     sk-Latn/standard:
       text: Čia je to lampa?
       tokens: [{surface: Čia, lexemes: [{lexeme: čí, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: lampa, lexemes: [{lexeme: lampa, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čia (je to lampa|lampa je to)
+      reverse: |-
+        Čia (je to lampa|lampa je to)
+        Čia je toto lampa
   translations:
     en: Whose lamp is (that|this|it)?
 - id: s.u03.30
@@ -289,7 +309,9 @@ sentences:
     sk-Latn/standard:
       text: To je jej lampa.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jej, lexeme: jej.poss}, {surface: lampa, lexemes: [{lexeme: lampa, base: true}, {lexeme: nom.sg}]}]
-      reverse: (To je|Je to) jej lampa
+      reverse: |-
+        (To je|Je to) jej lampa
+        Toto je jej lampa
   translations:
     en: (That's|That is|This is|It's|It is) her lamp.
 - id: s.u03.31
@@ -384,7 +406,9 @@ sentences:
       text: To je jej dom.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jej, lexeme: jej.poss},
         {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je jej dom
+      reverse: |-
+        To je jej dom
+        Toto je jej dom
   translations:
     en: (That's|That is|This is|It's|It is) her house.
   provenance:
@@ -412,7 +436,9 @@ sentences:
       text: Čí je ten dom?
       tokens: [{surface: Čí, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg, surface: í}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
             {lexeme: 3sg}]}, {surface: ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čí je ten dom
+      reverse: |-
+        Čí je ten dom
+        Čí je tento dom
   translations:
     en: Whose house is (that|this)?
   provenance:
@@ -439,7 +465,9 @@ sentences:
       text: Čí je ten byt?
       tokens: [{surface: Čí, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg, surface: í}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
             {lexeme: 3sg}]}, {surface: ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čí je ten byt
+      reverse: |-
+        Čí je ten byt
+        Čí je tento byt
   translations:
     en: Whose flat is (that|this)?
   provenance:
@@ -453,7 +481,9 @@ sentences:
       text: Čia je tá lampa?
       tokens: [{surface: Čia, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: fem}, {lexeme: nom.sg, surface: ia}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
         {surface: tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: lampa, lexemes: [{lexeme: lampa, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čia je tá lampa
+      reverse: |-
+        Čia je tá lampa
+        Čia je táto lampa
   translations:
     en: Whose lamp is (that|this)?
   provenance:

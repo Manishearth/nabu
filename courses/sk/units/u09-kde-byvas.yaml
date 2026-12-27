@@ -178,7 +178,9 @@ sentences:
     sk-Latn/standard:
       text: Tento byt je lacný.
       tokens: [{surface: Tento, lexemes: [{lexeme: tento, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacný, lexemes: [{lexeme: lacný, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
-      reverse: Tento byt je lacný
+      reverse: |-
+        Tento byt je lacný
+        Ten byt je lacný
   translations:
     en: This (flat|apartment) is cheap.
 - id: s.u09.19
@@ -1034,7 +1036,9 @@ sentences:
       text: Čí je tento dom?
       tokens: [{surface: Čí, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg, surface: í}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
             {lexeme: 3sg}]}, {surface: tento, lexemes: [{lexeme: tento, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čí je tento dom
+      reverse: |-
+        Čí je tento dom
+        Čí je ten dom
   translations:
     en: Whose house is this?
   provenance:
@@ -1048,7 +1052,9 @@ sentences:
       text: Čia je táto kniha?
       tokens: [{surface: Čia, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: fem}, {lexeme: nom.sg, surface: ia}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
         {surface: táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čia je táto kniha
+      reverse: |-
+        Čia je táto kniha
+        Čia je tá kniha
   translations:
     en: Whose book is this?
   provenance:
@@ -1062,7 +1068,9 @@ sentences:
       text: Čí je tento byt?
       tokens: [{surface: Čí, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg, surface: í}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
             {lexeme: 3sg}]}, {surface: tento, lexemes: [{lexeme: tento, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čí je tento byt
+      reverse: |-
+        Čí je tento byt
+        Čí je ten byt
   translations:
     en: Whose flat is this?
   provenance:

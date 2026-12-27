@@ -175,7 +175,11 @@ sentences:
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 誰, lexeme: 誰, readings: {pinyin: shuí, jyutping: seoi4, baxter: dzywij}}, {surface: 之, lexeme: 之.de,
           readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5,
             baxter: yaeX}}]
-      reverse: 此誰之言[也]
+      reverse: |-
+        此誰之言[也]
+        斯誰之言也
+        是誰之言也
+        茲誰之言也
   translations:
     en: |-
       Whose words are these?
@@ -192,7 +196,10 @@ sentences:
       text: 是何言也？
       tokens: [{surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 何, lexeme: 何, readings: {pinyin: hé, jyutping: ho4, baxter: ha}}, {surface: 言, lexeme: 言, readings: {
             pinyin: yán, jyutping: jin4, baxter: ngjon}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (是|此)何言也
+      reverse: |-
+        (是|此)何言也
+        斯何言也
+        茲何言也
   translations:
     en: |-
       What words are these?
@@ -379,7 +386,11 @@ sentences:
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 之, lexeme: 之.de,
           readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 與, lexeme: 與.yu, readings: {pinyin: yú, jyutping: jyu4,
             baxter: yo}}]
-      reverse: 此王之子與
+      reverse: |-
+        此王之子與
+        斯王之子與
+        是王之子與
+        茲王之子與
   translations:
     en: |-
       Is this the king's son?
@@ -396,7 +407,11 @@ sentences:
       text: 是魚邪？
       tokens: [{surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 魚, lexeme: 魚, readings: {pinyin: yú, jyutping: jyu4, baxter: ngjo}}, {surface: 邪, lexeme: 邪, readings: {
             pinyin: yé, jyutping: je4, baxter: yae}}]
-      reverse: (是|此)魚(邪|與)
+      reverse: |-
+        (是|此)魚(邪|與)
+        彼魚邪
+        斯魚邪
+        茲魚邪
   translations:
     en: |-
       Is it a fish?
@@ -413,7 +428,9 @@ sentences:
       text: 彼非君子與？
       tokens: [{surface: 彼, lexeme: 彼, readings: {pinyin: bǐ, jyutping: bei2, baxter: pjeX}}, {surface: 非, lexeme: 非, readings: {pinyin: fēi, jyutping: fei1, baxter: pj+j}}, {surface: 君子, lexeme: 君子, readings: {
             pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 與, lexeme: 與.yu, readings: {pinyin: yú, jyutping: jyu4, baxter: yo}}]
-      reverse: 彼非君子(與|邪)
+      reverse: |-
+        彼非君子(與|邪)
+        是非君子與
   translations:
     en: |-
       Is he not a gentleman?
@@ -616,7 +633,11 @@ sentences:
       text: 此人何如？
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 何如, lexeme: 何如, readings: {
             pinyin: hé rú, jyutping: ho4 jyu4, baxter: ha nyo}}]
-      reverse: 此人何如
+      reverse: |-
+        此人何如
+        斯人何如
+        是人何如
+        茲人何如
   translations:
     en: |-
       What is this man like?
@@ -770,7 +791,9 @@ sentences:
       text: 彼何人也？
       tokens: [{surface: 彼, lexeme: 彼, readings: {pinyin: bǐ, jyutping: bei2, baxter: pjeX}}, {surface: 何, lexeme: 何, readings: {pinyin: hé, jyutping: ho4, baxter: ha}}, {surface: 人, lexeme: 人, readings: {
             pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: 彼何人也
+      reverse: |-
+        彼何人也
+        是何人也
   translations:
     en: Who is that man?
   provenance:
@@ -943,7 +966,11 @@ sentences:
     lzh-Hant/standard:
       text: 此如何？
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 如何, lexeme: 如何, readings: {pinyin: rú hé, jyutping: jyu4 ho4, baxter: nyo ha}}]
-      reverse: 此如何
+      reverse: |-
+        此如何
+        斯如何
+        是如何
+        茲如何
   translations:
     en: What is to be done about this?
   provenance:

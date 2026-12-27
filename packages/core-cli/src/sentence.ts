@@ -3,7 +3,7 @@
  * sentences, written whole. `profile` names the orthography (`orthography`, as Katantra's vectors name it, is the
  * same); a new word is given its reading in each of `schemes`.
  */
-import { compileWriting, openBody, spell, type Body, type Scribe, type Sentence, type Speller, type SwapAsk } from "@nabu/core/lexicon";
+import { compileWriting, openBody, spell, type Body, type Said, type Scribe, type Sentence, type Speller, type SwapAsk } from "@nabu/core/lexicon";
 import { loadOrthography, loadScheme } from "./load.ts";
 import { languageOf } from "./realise.ts";
 
@@ -56,7 +56,9 @@ export const sentenceOps = (spellerOf: (args: Args) => Speller): Readonly<Record
     "sentence-variants": (args) => {
       const made = body(args);
       const open = args["open"] === true ? { open: true } : {};
-      return (args["of"] === undefined ? list<Sentence>(args, "sentences").map((_, i) => i) : list<number>(args, "of")).map((i) => made.variants(i, open));
+      // What each sentence asked for was asked by (`null`: nothing given).
+      const said = args["said"] === undefined ? [] : list<Said | null>(args, "said");
+      return (args["of"] === undefined ? list<Sentence>(args, "sentences").map((_, i) => i) : list<number>(args, "of")).map((i, k) => made.variants(i, { ...open, ...(said[k] != null && { said: said[k] }) }));
     },
   };
 };

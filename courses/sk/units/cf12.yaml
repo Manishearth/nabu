@@ -576,7 +576,9 @@ sentences:
       text: Čí je ten stôl?
       tokens: [{surface: Čí, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg, surface: í}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
             {lexeme: 3sg}]}, {surface: ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: stôl, lexemes: [{lexeme: stôl, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čí je ten stôl
+      reverse: |-
+        Čí je ten stôl
+        Čí je tento stôl
   translations:
     en: Whose table is (that|this)?
   provenance:
@@ -590,7 +592,9 @@ sentences:
       text: Čia je táto lampa?
       tokens: [{surface: Čia, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: fem}, {lexeme: nom.sg, surface: ia}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
         {surface: táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: lampa, lexemes: [{lexeme: lampa, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čia je táto lampa
+      reverse: |-
+        Čia je táto lampa
+        Čia je tá lampa
   translations:
     en: Whose lamp is this?
   provenance:
@@ -604,7 +608,9 @@ sentences:
       text: Čí je tento stôl?
       tokens: [{surface: Čí, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg, surface: í}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
             {lexeme: 3sg}]}, {surface: tento, lexemes: [{lexeme: tento, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: stôl, lexemes: [{lexeme: stôl, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čí je tento stôl
+      reverse: |-
+        Čí je tento stôl
+        Čí je ten stôl
   translations:
     en: Whose table is this?
   provenance:

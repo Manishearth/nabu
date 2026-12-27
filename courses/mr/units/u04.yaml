@@ -205,6 +205,7 @@ sentences:
         ती रोज शाळेत येते.
         रोज ती शाळेत येते.
         रोज शाळेत येते.
+        ही रोज शाळेत येते.
   translations:
     en: She comes to school every day.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -516,6 +517,7 @@ sentences:
       reverse: |-
         ती बाजारातून येते.
         बाजारातून येते.
+        ही बाजारातून येते.
   translations:
     en: She comes from the market.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -568,6 +570,7 @@ sentences:
       reverse: |-
         तो डॉक्टर आहे.
         डॉक्टर आहे.
+        हा डॉक्टर आहे.
   translations:
     en: He is a doctor.
   provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
@@ -605,7 +608,9 @@ sentences:
       tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: मोठी, lexemes: [{lexeme: motha, base: true},
             {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: moṭhī}}, {surface: बाग, lexemes: [{lexeme: bag, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bāg}}, {surface: आहे,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ही मोठी बाग आहे.
+      reverse: |-
+        ही मोठी बाग आहे.
+        ती मोठी बाग आहे.
   translations:
     en: (This is a big garden|This's a big garden|It is a big garden|It's a big garden).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -630,7 +635,9 @@ sentences:
       tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: चांगली, lexemes: [{lexeme: cangla,
               surface: चांगल, base: true}, {lexeme: dir.sg, surface: ी}, {lexeme: f}], readings: {marathi-transcription: cāṁglī}}, {surface: खुर्ची, lexemes: [{lexeme: khurci, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: khurcī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ही चांगली खुर्ची आहे.
+      reverse: |-
+        ही चांगली खुर्ची आहे.
+        ती चांगली खुर्ची आहे.
   translations:
     en: (This is a good chair|This's a good chair|It is a good chair|It's a good chair).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -659,7 +666,9 @@ sentences:
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: मोठे, lexemes: [{lexeme: motha, base: true},
             {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: moṭhe}}, {surface: केळे, lexemes: [{lexeme: kele, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: keḷe}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हे मोठे केळे आहे.
+      reverse: |-
+        हे मोठे केळे आहे.
+        ते मोठे केळे आहे.
   translations:
     en: (This is a big banana|This's a big banana|It is a big banana|It's a big banana).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -739,6 +748,7 @@ sentences:
       reverse: |-
         तो शहरात राहतो.
         शहरात राहतो.
+        हा शहरात राहतो.
   translations:
     en: (He lives in the city|He is living in the city).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -832,6 +842,7 @@ sentences:
       reverse: |-
         ती गावात आहे.
         गावात आहे.
+        ही गावात आहे.
   translations:
     en: (She is in the village|She is at the village).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -859,6 +870,7 @@ sentences:
       reverse: |-
         तो खोलीत आहे.
         खोलीत आहे.
+        हा खोलीत आहे.
   translations:
     en: (He is in the room|He is at the room).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -890,6 +902,7 @@ sentences:
       reverse: |-
         ती पुण्यात राहत आहे.
         पुण्यात राहत आहे.
+        ही पुण्यात राहत आहे.
   translations:
     en: (She is living in Pune|She's living in Pune).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -920,6 +933,7 @@ sentences:
       reverse: |-
         तो घरी जातो.
         घरी जातो.
+        हा घरी जातो.
   translations:
     en: (He goes home|He is going home).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -972,7 +986,9 @@ sentences:
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: मोठे, lexemes: [{lexeme: motha, base: true},
             {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: moṭhe}}, {surface: टेबल, lexemes: [{lexeme: tebal, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ṭebal}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हे मोठे टेबल आहे.
+      reverse: |-
+        हे मोठे टेबल आहे.
+        ते मोठे टेबल आहे.
   translations:
     en: (This is a big table|This's a big table|It is a big table|It's a big table).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1005,6 +1021,7 @@ sentences:
       reverse: |-
         तो गावात आहे.
         गावात आहे.
+        हा गावात आहे.
   translations:
     en: (He is in the village|He is at the village).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1160,7 +1177,9 @@ sentences:
       tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: चांगली, lexemes: [{lexeme: cangla,
               surface: चांगल, base: true}, {lexeme: dir.sg, surface: ी}, {lexeme: f}], readings: {marathi-transcription: cāṁglī}}, {surface: खोली, lexemes: [{lexeme: kholi, surface: खोल, base: true}, {
               lexeme: dir.sg, surface: ी}], readings: {marathi-transcription: kholī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ही चांगली खोली आहे.
+      reverse: |-
+        ही चांगली खोली आहे.
+        ती चांगली खोली आहे.
   translations:
     en: (This is a good room|This's a good room|It is a good room|It's a good room).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1225,7 +1244,9 @@ sentences:
       tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: मोठी, lexemes: [{lexeme: motha, base: true},
             {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: moṭhī}}, {surface: खोली, lexemes: [{lexeme: kholi, surface: खोल, base: true}, {lexeme: dir.sg, surface: ी}], readings: {marathi-transcription: kholī}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ही मोठी खोली आहे.
+      reverse: |-
+        ही मोठी खोली आहे.
+        ती मोठी खोली आहे.
   translations:
     en: (This is a big room|This's a big room|It is a big room|It's a big room).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1293,6 +1314,7 @@ sentences:
       reverse: |-
         ती शाळेतून येते.
         शाळेतून येते.
+        ही शाळेतून येते.
   translations:
     en: (She comes from school|She is coming from school).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1346,7 +1368,9 @@ sentences:
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: चांगले, lexemes: [{lexeme: cangla,
               surface: चांगल, base: true}, {lexeme: dir.sg, surface: े}, {lexeme: n}], readings: {marathi-transcription: cāṁgle}}, {surface: टेबल, lexemes: [{lexeme: tebal, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: ṭebal}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हे चांगले टेबल आहे.
+      reverse: |-
+        हे चांगले टेबल आहे.
+        ते चांगले टेबल आहे.
   translations:
     en: (This is a good table|This's a good table|It is a good table|It's a good table).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1378,6 +1402,7 @@ sentences:
       reverse: |-
         ती खोलीत आहे.
         खोलीत आहे.
+        ही खोलीत आहे.
   translations:
     en: (She is in the room|She is at the room).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1408,6 +1433,7 @@ sentences:
       reverse: |-
         ती शाळेत आहे.
         शाळेत आहे.
+        ही शाळेत आहे.
   translations:
     en: (She is in the school|She is at the school).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1536,6 +1562,7 @@ sentences:
       reverse: |-
         ती घरी आली.
         घरी आली.
+        ही घरी आली.
   translations:
     en: She came home.
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1551,6 +1578,7 @@ sentences:
       reverse: |-
         ती पुण्याला गेली.
         पुण्याला गेली.
+        ही पुण्याला गेली.
   translations:
     en: She went to Pune.
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1778,6 +1806,7 @@ sentences:
       reverse: |-
         ती मुंबईत राहत आहे.
         मुंबईत राहत आहे.
+        ही मुंबईत राहत आहे.
   translations:
     en: (She is living in Mumbai|She's living in Mumbai).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1870,7 +1899,9 @@ sentences:
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: आमचे, lexemes: [{lexeme: amca, base: true},
             {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: āmce}}, {surface: दुकान, lexemes: [{lexeme: dukan, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: dukān}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हे आमचे दुकान आहे.
+      reverse: |-
+        हे आमचे दुकान आहे.
+        ते आमचे दुकान आहे.
   translations:
     en: (This is|It is|It's) our shop
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

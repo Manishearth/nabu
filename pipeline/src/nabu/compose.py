@@ -271,12 +271,16 @@ def _words(sentence: Iterable[Mapping[str, Any]]) -> dict[int, str]:
 
 
 def variants(
-    cli: CoreCli, body: Body, items: Sequence[str]
+    cli: CoreCli, body: Body, items: Sequence[str], said: Mapping[str, tuple[str, str]]
 ) -> list[list[tuple[str, dict[int, str | None]]]]:
     """Each sentence's other texts by its words' hosts (core-cli `sentence-variants`), each with
-    the words it writes otherwise, for `reverse_lines`; none of one core refuses."""
-    of = [body.at[x] for x in items if x in body.at]
-    got = iter(cli.result("sentence-variants", **body.args, of=of) if of else [])
+    the words it writes otherwise, for `reverse_lines`; none of one core refuses. `said` gives, by
+    sentence, the language and text of its prompt, which decides what else it could be asking
+    for (a demonstrative of another distance)."""
+    asked = [x for x in items if x in body.at]
+    prompts = [{"lang": said[x][0], "text": said[x][1]} if x in said else None for x in asked]
+    of = [body.at[x] for x in asked]
+    got = iter(cli.result("sentence-variants", **body.args, of=of, said=prompts) if of else [])
     out: list[list[tuple[str, dict[int, str | None]]]] = []
     for item in items:
         r: dict[str, Any] = next(got) if item in body.at else {"ok": False}

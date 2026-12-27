@@ -83,6 +83,7 @@ sentences:
       reverse: |-
         ती पाणी पिते.
         पाणी पिते.
+        ही पाणी पिते.
   translations:
     en: She drinks water.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -155,6 +156,7 @@ sentences:
       reverse: |-
         ती पोळी खाते.
         पोळी खाते.
+        ही पोळी खाते.
   translations:
     en: She eats (chapati|chapatis|roti|rotis).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -256,7 +258,9 @@ sentences:
       tokens: [{surface: तिला, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tilā}}, {surface: चहा,
           lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: आवडतो, lexemes: [{lexeme: avad, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}],
           readings: {marathi-transcription: āvaḍto}}]
-      reverse: तिला चहा आवडतो.
+      reverse: |-
+        तिला चहा आवडतो.
+        हिला चहा आवडतो.
   translations:
     en: She likes tea.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -268,7 +272,9 @@ sentences:
       tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
         {surface: कॉफी, lexemes: [{lexeme: kophi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kôphī}}, {surface: आवडत, lexemes: [{lexeme: avad, base: true}, {lexeme: ipfv}], readings: {
             marathi-transcription: āvaḍat}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}]
-      reverse: त्याला कॉफी आवडत नाही.
+      reverse: |-
+        त्याला कॉफी आवडत नाही.
+        याला कॉफी आवडत नाही.
   translations:
     en: (He doesn't|He does not) like coffee.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -424,7 +430,9 @@ sentences:
         {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: भूक, lexemes: [{lexeme: bhuk-lag, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhūk}}, {surface: लागली,
           lexemes: [{lexeme: bhuk-lag, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: lāglī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {
               lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: त्याला खूप भूक लागली आहे.
+      reverse: |-
+        त्याला खूप भूक लागली आहे.
+        याला खूप भूक लागली आहे.
   translations:
     en: (He is|He's) (very|really|so) hungry.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -507,6 +515,7 @@ sentences:
       reverse: |-
         ती मोदक खाते.
         मोदक खाते.
+        ही मोदक खाते.
   translations:
     en: She eats (modaks|a modak).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -518,7 +527,9 @@ sentences:
       tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
         {surface: गरम, lexeme: garam, readings: {marathi-transcription: garam}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: आवडतो,
           lexemes: [{lexeme: avad, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: āvaḍto}}]
-      reverse: त्याला गरम चहा आवडतो.
+      reverse: |-
+        त्याला गरम चहा आवडतो.
+        याला गरम चहा आवडतो.
   translations:
     en: He likes hot tea.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -564,6 +575,7 @@ sentences:
       reverse: |-
         ती भाजी खात आहे.
         भाजी खात आहे.
+        ही भाजी खात आहे.
   translations:
     en: (She is eating (the vegetable|a vegetable)|She's eating (the vegetable|a vegetable)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -578,6 +590,7 @@ sentences:
       reverse: |-
         ती भात खाईल.
         भात खाईल.
+        ही भात खाईल.
   translations:
     en: (She will eat (rice|the rice)|She'll eat (rice|the rice)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -605,6 +618,7 @@ sentences:
       reverse: |-
         ती भात खात आहे.
         भात खात आहे.
+        ही भात खात आहे.
   translations:
     en: (She is eating (rice|the rice)|She's eating (rice|the rice)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -643,6 +657,7 @@ sentences:
       reverse: |-
         तो भात खाईल.
         भात खाईल.
+        हा भात खाईल.
   translations:
     en: (He will eat (rice|the rice)|He'll eat (rice|the rice)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -657,6 +672,7 @@ sentences:
       reverse: |-
         तो केळी खाईल.
         केळी खाईल.
+        हा केळी खाईल.
   translations:
     en: (He will eat (the bananas|bananas)|He'll eat (the bananas|bananas)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -695,7 +711,9 @@ sentences:
       text: त्याला कॉफी पाहिजे.
       tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
         {surface: कॉफी, lexemes: [{lexeme: kophi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kôphī}}, {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhije}}]
-      reverse: त्याला कॉफी पाहिजे.
+      reverse: |-
+        त्याला कॉफी पाहिजे.
+        याला कॉफी पाहिजे.
   translations:
     en: He (wants|needs) (|some )coffee
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -707,7 +725,9 @@ sentences:
       text: तिला कॉफी नको.
       tokens: [{surface: तिला, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tilā}}, {
           surface: कॉफी, lexemes: [{lexeme: kophi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kôphī}}, {surface: नको, lexeme: nako, readings: {marathi-transcription: nako}}]
-      reverse: तिला कॉफी नको.
+      reverse: |-
+        तिला कॉफी नको.
+        हिला कॉफी नको.
   translations:
     en: (She doesn't want|She does not want) (|any )coffee
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -777,7 +797,9 @@ sentences:
           surface: थोडे, lexemes: [{lexeme: thoda, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: thoḍe}}, {surface: दूध, lexemes: [{lexeme: dudh, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: dūdh}}, {surface: हवे, lexemes: [{lexeme: hava, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: have}}, {surface: आहे, lexemes: [
             {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: तिला थोडे दूध हवे आहे.
+      reverse: |-
+        तिला थोडे दूध हवे आहे.
+        हिला थोडे दूध हवे आहे.
   translations:
     en: She (wants|would like) a little milk
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

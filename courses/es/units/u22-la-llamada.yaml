@@ -75,6 +75,7 @@ sentences:
       reverse: |-
         Allá en Cuba el wifi es (muy caro|carísimo)
         El wifi es (muy caro|carísimo) allá en Cuba
+        ahí en Cuba, el wifi es muy caro
   translations:
     en: |-
       (Over there in|Back in|In) Cuba, wifi is (very|really) expensive.
@@ -303,6 +304,7 @@ sentences:
       reverse: |-
         (Cómo está la cosa|Cómo anda la cosa|Cómo están las cosas) por allá
         ¿Cómo están las cosas allá?
+        ¿Cómo está la cosa por ahí
   translations:
     en: (How are things|How's everything|How is everything) [over] there?
 - id: s.u22.24
@@ -580,7 +582,9 @@ sentences:
       text: Mi familia vive allá.
       tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]}, {surface: vive, lexemes: [{lexeme: vivir,
               base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: allá, lexeme: allá}]
-      reverse: Mi familia vive allá
+      reverse: |-
+        Mi familia vive allá
+        Mi familia vive ahí
   translations:
     en: My family lives (there|over there).
   provenance:
@@ -594,7 +598,9 @@ sentences:
       text: La playa está allá.
       tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
               base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: allá, lexeme: allá}]
-      reverse: La playa está allá
+      reverse: |-
+        La playa está allá
+        La playa está ahí
   translations:
     en: The beach is over there.
   provenance:
