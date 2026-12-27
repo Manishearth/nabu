@@ -48,6 +48,7 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:jevan-kar
+- {id: mr.cv06.whom, kind: lesson}
 - id: mr.cv06.brought
   kind: lesson
   introduces: []
@@ -64,6 +65,8 @@ nodes:
   - lexeme:paya
   - lexeme:pal
   - lexeme:manjar
+- {id: mr.cv06.was-doing, kind: lesson}
+- {id: mr.cv06.has-done, kind: lesson}
 - {id: mr.cv06.story, kind: story}
 sentences:
 - id: s.cv06.1
@@ -816,6 +819,106 @@ sentences:
   translations:
     en: We (learned|learnt) Marathi.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv06.900
+  node: mr.cv06.whom
+  forms:
+    mr-Deva/standard:
+      text: मी राहुलला पाहिले.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: राहुलला, lexemes: [{lexeme: rahul, surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: rāhullā}}, {surface: पाहिले, lexemes: [{lexeme: pah, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: pāhile}}]
+      reverse: मी राहुलला पाहिले.
+  translations:
+    en: I saw Rahul.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.901
+  node: mr.cv06.whom
+  forms:
+    mr-Deva/standard:
+      text: मी गाडी पाहिली.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: गाडी, lexemes: [{lexeme: gadi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāḍī}}, {surface: पाहिली, lexemes: [{lexeme: pah, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: pāhilī}}]
+      reverse: मी गाडी पाहिली.
+  translations:
+    en: I saw (a|the) (car|train|vehicle).
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.902
+  node: mr.cv06.whom
+  forms:
+    mr-Deva/standard:
+      text: तिने मुलाला पाहिले.
+      tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: मुलाला, lexemes: [{lexeme: mulga, surface: मुला, base: true, n: 3, head: 5, rel: obj}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: mulālā}}, {surface: पाहिले, lexemes: [{lexeme: pah, base: true, n: 5}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: pāhile}}]
+      reverse: तिने मुलाला पाहिले.
+  translations:
+    en: She saw (the boy|her son|the son).
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.903
+  node: mr.cv06.whom
+  forms:
+    mr-Deva/standard:
+      text: तिने चित्रपट पाहिला.
+      tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: चित्रपट, lexemes: [{lexeme: chitrapat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: citrapaṭ}}, {surface: पाहिला, lexemes: [{lexeme: pah, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: pāhilā}}]
+      reverse: तिने चित्रपट पाहिला.
+  translations:
+    en: She (saw|watched) (a|the) (film|movie).
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.904
+  node: mr.cv06.whom
+  forms:
+    mr-Deva/standard:
+      text: सीमाने मला पाहिले.
+      tokens: [{surface: सीमाने, lexemes: [{lexeme: sima, surface: सीमा, base: true}, {lexeme: obl.sg}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: sīmāne}}, {surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, n: 3, head: 5, rel: obj}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: पाहिले, lexemes: [{lexeme: pah, base: true, n: 5}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: pāhile}}]
+      reverse: सीमाने मला पाहिले.
+  translations:
+    en: Seema saw me.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.905
+  node: mr.cv06.whom
+  forms:
+    mr-Deva/standard:
+      text: आम्ही शिक्षकाला बाजारात पाहिले.
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: शिक्षकाला, lexemes: [{lexeme: shikshak, surface: शिक्षका, base: true, n: 2, head: 6, rel: obj}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: śikṣakālā}}, {surface: बाजारात, lexemes: [{lexeme: bajar, surface: बाजारा, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: bājārāt}}, {surface: पाहिले, lexemes: [{lexeme: pah, base: true, n: 6}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: pāhile}}]
+      reverse: आम्ही शिक्षकाला बाजारात पाहिले.
+  translations:
+    en: We saw the teacher (at|in) the market.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.906
+  node: mr.cv06.whom
+  forms:
+    mr-Deva/standard:
+      text: त्याने बहिणीला पाहिले.
+      tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}}, {surface: बहिणीला, lexemes: [{lexeme: bahin, surface: बहिणी, base: true, n: 3, head: 5, rel: obj}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: bahiṇīlā}}, {surface: पाहिले, lexemes: [{lexeme: pah, base: true, n: 5}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: pāhile}}]
+      reverse: त्याने बहिणीला पाहिले.
+  translations:
+    en: He saw (his|the) sister.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.907
+  node: mr.cv06.whom
+  forms:
+    mr-Deva/standard:
+      text: मी त्यांना स्टेशनवर पाहिले.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: त्यांना, lexemes: [{lexeme: to, surface: त्यां, base: true, n: 2, head: 6, rel: obj, feats: {Number: Plur}}, {lexeme: obl}, {lexeme: la, surface: ना}], readings: {marathi-transcription: tyāṁnā}}, {surface: स्टेशनवर, lexemes: [{lexeme: station, surface: स्टेशन, base: true}, {lexeme: obl.sg}, {lexeme: var, surface: वर}], readings: {marathi-transcription: sṭeśanvar}}, {surface: पाहिले, lexemes: [{lexeme: pah, base: true, n: 6}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: pāhile}}]
+      reverse: मी त्यांना स्टेशनवर पाहिले.
+  translations:
+    en: I saw them at the station.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.908
+  node: mr.cv06.whom
+  forms:
+    mr-Deva/standard:
+      text: राहुलने बस पाहिली.
+      tokens: [{surface: राहुलने, lexemes: [{lexeme: rahul, surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: rāhulne}}, {surface: बस, lexemes: [{lexeme: bas.bus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bas}}, {surface: पाहिली, lexemes: [{lexeme: pah, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: pāhilī}}]
+      reverse: राहुलने बस पाहिली.
+  translations:
+    en: Rahul saw (a|the) bus.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.909
+  node: mr.cv06.whom
+  forms:
+    mr-Deva/standard:
+      text: आईने मुलीला पाहिले.
+      tokens: [{surface: आईने, lexemes: [{lexeme: ai, surface: आई, base: true}, {lexeme: obl.sg}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: āīne}}, {surface: मुलीला, lexemes: [{lexeme: mulgi, surface: मुली, base: true, n: 3, head: 5, rel: obj}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: mulīlā}}, {surface: पाहिले, lexemes: [{lexeme: pah, base: true, n: 5}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: pāhile}}]
+      reverse: आईने मुलीला पाहिले.
+  translations:
+    en: (Mother|Mom|Mum) saw (the girl|her daughter|the daughter).
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
 - id: s.cv06.55
   node: mr.cv06.brought
   forms:
@@ -1184,6 +1287,216 @@ sentences:
   translations:
     en: This is my cat.
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv06.910
+  node: mr.cv06.was-doing
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी पुस्तक वाचत होतो.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचत, lexemes: [{lexeme: vac, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: vācat}}, {surface: होतो, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: hoto}}]
+      reverse: |-
+        मी पुस्तक वाचत होतो.
+        पुस्तक वाचत होतो.
+  translations:
+    en: I was reading (a|the) book.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.911
+  node: mr.cv06.was-doing
+  forms:
+    mr-Deva/standard:
+      text: ती जेवत होती.
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: जेवत, lexemes: [{lexeme: jev, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: jevat}}, {surface: होती, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: hotī}}]
+      reverse: |-
+        ती जेवत होती.
+        जेवत होती.
+  translations:
+    en: She was (eating|having a meal|having dinner|having lunch).
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.912
+  node: mr.cv06.was-doing
+  forms:
+    mr-Deva/standard:
+      text: राहुल काम करत होता.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: काम, lexemes: [{lexeme: kam-kar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kām}}, {surface: करत, lexemes: [{lexeme: kam-kar, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: karat}}, {surface: होता, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: hotā}}]
+      reverse: राहुल काम करत होता.
+  translations:
+    en: Rahul was working.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.913
+  node: mr.cv06.was-doing
+  forms:
+    mr-Deva/standard:
+      text: पाऊस पडत होता.
+      tokens: [{surface: पाऊस, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}}, {surface: पडत, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: paḍat}}, {surface: होता, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: hotā}}]
+      reverse: पाऊस पडत होता.
+  translations:
+    en: It was raining.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.914
+  node: mr.cv06.was-doing
+  tags:
+  - {persons: {addressee: m, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू काय करत होतास?
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: करत, lexemes: [{lexeme: kar, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: karat}}, {surface: होतास, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 2sg}], readings: {marathi-transcription: hotās}}]
+      reverse: |-
+        तू काय करत होतास?
+        काय करत होतास?
+  translations:
+    en: What were you doing?
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.915
+  node: mr.cv06.was-doing
+  forms:
+    mr-Deva/standard:
+      text: आम्ही चहा पीत होतो.
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: पीत, lexemes: [{lexeme: pi, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: pīt}}, {surface: होतो, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: 1pl}], readings: {marathi-transcription: hoto}}]
+      reverse: |-
+        आम्ही चहा पीत होतो.
+        चहा पीत होतो.
+  translations:
+    en: We were drinking tea.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.916
+  node: mr.cv06.was-doing
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    mr-Deva/standard:
+      text: मी पत्र लिहीत होते.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: पत्र, lexemes: [{lexeme: patra, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: patra}}, {surface: लिहीत, lexemes: [{lexeme: lih, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: lihīt}}, {surface: होते, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: hote}}]
+      reverse: |-
+        मी पत्र लिहीत होते.
+        पत्र लिहीत होते.
+  translations:
+    en: I was writing (a|the) letter.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.917
+  node: mr.cv06.was-doing
+  forms:
+    mr-Deva/standard:
+      text: मुले शाळेत जात होती.
+      tokens: [{surface: मुले, lexemes: [{lexeme: mul, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mule}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जात, lexemes: [{lexeme: ja, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: jāt}}, {surface: होती, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3pl}], readings: {marathi-transcription: hotī}}]
+      reverse: मुले शाळेत जात होती.
+  translations:
+    en: The (children|kids) were going to school.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.918
+  node: mr.cv06.was-doing
+  forms:
+    mr-Deva/standard:
+      text: सीमा गाणे ऐकत होती.
+      tokens: [{surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: गाणे, lexemes: [{lexeme: gane, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāṇe}}, {surface: ऐकत, lexemes: [{lexeme: aik, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: aikat}}, {surface: होती, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: hotī}}]
+      reverse: सीमा गाणे ऐकत होती.
+  translations:
+    en: Seema was listening to (a|the) song.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.919
+  node: mr.cv06.has-done
+  forms:
+    mr-Deva/standard:
+      text: राहुल घरी गेला आहे.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: गेला, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: gelā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: राहुल घरी गेला आहे.
+  translations:
+    en: Rahul has gone home.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.920
+  node: mr.cv06.has-done
+  forms:
+    mr-Deva/standard:
+      text: मी जेवण केले आहे.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: जेवण, lexemes: [{lexeme: jevan-kar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: jevaṇ}}, {surface: केले, lexemes: [{lexeme: jevan-kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: मी जेवण केले आहे.
+  translations:
+    en: "(I have|I've) (eaten|had a meal|had dinner|had lunch|had my meal)."
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.921
+  node: mr.cv06.has-done
+  forms:
+    mr-Deva/standard:
+      text: ती मुंबईला गेली आहे.
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, n: 1, head: 4, rel: nsubj, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: मुंबईला, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: muṁbaīlā}}, {surface: गेली, lexemes: [{lexeme: ja, base: true, n: 4}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: gelī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: |-
+        ती मुंबईला गेली आहे.
+        मुंबईला गेली आहे.
+  translations:
+    en: She has gone to Mumbai.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.922
+  node: mr.cv06.has-done
+  forms:
+    mr-Deva/standard:
+      text: आईने चहा केला आहे.
+      tokens: [{surface: आईने, lexemes: [{lexeme: ai, surface: आई, base: true}, {lexeme: obl.sg}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: āīne}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: केला, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: kelā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: आईने चहा केला आहे.
+  translations:
+    en: (Mother|Mom|Mum) has made (|the |some )tea.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.923
+  node: mr.cv06.has-done
+  forms:
+    mr-Deva/standard:
+      text: मी हा चित्रपट पाहिला आहे.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: चित्रपट, lexemes: [{lexeme: chitrapat, base: true, n: 3, head: 4, rel: obj}, {lexeme: dir.sg}], readings: {marathi-transcription: citrapaṭ}}, {surface: पाहिला, lexemes: [{lexeme: pah, base: true, n: 4}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: pāhilā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: मी हा चित्रपट पाहिला आहे.
+  translations:
+    en: "(I have|I've) (seen|watched) this (film|movie)."
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.924
+  node: mr.cv06.has-done
+  forms:
+    mr-Deva/standard:
+      text: बस आली आहे.
+      tokens: [{surface: बस, lexemes: [{lexeme: bas.bus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bas}}, {surface: आली, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: ālī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: बस आली आहे.
+  translations:
+    en: The bus has (come|arrived).
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.925
+  node: mr.cv06.has-done
+  forms:
+    mr-Deva/standard:
+      text: राहुल घरी गेला होता.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: गेला, lexemes: [{lexeme: ja, base: true, n: 3}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: gelā}}, {surface: होता, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: hotā}}]
+      reverse: राहुल घरी गेला होता.
+  translations:
+    en: Rahul had gone home.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.926
+  node: mr.cv06.has-done
+  forms:
+    mr-Deva/standard:
+      text: मी पत्र लिहिले होते.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: पत्र, lexemes: [{lexeme: patra, base: true, n: 2, head: 3, rel: obj}, {lexeme: dir.sg}], readings: {marathi-transcription: patra}}, {surface: लिहिले, lexemes: [{lexeme: lih, base: true, n: 3}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: lihile}}, {surface: होते, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: hote}}]
+      reverse: मी पत्र लिहिले होते.
+  translations:
+    en: "(I had|I'd) written (a|the) letter."
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.927
+  node: mr.cv06.has-done
+  forms:
+    mr-Deva/standard:
+      text: ती पुण्याला गेली होती.
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, n: 1, head: 4, rel: nsubj, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: पुण्याला, lexemes: [{lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: puṇyālā}}, {surface: गेली, lexemes: [{lexeme: ja, base: true, n: 4}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: gelī}}, {surface: होती, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: hotī}}]
+      reverse: |-
+        ती पुण्याला गेली होती.
+        पुण्याला गेली होती.
+  translations:
+    en: She had gone to Pune.
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
+- id: s.cv06.928
+  node: mr.cv06.has-done
+  forms:
+    mr-Deva/standard:
+      text: आम्ही चित्रपट पाहिला होता.
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: चित्रपट, lexemes: [{lexeme: chitrapat, base: true, n: 2, head: 3, rel: obj}, {lexeme: dir.sg}], readings: {marathi-transcription: citrapaṭ}}, {surface: पाहिला, lexemes: [{lexeme: pah, base: true, n: 3}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: pāhilā}}, {surface: होता, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: hotā}}]
+      reverse: आम्ही चित्रपट पाहिला होता.
+  translations:
+    en: We had (seen|watched) the (film|movie).
+  provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
 - id: s.cv06.100
   node: mr.cv06.said
   gate: true

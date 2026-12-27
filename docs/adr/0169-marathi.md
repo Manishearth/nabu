@@ -107,4 +107,5 @@ spellings are Claude's knowledge of the standard language, checked against the g
    what an animate object takes in every tense and mood, an inanimate one taking nothing (Dhongade & Wali 2009 §5.3, p.
    191, and note 7, p. 193, on where it is required; Deshpande & Salpekar 1991 p. 46), so every verb taught needs it.
    Neither book ranks the two for a learner; the order is Claude's reading. Then the compound tenses. [#603](https://github.com/iwsfutcmd/nabu/issues/603).
+   Built 2026-12-27 in that order, in u08 and cv06: -ला on a person beside a bare thing, the past progressive, the perfects.
 4. A voice: answered (the owner, 2026-12-03): OmniVoice's designed voices, above.
