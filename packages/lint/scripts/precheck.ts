@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
+import { CI_ICU_MAJOR, icuMajorOf } from "../src/bundle-icu.ts";
 import { checksFor, type Check, type PrecheckCourse } from "../src/precheck.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -78,22 +79,11 @@ const courseCases = (ids: readonly string[]): readonly string[] => {
   });
 };
 
-/**
- * CI builds bundles on ubuntu-24.04, whose libicu-dev is ICU 74 (.github/actions/bundles). PyICU's RBNF output enters
- * fa's number drills, so a bundle built against another ICU (Homebrew's on macOS) has another digest, and core's
- * goldens, which pin fa's, can only fail there (#522). Off ICU 74 precheck leaves those pins to CI and says so.
- */
-const CI_ICU_MAJOR = "74";
+/** Whether bundles built here have CI's digests (src/bundle-icu.ts); where not, precheck leaves the pins to CI and says so. */
 let icuMajor: string | undefined;
 const sameIcuAsCi = (): boolean => {
   const asked = icuMajor !== undefined;
-  icuMajor ??= (() => {
-    try {
-      return execFileSync("uv", ["run", "--frozen", "python", "-c", "import icu; print(icu.ICU_VERSION.split('.')[0])"], { cwd: join(ROOT, "pipeline"), encoding: "utf8" }).trim();
-    } catch {
-      return "none";
-    }
-  })();
+  icuMajor ??= icuMajorOf(ROOT);
   const same = icuMajor === CI_ICU_MAJOR;
   if (!same && !asked) console.log(`precheck: skip  bundle digest pins (core goldens): ICU ${icuMajor} here, CI builds with ICU ${CI_ICU_MAJOR} (#522); CI checks them`);
   return same;
