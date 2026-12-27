@@ -87,7 +87,7 @@ leaves open which demonstrative to use. The set takes each one the English fits:
 - A demonstrative that stands for a person (mr तो) stays where the sentence may speak of the same one elsewhere: twice in it, or
   after a noun or a name. जर हा आजारी असेल तर तो घरी असेल is "if this one is ill, that one will be at home", another meaning.
 - Two the sentence sets apart stay: "here or there" never becomes "there or there".
-- **1,028 answers in 809 accept sets** came of it: mr 354, lzh 321, uz 246, sk 71, es 23, grc 13; jv's sets took both already. A
+- **1,015 answers in 809 accept sets** came of it: mr 354, lzh 321, uz 234, sk 71, es 22, grc 13; jv's sets took both already. A
   model read them against their prompts; they are REVIEW like the courses' other drafts.
 - Not covered: chg شو and بو, which are tagged as different parts of speech
   ([katantra#28](https://github.com/iwsfutcmd/katantra/issues/28)).

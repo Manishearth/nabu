@@ -342,14 +342,12 @@ sentences:
       reverse: |-
         Bu [mening] buvim
         Shu [mening] buvim
-        Shu buvim
     uz-Cyrl/standard:
       text: Бу менинг бувим.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: менинг, lexemes: [{lexeme: men, surface: мен, base: true}, {lexeme: gen, surface: инг}]}, {surface: бувим, lexemes: [{lexeme: buvi, surface: буви, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}]
       reverse: |-
         Бу [менинг] бувим
         Шу [менинг] бувим
-        Шу бувим
   translations:
     en: This is my (grandmother|grandma|granny).
 - id: s.numbers.22
@@ -894,10 +892,10 @@ stories:
       forms:
         uz-Latn/standard:
           text: Buvi, Azizning oilasi katta!
-          tokens: [{surface: Buvi, lexemes: [{lexeme: buvi, base: true}, {lexeme: nom}]}, {surface: Azizning, lexemes: [{lexeme: aziz, surface: Aziz, base: true}, {lexeme: gen, surface: ning}]}, {surface: oilasi, lexemes: [{lexeme: oila, surface: oila, base: true}, {lexeme: poss-3, surface: si}, {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+          tokens: [{surface: Buvi, lexemes: [{lexeme: buvi, base: true}, {lexeme: nom}]}, {surface: Azizning, lexemes: [{lexeme: aziz, surface: Aziz, base: true}, {lexeme: gen, surface: ning}]}, {surface: oilasi, lexemes: [{lexeme: oila, surface: oila, base: true, n: 4, head: 6, rel: nsubj}, {lexeme: poss-3, surface: si}, {lexeme: nom}]}, {surface: katta, lexeme: katta, n: 6}]
         uz-Cyrl/standard:
           text: Буви, Азизнинг оиласи катта!
-          tokens: [{surface: Буви, lexemes: [{lexeme: buvi, base: true}, {lexeme: nom}]}, {surface: Азизнинг, lexemes: [{lexeme: aziz, surface: Азиз, base: true}, {lexeme: gen, surface: нинг}]}, {surface: оиласи, lexemes: [{lexeme: oila, surface: оила, base: true}, {lexeme: poss-3, surface: си}, {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+          tokens: [{surface: Буви, lexemes: [{lexeme: buvi, base: true}, {lexeme: nom}]}, {surface: Азизнинг, lexemes: [{lexeme: aziz, surface: Азиз, base: true}, {lexeme: gen, surface: нинг}]}, {surface: оиласи, lexemes: [{lexeme: oila, surface: оила, base: true, n: 4, head: 6, rel: nsubj}, {lexeme: poss-3, surface: си}, {lexeme: nom}]}, {surface: катта, lexeme: katta, n: 6}]
       translations:
         en: Grandma, Aziz's family is big!
   - line:

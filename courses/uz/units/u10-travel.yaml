@@ -401,13 +401,13 @@ sentences:
   forms:
     uz-Latn/standard:
       text: Poyezd soat nechada ketadi?
-      tokens: [{surface: Poyezd, lexemes: [{lexeme: poyezd, base: true}, {lexeme: nom}]}, {surface: soat, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: nechada, lexemes: [{lexeme: necha, surface: necha, base: true}, {lexeme: loc, surface: da}]}, {surface: ketadi, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      tokens: [{surface: Poyezd, lexemes: [{lexeme: poyezd, base: true, n: 1, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: soat, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: nechada, lexemes: [{lexeme: necha, surface: necha, base: true}, {lexeme: loc, surface: da}]}, {surface: ketadi, lexemes: [{lexeme: ketmoq, surface: ket, base: true, n: 5}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
       reverse: |-
         Poyezd soat nechada ketadi
         Poyezd soat nechada joʻnaydi
     uz-Cyrl/standard:
       text: Поезд соат нечада кетади?
-      tokens: [{surface: Поезд, lexemes: [{lexeme: poyezd, base: true}, {lexeme: nom}]}, {surface: соат, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: нечада, lexemes: [{lexeme: necha, surface: неча, base: true}, {lexeme: loc, surface: да}]}, {surface: кетади, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      tokens: [{surface: Поезд, lexemes: [{lexeme: poyezd, base: true, n: 1, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: соат, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: нечада, lexemes: [{lexeme: necha, surface: неча, base: true}, {lexeme: loc, surface: да}]}, {surface: кетади, lexemes: [{lexeme: ketmoq, surface: кет, base: true, n: 5}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
       reverse: |-
         Поезд соат нечада кетади
         Поезд соат нечада жўнайди

@@ -275,7 +275,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ja som Lucka.
-      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: (Ja som|Som) Lucka
   translations:
     en: (I'm|I am) Lucka.
@@ -338,7 +338,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ona je Tereza.
-      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: |-
         Ona je Tereza
         Je Tereza
@@ -349,7 +349,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On je Dominik.
-      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: |-
         On je Dominik
         Je Dominik
@@ -406,7 +406,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vy ste pán Baláž?
-      tokens: [{surface: Vy, lexemes: [{lexeme: vy, base: true, feats: {Polite: Form}}, {lexeme: nom}]}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: pán, lexemes: [{lexeme: pán, base: true}, {lexeme: nom.sg}]}, {surface: Baláž, lexemes: [{lexeme: baláž, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Vy, lexemes: [{lexeme: vy, base: true, feats: {Polite: Form}}, {lexeme: nom}]}, {surface: ste, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: pán, lexemes: [{lexeme: pán, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}, {surface: Baláž, lexemes: [{lexeme: baláž, base: true, n: 4, head: 3, rel: flat}, {lexeme: nom.sg}]}]
       reverse: (Vy ste|Ste) pán Baláž
   translations:
     en: Are you Mr Baláž?

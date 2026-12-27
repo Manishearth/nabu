@@ -294,6 +294,10 @@ What a native speaker should still check:
     tagged "to several people", say *Sizlar … -sizlar* (Yaxshimisizlar?, Tushundingizlarmi?). Their
     accept sets take *siz* or *sizlar* forms and drop *sen*. Is the doubled plural (*Sizlar … borasizlar*)
     natural, or should *Siz … borasizlar* be the shown form?
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs and adjectives; ADR 0186): a composed line whose
+  noun is of no class its verb or adjective expects ships with a note that it is silly
+  (*Soʻm iching!*, *Singil qimmat emas*). Check that none so marked is ordinary (`"absurd": true` in the
+  bundle), and that no class is missing from a slot.
 
 ## apc (Lebanese Arabic)
 
@@ -1101,3 +1105,7 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
     tagged with. Check first the actives of the verbs the lessons write only in the passive (Budi methik kembang, Sari
     njaluk teh, Ibu nggoreng gedhang), the numbers standing after their noun (Anaké Bu Wulan telu: Mrs Wulan has
     three children) and the questions with an object last (Kowé nggoreng apa?).
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs and adjectives; ADR 0186): a composed line whose
+  noun is of no class its verb or adjective expects ships with a note that it is silly
+  (*Srengéngé nyapu kamar*, *Kabaré ombénen!*). Check that none so marked is ordinary (`"absurd": true` in the
+  bundle), and that no class is missing from a slot.

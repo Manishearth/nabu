@@ -11,7 +11,7 @@
  */
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { atomInventory, compileLanguage, findHeads, frameRoles, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, registersOf, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
+import { atomInventory, compileLanguage, findHeads, frameRoles, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, registersOf, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type PhraseWord, type Said, type WrittenLexeme } from "@nabu/core/lexicon";
 import type { LanguageDeclaration, Lexicon, UdFeatures } from "@nabu/schema";
 import { parse } from "yaml";
 import { checked, LANGUAGES } from "./load.ts";
@@ -100,6 +100,9 @@ const lexemeArg = (args: Args): string => {
   return id;
 };
 
+/** What a sentence was asked by: its language and text. */
+const isSaid = (x: unknown): x is Said => typeof x === "object" && x !== null && "lang" in x && typeof x.lang === "string" && "text" in x && typeof x.text === "string";
+
 /** A phrase's words as realise-phrase and find-heads take them: [{ n, lexemes: [{ lexeme, feats?, base? }], head?, rel? }]. */
 const phraseWords = (a: Args): PhraseWord[] => {
   const given = a["words"];
@@ -174,10 +177,12 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
     if (tries !== undefined && typeof tries !== "number") throw new Error('"tries" must be a number');
     return putsAt(languageOf(a), phraseWords(a), a["n"], lexemes, options(a), tries);
   },
-  /** Every other way the phrase may be said by its hosts' `drop` and `unmarked` (and a lexeme of the same grammar and meaning; with `open: true`, each value of one a word leaves open that its host marks: a composed sentence's), each as the merge makes it (`words` with their relations). */
+  /** Every other way the phrase may be said by its hosts' `drop` and `unmarked` (and a lexeme of the same grammar and meaning; with `open: true`, each value of one a word leaves open that its host marks: a composed sentence's; with `said`, the prompt it was asked by, each demonstrative of another distance that fits it), each as the merge makes it (`words` with their relations). */
   "phrase-variants": (a) => {
     if (a["open"] !== undefined && typeof a["open"] !== "boolean") throw new Error('"open" must be true or false');
-    return phraseVariants(languageOf(a), phraseWords(a), { ...options(a), ...(a["open"] === true && { open: true }) });
+    const said = a["said"];
+    if (said !== undefined && !isSaid(said)) throw new Error('"said" must be {lang, text}');
+    return phraseVariants(languageOf(a), phraseWords(a), { ...options(a), ...(a["open"] === true && { open: true }), ...(said !== undefined && { said }) });
   },
   /** The lexicon as the language reads it (ADR 0170): every lexeme in its order, a composite's derived fields filled in where its entry stores none, and each composite with what its parts give and the checks' findings. */
   composites: (a) => {

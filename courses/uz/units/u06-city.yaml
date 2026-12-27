@@ -1072,10 +1072,10 @@ stories:
       forms:
         uz-Latn/standard:
           text: Bozormi? U yer uzoq emas.
-          tokens: [{surface: Bozormi, lexemes: [{lexeme: bozor, surface: Bozor, base: true}, {lexeme: nom}, {lexeme: q, surface: mi}]}, {surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: yer, lexemes: [{lexeme: yer, base: true}, {lexeme: nom}]}, {surface: uzoq, lexeme: uzoq}, {surface: emas, lexeme: emas}]
+          tokens: [{surface: Bozormi, lexemes: [{lexeme: bozor, surface: Bozor, base: true}, {lexeme: nom}, {lexeme: q, surface: mi}]}, {surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: yer, lexemes: [{lexeme: yer, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: uzoq, lexeme: uzoq, n: 5}, {surface: emas, lexeme: emas}]
         uz-Cyrl/standard:
           text: Бозорми? У ер узоқ эмас.
-          tokens: [{surface: Бозорми, lexemes: [{lexeme: bozor, surface: Бозор, base: true}, {lexeme: nom}, {lexeme: q, surface: ми}]}, {surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: ер, lexemes: [{lexeme: yer, base: true}, {lexeme: nom}]}, {surface: узоқ, lexeme: uzoq}, {surface: эмас, lexeme: emas}]
+          tokens: [{surface: Бозорми, lexemes: [{lexeme: bozor, surface: Бозор, base: true}, {lexeme: nom}, {lexeme: q, surface: ми}]}, {surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: ер, lexemes: [{lexeme: yer, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: узоқ, lexeme: uzoq, n: 5}, {surface: эмас, lexeme: emas}]
       translations:
         en: The bazaar? It's not far.
   - line:

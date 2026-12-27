@@ -1830,6 +1830,49 @@ type ConditionNamesAdditionalProperty1 = Annotated[
 ]
 
 
+class Moves(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    rel: UdRelation
+    at: Literal["before", "after"] | None = None
+
+
+class Alternation(BaseModel):
+    """
+    One rule of a language's `alternations`: where the head's lexemes bring every value of `has` and one of them is in `with`, the slots of its frame named in `drops` are gone and those in `moves` stand by another relation, in another place.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    has: Annotated[
+        UdFeatures | None,
+        Field(description="Values the lexemes merged onto the head bring (Voice Pass)."),
+    ] = None
+    with_: Annotated[
+        list[LexemeId] | None,
+        Field(
+            alias="with",
+            description="Lexemes merged onto the head, any one of them (jv -aké, -i: who it is done for is the object).",
+            min_length=1,
+        ),
+    ] = None
+    drops: Annotated[
+        list[UdRelation] | None,
+        Field(description="Slots the head no longer has, by relation.", min_length=1),
+    ] = None
+    moves: Annotated[
+        dict[UdRelation, Moves] | None,
+        Field(
+            description="Slots that stand by another relation (`rel`) and in another place (`at`; absent, either), keeping what they expect.",
+            min_length=1,
+        ),
+    ] = None
+
+
 class RoleRule(BaseModel):
     """
     One rule of a language's `roles` (ADR 0190): a slot by `rel` that meets every condition plays `role`.
@@ -3213,6 +3256,18 @@ class FrameSlot(BaseModel):
         ThetaRole | None,
         Field(
             description="The role the word in it plays, where it is not the one the language's `roles` give it (ADR 0190); an override, REVIEW. One equal to what they give is the lint `frame.role-redundant`."
+        ),
+    ] = None
+    alone: Annotated[
+        Literal[True] | None,
+        Field(
+            description="The slot is evidence enough that a word fitting it is its head's, though the word's own part of speech states a host by that relation and the head marks nothing for it (uz Olma qimmat: a third person predicate shows no person). Unstated, such a word is attached only by what its head marks."
+        ),
+    ] = None
+    beside: Annotated[
+        UdFeatures | None,
+        Field(
+            description="Values as written with which it stands next to its head, no other noun, name or pronoun between them (uz an object with no ending: otam choy ichadi, where otam is no object)."
         ),
     ] = None
     required: Annotated[
@@ -9573,6 +9628,13 @@ class LanguageDeclaration(BaseModel):
         dict[Slug, SemanticClasses] | None,
         Field(
             description="The semantic classes its lexemes' `semantic` and its heads' frames' `expects` name (ADR 0186): person, animal, food, drink, place, time, weather..., each with what it holds. Data, never code; REVIEW.",
+            min_length=1,
+        ),
+    ] = None
+    alternations: Annotated[
+        list[Alternation] | None,
+        Field(
+            description="How a head's frame (ADR 0186) changes with what is merged onto it (engine `frameAs`): every rule the head's word meets, in order. jv's passive: what the active takes as its object stands before it, its subject (rotiné dipangan ibu). REVIEW.",
             min_length=1,
         ),
     ] = None

@@ -177,13 +177,13 @@ sentences:
   forms:
     uz-Latn/standard:
       text: Uzum qimmat, olma arzon.
-      tokens: [{surface: Uzum, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}]}, {surface: qimmat, lexeme: qimmat}, {surface: olma, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: arzon,
-          lexeme: arzon}]
+      tokens: [{surface: Uzum, lexemes: [{lexeme: uzum, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: qimmat, lexeme: qimmat, n: 2}, {surface: olma, lexemes: [{lexeme: olma, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom}]}, {surface: arzon,
+          lexeme: arzon, n: 4}]
       reverse: Uzum qimmat olma arzon
     uz-Cyrl/standard:
       text: Узум қиммат, олма арзон.
-      tokens: [{surface: Узум, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}]}, {surface: қиммат, lexeme: qimmat}, {surface: олма, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: арзон,
-          lexeme: arzon}]
+      tokens: [{surface: Узум, lexemes: [{lexeme: uzum, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: қиммат, lexeme: qimmat, n: 2}, {surface: олма, lexemes: [{lexeme: olma, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom}]}, {surface: арзон,
+          lexeme: arzon, n: 4}]
       reverse: Узум қиммат олма арзон
   translations:
     en: The grapes are expensive, the apples are cheap.
