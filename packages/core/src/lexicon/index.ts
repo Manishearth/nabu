@@ -9,4 +9,5 @@ export { clausesOf, findHeads, frameFindings, phraseVariants, putsAt, realisePhr
 export { glossLabel, type Labelled, type UnlabelledValue } from "katantra";
 export { segmentSpelling } from "katantra";
 export { compileRewrite, compileSchemeRewrite, type Rewrite, type Rewriter, type RewriteTo } from "katantra";
+export { compileWriting, leaning, type BesideWord, type BesideWritten, type SentenceWord, type Writer, type WrittenSentence } from "katantra";
 export { frameRoles, type RoleRule, type SlotRole, type ThetaRole } from "katantra";

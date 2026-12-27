@@ -31,7 +31,7 @@ const compile = (key: string, declared: LanguageDeclaration, lexicon: Lexicon): 
 };
 
 /** The language a request names (`lang`) or gives (`language` and `lexicon`). */
-const languageOf = (args: Args): CompiledLanguage => {
+export const languageOf = (args: Args): CompiledLanguage => {
   const declared = args["language"];
   const lexicon = args["lexicon"];
   const code = args["lang"];

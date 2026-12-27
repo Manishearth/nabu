@@ -3152,7 +3152,7 @@ export interface MergeOn {
    */
   readonly lacks?: readonly string[];
   /**
-   * true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural.
+   * true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub), or whose pattern has a stem for such values (apc dafter, dafeter), or that is itself cited with them (apc wlad, children); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural.
    */
   readonly stored?: boolean;
   /**
@@ -7824,12 +7824,18 @@ export interface Spell1 {
   readonly rules: readonly SpellRule[];
 }
 /**
- * How the orthography writes a sentence from its words, for a tool that writes new sentences from lexemes (`nabu gates build`): what each punctuation mark of a spec is written as, and what stands between two words beside the word mark or space. Words are joined by the app's own mark between words, if it has one (Nabu's `wordMark`), else a space; a written mark is followed by a space. Read only by the pipeline: a bundle carries none of it. REVIEW.
+ * How the orthography writes a sentence from its words, for a tool that writes new sentences from lexemes (the engine's `write-beside` and `write-sentence`): what each punctuation mark is written as, what stands between two words beside the word mark or space, and which of its spellings a word takes there. Words are joined by the app's own mark between words, if it has one (Nabu's `wordMark`), else a space; a written mark is followed by a space. Its patterns are spec/rules.md's over spelling, found anywhere in the word, both decomposed (NFD): a mark stands apart from its letter. REVIEW.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Writing".
  */
 export interface Writing {
+  /**
+   * Named sets of its patterns ({name}), each a UnicodeSet.
+   */
+  readonly sets?: {
+    readonly [k: string]: UnicodeSetPattern;
+  };
   /**
    * Whether a sentence's first word (and each after `. ? !`) is written with a capital where the profile states a case locale: false for an orthography that writes its sentences in lower case (sitelen Lasina). Absent: true.
    */
@@ -7899,13 +7905,13 @@ export interface PunctuationWriting {
  */
 export interface WordJoin {
   /**
-   * A regular expression the word before must match (searched: anchor it with $).
+   * A pattern found in the word before (tie it with $).
    */
   readonly before: string;
   /**
-   * A regular expression the next word must match (searched: anchor it with ^).
+   * A pattern found in the next word (tie it with ^). Absent: any word.
    */
-  readonly after: string;
+  readonly after?: string;
   /**
    * What is written at the end of the word before.
    */
@@ -7939,9 +7945,13 @@ export interface BesideWriting {
    */
   readonly optional?: true;
   /**
-   * A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).
+   * A pattern found in the word's own spelling.
    */
   readonly matches?: string;
+  /**
+   * A pattern not found in it (every word but τίς, τί).
+   */
+  readonly except?: string;
   /**
    * The word's token carries this `context` (a course token's, or a gate spec word's `~context`): a sense that changes how the word is written beside its neighbours (grc's existential ἔστι, there is: CGCG 24.34 n. 1, 26.10; the owner, 2026-12-20, #339).
    */
@@ -7965,9 +7975,13 @@ export interface BesideWord {
    */
   readonly enclitic?: boolean;
   /**
-   * A regular expression that word's spelling (its own, before the sentence chooses its variations) matches: searched, both decomposed (NFD).
+   * A pattern found in that word's spelling: its own, before the sentence chooses its variations, and of a word written as several, the one that stands beside.
    */
   readonly matches?: string;
+  /**
+   * A pattern not found in it (es y before i, but not before the diphthong of hielo).
+   */
+  readonly except?: string;
 }
 /**
  * How one orthography writes a language: how it spells a lexical form (`spell`), what its letters say and what it does not write (`sound`, `correspondences`, `stress`), how words stand beside each other (`writing`), which texts are the same (`folds`), and which spellings differ and are still the same word (`variants`, `marks`, `joins`) or are not (`contrasts`). Whether a learner's variant is right, noted or wrong is no fact of the orthography: whoever uses these says so.

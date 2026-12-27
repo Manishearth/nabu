@@ -3859,7 +3859,15 @@ class BesideWord(BaseModel):
     matches: Annotated[
         str | None,
         Field(
-            description="A regular expression that word's spelling (its own, before the sentence chooses its variations) matches: searched, both decomposed (NFD).",
+            description="A pattern found in that word's spelling: its own, before the sentence chooses its variations, and of a word written as several, the one that stands beside.",
+            min_length=1,
+        ),
+    ] = None
+    except_: Annotated[
+        str | None,
+        Field(
+            alias="except",
+            description="A pattern not found in it (es y before i, but not before the diphthong of hielo).",
             min_length=1,
         ),
     ] = None
@@ -3905,19 +3913,15 @@ class WordJoin(BaseModel):
         frozen=True,
     )
     before: Annotated[
-        str,
-        Field(
-            description="A regular expression the word before must match (searched: anchor it with $).",
-            min_length=1,
-        ),
+        str, Field(description="A pattern found in the word before (tie it with $).", min_length=1)
     ]
     after: Annotated[
-        str,
+        str | None,
         Field(
-            description="A regular expression the next word must match (searched: anchor it with ^).",
+            description="A pattern found in the next word (tie it with ^). Absent: any word.",
             min_length=1,
         ),
-    ]
+    ] = None
     insert: Annotated[
         str, Field(description="What is written at the end of the word before.", min_length=1)
     ]
@@ -7559,9 +7563,13 @@ class BesideWriting(BaseModel):
         ),
     ] = None
     matches: Annotated[
+        str | None, Field(description="A pattern found in the word's own spelling.", min_length=1)
+    ] = None
+    except_: Annotated[
         str | None,
         Field(
-            description="A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).",
+            alias="except",
+            description="A pattern not found in it (every word but τίς, τί).",
             min_length=1,
         ),
     ] = None
@@ -8092,7 +8100,7 @@ class MergeOn(BaseModel):
     stored: Annotated[
         bool | None,
         Field(
-            description="true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural."
+            description="true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub), or whose pattern has a stem for such values (apc dafter, dafeter), or that is itself cited with them (apc wlad, children); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural."
         ),
     ] = None
     complete: Annotated[
@@ -8664,13 +8672,17 @@ class SpeechSetup(BaseModel):
 
 class Writing(BaseModel):
     """
-    How the orthography writes a sentence from its words, for a tool that writes new sentences from lexemes (`nabu gates build`): what each punctuation mark of a spec is written as, and what stands between two words beside the word mark or space. Words are joined by the app's own mark between words, if it has one (Nabu's `wordMark`), else a space; a written mark is followed by a space. Read only by the pipeline: a bundle carries none of it. REVIEW.
+    How the orthography writes a sentence from its words, for a tool that writes new sentences from lexemes (the engine's `write-beside` and `write-sentence`): what each punctuation mark is written as, what stands between two words beside the word mark or space, and which of its spellings a word takes there. Words are joined by the app's own mark between words, if it has one (Nabu's `wordMark`), else a space; a written mark is followed by a space. Its patterns are spec/rules.md's over spelling, found anywhere in the word, both decomposed (NFD): a mark stands apart from its letter. REVIEW.
     """
 
     model_config = ConfigDict(
         extra="forbid",
         frozen=True,
     )
+    sets: Annotated[
+        dict[str, UnicodeSetPattern] | None,
+        Field(description="Named sets of its patterns ({name}), each a UnicodeSet.", min_length=1),
+    ] = None
     capitalise: Annotated[
         bool | None,
         Field(
