@@ -40,10 +40,7 @@ const MORE_LEARNERS: readonly { readonly seed: number; readonly spread: number }
  * Runs known to miss the ±5pp, each with its issue and the least success its four learners may show, so that it
  * gets no worse unnoticed. An entry goes when its issue is settled; none is added to let a change through.
  */
-const UNMET: Readonly<Record<string, { readonly floor: number; readonly why: string }>> = {
-  // 79.0% over the four learners before #640 and 79.3% with it; the one learner of seed 46 had 81.7%, by luck.
-  "yue closed-first": { floor: 0.77, why: "the track is too hard (#641)" },
-};
+const UNMET: Readonly<Record<string, { readonly floor: number; readonly why: string }>> = {};
 
 /** A learner's month on the path, with its log. */
 const month = (course: string, orthography: string | undefined, seed: number, ability: number, spread: number, track?: string): { readonly r: ReturnType<typeof simulate>; readonly log: LearnerEvent[] } => {

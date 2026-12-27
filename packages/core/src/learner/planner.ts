@@ -26,7 +26,6 @@ import { seededRng } from "../lesson/rng.ts";
 import { scriptCandidates, scriptNodes } from "../lesson/script.ts";
 import { readingTradition, traditionKey } from "../lesson/traditions.ts";
 import { LEXEME_LISTENING, LEXEME_TEMPLATES, SENTENCE_TEMPLATES, skillOf, TEMPLATES, type MakeContext } from "../lesson/templates.ts";
-import { typedByProfile } from "../match/pronounce.ts";
 import { askedParts, creditedParts, facetOf, readingOf } from "./credit.ts";
 import { PERFORMANCE_MODEL, predict } from "./performance.ts";
 import { runTest } from "../lesson/adaptive.ts";
@@ -453,10 +452,9 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     // A word is built from its parts once each form asked was recognized right: read first, then
     // written, as a reading is typed after it was chosen (ADR 0131).
     if (ex.template === "parts-whole" && !(askedParts(ex) ?? []).every((part) => state.shown[key(part, readingSkill(part))] !== undefined)) return false;
-    // A reading typed as text (Schluessel, ADR 0131), or in one of several traditions (ADR 0138), is
-    // asked only once the word was read right by choice: its reading shown, as the fold witnesses it.
-    const typedAfterChoice = ex.template === "transcribe" && (typedByProfile(ex.scheme) || ex.tradition !== undefined);
-    if (typedAfterChoice && !wordOf(ex).every((part) => state.shown[cardKey(part, "read-script", orthography, readingOf(ex))] !== undefined)) return false;
+    // A reading is typed (ADR 0131; Jyutping too, #641) only once the word was read right by choice: its
+    // reading shown, as the fold witnesses it.
+    if (ex.template === "transcribe" && !wordOf(ex).every((part) => state.shown[cardKey(part, "read-script", orthography, readingOf(ex))] !== undefined)) return false;
     // So are marks put on a word's letters (ADR 0137): once a choice card has shown them.
     if (ex.template === "vocalize-build" && !wordOf(ex).every((part) => state.shown[key(part, "read-script")] !== undefined)) return false;
     return true;
