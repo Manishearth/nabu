@@ -612,20 +612,6 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.50
-  node: sk.u16.zamena
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Vidím môjho kamaráta.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg}]},
-        {surface: kamaráta, lexemes: [{lexeme: kamarát, surface: kamarát, base: true}, {lexeme: acc.sg, surface: a}]}]
-      reverse: Vidím môjho kamaráta
-  translations:
-    en: I (see|can see) my friend.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
 - id: s.u16.51
   node: sk.u16.zamena
   gate: true
@@ -971,6 +957,23 @@ sentences:
       reverse: Lucka má list od vás
   translations:
     en: Lucka has a letter from you.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u16.75
+  node: sk.u16.zamena
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Vidíš môjho kamaráta?
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg}]},
+        {surface: kamaráta, lexemes: [{lexeme: kamarát, surface: kamarát, base: true}, {lexeme: acc.sg, surface: a}]}]
+      reverse: Vidíš môjho kamaráta
+  translations:
+    en: (Do|Can) you see my friend?
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

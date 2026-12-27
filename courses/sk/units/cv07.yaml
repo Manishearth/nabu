@@ -1258,20 +1258,6 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.99
-  node: sk.cv07.bus
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Vidím moju ulicu.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: moju, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: ulicu,
-          lexemes: [{lexeme: ulica, surface: ulic, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Vidím moju ulicu
-  translations:
-    en: I (see|can see) my street.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
 - id: s.cv07.100
   node: sk.cv07.bus
   gate: true
@@ -1922,6 +1908,23 @@ sentences:
       reverse: Babka hovorí o televíziách
   translations:
     en: (Grandma|Granny) (is talking|talks) about (the )?(TV stations|TV channels|televisions).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.149
+  node: sk.cv07.bus
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Vidíš moju ulicu?
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: moju, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: ulicu,
+          lexemes: [{lexeme: ulica, surface: ulic, base: true}, {lexeme: acc.sg, surface: u}]}]
+      reverse: Vidíš moju ulicu
+  translations:
+    en: (Do|Can) you see my street?
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

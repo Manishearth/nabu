@@ -558,20 +558,6 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.48
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Vidím moje domy.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: moje, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: masc}, {lexeme: inan},
-            {lexeme: acc.pl, surface: e}]}, {surface: domy, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: acc.pl, surface: y}]}]
-      reverse: Vidím moje domy
-  translations:
-    en: I (see|can see) my houses.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
 - id: s.u12.49
   node: sk.u12.pomoct
   gate: true
@@ -871,6 +857,23 @@ sentences:
       reverse: Telefonujem mame
   translations:
     en: I('m| am) (phoning|calling|ringing) (Mum|Mom|my mum|my mom).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u12.70
+  node: sk.u12.pomoct
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Vidíš moje domy?
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: moje, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: masc}, {lexeme: inan},
+            {lexeme: acc.pl, surface: e}]}, {surface: domy, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: acc.pl, surface: y}]}]
+      reverse: Vidíš moje domy
+  translations:
+    en: (Do|Can) you see my houses?
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

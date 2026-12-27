@@ -1493,6 +1493,20 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
+- id: s.cv01.104
+  node: sk.cv01.study
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka vidí môjho brata.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
+        {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka vidí môjho brata
+  translations:
+    en: Lucka (sees|can see) my brother.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
 stories:
 - id: sk.story.cv01
   node: sk.cv01.story
