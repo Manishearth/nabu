@@ -120,7 +120,8 @@ export const checksFor = (
     // A pipeline module's own test file (nabu/compiler/stamp.py → tests/test_stamp.py), and any changed test.
     const module = /^pipeline\/src\/nabu\/(?:.+\/)?([a-z_0-9]+)\.py$/u.exec(file)?.[1];
     if (module !== undefined && pipelineTests.includes(`tests/test_${module}.py`)) pytest.add(`tests/test_${module}.py`);
-    if (/^pipeline\/tests\/test_[a-z_0-9]+\.py$/u.test(file)) pytest.add(file.slice("pipeline/".length));
+    // A deleted test file is a changed path too, and is not run.
+    if (pipelineTests.includes(file.slice("pipeline/".length)) && /^pipeline\/tests\/test_[a-z_0-9]+\.py$/u.test(file)) pytest.add(file.slice("pipeline/".length));
     if (/^(?:packages|apps)\/[^/]+\/test\/.+\.test\.tsx?$/u.test(file)) vitest.add(file);
   }
 
