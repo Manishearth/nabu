@@ -18,63 +18,27 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
+from typing import Any
 
-# The UCSUR's sitelen pona block, in its order: the 120 words of pu (U+F1900..U+F1977), then the
-# 17 nimi ku suli of ku (U+F1978..U+F1988). The code points are the UCSUR's; Linku (CC BY-SA 4.0)
-# lists the same for every word.
-_PU = """
-a akesi ala alasa ale anpa ante anu awen e en esun ijo ike ilo insa jaki jan jelo jo kala kalama
-kama kasi ken kepeken kili kiwen ko kon kule kulupu kute la lape laso lawa len lete li lili
-linja lipu loje lon luka lukin lupa ma mama mani meli mi mije moku moli monsi mu mun musi mute
-nanpa nasa nasin nena ni nimi noka o olin ona open pakala pali palisa pan pana pi pilin pimeja
-pini pipi poka poki pona pu sama seli selo seme sewi sijelo sike sin sina sinpin sitelen sona
-soweli suli suno supa suwi tan taso tawa telo tenpo toki tomo tu unpa uta utala walo wan waso
-wawa weka wile
-"""
-PU = tuple(_PU.split())
-_KU_SULI = """
-namako kin oko kipisi leko monsuta tonsi jasima kijetesantakalu soko meso epiku kokosila lanpan
-n misikeke ku
-"""
-KU_SULI = tuple(_KU_SULI.split())
+from nabu.profiles import orthography
 
-WORDS: dict[str, str] = {w: chr(0xF1900 + i) for i, w in enumerate(PU + KU_SULI)}
-# ali is another spelling of ale, written with its logograph.
-WORDS["ali"] = WORDS["ale"]
+# What Katantra says of the orthography: each word's logograph, how a name is enclosed, the glyphs
+# that are ways of drawing another, and the controls that only say how glyphs are drawn.
+_FOLDS: dict[str, dict[str, Any]] = {
+    f["id"]: f for f in orthography("tok-Qaap/sitelen-pona")["folds"]
+}
+_LOGOGRAPHS: dict[str, Any] = _FOLDS["words"]["logographs"]
+WORDS: dict[str, str] = _LOGOGRAPHS["words"]
+# A logograph's word: the first listed (ale's is ali's too).
+WORD_OF: dict[str, str] = {g: w for w, g in reversed(WORDS.items())}
 
-CARTOUCHE_OPEN = "\U000f1990"
-CARTOUCHE_CLOSE = "\U000f1991"
-STACKING_JOINER = "\U000f1995"
-SCALING_JOINER = "\U000f1996"
-# Presentation controls a typed answer may carry and grading drops: the combined glyph joiners
-# (and ZWJ, which fonts read the same way), the long glyph and long pi controls, the legacy
-# cartouche extension.
-PRESENTATION = (
-    "\u200d",
-    "\U000f1992",
-    "\U000f1993",
-    "\U000f1994",
-    STACKING_JOINER,
-    SCALING_JOINER,
-    "\U000f1997",
-    "\U000f1998",
-    "\U000f1999",
-    "\U000f199a",
-    "\U000f199b",
-)
-MIDDLE_DOT = "\U000f199c"
-COLON = "\U000f199d"
+CARTOUCHE_OPEN: str = _LOGOGRAPHS["cartouche"]["open"]
+CARTOUCHE_CLOSE: str = _LOGOGRAPHS["cartouche"]["close"]
+_PRESENTATION = frozenset(_FOLDS["controls"]["remove"])
+# The directional ni and the other sewi, as the word each is.
+_VARIANTS: dict[str, str] = {g: w for g, w in _FOLDS["letters"]["map"].items() if w in WORD_OF}
 # Between sentences: the ideographic space, as Common Sitelen Pona writes it.
 SENTENCE_SPACE = "\u3000"
-# Glyph variants with code points of their own: the directional ni and the other sewi.
-VARIANTS = {
-    "\U000f1989": WORDS["ni"],
-    "\U000f198a": WORDS["ni"],
-    "\U000f198b": WORDS["ni"],
-    "\U000f198c": WORDS["sewi"],
-}
-
-WORD_OF: dict[str, str] = {g: w for w, g in WORDS.items() if w != "ali"}
 
 _TOKEN = re.compile(r"[A-Za-z]+|[.!?]+|[,;]|:|\s+|.", re.S)
 
@@ -162,11 +126,11 @@ def to_sitelen_lasina(text: str) -> str:
                 words.append((name or "?").capitalize())
                 i = end + 1
                 continue
-            if ch in WORD_OF or ch in VARIANTS:
-                words.append(WORD_OF[VARIANTS.get(ch, ch)])
+            if ch in WORD_OF or ch in _VARIANTS:
+                words.append(WORD_OF[_VARIANTS.get(ch, ch)])
             elif ch == ":":
                 words[-1:] = [f"{words[-1]}:"] if words else [":"]
-            elif ch not in PRESENTATION:
+            elif ch not in _PRESENTATION:
                 words.append(ch)
             i += 1
         words[-1:] = [f"{words[-1]}."] if words else []

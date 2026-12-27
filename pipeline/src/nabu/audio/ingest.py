@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from nabu.audio import espeak
-from nabu.audio.course import audio_dir, encode_mp3, read_index, write_index
+from nabu.audio.course import audio_dir, encode_mp3, ipa_phones, read_index, write_index
 from nabu.schema.models import AudioIndex
 from nabu.schemes import Plugins, plugins
 
@@ -49,10 +49,10 @@ def prepare(path: Path) -> tuple[bytes, bytes]:
 
 def expected_phones(tokens: list[dict[str, Any]], reading: str, voice: str) -> list[list[str]]:
     """Each lexical token's expected phones, from its pinned reading in the scheme `reading` where
-    the scheme says how (nabu.schemes): its own phones (Jyutping's), or eSpeak NG's phonemes of
-    its phoneme input (`voice` is an eSpeak NG voice), never the surface read as a modern
-    language would (the Tiberian reading, Attic: ADR 0082, 0087). Without a pinned reading, eSpeak
-    NG's phonemes of the surface."""
+    the scheme says how (nabu.schemes): its own phones (Jyutping's), eSpeak NG's phonemes of its
+    phoneme input (`voice` is an eSpeak NG voice), or the phones of its IPA, never the surface read
+    as a modern language would (the Tiberian reading, Attic: ADR 0082, 0087). Without a pinned
+    reading, eSpeak NG's phonemes of the surface."""
     found = plugins(reading) if reading not in ("", "text") else Plugins()
     out: list[list[str]] = []
     for t in tokens:
@@ -63,6 +63,8 @@ def expected_phones(tokens: list[dict[str, Any]], reading: str, voice: str) -> l
             out.append(found.phones(pinned))
         elif pinned is not None and found.espeak is not None:
             out.append([p for w in espeak.phonemes(found.espeak(pinned), voice) for p in w])
+        elif pinned is not None and found.piper is not None:
+            out.append(ipa_phones(found.piper(pinned)))
         else:
             out.append([p for w in espeak.phonemes(t["surface"], voice) for p in w])
     return out

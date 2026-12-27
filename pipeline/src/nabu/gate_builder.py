@@ -44,7 +44,7 @@ each other wording, final punctuation left off, as the composer writes one; wher
 carries its vowel marks (hbo), the text's letters without them (issue #370). A reading marked
 bound to the next word (tiberian's final "-") follows the sentence: a word copied bound where no
 maqaf follows is read as the course reads it unbound, else as the scheme's `drafted` plug-in reads
-its spelling, which also reads each new word (nabu.audio.pointing; a draft, REVIEW).
+its spelling, which also reads each new word (`rewrites.reading`; a draft, REVIEW).
 
 Where the profile states `writing.beside` (grc's sandhi), each word is then written as its
 neighbours call for (`Words.sandhi`): of core's spellings of it, the one taking the `beside`

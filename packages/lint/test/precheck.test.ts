@@ -6,7 +6,7 @@ const COURSES: readonly PrecheckCourse[] = [
   { id: "apc", lexicon: "apc", orthographies: ["apc-Arab/standard", "apc-Latn/arabizi"] },
   { id: "yue-Hant-HK", lexicon: "yue", orthographies: ["yue-Hant-HK/standard"] },
 ];
-const TESTS = ["tests/test_courses.py", "tests/test_stamp.py", "tests/test_parity.py"];
+const TESTS = ["tests/test_courses.py", "tests/test_lints.py", "tests/test_stamp.py", "tests/test_parity.py"];
 const kinds = (changed: readonly string[]): readonly string[] => checksFor(changed, COURSES, TESTS).map((c) => c.kind);
 
 describe("precheck: the checks a diff can break (#405)", () => {
@@ -52,6 +52,9 @@ describe("precheck: the checks a diff can break (#405)", () => {
     expect(kinds(["pipeline/src/nabu/refs.py"])).toEqual(["ruff"]);
   });
 
+  it("a deleted test file is not run", () => {
+    expect(checksFor(["pipeline/tests/test_gone.py"], COURSES, TESTS).some((c) => c.kind === "pytest")).toBe(false);
+  });
   it("a pipeline module runs its own test file; a changed test runs itself", () => {
     expect(checksFor(["pipeline/src/nabu/compiler/stamp.py"], COURSES, TESTS)).toContainEqual({ kind: "pytest", files: ["tests/test_stamp.py"] });
     expect(checksFor(["pipeline/tests/test_lints.py", "packages/core/test/due.test.ts"], COURSES, TESTS)).toEqual([

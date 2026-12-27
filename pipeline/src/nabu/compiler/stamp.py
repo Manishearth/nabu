@@ -76,6 +76,8 @@ _SHARED_FILES = (
     "packages/core-cli/package.json",
     "packages/i18n/package.json",
     "packages/katantra/languages/gloss-labels.yaml",
+    # The signs voices take for a reading (nabu.schemes): whether a clip is stale.
+    "pipeline/src/nabu/audio/phonemes.yaml",
     # The schemas of the language's files.
     *(
         f"packages/katantra/schemas/{x}.schema.json"

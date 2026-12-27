@@ -443,8 +443,9 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   profile data (`match.marks.optional`, `optionalBefore`, `optionalOn`, `spelledIn`). Reading cards show `persons` tags.
 - `vocalize-build` (where `input.markBuilder` is set) puts marks on letters from buttons once shown; graded by
   `gradeVowels`. Never a text field for marks.
-- Reading schemes are data (`packages/katantra/schemes/<id>.yaml`, plug-ins in `nabu.schemes`, `reading-*` vectors). Never
-  hard-code a scheme id.
+- Reading schemes are data (`packages/katantra/schemes/<id>.yaml`, `reading-*` vectors). Never hard-code a scheme id. How a
+  reading is said (IPA), romanized, spelled or cited, and got from a written word, is the scheme's `rewrites` (ADR 0196; core-cli
+  `rewrite`, `nabu.rewriting`): never in Python. A voice's own signs are made from the IPA in pipeline/src/nabu/audio/phonemes.yaml.
 - Reading traditions (ADR 0138): an orthography's ruby layers with an `answer`. Cards ask the learner's (web
   `storedTradition`, passed as `reading`); with several, keys carry the scheme (`part|read-script|orth|scheme`).
 - A course's `facets` rule out every template of another facet (`facetExclusions`, wherever speechExclusions applies).
@@ -463,8 +464,8 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
 
 ## Script tracks (ADR 0088, 0124, 0133, 0169, 0174)
 - A `script` node with `alphabet: {orthography, lexemes}` teaches an orthography's letters (the unit's `graphemes`); a
-  word is asked as its lexeme's pinned reading in Latin (the profile's `scriptTrack.reading`, the scheme's `latin`
-  plug-in), never a romanization of the spelling. `script.untaught-letter` stops a word with untaught letters; a word
+  word is asked as its lexeme's pinned reading in Latin (the profile's `scriptTrack.reading`, the scheme's
+  `rewrites.latin`), never a romanization of the spelling. `script.untaught-letter` stops a word with untaught letters; a word
   no sentence spells needs its entry's `readings` (`script.missing-reading`).
 - Its templates (letter-read, letter-pairs, word-read, word-write; lesson/script.ts) are built only for script nodes:
   never add them to SENTENCE_TEMPLATES. Letter-read distractors: the node's letters first, then same cluster length.

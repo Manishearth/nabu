@@ -17,6 +17,7 @@ import { formKey, homophoneScheme, homophoneTable, otherSpellings, paradigmWords
 import type { BundleLexicon, GlossLabels, Notation, OrthographyProfile, TaggedText, Token } from "@nabu/schema";
 import { loadGlossLabels, loadLanguage, loadProfileData, loadProfiles } from "./load.ts";
 import { REALISE_OPS } from "./realise.ts";
+import { REWRITE_OPS } from "./rewrite.ts";
 
 type Id = number | string | null;
 export type Response = { readonly id: Id; readonly ok: true; readonly result: unknown } | { readonly id: Id; readonly ok: false; readonly error: string };
@@ -391,6 +392,7 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   "reading-open": (a) => schemeProjection(a).open(text(a, "reading"), optionalText(a, "spelling")),
   /** Realisation (docs/rules-design.md): realise, realise-token, paradigm. */
   ...REALISE_OPS,
+  ...REWRITE_OPS,
 };
 
 /**

@@ -472,9 +472,15 @@ type ReadingsAdditionalProperty = Annotated[
 ]
 
 
+type ScriptsAdditionalProperty = Annotated[str | None, Field(min_length=1)]
+
+
+type LanguagesAdditionalProperty = Annotated[str, Field(min_length=1)]
+
+
 class DataTable(BaseModel):
     """
-    A table about characters, generated from a published source whose licence it keeps (characters/<id>.json): variant forms, readings, or the characters one script variety alone uses.
+    A table about characters (characters/<id>.json): variant forms, readings, the characters one script variety alone uses, or the mark that ends a sentence in each script. One generated from a published source keeps its licence.
     """
 
     model_config = ConfigDict(
@@ -482,7 +488,7 @@ class DataTable(BaseModel):
         frozen=True,
     )
     id: Annotated[str, Field(pattern="^[a-z0-9]+(-[a-z0-9]+)*$")]
-    kind: Literal["variants", "readings", "charset"]
+    kind: Literal["variants", "readings", "charset", "full-stops"]
     source: Annotated[
         str, Field(description="Where the data came from, with version or commit.", min_length=1)
     ]
@@ -494,6 +500,22 @@ class DataTable(BaseModel):
     readings: Annotated[
         dict[str, ReadingsAdditionalProperty] | None,
         Field(description="readings: character → its readings in a reading scheme."),
+    ] = None
+    scripts: Annotated[
+        dict[
+            Annotated[str, StringConstraints(pattern=r"^[A-Z][a-z]{3}$")], ScriptsAdditionalProperty
+        ]
+        | None,
+        Field(
+            description="full-stops: script (ISO 15924) → the mark that ends its sentences; null where nothing does."
+        ),
+    ] = None
+    languages: Annotated[
+        dict[
+            Annotated[str, StringConstraints(pattern=r"^[a-z]{2,3}$")], LanguagesAdditionalProperty
+        ]
+        | None,
+        Field(description="full-stops: language subtag → its mark, where it is not its script's."),
     ] = None
     chars: Annotated[str | None, Field(description="charset: the characters, concatenated.")] = None
 
@@ -4472,6 +4494,19 @@ class Typed(BaseModel):
     ]
 
 
+class Takes(BaseModel):
+    """
+    The texts the rules are for: pieces of the pattern `pieces`, one after another and nothing else (after `fold` and `decompose`). Another text is refused, with where it stops being one and `else`, which says what is asked of a text.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    pieces: Annotated[str, Field(min_length=1)]
+    else_: Annotated[str, Field(alias="else", min_length=1)]
+
+
 type TonesAdditionalProperty = Annotated[str, Field(min_length=1)]
 
 
@@ -5765,7 +5800,7 @@ class Predication(BaseModel):
 
 class Notation(BaseModel):
     """
-    How the language writes a lexical form (ADR 0145; Nabu's docs/lexical-forms/<lang>.md): the signs for its vowels, its long vowels and no vowel, the marks a letter carries in the order the notation names them, and the named sets a profile's `spell` refers to as {name}. Read by @nabu/core (`compileSpeller`); never shipped in a bundle.
+    How the language writes a lexical form (ADR 0145; Nabu's docs/lexical-forms/<lang>.md): the signs for its vowels, its long vowels and no vowel, the marks a letter carries in the order the notation names them, and the named sets a profile's `spell` refers to as {name}. Read by the engine (`compileSpeller`); never shipped in a bundle.
     """
 
     model_config = ConfigDict(
@@ -7543,7 +7578,7 @@ class BesideWriting(BaseModel):
 
 class CorrespondenceModel(BaseModel):
     """
-    One correspondence between a sound and the ways an orthography writes it (ADR 0148: the projections are rules, and the profile states them). In a profile it is read forwards: at each place of a spelling the longest `written` whose `when` holds wins, the earlier correspondence on a tie (state a narrower context before a wider one). In a reading scheme with `of` it relates a piece of the reading to the spelling of that orthography. Whatever the stated correspondences do not give is per lexeme: a leftover to learn, or a pinned spelling to review. A correspondence may not say nothing and be written only as nothing (`says: ""` with `written: [""]`): @nabu/core refuses to compile it.
+    One correspondence between a sound and the ways an orthography writes it (ADR 0148: the projections are rules, and the profile states them). In a profile it is read forwards: at each place of a spelling the longest `written` whose `when` holds wins, the earlier correspondence on a tie (state a narrower context before a wider one). In a reading scheme with `of` it relates a piece of the reading to the spelling of that orthography. Whatever the stated correspondences do not give is per lexeme: a leftover to learn, or a pinned spelling to review. A correspondence may not say nothing and be written only as nothing (`says: ""` with `written: [""]`): the engine refuses to compile it.
     """
 
     model_config = ConfigDict(
@@ -7623,7 +7658,7 @@ class SpellRule(BaseModel):
     alternatives: Annotated[
         list[SpellAlternative] | None,
         Field(
-            description="Free spellings: at each place the rule applies, one of these may stand in place of `to`. Each is named by its variation, so what a variation would accept can be counted (the owner's question 6, spec/rules.md).",
+            description="Free spellings: at each place the rule applies, one of these may stand in place of `to`. Each is named by its variation, so what a variation would accept can be counted (the owner's question 6, Nabu's docs/rules-design.md).",
             min_length=1,
         ),
     ] = None
@@ -7678,6 +7713,13 @@ class Tones(BaseModel):
             min_length=1,
         ),
     ]
+    checkedAfter: Annotated[
+        str | None,
+        Field(
+            description="The sounds (IPA) that end a checked syllable, whose tone takes its `checked` contour, as a UnicodeSet: [ptk].",
+            min_length=1,
+        ),
+    ] = None
     values: Annotated[
         dict[str, Tone],
         Field(
@@ -7685,6 +7727,37 @@ class Tones(BaseModel):
             min_length=2,
         ),
     ]
+
+
+class TextRewrite(BaseModel):
+    """
+    Rules run in order over a text, as an orthography's `spell` runs over a form (spec/rules.md), but over a text as it is: `+` and `=` are signs like any other. The result is NFC.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    fold: Annotated[
+        LangTag | None, Field(description="The locale in which the text is case-folded first.")
+    ] = None
+    decompose: Annotated[
+        bool | None, Field(description="true: the rules read the text decomposed (NFD).")
+    ] = None
+    takes: Annotated[
+        Takes | None,
+        Field(
+            description="The texts the rules are for: pieces of the pattern `pieces`, one after another and nothing else (after `fold` and `decompose`). Another text is refused, with where it stops being one and `else`, which says what is asked of a text."
+        ),
+    ] = None
+    sets: Annotated[
+        dict[
+            Annotated[str, StringConstraints(pattern=r"^[A-Za-z][A-Za-z0-9-]*$")], UnicodeSetPattern
+        ]
+        | None,
+        Field(description="Named sets of this statement.", min_length=1),
+    ] = None
+    rules: list[SpellRule]
 
 
 type ReportSubmission = Annotated[
@@ -8591,7 +8664,7 @@ class SpeechSetup(BaseModel):
 
 class Writing(BaseModel):
     """
-    How the orthography writes a sentence from its words, for a tool that writes new sentences from lexemes (`nabu gates build`): what each punctuation mark of a spec is written as, and what stands between two words beside the word mark or space. Words are joined by the profile's `wordMark`, else a space; a written mark is followed by a space. Read only by the pipeline: a bundle carries none of it. REVIEW.
+    How the orthography writes a sentence from its words, for a tool that writes new sentences from lexemes (`nabu gates build`): what each punctuation mark of a spec is written as, and what stands between two words beside the word mark or space. Words are joined by the app's own mark between words, if it has one (Nabu's `wordMark`), else a space; a written mark is followed by a space. Read only by the pipeline: a bundle carries none of it. REVIEW.
     """
 
     model_config = ConfigDict(
@@ -8614,7 +8687,7 @@ class Writing(BaseModel):
     space: Annotated[
         Literal["", " "] | None,
         Field(
-            description="What stands between two words, and after a written mark, where the profile has no `wordMark`: the empty string for a script written without spaces (Han). Absent: a space."
+            description="What stands between two words, and after a written mark, where the app has no mark of its own there (Nabu's `wordMark`): the empty string for a script written without spaces (Han). Absent: a space."
         ),
     ] = None
     punctuation: Annotated[
@@ -8647,7 +8720,7 @@ class Writing(BaseModel):
 
 class Spell(BaseModel):
     """
-    How this orthography writes a lexical form (spec/rules.md): the other direction of its sound statement. `rules` rewrite the form, in order, into the spelling; a rule's `alternatives` are the free spellings, each named by the variation it is. Read by @nabu/core (`compileSpeller`, `spell`) in the compiler only: a bundle never carries it. Patterns are written in the language's notation (its `order` of marks); {name} is a set of the notation's `sets` or of this statement's.
+    How this orthography writes a lexical form (spec/rules.md): the other direction of its sound statement. `rules` rewrite the form, in order, into the spelling; a rule's `alternatives` are the free spellings, each named by the variation it is. Read by the engine (`compileSpeller`, `spell`) in the compiler only: a bundle never carries it. Patterns are written in the language's notation (its `order` of marks); {name} is a set of the notation's `sets` or of this statement's.
     """
 
     model_config = ConfigDict(
@@ -8712,6 +8785,47 @@ class OrthographyLayer(BaseModel):
     ] = None
 
 
+class Rewrites(BaseModel):
+    """
+    How a reading is turned into something else, or got from the written word, as rules over its letters (spec/rules.md; the operation `rewrite`). Read by the engine.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    ipa: Annotated[
+        TextRewrite | None,
+        Field(
+            description="A reading → its sounds in IPA. A tone mark the rules leave (Jyutping's 4) is then written as its tone's contour, from `tones`. An alternative is another way it is said, which the asker may take by its id."
+        ),
+    ] = None
+    latin: Annotated[
+        TextRewrite | None,
+        Field(
+            description="A reading → Latin letters in the orthography `latin`, where the scheme's own text is not Latin: χώρᾱ → chōrā."
+        ),
+    ] = None
+    spelling: Annotated[
+        TextRewrite | None,
+        Field(
+            description="A reading → its word as written, where a reading is the spelling with something more: χώρᾱ → χώρα."
+        ),
+    ] = None
+    citation: Annotated[
+        TextRewrite | None,
+        Field(
+            description="A reading or a word as a sentence has it → as a dictionary cites it: καὶ → καί."
+        ),
+    ] = None
+    reading: Annotated[
+        TextRewrite | None,
+        Field(
+            description="The written word → its reading, where the spelling (nearly) settles it: בְּרֵאשִׁית → bərēʾšîṯ. What it gives is a draft for a reader to check."
+        ),
+    ] = None
+
+
 class ReadingScheme(BaseModel):
     """
     A reading scheme: how a reading is written, such as Jyutping, Pinyin, Baxter's Middle Chinese, sitelen Lasina, the Tiberian reading or Attic with its vowel lengths (schemes/<id>.yaml).
@@ -8753,10 +8867,16 @@ class ReadingScheme(BaseModel):
             description="How a reading is written from a lexical form, where the scheme writes the form with what the orthography leaves out (attic: the spelling with its vowel lengths): its `rules` run over the form as a profile's `spell` does (core-cli `spell` with `scheme`). Its `beside` alternatives are chosen as the orthography's are (`writing.beside`). Read by the pipeline, which pins a token's reading in it (`nabu gates build`)."
         ),
     ] = None
+    rewrites: Annotated[
+        Rewrites | None,
+        Field(
+            description="How a reading is turned into something else, or got from the written word, as rules over its letters (spec/rules.md; the operation `rewrite`). Read by the engine."
+        ),
+    ] = None
     latin: Annotated[
         OrthographyId | None,
         Field(
-            description="The orthography its readings are written in for a learner who cannot read the script yet (ADR 0133): an alphabet track's letters and words (a profile's `scriptTrack`) are tagged with it, and its profile grades them and ships in the bundle beside the course's own. A scheme whose own text is not Latin has a plug-in that writes a reading in it (nabu.schemes `latin`: Attic's χώρᾱ is chōrā); otherwise a reading is its own Latin (Schluessel)."
+            description="The orthography its readings are written in for a learner who cannot read the script yet (ADR 0133): an alphabet track's letters and words (a profile's `scriptTrack`) are tagged with it, and its profile grades them and ships in the bundle beside the course's own. A scheme whose own text is not Latin states how a reading is written in it (`rewrites.latin`: Attic's χώρᾱ is chōrā); otherwise a reading is its own Latin (Schluessel)."
         ),
     ] = None
     bound: Annotated[
@@ -8805,7 +8925,7 @@ class ReadingScheme(BaseModel):
     correspondences: Annotated[
         list[CorrespondenceModel] | None,
         Field(
-            description="What the orthography `of` writes of this scheme's readings, and what it loses (ADR 0148): `says` a piece of the reading, `written` how the orthography writes it (\"\": not written), `loses` the pieces a reading card may trade it for. Nothing is implied: a piece no correspondence names is not accounted for. Read by @nabu/core (`project`): reading cards' options, minimal ruby and the compiler's leftovers (Nabu's docs/migration-design.md, stages 5 and 6). It replaced `variants` (ADR 0131)."
+            description="What the orthography `of` writes of this scheme's readings, and what it loses (ADR 0148): `says` a piece of the reading, `written` how the orthography writes it (\"\": not written), `loses` the pieces a reading card may trade it for. Nothing is implied: a piece no correspondence names is not accounted for. Read by the engine (`project`): reading cards' options, minimal ruby and the compiler's leftovers (Nabu's docs/migration-design.md, stages 5 and 6). It replaced `variants` (ADR 0131)."
         ),
     ] = None
 
@@ -9535,7 +9655,7 @@ class LanguageDeclaration(BaseModel):
     vowelDefaults: Annotated[
         list[VowelDefault] | None,
         Field(
-            description="A base's vowel where its lexeme writes none (ADR 0167: a default, the lexeme's own vowel an annotation where it differs): for its Form, the vowel of `slot` given by the vowel of `from` (apc: a Form I verb's past from its present, u or i giving a, a giving i). Read by @nabu/core (`realise`); never shipped."
+            description="A base's vowel where its lexeme writes none (ADR 0167: a default, the lexeme's own vowel an annotation where it differs): for its Form, the vowel of `slot` given by the vowel of `from` (apc: a Form I verb's past from its present, u or i giving a, a giving i). Read by the engine (`realise`); never shipped."
         ),
     ] = None
     realisation: Annotated[
@@ -9636,7 +9756,7 @@ class Orthography(BaseModel):
     correspondences: Annotated[
         list[CorrespondenceModel] | None,
         Field(
-            description="What this orthography writes of the sound, and what it loses (ADR 0148): the lossy correspondences only. A letter no correspondence names is written as itself and says itself, so an orthography that loses nothing states []. Read by @nabu/core (`project`): grading, spelling-choice cards and the compiler's leftovers (Nabu's docs/migration-design.md, stages 5 and 6). It replaced `soundAlike` (ADR 0142)."
+            description="What this orthography writes of the sound, and what it loses (ADR 0148): the lossy correspondences only. A letter no correspondence names is written as itself and says itself, so an orthography that loses nothing states []. Read by the engine (`project`): grading, spelling-choice cards and the compiler's leftovers (Nabu's docs/migration-design.md, stages 5 and 6). It replaced Nabu's `soundAlike` (ADR 0142)."
         ),
     ] = None
     sound: SoundSource | None = None

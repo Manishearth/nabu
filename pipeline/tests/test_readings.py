@@ -12,6 +12,7 @@ from nabu.compiler import text as tx
 from nabu.compiler.build import Compiled
 from nabu.compiler.readings import pin_lexeme_readings, pinned_schemes
 from nabu.schema.models import BundleLexeme, BundleLexicon, BundleUnit, TokenModel
+from nabu.schemes import plugins
 
 from .conftest import ROOT, CoreCli
 from .test_courses import build
@@ -217,8 +218,8 @@ def test_a_lexeme_met_only_inside_a_longer_token_takes_its_share_of_it() -> None
 def test_a_scheme_that_cites_words_gives_the_card_its_citation_form() -> None:
     """Attic writes καὶ before another word and καί on a card (its `cite` plug-in): the card's
     reading is cited the same way, vowel lengths kept."""
-    from nabu.audio.attic import cited
-
+    cited = plugins("attic").cite
+    assert cited is not None
     kai = token("καὶ", lexeme="kai", readings={"attic": "καὶ"})
     para = token("παρὰ", lexeme="para", readings={"attic": "πᾰρᾰ̀"})
     built = course(GRC, [[kai, para]], {"kai": ["καί"], "para": [cited("παρὰ")]})

@@ -8,9 +8,9 @@ from typing import cast
 import yaml
 from typer.testing import CliRunner
 
-from nabu.audio.pointing import stressed
 from nabu.cli import app
 from nabu.compiler import load_profiles
+from nabu.schemes import plugins
 from nabu.transcribe import is_lexical, rewrite_unit, stressed_readings_of, token_lists
 
 from .conftest import ROOT, CoreCli, compiled_course
@@ -62,9 +62,11 @@ def test_fill_keeps_a_pinned_reading(tmp_path: Path) -> None:
 
 def test_tiberian_reads_a_word_with_the_rules_stress() -> None:
     # #341: the stress where the rules put it, not pointing's guess.
-    assert stressed("מֶלֶךְ", 1) == "méleḵ"
-    assert stressed("שָׁמַרְתָּ", 1) == "šāmártā"
-    assert stressed("אֶת", 0, bound=True) == "ʾeṯ-"
+    stressed = plugins("tiberian").stressed
+    assert stressed is not None
+    assert stressed("מֶלֶךְ", 1, False) == "méleḵ"
+    assert stressed("שָׁמַרְתָּ", 1, False) == "šāmártā"
+    assert stressed("אֶת", 0, True) == "ʾeṯ-"
 
 
 def test_the_rules_stress_gives_most_of_hbo_pinned_readings(core_cli: CoreCli) -> None:

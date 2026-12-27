@@ -5,8 +5,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 ## The course (see docs/adr/0082–0084, 0089)
 - courses/hbo is Biblical Hebrew, never Modern: no voice may read its text. Voices read the pinned `tiberian`
   reading (SBL transliteration, acute on non-final stress, final "-" for maqaf-bound words), which
-  nabu/audio/tiberian.py turns into phonemes. The voice is Piper's Arabic `ar_JO-kareem-medium` (ADR 0089), given
-  IPA (`tiberian.piper`, the scheme's plug-in in nabu/schemes.py): Khan's vowels and stress, Arabic-bent
+  packages/katantra/schemes/tiberian.yaml says in IPA (`rewrites.ipa`). The voice is Piper's Arabic `ar_JO-kareem-medium` (ADR 0089), given
+  that IPA in its own signs (pipeline/src/nabu/audio/phonemes.yaml): Khan's vowels and stress, Arabic-bent
   consonants (vav [w], alveolar [r], ṭ ṣ as the voice's t̪ s̪, [jj], no aspiration). After a reading changes,
   `nabu audio generate ../courses/hbo` (speech and tts groups; minutes; MIT), `nabu audio align ../courses/hbo` (word
   timings), then `pnpm bundles`. It is read, not heard: its `facets` leave out listen and its voice is iffy (ADR 0091:
@@ -22,11 +22,11 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   REVIEW, its reading from the paradigm. A word in pause or with its stress drawn back reads otherwise than
   the same word elsewhere: label it `context: pause` or `context: nesiga` (ADR 0135); a maqaf-bound word's "-" must
   match the maqaf (`reading.bound`). Copy the word with its accents from the WLC and run
-  `cd pipeline && uv run nabu tiberian <word>` (nabu/audio/pointing.py); keep a verse's ׃ on its last word (its
+  `cd pipeline && uv run nabu tiberian <word>` (the scheme's `rewrites.reading`); keep a verse's ׃ on its last word (its
   meteg sign is then silluq). The divine name is ʾăḏōnāy (its qere).
-- Readings stay SBL's (šāmərû); `tiberian.ipa` says them as Khan, vol. I, describes (ADR 0084: silent shewa after a long
+- Readings stay SBL's (šāmərû); the scheme's `rewrites.ipa` says them as Khan, vol. I, describes (ADR 0084: silent shewa after a long
   vowel, the echo vowel, uvular resh, [ɟɟ]). A sound rule changes only with a page of Khan; listed rules are not modelled.
-  The voice's Arabic consonants (ADR 0089) are Ben's choice, not Khan's: keep them apart (`arabic=True`).
+  The voice's Arabic consonants (ADR 0089) are Ben's choice, not Khan's: keep them in phonemes.yaml, never in the scheme.
 - References (ADR 0084; notes in nabu/notes/hbo): Khan for sounds, Joüon–Muraoka for forms and stems,
   Holladay for glosses; for new sentences, paradigms from Van Pelt & Pratico's *Charts* (2007), Pratico & Van Pelt
   (2007) and Lambdin (1971), syntax from Waltke & O'Connor (1990) and van der Merwe et al. (1999). Contrast sets limited by `forms` (words whose tokens stand in those forms: a part of speech and
@@ -51,7 +51,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 - The gate builder writes hbo's words pointed and its reverse sets plain, sof pasuq at the end, maqaf after אֶת, אֶל, עַל,
   כָּל, מִן, and after מַה, whose next letter it doubles (מַה־זֹּאת; the profile's `writing`, #436; gates
   `llm:claude@hbo-gates-v7`); a new word's reading is drafted
-  from its points by nabu.audio.pointing (the tiberian scheme's `drafted` plug-in, #370), bound or not as the maqaf
+  from its points by the tiberian scheme's `rewrites.reading` (its `drafted` plug-in, #370), bound or not as the maqaf
   says. `nabu readings ../courses/hbo --scheme tiberian --fill` (#341) pins readings with each word's stress where the
   rules put it (core-cli `stress-from-end`) on tokens that have none, keeping pinned ones and leaving pausal words to
   you. Review each: a qamets before a shewa (gadol or qatan) is pointing's guess. Write a spec's prefixes after their base (`sadeh+sg+be+ha`). Lesson lines of issue #63: `llm:claude@hbo-atoms-v1`.
@@ -111,7 +111,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 
 ## Closed-first track
 - hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the
-  main track's for the same word, else nabu.audio.pointing's, corrected where the rules err (REVIEW);
+  main track's for the same word, else `nabu tiberian`'s, corrected where the rules err (REVIEW);
   docs/rules/hbo-closed.md lists every closed lexeme and the forms the rules do not give yet.
 
 ## Merging
