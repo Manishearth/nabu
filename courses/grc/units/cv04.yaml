@@ -105,7 +105,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἕλλην εἰμί.
-      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
+      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
       reverse: |-
         Ἕλλην εἰμί
         εἰμὶ Ἕλλην
@@ -120,7 +120,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἕλλην εἶ;
-      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         Ἕλλην εἶ
         σὺ Ἕλλην εἶ
@@ -171,7 +171,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἀθηναῖός εἰμι.
-      tokens: [{surface: Ἀθηναῖός, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναῖός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
+      tokens: [{surface: Ἀθηναῖός, lexemes: [{lexeme: athenaios, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναῖός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
       reverse: |-
         Ἀθηναῖός εἰμι
         εἰμὶ Ἀθηναῖος
@@ -186,7 +186,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἀθηναία εἰμί.
-      tokens: [{surface: Ἀθηναία, lexemes: [{lexeme: athenaios, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναίᾱ}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
+      tokens: [{surface: Ἀθηναία, lexemes: [{lexeme: athenaios, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναίᾱ}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
       reverse: |-
         Ἀθηναία εἰμί
         εἰμὶ Ἀθηναία
@@ -201,7 +201,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἆρα βάρβαρος εἶ;
-      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: βάρβαρος, lexemes: [{lexeme: barbaros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: βᾰ́ρβᾰρος}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: βάρβαρος, lexemes: [{lexeme: barbaros, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: βᾰ́ρβᾰρος}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         ἆρα βάρβαρος εἶ
         βάρβαρος εἶ
@@ -217,7 +217,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὔκ εἰμι βάρβαρος.
-      tokens: [{surface: οὔκ, lexeme: ou, readings: {attic: οὔκ}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}, {surface: βάρβαρος, lexemes: [{lexeme: barbaros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: βᾰ́ρβᾰρος}}]
+      tokens: [{surface: οὔκ, lexeme: ou, readings: {attic: οὔκ}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}, {surface: βάρβαρος, lexemes: [{lexeme: barbaros, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: βᾰ́ρβᾰρος}}]
       reverse: |-
         οὔκ εἰμι βάρβαρος
         βάρβαρος οὔκ εἰμι
@@ -231,7 +231,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἆρα Ἀθηναῖος εἶ;
-      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: Ἀθηναῖος, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναῖος}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: Ἀθηναῖος, lexemes: [{lexeme: athenaios, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναῖος}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         ἆρα Ἀθηναῖος εἶ
         Ἀθηναῖος εἶ
@@ -246,7 +246,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἆρα Ἀθηναία εἶ;
-      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: Ἀθηναία, lexemes: [{lexeme: athenaios, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναίᾱ}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: Ἀθηναία, lexemes: [{lexeme: athenaios, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναίᾱ}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         ἆρα Ἀθηναία εἶ
         Ἀθηναία εἶ
@@ -340,7 +340,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡμεῖς Ἀθηναῖοί ἐσμεν.
-      tokens: [{surface: ἡμεῖς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: nom}], readings: {attic: ἡμεῖς}}, {surface: Ἀθηναῖοί, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: Ᾰ̓θηναῖοί}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
+      tokens: [{surface: ἡμεῖς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: nom}], readings: {attic: ἡμεῖς}}, {surface: Ἀθηναῖοί, lexemes: [{lexeme: athenaios, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: Ᾰ̓θηναῖοί}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
       reverse: |-
         ἡμεῖς Ἀθηναῖοί ἐσμεν
         Ἀθηναῖοί ἐσμεν
@@ -355,7 +355,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὑμεῖς Ἕλληνές ἐστε.
-      tokens: [{surface: ὑμεῖς, lexemes: [{lexeme: hymeis, base: true}, {lexeme: nom}], readings: {attic: ῡ̔μεῖς}}, {surface: Ἕλληνές, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.pl}], readings: {attic: Ἕλληνές}}, {surface: ἐστε, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: ἐστε}}]
+      tokens: [{surface: ὑμεῖς, lexemes: [{lexeme: hymeis, base: true}, {lexeme: nom}], readings: {attic: ῡ̔μεῖς}}, {surface: Ἕλληνές, lexemes: [{lexeme: hellen, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: nom.pl}], readings: {attic: Ἕλληνές}}, {surface: ἐστε, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: ἐστε}}]
       reverse: |-
         ὑμεῖς Ἕλληνές ἐστε
         Ἕλληνές ἐστε

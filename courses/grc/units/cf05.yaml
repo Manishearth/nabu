@@ -618,8 +618,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πάνυ σοφοί ἐσμεν.
-      tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: σοφοί, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: σοφοί}}, {surface: ἐσμεν,
-          lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
+      tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: σοφοί, lexemes: [{lexeme: sophos, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: σοφοί}}, {surface: ἐσμεν,
+          lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
       reverse: πάνυ σοφοί ἐσμεν
   translations:
     en: We are very wise.
@@ -674,8 +674,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: σφόδρα σοφὸς εἶ.
-      tokens: [{surface: σφόδρα, lexeme: sphodra, readings: {attic: σφόδρᾰ}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφὸς}}, {surface: εἶ,
-          lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: σφόδρα, lexeme: sphodra, readings: {attic: σφόδρᾰ}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφὸς}}, {surface: εἶ,
+          lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: σφόδρα σοφὸς εἶ
   translations:
     en: You are very wise.
