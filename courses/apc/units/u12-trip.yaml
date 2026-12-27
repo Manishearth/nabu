@@ -446,6 +446,27 @@ sentences:
     en: |-
       In (the|) summer we go (up|) to the village.
       We go (up|) to the village in (the|) summer.
+- id: s.trip.400
+  node: apc.trip.when
+  forms:
+    apc-Arab/standard:
+      text: عندي يومين فاضيين.
+      tokens: [{surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true, n: 1, head: 2, rel: case}, {lexeme: poss-1sg, surface: ي, n: 2}]}, {surface: يومين, lexemes: [{lexeme: yom, surface: يوم, base: true, feats: {Number: Sing}}, {lexeme: dual, surface: ين}]}, {surface: فاضيين, lexemes: [{lexeme: fadi, base: true}, {lexeme: pl}]}]
+      reverse: |-
+        عندي يومين فاضيين
+    apc-Latn/arabizi:
+      text: 3endi yomen fadyin.
+      tokens: [{surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true, n: 1, head: 2, rel: case}, {lexeme: poss-1sg, surface: i, n: 2}]}, {surface: yomen, lexemes: [{lexeme: yom, surface: yom, base: true, feats: {Number: Sing}}, {lexeme: dual, surface: en}]}, {surface: fadyin, lexemes: [{lexeme: fadi, base: true}, {lexeme: pl}]}]
+      reverse: |-
+        (3endi|3andi|3inde) (yomen|yawmen|yomein|yawmein) (fadyin|fadyeen|fadiyin|fadiyeen)
+  translations:
+    en: |-
+      I have two free days.
+      I('ve| have) got two free days.
+      I have two days free.
+  provenance:
+    author: llm:claude@apc-deflected-v1
+    status: draft
 - id: s.trip.22
   node: apc.trip.pack
   forms:
