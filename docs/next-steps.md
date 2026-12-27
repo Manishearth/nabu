@@ -95,7 +95,6 @@ Tech debt (workplan group 3):
   [#30](https://github.com/iwsfutcmd/nabu/issues/30): the lines es's composer still passes over ([#586](https://github.com/iwsfutcmd/nabu/issues/586)).
 - ADR 0172's rule lints, a memory per atom and its cards ([#600](https://github.com/iwsfutcmd/nabu/issues/600)); anaphora, reflexives and deixis in composed
   sentences ([#601](https://github.com/iwsfutcmd/nabu/issues/601)); the glossary's other attributes ([#597](https://github.com/iwsfutcmd/nabu/issues/597)).
-- mr's -ला on a person as object and its compound tenses ([#603](https://github.com/iwsfutcmd/nabu/issues/603)).
 
 ### Not filed
 
