@@ -7882,9 +7882,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[23],
+        Literal[24],
         Field(
-            description="23: 22 with valency frames' verdict on a lexical swap (its swap's `absurd`: a noun its slot expects none of the classes of, ADR 0186: the player says so). 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, grammatical or lexical, ADR 0171: what a release keeps). 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="24: 23 with the names of what lexemes have of their own (the lexicon's `ownLabels`: ADR 0177, the gloss dialog). 23: 22 with valency frames' verdict on a lexical swap (its swap's `absurd`: a noun its slot expects none of the classes of, ADR 0186: the player says so). 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, grammatical or lexical, ADR 0171: what a release keeps). 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -9626,6 +9626,13 @@ class LanguageDeclaration(BaseModel):
             description="What a learner is shown for a feature value, or for several together where the language has one name for them (ADR 0146: a built gloss is a message over the names of feature values, which are language data). The most specific label whose values a form has names it."
         ),
     ] = None
+    ownLabels: Annotated[
+        list[FeatureLabel] | None,
+        Field(
+            description="What a learner is shown for a value a lexeme has of its own, in its glossary entry: a noun's gender, a verb's aspect, the case a preposition takes. `labels` name a form, often by its endings (feminine: la, una, cubana), which says nothing of a noun. Every label whose values the lexeme has names it, but one that another says more than (masculine animate, not masculine too); a value no label here names is not shown.",
+            min_length=1,
+        ),
+    ] = None
     rules: Annotated[
         list[NamedRule] | None,
         Field(
@@ -9871,6 +9878,13 @@ class BundleLexicon(BaseModel):
         list[BundleLabel] | None,
         Field(
             description="The names of feature values, alone or several together (the language's `labels`). The most specific label whose values a form has names it."
+        ),
+    ] = None
+    ownLabels: Annotated[
+        list[BundleLabel] | None,
+        Field(
+            description="The names of the values a lexeme has of its own (the language's `ownLabels`: a noun's gender, a verb's aspect), which its entry in the gloss dialog shows (ADR 0177).",
+            min_length=1,
         ),
     ] = None
     rules: Annotated[

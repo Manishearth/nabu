@@ -152,6 +152,20 @@ describe("a tapped word's dialog in debug mode (issue #115)", () => {
     <GlossContent course={apc} tap={tap} glosses={useGlosses(apc, tap)} ruby={false} marks="show" onClose={() => undefined} entryLink={(id) => `#/data/${id}`} />
   );
 
+  it("says what a word has of its own, beside its meaning (ADR 0177: es casa, feminine)", () => {
+    const es = loadCourse("es");
+    const html = render(<Content course={es} tap={tapOf(es, "lexeme:casa")} />);
+    const entry = html.slice(html.indexOf('data-gloss-id="lexeme:casa"'));
+    expect(entry.slice(0, entry.indexOf("</dd>")).replace(/<[^>]+>/gu, " ")).toContain("feminine");
+  });
+
+  it("gives each word said elsewhere a button that opens its entry, and no way back until one is open", () => {
+    const jv = loadCourse("jv");
+    const html = render(<Content course={jv} tap={tapOf(jv, "lexeme:punika")} />);
+    expect(html).toContain('data-action="open-counterpart"');
+    expect(html).not.toContain('data-action="gloss-back"');
+  });
+
   it("shows each entry's lexeme id, left to right, with a button that copies a link to it", () => {
     const html = render(<Linked />);
     const ids = [...html.matchAll(/data-gloss-id="([^"]*)"/gu)].map((m) => m[1]);

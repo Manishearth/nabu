@@ -60,7 +60,18 @@ The first step shows one attribute, where the word is said, and lists concept-ma
   then varieties, then id. A mate the bundle lacks, or one with no form in that orthography, is left out. None is
   linked to its own entry yet: that waits for a dialog that can move between entries.
 
-Not built: other attributes (a noun's gender, a verb's aspect), and any other way of showing concept-mates.
+Not built then: other attributes (a noun's gender, a verb's aspect), and any other way of showing concept-mates.
+
+## As built (2026-12-27, #597)
+
+- **An entry shows a lexeme's other own values** (core `ownValues`): a noun's gender, a verb's aspect or transitivity, the
+  case a preposition takes. They are named by a list of their own in language.yaml, `ownLabels`, and not by `labels`:
+  those name forms, often by their endings (Spanish "feminine: la, una, cubana"), which says nothing true of *casa*. Of
+  two labels, the one that says more is shown alone (Slovak "masculine animate"). A value no label names is not shown.
+  Seven languages state them: apc, bar, es, grc, hbo, mr, sk (REVIEW). Bundle format 24.
+- **A concept-mate opens its own entry** in the same dialog: its dictionary form is the title, and what is only the tapped
+  word's (its pieces, which form it is, its spelling's other readings) is left out. Back returns to the entry before. A
+  bound lexeme that writes nothing alone (-ipun) has no entry to open.
 
 ## Consequences
 
@@ -71,4 +82,4 @@ Not built: other attributes (a noun's gender, a verb's aspect), and any other wa
 - Bundle format 20; every bundle was rebuilt.
 - The word list could show the same. It does not yet.
 
-What is left is [#597](https://github.com/iwsfutcmd/nabu/issues/597).
+Whether the list under the entry is the best way to show concept-mates stays open.

@@ -26,6 +26,13 @@ export const ArrowForwardIcon = ({ size = 20 }: IconProps): JSX.Element => (
   </svg>
 );
 
+/** Points toward the inline start: mirrors in RTL. */
+export const ArrowBackIcon = ({ size = 20 }: IconProps): JSX.Element => (
+  <svg {...base(size, `${styles.icon} ${styles.mirror}`)} data-icon="arrow-back">
+    <path d="M19 12H7m5-6-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 /** Media control: never mirrors. */
 export const PlayIcon = ({ size = 20 }: IconProps): JSX.Element => (
   <svg {...base(size, styles.icon)} data-icon="play">

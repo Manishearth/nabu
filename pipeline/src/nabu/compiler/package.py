@@ -36,6 +36,7 @@ from nabu.schema.models import (
     OrthographyProfile,
 )
 
+#: 24: 23 with the names of what lexemes have of their own (the lexicon's `ownLabels`, ADR 0177).
 #: 23: 22 with a composed sentence known to be absurd (its swap's `absurd`, ADR 0186).
 #: 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, ADR 0171: what a
 #: release keeps).
@@ -59,7 +60,7 @@ from nabu.schema.models import (
 #: place of `soundAlike` and `variants`, and each lexeme's `leftovers` (ADR 0148). 3: 2 with the
 #: token kind `lexical` (it was `word`). 2: lexemes where a bundle had KCs (ADR 0145). 1 defined
 #: credits once (ADR 0110).
-FORMAT_VERSION = 23
+FORMAT_VERSION = 24
 
 
 def _composes(compiled: Compiled) -> bool:

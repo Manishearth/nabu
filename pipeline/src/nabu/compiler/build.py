@@ -2974,6 +2974,8 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
                 )
     for li, label in enumerate(declared.labels or []):
         feats_ok(label.feats, "a label", lang.declared_doc.loc("labels", li))
+    for li, label in enumerate(declared.ownLabels or []):
+        feats_ok(label.feats, "a label", lang.declared_doc.loc("ownLabels", li))
     for di, default in enumerate(declared.defaults or []):
         feats_ok(default.gives, f"default {default.id}", lang.declared_doc.loc("defaults", di))
 
@@ -3697,17 +3699,18 @@ def _bundle_lexicon(
             }
             for feature, by_value in lang.declared.scopes.items()
         }
-    labels: list[dict[str, Any]] = []
-    for label in lang.declared.labels or []:
-        if not label.gloss:
-            continue
-        shown: dict[str, Any] = {"feats": lx.sorted_feats(label.feats)}
-        if label.pos is not None:
-            shown["pos"] = label.pos
-        shown["gloss"] = gloss_of(label.gloss)
-        labels.append(shown)
-    if labels:
-        out["labels"] = labels
+    for key, declared in (("labels", lang.declared.labels), ("ownLabels", lang.declared.ownLabels)):
+        labels: list[dict[str, Any]] = []
+        for label in declared or []:
+            if not label.gloss:
+                continue
+            shown: dict[str, Any] = {"feats": lx.sorted_feats(label.feats)}
+            if label.pos is not None:
+                shown["pos"] = label.pos
+            shown["gloss"] = gloss_of(label.gloss)
+            labels.append(shown)
+        if labels:
+            out[key] = labels
     rules: list[dict[str, Any]] = []
     for rule in lang.declared.rules or []:
         named: dict[str, Any] = {"id": str(rule.id)}
