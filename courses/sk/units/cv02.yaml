@@ -857,20 +857,6 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.58
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Vidím moje okno.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: moje, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: neut}, {lexeme: acc.sg,
-              surface: e}]}, {surface: okno, lexemes: [{lexeme: okno, surface: okn, base: true}, {lexeme: acc.sg, surface: o}]}]
-      reverse: Vidím moje okno
-  translations:
-    en: I (see|can see) my window.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
 - id: s.cv02.59
   node: sk.cv02.cosy
   gate: true
@@ -997,6 +983,23 @@ sentences:
       reverse: Vidím vaše okno
   translations:
     en: I (see|can see) your window.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv02.68
+  node: sk.cv02.cosy
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Vidíš moje okno?
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: moje, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+              surface: e}]}, {surface: okno, lexemes: [{lexeme: okno, surface: okn, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Vidíš moje okno
+  translations:
+    en: (Do|Can) you see my window?
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
