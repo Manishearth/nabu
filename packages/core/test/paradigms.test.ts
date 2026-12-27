@@ -47,7 +47,10 @@ describe("apc's paradigms", () => {
     // An adjective has paradigms but no principal parts; a noun neither.
     expect(principalParts(arab.lexicon, lexemesById(arab).get("lexeme:kbir"), arab.orthography)).toEqual([]);
     expect(lexemesById(arab).get("lexeme:kbir")?.paradigm).toBeDefined();
-    expect(lexemesById(arab).get("lexeme:bet")?.paradigm).toBeUndefined();
+    // A noun's sound plural is made by a rule; one with no plural stated has its singular alone, never as its plural.
+    expect(arab.lexicon.cells?.["NOUN"]).toEqual(["Number=Plur", "Number=Sing"]);
+    expect(lexemesById(latn).get("lexeme:m3allem")?.paradigm?.[latn.orthography]).toEqual(["m3allmin", "m3allem"]);
+    expect(lexemesById(latn).get("lexeme:bet")?.paradigm?.[latn.orthography]).toEqual([null, "bet"]);
   });
 
   it("let grading know a form no token writes as its lexeme's form in that cell", () => {
