@@ -94,8 +94,3 @@ def enclitic(
         free=[str(x) for x in cast(list[Any], realisation.get("free") or [])],
     )
     return bool(got["enclitic"]), str(got["form"])
-
-
-def never(cli: CoreCli, orth: str, word: str, following: str) -> bool:
-    """Whether the orthography never writes the two words side by side (es de el)."""
-    return bool(cli.result("write-never", profile=orth, word=word, next=following))

@@ -36,7 +36,7 @@ from nabu.compiler.scenarios import compile_scenarios
 from nabu.compiler.script import compile_alphabets, with_alphabets
 from nabu.compiler.source import Doc, load_doc
 from nabu.compiler.stories import LineForm, compile_stories
-from nabu.compose import course_writes, phrase_words
+from nabu.compose import body_of
 from nabu.compose import variants as phrase_variants
 from nabu.corecli import CoreCli
 from nabu.drills.rbnf import icu_version, spellout, transform
@@ -3107,9 +3107,8 @@ def _variant_accepts(ctx: Ctx, units: list[Unit], compiled: Compiled) -> None:
             for s in unit.source.sentences
             if orth in s.forms
         }
-        phrases = [(texts[f.item], f.surfaces, phrase_words(f)) for f in found]
-        writes = course_writes(report, orth, texts)
-        made = phrase_variants(report, orth, ctx.cli, phrases, writes)
+        body = body_of(report, orth, texts, heads, layer=pointed_layer(ctx, orth))
+        made = phrase_variants(ctx.cli, body, [f.item for f in found])
         asks: list[tuple[str, str, Loc, list[str], dict[int, str | None]]] = []
         for f, others in zip(found, made, strict=True):
             _accept, loc = where[(f.item, orth)]

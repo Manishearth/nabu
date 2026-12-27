@@ -4,6 +4,8 @@
   every course on 2026-12-15 (issue #34; Rulings of 2026-12-15, at the end)
 - Amended by [0183](0183-binding-guard-first-person.md) (Proposed, 2026-12-20, issue #307): the binding guard of #104
   is the first person's, by person alone; a second person is never refused
+- Amended by [0197](0197-composing-in-katantra.md) (Proposed, 2026-12-27): Katantra's engine writes the composed
+  sentence whole; the pipeline says which words and lexemes to try
 - Amended by [0184](0184-lexical-swap-sample-rule.md) (2026-12-20, issue #135): a release keeps lexical
   swaps with at least 20 read as still composed, stale entries dropped, rejections kept and blocking
 - Amended by [0186](0186-valency-frames.md) (2026-12-20, issue #161): a lexeme's valency frame blocks a swap

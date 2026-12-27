@@ -1,5 +1,5 @@
 """Sentences composed from chg's own: a subject swapped, its head made again by the merge
-(nabu.compose over core-cli `find-heads`, `phrase-swaps`, `phrase-variants` and `spell`)."""
+(nabu.compose over core-cli `find-heads`, `sentence-swaps` and `sentence-variants`)."""
 
 from __future__ import annotations
 
@@ -13,12 +13,10 @@ from nabu.compiler.gates import gate_texts, says
 from nabu.compose import (
     Composed,
     add_to_reverse,
-    beside_choice,
     candidates,
     compose,
     plain_line,
     refusals,
-    respell,
     reverse_lines,
 )
 from nabu.heads import find
@@ -103,14 +101,6 @@ def test_a_composed_sentence_has_its_variants(core_cli: CoreCli) -> None:
     assert siz.variants == ["سیز یخشی.", "یخشیسیز."]
     # män kättim with ular: the pronoun, -lAr or both left out.
     assert made[("s.cf07.1", "ular")].variants == ["اولار کتتی.", "کتتیلار.", "کتتی."]
-
-
-def test_respell_leaves_a_word_out_with_its_space() -> None:
-    text, surfaces = "اولار شهردین چیقتیلار.", ["اولار", "شهردین", "چیقتیلار"]
-    assert respell(text, surfaces, {1: None}) == "شهردین چیقتیلار."
-    assert respell(text, surfaces, {3: None}) == "اولار شهردین."
-    assert respell(text, surfaces, {3: "چیقتی"}) == "اولار شهردین چیقتی."
-    assert respell(text, ["nowhere"], {}) is None
 
 
 def test_a_variant_joins_its_reverse_set() -> None:
@@ -375,21 +365,6 @@ def test_a_clitic_never_stands_for_a_free_pronoun(core_cli: CoreCli) -> None:
     assert not swapped & {"lexeme:nos", "lexeme:me", "lexeme:te", "lexeme:se"}
 
 
-def test_a_word_beside_a_changed_one_is_written_as_the_course_writes_them() -> None:
-    # grc writes a final acute grave before another word and an enclitic's accent by the word
-    # before it (`beside` alternatives): each two tokens beside a change, one of whose spelling
-    # its neighbour chooses, must be two the course writes side by side, or nothing is composed.
-    stream: list[int | str] = [1, 2, "."]
-    pairs = {(None, "ὁ"), ("ὁ", "υἱός"), ("υἱός", "."), ("ὁ", "υἱὸς"), ("υἱὸς", "καὶ")}
-    surfaces = ["ὁ", "πατήρ"]
-    options = {2: ["υἱὸς", "υἱός"]}
-    varies = {2: True}
-    assert beside_choice(stream, options, varies, surfaces, pairs) == {2: "υἱός"}
-    assert beside_choice([1, 2, 3], options, varies, ["ὁ", "πατὴρ", "ἐστι"], pairs) is None
-    # A word whose spelling nothing beside it chooses needs no such evidence.
-    assert beside_choice(stream, {2: ["νύξ"]}, {2: False}, surfaces, set()) == {2: "νύξ"}
-
-
 def test_a_pointed_course_reads_beside_from_its_vocalization_layer(core_cli: CoreCli) -> None:
     # hbo spells its words in its vocalized layer (`pointed`): the spirant after a vowel and the
     # conjunctive dagesh are chosen by the word before (#298); וָ is by the word's own stress (#461),
@@ -509,11 +484,12 @@ def test_a_capital_of_the_word_itself_is_not_given_to_another(core_cli: CoreCli)
 
 def test_a_word_written_by_the_next_is_not_guessed(core_cli: CoreCli) -> None:
     # sk v, vo; k, ku; s, so stand as the course writes them before the new word's letter: no
-    # vo mobil (s.u16.2), K káve (s.cf07.12), so izbou (s.cf07.19) or v farbe (s.cv08.10).
+    # vo mobil (s.u16.2), K káve (s.cf07.12) or v farbe (s.cv08.10). Which of s, so stands before
+    # a word is stated (`writing.beside`): Hovorím so sestrou (s.cf07.19), s izbou.
     made = _sk(core_cli)
     texts = {c.text for c in made.values()}
     assert not any(t.startswith("Vo mobil") or t.startswith("K káve") for t in texts)
-    assert ("s.cf07.19", "izba") not in made
+    assert made[("s.cf07.19", "izba")].text == "Hovorím s izbou."
     assert ("s.cv08.10", "farba") not in made
 
 
