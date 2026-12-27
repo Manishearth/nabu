@@ -23,7 +23,7 @@ from typing import Any, ClassVar
 import pytest
 
 from nabu import yamlio
-from nabu.audio import espeak, jyutping
+from nabu.audio import espeak
 from nabu.audio.course import (
     Item,
     audio_dir,
@@ -42,6 +42,7 @@ from nabu.formkey import is_form
 from nabu.items import Content
 from nabu.paths import LANGUAGES
 from nabu.schema.models import AudioVoice
+from nabu.schemes import plugins
 
 from .conftest import REQUIRE_TOOLS, ROOT, CoreCli, trimmed_copy
 from .units import content, grapheme, lexeme, sentence, token, unit
@@ -63,16 +64,6 @@ needs_espeak = pytest.mark.skipif(
 needs_speech = pytest.mark.skipif(
     not SPEECH, reason="needs the speech models (uv sync --group speech; NABU_SPEECH=1)"
 )
-
-
-def test_jyutping_phones() -> None:
-    assert jyutping.phones("ngan4 hong4") == ["ŋ", "ɐ", "n", "h", "ɔː", "ŋ"]
-    assert jyutping.phones("haang4 lou6") == ["h", "aː", "ŋ", "l", "o", "u"]
-    assert jyutping.phones("m4 goi1") == ["m", "k", "ɔː", "i"]
-    assert jyutping.phones("ng5") == ["ŋ"]
-    assert jyutping.phones("gwong2 zau1") == ["k", "w", "ɔː", "ŋ", "ts", "ɐ", "u"]
-    with pytest.raises(ValueError):
-        jyutping.phones("hong")  # no tone
 
 
 @needs_espeak
@@ -450,6 +441,8 @@ def test_forced_alignment_finds_token_onsets_within_80_ms() -> None:
     """Against eSpeak NG's own word onsets (exact by construction)."""
     from nabu.audio.phones import align_words
 
+    phones = plugins("jyutping").phones
+    assert phones is not None
     cases = [
         ("ngo5 dei6 hai6 hok6 saang1", "yue-Latn-jyutping"),
         ("ngan4 hong4 haang4 lou6", "yue-Latn-jyutping"),
@@ -460,7 +453,7 @@ def test_forced_alignment_finds_token_onsets_within_80_ms() -> None:
     errors: list[float] = []
     for job, s in zip(jobs, espeak.synthesize_all(jobs), strict=True):
         if job.voice == "yue-Latn-jyutping":
-            words = [jyutping.phones(syllable) for syllable in job.text.split()]
+            words = [phones(syllable) for syllable in job.text.split()]
         else:
             words = espeak.phonemes(job.text, job.voice)
         truth = [w.ms for w in s.words if w.length]

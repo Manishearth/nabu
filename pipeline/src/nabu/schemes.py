@@ -6,28 +6,36 @@ reads (@nabu/schema/schemes): its language, how its readings divide, a typed
 syllable's shape, its tones and their pitch. Shared rules are written once, against that data, and
 pinned to core's by the conformance vectors (`syllables`, `tone`: conformance/pronounce.json).
 
-What the pipeline *does* with a scheme's readings, where it can, is code, registered by scheme in
-`plugins`: eSpeak NG phonemes and IPA for voices, whether a spelling settles a reading, phones for
-alignment, a word card's citation form, readings of written text for the round trip, and a reading
-in Latin letters for an alphabet track. A new scheme is a data file; it needs code only for what
-voices and checks do with it.
+How a reading is said, written in Latin letters, spelled or cited, and how one is got from a
+written word, is the scheme's too, as rules (`rewrites`), run by core (nabu.rewriting). What the
+pipeline does with them is in `plugins`: the signs each kind of voice takes, made from the IPA by
+nabu/audio/phonemes.yaml, and the little that is code: which spellings settle a Cantonese reading,
+and the readings of written Cantonese.
 """
 
 from __future__ import annotations
 
 import unicodedata
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cache
+from typing import Any
 
 import regex
 
 from nabu import yamlio
-from nabu.paths import SCHEMES
+from nabu.paths import PHONEMES, SCHEMES
+from nabu.rewriting import (
+    CITATION,
+    IPA,
+    LATIN,
+    READING,
+    SPELLING,
+    by_statement,
+    rewrite,
+    states,
+)
 from nabu.schema.models import ReadingScheme
-
-#: IPA tone letters for Chao's 1 (lowest) to 5 (highest).
-TONE_LETTERS = "˩˨˧˦˥"
 
 
 @cache
@@ -99,17 +107,6 @@ def toneless(name: str, syllable: str) -> str:
     return syllable if tones is None else regex.sub(tones.marks, "", syllable)
 
 
-def tone_letters(name: str, value: str, checked: bool = False) -> str:
-    """A tone's contour as IPA tone letters, from its data: 55 is ˥˥; in a checked syllable, its
-    shorter contour where it has one."""
-    tones = scheme(name).tones
-    if tones is None or value not in tones.values:
-        raise ValueError(f"no tone {value!r} in {name}")
-    t = tones.values[value]
-    letters = t.checked if checked and t.checked is not None else t.letters
-    return "".join(TONE_LETTERS[int(d) - 1] for d in letters)
-
-
 # ---------------------------------------------------------------------------- plug-ins
 
 
@@ -145,47 +142,69 @@ class Plugins:
     #: `nabu readings --fill` pins for a token with no reading yet (Tiberian: #341).
     stressed: Callable[[str, int, bool], str] | None = None
     #: A word's reading drafted from its spelling (Tiberian: the pointed word, `bound` to the next
-    #: by the scheme's binding mark, nabu.audio.pointing), where the scheme's readings are not
+    #: by the scheme's binding mark), where the scheme's readings are not
     #: spelled from the form: what the gate builder pins on a word it writes (a draft, REVIEW).
     drafted: Callable[[str, bool], str] | None = None
 
 
 @cache
+def _phonemes() -> dict[str, dict[str, dict[str, Any]]]:
+    """nabu/audio/phonemes.yaml: by scheme, the signs each kind of voice takes."""
+    data: dict[str, dict[str, dict[str, Any]]] = yamlio.load(PHONEMES.read_text(encoding="utf-8"))
+    return data
+
+
+def _signs(name: str, kind: str) -> Callable[[str], str] | None:
+    """A reading as a kind of voice takes it: its IPA, then the signs of phonemes.yaml."""
+    found = _phonemes().get(name, {}).get(kind)
+    if found is None:
+        return None
+    statement = {k: v for k, v in found.items() if k != "take"}
+    take = tuple(str(x) for x in found.get("take", []))
+    return lambda reading: by_statement(statement, rewrite(name, IPA, reading, take))
+
+
+def _between(convert: Callable[[str], str] | None) -> Callable[[str], str] | None:
+    """In the brackets eSpeak NG and Piper read phonemes in."""
+    return None if convert is None else lambda reading: f"[[{convert(reading)}]]"
+
+
+@cache
 def plugins(name: str) -> Plugins:
-    """The scheme's plug-ins; ValueError for a scheme with no data."""
-    scheme(name)
-    from nabu import greek_translit
-    from nabu.audio import attic, jyutping, pointing, tiberian, toki_pona
+    """What can be done with the scheme's readings; ValueError for a scheme with no data."""
+    data = scheme(name)
 
-    registry = {
-        "jyutping": Plugins(
-            ipa=jyutping.ipa,
-            settled=jyutping.settled,
-            phones=jyutping.phones,
-            read=jyutping.of_characters,
-        ),
-        "tiberian": Plugins(
-            espeak=tiberian.espeak,
-            piper=tiberian.piper,
-            drafted=_pointed,
-            stressed=pointing.stressed,
-        ),
-        "lasina": Plugins(espeak=toki_pona.espeak),
-        "attic": Plugins(
-            espeak=attic.espeak,
-            piper=attic.piper,
-            cite=attic.cited,
-            latin=greek_translit.word,
-            spelling=attic.surface,
-        ),
-    }
-    return registry.get(name, Plugins())
+    def to(what: str) -> Callable[[str], str] | None:
+        return (lambda text: rewrite(name, what, text)) if states(data, what) else None
 
+    phones = _signs(name, "phones")
+    read = to(READING)
+    # A written word bound to the next, as its reading's rules take it: what binds it, after it.
+    mark = "" if data.bound is None else data.bound.before
 
-def _pointed(word: str, bound: bool) -> str:
-    from nabu.audio.pointing import reading
+    def drafted(word: str, bound: bool) -> str:
+        assert read is not None
+        return read(word + (mark if bound else ""))
 
-    return reading(word, bound=bound).text
+    found = Plugins(
+        espeak=_between(_signs(name, "espeak")),
+        piper=_between(_signs(name, "piper")),
+        ipa=to(IPA),
+        phones=None if phones is None else lambda reading: phones(reading).split(),
+        cite=to(CITATION),
+        latin=to(LATIN),
+        spelling=to(SPELLING),
+        drafted=None if read is None else drafted,
+        # The syllable of the stress goes after the word (the scheme's `reading`).
+        stressed=None
+        if read is None
+        else lambda word, stress, bound: drafted(f"{word}{stress}", bound),
+    )
+    if name == "jyutping":
+        from nabu.audio import jyutping
+
+        return replace(found, settled=jyutping.settled, read=jyutping.of_characters)
+    return found
 
 
 def reader(language: str) -> str | None:

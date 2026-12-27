@@ -1,7 +1,7 @@
-"""Reading schemes are data (ADR 0109): packages/katantra/schemes, read here (nabu.schemes) and
-by core (@nabu/schema/schemes, generated). The rules both apply to that data are pinned to the same
-conformance vectors (conformance/pronounce.json: reading-syllables, reading-tone), which the
-core-cli harnesses run against core."""
+"""Reading schemes are data (ADR 0109): packages/katantra/schemes, read here (nabu.schemes) and by
+core (@nabu/schema/schemes, generated, without the `rewrites` no device runs). The rules both
+apply to that data are pinned to the same conformance vectors (conformance/pronounce.json:
+reading-syllables, reading-tone), which the core-cli harnesses run against core."""
 
 from __future__ import annotations
 
@@ -21,7 +21,6 @@ from nabu.schemes import (
     schemes,
     syllables,
     tone,
-    tone_letters,
     toneless,
 )
 
@@ -60,7 +59,7 @@ def test_core_gets_the_same_data() -> None:
         yamlio.load(p.read_text(encoding="utf-8"))
         for p in sorted((ROOT / "packages/katantra/schemes").glob("*.yaml"))
     ]
-    assert generated == source
+    assert generated == [{k: v for k, v in s.items() if k != "rewrites"} for s in source]
     assert sorted(schemes()) == [s["id"] for s in source]
 
 
@@ -81,11 +80,7 @@ def test_every_reading_named_anywhere_has_a_scheme() -> None:
                 assert found.ipa is not None and found.settled is not None, path
 
 
-def test_jyutping_tones_as_ipa_letters() -> None:
-    """Chao's letters from the data, as voices that take IPA get them (55 ˥˥, checked 5 ˥)."""
-    assert [tone_letters("jyutping", t) for t in "123456"] == ["˥˥", "˧˥", "˧˧", "˨˩", "˨˧", "˨˨"]
-    assert [tone_letters("jyutping", t, checked=True) for t in "136"] == ["˥", "˧", "˨"]
-    assert tone_letters("jyutping", "2", checked=True) == "˧˥"
+def test_toneless() -> None:
     assert toneless("jyutping", "hou2") == "hou"
     assert toneless("pinyin", "hǎo") == "hǎo"
 
@@ -94,7 +89,7 @@ def test_what_the_pipeline_does_with_each_scheme() -> None:
     assert reader("yue") == "jyutping"
     assert reader("cmn") is None
     assert plugins("pinyin") == Plugins()
-    assert plugins("attic").cite is not None and plugins("tiberian").espeak is not None
+    assert plugins("attic").cite is not None and plugins("tiberian").piper is not None
     with pytest.raises(ValueError, match="no reading scheme"):
         plugins("yale")
 

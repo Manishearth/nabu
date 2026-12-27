@@ -43,6 +43,12 @@ def orthography_file(orthography: str) -> Path:
     return LANGUAGES / language / "orthographies" / f"{orthography.replace('/', '.')}.yaml"
 
 
+@cache
+def orthography(name: str) -> Fields:
+    """What Katantra says of an orthography, whether or not Nabu has a profile of it."""
+    return cast(Fields, yamlio.load(orthography_file(name).read_text(encoding="utf-8")))
+
+
 def own_file(orthography: str) -> Path:
     """Nabu's half of a profile."""
     return PROFILES / f"{orthography.replace('/', '.')}.yaml"

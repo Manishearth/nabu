@@ -11,7 +11,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 - Typed Latin is graded as logographs in sitelen pona (the `logographs` step), names against their cartouches. Every
   logograph token pins `readings: {lasina: word}` (ruby, char-read; off until chosen, then over every word or new words
   only: `fade: by-facet`, ADR 0131's amendment of 2026-11-23); Latin tokens pin it too: it is what the voices say,
-  as eSpeak NG phonemes (nabu/audio/toki_pona.py). After a sentence changes, `nabu audio generate ../courses/tok`.
+  as eSpeak NG phonemes (pipeline/src/nabu/audio/phonemes.yaml). After a sentence changes, `nabu audio generate ../courses/tok`.
   The voice is iffy (ADR 0091): no listening exercises, clips only where the text is shown.
 - The font (sitelen seli kiwen juniko, OFL) is built, never committed: packages/ui/src/fonts/manifest.json pins its
   upstream and subset, `pnpm fonts` writes it (ADR 0151).

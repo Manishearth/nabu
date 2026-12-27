@@ -331,17 +331,23 @@ def tiberian_reading(
         ),
     ],
 ) -> None:
-    """The Tiberian reading of pointed words, as the hbo course pins them (ADR 0082): the reading,
-    its IPA, and where its stress came from."""
-    from nabu.audio import tiberian
-    from nabu.audio.pointing import reading, strip_accents
+    """The Tiberian reading of pointed words, as the hbo course pins them (ADR 0082): the word as
+    the course writes it, its reading and its IPA."""
+    from nabu.corecli import CoreCli
+    from nabu.schemes import plugins, scheme
 
-    for argument in words:
-        parts = argument.strip().split("\u05be")
-        for k, word in enumerate(parts):
-            r = reading(word, bound=k < len(parts) - 1)  # a final ׃ makes it verse-final
-            shown = strip_accents(word.strip().removesuffix("\u05c3"))
-            typer.echo(f"{shown}\t{r.text}\t{tiberian.ipa(r.text)}\t{r.stress}")
+    found = plugins("tiberian")
+    bound = scheme("tiberian").bound
+    assert found.drafted is not None and found.ipa is not None and bound is not None
+    with CoreCli() as cli:
+        for argument in words:
+            parts = argument.strip().split(bound.before)
+            for k, word in enumerate(parts):
+                reading = found.drafted(
+                    word, k < len(parts) - 1
+                )  # a final \u05c3 makes it verse-final
+                shown = cli.result("normalize", profile="hbo-Hebr/tiberian", text=word)
+                typer.echo(f"{shown}\t{reading}\t{found.ipa(reading)}")
 
 
 @app.command("attic")
@@ -356,15 +362,18 @@ def attic_reading(
     ],
 ) -> None:
     """How the grc voices say a reading (ADR 0087): its written form, its IPA (CGCG §1.15) and the
-    eSpeak NG phonemes, or why it cannot be said (an unmarked length)."""
-    from nabu.audio import attic
+    phonemes a Piper voice takes, or why it cannot be said (an unmarked length)."""
+    from nabu.rewriting import RewriteError
+    from nabu.schemes import plugins
 
+    found = plugins("attic")
+    assert found.spelling is not None and found.ipa is not None and found.piper is not None
     failed = False
     for reading in readings:
         try:
-            typer.echo(f"{attic.surface(reading)}\t{attic.ipa(reading)}\t{attic.espeak(reading)}")
-        except attic.AtticReadingError as e:
-            typer.echo(f"{reading}\t{e}", err=True)
+            typer.echo(f"{found.spelling(reading)}\t{found.ipa(reading)}\t{found.piper(reading)}")
+        except RewriteError as e:
+            typer.echo(str(e), err=True)
             failed = True
     if failed:
         raise typer.Exit(1)

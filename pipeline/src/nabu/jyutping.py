@@ -29,6 +29,7 @@ import regex
 import yaml
 
 from nabu import yamlio
+from nabu.profiles import orthography
 
 HANT = "yue-Hant-HK/standard"
 LATN = "yue-Latn/jyutping"
@@ -180,16 +181,10 @@ def _most(counter: Counter[str] | None) -> str | None:
     return None if not counter else counter.most_common(1)[0][0]
 
 
-#: Spellings typed for another word (the course's typing variants): read as that word. REVIEW
-VARIANT_SPELLINGS = {
-    "既": "嘅",
-    "無": "冇",
-    "哂": "晒",
-    "岩": "啱",
-    "訓": "瞓",
-    "野": "嘢",
-    "黎": "嚟",
-}
+#: Spellings typed for another word: read as that word. Katantra's, of the orthography.
+VARIANT_SPELLINGS: dict[str, str] = next(
+    v["map"] for v in orthography("yue-Hant-HK/standard")["variants"] if v["id"] == "sound-alike"
+)
 #: How the course uses these characters where neither the sentence nor the course pins them, and
 #: PyCantonese reads another word (會 wui6 "meeting" for wui5 "will", 位 wai6 for the classifier
 #: wai2, 吓 haa2 for the delimitative haa5, 頂 ding2 for the classifier deng2, 咁 gam3 "so" for
