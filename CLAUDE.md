@@ -287,7 +287,8 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   Reviews answered right clear what is due in every course (test/due.test.ts): keep it so.
 - Readings on new words only (ADR 0131): <T> fades ruby only inside `FadeReadings` by `readingsShown` (pass it wherever
   `known` goes); never in a gloss, the word list, or on a word pressed, highlighted or asked about. Reading cards hide the
-  asked word's reading until answered (`answerReadingHidden`). A gloss always shows a reading (`glossRuby`). The
+  asked word's reading until answered (`answerReadingHidden`). A reading is typed only once
+  read right by choice, in every scheme. A gloss always shows a reading (`glossRuby`). The
   feedback's right answer and an answered word bank's tiles are tappable.
 - Writing side (ADR 0142, 0148): a typed word that says the expected one by a fixed correspondence has the right sound
   and wrong letter (orthographic, never a typo). `spelling-choice` offers the word among its other spellings
