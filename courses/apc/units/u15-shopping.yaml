@@ -124,6 +124,47 @@ sentences:
       reverse: (sobbati|sobbate|sebbati|sabbati) (zghir|zgheer)
   translations:
     en: My (shoe is|shoes are) (too|) small.
+- id: s.shop.400
+  node: apc.shop.clothes
+  forms:
+    apc-Arab/standard:
+      text: التياب هون رخيصة.
+      tokens: [{surface: التياب, lexemes: [{lexeme: el, surface: ال}, {lexeme: tyeb, surface: تياب, base: true}, {lexeme: pl.noun}]}, {surface: هون, lexeme: hon}, {surface: رخيصة, lexemes: [{lexeme: rkhis, base: true}, {lexeme: fs}]}]
+      reverse: |-
+        (التياب|الثياب) هون (رخيصة|رخيصين)
+    apc-Latn/arabizi:
+      text: el tyeb hon rkhise.
+      tokens: [{surface: el, lexeme: el}, {surface: tyeb, lexemes: [{lexeme: tyeb, base: true}, {lexeme: pl.noun}]}, {surface: hon, lexeme: hon}, {surface: rkhise, lexemes: [{lexeme: rkhis, base: true}, {lexeme: fs}]}]
+      reverse: |-
+        (el|l|il) (tyeb|tiyeb|tyab|tieb) (hon|hoon) (rkhise|rkhisa|rkhisin)
+  translations:
+    en: |-
+      (The|) clothes here are (cheap|inexpensive).
+      (The|) clothes are cheap here.
+  provenance:
+    author: llm:claude@apc-deflected-v1
+    status: draft
+- id: s.shop.401
+  node: apc.shop.clothes
+  tags:
+  - {persons: {addressee: f}}
+  forms:
+    apc-Arab/standard:
+      text: تيابك حلوة.
+      tokens: [{surface: تيابك, lexemes: [{lexeme: tyeb, surface: تياب, base: true}, {lexeme: pl.noun}, {lexeme: poss-2fs, surface: ك}], vocalized: تْيابِك}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true}, {lexeme: fs}]}]
+      reverse: |-
+        (تيابك|ثيابك) (حلوة|حلوين)
+    apc-Latn/arabizi:
+      text: tyebik 7elwe.
+      tokens: [{surface: tyebik, lexemes: [{lexeme: tyeb, surface: tyeb, base: true}, {lexeme: pl.noun}, {lexeme: poss-2fs, surface: ik}]}, {surface: 7elwe, lexemes: [{lexeme: 7elo, base: true}, {lexeme: fs}]}]
+      reverse: |-
+        (tyebik|tyabik|tiyebik) (7elwe|7ilwe|7elwin)
+  translations:
+    en: |-
+      Your clothes are (nice|pretty|lovely|beautiful).
+  provenance:
+    author: llm:claude@apc-deflected-v1
+    status: draft
 - id: s.shop.7
   node: apc.shop.colours
   forms:
