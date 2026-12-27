@@ -175,9 +175,7 @@ def trimmed_copy(
     (no other tracks), for a test that needs a few units and compiles the copy: a whole course takes
     seconds. Its lexicons are Katantra's, in parent/lexicons. Given a cli, the copy is compiled
     and must have no errors: the course's own lexicon is then a copy, with the pinned forms only the
-    units left out write taken out (each would be `form.pinned-differs`, an error: apc's), and a
-    merged lexeme only the units left out teach (apc's singular, taught in u05) taught by the last
-    lesson kept."""
+    units left out write taken out (each would be `form.pinned-differs`, an error: apc's)."""
     out = parent / "courses" / course
     shutil.copytree(
         ROOT / "courses" / course, out, ignore=None if audio else shutil.ignore_patterns("audio")
@@ -221,19 +219,6 @@ def trimmed_copy(
             else:
                 lexeme.pop("forms", None)
         file.write_text(yamlio.dump(lexicon), encoding="utf-8")
-    later = {
-        m.group(1)
-        for d in diags.items
-        if d.lint == "curriculum.never-introduced"
-        if (m := re.search(r" uses (\S+), which no node introduces$", d.message))
-    }
-    if later:
-        kept = out / units[-1]
-        unit = cast(dict[str, Any], yamlio.load(kept.read_text(encoding="utf-8")))
-        lesson = [n for n in cast(list[dict[str, Any]], unit["nodes"]) if n["kind"] == "lesson"][-1]
-        lesson["introduces"] = [*lesson["introduces"], *sorted(later)]
-        kept.write_text(yamlio.dump(unit), encoding="utf-8")
-    if differs or later:
         diags, _ = compile_course(out, cli)
     errors = [d.format() for d in diags.items if d.severity == "error"]
     assert not errors, errors

@@ -44,12 +44,13 @@ describe("apc's paradigms", () => {
     expect(part?.lang).toBe(shereb?.forms?.[arab.orthography]?.[0]?.lang);
     expect(part?.tokens).toEqual([{ kind: "lexical", surface: "بْيِشْرَب", tileGroup: 0, lexemes: [{ lexeme: "lexeme:shereb", feats: cellFeats(HE_PRESENT) }] }]);
     expect(principalParts(latn.lexicon, lexemesById(latn).get("lexeme:shereb"), latn.orthography).map(surfaceOf)).toEqual(["byeshrab"]);
-    // An adjective has paradigms but no principal parts; a noun neither.
+    // An adjective and a noun have paradigms but no principal parts.
     expect(principalParts(arab.lexicon, lexemesById(arab).get("lexeme:kbir"), arab.orthography)).toEqual([]);
     expect(lexemesById(arab).get("lexeme:kbir")?.paradigm).toBeDefined();
-    // A noun's sound plural is made by a rule; one with no plural stated has its singular alone, never as its plural.
-    expect(arab.lexicon.cells?.["NOUN"]).toEqual(["Number=Plur", "Number=Sing"]);
-    expect(lexemesById(latn).get("lexeme:m3allem")?.paradigm?.[latn.orthography]).toEqual(["m3allmin", "m3allem"]);
+    // A noun's plural is shown where one is given (the sound plural of marra), never its singular in its place (bet).
+    expect(principalParts(latn.lexicon, lexemesById(latn).get("lexeme:marra"), latn.orthography)).toEqual([]);
+    expect(latn.lexicon.cells?.NOUN).toEqual(["Number=Plur", "Number=Sing"]);
+    expect(lexemesById(latn).get("lexeme:marra")?.paradigm?.[latn.orthography]).toEqual(["marrat", "marra"]);
     expect(lexemesById(latn).get("lexeme:bet")?.paradigm?.[latn.orthography]).toEqual([null, "bet"]);
   });
 
