@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any, cast
 
 from pydantic import BaseModel
 
-from nabu.atoms import report, scheme_relations
+from nabu.atoms import SHORT, Hosts, Report, by_sound, report, scheme_relations
 from nabu.gates import analyse, measure
 from nabu.schema.models import BundleAtom, BundleGateTest, BundleUnit
 
@@ -38,6 +38,7 @@ def gate_units(ctx: Ctx, course: CourseSource, units: list[Unit], compiled: Comp
     facets = [str(getattr(f, "value", f)) for f in course.facets] if course.facets else None
     needs = measure(r, compiled.lexicon, facets)
     compiled.atoms, compiled.gate_needs = r, needs
+    rule_lints(ctx, course, units, r)
     found = analyse(r, needs, compiled.tokens, compiled.units, ctx.cli, schemes)
     where: dict[str, Loc] = {}
     first: dict[str, Loc] = {}
@@ -117,6 +118,50 @@ def gate_units(ctx: Ctx, course: CourseSource, units: list[Unit], compiled: Comp
         )
         for u in compiled.units
     ]
+
+
+def rule_lints(ctx: Ctx, course: CourseSource, units: list[Unit], r: Report) -> None:
+    """Where the course falls short of its rules (ADR 0172 §1a): a track's atoms its lessons write
+    on no word (`rule.unexercised`) or on one (`rule.single-host`), at the node that introduces the
+    atom's lexeme or rule, else at the track's first unit; and the alternations stated on several
+    lexemes (`rule.repeated-alternation`)."""
+    first: dict[str, Loc] = {}
+    taught: dict[tuple[str, str], Loc] = {}
+    for unit in units:
+        first.setdefault(unit.track, unit.doc.loc("id"))
+        for ni, node in enumerate(unit.source.nodes):
+            for part in node.introduces or []:
+                taught.setdefault((unit.track, str(part)), unit.doc.loc("nodes", ni))
+    for track in r.tracks:
+        if track not in first:
+            continue
+        for kind, by_atom in r.atoms.items():
+            for atom in sorted(by_atom):
+                if r.status(kind, atom, track) not in SHORT:
+                    continue
+                hosts = by_atom[atom].get(track) or Hosts()
+                loc = taught.get((track, atom.split("|", 1)[0]), first[track])
+                others = sorted(hosts.askable - set(hosts.written))
+                could = f"; it could be on {', '.join(others[:4])}" if others else ""
+                if hosts.written:
+                    ctx.diags.report(
+                        "rule.single-host",
+                        f"{atom} ({track}): only {next(iter(hosts.written))} has it{could}",
+                        loc,
+                    )
+                else:
+                    ctx.diags.report(
+                        "rule.unexercised",
+                        f"{atom} ({track}): no lesson sentence writes it{could}",
+                        loc,
+                    )
+    for a in r.alternations:
+        if by_sound(a) and first:
+            ctx.diags.report(
+                "rule.repeated-alternation",
+                f"{', '.join(a.lexemes)}: chosen alike ({' | '.join(a.conditions)})",
+                next(iter(first.values())),
+            )
 
 
 def _said(tokens: list[dict[str, Any]]) -> tuple[object, ...]:

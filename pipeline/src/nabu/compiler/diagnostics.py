@@ -463,6 +463,30 @@ _LINTS = [
         "sentence that breaks the cycle is better.",
     ),
     Lint(
+        "rule.unexercised",
+        "warning",
+        5,
+        "An atom a track teaches (an allomorph of a bound lexeme, a branch of a rule, a rule of "
+        "its spelling or reading) that none of its lesson sentences writes (ADR 0172 §1a). Atoms "
+        "every word of which is closed-class, or states as its own quirk, are let through.",
+    ),
+    Lint(
+        "rule.single-host",
+        "warning",
+        5,
+        "An atom a track's lesson sentences write on one word only, where it could be learned by "
+        "heart and never as a rule (ADR 0172 §1a: two words a lesson). Let through where the "
+        "track has just two words for it: one teaches and the other is its gate's.",
+    ),
+    Lint(
+        "rule.repeated-alternation",
+        "info",
+        5,
+        "Three or more bound lexemes choose among their allomorphs by the same sounds (ADR 0172 "
+        "§1): one alternation stated several times, which a learner must then prove apart. It "
+        "could be stated once, as phonology.",
+    ),
+    Lint(
         "curriculum.unused",
         "warning",
         5,

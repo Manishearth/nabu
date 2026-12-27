@@ -376,4 +376,9 @@ own says so yet). The mechanism is the proposal.
   the words left: of none, it is no target; of one, it is that word's own (אֱלֹהִים, God or gods); of two or more, it is
   gated as before. Of the 15 courses' endings only this one changes.
 
+**The lints of §1 and §1a** are built since 2026-12-27 (`nabu.compiler.gates.rule_lints`), over every kind of atom. Both
+warnings leave out what `nabu atoms` calls not short (`paired`, `closed`, `quirk`, `gap`); they become errors once the
+courses have none. `rule.repeated-alternation` lists alternations chosen by sound alone: the classes several case
+endings share are a declension's table, one rule already.
+
 What is left of §8 is [#600](https://github.com/iwsfutcmd/nabu/issues/600).

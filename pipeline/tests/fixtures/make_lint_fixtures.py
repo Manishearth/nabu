@@ -1086,6 +1086,28 @@ def _apc_gates(c: Course, words: list[str]) -> None:
     )
 
 
+def _apc_endings(c: Course) -> None:
+    """Three possessive endings chosen alike, one shape after a y and one elsewhere, the first
+    taught and written nowhere (ADR 0172)."""
+    _apc_gates(c, ["bet"])
+    language(c).setdefault("features", {})["Person[psor]"] = ["1", "2", "3"]
+    for person, form in (("1", "\u0646"), ("2", "\u0643"), ("3", "\u0647")):
+        add_lexeme(
+            c,
+            {
+                "id": f"lexeme:poss-{person}",
+                "realises": {"Person[psor]": person},
+                "on": {"at": "after", "pos": ["NOUN"]},
+                "gloss": {"en": f"possessive, person {person}"},
+                "allomorphs": [
+                    {"form": form, "after": {"endsIn": "\u064a"}},
+                    {"form": f"\u064e{form}"},
+                ],
+            },
+        )
+    unit(c)["nodes"][0]["introduces"].append("lexeme:poss-1")
+
+
 def _apc_feature_value(c: Course) -> None:
     """A node of apc, which merges lexemes, introduces the past's feature value, where it should
     introduce perf-1sg, the lexeme that brings it (ADR 0159)."""
@@ -1685,6 +1707,18 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
         "The gate sentence Salom, talaba. says what the lesson sentence Salom, talaba! says: the "
         "same lexemes in the same order, its punctuation aside (ADR 0173).",
         m(_seen_gate),
+    ),
+    "rule.unexercised": (
+        "poss-1 is taught, with a shape after a y and one elsewhere, and no lesson writes either.",
+        m(_apc_endings, APC),
+    ),
+    "rule.single-host": (
+        "The lessons write one of the spelling's rules on bet only.",
+        m(lambda c: _apc_gates(c, ["bet"]), APC),
+    ),
+    "rule.repeated-alternation": (
+        "Three endings each have a shape after a y and one elsewhere.",
+        m(_apc_endings, APC),
     ),
     "curriculum.one-gender": (
         "The only sentence that names its speaker has a man speaking (ADR 0075).",
