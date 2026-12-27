@@ -318,7 +318,16 @@ def compose_into(
                     tokens.append(t)
                     continue
                 new = changed[n]
-                same = authored[orth].get(lexeme_key(new.lexemes), {}).get(new.surface)
+                known = authored[orth].get(lexeme_key(new.lexemes), {})
+                same = known.get(new.surface)
+                small = known.get(new.uncapitalised or "")
+                if (
+                    same is None
+                    and small is not None
+                    and not any(x.surface for x in small.lexemes or [])
+                ):
+                    # The course's own word, with the capital core gave it for opening the sentence.
+                    same = small.model_copy(update={"surface": new.surface})
                 if same is None and not pinned[orth] <= set(new.readings):
                     # A word the course never writes, with no reading the rules make for a scheme
                     # every word of the course pins (hbo's tiberian): not composed.
