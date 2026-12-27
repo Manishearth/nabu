@@ -118,13 +118,13 @@ sentences:
   forms:
     uz-Latn/standard:
       text: Yoz issiq, qish sovuq.
-      tokens: [{surface: Yoz, lexemes: [{lexeme: yoz, base: true}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq}, {surface: qish, lexemes: [{lexeme: qish, base: true}, {lexeme: nom}]}, {surface: sovuq,
-          lexeme: sovuq}]
+      tokens: [{surface: Yoz, lexemes: [{lexeme: yoz, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq, n: 2}, {surface: qish, lexemes: [{lexeme: qish, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom}]}, {surface: sovuq,
+          lexeme: sovuq, n: 4}]
       reverse: Yoz issiq qish sovuq
     uz-Cyrl/standard:
       text: Ёз иссиқ, қиш совуқ.
-      tokens: [{surface: Ёз, lexemes: [{lexeme: yoz, base: true}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq}, {surface: қиш, lexemes: [{lexeme: qish, base: true}, {lexeme: nom}]}, {surface: совуқ,
-          lexeme: sovuq}]
+      tokens: [{surface: Ёз, lexemes: [{lexeme: yoz, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq, n: 2}, {surface: қиш, lexemes: [{lexeme: qish, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom}]}, {surface: совуқ,
+          lexeme: sovuq, n: 4}]
       reverse: Ёз иссиқ қиш совуқ
   translations:
     en: Summer is hot, winter is cold.
@@ -279,13 +279,13 @@ sentences:
   forms:
     uz-Latn/standard:
       text: Samolyot qimmat, poyezd arzon.
-      tokens: [{surface: Samolyot, lexemes: [{lexeme: samolyot, base: true}, {lexeme: nom}]}, {surface: qimmat, lexeme: qimmat}, {surface: poyezd, lexemes: [{lexeme: poyezd, base: true}, {lexeme: nom}]},
-        {surface: arzon, lexeme: arzon}]
+      tokens: [{surface: Samolyot, lexemes: [{lexeme: samolyot, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: qimmat, lexeme: qimmat, n: 2}, {surface: poyezd, lexemes: [{lexeme: poyezd, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom}]},
+        {surface: arzon, lexeme: arzon, n: 4}]
       reverse: Samolyot qimmat poyezd arzon
     uz-Cyrl/standard:
       text: Самолёт қиммат, поезд арзон.
-      tokens: [{surface: Самолёт, lexemes: [{lexeme: samolyot, base: true}, {lexeme: nom}]}, {surface: қиммат, lexeme: qimmat}, {surface: поезд, lexemes: [{lexeme: poyezd, base: true}, {lexeme: nom}]},
-        {surface: арзон, lexeme: arzon}]
+      tokens: [{surface: Самолёт, lexemes: [{lexeme: samolyot, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: қиммат, lexeme: qimmat, n: 2}, {surface: поезд, lexemes: [{lexeme: poyezd, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom}]},
+        {surface: арзон, lexeme: arzon, n: 4}]
       reverse: Самолёт қиммат поезд арзон
   translations:
     en: The plane is expensive, the train is cheap.
@@ -895,13 +895,13 @@ stories:
         uz-Latn/standard:
           text: Mana, biletlar menda. Mehmonxona ham tayyor.
           tokens: [{surface: Mana, lexeme: mana}, {surface: biletlar, lexemes: [{lexeme: bilet, surface: bilet, base: true}, {lexeme: pl, surface: lar}, {lexeme: nom}]}, {surface: menda, lexemes: [{lexeme: men,
-                  surface: men, base: true}, {lexeme: loc, surface: da}]}, {surface: Mehmonxona, lexemes: [{lexeme: mehmonxona, base: true}, {lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: tayyor,
-              lexeme: tayyor}]
+                  surface: men, base: true}, {lexeme: loc, surface: da}]}, {surface: Mehmonxona, lexemes: [{lexeme: mehmonxona, base: true, n: 6, head: 8, rel: nsubj}, {lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: tayyor,
+              lexeme: tayyor, n: 8}]
         uz-Cyrl/standard:
           text: Мана, билетлар менда. Меҳмонхона ҳам тайёр.
           tokens: [{surface: Мана, lexeme: mana}, {surface: билетлар, lexemes: [{lexeme: bilet, surface: билет, base: true}, {lexeme: pl, surface: лар}, {lexeme: nom}]}, {surface: менда, lexemes: [{lexeme: men,
-                  surface: мен, base: true}, {lexeme: loc, surface: да}]}, {surface: Меҳмонхона, lexemes: [{lexeme: mehmonxona, base: true}, {lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: тайёр,
-              lexeme: tayyor}]
+                  surface: мен, base: true}, {lexeme: loc, surface: да}]}, {surface: Меҳмонхона, lexemes: [{lexeme: mehmonxona, base: true, n: 6, head: 8, rel: nsubj}, {lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: тайёр,
+              lexeme: tayyor, n: 8}]
       translations:
         en: Here, I have the tickets. The hotel is ready too.
   - line:

@@ -219,6 +219,22 @@ def test_a_noun_its_frame_does_not_expect_is_marked(
     assert {t for t in plain if marked.get(t) is not False} == set()
 
 
+def test_a_noun_with_no_plural_takes_no_plural_verb(core_cli: CoreCli) -> None:
+    # uz Singlim ishga ketdi: a noun without -lar is one, so ketdilar is no answer, though a
+    # composed sentence takes each value its subject leaves open (apc ana, either gender).
+    _diags, compiled = compiled_course(core_cli, "uz")
+    assert compiled is not None
+    orth = "uz-Latn/standard"
+    seen = 0
+    for c in (c for unit in compiled.units for c in unit.composed or []):
+        form = c.forms[orth]
+        text = "".join(t.surface for t in form.text.tokens)
+        if "lar" not in text:
+            seen += 1
+            assert "lar" not in (form.reverse or ""), (c.id, form.reverse)
+    assert seen > 1000
+
+
 def test_candidates_are_taught_open_and_in_a_fixed_order(core_cli: CoreCli) -> None:
     _diags, compiled = compiled_course(core_cli, "chg")
     assert compiled is not None
