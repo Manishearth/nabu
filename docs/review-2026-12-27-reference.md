@@ -8,6 +8,11 @@ The lines quoted are Nabu's own. Grammars are cited by author, year and printed 
 own knowledge, and for Spanish and Toki Pona that is all there is: the library has no grammar of Spanish, and Toki
 Pona's sources were not read for this.
 
+**Revised the same day** after reading Büring's *Binding Theory* (2005), Janic, Puddu & Haspelmath's *Reflexive
+constructions in the world's languages* (2023), and the chapter on Marathi's reflexives in Dhongade & Wali (2009). Two
+things changed: the reason given for 1, and 5, which is now narrower and leaves Ancient Greek out. The other
+recommendations stand, some with firmer grounds.
+
 ## The rulings asked for
 
 | # | Question | Recommended |
@@ -16,7 +21,7 @@ Pona's sources were not read for this.
 | 2 | *You … you*, both singular | **Change it:** refuse when both are singular; keep it when either is plural |
 | 3 | *She … her* | Never refuse, and change no card |
 | 4 | Slovak *Vidím moju knihu* | Replace the 21 course lines and teach *svoj* later |
-| 5 | Swaps that make the subject the owner | Refuse where the language has a possessive for the subject's own |
+| 5 | Swaps that make *I*, *we* or *you* the owner | Refuse in sk and mr, which prefer a possessive for the subject's own; never for a third person |
 | 6 | The same subject on both sides of a contrast (*we are men, we are women*) | Refuse |
 | 7 | *This*, *that*, *he*, where the language has more or fewer distances | Accept every form the English fits; let a tag narrow it |
 | 8 | How far to look | The clause, as built; state `clause` for another language only when a good line is lost |
@@ -56,7 +61,8 @@ Two facts decide most of what follows:
 
 | | Courses |
 |---|---|
-| A possessive of its own, expected for every person | sk *svoj* (Mistrík 1988, p. 58); mr आपला (Berntsen & Nimbkar 1975, pp. 51–52) |
+| A possessive of its own, for every person | sk *svoj* (Mistrík 1988, p. 58; Naughton 2011, p. 240) |
+| The same, preferred but not required | mr आपला or स्वतःचा (Dhongade & Wali 2009, pp. 265–266) |
 | Expected in the third person only | grc: ἑαυτοῦ for the subject's, αὐτοῦ for another's (van Emde Boas et al. 2019, p. 350) |
 | Can be said, for "own" | chg *öz*, uz *oʻz* (Sjoberg 1997, p. 87), fa خود, mnc *beyei*, lzh 己, yue 自己, jv *dhéwé*, es *propio* |
 | The ordinary possessive only | apc, bar, hbo, tok |
@@ -101,7 +107,19 @@ lines.
 ### 1. *We … me*
 
 ADR 0183 refuses a first-person subject beside a first-person object, in either number, because *we* always includes
-*me*. Nothing in the grammars speaks against it. **Keep it.**
+*me*. Two different things are in that rule:
+
+- ***I … me* is the same person twice.** Where a language has a reflexive for the first person, the plain pronoun is wrong
+  there (Büring 2005, pp. 4–5; chapter 3 for other languages).
+- ***We … me* only overlaps**, and that is not a settled matter of grammar. English speakers disagree about it. Most
+  accept some cases, and some linguists make it depend on whether the group acts together or one by one. Büring calls the
+  evidence inconclusive (pp. 191–193). Languages differ too: Hungarian allows *we … me* and not *I … us* (pp. 199–200).
+
+So the overlap is doubtful, not ungrammatical, and this page was wrong to say only that no grammar speaks against the
+rule. No grammar of the sixteen courses that was read settles it either.
+
+**Recommended: keep it all the same.** A drill should not ask for a sentence whose own speakers disagree about it, and the
+refusal costs next to nothing. ADR 0183 should give that as its reason.
 
 One line gets past it: apc نِحْنا مْنْشيلْنا "we carry us", whose object is an ending on the verb. That is a fault under
 the ruling as it stands, filed as iwsfutcmd/katantra#25.
@@ -112,12 +130,20 @@ You ruled that a second person is never refused, since a speaker can point at tw
 has no pointing: *Сен сени тушундинг* is read as "you understood yourself", which Uzbek says with *oʻz*. The learner sees
 a wrong reflexive, not two people.
 
+The books side with the card. Who *I* and *you* are is fixed by the speech act, which is why some languages need no
+reflexive for them at all (Janic & Puddu 2023, p. 831). So two singular *you*s in one clause are one person unless
+something says otherwise, and where the language has a reflexive for *you*, the plain pronoun is wrong. A plural *you*
+beside a singular one is overlap again, as in 1.
+
 You have since had the narrower rule built for relatives (iwsfutcmd/katantra#17): *¿tú eres tu mami?* is refused and
 *ustedes son tus primos* is kept.
 
 **Recommended:** use that rule here too. Refuse a singular *you* beside another singular *you*; keep the line when either
 is plural. Polite and familiar singulars together (*¿Usted ha tomado tu pastilla hoy?*) are refused as well: they address
 one person in two ways. A possessive in the same form (*Tú conoces a tu abuela*) stays.
+
+This loses a few good lines. In Bavarian the plain pronoun is itself the reflexive, so *Du siachsch di* rightly says "you
+see yourself". Six lines at most are not worth a second rule.
 
 **The other choice:** leave it unguarded and have the prompt say "(to two people)". That needs a tag on each such line.
 
@@ -126,34 +152,47 @@ one person in two ways. A possessive in the same form (*Tú conoces a tu abuela*
 *Ella busca un regalo para ella* and او از او پرسید are read as two people, and so is the English, *She's looking for a
 gift for her*. The two languages leave the same thing open, so the accept sets are right as they are.
 
-Where a plain form can also mean the subject (Hebrew's suffixes, Spanish *para ella*), the English still fits the
-ordinary reading.
+The place in the sentence matters. As a verb's object, a plain third-person pronoun is another person in most languages,
+and always so where it is also a demonstrative (Haspelmath 2023, pp. 42–44, 51), as in chg, mnc, mr and uz. After a
+preposition, or as a possessive, it can often be the subject as well: in English and French (pp. 39–40), and in Marathi
+(Büring 2005, pp. 69–70; Dhongade & Wali 2009, p. 266). Either way there is a sound reading with two people, and the
+English has it too.
+
 **Never refuse; change no card.** An authored line that means *herself* says so in its English.
 
 ### 4. Slovak's *own*
 
-Slovak uses *svoj* for what belongs to the subject, whatever the person (Mistrík 1988, p. 58). The course has **21 lines**
-that use *môj* or *náš* there: 18 gates (*Vidím moju knihu*, *Vidím naše auto*) and 3 lesson lines (*Idem k mojim
-bratom*, *Ideme k mojim bratom*, *Ďakujem mojim kamarátom*). One composed line follows from them. The course
-meant to avoid the subject's own thing until *svoj* is taught ([its closed-first rules](rules/sk-closed.md)), so these
-slipped through.
+Slovak uses *svoj* for what belongs to the subject, whatever the person (Mistrík 1988, p. 58; Naughton 2011, p. 240).
+The course has **21 lines** that use *môj* or *náš* there: 18 gates (*Vidím moju knihu*, *Vidím naše auto*) and 3 lesson
+lines (*Idem k mojim bratom*, *Ideme k mojim bratom*, *Ďakujem mojim kamarátom*). One composed line follows from them.
+The course meant to avoid the subject's own thing until *svoj* is taught ([its closed-first rules](rules/sk-closed.md)),
+so these slipped through.
 
-Slovaks do say *môj* here in speech, but a course should not teach it as the pattern, least of all in gates.
+How wrong *môj* is here, neither grammar says. In Polish, its close relative, the choice in the first and second person is a
+matter of style, and only the third person has to tell the two apart (Janic 2023, pp. 302, 313). Slovak may be the same.
+Even so a course should teach the pattern both grammars give, above all in gates.
 
 **Recommended:**
 - Change the owner in the 21 lines (*Vidím tvoju knihu*).
 - Teach *svoj* later, as a piece of work of its own.
 - Ask the native reviewer about both.
 
-Marathi has the same rule, and no line of its course breaks it within one clause.
+Marathi prefers its own possessive in the same way but also allows the ordinary one (Dhongade & Wali 2009, p. 266). No line
+of its course uses the ordinary one within one clause.
 
 ### 5. Swaps that make the subject the owner
 
-Putting *ja* into *Vidíš môjho brata* would make the same fault by swapping. Where a language states a possessive for the
-subject's own, a swap should not make the subject the owner. Today that would be sk and mr, and grc for the third person.
-Elsewhere the ordinary possessive is right and nothing is refused.
+Putting *ja* into *Vidíš môjho brata* would make the same fault by swapping: the subject becomes the owner, and the
+possessive should then have been *svojho*.
 
-**Recommended**, stated in the language's data and never by name in code.
+- **First and second person:** the owner is certainly the subject, so the swap writes the pattern the language avoids. That
+  is sk, and mr by preference.
+- **Third person:** never a fault. *Ona vidí jej brata* means another woman's brother, and is right. The first version of
+  this page would have refused these in grc. That was a mistake, and it went against 3.
+- **Everywhere else** the ordinary possessive is right, and nothing is refused.
+
+**Recommended:** where a language prefers a possessive for the subject's own, a swap never makes a first- or
+second-person subject the owner. This is stated in the language's data, never by name in code. Today that is sk and mr.
 
 ### 6. The same subject on both sides of a contrast
 
@@ -188,6 +227,10 @@ elsewhere, which only refuses more. Some reflexives do reach past their clause: 
 (Matthews & Yip 2011, pp. 98–102) and mr आपण (Berntsen & Nimbkar 1975, pp. 51–52). A line with a reflexive is never
 swapped at all, apart from a verb's own (*me levanto*), so none of these can go wrong.
 
+How far a reflexive reaches belongs to each word, not to the language: Marathi's स्वतः and आपण differ, and so do two sets of
+Norwegian ones (Büring 2005, pp. 70, 78). If a course ever drills a long-distance reflexive, that has to be stated on the
+lexeme. The guard needs none of it, because a plain pronoun is only ever refused close to its subject.
+
 **Recommended:** leave it.
 
 ## Who has to know what
@@ -195,7 +238,7 @@ swapped at all, apart from a verb's own (*me levanto*), so none of these can go 
 | | |
 |---|---|
 | The composer | 1, 2, 5, 6: four refusals, all general, none naming a language |
-| The language's data | which possessive is the subject's own (sk, mr, grc); `Deixis` on demonstratives; `Reflex` on fa خود |
+| The language's data | which possessive is the subject's own (sk, mr); `Deixis` on demonstratives; `Reflex` on fa خود |
 | The prompt | "(near you)", "(over there)", and "(to two people)" only if 2 stays unguarded |
 | Nothing | third persons (3), and reflexives across clauses (8) |
 
