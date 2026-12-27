@@ -1063,6 +1063,18 @@ class ImageAsset(BaseModel):
     ] = None
 
 
+type Among = Annotated[
+    list[LexemeId],
+    Field(
+        description="In a phrase, with `agrees`: the lexemes that are, between them, the one word that stands here, each written for some values of what it agrees in (es me, te, nos and se, a reflexive verb's pronoun). Only one of them merges here. A value one of them has must be the one it agrees with; a feature it has no value of says nothing (es se: the third person, one or several). Where a swap changes what it agrees with (`swapsAt`, `putsAt`), the first of them that fits takes its place: tú te levantas, él se levanta. `findHeads` finds one under the nearest word of these parts of speech, where its `frame` has a slot of this relation.",
+        min_length=2,
+    ),
+]
+"""
+In a phrase, with `agrees`: the lexemes that are, between them, the one word that stands here, each written for some values of what it agrees in (es me, te, nos and se, a reflexive verb's pronoun). Only one of them merges here. A value one of them has must be the one it agrees with; a feature it has no value of says nothing (es se: the third person, one or several). Where a swap changes what it agrees with (`swapsAt`, `putsAt`), the first of them that fits takes its place: tú te levantas, él se levanta. `findHeads` finds one under the nearest word of these parts of speech, where its `frame` has a slot of this relation.
+"""
+
+
 class ComposedSignOff(BaseModel):
     """
     One composed sentence a reviewer read and found right, as it was shown.
@@ -7957,6 +7969,7 @@ class OrItem(BaseModel):
     complete: Literal[True] | None = None
     rel: UdRelation | None = None
     controller: UdRelation | None = None
+    among: Among | None = None
     required: Literal[True] | None = None
     opens: UdFeatures | None = None
     agrees: Annotated[list[Agree] | None, Field(min_length=1)] = None
@@ -8048,6 +8061,7 @@ class MergeOn(BaseModel):
             description="In a phrase, values its host word may also have because of this word, where neither has a value of the feature (ADR 0189, Proposed: a chg numeral leaves its noun singular, or takes it in the plural for emphasis, Eckmann 1966 §94: toqquz at, toqquz atlar; bir, singular itself, opens none). Read by core `phraseVariants` alone, so the accept sets take both: the host is made with the values by the one merge, and what agrees with it follows."
         ),
     ] = None
+    among: Among | None = None
     required: Annotated[
         Literal[True] | None,
         Field(
