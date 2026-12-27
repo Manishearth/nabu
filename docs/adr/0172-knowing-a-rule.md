@@ -10,7 +10,9 @@
 - Built (§8): step 1 (`nabu atoms`), steps 2 and 3 for chg (`rule:chg-linking-vowel`; every atom on two words of
   each track) and step 4 (atoms traced in core, `Realisation.allomorphs` and `Spelled.atoms`; each sentence's
   `atoms` in the bundles of the courses with gate sentences, then chg and jv, since every course, format 15); of §2, the fold's `supplied`,
-  which ADR 0173 reads. Not built: a memory per atom (step 5), the cards of §4 (step 6).
+  which ADR 0173 reads; step 5, a memory per atom (core `replayAtoms`, learner/atoms.ts): a projection of its own over
+  the log and the bundle, since the learner state's fold reads no bundle and copies its state at every event. Nothing
+  asks it yet. Not built: the cards of §4 (step 6), the simulation and the planner (step 7).
 - Date: 2026-12-09
 - Builds on [0146](0146-what-is-learned.md) (learned means every part no rule gives; a rule's parts are its branches,
   each shown on two lexemes never seen in that form; seen is logged), [0158](0158-morphology-is-merging-lexemes.md)
@@ -263,6 +265,9 @@ comes first (question 8).
    closed-first, with oǧul and köŋül brought onto it: the fleeting vowel had no word there.
 4. **Atoms traced** in core and shipped in the bundle, orthography's and reading's with them.
 5. **The fold:** memory per atom; established, known; seen pairs keyed by atom.
+   Done 2026-12-27 for allomorphs, affixes, rules' branches and spellings, as a projection beside the fold. A reading's
+   atoms have none (a typed answer writes no reading). A miss is pinned only where the sentence has one atom of the
+   missed lexeme; a sound change's never is, for it names no lexeme. The grades are FSRS's Good and Again (REVIEW).
 6. **Cards:** build on a new host first (stage 5, never built), then meet and tell apart, then the composer's goal.
 7. **The simulation and the planner**, tuned only against it.
 8. **Morphotactics and phrase rules**, as the merge states them (§4).

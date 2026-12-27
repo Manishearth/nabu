@@ -634,6 +634,8 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   fold keeps `supplied`, `gates`, `gateSentences`, `suspended`; events carry `exercise.gate` and `outcome.gate`, so the
   fold reads no bundle. Settings: `GATE` (learner/gate-settings.ts, never from pacing.ts), `PACE[band].gateRetry`.
   Simulated for every course whose bundle ships gates (test/gate.test.ts).
+- A rule's atom has a memory (ADR 0172 step 5): core `replayAtoms(course, log)`, a projection beside the fold, never a field of
+  the learner state (which is copied at every event). Two words never seen with it, on two dates, establish it.
 - UI: `GateView`, `GateFeedback` (never the answer; no report or claim beyond the gate's own). Names come from core
   `gateNames`, never an internal id. Colour `--nabu-color-gate-bg`.
 
