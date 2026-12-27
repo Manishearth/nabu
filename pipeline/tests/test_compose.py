@@ -622,6 +622,8 @@ def test_the_lines_core_refuses_are_reported(core_cli: CoreCli) -> None:
     forms = find(compiled.tokens, "es-Latn/standard", core_cli)
     lines = refusals(compiled.tokens, forms, core_cli)
     assert "passed over: core refuses them" in lines[0]
-    # Why, with where one stands (yo canto como él: como's `case` is no phrase role's).
-    assert any("attach case SCONJ" in x and "es/units/" in x for x in lines[1:])
+    # Why, with where one stands (De niña yo siempre le contestaba: `advcl` is no phrase role's).
+    assert any("attach advcl NOUN" in x and "es/units/" in x for x in lines[1:])
+    # Yo canto como él is refused no more: como stands before what is compared (#586).
+    assert not any("attach case SCONJ" in x for x in lines)
     assert not any("attach case ADP" in x for x in lines)
