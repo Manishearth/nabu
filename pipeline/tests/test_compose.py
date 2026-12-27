@@ -484,11 +484,12 @@ def test_a_capital_of_the_word_itself_is_not_given_to_another(core_cli: CoreCli)
 
 def test_a_word_written_by_the_next_is_not_guessed(core_cli: CoreCli) -> None:
     # sk v, vo; k, ku; s, so stand as the course writes them before the new word's letter: no
-    # vo mobil (s.u16.2), K káve (s.cf07.12), so izbou (s.cf07.19) or v farbe (s.cv08.10).
+    # vo mobil (s.u16.2), K káve (s.cf07.12) or v farbe (s.cv08.10). Which of s, so stands before
+    # a word is stated (`writing.beside`): Hovorím so sestrou (s.cf07.19), s izbou.
     made = _sk(core_cli)
     texts = {c.text for c in made.values()}
     assert not any(t.startswith("Vo mobil") or t.startswith("K káve") for t in texts)
-    assert ("s.cf07.19", "izba") not in made
+    assert made[("s.cf07.19", "izba")].text == "Hovorím s izbou."
     assert ("s.cv08.10", "farba") not in made
 
 
