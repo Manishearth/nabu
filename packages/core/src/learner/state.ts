@@ -290,6 +290,15 @@ export const retrievability = (state: LearnerState, part: string, skill: Skill, 
   return card === undefined ? 0 : scheduler.get_retrievability(toCard(card), new Date(now), false);
 };
 
+/** FSRS retrievability of a card kept outside this fold (a rule's atom, learner/atoms.ts) at `now`. */
+export const recallOf = (card: StoredCard, now: string): number => scheduler.get_retrievability(toCard(card), new Date(now), false);
+
+/** Such a card after an answer at `at`, right or missed; a new one where there was none. */
+export const reviewed = (card: StoredCard | undefined, right: boolean, at: string): StoredCard => {
+  const now = new Date(at);
+  return fromCard(scheduler.next(card === undefined ? createEmptyCard(now) : toCard(card), now, right ? GRADES.good : GRADES.again).card);
+};
+
 /** The mean of it over parts, each by its own skill. */
 export const meanRetrievability = (state: LearnerState, refs: readonly SkillRef[], orthography: string, now: string, reading?: string): number =>
   refs.length === 0 ? 0 : refs.reduce((sum, ref) => sum + retrievability(state, ref.part, ref.skill, orthography, now, reading), 0) / refs.length;
