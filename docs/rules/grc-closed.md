@@ -76,7 +76,7 @@ Its open budget (`track.open-lexeme`, 22 lexemes): χαίρω, Σωκράτης,
 πατήρ, μήτηρ, τέκνον, φίλος, λέγω, ἀκούω, ὁράω, οἰκία, ἀγορά, πορεύομαι, ὁδός, μένω, κελεύω, ἦ (said), οἶδα.
 
 Then the vocabulary phase (`phase: vocabulary`), cv01-cv10: the main track's u01-u10, lessons and stories, ids
-renamed, each node introducing only what the track has not met by then (49 lessons, 411 sentences, ten stories).
+renamed, each node introducing only what the track has not met by then (ten stories).
 Every closed lexeme is introduced in the closed phase (`track.closed-late`, `track.closed-untaught` clean).
 
 ## Rulings (2026-12-20, #266; REVIEW)
