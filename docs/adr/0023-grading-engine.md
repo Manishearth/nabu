@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
+- Amended by: [0066](0066-meaningful-endings.md) (Endings that carry meaning are not typos)
 
 ## Context
 

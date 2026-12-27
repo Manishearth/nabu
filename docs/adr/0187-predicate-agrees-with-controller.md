@@ -6,7 +6,7 @@
   and vy to one person politely are to be two lexemes, in place of `chooses: [Polite]` ([#598](https://github.com/iwsfutcmd/nabu/issues/598)). Built as below until
   then; `controller`, which ADR 0188 (accepted) reads too, is expected to stay
 - Date: 2026-12-21
-- Amends: [0158](0158-merging-lexemes.md) as carried to phrases (a word's `agrees`, `has`, `lacks` and `needs` are read
+- Amends: [0158](0158-morphology-is-merging-lexemes.md) as carried to phrases (a word's `agrees`, `has`, `lacks` and `needs` are read
   off its host's phrase, the word it merges onto)
 - Issue: #319 (sk *vy ste brat*: a polite vy, one person, takes a singular predicate)
 

@@ -11,7 +11,8 @@ with Postgres. One `.env` file configures it.
 | `.env.example` | Every setting, with what it does (all are passed to the API: Settings below) |
 | `smoke.sh` | A running instance, end to end: sign up, upload, sync, export, delete |
 | `firebase/` | Rules for the report intake (ADR 0055), merged into a shared project's |
-| `pages/` | The GitHub Pages demo (local-only) |
+| `bundles.sh` | Compiles the courses in the images' `bundles` stage, or takes `apps/web/public/bundles` as it finds it |
+| `compose.ci.yaml` | CI only: publishes Caddy on a free loopback port |
 
 ## Run it
 
@@ -26,8 +27,8 @@ deploy/smoke.sh https://your.domain     # optional: checks the instance end to e
 
 - **Course bundles** are built, not kept in the repository (ADR 0178). The first build of the images
   compiles every course (some minutes, inside the `bundles` stage, `bundles.sh`). Run `pnpm bundles`
-  first and the images take `apps/web/public/bundles` as they find it (so after a pull, run it again,
-  or delete that folder).
+  first and the images take `apps/web/public/bundles` as they find it (so after a pull and
+  `git submodule update --init`, run it again, or delete that folder).
 - **HTTPS:** Caddy gets a certificate for `NABU_DOMAIN` by itself. The microphone and the
   service worker need a secure context.
 - **Trying it on your own machine:** `NABU_DOMAIN=localhost` makes Caddy use its own local CA.
@@ -140,6 +141,7 @@ Everything an instance knows is in Postgres: accounts, the event logs, the revie
 
 ```sh
 git pull
+git submodule update --init packages/katantra
 docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build
 ```
 

@@ -62,7 +62,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   The doubled verb with changed vowels is `dwi` on a `salin-swara` verb: a `copy` allomorph (the schema's
   reduplication) and `rule:jv-salin-swara` (mloka-mlaku); on any other verb it is `none`. A rule taken only inside
   derived words is theirs: nabu.gates gates it on no word of its own.
-- Gate sentences (ADR 0173) from the start: 526 on the main track, 567 on the closed-first, the generator's
+- Gate sentences (ADR 0173) from the start: on both tracks, the generator's
   specs/gates/<unit>.txt (`llm:claude@jv-gates-v1`), each on its unit's last lesson; `gate.missing` finds none short.
   New ones come from `nabu gates build` (Gate notes): one spec line a level, its lexemes named, `register=` tags.
   The lessons write methik, nyimpen, nggoreng … in the passive alone so a gate asks their active (`rule:jv-nasal`'s

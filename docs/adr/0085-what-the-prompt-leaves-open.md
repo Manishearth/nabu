@@ -2,6 +2,8 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-08
+- Amended by: [0092](0092-yue-matthews-yip.md) (Cantonese checked against Matthews and Yip),
+  [0127](0127-lzh-checked-against-references.md) (Classical Chinese checked against Baxter & Sagart, Kroll and Pulleyblank)
 - Generalizes: [0033](0033-fixture-courses.md) (pro-drop and optional words in the reverse set),
   [0056](0056-persons.md) and [0075](0075-persons-coverage.md) (untagged means every form)
 - Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this:

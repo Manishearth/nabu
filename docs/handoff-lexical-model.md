@@ -1,5 +1,9 @@
 # Handoff: the lexical model (ADRs 0145–0151), for a new session
 
+**A record, finished 2026-11-23: do not work from it.** The lexical model landed. What is current is CLAUDE.md
+("Lexical model", "Rules"), ADRs 0145–0154 and [rules-design.md](rules-design.md). Paths and commands are of that
+time.
+
 You are picking up work the owner and Claude did on 2026-11-19: a new model of what Nabu teaches and stores
 (concepts, lexemes, morphemes, forms), written up as seven ADRs, which the owner accepted on 2026-11-20. The
 owner will tell you which of the three tasks below to do. Do only that one, and stop to ask where a decision

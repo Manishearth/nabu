@@ -2,6 +2,10 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
+- Amended by: [0112](0112-no-whole-log-per-answer.md) (No whole-log work per answer: recording folds, pulls bring only what is new, the check runs daily in a worker),
+  [0119](0119-fold-in-place-fonts-with-text-lean-shell.md) (The fold changes its draft in place, the Han fonts come with their text, the worker keeps what the learner uses),
+  [0120](0120-where-to-go-next.md) (Where to go next: Home continues, and the course page opens at Continue),
+  [0165](0165-the-device-database-never-hangs-the-app.md) (The device's database never hangs the app: connections give way, the worker never upgrades, startup says what it waits for)
 
 ## Context
 

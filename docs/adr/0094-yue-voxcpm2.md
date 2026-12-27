@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-12
+- Amended by: [0116](0116-speech-setup-is-course-data.md) (Speech setup is course data: each profile says how its orthography is heard)
 - Amends: [0040](0040-audio-pipeline.md) (yue's voice), [0065](0065-persian-voice.md) (a carrier for another
   provider), [0091](0091-voice-quality.md) (yue's rating stays good, now earned)
 

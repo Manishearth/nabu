@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-26, the owner: "are we good? Can we get started?")
 - Date: 2026-11-26
+- Amended by: [0187](0187-predicate-agrees-with-controller.md) (A predicate agrees with its head's subject (`controller`))
 - Amended: 2026-12-01 (the owner: merging is order-free; the writing order is derived; `outside`). See the
   amendment at the end: it replaces what §2 and §7 say of order.
 - Supersedes, once accepted: [0145](0145-lexical-model.md)'s realisation by cell (a lexeme realised "in a cell", a

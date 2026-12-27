@@ -2,7 +2,8 @@
 
 Since [ADR 0192](adr/0192-languages-in-katantra.md) `lexicons/` is `packages/katantra/languages/`, Katantra's (a submodule).
 
-- Status: a draft for the owner, 2026-11-22. Nothing here is built. The owner chose rules in a lexicon, apc
+- Status: the design of 2026-11-22. Stages 1 to 4 are built, for every language (the "as built" sections); what
+  comes before section 8 is the design as it was drafted. The owner chose rules in a lexicon, apc
   first, as the next piece of work that day; this is the design it would be built against. What is stated as
   decided below is the builder's reading of ADRs 0145, 0146, 0148, 0152, 0153 and 0154; what is the owner's is
   asked at the end, in six questions. Stage 1 needs none of the six.
@@ -734,7 +735,7 @@ stays REVIEW. Three jobs landed together.
 
 The owner asked for rules in every language's lexicon ("minimal for tok and ltc, but otherwise, yeah"). Each language
 went through stages 1 to 4 as apc did, in a session of its own, and was merged here; each has its as-built note in
-docs/rules/<lang>.md (counts, rules and branches, classes, engine changes, where the course and the rules disagree, the
+packages/katantra/languages/<lang>/notes/rules.md (counts, rules and branches, classes, engine changes, where the course and the rules disagree, the
 questions for the owner). Every rule, branch, class, listed form and statement is REVIEW. No token's text, spelling,
 reading, accept set or clip changed, but for two annotation fixes the coordinator approved (below).
 

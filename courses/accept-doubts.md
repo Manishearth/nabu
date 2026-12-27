@@ -42,8 +42,8 @@ settled in a profile or the grader than in the sets.
 4. **Register.** *usted* sentences whose prompt shows no register (es s.u01.18, s.u01.19, s.u01.27,
    s.u01.31) take only *usted*, though English "you" does not say which. The same goes for fa
    تو/شما and uz *sen/siz*, where the sets mostly take both.
-   - Register is not modelled yet (CLAUDE.md, persons and register notes).
-   - Either tag these prompts, or accept every form until a register tag exists.
+   - Settled: the prompt says it with a `persons` tag (`address: polite` or `familiar`, ADR 0147's amendment), and
+     these es sentences have it.
 5. **Digits.** Is *del 57* right where the sentence spells *del cincuenta y siete* (es s.u13.15),
    and are digits right in other number sentences?
 6. **lzh names.** The English sets now take Wade–Giles spellings beside pinyin (*Lao Tzu*, *Tao*;

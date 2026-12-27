@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-06
+- Amended by: [0119](0119-fold-in-place-fonts-with-text-lean-shell.md) (The fold changes its draft in place, the Han fonts come with their text, the worker keeps what the learner uses)
 - Amends: [0018](0018-ui-locales-and-pseudo-locales.md)
 
 ## Context

@@ -146,7 +146,8 @@ thought weakest.
 
 ## Agreement in apc, hbo and grc
 
-The same model as es (ADR 0132's second amendment). Genders were chosen by hand; check these first.
+The same model as es (ADR 0132's second amendment). Since every language merges (ADR 0158) the values named here are
+lexemes in the token (`pl` for `{Number: Plur}`, `masc`, `sg`), not `feats`. Genders were chosen by hand; check these first.
 
 ### apc
 - Feminine without ة: *emm*, *ekht*, *bent*, *shams*, *teta*; masculine with -e/-a: *zalame*, *masa*, *ghada*,

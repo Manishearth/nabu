@@ -20,7 +20,7 @@
 ## The track
 
 `courses/sk/course.yaml` `tracks: [closed-first]`: twelve units of its own (`courses/sk/units/cf01.yaml` … `cf12.yaml`),
-55 lessons and 277 sentences, no stories. First written by a generator never kept in the reference library: the units
+55 lessons, no stories. First written by a generator never kept in the reference library: the units
 are the source (#121, 2026-12-15), edited directly. Its generator (`gen.py` and one spec per unit) asked @nabu/core for
 every token's lexical form and its spelling. Its tokens list their lexemes with no surfaces, as the main track's do; a
 pronoun chose its case and number (`ja@Dat,Sing`; since 2026-12-08 its case is a merged lexeme, `dat`, and the units
@@ -42,7 +42,7 @@ lexicon lists without a form, and the next word is passed so a preposition can t
 | cf11 | the numbers and the genitive plural after päť; koľko; každý, všetok, nikto, nič, niečo, nikdy, nikde, ktorý, iný; sa | 56, 58-60, 61-70 |
 | cf12 | dnes, teraz, potom, kedy, vždy, niekedy, sem, možno; čí; veď, že, i; si; the passive participle; the plural's other cases; šesť to deväť and the tens | 56, 59, 61-70, 81, 97, 106 |
 
-Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units, 24 lessons and 128 sentences over the
+Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units, 24 lessons over the
 main track's words and people (greetings and where people are from; the flat; the family and a birthday; the koliba;
 the day and the week; the market; the town and the way to the station; the Tatras and the weather), each with a short
 drafted story.
@@ -200,20 +200,25 @@ hovoriť, vidieť, ísť, učiť sa, dať si, napísať, poď; doma, domov, več
 | bound | 2sg | (unwritten) | you (ty): the present's (and the future's) ending | cf01 | sk.cf01.i-you |
 | bound | 3pl | (unwritten) | they: the present's (and the future's) ending | cf01 | sk.cf01.we-they |
 | bound | 3sg | (unwritten) | he, she, it: the present's (and the future's) ending | cf01 | sk.cf01.he-she |
+| bound | nom | (unwritten) | the subject (nominative): a pronoun's case | cf01 | sk.cf01.i-you |
 | bound | nom.sg | (unwritten) | the subject (nominative), one: its ending | cf01 | sk.cf01.i-you |
 | bound | pres | (unwritten) | the present: no ending of its own (robím, robíš) | cf01 | sk.cf01.i-you |
 | bound | fem | (unwritten) | feminine: no ending of its own (pekná žena) | cf02 | sk.cf02.this |
-| bound | inan | (unwritten) | of a masculine thing: no ending of its own (dobrý dom) | cf02 | sk.cf02.this |
 | bound | masc | (unwritten) | masculine: no ending of its own (pekný dom) | cf02 | sk.cf02.this |
 | bound | neut | (unwritten) | neuter: no ending of its own (pekné mesto) | cf02 | sk.cf02.this |
 | bound | acc.sg | (unwritten) | the object (accusative), one: its ending | cf03 | sk.cf03.have |
-| bound | anim | (unwritten) | of a man or a male animal: no ending of its own (dobrého brata) | cf03 | sk.cf03.my-your |
 | bound | neg | (unwritten) | ne-: not (nerobím) | cf03 | sk.cf03.not-have |
+| bound | acc | (unwritten) | the object (accusative): a pronoun's case | cf04 | sk.cf04.write |
 | bound | inf | (unwritten) | the infinitive: to … (robiť), as the verb is cited | cf05 | sk.cf05.want |
 | bound | dat.sg | (unwritten) | to, for (dative), one: its ending | cf06 | sk.cf06.to |
+| bound | gen | (unwritten) | of (genitive): a pronoun's case | cf06 | sk.cf06.without |
 | bound | gen.sg | (unwritten) | of (genitive), one: its ending | cf06 | sk.cf06.to |
 | bound | loc.sg | (unwritten) | after v, na, o, po, pri (locative), one: its ending | cf06 | sk.cf06.in-on |
+| bound | anim | (unwritten) | of a man or a male animal: no ending of its own (dobrého brata) | cf07 | sk.cf07.before-behind |
+| bound | dat | (unwritten) | to, for (dative): a pronoun's case | cf07 | sk.cf07.to-me |
+| bound | ins | (unwritten) | with, by (instrumental): a pronoun's case | cf07 | sk.cf07.with |
 | bound | ins.sg | (unwritten) | with, by (instrumental), one: its ending | cf07 | sk.cf07.with |
+| bound | loc | (unwritten) | about, in, on (locative): a pronoun's case | cf07 | sk.cf07.before-behind |
 | bound | pst.f | (unwritten) | the past (a woman, or a feminine word: -la) | cf08 | sk.cf08.i-was |
 | bound | pst.m | (unwritten) | the past (a man, or a masculine word: -l) | cf08 | sk.cf08.i-was |
 | bound | pst.n | (unwritten) | the past (a neuter word: -lo) | cf08 | sk.cf08.he-was |
@@ -227,10 +232,11 @@ hovoriť, vidieť, ísť, učiť sa, dať si, napísať, poď; doma, domov, več
 | bound | sup | (unwritten) | naj- … -ší: most, -est (the superlative) | cf10 | sk.cf10.best |
 | bound | acc.pl | (unwritten) | the object (accusative), more than one: its ending | cf11 | sk.cf11.one-two |
 | bound | gen.pl | (unwritten) | of (genitive), more than one: its ending | cf11 | sk.cf11.five |
+| bound | inan | (unwritten) | of a masculine thing: no ending of its own (dobrý dom) | cf11 | sk.cf11.one-two |
 | bound | nom.pl | (unwritten) | the subject (nominative), more than one: its ending | cf11 | sk.cf11.one-two |
 | bound | dat.pl | (unwritten) | to, for (dative), more than one: its ending | cf12 | sk.cf12.plural |
 | bound | ins.pl | (unwritten) | with, by (instrumental), more than one: its ending | cf12 | sk.cf12.plural |
 | bound | loc.pl | (unwritten) | after v, na, o, po, pri (locative), more than one: its ending | cf12 | sk.cf12.plural |
 | bound | pass | (unwritten) | -ný: the passive participle (napísaný) | cf12 | sk.cf12.si |
 
-162 closed lexemes.
+168 closed lexemes.

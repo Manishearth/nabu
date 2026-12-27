@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-12
+- Amended by: [0098](0098-pronunciation-by-choice.md) (Vowel marks are chosen; Han readings are chosen and typed)
 - Amends: [0054](0054-pronunciation-exercises.md) (what the cards show, how lessons get them)
 
 ## Context

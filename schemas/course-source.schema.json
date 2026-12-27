@@ -304,7 +304,7 @@
         "provenance": { "$ref": "common.schema.json#/$defs/Provenance" },
         "license": { "$ref": "common.schema.json#/$defs/Spdx" },
         "uses": {
-          "description": "What the sentence is an example of beyond its tokens' lexemes: a rule, or a listed item with slots (what a `construction:` KC became; ADR 0145). Until rules are written the compiler cannot find these itself.",
+          "description": "What the sentence is an example of beyond its tokens' lexemes: a rule, or a listed item with slots (what a `construction:` KC became; ADR 0145).",
           "type": "array",
           "uniqueItems": true,
           "items": { "$ref": "common.schema.json#/$defs/TeachableId" }

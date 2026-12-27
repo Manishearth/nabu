@@ -2,6 +2,8 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
+- Amended by: [0112](0112-no-whole-log-per-answer.md) (No whole-log work per answer: recording folds, pulls bring only what is new, the check runs daily in a worker),
+  [0119](0119-fold-in-place-fonts-with-text-lean-shell.md) (The fold changes its draft in place, the Han fonts come with their text, the worker keeps what the learner uses)
 
 ## Context
 

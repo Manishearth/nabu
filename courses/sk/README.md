@@ -1,10 +1,10 @@
 # sk: Slovak
 
 A course in standard Slovak (`sk-Latn`) for adult English speakers starting from nothing, A1 to B1 in
-twenty units ([ADR 0155](../../docs/adr/0155-slovak.md), Proposed; the owner's answers of 2026-11-23 are
+twenty units ([ADR 0155](../../docs/adr/0155-slovak.md), accepted 2026-12-01; the owner's answers of 2026-11-23 are
 in it). This file is the brief the drafts were written from, brought up to what was built;
 [docs/gameplan-sk.md](../../docs/gameplan-sk.md) is the build order and says where each stage stands.
-All twenty units are drafted (555 sentences, 459 lexemes; LLM drafts, status draft) and compile clean;
+All twenty units are drafted (LLM drafts, status draft) and compile clean;
 [REVIEW.md](../REVIEW.md#sk-slovak) lists what a native reviewer should look at first.
 
 The unit files and the lexicon were first written by a generator kept in the library
@@ -74,24 +74,27 @@ Rudo).
 - **Lexicon:** `packages/katantra/languages/sk/lexemes.yaml`, one flat list sorted by id that names no unit;
   `packages/katantra/languages/sk/language.yaml` for the dimensions, features, defaults, labels and registers.
 - **Lexemes.**
-  - An entry has an `id`, its UD `pos`, its `gloss`, and its spelling (`spelled`, the lemma first):
+  - An entry has an `id`, its UD `pos`, its `gloss`, and its lexical form (`form`), which the orthography's
+    rules spell (`spelled` is stored only where they do not):
 
     ```yaml
     - id: lexeme:dom
       pos: NOUN
+      feats: {Animacy: Inan}
+      classes: [gen-u]
       gloss: {en: 'house; home'}
-      spelled: {sk-Latn/standard: [dom]}
+      form: dom
     ```
 
   - `lexeme:<lemma>` with its marks (`lexeme:byť`, `lexeme:ďakovať`, `lexeme:pekný`). Nouns in the
-    nominative singular (pluralia tantum in the plural: `lexeme:dvere`, `lexeme:Tatry`), adjectives
+    nominative singular (pluralia tantum in the plural: `lexeme:tatry`, `lexeme:halušky`, `lexeme:peniaze`), adjectives
     in the masculine nominative singular, verbs by the infinitive. Words spelled alike take a suffix
     by sense, as es's do.
   - **Aspect partners are two lexemes**, each storing its aspect and noting the other:
     `lexeme:robiť` `{Aspect: Imp}`, `lexeme:urobiť` `{Aspect: Perf}`. No default gives aspect, so every
     verb stores it.
   - **Reflexive verbs** are cited with their clitic: `lexeme:volať-sa`, spelled `[volať sa]`; the
-    clitics are `lexeme:sa` and `lexeme:si` (PRON, `{PronType: Prs, Reflex: 'Yes'}`).
+    clitics are `lexeme:sa` and `lexeme:si.refl` (PRON, `{PronType: Prs, Reflex: 'Yes'}`).
   - **Pronouns** are one lexeme with all their forms: `lexeme:ja` writes *ja, mňa, ma, mne, mi,
     mnou*; `lexeme:on` writes *on, jeho, ho, neho, mu, jemu, ňom, ním*. `lexeme:ten` writes every form
     of *ten, tá, to*; `lexeme:môj` every form of *môj, moja, moje*.
@@ -106,50 +109,34 @@ Rudo).
     *Simona* by the -a default; *Dominik* `{Animacy: Anim}`; *Rudo* and *Samko* `{Animacy: Anim,
     Gender: Masc}` (the -o default says neuter); *Dobšinský* `{Animacy: Anim, Gender: Masc}`, a surname
     declined as an adjective.
-  - Prepositions are ADP lexemes, their vocalized forms spelled variants: `lexeme:v` `[v, vo]`,
-    `lexeme:s` `[s, so]`, `lexeme:z` `[z, zo]`, `lexeme:k` `[k, ku]`.
+  - Prepositions are ADP lexemes, `lexeme:v`, `lexeme:s`, `lexeme:z`, `lexeme:k`; their vocalized forms
+    (*vo, so, zo, ku*) are the orthography's `beside` spellings, chosen by the next word.
   - Every lexeme has an English gloss. `notes` say what a learner needs and the gloss cannot: the
     aspect partner, a case a verb or preposition takes (*pomáhať* + dative; *na* + accusative for
     where to, + locative for where), a Czech word a learner will hear.
-- **Tokens** name the lexeme they write and the feature values chosen there, never the lexeme's own.
-  - **Nouns** choose case and number: *brata* in *Mám brata.* is `{surface: brata, lexeme: brat,
-    feats: {Case: Acc, Number: Sing}}`.
-  - **Adjectives, determiners, pronouns and numerals** choose what they agree in, every value
-    written, animacy wherever the gender is masculine:
+- **Tokens** list the lexemes they write: the base, marked `base`, and the bound lexemes its values come from
+  (ADR 0158, 0159), never `feats` on a base. *brata* in *Mám brata.* is `{surface: brata, lexemes: [{lexeme:
+  brat, base: true}, {lexeme: acc.sg}]}`. In short (the base in bold):
 
-    | `feats` | | |
-    |---|---|---|
-    | `{Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}` | masculine | *pekný dom*, *ten stôl* |
-    | `{Animacy: Anim, Case: Acc, Gender: Masc, Number: Sing}` | masculine animate, accusative | *dobrého brata* |
-    | `{Case: Nom, Gender: Fem, Number: Sing}` | feminine | *pekná izba*, *tá žena* |
-    | `{Case: Nom, Gender: Neut, Number: Sing}` | neuter | *pekné mesto* |
-    | `{Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}` | men, or men and women | *dobrí študenti*, *dvaja bratia* |
-    | `{Animacy: Inan, Case: Nom, Gender: Masc, Number: Plur}` | masculine inanimate plural | *pekné domy*, *dva stoly* |
-    | `{Case: Nom, Gender: Fem, Number: Plur}` | feminine plural | *pekné izby*, *dve ženy* |
+  | Token | Its lexemes |
+  |---|---|
+  | *unavená* (Lucka je …) | **unavený**, fem, nom.sg |
+  | *najlepšiu* | **dobrý**, sup, fem, acc.sg (a comparative takes `cmp`) |
+  | *som* | **byť**, pres, 1sg |
+  | *Nerozumiem* | neg, **rozumieť**, pres, 1sg |
+  | *urobím* (perfective: "I will do") | **urobiť**, pres, 1sg |
+  | *varila* (som) | **variť**, pst.f |
+  | *budem* (robiť) | **byť**, fut, 1sg |
+  | *by* (som robil) | **by**, cnd |
+  | *Choď!* | **ísť**, imp.2sg |
+  | *robiť* | **robiť**, inf |
+  | *zapísané* (rozprávky boli …) | **zapísať**, pass, fem, nom.pl |
 
-    The form is the word's agreement in its line: *Lucka je unavená.* has `unavená` `{Case: Nom,
-    Gender: Fem, Number: Sing}`. No token writes `n`, `head` or `rel` yet: the agreement was settled
-    when the line was drafted, and a reviewer checks it as written.
-  - **Comparatives and superlatives** are their adjective's forms (`{Degree: Cmp}`, `{Degree: Sup}` beside
-    the agreement): *väčšia* is `lexeme:veľký`, *najlepšiu* `lexeme:dobrý`; an adverb's too (*lepšie*,
-    `lexeme:dobre`; *viac*, `lexeme:veľa`).
-  - **The passive participle** is its verb's form, declined as an adjective: *zapísané* in *Rozprávky boli
-    zapísané.* is `lexeme:zapísať` `{Case: Nom, Gender: Fem, Number: Plur, VerbForm: Part, Voice: Pass}`.
-  - **Verbs:**
-
-    | Token | `feats` |
-    |---|---|
-    | *Volám* (sa Lucka) | `{Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}` |
-    | *nerozumiem* | `{Mood: Ind, Number: Sing, Person: '1', Polarity: Neg, Tense: Pres, VerbForm: Fin}` |
-    | *urobím* (perfective: "I will do") | `{Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}` |
-    | *varila* (som) | `{Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}` |
-    | *som* (in *varila som*), AUX `lexeme:byť` | `{Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}` |
-    | *budem* (robiť), AUX | `{Mood: Ind, Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}` |
-    | *by* (som robil), AUX `lexeme:by` | `{Mood: Cnd}`; the -l form with it keeps `Tense: Past`, as UD tags it |
-    | *Choď!* | `{Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}` |
-    | *robiť* | `{VerbForm: Inf}` |
-
-    *byť* is AUX everywhere (UD tags it so as copula and auxiliary, the uses the course has; one tag a
+  - Adjectives, determiners, pronouns and numerals carry what they agree in, animacy (`anim`, `inan`)
+    wherever the gender is masculine and something is decided by it. `n`, `head` and `rel` are written where
+    the rules need them told: a past auxiliary (`rel: aux`), a noun or adjective said of the subject
+    (`rel: xcomp`), a word whose head `nabu heads` cannot settle.
+  - *byť* is AUX everywhere (UD tags it so as copula and auxiliary, the uses the course has; one tag a
     lexeme, ADR 0145). *nie som* is two tokens, *nie* a particle (`lexeme:nie`).
 - **What a learner is told a form is** comes from `labels` in `language.yaml`, for example:
 
@@ -165,14 +152,13 @@ Rudo).
 
   A perfective verb's present form says the future; until a label can read the lexeme's aspect (the
   gameplan's stage 2), its note says so.
-- **Nodes:** a node's `introduces` lists the lexemes and feature values it teaches. The node that
-  first teaches a feature value introduces it: the negative (`feature:Polarity=Neg`, u02), the
-  feminine and neuter (u03), the plural and the masculine animate (u04's *študenti*), the accusative
-  (u05), instrumental (u06), past (u08), locative (u09), genitive (u10), future (u11), dative (u12),
-  imperative (u15), comparative and superlative (u18), conditional (u19) and passive (u20).
-- **i+1:** at most two new lexemes or feature values a sentence (`iPlusOne: 2`); order each node's
+- **Nodes:** a node's `introduces` lists the lexemes it teaches, bound ones too: `neg` (u02), `fem` and `neut`
+  (u03), `nom.pl` and `anim` (u04), `acc.sg` (u05), `ins.sg` (u06), `pst.m`, `pst.f` and `pst.pl` (u08),
+  `loc.sg` (u09), `gen.sg` (u10), `fut` (u11), `dat.sg` (u12), `imp.2sg` and `imp.2pl` (u15), `cmp` and `sup`
+  (u18), `cnd` (u19) and `pass` (u20).
+- **i+1:** at most two new lexemes a sentence (`iPlusOne: 2`); order each node's
   sentences so that each adds one or two.
-- **Sentences:** 17 to 40 a unit (555 in all), short in units 1–10, longer from unit 11. Every sentence has
+- **Sentences:** 17 to 40 a unit, short in units 1–10, longer from unit 11. Every sentence has
   `reverse` (the Slovak accept set) and `translations.en` (the English one, displayed form first).
   - `[Ja] som Lucka.`: the subject pronoun optional, as Slovak drops it.
   - Every word order whose translation would be the prompt (ADR 0085), the clitics (*som, si, sa,
@@ -194,6 +180,9 @@ Rudo).
 - **Provenance and license:** the course default (`llm:claude@…`, draft; CC-BY-SA-4.0). The Dobšinský
   passage is marked as grc's Perseus passages are: its story's title names the source, and the unit
   file's header says where it is (the 1881 edition, its page) and what the course changed in it.
+
+- **The closed-first track** and the gate sentences are described in
+  [docs/rules/sk-closed.md](../../docs/rules/sk-closed.md) and [CLAUDE.md](CLAUDE.md).
 
 ## The units
 

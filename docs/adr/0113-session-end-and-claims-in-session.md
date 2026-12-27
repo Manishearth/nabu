@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-12
+- Amended by: [0121](0121-feedback-what-was-wrong-and-why.md) (Feedback shows what was wrong, and what a wrong word means)
 - Amends: [0052](0052-learner-claims.md) (a claim within the session it was made in)
 
 ## Context

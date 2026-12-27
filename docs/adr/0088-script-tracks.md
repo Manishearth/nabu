@@ -5,7 +5,9 @@
 - Amends: gameplan §3 and §6.3 (`script` nodes); [0087](0087-attic-greek.md) (the grc course)
 - Amended by: [0124](0124-script-tracks-from-the-profile.md) (letters and marks from the profile;
   `romanize: {scheme, orthography}`),
-  [0196](0196-pronunciation-in-katantra.md) (where Greek is romanized: Katantra's; Proposed)
+  [0196](0196-pronunciation-in-katantra.md) (where Greek is romanized: Katantra's; Proposed),
+  [0133](0133-script-tracks-ask-the-reading.md) (Script tracks ask the course's reading, in Latin),
+  [0162](0162-tracks.md) (Tracks: a second path of one course, and a closed-classes-first track (fa first))
 - Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this: [0149](0149-script-first.md)
   (the script row gates the path of a sound-writing orthography in a script the learner can't read)
 

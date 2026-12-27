@@ -96,7 +96,7 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   Never start a second stack while one is open (the owner, 2026-12-20; #332: two stacks, each green on its own base, broke main's
   cross-course goldens once both merged). Check right before opening the PR, not at the session's start: the list also
   holds merged stacks, so a stack is open while any of its PRs is (`gh api repos/iwsfutcmd/nabu/pulls?state=open`).
-  Append to the open one; finding two open, file an issue. No CI re-runs goldens on main after a merge (not chosen).
+  Append to the open one; finding two open, file an issue.
   A PR in a stack cannot change its base (`POST …/stacks/<stack>/unstack` first). When a lower branch moves, merge it
   upward branch by branch; never rebase or force-push a pushed branch. Parallel sessions all append to the one stack.
   Target main directly only for a good reason, said in the PR body: an urgent fix the owner wants alone, or work that
@@ -110,7 +110,8 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   iwsfutcmd/katantra; where lessons, tokens or gates must follow, one here links to it (the owner, 2026-12-26).
 - Before a PR the one step is `pnpm precheck` (#405): it maps the changed paths to the fast checks they can break (the
   course's compile (every course's when code `nabu build` runs changed), course and parity tests, placement bounds,
-  core goldens, conformance, codegen, catalogs, the tests you touched) and runs
+  core goldens, conformance, codegen, catalogs, the lint fixtures, packages/katantra's
+  commit, ESLint and ruff on the changed files, the tests you touched) and runs
   only those. A Claude Code hook (.claude/settings.json) runs it
   before `git push` and blocks the push while one fails (`NABU_PRECHECK=off git push` skips it; say why in the PR).
   Leave full suites, planner walks, simulation, e2e and the visual matrix to CI. A pin your change moves: `pnpm regen`
@@ -687,7 +688,7 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   Never tell a learner "another word" and then "right".
 - Credit follows the labels (learner/credit.ts): right sound, wrong letter misses `write-script` where the word has a
   spelling leftover; another form misses the form. The fold counts misses per correspondence (`state.letters`).
-- A new correspondence needs vectors in packages/katantra/vectors/projection.json and grade.json, its courses' bundles rebuilt and their
+- A new correspondence needs vectors in packages/katantra/vectors/projection.json and conformance/grade.json, its courses' bundles rebuilt and their
   lessons looked at.
 
 ## Gloss labels (ADR 0164)

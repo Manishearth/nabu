@@ -2,6 +2,8 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-12
+- Amended by: [0108](0108-uploads-sessions-stopped-placement.md) (Uploads take what is valid, sessions survive a reload, and a stopped placement places),
+  [0180](0180-placement-by-evidence.md) (Placement by evidence: probes that cover and decide, a pass rule that discounts guessing, a search that places only what it saw)
 - Amends: [0039](0039-placement-and-calibration.md), [0077](0077-adaptive-placement.md) (what a placement test leaves behind)
 - Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this: [0149](0149-script-first.md) (a
   placement over a script track seeds nothing)

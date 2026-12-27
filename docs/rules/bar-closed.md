@@ -56,7 +56,7 @@ The closed phase, eight units, 27 lessons, 182 sentences, no stories:
 | cf07 | the past: hobm or sein with the participle, sein's own past (wor), schun, nou, iatz, nor, lei, a bissl |
 | cf08 | the numbers oans to zwelf, wiaviel, um with a time |
 
-Then the vocabulary phase (`phase: vocabulary`), nine units, 28 lessons, 179 sentences over the course's words (the
+Then the vocabulary phase (`phase: vocabulary`), nine units, 28 lessons over the course's words (the
 main track's, shared through the lexicon), each new: greetings and languages, the family, food and drink, the home,
 the day and the week, the town, yesterday with friends, the mountains and the weather, törggelen. Its sentences put
 every rule's atom on two words where the language has two (as the main track does; #42): the four left on one word

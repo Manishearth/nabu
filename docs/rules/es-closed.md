@@ -44,7 +44,7 @@ inside a sentence (`~el*+fem+sg habana`: La Habana), and ¿ and ¡ join the word
 | cf12 | algo, alguien, nadie; alguno, ninguno; cada, todo, otro, mismo; sino, pues, así; se for people in general; a pesar de |
 | cf13 | the numbers |
 
-Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units, 25 lessons and 130 sentences over the
+Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units, 25 lessons over the
 main track's words and family (greetings and the family; Marisol's flat; Sunday lunch at Abuela's; the neighbourhood
 and the bus; a day in the week; shopping for Abuela's birthday; Abuelo at the clinic; Daniel's trip to Havana), each
 with a short drafted story.
@@ -57,7 +57,7 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 
 ## Changes to the lexicon it needed
 
-- 17 new lexemes: algo, alguien, nadie (pronouns); conmigo, contigo (pronouns: with me, with you); alguno and
+- New lexemes: algo, alguien, nadie (pronouns); alguno and
   ninguno (determiners, with algún and ningún before a noun as bueno's buen), cada, mismo; tampoco (an adverb); sino
   (a conjunction), pues; sobre, entre, hacia, durante (prepositions); Holguín (a name, Yasiel's city).
 
@@ -83,11 +83,7 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 | PRON | él | él | he; him | cf01 | es.cf01.he-she |
 | PRON | quién | quién | who | cf02 | es.cf02.who-where |
 | PRON | qué | qué | what; how (¡qué…!) | cf02 | es.cf02.this-that |
-| PRON | mí | mí | me (after a preposition: para mí, a mí) | cf03 | es.cf03.with-for |
-| PRON | ti | ti | you (after a preposition: para ti, a ti) | cf03 | es.cf03.with-for |
 | PRON | poco | poco | little; a little, a bit (un poco) | cf05 | es.cf05.very |
-| PRON | conmigo | conmigo | with me | cf06 | es.cf06.go-to |
-| PRON | contigo | contigo | with you (tú) | cf07 | es.cf07.self-with |
 | PRON | le | le | (to) him; (to) her; (to) you (usted); les: (to) them, (to) you all | cf07 | es.cf07.to-him |
 | PRON | lo | lo | him; it (la: her, it; los, las: them) | cf07 | es.cf07.him-her |
 | PRON | me | me | me; myself | cf07 | es.cf07.me-you |
@@ -111,8 +107,8 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 | DET | nuestro | nuestro | our | cf03 | es.cf03.my-your |
 | DET | su | su | his; her; its; their; your (usted, ustedes) | cf03 | es.cf03.my-your |
 | DET | tu | tu | your (tú) | cf03 | es.cf03.my-your |
-| DET | mucho | mucho | a lot; much; many | cf05 | es.cf05.very |
 | DET | cuánto | cuánto | how much; how many | cf08 | es.cf08.when-how |
+| DET | mucho | mucho | a lot; much; many | cf09 | es.cf09.had-did |
 | DET | alguno | alguno | some; any | cf12 | es.cf12.any |
 | DET | cada | cada | each; every | cf12 | es.cf12.every |
 | DET | mismo | mismo | same; (my)self | cf12 | es.cf12.every |
@@ -195,6 +191,7 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 | ADV | bien | bien | well; good; fine | cf05 | es.cf05.very |
 | ADV | mal | mal | badly; ill; unwell | cf05 | es.cf05.very |
 | ADV | menos | menos | less; fewer; least | cf05 | es.cf05.very |
+| ADV | mucho.adv | mucho | a lot; much; very much | cf05 | es.cf05.very |
 | ADV | muy | muy | very | cf05 | es.cf05.very |
 | ADV | más | más | more; most; plus | cf05 | es.cf05.very |
 | ADV | tan | tan | as; so | cf05 | es.cf05.very |
@@ -203,6 +200,7 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 | ADV | cómo | cómo | how | cf07 | es.cf07.self-with |
 | ADV | mañana | mañana | morning; tomorrow | cf07 | es.cf07.me-you |
 | ADV | cuándo | cuándo | when | cf08 | es.cf08.when-how |
+| ADV | cuánto.adv | cuánto | how much | cf08 | es.cf08.when-how |
 | ADV | donde | donde | where (not asking): la casa donde vivo | cf08 | es.cf08.who-which |
 | ADV | anoche | anoche | last night | cf09 | es.cf09.went |
 | ADV | ayer | ayer | yesterday | cf09 | es.cf09.yesterday |
@@ -230,7 +228,9 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 | bound | pres | (unwritten) | the present: no ending of its own (hablo, hablas) | cf01 | es.cf01.i-you |
 | bound | sg | (unwritten) | singular: one (casa, buena) | cf01 | es.cf01.i-you |
 | bound | neut | (unwritten) | neuter: esto, eso (no noun: this, that) | cf02 | es.cf02.this-that |
+| bound | prep | (unwritten) | after a preposition: mí, ti (para mí, a ti) | cf03 | es.cf03.with-for |
 | bound | inf | (unwritten) | the infinitive: to … (hablar), as the verb is cited | cf05 | es.cf05.want |
+| bound | com | (unwritten) | with (con): conmigo, contigo | cf06 | es.cf06.go-to |
 | bound | pret | (unwritten) | the past (preterite): hablé, comí | cf09 | es.cf09.yesterday |
 | bound | cond | (unwritten) | the conditional: would (hablaría, podría) | cf10 | es.cf10.would |
 | bound | fut | (unwritten) | the future: will (hablaré, comerá) | cf10 | es.cf10.will |
@@ -243,4 +243,4 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 | bound | subj | (unwritten) | the present subjunctive (que hable, que coma) | cf11 | es.cf11.wish |
 | bound | subj.impf | (unwritten) | the imperfect subjunctive (si hablara, si tuviera) | cf11 | es.cf11.if |
 
-169 closed lexemes.
+171 closed lexemes.

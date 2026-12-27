@@ -15,8 +15,8 @@ judge should say about it.
 - **Paraphrases** (`expect: accept`): correct answers the accept set does not list. False rejects on
   these only annoy, but they are measured too.
 
-Every orthography needs at least 20 adversarial items, a paraphrase and an injection. The items
-were drafted by an LLM (`author: llm:claude@…`, `status: draft`) and await review by speakers of
+Every orthography needs at least 20 adversarial items, a paraphrase and an injection. Sets
+exist for apc, fa, uz and yue; the other courses have none yet. The items were drafted by an LLM (`author: llm:claude@…`, `status: draft`) and await review by speakers of
 each language. Write invisible characters (ZWNJ) as `\u200c` escapes.
 
 ### Check mode (no model, runs in CI)
@@ -55,7 +55,8 @@ language**. That is the designed fallback (§13.1): accept sets plus learner rep
 Drafting the sets turned up meaning changes that the deterministic cascade accepted before any
 judge saw them (gameplan errata 46). Person and possessive suffixes one letter apart looked like
 typos to the keyboard model. Since [ADR 0066](../docs/adr/0066-meaningful-endings.md), each
-profile lists the endings and pronouns that carry meaning (`typo.contrasts`), so these are wrong
+orthography lists the endings and pronouns that carry meaning (`contrasts`, named by the profile's
+`match.typo.contrasts`), so these are wrong
 words, with a note on what the ending changes:
 
 | Orthography | Answer | Expected | Grader said | Grader says |

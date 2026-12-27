@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-17
+- Amended by: [0159](0159-learning-merged-lexemes.md) (Learning merged lexemes: lexemes only, each by contrast)
 - Amends: gameplan §8.2 (gap-fill), §8.5 (credit assignment); [ADR 0043](0043-stories.md) (story `complete`
   questions); the Phase 6 rule on `complete` distractors (CLAUDE.md)
 - Amended by ADRs 0145–0151 (accepted 2026-11-20): [0145](0145-lexical-model.md) ("which form" and

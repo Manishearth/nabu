@@ -21,9 +21,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   words are words of their own; bi and be are min-, men- (unstable n, as si; `requires: [Case]`), their nominative listed and brought by a zero `nom` that merges only onto a pronoun storing one (`on.stored`, as es `prep`). A new verb needs its classes.
 - English "we" takes be and muse alike unless the English says which ("let's", "you and I": muse); si and suwe are
   tagged `addressee: sg|pl`.
-- Every unit, the lexicon and packages/katantra/vectors/realise-mnc.json, spell-mnc.json are the generator's (library:
-  `nabu/notes/mnc/generator`, its README gives the order: build_lex, gen main, cvspecs, gen closed-first, abc, vectors).
-  Edit the specs and run it, or edit the YAML directly (then the specs are stale: say so in the library).
+- Every unit, the lexicon and packages/katantra/vectors/realise-mnc.json, spell-mnc.json were first the generator's
+  (library: `nabu/notes/mnc/generator`), which is superseded: the YAML is the source. Edit it directly; never rerun
+  the generator (its specs are stale).
 
 ## Closed-first track
 - mnc's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a main-track unit's story), written with the main track
@@ -31,7 +31,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   from the main track's); docs/rules/mnc-closed.md lists every closed lexeme with Gorelova's pages (`closed_table.py`).
 
 ## Gate pool
-- mnc's pool (533 main, 479 closed-first, `llm:claude@mnc-gates-v1`, REVIEW; sources in `nabu/notes/mnc/gates`): edit
+- mnc's pool (both tracks, `llm:claude@mnc-gates-v1`, REVIEW; sources in `nabu/notes/mnc/gates`): edit
   the YAML now. The Manchu script's marks are its profile's `writing` (᠉ for . ? !). A build blames a gate that repeats
   another track's on the one already there, and refuses nothing: build the main track's specs first.
 - aha (slave, #635) is taught in the singular only, so that gates (`llm:claude@mnc-gates-v2`) can ask ahasi, the

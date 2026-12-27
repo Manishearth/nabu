@@ -1,5 +1,8 @@
 # Working a parity issue
 
+**Every stage's issue is closed** (2026-12-26); section 5 is kept for what it teaches anyone who changes a course.
+`nabu parity` and record.json still hold each course to its level.
+
 This is the brief for an agent picking up an issue of milestone 1, *Architecture parity with chg* (epic #30). It is
 written so that a new chat needs only one line from the owner:
 
@@ -11,9 +14,9 @@ or, for a given issue:
 
 ## 1. Read first
 
-1. `CLAUDE.md`, all of it. It is the project's law. The sections that matter most here are "Merging lexemes notes"
-   (and its "Merging across words"), "Composite lexemes notes", "Gate notes", "Composed sentences notes", "Tracks
-   notes", "Rules notes" and the notes of the course you are working on.
+1. `CLAUDE.md`, all of it. It is the project's law. The sections that matter most here are "Merging lexemes"
+   (and its "Merging across words"), "Composite lexemes", "Gates", "Composed sentences", "Tracks" and "Rules", and
+   the course's own `courses/<id>/CLAUDE.md`.
 2. The epic, #30: what R, P, C, G and T mean, and the rules for every issue.
 3. Your issue and its parent (the course's "reach chg's architecture" issue). Read the comments too: an earlier
    agent may have left notes.
@@ -85,7 +88,7 @@ commands that were missing, traps, what took longest. Later agents read it.
 
 ## 4. Doing the work
 
-- Set up a fresh container as CLAUDE.md says ("Fresh cloud container setup"). `--no-group speech` is enough unless
+- Set up a fresh container as CLAUDE.md says ("Working in this repo": `bash scripts/setup-cloud.sh`). `--no-group speech` is enough unless
   your stage touches audio.
 - Mechanisms are general: never a special case for one course in core, the compiler, the composer or the builder.
   If the general mechanism cannot state what the course needs, extend it for every language (with conformance
@@ -98,12 +101,10 @@ commands that were missing, traps, what took longest. Later agents read it.
   stop that part. Do the rest if it does not depend on the answer.
 - After changing a course: `pnpm bundles`. Golden files only with `UPDATE_GOLDEN=1` for a deliberate change, each
   explained in the commit.
-- Check the stage with `cd pipeline && uv run nabu parity <course>` (#31). The issue's *Done when* is read off it.
+- Check the stage with `cd pipeline && uv run nabu parity ../courses/<id>` (#31). The issue's *Done when* is read off it.
   Regenerate the committed parity record with the command its test names, in the same commit.
 
 ## 5. What the pilot learned
-
-(The uz and jv agents fill this in.)
 
 **R, uz (#92, 2026-12-16).** Small: about an hour of work, most of it reading.
 - `nabu parity <course>` takes a course directory (`../courses/uz`), not an id. `nabu parity <dir> --write` rewrites
@@ -137,8 +138,8 @@ commands that were missing, traps, what took longest. Later agents read it.
 - A stated `n` counts the compiled token's lexemes, after a zero folds into its base (jv's `av`): numbering the
   source's list gives `parse.token-relation` errors whose message names the lexeme each `n` is. A first clause's
   subject (*Yèn aku bisa, aku teka*) is a rival of the main clause's for one head: state both.
-- The doc and vectors: copy Katantra's tools/notes/chg-phrases.ts per language (uz-phrases.ts) and run it from
-  packages/core; the conformance harnesses pick the new JSON up by its name.
+- The doc and vectors: copy Katantra's tools/notes/chg-phrases.ts per language (uz-phrases.ts) and run
+  `npm run notes <lang>` in packages/katantra; the conformance harnesses pick the new JSON up by its name.
 
 **C, uz (#94, 2026-12-16).** Short once P was in: set the two keys, read `nabu compose`, build.
 - `nabu compose` takes a few minutes on uz (1,400 sentences); run it in the background and read the file.
@@ -245,7 +246,7 @@ form signatures and story distractors, 8 errors, and left a classifier question 
   stated one (jv's 8 clefts, Sapa sing ana ing kono?: `sing` stated, sapa found, both ana's subjects; unsettled 0).
 - 呢本-type tokens re-parted with the classifier as base (286 tokens, both orthographies; `nabu jyutping` after), so the
   token's relation is read off the classifier. 11 forms where a classifier could govern two nouns state it on their
-  tokens; 1 stays unsettled (嗰架係邊架巴士: 嗰架 stands alone). 53 vectors, `scripts/yue-phrases.ts`.
+  tokens; 1 stays unsettled (嗰架係邊架巴士: 嗰架 stands alone). 53 vectors, `packages/katantra/tools/notes/yue-phrases.ts`.
 - `nabu parity` counts `listed` among a phrase's mechanisms.
 
 **C, yue (#98, 2026-12-16).** Short, after #97: the two keys and one general fix. composed no → yes, shipped 0 → 450.
@@ -253,7 +254,7 @@ form signatures and story distractors, 8 errors, and left a classifier question 
 - A noun put in a classifier's noun's place failed the merge where it does not take that classifier (`listed`), so
   only nouns sharing it stood in. Core `putsAt` now gives each dependent governed by lexeme the new noun's first-listed
   one (一隻貓 → 一本書, 呢隻貓 → 呢本書), reported as a word changed (`added`, `removed`), which compose.py respells and
-  counts as needed; a noun that lists none is not put in. 2 `phrase-puts` vectors in `scripts/yue-phrases.ts`.
+  counts as needed; a noun that lists none is not put in. 2 `phrase-puts` vectors in `packages/katantra/tools/notes/yue-phrases.ts`.
 - Many swaps are odd (飲隻雞啦, 聽日可能會落日): lexical swaps ship in release builds only once the read sample signs
   them off (ADR 0171 amendment, `nabu review sample`), as chg's. A walk plans 33 transform and 44 compose-gloss cards
   in Han (55 and 8 in Jyutping).
@@ -433,7 +434,7 @@ named, unbranched 5 → 0. About three hours.
   `form.spelling-script`): ὡ is an Attic letter, so the profile's `exemplarsExtra` takes it (REVIEW).
 
 **P, grc (#59, 2026-12-18).** About two hours. phrase no → yes (agrees, as, drop, marks, realises, unmarked); unsettled
-0; 93 vectors (`scripts/grc-phrases.ts`).
+0; 93 vectors (`packages/katantra/tools/notes/grc-phrases.ts`).
 - A preposition storing its `Case` became a nominal to the stem rules (πρός read as an o-stem, πρ): a class
   `preposition` and `notClass` on the stem rules keep them off it.
 - A neuter's dir.sg (Acc,Nom,Voc) failed a subject's `as: {Case: Nom}`: core `fitsGiven` now lets a lexeme's
@@ -446,7 +447,7 @@ named, unbranched 5 → 0. About three hours.
   "marked") turned bar's copular sentences (Hannes isch Bruader) into 91 unsettled heads, so it was left (#249).
 
 **P, es (#48, 2026-12-18).** A subject marks its verb's person and number (PRON drops; NOUN and PROPN do not); DET and
-ADJ agree in gender and number; mismo agrees with a pronoun in number. 71 vectors, `scripts/es-phrases.ts`; 58 variants
+ADJ agree in gender and number; mismo agrees with a pronoun in number. 71 vectors, `packages/katantra/tools/notes/es-phrases.ts`; 58 variants
 written; unsettled 50 → 0.
 - Storing Person on the pronouns broke a story gap's form signature (`story.distractor-form`): state the pronoun's
   Person in `lexical` (`PRON: [Person]`) and choose a gap whose options share a part of speech.

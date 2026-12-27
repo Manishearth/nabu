@@ -11,7 +11,7 @@
 `packages/katantra/languages/mr/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ: the personal pronouns and
-  the demonstratives (which list their case forms: मला, त्याला, तिला), the possessives (माझा, तुझा, आमचा, आपला,
+  the demonstratives (whose case is the lexemes `dir` and `obl`: मला is mi + obl + la), the possessives (माझा, तुझा, आमचा, आपला,
   तुमचा), कोणता, सगळा, थोडा, दुसरा, कसा, the postpositions (-ला, -त, -ने, -चा, -वर, -मध्ये, -साठी, -कडे, -तून,
   -पासून, -पर्यंत, -बरोबर, -जवळ, -समोर, -मागे, -खाली), the copula असणे and नाही, the conjunctions, the numbers, का
   (the question) and the particles;
@@ -24,7 +24,8 @@
 ## The track
 
 `courses/mr/course.yaml` `tracks: [closed-first]`: eleven units of its own (`courses/mr/units/cf01.yaml` …
-`cf11.yaml`), 47 lessons and 196 sentences, no stories. Written by the course's generator (reference library:
+`cf11.yaml`), 47 lessons, no stories. First written by the course's generator, superseded: the
+units are the source (courses/mr/CLAUDE.md). It was (reference library:
 `nabu/notes/mr/generator`: `gen.py <repo> closed-first` over `specs/cf01.txt` … `cf11.txt`, one line a sentence: its
 words' lexemes in the spec notation, `ja.prs.1sg.m` for जातो, `ghar=ta` for घरात, then its translations), which asks
 @nabu/core for every word (`realise-token`, `spell`) before it writes a unit.
@@ -43,7 +44,7 @@ words' lexemes in the spec notation, `ja.prs.1sg.m` for जातो, `ghar=ta` 
 | cf10 | हवा, पाहिजे, नको (मला पाणी हवे आहे); -आयला (जायला पाहिजे: must go); -णे; -त, going on (वाचत आहे); -ऊन, having (खाऊन); होणे | p. 37 |
 | cf11 | आणि, किंवा, पण, कारण, म्हणून, सुद्धा, फक्त, जर … तर; की, that; the command (ये, या); जरा, लगेच | pp. 65-67 |
 
-Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units, 61 lessons and 325 sentences, the
+Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units, the
 main track's lessons as they are (`cvspecs.py` writes their specs from the main track's), each with the main track's
 story: cv01 the family (u02's lessons and story), cv02 food and drink (u03), cv03 places in town (u04), cv04 the day
 (u05), cv05 the market (u06), cv06 the past (u07 and u08, u08's story), cv07 the future (u09), cv08 Ganpati at home
@@ -122,6 +123,7 @@ one whose past is regular (बोलला, वाचले), a verb of motion f
 | PART | ka.q | का | the question's mark (at the end: …?) | cf01 | mr.cf01.you |
 | PART | phakta | फक्त | only | cf11 | mr.cf11.and-or |
 | PART | suddha | सुद्धा | too, also, even | cf11 | mr.cf11.and-or |
+| NUM | ainshi | ऐंशी | eighty | cf07 | mr.cf07.all-some |
 | NUM | ath | आठ | eight | cf07 | mr.cf07.six-ten |
 | NUM | car | चार | four | cf07 | mr.cf07.one-five |
 | NUM | daha | दहा | ten | cf07 | mr.cf07.six-ten |
@@ -159,6 +161,7 @@ one whose past is regular (बोलला, वाचले), a verb of motion f
 | ADJ | hava | हवा | wanted (agrees: हवा, हवी, हवे) | cf10 | mr.cf10.want |
 | bound | 1pl | -ū, -o | we (आम्ही, आपण): the verb's ending | cf01 | mr.cf01.we-they |
 | bound | 3pl | -tīl, -_yā, -ī, -e, -āt | they: the verb's ending | cf01 | mr.cf01.we-they |
+| bound | dir | ∅ | the direct case: the subject (a pronoun's case) | cf01 | mr.cf01.i |
 | bound | dir.pl | -e, -_yā, -ī, -ā | the direct case, several: the plural's ending | cf01 | mr.cf01.you |
 | bound | dir.sg | -ā, -ī, -e | the direct case, one: the lemma's own ending | cf01 | mr.cf01.i |
 | bound | prs | -t | -त-: the present (does, is doing; usually does) | cf01 | mr.cf01.he-she |
@@ -170,6 +173,7 @@ one whose past is regular (बोलला, वाचले), a verb of motion f
 | bound | f | ∅ | feminine (agreeing) | cf03 | mr.cf03.my |
 | bound | m | ∅ | masculine (agreeing) | cf03 | mr.cf03.my |
 | bound | n | ∅ | neuter (agreeing) | cf03 | mr.cf03.my |
+| bound | obl | ∅ | the oblique: the form before a postposition (a pronoun's case) | cf04 | mr.cf04.his-her |
 | bound | obl.pl | -ṁ, -_yā, -_yāṁ, -āṁ, -īṁ | the oblique, several: -आं before a postposition | cf04 | mr.cf04.plural |
 | bound | obl.sg | -_yā, -e, -ī, -ā | the oblique, one: the form before a postposition | cf04 | mr.cf04.names |
 | bound | fut | ∅ | the future (will do): the person's ending alone | cf08 | mr.cf08.tomorrow |
@@ -181,4 +185,4 @@ one whose past is regular (बोलला, वाचले), a verb of motion f
 | bound | imp.pl | -ā | -आ: the command to several, or politely (तुम्ही) | cf11 | mr.cf11.commands |
 | bound | imp.sg | ∅ | the command to one (तू): the stem alone | cf11 | mr.cf11.commands |
 
-105 closed lexemes.
+108 closed lexemes.

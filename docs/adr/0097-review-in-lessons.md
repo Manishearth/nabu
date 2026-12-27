@@ -3,6 +3,9 @@
 - Status: Accepted (2026-11-18); the amendment of 2026-12-21 below too (the owner, 2026-12-22,
   [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept 0097's amendment …")
 - Date: 2026-11-12
+- Amended by: [0099](0099-self-rated-speaking.md) (A self-rating is no verdict, and a struggling lesson gets more review),
+  [0101](0101-skill-targets.md) (Sessions aim at the skills words lack),
+  [0105](0105-learning-pace.md) (The learning pace: Continue, three bands, and a target per learner)
 - Amends: gameplan §9.4 (step 1, "due facets": which ones a lesson takes)
 
 ## Context

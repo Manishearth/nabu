@@ -6,7 +6,7 @@
 - Date: 2026-12-02
 - Builds on [0158](0158-morphology-is-merging-lexemes.md) (morphology is merging lexemes; the citation form is a
   named merge) and [0159](0159-learning-merged-lexemes.md) (lexemes only, each by contrast; a zero credited only
-  beside an audible competitor). Amends, once accepted: packages/katantra/languages/es/notes/rules.md, arb.md and hbo.md (what each language's
+  beside an audible competitor). Amends, once accepted: packages/katantra/languages/{es,arb,hbo}/notes/rules.md (what each language's
   affixes are), and the lexicons they describe. Built: apc (2026-12-02, 271faa99, with the engine's `vowelDefaults`)
   and chg (2026-12-03: its fleeting vowel, n and y, no dative or genitive chosen by the word before, its plural
   person endings split; §8, "chg built"); the decisions for es, arb, hbo and uz are recorded in §8 and not built.

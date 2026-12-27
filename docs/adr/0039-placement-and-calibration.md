@@ -2,7 +2,9 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
-- Amended by: [0077](0077-adaptive-placement.md) (an adaptive test replaces the probe-every-node placement)
+- Amended by: [0077](0077-adaptive-placement.md) (an adaptive test replaces the probe-every-node placement),
+  [0108](0108-uploads-sessions-stopped-placement.md) (Uploads take what is valid, sessions survive a reload, and a stopped placement places),
+  [0111](0111-placement-seeds-words.md) (Placement seeds the words of the units placed out of)
 
 ## Context
 

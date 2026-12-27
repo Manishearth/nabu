@@ -44,6 +44,6 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 
 ## Closed-first track
 - mr's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a main-track unit's lessons and story), written with
-  the main track by the course's generator (`nabu/notes/mr/generator`: `gen.py` over one spec a unit, `cvspecs.py`
+  the main track by the course's generator (superseded, above; `nabu/notes/mr/generator`: `gen.py` over one spec a unit, `cvspecs.py`
   writes the cv specs from the main track's); docs/rules/mr-closed.md lists every closed lexeme with Deshpande &
   Salpekar's pages (`closed_table.py`).

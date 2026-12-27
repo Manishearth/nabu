@@ -19,7 +19,7 @@
 ## The track
 
 `courses/fa/course.yaml` `tracks: [closed-first]`: eleven units of its own (`courses/fa/units/cf01.yaml` … `cf11.yaml`),
-56 lessons and 301 sentences, no stories (the owner: the closed phase needs none). Written by the track's generator
+56 lessons, no stories (the owner: the closed phase needs none). Written by the track's generator
 (reference library: `nabu/notes/fa/generator`, `gen.py` and one spec per unit), which asks @nabu/core for every
 token's lexical form and spellings; the readings are pinned by `nabu readings`.
 
@@ -37,7 +37,7 @@ token's lexical form and spellings; the readings are pinned by `nabu readings`.
 | cf10 | the numbers from صفر to میلیارد, the ordinals, چندشنبه | 8 (pp. 123-131) |
 | cf11 | the past participle, the present perfect, the pluperfect, the future, the passive | 11.12, 12.3, 12.6, 12.8, 12.13 |
 
-Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units of its own, 35 lessons and 173 new
+Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units of its own, 35 lessons of new
 sentences over the course's vocabulary (the main track's words, shared through the lexicon), each with a story: the
 family, food and drink, the home, the city, time and days, work and study, shopping and colours, the weather, the
 seasons and travel.
@@ -210,6 +210,7 @@ the main track's words (امروز, شنبه, for چندشنبه).
 | ADJ | dovvomin | دومین | second (before its noun) | cf10 | fa.cf10.first |
 | ADJ | panjom | پنجم | fifth (after its noun) | cf10 | fa.cf10.which |
 | ADJ | sevvom | سوم | third (after its noun) | cf10 | fa.cf10.first |
+| NOUN | mal | مال | property; (with the ezafe) belonging to: مالِ من, mine | cf03 | fa.cf03.mine |
 | bound | 1pl | یم | -im: we (verb ending; هستیم: we are) | cf01 | fa.cf01.he-we |
 | bound | 1sg | م | -am: I (verb ending) | cf01 | fa.cf01.i-you |
 | bound | 2pl | ید | -id: you, polite or more than one (verb ending) | cf01 | fa.cf01.you-they |
@@ -230,5 +231,7 @@ the main track's words (امروز, شنبه, for چندشنبه).
 | bound | comp | ‌تر | -tar: -er, more (comparative) | cf09 | fa.cf09.more |
 | bound | long | (unwritten) | the copula's independent version: هست, there is (and is, with emphasis) | cf09 | fa.cf09.there-is |
 | bound | sup | ‌ترین | -tarin: -est, most (superlative) | cf09 | fa.cf09.more |
+| bound | inf.short | (unwritten) | the short infinitive: the past stem (رفت in خواهم رفت, I will go) | cf11 | fa.cf11.will |
+| bound | ptcp | ه | -e: the past participle (نوشته, written) | cf11 | fa.cf11.has-written |
 
-153 closed lexemes.
+156 closed lexemes.

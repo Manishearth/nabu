@@ -20,7 +20,7 @@
 ## The track
 
 `courses/chg/course.yaml` `tracks: [closed-first]`: eleven units of its own (`courses/chg/units/cf01.yaml` …
-`cf11.yaml`), 52 lessons and 278 sentences, no stories. First written by a generator never kept in the reference
+`cf11.yaml`), 52 lessons, no stories. First written by a generator never kept in the reference
 library: the units are the source (#121, 2026-12-15), edited directly. Its generator (`gen.py` and one spec per unit)
 asked @nabu/core for every token's lexical form, its Arabic (each suffix's letters cut from the word as it spells) and
 its Schluessel reading, the main track's reading where it writes the same word (kel- for the rules' käl-).
@@ -39,7 +39,7 @@ its Schluessel reading, the main track's reading where it writes the same word (
 | cf10 | the participle -ǧan before a noun; the aorist and -mas; -miš, -ptur, ikän, turur; the passive -il-; -ur as a participle | 8.4-8.5, 10.7, 11.3-11.8, 12.14 |
 | cf11 | the numbers bir to miŋ; the ordinals; här, hämmä, barčä, tamām, heč, näččä, čand, biräw; köp, tola, besyār, munčä (bu + -čä), andaq; -raq … -din; daǧi, yänä; qaysi, qandaǧ, qančä; tārīḫ-i (the ezafe); balke (rather) | ch. 12, appendix A (p. 108-123, 175-176); balke: Eckmann (1966) §§137, 166 |
 
-Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units of its own, 24 lessons and 124 new
+Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units of its own, 24 lessons of new
 sentences over the course's vocabulary, each with one of the course's passages for its story, as Schluessel types
 it and the main track has it (chg's stories are public-domain passages, never drafted): Babur on Ferghana and Osh,
 its seven towns, Andijan's pears, the king at twelve and the pheasants; the Tadhkira's "do you have a king?"; Babur
@@ -73,6 +73,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | Class | Lexeme | Written | Gloss | Unit | Lesson |
 |---|---|---|---|---|---|
 | PRON | biz | بیز biz | we | cf01 | chg.cf01.we-they |
+| PRON | bizlar | بیزلار bizlär | we | cf01 | chg.cf01.we-they |
 | PRON | man | من män | I | cf01 | chg.cf01.i-you |
 | PRON | san | سن sän | you (to one person you know well) | cf01 | chg.cf01.i-you |
 | PRON | siz | سیز siz | you (polite, to one person or several) | cf01 | chg.cf01.i-you |
@@ -88,6 +89,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | DET | bu | بو bu | this | cf02 | chg.cf02.this-that |
 | DET | shul | شول šul | that (very) | cf02 | chg.cf02.this-that |
 | DET | ushbu | اوشبو ušbu | this (here) | cf02 | chg.cf02.this-that |
+| DET | ul.that | اول ul | that | cf06 | chg.cf06.for |
 | DET | har | هر här | every, each | cf10 | chg.cf10.does |
 | DET | barcha | بارچه barčä | all | cf11 | chg.cf11.all-every |
 | DET | hamma | همه hämmä | all | cf11 | chg.cf11.all-every |
@@ -222,4 +224,4 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | INTJ | ay.voc | ای ay | O!, oh! (calling someone) | cf02 | chg.cf02.yes-no |
 | INTJ | yaq | یاق yaq | no | cf02 | chg.cf02.yes-no |
 
-152 closed lexemes.
+150 closed lexemes.

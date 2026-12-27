@@ -1,5 +1,8 @@
 # Handoff: the Cuban Spanish course (es), what is left
 
+**A record.** Its counts are of its time. What is left (listening, a native review) is in
+[courses/REVIEW.md](../courses/REVIEW.md), `es`; `uv run nabu audio report ../courses/es` lists the clips held back now.
+
 The course is done and on main: thirty units, A1 to B2, 1062 sentences, 741 KCs, 169 lessons, 30
 stories and 10 scenarios, with the typed adaptive placement test. It builds with 0 errors and 0
 warnings, and `pipeline/tests/test_courses.py` pins its shape. The brief is `courses/es/README.md`;
@@ -31,7 +34,7 @@ The pinned PyTorch has CUDA builds only for CUDA 13.2; on an older driver (Kaggl
 newest pair built for CUDA 12.6 in the venv for that run. On a T4 a clip takes about 11 s (the T4
 has no native bfloat16); `--check` runs Whisper on the GPU when it can (0.3 s a clip, against 13 s
 on Kaggle's four CPUs). Commit `courses/es/audio/index.yaml` with every clip it lists (never one
-without the other) and the rebuilt `apps/web/public/bundles`: CI fails if the bundles are stale.
+without the other).
 
 ## 2. A native speaker's review
 

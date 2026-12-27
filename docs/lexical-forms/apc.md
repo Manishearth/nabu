@@ -1,7 +1,7 @@
 # apc: the lexical form
 
 - **A frozen record since 2026-11-23** ([rules-design.md](../rules-design.md), stage 1): the forms are in
-  `lexicons/apc/lexemes.yaml`, the notation in `lexicons/apc/language.yaml`, the projections in the two apc
+  `packages/katantra/languages/apc/lexemes.yaml`, the notation in `language.yaml` beside it, the projections in the two apc
   profiles' `spell`, and the review list is `cd pipeline && uv run nabu forms ../courses/apc`. `apc.yaml` and
   `apc-review.md` are kept as they were drafted and are not regenerated. This note is still the statement of
   the notation and the owner's rulings.

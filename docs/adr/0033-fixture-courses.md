@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
+- Amended by: [0085](0085-what-the-prompt-leaves-open.md) (Accept sets take every answer the prompt leaves open)
 - Updated by [ADR 0050](0050-ten-unit-courses.md): the courses now have ten units each. The
   table below gives the original intro units.
 

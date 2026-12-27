@@ -16,7 +16,8 @@ pnpm --filter @nabu/mobile ios       # opens Xcode (macOS)
 - **Requirements.** Android needs JDK 21 and the Android SDK (API 36). iOS needs Xcode, with
   Swift Package Manager (no CocoaPods).
 - **No server.** Leave `VITE_NABU_API` unset for a local-only app.
-- **CI** builds the preview APK on every push and pull request, and publishes it from main.
+- **CI** does not build it (mothballed, below): `.github/workflows/android.yml` builds the preview APK when run
+  by hand.
 
 ## The keyboard follows the course
 

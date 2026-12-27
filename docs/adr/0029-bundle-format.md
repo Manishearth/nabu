@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
+- Amended by: [0110](0110-credits-once.md) (A bundle defines each credit once)
 
 ## Context
 

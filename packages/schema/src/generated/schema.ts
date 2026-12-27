@@ -2564,7 +2564,7 @@ export interface BundleLabel {
   };
 }
 /**
- * A rule the course names, with what a learner is shown for it. Until rules are written (docs/migration-design.md, "Not designed here") a rule is its name and its gloss: what a `construction:` KC was.
+ * A rule the course names, with what a learner is shown for it: its name and its gloss (what a `construction:` KC was).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "BundleRule".
@@ -3668,7 +3668,7 @@ export interface SentenceSource {
   readonly provenance?: Provenance;
   readonly license?: Spdx;
   /**
-   * What the sentence is an example of beyond its tokens' lexemes: a rule, or a listed item with slots (what a `construction:` KC became; ADR 0145). Until rules are written the compiler cannot find these itself.
+   * What the sentence is an example of beyond its tokens' lexemes: a rule, or a listed item with slots (what a `construction:` KC became; ADR 0145).
    */
   readonly uses?: readonly TeachableId[];
   /**
