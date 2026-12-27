@@ -318,7 +318,16 @@ def compose_into(
                     tokens.append(t)
                     continue
                 new = changed[n]
-                same = authored[orth].get(lexeme_key(new.lexemes), {}).get(new.surface)
+                known = authored[orth].get(lexeme_key(new.lexemes), {})
+                same = known.get(new.surface)
+                small = known.get(new.uncapitalised or "")
+                if (
+                    same is None
+                    and small is not None
+                    and not any(x.surface for x in small.lexemes or [])
+                ):
+                    # The course's own word, with the capital core gave it for opening the sentence.
+                    same = small.model_copy(update={"surface": new.surface})
                 if same is None and not pinned[orth] <= set(new.readings):
                     # A word the course never writes, with no reading the rules make for a scheme
                     # every word of the course pins (hbo's tiberian): not composed.
@@ -438,15 +447,18 @@ def _levels(
     levels = [str(r) for r in taught]
     if len(levels) < 2:
         return None
-    out = set(levels)
-    for t in tokens:
-        for part in tk.lexemes_of(t):
-            merged = cast(Sequence[Any], part.get("merged") or [])
-            for ident in [str(part["lexeme"]), *(str(m) for m in merged)]:
-                said = said_in(ctx.lang, ident)
-                if said is not None:
-                    out &= said
-    return None if out == set(levels) else [r for r in levels if r in out]
+    words = [
+        ident
+        for t in tokens
+        for part in tk.lexemes_of(t)
+        for ident in [
+            str(part["lexeme"]),
+            *(str(m) for m in cast(Sequence[Any], part.get("merged") or [])),
+        ]
+    ]
+    [said] = said_in(ctx, [words])
+    out = levels if said is None else [r for r in levels if r in said]
+    return None if out == levels else out
 
 
 def _marked(text: str, tokens: Sequence[SourceToken], mark: str | None) -> str | None:

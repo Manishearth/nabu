@@ -652,7 +652,8 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
 - A word the composer makes that the course never writes needs its bound lexemes' order in the rules (`on.outside`);
   never fix one in the composer. A pointed course's words are spelled with its points (`Compiled.pointed`); a word the
   course never writes needs every reading scheme all its words pin (hbo's tiberian), else no sentence: never guessed.
-- The engine takes no case or neighbour's way it cannot see (`refused`: `case`, `before`): a word put in place of one capitalized
+- A word that comes to open a sentence takes the capital the orthography gives there (katantra#27); its `uncapitalised` form is what an
+  accept set's lines write (Ona je brat; je brat). Nothing else the engine cannot see is guessed (`refused`: `before`): a word put in place of one capitalized
   inside a sentence that the course never writes in lower case (sk Slovenka) is written as the course writes it inside
   one; a word before a changed one that the course writes several ways (sk v, vo) stays only as the course writes it
   before the new word's first letter, else no sentence. A noun or adjective said of a subject is stated `xcomp` of

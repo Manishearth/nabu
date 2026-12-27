@@ -277,16 +277,23 @@ def test_an_ezafe_takes_only_a_noun_the_course_writes_with_it(core_cli: CoreCli)
     assert swapped > 0
 
 
-def test_no_sentence_is_composed_in_the_wrong_case(core_cli: CoreCli) -> None:
-    # uz Kitob qani? (s.11): a noun the course never writes capitalized (ism) does not open it,
-    # since no case is changed in code; every composed sentence starts as its source does.
+def test_a_word_that_opens_a_sentence_takes_the_capital(core_cli: CoreCli) -> None:
+    # uz Kitob qani? (s.11): a noun the course writes only small (ism) opens it with the capital
+    # core gives it (katantra#27); every composed sentence starts as its source does.
     _diags, compiled = compiled_course(core_cli, "uz")
     assert compiled is not None and compiled.tokens is not None
     made = compose(
-        compiled.tokens, compiled.units, compiled.lexicon, "uz-Latn/standard", {}, core_cli
+        compiled.tokens,
+        compiled.units,
+        compiled.lexicon,
+        "uz-Latn/standard",
+        {},
+        core_cli,
+        lexical=compiled.course.lexicalSwaps,
     )
-    assert made
-    assert ("s.11", "lexeme:ism") not in {(c.item, c.lexeme) for c in made}
+    [ism] = [c for c in made if (c.item, c.lexeme) == ("s.11", "lexeme:ism")]
+    assert ism.text == "Ism qani?"
+    assert [(t.surface, t.uncapitalised) for t in ism.changed] == [("Ism", "ism")]
     assert all(c.text[:1] != c.text[:1].lower() for c in made if c.text[:1].isalpha())
 
 
@@ -484,13 +491,14 @@ def test_a_capital_of_the_word_itself_is_not_given_to_another(core_cli: CoreCli)
 
 def test_a_word_written_by_the_next_is_not_guessed(core_cli: CoreCli) -> None:
     # sk v, vo; k, ku; s, so stand as the course writes them before the new word's letter: no
-    # vo mobil (s.u16.2), K káve (s.cf07.12) or v farbe (s.cv08.10). Which of s, so stands before
-    # a word is stated (`writing.beside`): Hovorím so sestrou (s.cf07.19), s izbou.
+    # vo mobil (s.u16.2), K káve (s.cf07.12) or v farbe (s.cv08.10). Which stands before a word is
+    # stated (`writing.beside`): Hovorím so sestrou (s.cf07.19), s izbou; and with the capital of
+    # its place: V chate je zima, Vo farbe je zima.
     made = _sk(core_cli)
     texts = {c.text for c in made.values()}
     assert not any(t.startswith("Vo mobil") or t.startswith("K káve") for t in texts)
     assert made[("s.cf07.19", "izba")].text == "Hovorím s izbou."
-    assert ("s.cv08.10", "farba") not in made
+    assert made[("s.cv08.10", "farba")].text == "Vo farbe je zima."
 
 
 def test_a_noun_said_of_the_subject_follows_it(core_cli: CoreCli) -> None:

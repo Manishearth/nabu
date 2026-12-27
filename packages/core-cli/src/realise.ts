@@ -11,7 +11,7 @@
  */
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { atomInventory, compileLanguage, findHeads, frameRoles, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
+import { atomInventory, compileLanguage, findHeads, frameRoles, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, registersOf, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
 import type { LanguageDeclaration, Lexicon, UdFeatures } from "@nabu/schema";
 import { parse } from "yaml";
 import { checked, LANGUAGES } from "./load.ts";
@@ -144,7 +144,14 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   "token-hosts": (a) => tokenHosts(languageOf(a), writtenOf(a), options(a)).map((w) => w ?? null),
   /** A phrase (`words`: [{ n, lexemes: [{ lexeme, feats?, base? }], head?, rel? }]): each word merged onto its head's phrase by its part of speech's `on` (the language's `phrase`), then its lexemes (`mergeFor`) and form (`blocking: false`: regularised). */
   "realise-phrase": (a) => realisePhrase(languageOf(a), phraseWords(a), a["blocking"] === false ? { blocking: false } : {}),
-  /** The heads of a phrase's words that state none (`words` as realise-phrase's), found by the merge: each word attached where the two merged are what is written and the head marks it; the rest unsettled. `spellings: false` as realise-token's. */
+  /** The registers each list of lexemes (`of`) is all said in (ADR 0175), as the language lists them: null where that is every one, [] where they share none. */
+  registers: (a) => {
+    const of = a["of"];
+    if (!Array.isArray(of) || !of.every((x) => Array.isArray(x) && x.every((i) => typeof i === "string"))) throw new Error('"of" must be a list of lists of lexeme ids');
+    const lang = languageOf(a);
+    return of.map((x) => registersOf(lang, x) ?? null);
+  },
+  /** The heads of a phrase's words that state none (`words` as realise-phrase's), found by the merge: each word attached where the two merged are what is written and the head marks it; the rest unsettled, and those two heads share (`shared`). `spellings: false` as realise-token's. */
   "find-heads": (a) => findHeads(languageOf(a), phraseWords(a), options(a)),
   /** The role each slot of a lexeme's frame plays (`lexeme`; ADR 0190), by the language's `roles` or the slot's own, in the frame's order. */
   "frame-roles": (a) => {
