@@ -4,7 +4,7 @@
  * never on the options; what it means and its forms open in a dialog (ADR 0157); and the card that
  * first shows a word the lesson teaches says it is new.
  */
-import { baseIdOf, cardGallery, formCellAt, lexemeForms, sampleExercise, type Exercise } from "@nabu/core/lesson";
+import { baseIdOf, cardGallery, counterparts, formCellAt, lexemeForms, sampleExercise, type Exercise } from "@nabu/core/lesson";
 import { expect, test, type Page } from "@playwright/test";
 import { encodeCard } from "../../src/card-link.ts";
 import { answer, loadCourse, planned, sessionUrl, waitFor } from "./solver.ts";
@@ -41,6 +41,43 @@ test("gap-fill: the words around the gap say what they mean; the options never d
   await expect(page.locator("[data-gloss-panel]")).toHaveCount(0);
   // Still the card: looking a word up never moves the lesson on or quits it.
   await expect(page.locator("[data-lesson-player]")).toHaveAttribute("data-state", "answering");
+  expect(errors).toEqual([]);
+});
+
+test("a word said elsewhere opens its own entry in the dialog, and Back returns to the word tapped (ADR 0177)", { tag: "@keyboard-only" }, async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  const orthography = "jv-Latn/pujl";
+  const course = loadCourse("jv", orthography);
+  // A typing card whose answer has a word with concept-mates the course writes (a ngoko word, its krama).
+  const matesAt = (ex: Exercise): number =>
+    ex.template !== "translate-type.l1-l2" ? -1 : ex.canonical.tokens.findIndex((t) => counterparts(course, baseIdOf(t) ?? "", orthography).some((c) => c.text !== undefined));
+  const ex = sampleExercise(course, "translate-type.l1-l2", 7, (e) => matesAt(e) >= 0);
+  if (ex?.template !== "translate-type.l1-l2") throw new Error("jv has a translate-type.l1-l2 card with a word said elsewhere");
+  const at = matesAt(ex);
+  const lexeme = baseIdOf(ex.canonical.tokens[at] as never) as string;
+  const mate = counterparts(course, lexeme, orthography).find((c) => c.text !== undefined)?.id ?? "";
+  await page.goto(`/?sound=off&debug=1#/jv/jv-Latn.pujl/card/${await encodeCard(ex)}`);
+  await expect(page.locator("[data-lesson-player]")).toHaveAttribute("data-state", "answering");
+  await answer(page, ex, "keyboard");
+  await page.locator(`[data-solution] button[data-index="${at}"]`).click();
+  const dialog = page.getByRole("dialog");
+  const link = dialog.locator(`[data-gloss-counterpart="${mate}"] [data-action=open-counterpart]`);
+  const back = dialog.locator("[data-action=gloss-back]");
+  await expect(back).toHaveCount(0);
+  const title = await dialog.locator("[data-gloss-word]").innerText();
+  await link.focus();
+  await page.keyboard.press("Enter");
+  // Its own entry alone, with the word it came from among the words said elsewhere; the focus is on the way back.
+  await expect(dialog.locator(`[data-gloss-id="${mate}"]`)).toBeVisible();
+  await expect(dialog.locator("[data-gloss-id]")).toHaveCount(1);
+  await expect(dialog.locator(`[data-gloss-counterpart="${lexeme}"]`)).toBeVisible();
+  await expect(dialog.locator("tr[aria-current=true]")).toHaveCount(0);
+  await expect(back).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(dialog.locator("[data-gloss-word]")).toHaveText(title, { useInnerText: true });
+  await expect(back).toHaveCount(0);
+  await expect(link).toBeFocused();
   expect(errors).toEqual([]);
 });
 

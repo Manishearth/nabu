@@ -3,7 +3,7 @@
  * lexeme's `scope`, its language's `scopes` and `labels`, its `concept`), never a list of levels in code.
  */
 import { describe, expect, it } from "vitest";
-import { counterparts, whereSaid, type WhereSaid } from "../src/lesson/index.ts";
+import { counterparts, ownValues, whereSaid, type WhereSaid } from "../src/lesson/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
 const name = (where: WhereSaid | undefined): string | undefined =>
@@ -44,6 +44,17 @@ describe("where a word is said (ADR 0177)", () => {
     expect(say.map((c) => c.id)).toEqual(["lexeme:criyos", "lexeme:ngendika", "lexeme:matur"]);
     expect(counterparts(jv, "lexeme:rayi", jv.orthography).map((c) => [c.id, name(c.where)])).toEqual([["lexeme:adhi", "anywhere"]]);
     expect(counterparts(jv, "lexeme:e", jv.orthography).map((c) => c.id)).toEqual(["lexeme:ipun"]);
+  });
+
+  it("names what a lexeme has of its own by its language's ownLabels, the most said of it alone", () => {
+    const said = (id: string, lexeme: string): readonly string[] => ownValues(loadCourse(id), lexeme).map((v) => v.tokens.map((t) => t.surface).join(""));
+    expect(said("es", "lexeme:casa")).toEqual(["feminine"]);
+    // Animate says more than masculine, which is left out.
+    expect(said("sk", "lexeme:brat")).toEqual(["masculine animate"]);
+    expect(said("sk", "lexeme:do")).toEqual(["takes the genitive"]);
+    // A language that names none shows none; nor is anything said of a lexeme the course lacks.
+    expect(said("jv", "lexeme:punika")).toEqual([]);
+    expect(said("es", "lexeme:none-such")).toEqual([]);
   });
 
   it("a word with no concept has none, and a language that says nothing of where words are said names none", () => {

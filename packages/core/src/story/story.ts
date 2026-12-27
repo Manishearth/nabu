@@ -210,6 +210,19 @@ export interface Gloss {
 }
 
 /**
+ * A lexeme's own entry, away from any word of a text (ADR 0177: a concept-mate opened from another's entry): its
+ * dictionary form in the orthography, what it means, and the forms shown after it. None where the course does not
+ * write it in that orthography.
+ */
+export const glossOfLexeme = (course: CourseView, id: string, orthography: string): Gloss | undefined => {
+  const lexeme = lexemesById(course).get(id);
+  const form = lexeme?.forms?.[orthography]?.[0];
+  if (lexeme === undefined || form === undefined) return undefined;
+  const parts = principalParts(course.lexicon, lexeme, orthography);
+  return { id, form, meaning: lexeme.gloss?.[course.supportKey], span: "whole", ...(parts.length > 0 && { principalParts: parts }) };
+};
+
+/**
  * What a tap on a token shows (ADR 0061).
  * - A phrase entry covering the word and its neighbours comes first: what they mean together.
  * - A word that writes several lexemes (Angliya·dan·mi·siz) is shown lexeme by lexeme, each with

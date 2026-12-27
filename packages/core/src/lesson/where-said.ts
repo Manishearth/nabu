@@ -5,7 +5,8 @@
  * else everywhere; named by the language's own `labels` for those values where it has them (Javanese
  * Polite=Elev: krama inggil). Its counterparts are the other lexemes of its `concept`. Nothing here
  * knows a language, a feature or a register: Javanese's levels, a formal and a colloquial word, a Cuban
- * and a Peninsular one are alike.
+ * and a Peninsular one are alike. And what else a lexeme has of its own (`ownValues`: a noun's gender, a
+ * verb's aspect), named by its language's `ownLabels`.
  */
 import type { BundleLexeme, TaggedText } from "@nabu/schema";
 import { labelOf, lexemesById, type CourseView } from "./course.ts";
@@ -100,6 +101,20 @@ export const whereSaid = (course: CourseView, id: string): WhereSaid | undefined
     }
   }
   return scope.registers !== undefined || scope.varieties !== undefined ? { kind: "scope", scope } : { kind: "anywhere" };
+};
+
+/**
+ * What a lexeme has of its own beside where it is said (ADR 0177), as its language names it (`ownLabels`), in the
+ * order the language lists them: every label whose values the lexeme has, but one another says more than (Slovak
+ * masculine animate, not masculine too). A value no label names is not shown. Empty for a lexeme the course lacks.
+ */
+export const ownValues = (course: CourseView, id: string): readonly TaggedText[] => {
+  const lexeme = lexemesById(course).get(id);
+  const own = lexeme?.feats ?? {};
+  const has = (course.lexicon.ownLabels ?? []).filter((l) => (l.pos === undefined || l.pos === lexeme?.pos) && Object.entries(l.feats).every(([feature, value]) => own[feature] === value));
+  const within = (a: Readonly<Record<string, string>>, b: Readonly<Record<string, string>>): boolean =>
+    Object.keys(a).length < Object.keys(b).length && Object.keys(a).every((feature) => b[feature] === a[feature]);
+  return has.filter((l) => !has.some((other) => within(l.feats, other.feats))).flatMap((l) => l.gloss[course.supportKey] ?? []);
 };
 
 /**
