@@ -7,6 +7,8 @@ import unicodedata
 from pathlib import Path
 from typing import cast
 
+import pytest
+
 from nabu import writing, yamlio
 from nabu.compiler.build import load_profiles
 from nabu.compiler.gates import gate_texts, says
@@ -182,6 +184,39 @@ def test_a_swap_its_verbs_frame_finds_absurd_ships_marked(core_cli: CoreCli) -> 
         assert classes[str(c.swap.lexeme)], c.id
     plain = [c for c in composed if c.swap.kind == "lexical" and not c.swap.absurd]
     assert plain
+
+
+@pytest.mark.parametrize(
+    ("course", "orthography", "absurd", "plain"),
+    [
+        # An object, a subject the predicate marks nothing of, what falls and where (katantra#8).
+        (
+            "uz",
+            "uz-Latn/standard",
+            {"So\u02bbm iching!", "Singil qimmat emas.", "Divanda qor yog\u02bbadi."},
+            {"Stol oling.", "Ukam ertalab ishlaydi."},
+        ),
+        # A passive's subject is what the active takes as its object, and a command's.
+        (
+            "jv",
+            "jv-Latn/pujl",
+            {"Srengéngé nyapu kamar.", "Kabaré ombénen!", "Iwaké dipangan sepur."},
+            {"Banyuné dikirim.", "Tèhipun dipunombé Budi."},
+        ),
+    ],
+)
+def test_a_noun_its_frame_does_not_expect_is_marked(
+    core_cli: CoreCli, course: str, orthography: str, absurd: set[str], plain: set[str]
+) -> None:
+    _diags, compiled = compiled_course(core_cli, course)
+    assert compiled is not None
+    marked = {
+        "".join(t.surface for t in c.forms[orthography].text.tokens): c.swap.absurd is True
+        for unit in compiled.units
+        for c in unit.composed or []
+    }
+    assert {t for t in absurd if marked.get(t) is not True} == set()
+    assert {t for t in plain if marked.get(t) is not False} == set()
 
 
 def test_candidates_are_taught_open_and_in_a_fixed_order(core_cli: CoreCli) -> None:
@@ -507,6 +542,15 @@ def test_a_noun_said_of_the_subject_follows_it(core_cli: CoreCli) -> None:
     made = _sk(core_cli)
     assert made[("s.cf01.3", "ty")].text == "Ty si brat."
     assert made[("s.cf01.3", "my")].text == "My sme bratia."
+
+
+def test_a_name_is_said_of_nobody_of_another_gender(core_cli: CoreCli) -> None:
+    # sk On je Dominik, Ona je Tereza, Vy ste pán Baláž? (#561): a name is one person's, of its
+    # own gender, and so is a noun that names someone by sex (brat); ja, ty and vy have none.
+    texts = {c.text for c in _sk(core_cli).values()}
+    assert {"Ja som Dominik.", "Ty si Tereza.", "Ona je Lucka."} <= texts
+    assert not {"Ona je Dominik.", "On je Tereza.", "On je Lucka.", "Ona je pán Baláž?"} & texts
+    assert not {"Ona je brat.", "On je sestra.", "My sme Dominik."} & texts
 
 
 def test_a_reverse_line_keeps_the_authors_alternatives(core_cli: CoreCli) -> None:

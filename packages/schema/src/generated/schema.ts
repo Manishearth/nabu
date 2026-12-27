@@ -607,6 +607,14 @@ export type UdFeatures14 = Readonly<Record<string, string>>;
  */
 export type UdFeatures15 = Readonly<Record<string, string>>;
 /**
+ * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
+ */
+export type UdFeatures16 = Readonly<Record<string, string>>;
+/**
+ * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
+ */
+export type UdFeatures17 = Readonly<Record<string, string>>;
+/**
  * A knowledge-component id: its kind (§7.1), a colon, and an authored slug.
  */
 export type KcId1 = string & { readonly __brand: "KcId" };
@@ -617,7 +625,7 @@ export type KcId2 = string & { readonly __brand: "KcId" };
 /**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
-export type UdFeatures16 = Readonly<Record<string, string>>;
+export type UdFeatures18 = Readonly<Record<string, string>>;
 /**
  * The token's context it holds in, as a rewrite's `when` reads it (hbo's pausal stems: the vowel before a vowel ending kept, JM § 32d); more specific than a template without one.
  */
@@ -662,7 +670,7 @@ export type Context = string | readonly string[];
 /**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
-export type UdFeatures17 = Readonly<Record<string, string>>;
+export type UdFeatures19 = Readonly<Record<string, string>>;
 /**
  * A well-formed BCP 47 language tag in canonical case (language lowercase, Script titlecase, REGION uppercase). Extlangs and grandfathered tags are not accepted; use their canonical replacements.
  */
@@ -1250,6 +1258,7 @@ export interface NabuSchemaIndex {
   readonly Label: Label;
   readonly KeyboardLayout: KeyboardLayout;
   readonly LanguageDeclaration: LanguageDeclaration;
+  readonly Alternation: Alternation;
   readonly RoleRule: RoleRule;
   readonly Predication: Predication;
   readonly SubjectTest: SubjectTest;
@@ -4661,6 +4670,11 @@ export interface FrameSlot {
   readonly of?: string;
   readonly role?: ThetaRole1;
   /**
+   * The slot is evidence enough that a word fitting it is its head's, though the word's own part of speech states a host by that relation and the head marks nothing for it (uz Olma qimmat: a third person predicate shows no person). Unstated, such a word is attached only by what its head marks.
+   */
+  readonly alone?: true;
+  readonly beside?: UdFeatures14;
+  /**
    * The clause is ungrammatical without it (*The man sent.).
    */
   readonly required?: true;
@@ -4775,6 +4789,12 @@ export interface LanguageDeclaration {
     };
   };
   /**
+   * How a head's frame (ADR 0186) changes with what is merged onto it (engine `frameAs`): every rule the head's word meets, in order. jv's passive: what the active takes as its object stands before it, its subject (rotiné dipangan ibu). REVIEW.
+   *
+   * @minItems 1
+   */
+  readonly alternations?: readonly Alternation[];
+  /**
    * The role each slot of a frame plays unless the slot states its own (ADR 0190; core `frameRoles`): the first rule that fits gives it. REVIEW.
    *
    * @minItems 1
@@ -4865,6 +4885,36 @@ export interface LanguageDeclaration {
   };
 }
 /**
+ * One rule of a language's `alternations`: where the head's lexemes bring every value of `has` and one of them is in `with`, the slots of its frame named in `drops` are gone and those in `moves` stand by another relation, in another place.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Alternation".
+ */
+export interface Alternation {
+  readonly has?: UdFeatures15;
+  /**
+   * Lexemes merged onto the head, any one of them (jv -aké, -i: who it is done for is the object).
+   *
+   * @minItems 1
+   */
+  readonly with?: readonly LexemeId[];
+  /**
+   * Slots the head no longer has, by relation.
+   *
+   * @minItems 1
+   */
+  readonly drops?: readonly UdRelation[];
+  /**
+   * Slots that stand by another relation (`rel`) and in another place (`at`; absent, either), keeping what they expect.
+   */
+  readonly moves?: {
+    readonly [k: string]: {
+      readonly rel: UdRelation;
+      readonly at?: "before" | "after";
+    };
+  };
+}
+/**
  * One rule of a language's `roles` (ADR 0190): a slot by `rel` that meets every condition plays `role`.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -4887,8 +4937,8 @@ export interface RoleRule {
    * @minItems 1
    */
   readonly with?: readonly UdRelation[];
-  readonly as?: UdFeatures14;
-  readonly has?: UdFeatures15;
+  readonly as?: UdFeatures16;
+  readonly has?: UdFeatures17;
   readonly role: ThetaRole;
 }
 /**
@@ -5178,7 +5228,7 @@ export interface Stem {
   readonly vowels?: {
     readonly [k: string]: string;
   };
-  readonly feats?: UdFeatures16;
+  readonly feats?: UdFeatures18;
   /**
    * Features the word must have no value for (hbo's imperfect before an object suffix: no tense, so never the weqatal, whose aspect it shares).
    *
@@ -5373,7 +5423,7 @@ export interface PhraseRole {
  * via the `definition` "Bare".
  */
 export interface Bare {
-  readonly where?: UdFeatures17;
+  readonly where?: UdFeatures19;
   /**
    * What determines it: a word that depends on it by `rel`, with the values of `has` where stated (es al and del, prepositions that hold the article: `case` with a Number of its own), and not of the semantic class `notSemantic` (es mucho says how much, and leaves the noun as bare as it was: mucho café, never mucho sillón). A word before it that states no head counts too where its part of speech merges by `rel` and only words that agree with it stand between. Unstated, nothing does: a name is bare whatever stands beside it.
    *

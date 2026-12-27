@@ -67,6 +67,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 - `composed: true`, `lexicalSwaps: {pos: [NOUN], each: 1}`. Only overt subject pronouns are swapped (a dropped subject
   is not), so most composed lines are noun swaps. A common noun said of a pronoun subject after byť is stated on its
   token (`n`, `head`, `rel: xcomp`; language.yaml NOUN `or`, `agrees: [Number]`): the merge refuses my sme brat.
+  So is a name (*On je Dominik*; *pán Baláž*: pán `xcomp`, the name `flat` of it): it is one person's, of its own gender, as
+  a noun of the class `sexed` is (brat, Slovák), so no swap makes *Ona je Dominik* or *Ona je brat* (#561, the owner).
   The noun reads its subject's number (`controller: nsubj`, ADR 0187):
   a vy addressing one person states `feats: {Polite: Form}` on its token (vy `chooses: [Polite]`) and takes either number
   (vy ste brat, #319); the composer offers the polite swap too (*Vy nie ste brat*). A new polite line states it. REVIEW. Names are not stated.
