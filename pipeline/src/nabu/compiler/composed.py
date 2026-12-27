@@ -438,15 +438,18 @@ def _levels(
     levels = [str(r) for r in taught]
     if len(levels) < 2:
         return None
-    out = set(levels)
-    for t in tokens:
-        for part in tk.lexemes_of(t):
-            merged = cast(Sequence[Any], part.get("merged") or [])
-            for ident in [str(part["lexeme"]), *(str(m) for m in merged)]:
-                said = said_in(ctx.lang, ident)
-                if said is not None:
-                    out &= said
-    return None if out == set(levels) else [r for r in levels if r in out]
+    words = [
+        ident
+        for t in tokens
+        for part in tk.lexemes_of(t)
+        for ident in [
+            str(part["lexeme"]),
+            *(str(m) for m in cast(Sequence[Any], part.get("merged") or [])),
+        ]
+    ]
+    [said] = said_in(ctx, [words])
+    out = levels if said is None else [r for r in levels if r in said]
+    return None if out == levels else out
 
 
 def _marked(text: str, tokens: Sequence[SourceToken], mark: str | None) -> str | None:
