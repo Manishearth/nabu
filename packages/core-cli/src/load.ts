@@ -6,9 +6,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { compileProfile, type CompiledProfile, type ProfileData } from "@nabu/core";
-import { profileIds, readProfile } from "@nabu/core/read-profile";
+import { profileFiles, profileIds, readProfile } from "@nabu/core/read-profile";
 import numberingSystems from "@nabu/i18n/generated/numbering-systems.json" with { type: "json" };
-import type { DataTable, GlossLabels, KeyboardLayout, LanguageDeclaration, OrthographyProfile, ReadingScheme } from "@nabu/schema";
+import type { DataTable, GlossLabels, KeyboardLayout, LanguageDeclaration, Orthography, OrthographyProfile, ReadingScheme } from "@nabu/schema";
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse } from "yaml";
 
@@ -54,6 +54,12 @@ export const loadProfileData = (): ProfileData => ({
 export const loadScheme = (id: string): ReadingScheme => {
   if (!/^[a-z][a-z0-9-]*$/u.test(id)) throw new Error(`no reading scheme ${JSON.stringify(id)}`);
   return load<ReadingScheme>(join(KATANTRA, "schemes", `${id}.yaml`), "reading-scheme");
+};
+
+/** An orthography as Katantra has it (what is so of it, ADR 0193), without what Nabu does with it. */
+export const loadOrthography = (id: string): Orthography => {
+  if (!profileIds().includes(id)) throw new Error(`no orthography ${JSON.stringify(id)}`);
+  return load<Orthography>(join(REPO, profileFiles(id).orthography), "orthography");
 };
 
 /** Every profile, joined and validated but not compiled (for shipping to a browser). */

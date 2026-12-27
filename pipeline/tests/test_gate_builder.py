@@ -22,7 +22,6 @@ from nabu.gate_builder import (
     parse_spec,
     unpunctuated,
     unwrite,
-    write_mark,
 )
 
 from .conftest import CoreCli, trimmed_copy
@@ -81,71 +80,74 @@ def _words(*closings: str) -> list[Word]:
     return [Word([{"lexeme": "lexeme:x"}], closing=c) for c in closings]
 
 
-def test_an_orthography_writes_a_spec_s_marks_by_its_profile() -> None:
+def test_an_orthography_writes_a_spec_s_marks_by_its_profile(core_cli: CoreCli) -> None:
     chg = PROFILES["chg-Arab/standard"]
-    assert assemble(chg, _words("", "?"), ["سیز", "کیم"]).text == "سیز کیم؟"
-    assert assemble(chg, _words(",", "."), ["بار", "یوق"]).text == "بار، یوق."
+    assert assemble(core_cli, chg, _words("", "?"), ["سیز", "کیم"]).text == "سیز کیم؟"
+    assert assemble(core_cli, chg, _words(",", "."), ["بار", "یوق"]).text == "بار، یوق."
     # A mark the profile does not name is written as itself; no case, no capital.
-    assert assemble(chg, _words("!"), ["کل"]).text == "کل!"
+    assert assemble(core_cli, chg, _words("!"), ["کل"]).text == "کل!"
 
 
-def test_a_script_written_without_spaces_joins_its_words() -> None:
+def test_a_script_written_without_spaces_joins_its_words(core_cli: CoreCli) -> None:
     # `writing.space: ""` (lzh): nothing between words or after a written mark; full-width marks.
     lzh = PROFILES["lzh-Hant/standard"]
-    assert assemble(lzh, _words("", ",", "", "?"), ["子", "曰", "吾", "知"]).text == "子曰，吾知？"
+    assert (
+        assemble(core_cli, lzh, _words("", ",", "", "?"), ["子", "曰", "吾", "知"]).text
+        == "子曰，吾知？"
+    )
 
 
-def test_latin_capitalises_the_first_word_in_its_locale() -> None:
+def test_latin_capitalises_the_first_word_in_its_locale(core_cli: CoreCli) -> None:
     latn = PROFILES["jv-Latn/pujl"]
-    written = assemble(latn, _words(",", "", "?"), ["ora", "aku", "solo"])
+    written = assemble(core_cli, latn, _words(",", "", "?"), ["ora", "aku", "solo"])
     assert written.text == "Ora, aku solo?"
     assert written.capitalised == [True, False, False]
     # And the word after a full stop.
-    assert assemble(latn, _words(".", "."), ["iya", "aku"]).text == "Iya. Aku."
+    assert assemble(core_cli, latn, _words(".", "."), ["iya", "aku"]).text == "Iya. Aku."
 
 
-def test_a_sentence_opens_with_the_mark_its_orthography_opens_it_with() -> None:
+def test_a_sentence_opens_with_the_mark_its_orthography_opens_it_with(core_cli: CoreCli) -> None:
     # `writing.opens` (es): by the mark that closes it.
     es = PROFILES["es-Latn/standard"]
-    assert assemble(es, _words("", "?"), ["qué", "quieres"]).text == "¿Qué quieres?"
-    assert assemble(es, _words("", "!"), ["qué", "calor"]).text == "¡Qué calor!"
-    assert assemble(es, _words("", "."), ["tengo", "hambre"]).text == "Tengo hambre."
+    assert assemble(core_cli, es, _words("", "?"), ["qué", "quieres"]).text == "¿Qué quieres?"
+    assert assemble(core_cli, es, _words("", "!"), ["qué", "calor"]).text == "¡Qué calor!"
+    assert assemble(core_cli, es, _words("", "."), ["tengo", "hambre"]).text == "Tengo hambre."
     # Each sentence by its own closing mark.
-    two = assemble(es, _words("", ".", "", "?"), ["yo", "bien", "y", "tú"])
+    two = assemble(core_cli, es, _words("", ".", "", "?"), ["yo", "bien", "y", "tú"])
     assert two.text == "Yo bien. ¿Y tú?"
     # A spec that writes the mark keeps it where it stands, once.
     words = _words(",", "", "?")
     words[1].opening = "¿"
-    assert assemble(es, words, ["mami", "qué", "quieres"]).text == "Mami, ¿qué quieres?"
+    assert assemble(core_cli, es, words, ["mami", "qué", "quieres"]).text == "Mami, ¿qué quieres?"
     # An orthography that states none writes none.
-    assert assemble(PROFILES["sk-Latn/standard"], _words("?"), ["kto"]).text == "Kto?"
+    assert assemble(core_cli, PROFILES["sk-Latn/standard"], _words("?"), ["kto"]).text == "Kto?"
 
 
-def test_an_orthography_in_lower_case_is_not_capitalised() -> None:
+def test_an_orthography_in_lower_case_is_not_capitalised(core_cli: CoreCli) -> None:
     # `writing.capitalise: false` (tok-Latn): sentences in lower case, as the course writes them.
     latn = PROFILES["tok-Latn/standard"]
-    written = assemble(latn, _words("", "", "."), ["mi", "moku", "pona"])
+    written = assemble(core_cli, latn, _words("", "", "."), ["mi", "moku", "pona"])
     assert written.text == "mi moku pona."
     assert written.capitalised == [False, False, False]
 
 
-def test_sitelen_pona_runs_its_words_together_and_writes_no_marks() -> None:
+def test_sitelen_pona_runs_its_words_together_and_writes_no_marks(core_cli: CoreCli) -> None:
     # `writing.space: ""` and . , ! ? written as nothing (Common Sitelen Pona).
     sp = PROFILES["tok-Qaap/sitelen-pona"]
     mi, moku, o = "\U000f1934", "\U000f1939", "\U000f1944"
-    assert assemble(sp, _words(",", "", "!"), [mi, o, moku]).text == mi + o + moku
+    assert assemble(core_cli, sp, _words(",", "", "!"), [mi, o, moku]).text == mi + o + moku
 
 
-def test_aksara_drops_a_comma_after_a_pangkon_and_keeps_a_third_tier() -> None:
+def test_aksara_drops_a_comma_after_a_pangkon_and_keeps_a_third_tier(core_cli: CoreCli) -> None:
     java = PROFILES["jv-Java/simplified"]
     # A comma after a vowel: pada lingsa, then a space; a question at the end: pada lungsi.
     assert (
-        assemble(java, _words(",", "", "?"), ["ꦲꦺꦴꦫ", "ꦲꦏꦸ", "ꦱꦺꦴꦭꦺꦴ"]).text
+        assemble(core_cli, java, _words(",", "", "?"), ["ꦲꦺꦴꦫ", "ꦲꦏꦸ", "ꦱꦺꦴꦭꦺꦴ"]).text
         == f"ꦲꦺꦴꦫ{LINGSA} ꦲꦏꦸ{ZWSP}ꦱꦺꦴꦭꦺꦴ{LUNGSI}"
     )
     # After a pangkon a comma is left out and a ZWNJ ends the word; a question is pada lingsa.
     mboten = f"ꦲꦩ{PANGKON}ꦧꦺꦴꦠꦼꦤ{PANGKON}"
-    written = assemble(java, _words(",", "?"), [mboten, f"ꦮꦸꦭꦤ{PANGKON}"])
+    written = assemble(core_cli, java, _words(",", "?"), [mboten, f"ꦮꦸꦭꦤ{PANGKON}"])
     assert written.text == f"{mboten}{ZWNJ}{ZWSP}ꦮꦸꦭꦤ{PANGKON}{LINGSA}"
     assert written.tails == [ZWNJ, ""]
     # A dead consonant before a word whose first letter carries a pasangan of its own: a ZWNJ
@@ -153,9 +155,13 @@ def test_aksara_drops_a_comma_after_a_pangkon_and_keeps_a_third_tier() -> None:
     # (2021) p. 126 lets stack (benik klambi, as mènèk klapa).
     benik, mbak, klambi = f"ꦧꦼꦤꦶꦏ{PANGKON}", f"ꦩ{PANGKON}ꦧꦏ{PANGKON}", f"ꦏ{PANGKON}ꦭꦩ{PANGKON}ꦧꦶ"
     assert (
-        assemble(java, _words("", "."), [benik, mbak]).text == f"{benik}{ZWNJ}{ZWSP}{mbak}{LINGSA}"
+        assemble(core_cli, java, _words("", "."), [benik, mbak]).text
+        == f"{benik}{ZWNJ}{ZWSP}{mbak}{LINGSA}"
     )
-    assert assemble(java, _words("", "."), [benik, klambi]).text == f"{benik}{ZWSP}{klambi}{LUNGSI}"
+    assert (
+        assemble(core_cli, java, _words("", "."), [benik, klambi]).text
+        == f"{benik}{ZWSP}{klambi}{LUNGSI}"
+    )
     assert unpunctuated(f"ꦲꦏꦸ{LUNGSI}") == "ꦲꦏꦸ"
     # Spanish opening marks go too, as the course's reverse sets write none; a quote stays.
     assert unpunctuated("¡No te caigas!") == "No te caigas"
@@ -163,12 +169,12 @@ def test_aksara_drops_a_comma_after_a_pangkon_and_keeps_a_third_tier() -> None:
     assert unpunctuated("«Sí»") == "«Sí"
 
 
-def test_a_maqaf_binds_two_words_outside_both_tokens() -> None:
+def test_a_maqaf_binds_two_words_outside_both_tokens(core_cli: CoreCli) -> None:
     # hbo's `writing.joins` maqaf is `bound`: no space after it, and no token's surface holds it;
     # a full stop is sof pasuq.
     hbo = PROFILES["hbo-Hebr/tiberian"]
     et, qol = "\u05d0\u05b6\u05ea", "\u05e7\u05d5\u05b9\u05dc"
-    written = assemble(hbo, _words("", "."), [et, qol])
+    written = assemble(core_cli, hbo, _words("", "."), [et, qol])
     assert written.text == f"{et}\u05be{qol}\u05c3"
     assert written.surfaces == [et, qol]
     assert written.tails == ["", ""]
@@ -246,7 +252,13 @@ def test_a_course_writing_its_points_builds_pointed_words_and_a_plain_reverse(
         "\u05de\u05b6\u05d4",
         "\u05de\u05b7\u05d4",
     ]
-    assert gb.binding(PROFILES["hbo-Hebr/tiberian"]) == "\u05be"
+    bound = gb.assemble(
+        core_cli,
+        PROFILES["hbo-Hebr/tiberian"],
+        [gb.Word(lexemes=[], context="bound"), gb.Word(lexemes=[])],
+        ["\u05e9\u05b0\u05c1\u05de\u05b8\u05e8", "\u05d0\u05b6\u05ea"],
+    )
+    assert bound.binds == ["\u05be", ""]
     assert all(t.get("readings", {}).get("tiberian") != "x" for t in out["tokens"])
 
 
@@ -273,7 +285,9 @@ def test_hbo_doubles_the_letter_after_mah_but_leaves_other_edges_to_the_course(
         tokens = [t for w in row if (t := words.word(w)[0]) is not None]
         assert len(tokens) == len(row)
         words.sandhi(row, tokens)
-        return assemble(PROFILES[orth], row, [str(t.by_orth[orth]["surface"]) for t in tokens]).text
+        return assemble(
+            core_cli, PROFILES[orth], row, [str(t.by_orth[orth]["surface"]) for t in tokens]
+        ).text
 
     mah = "\u05de\u05b7\u05d4\u05be"
     # shem+sfx-3ms: a shin; yom: a yod with a full vowel; ishah: a guttural; then no mah before it.
@@ -325,7 +339,7 @@ def test_hbo_reverse_is_the_text_s_letters_and_a_bound_reading_follows_the_maqaf
     token = gb.Token(
         {"hbo-Hebr/tiberian": {"surface": adoni}}, [], [], {}, plain={"hbo-Hebr/tiberian": "x"}
     )
-    line = gb.reversed_line(hbo, "hbo-Hebr/tiberian", _words("."), [token])
+    line = gb.reversed_line(core_cli, hbo, "hbo-Hebr/tiberian", _words("."), [token])
     assert line == "\u05d0\u05d3\u05e0\u05d9\u05c3"
 
 
@@ -336,13 +350,15 @@ HBO_UNITS = [
 ]
 
 
-def test_aksara_writes_a_colon_and_quotation_marks_as_pada_pangkat() -> None:
+def test_aksara_writes_a_colon_and_quotation_marks_as_pada_pangkat(core_cli: CoreCli) -> None:
     # KAJ (2021) p. 31: a colon before a list, and the marks around a direct quotation.
     java = PROFILES["jv-Java/simplified"]
     pangkat = "꧇"
-    assert write_mark(java, ":", "ꦱꦼꦩ꧀ꦧꦏꦺꦴ") == (pangkat, None)
-    for mark in ('"', "“", "”"):
-        assert write_mark(java, mark, "ꦱꦶꦢ") == (pangkat, None)
+    colon = assemble(core_cli, java, _words(":", "."), ["ꦱꦼꦩ꧀ꦧꦏꦺꦴ", "ꦱꦶꦢ"])
+    assert colon.text == f"ꦱꦼꦩ꧀ꦧꦏꦺꦴ{pangkat} ꦱꦶꦢ{LUNGSI}"
+    for opening, closing in (('"', '"'), ("“", "”")):
+        word = Word([{"lexeme": "lexeme:x"}], opening=opening, closing=closing)
+        assert assemble(core_cli, java, [word], ["ꦱꦶꦢ"]).text == f"{pangkat}ꦱꦶꦢ{pangkat}"
 
 
 SPEC = """\
