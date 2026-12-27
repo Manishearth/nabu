@@ -2,7 +2,7 @@
 
 - Status: Accepted (the owner, 2026-12-27, by merging [#677](https://github.com/iwsfutcmd/nabu/pull/677), told that this accepts it)
 - Date: 2026-12-27
-- Amended by [0197](0197-composing-in-katantra.md) (Proposed): the composer is no longer Nabu's
+- Amended by [0197](0197-composing-in-katantra.md) (Accepted): the composer is no longer Nabu's
 - Amends: [0192](0192-languages-in-katantra.md) and [0193](0193-profiles-in-two-halves.md) (what a scheme holds);
   [0109](0109-names-and-schemes-are-data.md) (a scheme's plug-ins); [0082](0082-biblical-hebrew.md),
   [0086](0086-toki-pona-and-sitelen-pona.md), [0087](0087-attic-greek.md) and [0088](0088-script-tracks.md) (where their

@@ -78,7 +78,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐγὼ σοφώτερός εἰμι.
-      tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
+      tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
       reverse: |-
         ἐγὼ σοφώτερός εἰμι
         σοφώτερός εἰμι
@@ -93,7 +93,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐγὼ σοφωτέρα εἰμί.
-      tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: σοφωτέρα, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: σοφωτέρᾱ}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
+      tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: σοφωτέρα, lexemes: [{lexeme: sophos, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: σοφωτέρᾱ}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
       reverse: |-
         ἐγὼ σοφωτέρα εἰμί
         σοφωτέρα εἰμί
@@ -108,7 +108,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τούτου τοῦ ἀνθρώπου σοφώτερός εἰμι.
-      tokens: [{surface: τούτου, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τούτου}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: ἀνθρώπου, lexemes: [{lexeme: anthropos, base: true, n: 3}, {lexeme: gen.sg}], readings: {attic: ᾰ̓νθρώπου}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
+      tokens: [{surface: τούτου, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τούτου}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: ἀνθρώπου, lexemes: [{lexeme: anthropos, base: true, n: 3}, {lexeme: gen.sg}], readings: {attic: ᾰ̓νθρώπου}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true, n: 4, head: 5, rel: xcomp}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true, n: 5}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
       reverse: |-
         τούτου τοῦ ἀνθρώπου σοφώτερός εἰμι
         σοφώτερός εἰμι τούτου τοῦ ἀνθρώπου
@@ -999,8 +999,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐκ ἄδικοί ἐσμεν.
-      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: ἄδικοί, lexemes: [{lexeme: adikos, surface: ἄδικ, base: true}, {lexeme: masc}, {lexeme: nom.pl, surface: οί}], readings: {attic: ᾰ̓́δῐκοί}},
-        {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: ἄδικοί, lexemes: [{lexeme: adikos, surface: ἄδικ, base: true, n: 2, head: 4, rel: xcomp}, {lexeme: masc}, {lexeme: nom.pl, surface: οί}], readings: {attic: ᾰ̓́δῐκοί}},
+        {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true, n: 4}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
       reverse: |-
         οὐκ ἄδικοί ἐσμεν
         οὔκ ἐσμεν ἄδικοι
@@ -9676,8 +9676,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐπειδὴ σοφὴ εἶ, λέγε.
-      tokens: [{surface: ἐπειδὴ, lexeme: epeide, readings: {attic: ἐπειδὴ}}, {surface: σοφὴ, lexemes: [{lexeme: sophos, surface: σοφ, base: true}, {lexeme: fem}, {lexeme: nom.sg, surface: ὴ}], readings: {
-            attic: σοφὴ}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: λέγε, lexemes: [{lexeme: lego, base: true}, {lexeme: imp.2sg}],
+      tokens: [{surface: ἐπειδὴ, lexeme: epeide, readings: {attic: ἐπειδὴ}}, {surface: σοφὴ, lexemes: [{lexeme: sophos, surface: σοφ, base: true, n: 2, head: 4, rel: xcomp}, {lexeme: fem}, {lexeme: nom.sg, surface: ὴ}], readings: {
+            attic: σοφὴ}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 4}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: λέγε, lexemes: [{lexeme: lego, base: true}, {lexeme: imp.2sg}],
           readings: {attic: λέγε}}]
       reverse: ἐπειδὴ σοφὴ εἶ, λέγε
   translations:
@@ -9705,8 +9705,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: σύ γε σοφὸς εἶ.
-      tokens: [{surface: σύ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ́}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true},
-            {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφὸς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: σύ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ́}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true, n: 3, head: 4, rel: xcomp},
+            {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφὸς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 4}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: σύ γε σοφὸς εἶ
   translations:
     en: You, at least, are wise.
@@ -9916,8 +9916,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πάνυ σοφὸς εἶ.
-      tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφὸς}}, {surface: εἶ,
-          lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφὸς}}, {surface: εἶ,
+          lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: πάνυ σοφὸς εἶ
   translations:
     en: You are very wise.
@@ -11146,7 +11146,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: τούτου μὲν τοῦ ἀνθρώπου ἐγὼ σοφώτερός εἰμι·
-          tokens: [{surface: τούτου, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τούτου}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: ἀνθρώπου, lexemes: [{lexeme: anthropos, base: true, n: 4}, {lexeme: gen.sg}], readings: {attic: ᾰ̓νθρώπου}}, {surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
+          tokens: [{surface: τούτου, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τούτου}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: ἀνθρώπου, lexemes: [{lexeme: anthropos, base: true, n: 4}, {lexeme: gen.sg}], readings: {attic: ᾰ̓νθρώπου}}, {surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true, n: 6, head: 7, rel: xcomp}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true, n: 7}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
       translations:
         en: '“I am wiser than this man:'
   - line:

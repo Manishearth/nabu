@@ -300,8 +300,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: σύ, τίς εἶ;
-      tokens: [{surface: σύ, lexemes: [{lexeme: sy, base: true}, {lexeme: voc}], readings: {attic: σῠ́}}, {surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {
-            attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: σύ, lexemes: [{lexeme: sy, base: true}, {lexeme: voc}], readings: {attic: σῠ́}}, {surface: τίς, lexemes: [{lexeme: tis, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {
+            attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: σύ τίς εἶ
   translations:
     en: |-

@@ -252,8 +252,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: εἰ σοφὸς εἶ, λέγε.
-      tokens: [{surface: εἰ, lexeme: ei, readings: {attic: εἰ}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφὸς}}, {surface: εἶ, lexemes: [
-            {lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: λέγε, lexemes: [{lexeme: lego, base: true}, {lexeme: imp.2sg}], readings: {attic: λέγε}}]
+      tokens: [{surface: εἰ, lexeme: ei, readings: {attic: εἰ}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφὸς}}, {surface: εἶ, lexemes: [
+            {lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: λέγε, lexemes: [{lexeme: lego, base: true}, {lexeme: imp.2sg}], readings: {attic: λέγε}}]
       reverse: εἰ σοφὸς εἶ λέγε
   translations:
     en: |-
@@ -284,8 +284,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐπειδὴ σοφὸς εἶ, λέγε.
-      tokens: [{surface: ἐπειδὴ, lexeme: epeide, readings: {attic: ἐπειδὴ}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφὸς}}, {surface: εἶ,
-          lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: λέγε, lexemes: [{lexeme: lego, base: true}, {lexeme: imp.2sg}], readings: {attic: λέγε}}]
+      tokens: [{surface: ἐπειδὴ, lexeme: epeide, readings: {attic: ἐπειδὴ}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφὸς}}, {surface: εἶ,
+          lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: λέγε, lexemes: [{lexeme: lego, base: true}, {lexeme: imp.2sg}], readings: {attic: λέγε}}]
       reverse: ἐπειδὴ σοφὸς εἶ λέγε
   translations:
     en: |-

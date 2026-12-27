@@ -29,6 +29,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   units); the specs are the source: edit a spec, rerun gen.py over every cf spec in order, then cv.py (also after any
   change to a main-track unit; it leaves main's gates out and keeps each cv unit's own), then `nabu variants ../courses/grc --write`, then build. gen.py writes the sentence's
   accent sandhi (graves, enclitics, ἔστι, movable ν, οὐκ/οὐχ/ἐξ) and pins readings from the forms' lengths.
+- What is said of ἐγώ, σύ, ἡμεῖς or ὑμεῖς, written or left out, is stated on its token: `xcomp` of εἰμί (σοφοί ἐσμεν, τίς εἶ
+  σύ;, Κρίτων εἰμί; #687), so the composer can put it in the plural. Beside a noun subject an adjective is found by
+  itself. The units were edited as YAML; the generator's specs do not state it.
 - Authored lines take the sandhi `writing.beside` gives (#310): a two-syllable enclitic is cited accented (ἐσμέν, ἐστέ)
   and written by the word before it (σοφοί ἐσμεν, φίλοι ἐσμέν; CGCG 24.38). test_gate_builder.py pins cf01's and cf02's.
 

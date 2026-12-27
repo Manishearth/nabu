@@ -1,6 +1,6 @@
 # 0197. A composed sentence is written by Katantra
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-27, by merging [#689](https://github.com/iwsfutcmd/nabu/pull/689), told that this accepts it)
 - Date: 2026-12-27
 - Amends: [0171](0171-composed-sentences.md) (what the pipeline does and what core does);
   [0196](0196-pronunciation-in-katantra.md) (its last consequence)
