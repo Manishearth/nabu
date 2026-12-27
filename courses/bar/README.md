@@ -2,10 +2,10 @@
 
 A course in the South Tyrolean dialect (`bar-Latn-IT`: Bavarian, as ISO 639-3 counts the South Bavarian dialects) for
 adult English speakers starting from nothing, A1 to early A2 in ten units
-([ADR 0156](../../docs/adr/0156-south-tyrolean.md), Proposed; the owner left its questions to Claude, 2026-11-23:
+([ADR 0156](../../docs/adr/0156-south-tyrolean.md), accepted 2026-12-01; the owner left its questions to Claude, 2026-11-23:
 "whatever, just go wild"). This file is the brief the drafts were written from;
-[docs/gameplan-bar.md](../../docs/gameplan-bar.md) is the build order. All ten units are drafted (374 sentences, 269
-lexemes; LLM drafts, status draft) and compile clean; [REVIEW.md](../REVIEW.md#bar-south-tyrolean) lists what a
+[docs/gameplan-bar.md](../../docs/gameplan-bar.md) is the build order. All ten units are drafted (LLM
+drafts, status draft) and compile clean; [REVIEW.md](../REVIEW.md#bar-south-tyrolean) lists what a
 native reviewer should look at first.
 
 The unit files and the lexicon were first written by a generator kept in the library (`nabu/notes/bar/generator`: a
@@ -71,11 +71,11 @@ innkeeper and strangers.
   umlauts (Hittn, Heiser, Briader); -scht-, -schp- inside a word, St-, Sp- at its start; ss after a short vowel and
   after au, ei, ß after a long one (Griaß, Goaß); nouns capitalized; clitics with an apostrophe ('s, geat's, gip's).
 - **Lexemes** (packages/katantra/languages/bar): UD tags. Nouns store their gender (no defaults: the dialect drops the endings that tell
-  it in German); a noun's token chooses case and number, its case its phrase's (the article shows it: der, in; di,
-  der; 's, in). Articles, possessives and attributive adjectives choose case, gender and number; a predicative
+  it in German); a noun's token lists a lexeme for its case and number, its case its phrase's (the article shows it: der, in; di,
+  der; 's, in). Articles, possessives and attributive adjectives list lexemes for case, gender and number; a predicative
   adjective carries nothing (des isch guat). Pronouns are a lexeme each (i: mi, mir; du: di, dir; er: eam; sie: iar; mir: ins; es: enk;
-  sie (they): eana; Sie: Eana), their tokens choosing case.
-- **Verbs** choose Mood, Number, Person, Tense, VerbForm. The 2nd person's -sch (bisch, kimmsch) and the plural's -ts
+  sie (they): eana; Sie: Eana), their tokens listing the case's lexeme.
+- **Verbs** list a lexeme for the tense or mood and one for the person. The 2nd person's -sch (bisch, kimmsch) and the plural's -ts
   (seids, hobts) are endings. The past is the perfect (VerbForm=Part with hobm or sein); sein alone has a past of its
   own (wor, Tense=Past). The subjunctive is tat, hatt (Mood=Sub, Tense=Past), and tat + infinitive is a rule
   (`rule:tian-would`).
@@ -85,6 +85,9 @@ innkeeper and strangers.
   addressed politely (Sie, Eana, Griaß Gott, Pfiat enk to Frau Pichler or Herr Gruber: `{addressee: sg, address:
   polite}`, ADR 0147 amendment, never `register`), to several people (es, enk), and those where the speaker names
   herself or himself.
+
+- **The closed-first track** and the gate sentences are described in
+  [docs/rules/bar-closed.md](../../docs/rules/bar-closed.md) and [CLAUDE.md](CLAUDE.md).
 
 ## Syllabus
 

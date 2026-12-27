@@ -26,7 +26,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   `{Mood: Cnd}`, the -l form beside it keeps `Tense: Past` (UD's way). Accept sets keep the clitics second.
 - The voice is Piper's `sk_SK-lili-medium` (CC-BY-4.0, one woman's voice for every line). After a sentence changes,
   `cd pipeline && uv run nabu audio generate ../courses/sk`, then `pnpm bundles`. No listener has heard it yet;
-  the round trip failed 353 clips (275 lone words), held back until a listener passes them.
+  the clips the round trip failed (most of them lone words; `nabu audio report`) are held back until a listener passes them.
 - Unit 17's story is the start of Dobšinský's *Ako šlo vajce na vandrovku* (1881, public domain): the page's
   words in today's spelling, each change in the unit's header. The tale's *kde* (where to) and *rečie* stay; the
   lessons teach *kam*. Kozliatka and the twelve months were too dialectal; a new passage only from a page image.

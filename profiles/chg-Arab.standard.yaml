@@ -36,8 +36,8 @@ input:
   keyboard: cldr-kbd:fa
   extraKeys: ["\u200C"]          # ZWNJ on the special-character bar
 layout: { vertical: none }
-# The alphabet track asks its letters and words as their Schluessel readings (ADR 0133): a word's is its KC's pinned
-# reading; a letter, which stands for several sounds, is its grapheme KC's chg-Latn/schluessel form.
+# The alphabet track asks its letters and words as their Schluessel readings (ADR 0133): a word's is its lexeme's pinned
+# reading; a letter, which stands for several sounds, is its letter's chg-Latn/schluessel form.
 scriptTrack: { reading: schluessel }
 # Nastaliq, the hand the manuscripts are written in (Noto Nastaliq Urdu, OFL-1.1): every letter and mark the course
 # writes is in its faces. Its letters climb and drop far from the line (1.9 em above, 0.6 below), so the lines are

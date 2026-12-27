@@ -4,7 +4,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 
 ## The course (see docs/adr/0160)
 - fa shows a Latin transcription as ruby (scheme `persian-transcription`, off until chosen): spelled from the lexical
-  forms by profiles/fa-Latn.transcription.yaml, never typed or graded. Its readings are pinned on every token by
+  forms by packages/katantra/languages/fa/orthographies/fa-Latn.transcription.yaml, never typed or graded. Its readings are pinned on every token by
   `cd pipeline && uv run nabu readings ../courses/fa --scheme persian-transcription`: after changing a fa sentence, a
   lexeme's form or a rule, run it (the compiler's `enrich.missing-reading` and `form.reading` say when), never by hand.
 - A clitic is a lexeme marked `clitic` (fa: the ezafe, the indefinite -i, the possessives): the realiser joins it `=`

@@ -41,7 +41,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   or that no word of its part of speech is written in (#225 lists them).
 
 ## Gates (#61)
-- Pools: main 933, closed-first 931 (`llm:claude@grc-gates-v1`), from the generator and specs in the library
+- Pools: main and closed-first (`llm:claude@grc-gates-v1`), from the generator and specs in the library
   (`nabu/notes/grc/gates`: gen.py over `nabu gates` measure's targets, closed.py for the closed lexemes; its note gives
   the order). An atom no lesson or story of a track writes is no gate target (#359); `gate.missing`
   lists the written ones the pools do not cover yet (none since #634). A new main unit line can collide with a gate

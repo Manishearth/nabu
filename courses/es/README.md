@@ -23,9 +23,8 @@ native speaker's review. This file is the brief the drafts were written from.
   ll/y; the subjunctive, the conditional and the compound tenses; *usted* and formal writing;
   vocabulary beyond the home. The units after 10 work on these, always through Cuban family
   life and culture.
-- **Accent marks** are part of the spelling. Left out, they are accepted with a note; where
-  leaving one out makes another word (*esta* for *está*, *hablo* for *habló*), the answer is
-  wrong (profile `es-Latn/standard`, `marks.distinguishes`).
+- **Accent marks** are part of the spelling. An answer without one is wrong (profile
+  `es-Latn/standard`, `match.marks.required`; ADR 0148).
 
 ## The family
 
@@ -54,13 +53,14 @@ Further back: Daniel's great-grandfather cut cane at a *central* in Matanzas (u2
   `course.yaml`), one flat list sorted by id that names no unit; the language's features,
   defaults, labels and registers are in `packages/katantra/languages/es/language.yaml`.
 - **Lexemes.**
-  - An entry has an `id`, its UD `pos`, its `gloss` and its spelling (`spelled`, the first shown):
+  - An entry has an `id`, its UD `pos`, its `gloss` and its lexical form (`form`), which the
+    orthography's rules spell:
 
     ```yaml
     - id: lexeme:guagua
       pos: NOUN
       gloss: {en: bus}
-      spelled: {es-Latn/standard: [guagua]}
+      form: guagua
     ```
 
   - `lexeme:<lemma>`: the lemma as written, accents and all (`lexeme:café`, `lexeme:adiós`). Verbs
@@ -68,21 +68,20 @@ Further back: Daniel's great-grandfather cut cane at a *central* in Matanzas (u2
     singular, adjectives in the masculine singular. Words spelled alike differ by their accent
     (`lexeme:si` "if", `lexeme:sí` "yes"; `lexeme:el` "the", `lexeme:él` "he") or by a suffix
     (`lexeme:como.like`).
-  - `spelled` holds the lemma and its variant spellings (`lexeme:agromercado`: `[agromercado,
-    agro]`), never an inflected word: the forms the sentences write are its `forms`, each with its
-    feature values (`lexeme:tío`: `{feats: {Gender: Fem, Number: Sing}, spelled: {es-Latn/standard:
-    [tía]}, status: pinned}`).
+  - `spelled` is stored only where the spelling is not what `form` gives, or has variants
+    (`lexeme:agromercado`: `[agromercado, agro]`): one equal to it is an error (`lexicon.redundant`). An
+    inflected word is no entry: *tía* is written by `lexeme:tío` and `lexeme:fem`.
   - Articles and determiners by their masculine singular: `lexeme:el` (el, la, los, las),
     `lexeme:un`, `lexeme:este` (este, esta, estos, estas: *esta casa* is `lexeme:este`; *está* is
     `lexeme:estar`), `lexeme:mi` (mi, mis), `lexeme:su`. What UD says of the word itself goes in
     `feats` (`lexeme:este`: `{PronType: Dem}`; `lexeme:mi`: `{Poss: 'Yes', PronType: Prs}`).
   - Contractions are their own lexemes: `lexeme:al`, `lexeme:del`.
   - A multi-word expression is one lexeme whose tokens all name it: *buenos días* is
-    `lexeme:buenos-días`, spelled `[buenos días]`, and two tokens, `{surface: Buenos, lexeme:
-    buenos-días}, {surface: días, lexeme: buenos-días}`. Keep these few; teach the words. Where it
-    inflects, the token that inflects chooses its form: *tengo que* is `{surface: Tengo, lexeme:
-    tener-que, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface:
-    que, lexeme: tener-que}`; *buenos días* chooses nothing.
+    `lexeme:buenos-días`, spelled `[buenos días]`, and two tokens, `{surface: Buenos, lexemes:
+    [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}` and `{surface: días, lexemes:
+    [{lexeme: buenos-días, base: true}, {lexeme: pl}]}`. Keep these few; teach the words. Where only one
+    word inflects, the others name the lexeme alone: *tengo que* is `{surface: Tengo, lexemes: [{lexeme:
+    tener-que, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: tener-que}`.
   - **A noun's gender** is its lexeme's ([ADR 0132](../../docs/adr/0132-a-choice-asks-one-thing.md)'s
     amendment). `language.yaml`'s `defaults` give it by the ending (-a, -ión, -dad, -tad, -tud,
     -umbre feminine; -o, -ón, -aje, -or masculine), so *casa* and *agua* store nothing. Write
@@ -96,37 +95,24 @@ Further back: Daniel's great-grandfather cut cane at a *central* in Matanzas (u2
   - Every lexeme has an English gloss. Use `notes` for the Cuban side: what Cubans say and others
     don't (*guagua*: "the bus in Cuba, Puerto Rico, the Dominican Republic and the Canaries;
     elsewhere el autobús …"), how it is said (*para* is often *pa'*), and false friends.
-- **Tokens** name the lexeme they write (`lexeme`, without its `lexeme:` prefix) and the feature
-  values chosen there (`feats`), never the lexeme's own (*mano*'s gender stays in its entry).
-  - **Verb forms** are feature values (Spanish is fusional): *Tengo* is `{surface: Tengo, lexeme:
-    tener, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}`. *Me
-    levanto* is two tokens: `{surface: Me, lexeme: me}, {surface: levanto, lexeme: levantarse,
-    feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}`. An infinitive is
-    `{VerbForm: Inf}`; every verb token has its `feats`.
-  - A token that writes several lexemes lists them in `lexemes`, the one the others join marked
-    `base`: *vernos* is `{surface: vernos, lexemes: [{lexeme: ver, surface: ver, base: true,
-    feats: {VerbForm: Inf}}, {lexeme: nos, surface: nos, feats: {Number: Plur}}]}`.
-  - **Gender and number:** a noun's token chooses its number (`{surface: casa, lexeme: casa,
-    feats: {Number: Sing}}`); every adjective, determiner and pronoun that agrees chooses gender
-    and number by its agreement in the line, the masculine singular written too:
-
-    | `feats` | | |
-    |---|---|---|
-    | `{Gender: Masc, Number: Sing}` | masculine singular | *el carro, un amigo, cubano, mi papi* |
-    | `{Gender: Fem, Number: Sing}` | feminine | *la casa, una amiga, cubana, mi mami* |
-    | `{Gender: Masc, Number: Plur}` | plural (masculine, or men and women together) | *los carros, mis padres, cubanos* |
-    | `{Gender: Fem, Number: Plur}` | feminine plural | *las casas, unas amigas, cubanas* |
-
-    The form is the word's agreement in its line, not its ending: a word that looks the same in
-    both genders takes its noun's (*mi casa*: `{surface: mi, lexeme: mi, feats: {Gender: Fem,
-    Number: Sing}, n: 3, head: 4, rel: det}`; *una familia grande*: `grande` `{Gender: Fem, Number:
-    Sing}`, `rel: amod`), and a first or second person the sentence's `persons` (untagged: the
-    masculine singular, *Cuando yo era joven*: `joven` `{Gender: Masc, Number: Sing}`). `n`,
-    `head` and `rel` (UD's relation) are written where a word agrees with another. An adjective
-    with nothing to agree with is masculine singular (*es posible*: `posible` `{Gender: Masc,
-    Number: Sing}`); *quién* and *cuál* choose nothing.
-    A pronoun chooses its own (*ella*: `{Gender: Fem, Number: Sing}`; *nosotros*, *ustedes*,
-    *nos*, *les*: `{Number: Plur}`).
+- **Tokens** list the lexemes they write, without the `lexeme:` prefix: the base, marked `base`, and the
+  bound lexemes its values come from, zeros included ([ADR 0158](../../docs/adr/0158-morphology-is-merging-lexemes.md),
+  [0159](../../docs/adr/0159-learning-merged-lexemes.md)). Never `feats` on a base (`token.chosen-value`, an
+  error), but for a pronoun's own values (*ella*: `{Gender: Fem, Number: Sing}`; *nos*: `{Number: Plur}`).
+  - **Verbs:** *Tengo* is `{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme:
+    1sg}]}`. *Me levanto* is two tokens, *levanto* `[{lexeme: levantarse, base: true}, {lexeme: pres},
+    {lexeme: 1sg}]`. An infinitive takes `inf`, a gerund `ger`, the preterite `pret`, the imperfect `impf`.
+  - A clitic joined to its verb is one of the token's lexemes, each with its own `surface`: *vernos* is
+    `{surface: vernos, lexemes: [{lexeme: ver, surface: ver, base: true}, {lexeme: inf}, {lexeme: nos,
+    surface: nos, feats: {Number: Plur}}]}`.
+  - **Gender and number:** a noun takes its number (*casa*: `[{lexeme: casa, base: true}, {lexeme: sg}]`),
+    every agreeing adjective and determiner its gender and number (`masc` or `fem`, `sg` or `pl`), the
+    masculine singular written too. They are the word's agreement in its line, not its ending: *mi* in *mi
+    casa* is `[{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]`, and
+    *Cuando yo era joven* has *joven* in the masculine singular (`persons` untagged). `n`, `head` and
+    `rel` (UD's relation) are written where a word agrees with another. An adjective with nothing to
+    agree with is masculine singular (*es posible*: `[{lexeme: posible, base: true}, {lexeme: masc},
+    {lexeme: sg}]`).
     A word question offers only words of the answer's form, so *una ___* never offers *carro*.
 - **What a learner is told a form is** comes from `labels` in `language.yaml`: the most specific
   label whose feature values the form has names it. For example:
@@ -143,13 +129,10 @@ Further back: Daniel's great-grandfather cut cane at a *central* in Matanzas (u2
   | `{Gender: Fem, Number: Sing}` | feminine: la, una, cubana |
 
   A label also has `notes`, and `was`, the old id of the form it names.
-- **Nodes:** a node's `introduces` lists the lexemes and feature values it teaches
-  (`introduces: ['lexeme:estar', 'feature:Tense=Pres', 'lexeme:cómo', 'lexeme:usted']`). The
-  node that first teaches a tense, a mood or a verb form introduces its value (`feature:Tense=Past`
-  in `es.u09.ayer`, `feature:VerbForm=Ger` in `es.u07.estoy-trabajando`), and so do the first
-  feminine and the first plural (`feature:Gender=Fem` in `es.u01.soy`, `feature:Number=Plur` in
-  `es.u02.tengo`).
-- **i+1:** a sentence brings in at most `iPlusOne` lexemes and feature values no earlier sentence
+- **Nodes:** a node's `introduces` lists the lexemes it teaches, bound ones too: `lexeme:pres` and
+  `lexeme:1sg` in `es.u01.como-estas`, `lexeme:fem` in `es.u01.soy`, `lexeme:pl` in `es.u02.tengo`,
+  `lexeme:ger` in `es.u07.estoy-trabajando`, `lexeme:pret` in `es.u09.ayer`.
+- **i+1:** a sentence brings in at most `iPlusOne` lexemes no earlier sentence
   used (default 1; `iPlusOne: 2` here). Order the sentences of a node so each adds one.
 - **Sentences:** about 30–36 a unit, short in the early units, longer from unit 11. Every
   sentence has `reverse` (the Spanish accept set) and `translations.en` (the English accept set,
@@ -165,10 +148,13 @@ Further back: Daniel's great-grandfather cut cane at a *central* in Matanzas (u2
   - `register: colloquial` for slang (*asere*, *¿qué bolá?*), `formal` for *usted* sentences.
 - **Stories:** one per unit, on its last node: 10–16 lines with the family as characters, two or
   three `choose` questions, one or two `ask: arrange`, one or two `ask: complete` (with `gap` and
-  two `distractors`). Lines use only lexemes and feature values taught up to that unit.
+  two `distractors`). Lines use only lexemes taught up to that unit.
 - **Scenarios** (roleplay with a model): about one every three units, in Cuban settings.
 - **Provenance and license:** the course default (`llm:claude@…`, draft; CC-BY-SA-4.0). Authentic
   texts keep their own provenance (José Martí's *Versos sencillos*, 1891, public domain).
+
+- **The closed-first track** (units cf01 to cv08) and the gate sentences (`gate: true`) are described in
+  [docs/rules/es-closed.md](../../docs/rules/es-closed.md) and [CLAUDE.md](CLAUDE.md).
 
 ## Writing a unit
 
@@ -176,7 +162,7 @@ Further back: Daniel's great-grandfather cut cane at a *central* in Matanzas (u2
 --check`; a unit is done when it has no errors and no warnings. What the linter catches most:
 
 - **i+1** (`iPlusOne: 2` here): a new verb in a new tense is already two new parts (`lexeme:hablar`
-  and `feature:Tense=Past`, both introduced by `es.u09.ayer`).
+  and `lexeme:pret`, both introduced by `es.u09.ayer`).
 - **Duplicate answers** (`grading.duplicate`): accept sets are compared after normalization, which
   drops punctuation and case. Never vary only punctuation (`(,| )`, `[.]`), and do not list the
   displayed translation on its own line when a later line generates it too. Write one pattern whose
@@ -186,9 +172,8 @@ Further back: Daniel's great-grandfather cut cane at a *central* in Matanzas (u2
   multi-line accept sets.
 - **Tokens:** every word of `text`, in order, exactly as written (capitals, accents); punctuation
   is not a token. Each names a `lexeme` that `packages/katantra/languages/es/lexemes.yaml` has and a node up to this
-  one introduces (`curriculum.unknown`, `curriculum.introduced-late`), with its `feats` on every
-  verb and noun and on each adjective, determiner and pronoun that agrees (on a multi-word
-  lexeme's tokens, only where it inflects).
+  one introduces (`curriculum.unknown`, `curriculum.introduced-late`), with the bound lexemes its
+  values come from.
 - **Stories:** a `complete` line's `gap` must be the lexeme of exactly one token of the line
   (`gap: lexeme:yasiel`). It asks which lexeme (`asks: lexeme`, the default): its `distractors` are
   other lexemes of the gap's part of speech (for that gap, `lexeme:daniel` and `lexeme:miami`), each

@@ -9,7 +9,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   rules he states for Bavarian as a whole. Every form Moser does not attest is Claude's (REVIEW).
 - No norm: one spelling per word, Moser's without his stress marks; long a and the dark short a both o (Tog, Wosser:
   the voice reads å as o, ADR 0156); å typed is read as o (normalize). The everyday variants are free correspondences
-  in bar-Latn.moser.yaml (-n/-en, ia/ie, ß/ss, -sch/-scht), never accept-set alternatives; oa/ua is left out (it would
+  in packages/katantra/languages/bar/orthographies/bar-Latn.moser.yaml (-n/-en, ia/ie, ß/ss, -sch/-scht), never accept-set alternatives; oa/ua is left out (it would
   take Boa for Bua). A new free variant needs vectors and a check that no two course words newly compare alike.
 - Central forms canonical (koan, isch, kemmen, gian, nit); other valleys' are notes. Standard German answers are wrong.
 - Nouns store gender (no defaults); a token's case and number (lexemes since bar merges), a noun's case its phrase's. Predicative adjectives
@@ -47,7 +47,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   `reverse` sets, which variants restores (#253).
 
 ## Gates (#45, ADR 0173)
-- Main's gate pool (310 sentences, `gate: true` in u01-u10) is written from specs in the library (`nabu/notes/bar/gates`:
+- Main's gate pool (`gate: true` in u01-u10) is written from specs in the library (`nabu/notes/bar/gates`:
   gen.py → bar.txt, atoms.py → atoms.txt over dump.py's needs, extra.txt by hand, trim.py keeping three a target);
   the specs are the source. Build through the library's build.py, which writes new words whole and base first
   (#190). Every line is REVIEW.
