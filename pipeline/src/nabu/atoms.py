@@ -22,6 +22,7 @@ core-cli does, and this reads its answers.
 
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
@@ -75,6 +76,16 @@ class Alternation:
 
     conditions: tuple[str, ...]
     lexemes: list[str]
+
+
+#: What a condition on an allomorph reads where it reads sound (core's `statedConditions`).
+_SOUND = re.compile(r"(after|before|base)\.(endsIn|startsWith)=")
+
+
+def by_sound(a: Alternation) -> bool:
+    """Whether every condition of an alternation is a sound beside the lexeme (or none, `else`): a
+    declension's classes, shared by its case endings, are a table and no rule stated again."""
+    return all(c == "else" or _SOUND.match(c) is not None for c in a.conditions)
 
 
 @dataclass

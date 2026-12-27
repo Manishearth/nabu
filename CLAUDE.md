@@ -623,6 +623,7 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   `nabu gates ../courses/<id>` measures what a pool must hold.
 - An atom is an ending as it sounds (core `allomorphAtom`, `atomInventory`; `nabu atoms`). Every atom is written on two
   words of each track's lessons; where a track has only two words for it, lessons write one and gates ask the other.
+  The compiler warns where one is short (`rule.unexercised`, `rule.single-host`; counts in docs/parity/record.json).
 - One builder: `nabu gates build ../courses/<id> <specs> [--write] [--at node]` (nabu/gate_builder.py docstring has the
   spec format); `nabu gates unwrite`. Specs stay in the library. Marks and spacing between words are the profile's
   `writing` (`space`, `capitalise`, `joins`: `bound` for hbo's maqaf; REVIEW); an orthography with no `spell` takes a word only as the course writes it;

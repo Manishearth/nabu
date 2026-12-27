@@ -25,6 +25,11 @@ PROFILES = load_profiles()
 ANALYZERS = analyzers_by_tool()
 ZWNJ = "\u200c"
 
+#: Warnings that list a course's open work (ADR 0172 §1a), some of them in dozens: how many each
+#: track has is pinned in docs/parity/record.json (`atomsOnFewerThanTwoWords`), which
+#: test_parity.py holds to.
+COUNTED = {"rule.unexercised", "rule.single-host"}
+
 # Warnings a course is known to raise, by (lint, surface). Anything else is a regression.
 # PyCantonese reads the sentence-final particles 呀 and 嗎 as aa4 and maa5;
 # the pinned aa3 and maa3 win.
@@ -166,7 +171,11 @@ def surface(diag_message: str) -> str:
 def test_course_builds_clean(core_cli: CoreCli, course: str) -> None:
     diags, compiled = build(core_cli, course)
     assert diags.errors == []
-    warnings = {(d.lint, surface(d.message)) for d in diags.items if d.severity == "warning"}
+    warnings = {
+        (d.lint, surface(d.message))
+        for d in diags.items
+        if d.severity == "warning" and d.lint not in COUNTED
+    }
     expected = EXPECTED_WARNINGS.get(course, set())
     assert warnings <= expected, [d.format() for d in diags.items if d.severity == "warning"]
     # An expected warning that no longer fires is stale: take it out.
