@@ -2,8 +2,8 @@
 
 - Status: Accepted (the owner, 2026-12-14); its amendment of 2026-12-14 (another lexeme in a noun's place) accepted for
   every course on 2026-12-15 (issue #34; Rulings of 2026-12-15, at the end)
-- Amended by [0183](0183-binding-guard-first-person.md) (Proposed, 2026-12-20, issue #307): the binding guard of #104
-  is the first person's, by person alone; a second person is never refused
+- Amended by [0183](0183-binding-guard-first-person.md) (Proposed, 2026-12-20, rewritten 2026-12-27, #601): whom a
+  swapped subject may be, in place of the binding guard of #104
 - Amended by [0197](0197-composing-in-katantra.md) (Accepted, 2026-12-27): Katantra's engine writes the composed
   sentence whole; the pipeline says which words and lexemes to try
 - Amended by [0184](0184-lexical-swap-sample-rule.md) (2026-12-20, issue #135): a release keeps lexical
