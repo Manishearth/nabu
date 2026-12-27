@@ -1,5 +1,7 @@
 # Gate spares: targets the simulation leaves stuck (#101)
 
+**A snapshot, acted on** (#33 and #101 are closed).
+
 The owner's answer C to #34's question 4 (ADR 0173, Rulings of 2026-12-15): one pass counts for every open target its
 sentence tests (#101, built), then spares only where the simulation still shows targets stuck. This file lists them, per
 course and track, for the gate builder (#33) to write a second sentence for those slots alone.

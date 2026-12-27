@@ -1,6 +1,8 @@
 # Handoff: provisional to zero, irregular to the minimum
 
-Written 2026-12-04 to carry this work into a new chat. Read CLAUDE.md first (Rules notes, Merging lexemes notes).
+**A record: done 2026-12-08** ([the review of the irregulars](review-2026-12-08-irregulars.md)).
+
+Written 2026-12-04 to carry this work into a new chat. Read CLAUDE.md first ("Rules", "Merging lexemes").
 
 ## The goal (the owner's)
 
@@ -19,7 +21,7 @@ A token is checked by `nabu forms` (pipeline/src/nabu/forms.py `check_tokens`, `
 | **Irregular** | a stored form blocks what the rules would give (suppletion, blocking), kept for good | `status: listed` |
 | **Provisional** | a stored form stands in until a rule is written (rule debt) | `status: pinned` |
 
-`cd pipeline && uv run nabu forms ../courses/<id>` prints the report. `nabu forms prune ../lexicons/<lang>` removes
+`cd pipeline && uv run nabu forms ../courses/<id>` prints the report. `nabu forms prune ../packages/katantra/languages/<lang>` removes
 stored copies the rules already give: run it after every piece of work, never prune by hand.
 
 ## The documents
@@ -143,7 +145,7 @@ spellings by Moser.
 
 ## Working rules agreed in this chat
 
-- Push to main.
+- Changes land by pull request (CLAUDE.md, "Working in this repo"); a language's own files go to Katantra's main.
 - On a rejected push: fetch and merge (never rebase, never force), push, then tell the owner. Stop and ask if the
   merge conflicts, if the incoming commits touch the same files, or if history looks rewritten.
 - Read test output before pushing. A conformance vector once went red because of that.

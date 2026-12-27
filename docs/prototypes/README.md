@@ -10,6 +10,7 @@ outputs (fonts, pages, renders) are never committed, but for apc's lexical forms
 | [lzh-qieyun](lzh-qieyun/) | lzh's Baxter, Pinyin and Jyutping pins against nk2028's Qieyun derivations | 0145 (the lexical form), lexemes.md §8 |
 | [apc-lexical-forms](apc-lexical-forms/) | apc's lexical form drafted for every word of the course, its four projections, and what does not come back. Its two outputs are committed: [../lexical-forms](../lexical-forms/) | 0145, 0148 |
 | [migration-inventory](migration-inventory/) | What the migration converts, counted from the ten courses: KCs by kind, how each `form:` KC is used (a token's form, or a morph), clips keyed by a KC | 0145 (Consequences); [../migration-design.md](../migration-design.md) |
+| [switch-check](switch-check/) | The check the switch to the lexical model was held to, course by course | 0145–0151 |
 
 The explainer for the inflection-or-derivation question, with its UI mockups and borderline cases, is in
 [../explainers](../explainers/).

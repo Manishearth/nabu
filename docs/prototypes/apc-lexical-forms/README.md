@@ -1,6 +1,6 @@
 # apc's lexical form: drafting, projecting, checking
 
-**Frozen on 2026-11-23:** the forms moved into `lexicons/apc/lexemes.yaml` and the projections into the apc
+**Frozen on 2026-11-23:** the forms moved into `packages/katantra/languages/apc/lexemes.yaml` and the projections into the apc
 profiles' `spell` (docs/rules-design.md, stage 1). `build.py` still reproduces both committed files from the
 tree of that day; do not run it to rewrite them. `authored.yaml` still holds what stage 2's rules will take
 (citation pairs, participle heads, templates).

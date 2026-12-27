@@ -10,7 +10,8 @@ Since [ADR 0192](adr/0192-languages-in-katantra.md) `lexicons/` is `packages/kat
   [0149](adr/0149-script-first.md)); this note gives the file shapes, the ids, the event change and the order
   of work. Deliverables 1 (the schemas) and 2 (the converter) are built ("Deliverable 1, as built" and
   "Deliverable 2, as built", below). The owner read what the converter found and said "go" on the switch
-  on 2026-11-21 ("For the owner", below).
+  on 2026-11-21 ("For the owner", below). The switch landed, and the converter (`nabu migrate`) and the `*.next`
+  schemas are gone since.
 - Its numbers are counted from the repo by
   [prototypes/migration-inventory](prototypes/migration-inventory/) and, for apc, by
   [Task B's prototype](prototypes/apc-lexical-forms/).

@@ -61,7 +61,8 @@ does now.
 The 12-15 edition counted all fifteen courses at `0fca2c58`: 101,323 tokens, 56,840 simple, 40,465 regular, 4,018
 irregular (505 forms), 0 provisional, 0 unaccounted. Recount from there:
 
-- Anything in `git log 0fca2c58..origin/main -- lexicons courses` (other chats also push to main).
+- Anything in `git log 0fca2c58..origin/main -- lexicons courses` and, since 2026-12-25,
+  `git -C packages/katantra log -- languages` (other chats also push to main).
 - uz grew from 4,834 to 5,008 tokens between the 12-09 and 12-15 counts because of 74d6e8a7 and b531d9cf (2026-12-09,
   ADR 0172: every allomorph a track teaches written on two words of its lessons), which landed after the 12-09 count's
   dc064af5: 32 sentences in both scripts, 87 tokens in each. The pages say so (issue #108).

@@ -4,7 +4,7 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["config:recommended", ":semanticCommitTypeAll(chore)"],
-  // Weekly and a few at a time: every PR runs the whole CI (visual matrix, e2e, Android).
+  // Weekly and a few at a time: every PR runs the whole CI (visual matrix, e2e).
   schedule: ["before 5am on monday"],
   prConcurrentLimit: 5,
   // A release has to have been out for a few days before it is proposed (a hijacked release is
@@ -68,9 +68,9 @@
       enabled: false,
     },
     {
-      description: "The course pipeline's analyzers and voices can change compiled bundles and golden files.",
+      description: "The course pipeline's analyzers and voices can change what courses compile to, and so the golden files.",
       matchFileNames: ["pipeline/pyproject.toml"],
-      prBodyNotes: ["If CI reports stale bundles or golden files, rebuild them (`pnpm bundles`, UPDATE_GOLDEN=1) and review the diff: a changed analysis is a content change."],
+      prBodyNotes: ["If CI reports stale golden files or lint fixtures, run `pnpm regen` and review the diff: a changed analysis is a content change."],
     },
   ],
 }

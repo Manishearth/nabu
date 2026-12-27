@@ -25,7 +25,8 @@ is a file in [adr/](adr/).
   - D + a number is a decision the owner made there: D6 is "a backlog never blocks anything".
   - The other letters are its findings.
   - Search the file for an id.
-- **Fixture courses**: every course in `courses/` (fa, yue, uz, apc, lzh, es, hbo, tok, grc, chg).
+- **Fixture courses**: every course in `courses/` (fa, yue, uz, apc, lzh, es, hbo, tok, grc, chg, sk, bar,
+  mnc, mr, jv).
   Every change must keep them green.
 - **Provenance**: who made a content item, and its status.
   - `author` is `human:<id>` or `llm:<model>@<prompt-hash>`.
@@ -40,6 +41,11 @@ is a file in [adr/](adr/).
   demo's bundles (`pnpm bundles`) are full builds.
 - **Reference library**: grammars and dictionaries in the owner's private Drive, reached through a
   relay (`nabu refs`, ADR 0079). Courses take facts from them, never their text.
+- **Katantra**: the grammar engine and every language's data, a repository of its own, here as the
+  submodule `packages/katantra` (ADR 0191–0195).
+- **Stack**: pull requests each based on the one below. All open work goes on one stack (CLAUDE.md).
+- **Parity**: how much of the full model a course uses, reported and held by `nabu parity`
+  ([parity/](parity/README.md)).
 - **Conventional commits**: commit messages of the form `type(scope): summary`, such as
   `feat(core): …` or `docs(adr): …`.
 
@@ -58,14 +64,16 @@ is a file in [adr/](adr/).
 - **Orthography**: one way a course writes its language, spelled `lang-Script/name`
   (`uz-Cyrl/standard`, `apc-Latn/arabizi`, `tok-Qaap/sitelen-pona`). A course may have several, and
   every sentence is given in each.
-- **Orthography profile**: `profiles/<orthography>.yaml`, which says how an orthography is
-  normalized, segmented, matched, typed, annotated and laid out (§6.3). Writing systems are data:
+- **Orthography profile**: how an orthography is normalized, segmented, matched, typed, annotated and
+  laid out (§6.3). It is two files joined (ADR 0193): what is so of the orthography,
+  `packages/katantra/languages/<lang>/orthographies/<id>.yaml`, and what the app does with it,
+  `profiles/<id>.yaml`. Writing systems are data:
   a new script is a new profile, not new code.
 - **TaggedText**: language data as a language tag plus tokens, never a bare string (§1, decision 3).
 - **Token**: one unit of TaggedText.
-  - Its kind is word, punct, space, number or symbol (`word` is to be renamed `lexical`).
-  - It names the lexeme it writes (`lexeme`) and the feature values chosen there (`feats`), or lists
-    the lexemes it writes (`lexemes`: a stem, a clitic and an affix alike); it can carry readings.
+  - Its kind is lexical, punct, space, number or symbol.
+  - It names the lexeme it writes (`lexeme`), or lists all it writes (`lexemes`: base, clitics,
+    affixes, zeros), which bring its feature values (ADR 0158); it can carry readings.
 - **`<T>`**: the only component that renders TaggedText. It sets `lang`, `dir`, fonts and ruby,
   and makes words tappable.
 - **Grapheme**: a character as a reader sees it, such as a letter with its marks. Never index,
@@ -80,8 +88,8 @@ is a file in [adr/](adr/).
   isolated (`dir` on each `<T>`; `<bdi>` around names people choose).
 - **Logical properties**: CSS such as `margin-inline-start` and `inline-size` instead of
   left/right/width. Layouts then mirror for RTL and turn for vertical text. Stylelint enforces this.
-- **Vertical text**: `vertical-rl` writing for yue and lzh prompts, word banks and stories (the
-  profile's `layout`). The app's chrome stays horizontal.
+- **Vertical text**: prompts, word banks and stories in columns (the profile's `layout`):
+  `vertical-rl` for yue and lzh, `vertical-lr`, always, for Manchu. The app's chrome stays horizontal.
 - **IME** (input method editor): how Han and many other scripts are typed. While an IME is
   composing, the app never submits, normalizes or resets the field.
 - **`keyboardHint`**: attributes a text field spreads so the Android app switches to the right
@@ -99,13 +107,15 @@ is a file in [adr/](adr/).
   They test layout without real translations.
 - **Ruby**: a small reading set over the base text, such as Jyutping over characters.
 - **Reading**: how a word is said, in some reading scheme.
-- **Reading scheme**: `profiles/schemes/<id>.yaml`. Jyutping, Pinyin, Baxter, Tiberian, Attic,
-  Schluessel and lasina are schemes.
+- **Reading scheme**: a way to write how words are said, `packages/katantra/schemes/<id>.yaml`:
+  Jyutping, Pinyin, Baxter, Tiberian, Attic, PUJL and others. It also says how its readings sound
+  (`rewrites`, ADR 0196).
 - **Layer**: an annotation a profile can show or hide, such as readings or vowel marks.
 - **Tradition**: one of several reading schemes for the same script. The learner picks one (lzh:
   Pinyin, Jyutping or Baxter; ADR 0138).
-- **Marks / vocalization**: vowel points and harakat. Courses keep text as written, and a
-  `vocalization:` file gives words their marks (ADR 0053). Grading compares letters, not marks,
+- **Marks / vocalization**: vowel points and harakat. Courses keep text as written, and
+  the language's `vocalizations/` in Katantra give words their marks, for the orthographies the
+  course names in `vocalization:` (ADR 0053). Grading compares letters, not marks,
   unless a profile says otherwise.
 - **Homograph**: one spelling with several readings in a course (ADR 0140).
 - **Sound-alike**: letters that sound the same, such as Persian ت and ط (ADR 0142).
@@ -123,22 +133,34 @@ is a file in [adr/](adr/).
   - Its kind is lesson, practice, story, review, challenge or script.
   - `introduces` lists the lexemes, feature values, rules and letters it teaches.
 - **Path**: the course's nodes in order.
+- **Track**: a path through a course: its main one, or a closed-first one, which teaches the closed
+  classes (pronouns, prepositions, endings) before the open vocabulary (ADR 0162).
 - **Part**: one thing a learner can know, the unit the learner model tracks: a lexeme
-  (`lexeme:hablar`), a feature value (`feature:Tense=Past`), a rule (`rule:used-to`) or a letter
-  (`grapheme:α`) (ADR 0145–0151; [migration-design.md](migration-design.md)).
+  (`lexeme:hablar`), a rule (`rule:used-to`) or a letter (`grapheme:α`); a feature value only in a
+  language that does not merge, and none is now (ADR 0145–0151, 0159; [migration-design.md](migration-design.md)).
 - **KC** (knowledge component): what the gameplan (§7.1) and the code before ADRs 0145–0151 called a
   part: `sense:hablar`, `form:pres-1s`, `construction:ezafe`, `grapheme:α`. It became a lexeme, a
   feature value or an affix lexeme, a rule and a letter. The ids survive in logs written before the
   switch and in `courses/<id>/aliases.yaml`, which records what each became; only `upgrade` reads
   them.
 - **Sense**: the old KC kind for a word in one meaning (`sense:hablar`), now a lexeme.
-- **Lexeme**: an entry of a language's lexicon (`lexicons/<lang>/lexemes.yaml`), id `lexeme:<name>`:
-  a meaning with its part of speech (`pos`), its lexical features (`feats`), its `spelled` forms and
-  its `gloss`. Stems, clitics and affixes are all lexemes; an affix `realises` a feature value (uz
+- **Lexeme**: an entry of a language's lexicon (`packages/katantra/languages/<lang>/lexemes.yaml`), id
+  `lexeme:<name>`: a meaning with its part of speech (`pos`), its lexical features (`feats`), its
+  lexical form (`form`, which the rules spell) and its `gloss`. Stems, clitics and affixes are all lexemes; an affix `realises` a feature value (uz
   `lexeme:dat`). Lexemes spelled alike get a suffix (`lexeme:呀` and `lexeme:呀.q`).
-- **Feature value**: a UD feature and its value, `feature:Tense=Past`, chosen on a token (`feats`)
-  or stored on a lexeme where no default gives it (*mano* `{Gender: Fem}`). The features a language
-  has, its `defaults`, its `labels` and its `rules` are in `lexicons/<lang>/language.yaml`.
+- **Feature value**: a UD feature and its value, `feature:Tense=Past`, brought to a
+  word by the lexemes merged into it (`realises`), or a lexeme's own where no default gives it
+  (*mano* `{Gender: Fem}`). The features a language
+  has, its `defaults`, its `labels` and its `rules` are in
+  `packages/katantra/languages/<lang>/language.yaml`.
+- **Merging**: how a word is made: a base and the bound lexemes merged onto it, each bringing its
+  values (ADR 0158). A word merges onto its head's phrase the same way (agreement, government).
+- **Bound lexeme**: a clitic, an affix or a change that merges onto a base (its `on` says which).
+- **Zero**: a bound lexeme that brings a value and writes nothing.
+- **Composite lexeme**: a lexeme made of other lexemes, such as an Arabic verb's root, Form and
+  vowels (ADR 0170).
+- **Frame**: the grammatical slots a verb asks for (ADR 0186).
+- **Atom**: one ending or change as it sounds, taught on two words (ADR 0172).
 - **Label**: what a form is called for the learner ("present tense: I (yo)"): the most specific of
   the language's `labels` whose feature values the form has.
 - **Rule**: a pattern bigger than a lexeme (`rule:used-to`), named in a sentence's `uses`.
@@ -159,10 +181,12 @@ is a file in [adr/](adr/).
   (ADR 0132).
 - **Gloss**: a lexeme's short meaning in the support language.
 - **Glossary**: every lexeme's spellings, used by tap-to-gloss.
-- **Lexicon**: a language's lexemes, `lexicons/<lang>/lexemes.yaml`: one flat list sorted by id,
-  shared by every course in that language and naming no unit. The grader also uses every word the
+- **Lexicon**: a language's lexemes, `packages/katantra/languages/<lang>/lexemes.yaml`: one flat list
+  sorted by id, shared by every course in that language and naming no unit. The grader also uses every word the
   course writes to tell a typo from another real word.
 - **Sentence**: a course item with a form per orthography, its translations, and `reverse`.
+- **Gate sentence**: a sentence kept for gates, never shown elsewhere (`gate: true`, ADR 0173).
+- **Composed sentence**: one the rules make from a course's sentence by a swap (ADR 0171).
 - **Accept set**: every accepted answer, one per line, in accept-set notation: `(a|b)` for
   alternatives, `[x]` for an optional part (§7.4).
   - `translations` are the accept sets for L2 → L1.
@@ -194,12 +218,13 @@ is a file in [adr/](adr/).
   - `clean.yaml` must fire none.
 - **Bundle**: a compiled course in `apps/web/public/bundles/<id>/`: a **manifest** plus
   content-addressed files (units, profiles, tables, keyboards, images, audio).
-  - Bundles are byte-for-byte deterministic and committed.
-  - `pnpm bundles` rebuilds them, and CI fails if they are stale.
-- **Codegen**: `pnpm codegen` turns `schemas/` into TypeScript types and Pydantic models. Generated
+  - Bundles are byte-for-byte deterministic, and built, never committed (ADR 0178).
+  - `pnpm bundles` builds those whose inputs changed; CI builds them once a run and shares them.
+- **Codegen**: `pnpm codegen` turns `schemas/` and Katantra's schemas into TypeScript types and Pydantic models. Generated
   files are never edited by hand.
 - **core-cli**: the JSON-lines bridge the Python pipeline uses to call the TypeScript core.
-- **Conformance vectors**: test cases in `conformance/*.json`. Both the TypeScript and the Python
+- **Conformance vectors**: test cases in `conformance/*.json` (the app's) and
+  `packages/katantra/vectors/*.json` (the grammar's, ADR 0194). Both the TypeScript and the Python
   harnesses must pass them. Every new normalization or matching behaviour needs some.
 - **Golden files**: committed expected outputs, such as planned lessons. Run with
   `UPDATE_GOLDEN=1` after a deliberate change.
@@ -296,7 +321,9 @@ is a file in [adr/](adr/).
 
 - **Outbox**: events waiting to be uploaded.
 - **Sync**: the optional upload of the event log to an API server.
-- **Gate**: an optional hearts or energy limit on lessons. It is off by default.
+- **Gate**: two things. A card that tests a taught target on a sentence never seen before, which
+  decides that it is learned (ADR 0173); and, in the game settings, an optional hearts or energy
+  limit on lessons, off by default.
 - **Streak, quests, leagues, XP**: the game state. Like the learner state, it is a projection of
   the log (ADR 0044).
 - **Offline download**: a unit's audio and pictures kept on the device (ADR 0047).
