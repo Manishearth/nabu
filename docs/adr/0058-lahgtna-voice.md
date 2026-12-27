@@ -2,6 +2,8 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-05
+- Amended by: [0059](0059-navoiy-voice.md) (An Uzbek voice: Navoiy on CosyVoice2, in its own environment),
+  [0078](0078-random-voices.md) (A course's voices read its items at random, except where grammar says who speaks)
 - Amends: [0040](0040-audio-pipeline.md), [0042](0042-hosted-tts-providers.md), [0053](0053-vocalization.md)
 - Amended 2026-11-24 (Proposed): time for pauses (below)
 

@@ -2,7 +2,9 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
-- Amended by: [0093](0093-no-tone-scoring-on-device.md) (tier 3 is off)
+- Amended by: [0093](0093-no-tone-scoring-on-device.md) (tier 3 is off),
+  [0116](0116-speech-setup-is-course-data.md) (Speech setup is course data: each profile says how its orthography is heard),
+  [0125](0125-one-lesson-builder.md) (One lesson builder: lessons are what plan() plans, and tests check the planner)
 
 ## Context
 

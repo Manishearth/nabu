@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-08
+- Amended by: [0084](0084-hbo-references.md) (Biblical Hebrew checked against Khan, Joüon–Muraoka and Holladay; contrast sets limited by form)
 - Amends: [0066](0066-meaningful-endings.md)
 
 ## Context

@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-13
+- Amended by: [0162](0162-tracks.md) (Tracks: a second path of one course, and a closed-classes-first track (fa first))
 - Amends: [0105](0105-learning-pace.md) (Continue is on Home too), [0107](0107-practice-over-points.md)
   (what Home starts with), [0047](0047-offline.md) (the offline panel is a page of its own),
   [0103](0103-reminder-timing.md) (what a tapped reminder opens)

@@ -2,6 +2,9 @@
 
 - Status: Accepted (2026-11-20)
 - Date: 2026-11-19
+- Amended by: [0153](0153-projections-as-built.md) (Projections and misses, as built),
+  [0158](0158-morphology-is-merging-lexemes.md) (Morphology is merging lexemes),
+  [0159](0159-learning-merged-lexemes.md) (a feature value is no longer a part)
 - Revised: 2026-11-20, after the review and the owner's rounds 5 and 6 (what changed is listed at the end)
 - Amends: the gameplan's §1 decisions 6 (memory per KC and facet) and 7 (credit per token), [ADR
   0100](0100-known-words.md) (what is known), [ADR 0050](0050-ten-unit-courses.md) (what a lesson presents),

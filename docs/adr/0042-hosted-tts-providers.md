@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
+- Amended by: [0058](0058-lahgtna-voice.md) (A Lebanese voice: Lahgtna on OmniVoice, run locally)
 - Amends: [0040](0040-audio-pipeline.md)
 
 ## Context

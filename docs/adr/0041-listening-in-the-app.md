@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
+- Amended by: [0125](0125-one-lesson-builder.md) (One lesson builder: lessons are what plan() plans, and tests check the planner)
 
 ## Context
 

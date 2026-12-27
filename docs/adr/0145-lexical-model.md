@@ -2,6 +2,12 @@
 
 - Status: Accepted (2026-11-20)
 - Date: 2026-11-19
+- Amended by: [0158](0158-morphology-is-merging-lexemes.md) (supersedes realisation by cell),
+  [0163](0163-word-formation-in-the-glossary.md) (What a word is made of, in the glossary),
+  [0166](0166-clitic-slots.md) (Clitic slots: what a clitic brings decides what may stand beside it),
+  [0170](0170-lexemes-made-of-lexemes.md) (roots are lexemes),
+  [0191](0191-katantra.md) (The grammar engine is Katantra's),
+  [0192](0192-languages-in-katantra.md) (What is known of a language is Katantra's)
 - Revised: 2026-11-20, after the review and the owner's rounds 5 and 6 (what changed is listed at the end)
 - Amends: the gameplan's §7.1 and glossary (what a KC is), [ADR 0061](0061-lemmas-and-morphs.md) (a KC's
   forms), [ADR 0132](0132-a-choice-asks-one-thing.md) ("which form" and "which word"; UD `pos` and features

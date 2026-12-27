@@ -2,6 +2,8 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-05
+- Amended by: [0075](0075-persons-coverage.md) (Courses exercise every person their language marks),
+  [0085](0085-what-the-prompt-leaves-open.md) (Accept sets take every answer the prompt leaves open)
 - Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this:
   [0147](0147-underspecification.md) (person tags are one kind of situation tag)
 

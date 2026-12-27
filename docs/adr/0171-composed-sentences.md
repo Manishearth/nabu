@@ -13,11 +13,13 @@
 - Amendment of 2026-12-23 (Proposed, issue #588): a noun that nothing determines is swapped only within its class
   (at the end)
 - Date: 2026-12-08
+- Amended by: [0189](0189-opened-values.md) (A value a dependent opens on its head (`opens`))
 - The owner asked for recombination: cards on sentences no one wrote, made by the rules, "chg first". Their rulings
   (2026-12-03 to 2026-12-08): glosses stand in for a composed sentence's English; an absurd but grammatical sentence
   is welcome, marked (later); audio is never a blocker; both card kinds are wanted; one merge across words; chg is
   pro-drop.
-- Built 2026-12-08 for chg (`composed: true`), and since for jv ([ADR 0174](0174-javanese.md), answer 6); every
+- Built 2026-12-08 for chg (`composed: true`), then for jv ([ADR 0174](0174-javanese.md), answer 6), and since for
+  every course; every
   composed sentence is a draft no person has read. The amendment's `lexicalSwaps` is built (chg: `NOUN`, one each).
 
 ## Context

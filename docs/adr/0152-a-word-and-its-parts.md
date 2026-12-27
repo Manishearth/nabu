@@ -2,6 +2,8 @@
 
 - Status: Accepted (2026-11-22)
 - Date: 2026-11-20
+- Amended by: [0158](0158-morphology-is-merging-lexemes.md) (Morphology is merging lexemes),
+  [0159](0159-learning-merged-lexemes.md) (Learning merged lexemes: lexemes only, each by contrast)
 - Revised: 2026-11-22, its wording brought to the lexical model (the table at the end); no decision changed
 - Builds on: [0061](0061-lemmas-and-morphs.md) (a word is its lemma and its morphs),
   [0132](0132-a-choice-asks-one-thing.md) (a card asks one thing; pinned forms), [0100](0100-known-words.md)

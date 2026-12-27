@@ -9,8 +9,8 @@
   words may share a quirk, and an ending that writes nothing on words never without it has no gate (#242).
 - Built (§8): step 1 (`nabu atoms`), steps 2 and 3 for chg (`rule:chg-linking-vowel`; every atom on two words of
   each track) and step 4 (atoms traced in core, `Realisation.allomorphs` and `Spelled.atoms`; each sentence's
-  `atoms` in the bundles of the courses with gate sentences, chg and jv, format 15); of §2, the fold's `supplied`,
-  which ADR 0173 reads. Not built: a memory per atom (step 5), the cards of §4 (step 6), uz and the other courses.
+  `atoms` in the bundles of the courses with gate sentences, then chg and jv, since every course, format 15); of §2, the fold's `supplied`,
+  which ADR 0173 reads. Not built: a memory per atom (step 5), the cards of §4 (step 6).
 - Date: 2026-12-09
 - Builds on [0146](0146-what-is-learned.md) (learned means every part no rule gives; a rule's parts are its branches,
   each shown on two lexemes never seen in that form; seen is logged), [0158](0158-morphology-is-merging-lexemes.md)

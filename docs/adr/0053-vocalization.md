@@ -2,6 +2,9 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-04
+- Amended by: [0058](0058-lahgtna-voice.md) (A Lebanese voice: Lahgtna on OmniVoice, run locally),
+  [0080](0080-apc-twenty-units.md) (apc grows to twenty units, checked against a reference grammar),
+  [0192](0192-languages-in-katantra.md) (the vowel marks are Katantra's)
 - Amended by ADRs 0145–0151 (accepted 2026-11-20): [0145](0145-lexical-model.md) (a word's marks are a
   projection of its lexical form): built as a check: a vocalized layer's `spell` writes each token's marks from its
   lexical form and the compiler checks them against the vocalization (`form.unaccounted`); the vocalization files

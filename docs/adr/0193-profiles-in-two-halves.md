@@ -3,7 +3,8 @@
 - Status: Accepted (the owner, 2026-12-26, by merging [#662](https://github.com/iwsfutcmd/nabu/pull/662), told that this accepts it)
 - Date: 2026-12-26
 - Amended by: [0195](0195-katantra-is-a-submodule.md) (a submodule, not a copy),
-  [0196](0196-pronunciation-in-katantra.md) (how a reading is said; Proposed)
+  [0196](0196-pronunciation-in-katantra.md) (how a reading is said; Proposed),
+  [0194](0194-vectors-and-notes-in-katantra.md) (The grammar's vectors, their scripts and the notes on its rules are Katantra's)
 - Amends: [0192](0192-languages-in-katantra.md), point 6 (what was still to follow); [0109](0109-names-and-schemes-are-data.md) and
   [0025](0025-interim-keyboards.md) (where the schemes and layouts are kept)
 

@@ -2,9 +2,15 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-06
-- Amended by: [0138](0138-reading-traditions.md) (reading cards in the learner's tradition, each with its own progress)
-- Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this: [0145](0145-lexical-model.md)
-  (lzh's pinned readings become projections)
+- Amended by: [0138](0138-reading-traditions.md) (reading cards in the learner's tradition, each with its own progress),
+  [0109](0109-names-and-schemes-are-data.md) (Course names and reading schemes are data, not app code),
+  [0117](0117-pinned-readings-on-kc-forms.md) (One pinned reading per word, pinned by the compiler on KC forms),
+  [0118](0118-the-player-on-a-phone.md) (The player on a phone: vertical text, and Check while a keyboard composes),
+  [0125](0125-one-lesson-builder.md) (One lesson builder: lessons are what plan() plans, and tests check the planner),
+  [0127](0127-lzh-checked-against-references.md) (Classical Chinese checked against Baxter & Sagart, Kroll and Pulleyblank),
+  [0144](0144-read-first-then-write.md) (Words met in passages: read first, then written)
+- Amended by ADRs 0145–0151 (accepted 2026-11-20; the lexical model is built): [0145](0145-lexical-model.md)
+  (lzh's pinned readings become projections; the course still pins them)
 
 ## Context
 

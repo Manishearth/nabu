@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-12
+- Amended by: [0120](0120-where-to-go-next.md) (Where to go next: Home continues, and the course page opens at Continue)
 - Amends: [0044](0044-gamification-and-notifications.md) (the XP rules), gameplan §12
 
 ## Context

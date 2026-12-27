@@ -3,7 +3,8 @@
 # Its own environment: VoxCPM 2.x brings gradio, funasr, modelscope and an older `datasets`, which
 # the pipeline's environment should not carry. The pipeline runs worker.py here as a subprocess.
 # CI never installs it: committed clips need no model. On a GPU machine, swap in the CUDA build of
-# the same torch for the run (the generation notebook does).
+# the same torch for the run (pipeline/kaggle/audio_gpu.py's RUNTIMES does it for
+# cosyvoice; voxcpm needs a line there).
 [project]
 name = "nabu-voxcpm-runtime"
 version = "0.0.0"

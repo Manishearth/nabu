@@ -2,6 +2,8 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
+- Amended by: [0074](0074-review-workspace.md) (The review workspace: reviewer accounts, in the app),
+  [0122](0122-gate-leagues-and-ai-help.md) (The gate spares placement and claims and says when it opens; leagues say how the week ended and can be declined; AI help says it is a model's and stays)
 - Updated by [ADR 0052](0052-learner-claims.md): a learner's report also revises their own answer.
 - Amended by ADRs 0145–0151 (accepted 2026-11-20): [0148](0148-projections-and-misses.md) (a miss becomes a set of
   labels; built 2026-11-22, ADR 0153: `WRONG` is read off the labels, the judge is still asked about `WRONG` alone, and

@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-04
+- Amended by: [0182](0182-feedback-through-the-intake.md) (Feedback about the app or a course goes through the report intake)
 
 ## Context
 

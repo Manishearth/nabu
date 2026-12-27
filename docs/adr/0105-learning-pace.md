@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-12
+- Amended by: [0120](0120-where-to-go-next.md) (Where to go next: Home continues, and the course page opens at Continue)
 - Amends: gameplan §9.4 (the planner), §11.1 (the course page); [0097](0097-review-in-lessons.md) (how much review a lesson brings back)
 
 ## Context

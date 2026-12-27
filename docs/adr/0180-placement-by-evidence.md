@@ -3,6 +3,7 @@
 - Status: Accepted (the owner, 2026-12-22,
   [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0180 …")
 - Date: 2026-12-19
+- Amended by: [0185](0185-placement-from-gate-pools.md) (Placement probes from gate pools; a gate passed in placement is a gate pass)
 - Amends: [0077](0077-adaptive-placement.md) (its blocks of four, its pass rule and its search) and
   [0111](0111-placement-seeds-words.md) (what a placement seeds)
 - Issues: epic #285; #279 (coverage), #280 (difficulty), #281 (pass rule), #278 (search), #282 (seeding). #283 (gate

@@ -2,6 +2,11 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
+- Amended by: [0067](0067-account-data-and-limits.md) (A learner's data on the server, and abuse limits),
+  [0069](0069-age-gate.md) (An optional age gate at sign-up),
+  [0108](0108-uploads-sessions-stopped-placement.md) (Uploads take what is valid, sessions survive a reload, and a stopped placement places),
+  [0112](0112-no-whole-log-per-answer.md) (No whole-log work per answer: recording folds, pulls bring only what is new, the check runs daily in a worker),
+  [0123](0123-accounts-signed-out-no-reset-whole-log.md) (A server's sign-out is said, a password cannot be reset, and a new account takes the whole log)
 
 ## Context
 

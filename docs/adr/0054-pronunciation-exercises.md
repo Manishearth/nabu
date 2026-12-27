@@ -2,6 +2,10 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-04
+- Amended by: [0095](0095-pronunciation-in-context.md) (Pronunciation cards ask about a word in its sentence; an orthography that spells the vowels counts),
+  [0098](0098-pronunciation-by-choice.md) (Vowel marks are chosen; Han readings are chosen and typed),
+  [0109](0109-names-and-schemes-are-data.md) (Course names and reading schemes are data, not app code),
+  [0117](0117-pinned-readings-on-kc-forms.md) (One pinned reading per word, pinned by the compiler on KC forms)
 - Amended by ADRs 0145–0151 (accepted 2026-11-20): [0148](0148-projections-and-misses.md) (options come from
   leftovers; built 2026-11-22, ADR 0153)
 - Amended 2026-11-21 (Proposed): a fatha before an alif may be written or not (below)

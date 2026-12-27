@@ -3,7 +3,8 @@
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-13
 - Amends: [0088](0088-script-tracks.md) (what a grapheme KC is; the profile's `romanize`)
-- Amended by: [0128](0128-chaghatay.md) (the romanization scheme `forms`: the KC's own form in another orthography)
+- Amended by: [0128](0128-chaghatay.md) (the romanization scheme `forms`: the KC's own form in another orthography),
+  [0133](0133-script-tracks-ask-the-reading.md) (`romanize` and the scheme `forms` give way to `scriptTrack.reading`)
 
 ## Context
 

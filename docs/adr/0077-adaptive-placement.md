@@ -2,6 +2,10 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-06
+- Amended by: [0111](0111-placement-seeds-words.md) (Placement seeds the words of the units placed out of),
+  [0162](0162-tracks.md) (Tracks: a second path of one course, and a closed-classes-first track (fa first)),
+  [0180](0180-placement-by-evidence.md) (the blocks, the pass rule and the search),
+  [0185](0185-placement-from-gate-pools.md) (Placement probes from gate pools; a gate passed in placement is a gate pass)
 - Supersedes: the probe-every-node test of [0039](0039-placement-and-calibration.md) (placement v0)
 - Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this: [0149](0149-script-first.md) (a
   placement over a script track)
