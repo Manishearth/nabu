@@ -58,8 +58,8 @@ one whose past is regular (बोलला, वाचले), a verb of motion f
 
 ## Not taught yet
 
-- **The compound tenses**: the progressive past (करत होतो), the perfect (केले आहे, केले होते), the habitual past
-  (करायचो), the conditional (केले असते).
+- **Of the compound tenses**, the habitual past (करायचो) and the conditional (केले असते); cv06 teaches the progressive past
+  (करत होतो) and the perfects (केले आहे, केले होते).
 - **The moods**: the optative and the obligative (करावे, करायला हवे beside जायला पाहिजे), the subjunctive in -ओ.
 - **The passive and the causative** (केले जाते; करवणे, शिकवणे: derived verbs are lexemes of their own).
 - **The compound verbs** (खाऊन टाकणे, बसून राहणे) and the relative-correlative pair जो … तो.

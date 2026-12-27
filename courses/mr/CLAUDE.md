@@ -34,6 +34,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   नाही (केले नाहीस). Write -स in every line; an answer may leave it out beside तू (`unmarked`; `nabu variants` adds it),
   never with तू left out too. A subject pronoun drops where its verb marks it: a personal one or the distal तो/ती/ते (`Deixis: Remt`),
   never हा (`Prox`) nor a noun (#245; `nabu variants ../courses/mr --write`).
+- An animate object takes -ला (nouns of the class `animate`: people, कुत्रा, मांजर; #603): beside a past verb a bare one is
+  refused, and so is a thing with -ला. `whom` (u08, cv06) teaches it against a bare thing; `was-doing` and `has-done` there the
+  past progressive (करत होता) and the perfects (गेला आहे, गेला होता). In a perfect the participle and the auxiliary both
+  agree, so state the subject's or object's head on the token, always the participle.
 - Composed sentences (ADR 0171, #81): `composed: true`, noun swaps one each. Idioms whose noun a swap would make
   nonsense are phrase lexemes (ADR 0170): काम करणे, जेवण करणे, भूक लागणे, तहान लागणे, पाऊस पडणे (kam-kar, jevan-kar,
   bhuk-lag, tahan-lag, paus-pad), both tokens naming the phrase; a new idiom of a noun and a verb joins them, never a
