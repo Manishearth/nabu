@@ -5,6 +5,8 @@ from __future__ import annotations
 
 from typing import Any
 
+import pytest
+
 from nabu import sandhi, yamlio
 from nabu.compiler import load_profiles
 from nabu.compose import beside_ids
@@ -77,3 +79,43 @@ def test_a_word_takes_the_variations_its_neighbours_ask_for_earlier_first() -> N
     assert sandhi.choose(spelled, ["grave", "accented", "nu"], ids)[0] == "ἐστὶ"  # type: ignore[index]
     # A variation not asked for (elision) is never taken.
     assert sandhi.choose(spelled, ["accented"], ids) == ("ἐστιν", [])
+
+
+@pytest.mark.parametrize(
+    ("words", "expected"),
+    [
+        (["español", "y", "inglés"], "e"),
+        (["padre", "y", "hijo"], "e"),
+        (["mami", "y", "Inés"], "e"),
+        (["lápiz", "y", "íntimo"], "e"),
+        (["agua", "y", "hielo"], "y"),
+        (["pan", "y", "yuca"], "y"),
+        # Where it opens its sentence it stays (¿Y Inés?).
+        (["y", "Inés"], "y"),
+        (["siete", "o", "ocho"], "u"),
+        (["ayer", "o", "hoy"], "u"),
+        (["café", "o", "agua"], "o"),
+    ],
+)
+def test_spanish_y_and_o_before_their_own_sound(
+    core_cli: CoreCli, words: list[str], expected: str
+) -> None:
+    es = PROFILES["es-Latn/standard"]
+    assert es.writing is not None
+    notation = yamlio.load(
+        (ROOT / "packages/katantra/languages/es/language.yaml").read_text(encoding="utf-8")
+    )["notation"]
+    spellings: list[dict[str, Any] | None] = [
+        core_cli.result("spell", notation=notation, form=w, profile="es-Latn/standard")
+        for w in words
+    ]
+    got = sandhi.sandhi(
+        list(es.writing.beside or []),
+        beside_ids(es),
+        spellings,
+        [False] * len(words),
+        [[] for _ in words],
+        [True] * (len(words) - 1) + [False],
+    )
+    at = next(i for i, w in enumerate(words) if w in ("y", "o"))
+    assert surfaces(got)[at] == expected

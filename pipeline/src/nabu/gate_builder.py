@@ -29,7 +29,9 @@ by the profile's binding join (hbo's maqaf: שְׁמָר־לִי). Punctuation
 (`. , ; : ? ! ¿ ¡` and quotes or brackets) stands apart or
 at a word's start or end, as the spec's marks: each orthography writes them by its profile's
 `writing` (none given: the mark itself). With no closing mark the sentence ends with `?` or `!`
-where its English does, else `.`. Tags: `addressee=sg`, `speaker=f`, `address=polite` (persons),
+where its English does, else `.`; where the orthography opens such a sentence with a mark of its own
+(`writing.opens`: Spanish ¿ ¡), a sentence the spec opens with none takes it.
+Tags: `addressee=sg`, `speaker=f`, `address=polite` (persons),
 `register=<id>` (one entry each).
 
 How a sentence is written (`assemble`): words joined by the profile's `wordMark` or its
@@ -289,6 +291,21 @@ def write_mark(profile: OrthographyProfile, mark: str, before: str) -> tuple[str
     return mark, None
 
 
+def opening_mark(profile: OrthographyProfile, words: Sequence[Word], start: int) -> str:
+    """What the orthography opens the sentence of `words` that begins at `start` with, by the mark
+    that closes it (`writing.opens`): nothing where it states none, or where the spec opens the
+    sentence itself, anywhere in it (y tú, ¿qué quieres?)."""
+    rules = (profile.writing.opens or []) if profile.writing is not None else []
+    openers = {r.write for r in rules}
+    for w in words[start:]:
+        if any(m in openers for m in w.opening):
+            return ""
+        close = next((m for m in w.closing if m in STOPS), None)
+        if close is not None:
+            return next((r.write for r in rules if close in r.marks), "")
+    return ""
+
+
 def joined(profile: OrthographyProfile, before: str, after: str) -> str | None:
     writing = profile.writing
     for join in writing.joins or [] if writing is not None else []:
@@ -351,13 +368,14 @@ def assemble(
     opens = True
     for i, (w, s) in enumerate(zip(words, surfaces, strict=True)):
         before = out[-1] if out else ""
+        opened = opening_mark(profile, words, i) if opens else ""
         if opens and locale is not None:
             up = _upper_first(s, locale)
             caps.append(up != s)
             s = up
         else:
             caps.append(False)
-        openings.append("".join(write_mark(profile, m, before)[0] for m in w.opening))
+        openings.append(opened + "".join(write_mark(profile, m, before)[0] for m in w.opening))
         closing = ""
         join: str | None = None
         for m in w.closing:

@@ -52048,6 +52048,81 @@ clips:
     asrText: رامي بيحب الموسيقى كتير
     cer: 0.05
     status: pass
+- item: s.cv05.351
+  speed: normal
+  file: clips/f8f60177c11691f0.mp3
+  sha256: 4ea51e51a06eecb9b37aef22028b66040984ea93c8ff94bb4ae54dc67f658ebb
+  durationMs: 970
+  license: CC-BY-NC-4.0
+  provenance:
+    author: generated:omnivoice@oddadmix/lahgtna-omnivoice-v2#55c38a613e316499829eef60b006edc6da9499e2+omnivoice-0.2.1
+    status: draft
+  synthetic: true
+  synthesis:
+    provider: omnivoice
+    version: oddadmix/lahgtna-omnivoice-v2#55c38a613e316499829eef60b006edc6da9499e2+omnivoice-0.2.1
+    voice: beirut-m
+    input: رامي عَزَمْني.
+    rate: 1.0
+    settings:
+      language: lb
+      numStep: 32
+      guidanceScale: 2.0
+      dtype: bfloat16
+      reference: 3345a725c70c4b239b3c23bed0b0da184d15080d93816cb778eae9bfaa9a07c8
+    inputHash: f8f60177c11691f057f29c313d44a6996e7eae26b2592ca8278e76756e676c7c
+  timings:
+  - token: 0
+    startMs: 121
+    endMs: 323
+  - token: 2
+    startMs: 323
+    endMs: 728
+  timingSource: alignment
+  qa:
+    asrModel: whisper-large-v3-turbo
+    asrText: رمعظم من
+    cer: 0.556
+    status: fail
+- item: s.cv05.352
+  speed: normal
+  file: clips/7844bf62c3e787c2.mp3
+  sha256: 49ea3d8d5a1c45bc181e223c9a9fdf6b893f2390430f61eb36339ae45ee93dcf
+  durationMs: 1310
+  license: CC-BY-NC-4.0
+  provenance:
+    author: generated:omnivoice@oddadmix/lahgtna-omnivoice-v2#55c38a613e316499829eef60b006edc6da9499e2+omnivoice-0.2.1
+    status: draft
+  synthetic: true
+  synthesis:
+    provider: omnivoice
+    version: oddadmix/lahgtna-omnivoice-v2#55c38a613e316499829eef60b006edc6da9499e2+omnivoice-0.2.1
+    voice: beirut-m
+    input: نور عَزَمْني عَالبيت.
+    rate: 1.0
+    settings:
+      language: lb
+      numStep: 32
+      guidanceScale: 2.0
+      dtype: bfloat16
+      reference: 3345a725c70c4b239b3c23bed0b0da184d15080d93816cb778eae9bfaa9a07c8
+    inputHash: 7844bf62c3e787c2a61c9711e42e7a257e80d631ade648254ca4c5eebe204f89
+  timings:
+  - token: 0
+    startMs: 121
+    endMs: 292
+  - token: 2
+    startMs: 292
+    endMs: 695
+  - token: 4
+    startMs: 695
+    endMs: 1149
+  timingSource: alignment
+  qa:
+    asrModel: whisper-large-v3-turbo
+    asrText: نور عظم نعال بيت
+    cer: 0.143
+    status: pass
 - item: s.cv05.4
   speed: normal
   file: clips/c7829794d964df68.mp3

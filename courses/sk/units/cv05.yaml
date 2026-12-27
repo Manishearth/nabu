@@ -1246,10 +1246,10 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Simona kúpi darček sa.
-      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
-        {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: dat}]}]
-      reverse: Simona kúpi darček sa
+      text: Simona si kúpi darček.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
+        {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}]
+      reverse: Simona si kúpi darček
   translations:
     en: Simona will buy a present for herself.
   provenance:
@@ -1260,10 +1260,9 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Simona kúpi sa knihu.
-      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
-        {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: dat}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
-      reverse: Simona kúpi sa knihu
+      text: Simona si kúpi knihu.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Simona si kúpi knihu
   translations:
     en: Simona will buy herself a book.
   provenance:

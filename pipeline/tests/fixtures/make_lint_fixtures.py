@@ -1481,6 +1481,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
         "An Arabic question mark in Uzbek.",
         m(lambda c: uz_form(c).update(text="Salom؟")),
     ),
+    "text.unopened": (
+        "A Spanish question with no opening mark.",
+        m(lambda c: unit(c)["sentences"][0]["forms"][ES_ORTH].update(text="La casa?"), ES),
+    ),
     "text.mixed-script": (
         "A Cyrillic а inside a Latin word.",
         m(
