@@ -65,8 +65,3 @@ def test_an_enclitic_is_written_from_the_form_stored_enclitic(core_cli: CoreCli)
     source = {"lang": "grc"}
     assert writing.enclitic(core_cli, source, lexemes, {"form": "μοι"}) == (True, "μοι")
     assert writing.enclitic(core_cli, source, lexemes, {"form": "ἐγώ"}) == (False, "ἐγώ")
-
-
-def test_two_words_never_written_side_by_side(core_cli: CoreCli) -> None:
-    assert writing.never(core_cli, "es-Latn/standard", "de", "el")
-    assert not writing.never(core_cli, "es-Latn/standard", "de", "él")

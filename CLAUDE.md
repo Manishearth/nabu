@@ -639,7 +639,10 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
 - UI: `GateView`, `GateFeedback` (never the answer; no report or claim beyond the gate's own). Names come from core
   `gateNames`, never an internal id. Colour `--nabu-color-gate-bg`.
 
-## Composed sentences (ADR 0171)
+## Composed sentences (ADR 0171, 0197)
+- The engine writes a composed sentence whole or says why not (core-cli `sentence-swaps`, `sentence-variants`; Katantra's
+  spec/sentences.md), given the course's sentences as the body whose ways of writing it follows. `nabu.compose` says which
+  words are asked, which lexemes each tries and what is untaught. What a sentence looks like is mended in Katantra, with a vector.
 - With `composed: true` the compiler ships sentences the rules make by swapping a subject (`nabu.compiler.composed`, as
   `nabu compose`), kept only where every orthography makes it, nothing untaught is needed, no authored sentence has its
   text, and its accept set takes it. Provenance `generated:compose@1`. Release builds keep grammatical swaps, and
@@ -649,7 +652,7 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
 - A word the composer makes that the course never writes needs its bound lexemes' order in the rules (`on.outside`);
   never fix one in the composer. A pointed course's words are spelled with its points (`Compiled.pointed`); a word the
   course never writes needs every reading scheme all its words pin (hbo's tiberian), else no sentence: never guessed.
-- The composer takes no case or neighbour's way it cannot see (compose.py): a word put in place of one capitalized
+- The engine takes no case or neighbour's way it cannot see (`refused`: `case`, `before`): a word put in place of one capitalized
   inside a sentence that the course never writes in lower case (sk Slovenka) is written as the course writes it inside
   one; a word before a changed one that the course writes several ways (sk v, vo) stays only as the course writes it
   before the new word's first letter, else no sentence. A noun or adjective said of a subject is stated `xcomp` of
@@ -674,7 +677,7 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   beside it, and no other is, wherever in the word it stands (#461: the course's free writings are copied): where the profile states `writing.beside` (grc, sk), a changed word and its neighbours are written by it,
   as the gate builder writes them (the engine, through core-cli's `write-*` and `nabu.writing`, #338), their readings in a scheme that spells taking the same
   variations, and an `optional` one's plain line accepted too; elsewhere only as the course writes them side by side,
-  else the sentence is not composed (compose.py `beside_choice`). Never guess sandhi in code (#226).
+  else the sentence is not composed (`refused`: `beside`). Never guess sandhi in code (#226).
 
 ## Losses and labels (ADR 0148, 0153)
 - A profile states what its orthography writes of the sound (`sound`, `stress`, `correspondences`; Katantra's spec/sound.md):
