@@ -333,25 +333,29 @@ sentences:
   node: sk.u14.vsetko
   forms:
     sk-Latn/standard:
-      text: Ďakujem mojim kamarátom.
-      tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mojim, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: masc}, {lexeme: anim},
+      text: Lucka ďakuje mojim kamarátom.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: ďakuje, lexemes: [{lexeme: ďakovať, surface: ďakuj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}, {surface: mojim, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: masc}, {lexeme: anim},
             {lexeme: dat.pl, surface: im}]}, {surface: kamarátom, lexemes: [{lexeme: kamarát, surface: kamarát, base: true}, {lexeme: dat.pl, surface: om}]}]
-      reverse: (Ďakujem|Ja ďakujem) mojim kamarátom
+      reverse: Lucka ďakuje mojim kamarátom
   translations:
-    en: (I thank|I'm thanking|I am thanking) my friends.
+    en: Lucka (thanks|is thanking) my friends.
   provenance:
     author: llm:claude@sk-lessons-366
     status: draft
 - id: s.u14.31
   node: sk.u14.vsetko
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
   forms:
     sk-Latn/standard:
-      text: Idem k mojim bratom.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: mojim, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: masc},
+      text: Ideš k mojim bratom?
+      tokens: [{surface: Ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: k, lexeme: k}, {surface: mojim, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: masc},
             {lexeme: anim}, {lexeme: dat.pl, surface: im}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
-      reverse: (Idem|Ja idem) k mojim bratom
+      reverse: (Ideš|Ty ideš) k mojim bratom
   translations:
-    en: (I'm|I am) going to my brothers.
+    en: Are you going to my brothers?
   provenance:
     author: llm:claude@sk-lessons-366
     status: draft
