@@ -17,7 +17,7 @@ from nabu.lexicon import load_language
 from nabu.paradigms import Refused, cell_key, cells_of, in_script, token_cell, written_affixes
 from nabu.paths import LANGUAGES
 
-from .conftest import FIXTURES, CoreCli
+from .conftest import FIXTURES, CoreCli, compiled_course
 
 PROFILES = load_profiles()
 ANALYZERS = analyzers_by_tool()
@@ -250,3 +250,22 @@ def test_a_cell_says_what_it_is_made_of(core_cli: CoreCli, tmp_path: Path) -> No
         assert [lx.model_dump(exclude_none=True) for lx in written] == [
             {"lexeme": "lexeme:shereb", "feats": PAST_1SG, "merged": ["lexeme:perf-1sg"]}
         ]
+
+
+def test_a_singular_no_plural_is_heard_against_is_silent(core_cli: CoreCli) -> None:
+    """A noun's singular is a zero, learned against its plural (ADR 0159): silent on a noun whose
+    plural the lexicon does not give (apc bet), heard on one with a plural of its own (marra,
+    marrat). Else the first noun of the course would ask for a zero nothing teaches yet."""
+    _diags, compiled = compiled_course(core_cli, "apc")
+    assert compiled is not None
+    silent: dict[str, set[bool]] = {}
+    for unit in compiled.units:
+        for s in unit.sentences:
+            for form in s.forms.values():
+                for t in form.text.tokens:
+                    for lx in t.lexemes or []:
+                        if "lexeme:sg" in {str(m) for m in lx.merged or []}:
+                            told = "lexeme:sg" in {str(m) for m in lx.silent or []}
+                            silent.setdefault(str(lx.lexeme), set()).add(told)
+    assert silent["lexeme:bet"] == {True}
+    assert silent["lexeme:marra"] == {False}
