@@ -13,6 +13,11 @@ constructions in the world's languages* (2023), and the chapter on Marathi's ref
 things changed: the reason given for 1, and 5, which is now narrower and leaves Ancient Greek out. The other
 recommendations stand, some with firmer grounds.
 
+**Ruled 2026-12-27** by the owner: 1 and 2 are refused, since no doubtful sentence should be offered, and 2 in either
+number, being the same case as 1. 4 and 5 were left to Claude's judgment, and follow the recommendations; 3, 6, 7
+and 8 were not disputed. Bavarian's *mi* and *di* are read as reflexives that happen to look like the plain pronouns, so
+bar follows the common rule. [ADR 0183](adr/0183-binding-guard-first-person.md) states the result.
+
 ## The rulings asked for
 
 | # | Question | Recommended |
@@ -20,7 +25,7 @@ recommendations stand, some with firmer grounds.
 | 1 | *We … me*, *I … us* | Keep the ruling on #307: refused, in either number |
 | 2 | *You … you*, both singular | **Change it:** refuse when both are singular; keep it when either is plural |
 | 3 | *She … her* | Never refuse, and change no card |
-| 4 | Slovak *Vidím moju knihu* | Replace the 21 course lines and teach *svoj* later |
+| 4 | Slovak *Vidím moju knihu* | Replace the 16 course lines and teach *svoj* later |
 | 5 | Swaps that make *I*, *we* or *you* the owner | Refuse in sk and mr, which prefer a possessive for the subject's own; never for a third person |
 | 6 | The same subject on both sides of a contrast (*we are men, we are women*) | Refuse |
 | 7 | *This*, *that*, *he*, where the language has more or fewer distances | Accept every form the English fits; let a tag narrow it |
@@ -163,8 +168,9 @@ English has it too.
 ### 4. Slovak's *own*
 
 Slovak uses *svoj* for what belongs to the subject, whatever the person (Mistrík 1988, p. 58; Naughton 2011, p. 240).
-The course has **21 lines** that use *môj* or *náš* there: 18 gates (*Vidím moju knihu*, *Vidím naše auto*) and 3 lesson
-lines (*Idem k mojim bratom*, *Ideme k mojim bratom*, *Ďakujem mojim kamarátom*). One composed line follows from them.
+The course has **16 lines** that use *môj* or *náš* for the subject's own thing (*Vidím moju knihu*, *Idem k mojim bratom*, *Bývame v
+našom dome*). This page first said 21: it counted lines such as *Vidím naše auto*, "I see our car", where the owner is not
+the subject alone and *naše* is right.
 The course meant to avoid the subject's own thing until *svoj* is taught ([its closed-first rules](rules/sk-closed.md)),
 so these slipped through.
 
@@ -173,7 +179,7 @@ matter of style, and only the third person has to tell the two apart (Janic 2023
 Even so a course should teach the pattern both grammars give, above all in gates.
 
 **Recommended:**
-- Change the owner in the 21 lines (*Vidím tvoju knihu*).
+- Change the owner or the subject in the 16 lines (*Vidíš moju knihu?*).
 - Teach *svoj* later, as a piece of work of its own.
 - Ask the native reviewer about both.
 
@@ -247,7 +253,7 @@ lexeme. The guard needs none of it, because a plain pronoun is only ever refused
 1. Katantra: refusals 2, 5 and 6 beside the first person's, with vectors, together with iwsfutcmd/katantra#25 and
    iwsfutcmd/katantra#26 (fa خود put in as a plain subject, 8 lines).
 2. The courses' composed lines rebuilt; ADR 0183 rewritten to say what was ruled.
-3. Slovak: the 21 lines, then *svoj*.
+3. Slovak: the 16 lines, then *svoj*.
 4. `Deixis` stated, the lint, and the accept sets it lists.
 
 Each is its own pull request.
