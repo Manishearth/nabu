@@ -965,6 +965,18 @@ describe("a Chaghatay word read in its sentence, by choice (ADR 0131)", () => {
   });
 });
 
+describe("a Cantonese word's Jyutping typed, once read right by choice (ADR 0131, #641)", () => {
+  const yue = loadCourse("yue");
+  const planned = (state: ReturnType<typeof emptyLearnerState>) =>
+    lessonNodes(yue).slice(0, 8).flatMap((n) => plan(yue, state, { mode: "lesson", node: n.node.id }, { now: "2026-03-01T08:00:00.000Z", seed: 3 }).exercises);
+
+  it("is planned only for words whose reading the learner has shown", () => {
+    expect(planned(emptyLearnerState()).filter((ex) => ex.template === "transcribe")).toEqual([]);
+    const shown = { ...emptyLearnerState(), shown: Object.fromEntries(allLexemes(yue).map((k) => [`${k.id}|read-script|${yue.orthography}`, "2026-02-01"])) };
+    expect(planned(shown).filter((ex) => ex.template === "transcribe").length).toBeGreaterThan(0);
+  });
+});
+
 describe("a Chaghatay word's reading typed, once read right by choice (ADR 0131)", () => {
   const chg = loadCourse("chg");
   const lessons = lessonNodes(chg).slice(0, 8);

@@ -253,8 +253,8 @@ export const describePlanned = (courses: readonly (readonly [string, string | un
     it("plans vowel marks only where the script leaves the vowels out, and a reading to type only where there is one", () => {
       const asked = new Set(plannedCards(walked(id, orthography).sessions).map(({ ex }) => ex.template));
       expect(asked.has("vocalize")).toBe(["fa", "apc-Arab/standard", "hbo"].includes(orthography ?? id));
-      // Typing a word's Jyutping: in the characters, not in Jyutping itself (ADR 0126); a Chaghatay
-      // word's Schluessel, once read right by choice (ADR 0131); a Classical Chinese word's reading in
+      // Typing a reading, once read right by choice (ADR 0131): a word's Jyutping in the characters, not in
+      // Jyutping itself (ADR 0126); a Chaghatay word's Schluessel; a Classical Chinese word's reading in
       // the learner's tradition (Pinyin, for a learner who chose none), once read right by choice (ADR 0138).
       expect(asked.has("transcribe")).toBe(["yue", "chg-Arab/standard", "lzh"].includes(orthography ?? id));
     });
