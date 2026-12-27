@@ -8,7 +8,7 @@ import { join, resolve } from "node:path";
 import { compileProfile, type CompiledProfile, type ProfileData } from "@nabu/core";
 import { profileIds, readProfile } from "@nabu/core/read-profile";
 import numberingSystems from "@nabu/i18n/generated/numbering-systems.json" with { type: "json" };
-import type { DataTable, GlossLabels, KeyboardLayout, LanguageDeclaration, OrthographyProfile } from "@nabu/schema";
+import type { DataTable, GlossLabels, KeyboardLayout, LanguageDeclaration, OrthographyProfile, ReadingScheme } from "@nabu/schema";
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse } from "yaml";
 
@@ -49,6 +49,12 @@ export const loadProfileData = (): ProfileData => ({
   tables: Object.fromEntries(files(join(KATANTRA, "characters"), /\.json$/u).map((p) => load<DataTable>(p, "character-table")).map((t) => [t.id, t])),
   keyboards: Object.fromEntries(files(join(KATANTRA, "keyboards"), /\.ya?ml$/u).map((p) => load<KeyboardLayout>(p, "keyboard-layout")).map((k) => [k.id, k])),
 });
+
+/** A reading scheme with its `rewrites`, which the generated @nabu/schema/schemes leaves out: no device runs them. */
+export const loadScheme = (id: string): ReadingScheme => {
+  if (!/^[a-z][a-z0-9-]*$/u.test(id)) throw new Error(`no reading scheme ${JSON.stringify(id)}`);
+  return load<ReadingScheme>(join(KATANTRA, "schemes", `${id}.yaml`), "reading-scheme");
+};
 
 /** Every profile, joined and validated but not compiled (for shipping to a browser). */
 export const loadRawProfiles = (): OrthographyProfile[] => profileIds().map((id) => checked<OrthographyProfile>(readProfile(id), "orthography-profile", id));

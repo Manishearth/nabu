@@ -54,7 +54,8 @@ writeFileSync(OUT, escaped(BANNER + makeReadonly(generated)));
 console.log(`wrote ${OUT}`);
 
 // packages/katantra/schemes/*.yaml → src/generated/schemes.json (ADR 0109): the reading schemes, validated
-// against their schema, for core (`@nabu/schema/schemes`). The pipeline reads the YAML itself.
+// against their schema, for core (`@nabu/schema/schemes`), without their `rewrites`, which only core-cli runs (it reads the
+// YAML itself, as the pipeline does): every device takes this file.
 const SCHEMES_DIR = resolve(import.meta.dirname, "../../katantra/schemes");
 const SCHEMES_OUT = resolve(import.meta.dirname, "../src/generated/schemes.json");
 const ajv = new Ajv2020({ strict: true, allErrors: true });
@@ -66,10 +67,11 @@ const schemes = readdirSync(SCHEMES_DIR)
   .filter((f) => /\.ya?ml$/u.test(f))
   .sort()
   .map((f) => {
-    const data = parse(readFileSync(resolve(SCHEMES_DIR, f), "utf8")) as { readonly id?: unknown };
+    const data = parse(readFileSync(resolve(SCHEMES_DIR, f), "utf8")) as { readonly id?: unknown; readonly rewrites?: unknown };
     if (!validate(data)) throw new Error(`packages/katantra/schemes/${f}: ${ajv.errorsText(validate.errors)}`);
     if (`${String(data.id)}.yaml` !== f) throw new Error(`packages/katantra/schemes/${f}: its id is ${String(data.id)}`);
-    return data;
+    const { rewrites: _rewrites, ...rest } = data;
+    return rest;
   });
 writeFileSync(SCHEMES_OUT, escaped(`${JSON.stringify(schemes, null, 2)}\n`));
 console.log(`wrote ${SCHEMES_OUT}`);

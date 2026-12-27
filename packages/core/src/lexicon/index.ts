@@ -8,4 +8,5 @@ export { allomorphAtom, allomorphPattern, atomInventory, compileLanguage, type C
 export { clausesOf, findHeads, frameFindings, phraseVariants, putsAt, realisePhrase, swapsAt, type Derived, type FoundHead, type FrameFinding, type FrameSlot, type HeadSearch, type PhraseError, type PhraseRealisedWord, type PhraseSwap, type PhraseVariant, type PhraseWord, type UnsettledHead } from "katantra";
 export { glossLabel, type Labelled, type UnlabelledValue } from "katantra";
 export { segmentSpelling } from "katantra";
+export { compileRewrite, compileSchemeRewrite, type Rewrite, type Rewriter, type RewriteTo } from "katantra";
 export { frameRoles, type RoleRule, type SlotRole, type ThetaRole } from "katantra";

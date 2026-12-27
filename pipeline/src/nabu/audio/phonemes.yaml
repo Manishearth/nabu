@@ -1,0 +1,72 @@
+# The signs each kind of voice takes for the readings of a scheme, made from their IPA.
+#
+# How a reading is said is Katantra's (packages/katantra/schemes/<scheme>.yaml, `rewrites.ipa`). What is here belongs to
+# a voice or a model: eSpeak NG's mnemonics, the symbols a Piper voice was trained on, the aligner's phones. Each entry is
+# rules over the IPA, in the pattern language of packages/katantra/spec/rules.md ("A text rewritten"), run by core-cli's
+# `rewrite`. `take` names the ways of the scheme's IPA the voice wants where the scheme gives a choice.
+#
+# A scheme with an `espeak` or a `piper` entry is said as phonemes, never as text (nabu.audio.course `phoneme_scheme`).
+
+# Toki Pona through eSpeak NG's Esperanto table (ADR 0086), which names these sounds as Toki Pona spells them. The stress
+# mark stands before the vowel: toki is [[t'oki]].
+lasina:
+  espeak:
+    sets: { C: "[ptksmnljw]", V: "[aeiou]" }
+    rules:
+      - { find: "\u02C8{C}{V}", to: "{C}'{V}" }
+      - { find: "\u02C8", to: "'" }
+
+# Attic for a Piper voice (ADR 0087), whose symbols are eSpeak NG's IPA, one a code point. The pitch accents become
+# stress: the first acute or circumflex the primary one, a grave or a second acute (ἄνθρωπός ἐστιν) a secondary one, each
+# before its vowel.
+attic:
+  piper:
+    decompose: true
+    sets:
+      V: "[aeɛioɔy]"
+      # Every sign but the acute and the circumflex.
+      X: "[aeɛioɔuybɡdhzklmnŋprstʰː\u0300\u032F]"
+      HIGH: "[\u0301\u0302]"
+      LOW: "[\u0300\u0301\u0302]"
+    rules:
+      - { find: "{V}{HIGH}", after: "^{X}*", to: "\u02C8{V}" }
+      - { find: "{V}{LOW}", to: "\u02CC{V}" }
+      # The second vowel of a diphthong, which has no mark of its own there; υι ends in a glide.
+      - { find: "i\u032F", after: "y", to: "j" }
+      - { find: "\u032F", to: "" }
+      # The letter g, as the clips were made with it.
+      - { find: "ɡ", to: "g" }
+
+# Tiberian Hebrew for Piper's Arabic voice (ADR 0089): Khan's vowels, shewas and stress, with consonants bent to Arabic
+# where the voice has its own: vav [w], resh [r] everywhere, ḡ as ghayn, no aspiration, and ṭ ṣ as eSpeak NG writes ط ص, a "."
+# after the quality of the vowel they colour (t̪ˈa.ːlib). The stress mark goes before the vowel; a reduced vowel is a plain
+# short one, and a long vowel in a closed syllable has no echo.
+tiberian:
+  piper:
+    take: [waw]
+    decompose: true
+    sets:
+      Q: "[aɔeɛiou]"
+      C: "[ʔbvɡɣdðhwzħTjkχlmnsʕpfSqrʃtθ]"
+    rules:
+      - { find: "[ʰ\u0306]", to: "" }
+      - { find: "{Q}ː{=Q}", to: "{Q}ː" }
+      - { find: "(ʀ\u031F|rˤ)", to: r }
+      - { find: "[{tˤ}{sˤ}ʁɟ]", map: { tˤ: T, sˤ: S, ʁ: ɣ, ɟ: j } }
+      - { find: "\u02C8{C}{Q}", to: "{C}\u02C8{Q}" }
+      - { find: "{Q}", after: "[TS]\u02C8?", to: "{Q}." }
+      - { find: "[TS]", map: { T: "t\u032A", S: "s\u032A" } }
+
+# Cantonese as the phones the aligner and the phone scorer know, a space apart: no tones, which the model does not hear;
+# aspirates and affricates one phone (ph, tsh), kʷ two.
+jyutping:
+  phones:
+    sets:
+      P: "[{pʰ}{tʰ}{kʰ}{ts}{tsʰ}{kʷ}{kʷʰ}ptkfhsjwlmnŋiuy{aː}{ɛː}{iː}{ɔː}{uː}{yː}ɐeɪoœɵʊ]"
+    rules:
+      - { find: "[\u0329\u030D]", to: "" }
+      - { find: "[˥˦˧˨˩.]", to: " " }
+      - { find: "{P}", to: "{P} " }
+      - { find: "ʰ", to: h }
+      - { find: "ʷh", to: "h w" }
+      - { find: "ʷ", to: " w" }

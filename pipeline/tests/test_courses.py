@@ -568,7 +568,6 @@ def test_biblical_hebrew_is_never_read_as_modern_hebrew(core_cli: CoreCli) -> No
     """hbo (ADR 0082, 0089): every voice says the pinned Tiberian reading as phonemes (IPA for its
     Piper voice), never Hebrew text, and no voice is a Hebrew (Modern Hebrew) one; every clip's
     input is phonemes."""
-    from nabu.audio import tiberian
     from nabu.audio.course import read_index
     from nabu.schemes import plugins
 
@@ -576,8 +575,8 @@ def test_biblical_hebrew_is_never_read_as_modern_hebrew(core_cli: CoreCli) -> No
     audio = compiled.course.audio
     assert audio is not None and audio.voices
     for voice in audio.voices:
-        assert voice.reading == "tiberian" and plugins(voice.reading).espeak is not None
-        assert plugins(voice.reading).piper is not None or voice.provider != "piper"
+        assert voice.reading == "tiberian" and plugins(voice.reading).piper is not None
+        assert voice.provider == "piper"
         assert not voice.voice.startswith("he")
     index = read_index(COURSES / "hbo" / "audio")
     assert len(index.clips) > 300
@@ -590,7 +589,8 @@ def test_biblical_hebrew_is_never_read_as_modern_hebrew(core_cli: CoreCli) -> No
         )
         # Word cards too end like a sentence (finalStop, ADR 0089).
         assert clip.synthesis.input.endswith((".", "?")), clip.item
-    assert tiberian.piper("wayyṓʾmer") in {
+    piper = plugins("tiberian").piper
+    assert piper is not None and piper("wayyṓʾmer") in {
         c.synthesis.input.split(" ")[0] for c in index.clips if c.synthesis
     }
 
@@ -598,7 +598,7 @@ def test_biblical_hebrew_is_never_read_as_modern_hebrew(core_cli: CoreCli) -> No
 def test_biblical_hebrew_pins_a_tiberian_reading_on_every_word(core_cli: CoreCli) -> None:
     """Every word of every sentence and story line carries its Tiberian reading, which the audio
     module can say (ADR 0082); the divine name is read with its qere, ʾăḏōnāy."""
-    from nabu.audio import tiberian
+    from nabu.rewriting import IPA, rewrite
 
     _, compiled = build(core_cli, "hbo")
     words = 0
@@ -616,7 +616,7 @@ def test_biblical_hebrew_pins_a_tiberian_reading_on_every_word(core_cli: CoreCli
                     continue
                 words += 1
                 reading = t["readings"]["tiberian"]
-                assert tiberian.ipa(reading), (unit["id"], t["surface"])
+                assert rewrite("tiberian", IPA, reading), (unit["id"], t["surface"])
                 if regex.sub(r"\p{M}", "", t["surface"]) == "יהוה":
                     assert reading == "ʾăḏōnāy"
     assert words > 1000
@@ -675,7 +675,7 @@ def test_toki_pona_pins_every_sentence_in_sitelen_lasina_and_sitelen_pona(
 
 def test_toki_pona_is_said_as_phonemes(core_cli: CoreCli) -> None:
     """No synthesizer speaks Toki Pona: every voice says the pinned sitelen Lasina as eSpeak NG
-    phonemes (nabu.audio.toki_pona), and every clip's input is phonemes of Toki Pona's sounds."""
+    phonemes (nabu/audio/phonemes.yaml), and every clip's input is of Toki Pona's sounds."""
     from nabu.audio.course import read_index
     from nabu.schemes import plugins
 
@@ -708,8 +708,8 @@ def test_attic_greek_is_never_read_as_modern_greek(core_cli: CoreCli) -> None:
     audio = compiled.course.audio
     assert audio is not None and audio.voices
     for voice in audio.voices:
-        assert voice.reading == "attic" and plugins(voice.reading).espeak is not None
-        assert plugins(voice.reading).piper is not None or voice.provider != "piper"
+        assert voice.reading == "attic" and plugins(voice.reading).piper is not None
+        assert voice.provider == "piper"
     index = read_index(COURSES / "grc" / "audio")
     assert len(index.clips) > 400
     for clip in index.clips:
@@ -724,7 +724,7 @@ def test_attic_greek_is_never_read_as_modern_greek(core_cli: CoreCli) -> None:
 def test_attic_greek_pins_every_vowel_length(core_cli: CoreCli) -> None:
     """Every word of every sentence and story line pins its `attic` reading: its own spelling with
     every α, ι, υ outside a diphthong marked long or short, so the audio can say it (ADR 0087)."""
-    from nabu.audio import attic
+    from nabu.rewriting import CITATION, IPA, SPELLING, rewrite
 
     _, compiled = build(core_cli, "grc")
     words = 0
@@ -742,8 +742,9 @@ def test_attic_greek_pins_every_vowel_length(core_cli: CoreCli) -> None:
                     continue
                 words += 1
                 reading = t["readings"]["attic"]
-                assert attic.surface(reading) == t["surface"], (unit["id"], t["surface"], reading)
-                assert attic.unmarked(reading) == [], (unit["id"], reading)
+                spelled = rewrite("attic", SPELLING, reading)
+                assert spelled == t["surface"], (unit["id"], t["surface"], reading)
+                assert rewrite("attic", IPA, reading), unit["id"]
     # A lexeme's spelling takes its reading from these, or its entry gives one (ADR 0133): the
     # same holds of it, but for the citation's acute (καί for a sentence's καὶ).
     for k in lexemes(compiled):
@@ -752,8 +753,9 @@ def test_attic_greek_pins_every_vowel_length(core_cli: CoreCli) -> None:
                 reading = t.get("readings", {}).get("attic")
                 if t["kind"] != "lexical" or reading is None:
                     continue
-                assert attic.surface(reading) == attic.cited(t["surface"]), (k["id"], reading)
-                assert attic.unmarked(reading) == [], (k["id"], reading)
+                cited = rewrite("attic", CITATION, t["surface"])
+                assert rewrite("attic", SPELLING, reading) == cited, (k["id"], reading)
+                assert rewrite("attic", IPA, reading), k["id"]
     assert words > 1000
 
 
@@ -762,8 +764,8 @@ def test_greek_alphabet_track(core_cli: CoreCli) -> None:
     letters taught by then, every letter and word in the Attic scheme's Latin (grc-Latn/romanized),
     a lexeme's written from its pinned Attic reading, with the vowel lengths the spelling leaves
     out (ἀγορά, ᾰ̓γορᾱ́: agorā)."""
-    from nabu import greek_translit
     from nabu.compiler.script import Reader
+    from nabu.rewriting import LATIN, rewrite
 
     _, compiled = build(core_cli, "grc")
     read = Reader.of(core_cli, GRC, PROFILES[GRC])
@@ -789,7 +791,7 @@ def test_greek_alphabet_track(core_cli: CoreCli) -> None:
             assert word.letters, surface
             attic = (readings[str(word.id)] or {})["attic"]
             latin[str(word.id)] = "".join(t.surface for t in word.latin.tokens)
-            assert latin[str(word.id)] == greek_translit.word(attic), (word.id, attic)
+            assert latin[str(word.id)] == rewrite("attic", LATIN, attic), (word.id, attic)
     assert latin["lexeme:agora"] == "agorā" and latin["lexeme:nyn"] == "nȳn"
 
 
