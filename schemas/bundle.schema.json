@@ -530,7 +530,8 @@
             "properties": {
               "text": { "$ref": "tagged-text.schema.json" },
               "reverse": { "description": "Its accept set: the text, and its variants by the phrase rules (language.yaml `drop`, `unmarked`).", "type": "string" },
-              "changed": { "description": "The tokens that are not the sentence's (the word swapped, the head made again), by index in `text`.", "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 0 } }
+              "changed": { "description": "The tokens that are not the sentence's (the word swapped, the head made again), by index in `text`.", "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 0 } },
+              "atoms": { "description": "The rules it uses on a word its track's lessons never write with them (ADR 0172 §4, 4): each atom, of those this orthography shows, and the word. Only in a course that ships words to build.", "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/BundleAtom" } }
             }
           }
         },

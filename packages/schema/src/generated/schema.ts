@@ -3010,6 +3010,12 @@ export interface BundleComposed {
        * @minItems 1
        */
       readonly changed: readonly number[];
+      /**
+       * The rules it uses on a word its track's lessons never write with them (ADR 0172 §4, 4): each atom, of those this orthography shows, and the word. Only in a course that ships words to build.
+       *
+       * @minItems 1
+       */
+      readonly atoms?: readonly BundleAtom[];
     };
   };
   readonly parts: readonly PartId[];

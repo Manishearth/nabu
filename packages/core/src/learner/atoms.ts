@@ -106,11 +106,15 @@ const atomIndex = (course: CourseView): AtomIndex => {
       if (host !== undefined && tokens.filter((t) => baseIdOf(t) === host).length === 1) byWord.set(madeOf(token), pairs.filter((p) => p.host === host));
     }
   }
-  // A composed sentence carries no atoms of its own: its words give them, where the course writes the same word.
+  // A composed sentence's words give its atoms where the course writes the same word; of a rule on a new word it says itself (§4, 4).
   for (const c of units.flatMap((u) => u.composed ?? [])) {
-    const tokens = lexicalOf(c.forms[orthography]?.text);
+    const form = c.forms[orthography];
+    const tokens = lexicalOf(form?.text);
     lexemes.set(c.id, lexemesIn(tokens));
-    bySentence.set(c.id, tokens.flatMap((t) => byWord.get(madeOf(t)) ?? []));
+    const pairs = tokens.flatMap((t) => byWord.get(madeOf(t)) ?? []);
+    // Another track's lessons may write the word that is new on this one.
+    const own = (form?.atoms ?? []).filter((p) => atoms.has(p.atom) && !pairs.some((x) => x.atom === p.atom && x.host === p.host));
+    bySentence.set(c.id, [...pairs, ...own]);
   }
   // A word to build that the course never writes (§4) says what it shows in each orthography.
   for (const b of units.flatMap((u) => u.builds ?? [])) {
@@ -216,14 +220,15 @@ export const replayAtoms = (course: CourseView, events: readonly LearnerEvent[])
         if (e.type === "exercise_skipped" && (e.reason !== "skip" || e.exercise.gate !== undefined)) break;
         // A word to build (§4) is new until it is answered: the card names its endings and writes none. Answered, or its
         // answer revealed, it is met whole (the answer's `displayed` leaves out its own word, which the card had shown).
-        if (e.exercise.template === "word-build") {
+        // So with a composed sentence, which its card asks for: until then the card shows the sentence it is made from.
+        if (e.exercise.template === "word-build" || e.exercise.composed !== undefined) {
           if (e.type !== "exercise_presented") for (const { atom, host } of pairs) meet(atom, host, e.localDate);
-          break;
+          if (e.exercise.template === "word-build") break;
         }
         // A log that does not say what was displayed counts as having shown the sentence, so an old pair never looks new.
         const displayed = e.type === "exercise_skipped" ? undefined : e.displayed;
         if (displayed === undefined) for (const { atom, host } of pairs) meet(atom, host, e.localDate);
-        else see(displayed, sentence, e.localDate);
+        else see(displayed, e.exercise.composed === undefined ? sentence : e.exercise.item, e.localDate);
         break;
       }
       default:

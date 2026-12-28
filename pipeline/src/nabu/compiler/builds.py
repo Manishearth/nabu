@@ -22,6 +22,9 @@ words the track's lessons do write, each beside what it would be with the rule c
 Core makes those (`realise-token`'s `rivals`): *eshikga* beside *eshikka*. With it stand words to
 meet the rule on (§4, 1): others the lessons write that take it, and one with the same endings that
 does not (*parkka*, *kitobga*); it is asked no earlier than the first that takes it is met.
+
+And the composed sentences that use a rule on a new word (§4, 4): each says which (`atoms`), so that
+a session can ask one for a rule the learner has yet to show.
 """
 
 from __future__ import annotations
@@ -29,7 +32,7 @@ from __future__ import annotations
 import copy
 import dataclasses
 from collections import defaultdict
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, cast
 
@@ -37,11 +40,20 @@ from nabu.atoms import Cell, Hosts, Report, base_of
 from nabu.compiler import tokens as tk
 from nabu.compiler.composed import _accept, _wrote  # pyright: ignore[reportPrivateUsage]
 from nabu.compiler.diagnostics import Diagnostics
+from nabu.compiler.gates import cells_of, word_of
 from nabu.compose import lexeme_key, plain_line
 from nabu.gate_builder import Course, Token, Word, Words
 from nabu.lexicon import LEXEME, Language
 from nabu.paradigms import is_zero
-from nabu.schema.models import BundleBuild, BundleContrast, BundleUnit, SentenceForm, SourceToken
+from nabu.schema.models import (
+    BundleAtom,
+    BundleBuild,
+    BundleComposed,
+    BundleContrast,
+    BundleUnit,
+    SentenceForm,
+    SourceToken,
+)
 
 if TYPE_CHECKING:
     from nabu.compiler.build import Compiled, Ctx, Taught, Unit
@@ -523,9 +535,69 @@ def build_into(ctx: Ctx, units: list[Unit], compiled: Compiled, taught: Taught) 
                     data["id"] += f".{atom.split(':', 1)[-1]}"
                     one = BundleContrast.model_validate(data)
                     contrasts[unit_of[node_at[asked.at]]].append(one)
+    shown = _uses(ctx, compiled, taught, made)
     return [
-        u.model_copy(update={"builds": builds.get(i), "contrasts": contrasts.get(i)})
-        if i in builds or i in contrasts
-        else u
+        u.model_copy(
+            update={
+                "builds": builds.get(i),
+                "contrasts": contrasts.get(i),
+                "composed": [_labelled(c, shown) for c in u.composed] if u.composed else u.composed,
+            }
+        )
         for i, u in enumerate(compiled.units)
     ]
+
+
+#: (composed sentence, orthography) → the atoms it shows on a new word, each with the word.
+Uses = dict[tuple[str, str], list[BundleAtom]]
+
+
+def _uses(
+    ctx: Ctx, compiled: Compiled, taught: Taught, made: Callable[[Sequence[_Build]], list[_Made]]
+) -> Uses:
+    """The rules each composed sentence uses on a word its track's lessons never write with them
+    (§4, 4), where rules alone give the word and the orthography shows the rule."""
+    r, needs = compiled.atoms, compiled.gate_needs
+    if r is None or needs is None:
+        return {}
+    zero = {str(e.id) for e in ctx.lang.lexicon.lexemes if is_zero(e)}
+    asked = {t.track: {x.atom for x in t.rules} for t in needs.tracks}
+    cells = cells_of(r)
+    # Each such word once a track, with the sentences that write it.
+    words: dict[tuple[str, str, str], tuple[_Build, set[tuple[str, str]]]] = {}
+    for u in compiled.units:
+        track = str(u.track or "main")
+        for c in u.composed or []:
+            for orth, form in c.forms.items():
+                for i in form.changed:
+                    token = form.text.tokens[i].model_dump(mode="json", exclude_none=True)
+                    word = word_of(token)
+                    cell = None if word is None else cells.get(word)
+                    if word is None or cell is None or not cell.given or " " in cell.form:
+                        continue
+                    host = word[0]
+                    atoms = [
+                        a for a in _new_atoms(r, track, host, cell) if a in asked.get(track, set())
+                    ]
+                    if atoms:
+                        at = taught.node_pos[str(c.node)]
+                        b = _Build(host, cell, _endings(cell, zero), at, atoms)
+                        words.setdefault((track, host, cell.form), (b, set()))[1].add(
+                            (str(c.id), str(orth))
+                        )
+    where = {id(b): sites for b, sites in words.values()}
+    out: Uses = defaultdict(list)
+    for b, token, rivals in made([b for b, _ in words.values()]):
+        for item, orth in sorted(where[id(b)]):
+            out[item, orth] += [
+                BundleAtom(atom=a, host=b.host) for a in _shown(b, token, orth, rivals)
+            ]
+    return out
+
+
+def _labelled(c: BundleComposed, shown: Uses) -> BundleComposed:
+    forms = {
+        orth: f.model_copy(update={"atoms": shown.get((str(c.id), str(orth))) or None})
+        for orth, f in c.forms.items()
+    }
+    return c.model_copy(update={"forms": forms})

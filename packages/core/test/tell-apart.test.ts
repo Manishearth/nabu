@@ -118,7 +118,7 @@ describe("a session with words to tell apart", () => {
 
   it("asks at most one, and no rule again once it was told apart", () => {
     const told = answers.filter((e) => e.exercise.template === "tell-apart");
-    // Few: a rule shown on a word built is told apart no more.
+    // Few: a rule shown on a word built or used in a sentence is told apart no more.
     expect(told.length).toBeGreaterThan(1);
     const bySession = new Map<string, number>();
     for (const e of told) bySession.set(e.session, (bySession.get(e.session) ?? 0) + 1);

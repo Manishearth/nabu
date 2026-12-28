@@ -9,26 +9,29 @@
  * evidence of a rule. A word is one where its own word is recognized and each ending was read right (as a word is
  * built from its parts only then, ADR 0152), its lesson is behind the learner, and one of its atoms is not
  * established and was never met on it.
+ *
+ * And which composed sentences use such a rule on a new word (§4, 4): the same evidence, among other words.
  */
-import type { BundleBuild } from "@nabu/schema";
+import type { BundleAtom } from "@nabu/schema";
 import type { CourseView } from "../lesson/course.ts";
-import type { TellApart, WordBuild, WordPart } from "../lesson/exercise.ts";
+import type { TellApart, Transform, WordBuild, WordPart } from "../lesson/exercise.ts";
 import type { Rng } from "../lesson/rng.ts";
-import { formsOf, makeTellApart, makeWordBuild } from "../lesson/templates.ts";
+import { targetLexeme } from "../lesson/gate.ts";
+import { formsOf, makeTellApart, makeWordBuild, transformInto } from "../lesson/templates.ts";
 import { atomEstablished, type AtomMemories, type AtomMemory } from "./atoms.ts";
 import { cardKey, readingSkill, type LearnerState } from "./state.ts";
 
 /** How many a plan chooses among: each for another atom, so that the choice is between rules, not between words. REVIEW. */
 const OFFERED = 6;
 
-/** The atoms a word would be new evidence of: not established, never met on it, and shown by no word today already. */
-const newOn = (build: BundleBuild, orthography: string, atoms: AtomMemories, today: string): readonly string[] =>
-  (build.forms[orthography]?.atoms ?? []).filter((atom) => {
+/** The pairs of an atom and a word that would be new evidence: the atom not established, never met on the word, and shown by no word today already. */
+const newOf = (pairs: readonly BundleAtom[], atoms: AtomMemories, today: string): readonly BundleAtom[] =>
+  pairs.filter(({ atom, host }) => {
     const memory = atoms.get(atom);
     if (atomEstablished(memory)) return false;
     if (memory === undefined) return true;
     const last = Object.values(memory.shown).at(-1);
-    return memory.seen[build.host] === undefined && (last === undefined || last < today);
+    return memory.seen[host] === undefined && (last === undefined || last < today);
   });
 
 /** Whether the learner has recognized a word, or an ending. */
@@ -61,29 +64,64 @@ export const wordsToTell = (course: CourseView, state: LearnerState, atoms: Atom
 
 const toldApart = (memory: AtomMemory | undefined): boolean => memory !== undefined && Object.keys(memory.told).length > 0;
 
-/** The words to build now, the atoms with the fewest words shown first (§6), of those the ones told apart, then in the path's order. */
-export const wordsToBuild = (course: CourseView, state: LearnerState, atoms: AtomMemories, today: string): readonly WordBuild[] => {
-  const done = new Set(state.completedNodes);
-  const recognized = recognizer(course, state);
-  const open = course.units
-    .flatMap((u) => u.builds ?? [])
-    .filter((b) => done.has(b.node) && recognized(b.host))
-    .flatMap((build) => {
-      const wanted = newOn(build, course.orthography, atoms, today);
-      const shown = Math.min(...wanted.map((atom) => Object.keys(atoms.get(atom)?.shown ?? {}).length));
-      const unseen = wanted.some((atom) => toldApart(atoms.get(atom))) ? 0 : 1;
-      return wanted.length === 0 ? [] : [{ build, wanted, shown, unseen }];
+/** What would be new evidence, the atoms with the fewest words shown first (§6), of those the ones told apart, then in the path's order. */
+const ranked = <T>(of: readonly T[], pairsOf: (x: T) => readonly BundleAtom[], atoms: AtomMemories, today: string): readonly { readonly x: T; readonly wanted: readonly BundleAtom[] }[] =>
+  of
+    .flatMap((x) => {
+      const wanted = newOf(pairsOf(x), atoms, today);
+      const shown = Math.min(...wanted.map(({ atom }) => Object.keys(atoms.get(atom)?.shown ?? {}).length));
+      const unseen = wanted.some(({ atom }) => toldApart(atoms.get(atom))) ? 0 : 1;
+      return wanted.length === 0 ? [] : [{ x, wanted, shown, unseen }];
     })
     .sort((a, b) => a.shown - b.shown || a.unseen - b.unseen);
-  const out: WordBuild[] = [];
+
+/** Up to `OFFERED` cards, each for an atom none before it is for. */
+const offered = <T, C>(of: ReturnType<typeof ranked<T>>, make: (x: T, wanted: readonly BundleAtom[]) => C | undefined): readonly C[] => {
+  const out: C[] = [];
   const taken = new Set<string>();
-  for (const { build, wanted } of open) {
+  for (const { x, wanted } of of) {
     if (out.length >= OFFERED) break;
-    if (wanted.every((atom) => taken.has(atom))) continue;
-    const ex = makeWordBuild(course, build);
-    if (ex === undefined || !endingsOf(ex).every(recognized)) continue;
-    for (const atom of wanted) taken.add(atom);
+    if (wanted.every(({ atom }) => taken.has(atom))) continue;
+    const ex = make(x, wanted);
+    if (ex === undefined) continue;
+    for (const { atom } of wanted) taken.add(atom);
     out.push(ex);
   }
   return out;
+};
+
+/** The words to build now. */
+export const wordsToBuild = (course: CourseView, state: LearnerState, atoms: AtomMemories, today: string): readonly WordBuild[] => {
+  const done = new Set(state.completedNodes);
+  const recognized = recognizer(course, state);
+  const open = course.units.flatMap((u) => u.builds ?? []).filter((b) => done.has(b.node) && recognized(b.host));
+  const pairs = (b: (typeof open)[number]): readonly BundleAtom[] => (b.forms[course.orthography]?.atoms ?? []).map((atom) => ({ atom, host: b.host }));
+  return offered(ranked(open, pairs, atoms, today), (build) => {
+    const ex = makeWordBuild(course, build);
+    return ex !== undefined && endingsOf(ex).every(recognized) ? ex : undefined;
+  });
+};
+
+/**
+ * The composed sentences to ask now, each the change of a sentence the learner has met. A rule that names a lexeme is asked
+ * once that was read; and every rule once it was shown (§4's order: built, then used), where the course has a word to build
+ * for it: a whole sentence is missed more easily, and a word missed is new no more.
+ */
+export const sentencesToUse = (course: CourseView, state: LearnerState, atoms: AtomMemories, today: string): readonly Transform[] => {
+  const done = new Set(state.completedNodes);
+  const recognized = recognizer(course, state);
+  const open = course.units.flatMap((u) => (u.composed ?? []).filter((c) => done.has(c.node)).map((c) => ({ c, u })));
+  const built = new Set(course.units.flatMap((u) => u.builds ?? []).flatMap((b) => b.forms[course.orthography]?.atoms ?? []));
+  const known = ({ atom, host }: BundleAtom): boolean => {
+    if (built.has(atom) && Object.keys(atoms.get(atom)?.shown ?? {}).length === 0) return false;
+    const lexeme = targetLexeme(atom);
+    return recognized(host) && (lexeme === undefined || recognized(lexeme));
+  };
+  return offered(
+    ranked(open, ({ c }) => (c.forms[course.orthography]?.atoms ?? []).filter(known), atoms, today),
+    ({ c, u }) => {
+      const s = u.sentences.find((x) => x.id === c.from);
+      return s === undefined ? undefined : transformInto(course, s, c);
+    },
+  );
 };
