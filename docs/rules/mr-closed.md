@@ -167,6 +167,7 @@ one whose past is regular (बोलला, वाचले), a verb of motion f
 | bound | prs | -t | -त-: the present (does, is doing; usually does) | cf01 | mr.cf01.he-she |
 | bound | 1sg | -īn, -en, -e, -o | I (मी): the verb's ending | cf02 | mr.cf02.not |
 | bound | 2pl | -āl, -āt, -ā | you all, or you politely (तुम्ही): the verb's ending | cf02 | mr.cf02.who |
+| bound | 2pl.subj | -t | you all, or you politely (तुम्ही), the doer: -त after the ending that agrees with the object; it may be left out (Berntsen & Nimbkar 1975, p. 97) | cf09 | mr.cf09.you-all |
 | bound | 2sg | -śīl, -īs, -ās, -es, -os | you (तू): the verb's ending | cf02 | mr.cf02.not |
 | bound | 2sg.subj | -s | you (तू), the doer: -स after the ending that agrees with the object (Dhongade & Wali 2009, p. 183) | cf09 | mr.cf09.ate |
 | bound | 3sg | -īl, -el, -ī, -e, -ā, -o | he, she, it: the verb's ending | cf02 | mr.cf02.not |

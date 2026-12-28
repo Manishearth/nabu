@@ -20,6 +20,10 @@ nodes:
   - lexeme:gane
   - lexeme:aik
   - lexeme:barobar
+- id: mr.u08.you-all
+  kind: lesson
+  introduces:
+  - lexeme:2pl.subj
 - id: mr.u08.did
   kind: lesson
   introduces:
@@ -252,6 +256,96 @@ sentences:
   translations:
     en: Did you see Rahul?
   provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
+- id: s.u08.429
+  node: mr.u08.you-all
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही काय खाल्लेत?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: खाल्लेत, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}, {lexeme: 2pl.subj}], readings: {marathi-transcription: khāllet}}]
+      reverse: |-
+        तुम्ही काय खाल्लेत?
+        काय खाल्लेत?
+        तुम्ही काय खाल्ले?
+  translations:
+    en: What did you eat?
+  provenance:
+    author: llm:claude@mr-2pl-past-v1
+    status: draft
+- id: s.u08.430
+  node: mr.u08.you-all
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही आंबा खाल्लात.
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}}, {surface: खाल्लात, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}, {lexeme: 2pl.subj}], readings: {marathi-transcription: khāllāt}}]
+      reverse: |-
+        तुम्ही आंबा खाल्लात.
+        आंबा खाल्लात.
+        तुम्ही आंबा खाल्ला.
+  translations:
+    en: You ate (a|the) mango.
+  provenance:
+    author: llm:claude@mr-2pl-past-v1
+    status: draft
+- id: s.u08.431
+  node: mr.u08.you-all
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही पोळी खाल्लीत का?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: poḷī}}, {surface: खाल्लीत, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}, {lexeme: 2pl.subj}], readings: {marathi-transcription: khāllīt}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तुम्ही पोळी खाल्लीत का?
+        पोळी खाल्लीत का?
+        तुम्ही पोळी खाल्ली का?
+  translations:
+    en: Did you eat (a|the) (chapati|roti)?
+  provenance:
+    author: llm:claude@mr-2pl-past-v1
+    status: draft
+- id: s.u08.432
+  node: mr.u08.you-all
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही चित्रपट पाहिलात का?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: चित्रपट, lexemes: [{lexeme: chitrapat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: citrapaṭ}}, {surface: पाहिलात, lexemes: [{lexeme: pah, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}, {lexeme: 2pl.subj}], readings: {marathi-transcription: pāhilāt}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तुम्ही चित्रपट पाहिलात का?
+        चित्रपट पाहिलात का?
+        तुम्ही चित्रपट पाहिला का?
+  translations:
+    en: Did you (see|watch) (a|the) (film|movie)?
+  provenance:
+    author: llm:claude@mr-2pl-past-v1
+    status: draft
+- id: s.u08.433
+  node: mr.u08.you-all
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही गाणे ऐकलेत का?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: गाणे, lexemes: [{lexeme: gane, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāṇe}}, {surface: ऐकलेत, lexemes: [{lexeme: aik, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}, {lexeme: 2pl.subj}], readings: {marathi-transcription: aiklet}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तुम्ही गाणे ऐकलेत का?
+        गाणे ऐकलेत का?
+        तुम्ही गाणे ऐकले का?
+  translations:
+    en: Did you (hear|listen to) (a|the) song?
+  provenance:
+    author: llm:claude@mr-2pl-past-v1
+    status: draft
 - id: s.u08.13
   node: mr.u08.did
   forms:
@@ -1534,6 +1628,60 @@ sentences:
   translations:
     en: Did you bring (a|the|your) phone?
   provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
+- id: s.u08.434
+  node: mr.u08.has-done
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही दूध आणलेत.
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: दूध, lexemes: [{lexeme: dudh, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: dūdh}}, {surface: आणलेत, lexemes: [{lexeme: an, surface: आण, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3sg, surface: े}, {lexeme: 2pl.subj, surface: त},
+            {lexeme: n}], readings: {marathi-transcription: āṇlet}}]
+      reverse: |-
+        तुम्ही दूध आणलेत.
+        तुम्ही दूध आणले
+        दूध आणलेत.
+  translations:
+    en: You brought (|(some|the) )milk.
+  provenance: {author: 'llm:claude@mr-gates-2pl-past', status: draft}
+- id: s.u08.435
+  node: mr.u08.has-done
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही चहा आणलात का?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: cahā}}, {surface: आणलात, lexemes: [{lexeme: an, surface: आण, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3sg, surface: ा}, {lexeme: 2pl.subj, surface: त},
+            {lexeme: m}], readings: {marathi-transcription: āṇlāt}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तुम्ही चहा आणलात का?
+        तुम्ही चहा आणला का?
+        चहा आणलात का?
+  translations:
+    en: Did you bring (|(some|the) )tea?
+  provenance: {author: 'llm:claude@mr-gates-2pl-past', status: draft}
+- id: s.u08.436
+  node: mr.u08.has-done
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही पत्र लिहिलेत का?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: पत्र, lexemes: [{lexeme: patra, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: patra}}, {surface: लिहिलेत, lexemes: [{lexeme: lih, surface: लिहि, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3sg, surface: े}, {lexeme: 2pl.subj, surface: त},
+            {lexeme: n}], readings: {marathi-transcription: lihilet}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तुम्ही पत्र लिहिलेत का?
+        तुम्ही पत्र लिहिले का?
+        पत्र लिहिलेत का?
+  translations:
+    en: Did you write (a|the) letter?
+  provenance: {author: 'llm:claude@mr-gates-2pl-past', status: draft}
 stories:
 - id: mr.story.u08
   node: mr.u08.story
