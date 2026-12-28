@@ -888,10 +888,10 @@ stories:
       forms:
         uz-Latn/standard:
           text: Buvi, Azizning oilasi katta!
-          tokens: [{surface: Buvi, lexemes: [{lexeme: buvi, base: true}, {lexeme: nom}]}, {surface: Azizning, lexemes: [{lexeme: aziz, surface: Aziz, base: true}, {lexeme: gen, surface: ning}]}, {surface: oilasi, lexemes: [{lexeme: oila, surface: oila, base: true}, {lexeme: poss-3, surface: si}, {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+          tokens: [{surface: Buvi, lexemes: [{lexeme: buvi, base: true}, {lexeme: nom}]}, {surface: Azizning, lexemes: [{lexeme: aziz, surface: Aziz, base: true}, {lexeme: gen, surface: ning}]}, {surface: oilasi, lexemes: [{lexeme: oila, surface: oila, base: true, n: 4, head: 6, rel: nsubj}, {lexeme: poss-3, surface: si}, {lexeme: nom}]}, {surface: katta, lexeme: katta, n: 6}]
         uz-Cyrl/standard:
           text: Буви, Азизнинг оиласи катта!
-          tokens: [{surface: Буви, lexemes: [{lexeme: buvi, base: true}, {lexeme: nom}]}, {surface: Азизнинг, lexemes: [{lexeme: aziz, surface: Азиз, base: true}, {lexeme: gen, surface: нинг}]}, {surface: оиласи, lexemes: [{lexeme: oila, surface: оила, base: true}, {lexeme: poss-3, surface: си}, {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+          tokens: [{surface: Буви, lexemes: [{lexeme: buvi, base: true}, {lexeme: nom}]}, {surface: Азизнинг, lexemes: [{lexeme: aziz, surface: Азиз, base: true}, {lexeme: gen, surface: нинг}]}, {surface: оиласи, lexemes: [{lexeme: oila, surface: оила, base: true, n: 4, head: 6, rel: nsubj}, {lexeme: poss-3, surface: си}, {lexeme: nom}]}, {surface: катта, lexeme: katta, n: 6}]
       translations:
         en: Grandma, Aziz's family is big!
   - line:
