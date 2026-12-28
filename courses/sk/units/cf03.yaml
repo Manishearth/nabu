@@ -29,6 +29,7 @@ nodes:
   - lexeme:mať
   - lexeme:acc.sg
   - lexeme:auto
+  - lexeme:vy.formal
 - id: sk.cf03.not-have
   kind: lesson
   introduces:
@@ -291,6 +292,40 @@ sentences:
       Have you got a sister?
   provenance:
     author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.31
+  node: sk.cf03.have
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Vy máte brata?
+      tokens: [{surface: Vy, lexemes: [{lexeme: vy.formal, base: true}, {lexeme: nom}]}, {surface: máte, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      reverse: '[Vy] máte brata'
+  translations:
+    en: |-
+      Do you have a brother?
+      Have you got a brother?
+  provenance:
+    author: llm:claude@sk-two-vy
+    status: draft
+- id: s.cf03.32
+  node: sk.cf03.have
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Mám sestru. A vy?
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sestru, lexemes: [{lexeme: sestra, base: true}, {lexeme: acc.sg}]}, {surface: A, lexeme: a}, {surface: vy, lexemes: [{lexeme: vy.formal, base: true}, {lexeme: nom}]}]
+      reverse: '[Ja] mám sestru a vy'
+  translations:
+    en: (I have|I've got|I have got) a sister. And you?
+  provenance:
+    author: llm:claude@sk-two-vy
     status: draft
 - id: s.cf03.16
   node: sk.cf03.not-have

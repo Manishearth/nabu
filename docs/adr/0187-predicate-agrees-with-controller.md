@@ -1,10 +1,10 @@
 # 0187. A predicate agrees with its head's subject (`controller`)
 
-- Status: Proposed. Not accepted as written (the owner, 2026-12-22, #552: "I think we should actually separate these (and
-  other things like it) into two lexemes. They're (sychronically) semantically distinct enough, and they also demonstrate
-  a difference in grammar, which implies they should actually be considered basically homophones"): vy to several people
-  and vy to one person politely are to be two lexemes, in place of `chooses: [Polite]` ([#598](https://github.com/iwsfutcmd/nabu/issues/598)). Built as below until
-  then; `controller`, which ADR 0188 (accepted) reads too, is expected to stay
+- Status: Proposed. Rewritten 2026-12-28 as the owner asked (2026-12-22, #552: "I think we should actually separate these
+  (and other things like it) into two lexemes. They're (sychronically) semantically distinct enough, and they also
+  demonstrate a difference in grammar, which implies they should actually be considered basically homophones"): *vy* to
+  several people and *vy* to one person politely are two lexemes, where the first version had one that chose `Polite`
+  (iwsfutcmd/katantra#10). The `controller` key is as it was, and ADR 0188 (accepted) reads it too
 - Date: 2026-12-21
 - Amends: [0158](0158-morphology-is-merging-lexemes.md) as carried to phrases (a word's `agrees`, `has`, `lacks` and `needs` are read
   off its host's phrase, the word it merges onto)
@@ -37,15 +37,17 @@ subject's values: an unstated subject is the verb's ending, nothing more.
 
 sk (REVIEW, Claude's call for sk by the owner's instruction of 2026-12-08):
 
-- `features: Polite: [Form]`; vy `chooses: [Polite]`: a token addressing one person politely states
-  `feats: {Polite: Form}` on vy (as uz and jv state Polite, there by lexeme). A plain vy is plural address.
+- *vy* is two lexemes, said and written alike: `vy` (to several people) and `vy.formal` (to one person politely,
+  `Polite: Form`), as bar has `sie.pl` and `sie.formal`. A token names one; none chooses the value.
 - The predicate noun's `xcomp` alternatives read the subject (`controller: nsubj`): agreeing in number where the subject
-  lacks Polite (*vy ste bratia*, *my sme bratia*), taking either number where it is Polite=Form (*vy ste brat*; polite
-  plural address, *vy ste bratia*, stays grammatical), a group noun keeping its own (`semantic: group`).
-- Composed sentences (ADR 0171): a swap puts in a lexeme that chooses a value some role's `has` or `lacks` reads with
-  each such value too (`swapsAt`, its `chosen`), where that changes what the phrase writes: *Ty nie si brat* gives both
-  *Vy nie ste bratia* and the polite *Vy nie ste brat* (*vy ste rodina* only once). The authored *Vy ste pán Baláž?*
-  (one man, `address: polite`) states Polite=Form on its vy, so the course writes the polite vy the composer copies.
+  lacks Polite (*vy ste bratia*, *my sme bratia*), singular where it is Polite=Form (*vy ste brat*, never *vy ste bratia*:
+  one person), a group noun keeping its own (`semantic: group`).
+- Composed sentences (ADR 0171): a swap may put in a lexeme that differs from the one it replaces in what a role with a
+  `controller` reads (`has`, `lacks`), as it may in what one agrees in, so *Ty si brat* gives *Vy ste brat* and *Vy ste
+  bratia*. Where the two write the same line (*Vy píšete*), the composer makes it once.
+- What a learner sees: two entries in the word list, *you (several people)* and *you (one person, politely)*; a line with
+  either tells which by its `persons` tag. An answer in Slovak is the same word, so no accept set changes. The plural keeps
+  the id `lexeme:vy`, so nothing learned is lost.
 
 ## Consequences
 

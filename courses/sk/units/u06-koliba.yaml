@@ -1743,6 +1743,24 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
+- id: s.u06.137
+  node: sk.u06.pozvat
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Simona je doma s vami.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: s, lexeme: s}, {surface: vami, lexemes: [{lexeme: vy.formal, base: true}, {lexeme: ins}]}]
+      reverse: Simona je doma s vami
+  translations:
+    en: Simona is (at home|home) with you.
+  provenance:
+    author: llm:claude@sk-gates-vy
+    status: draft
 stories:
 - id: sk.story.u06
   node: sk.u06.story

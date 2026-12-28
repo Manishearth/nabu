@@ -397,3 +397,21 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
+- id: s.cf08.24
+  node: sk.cf08.not
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Sestra je doma s vami.
+      tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: s, lexeme: s}, {surface: vami, lexemes: [{lexeme: vy.formal, base: true}, {lexeme: ins}]}]
+      reverse: Sestra je doma s vami
+  translations:
+    en: The sister is (at home|home) with you.
+  provenance:
+    author: llm:claude@sk-gates-vy
+    status: draft
