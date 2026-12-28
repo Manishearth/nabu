@@ -1134,6 +1134,7 @@ export interface NabuSchemaIndex {
   readonly EvalItem: EvalItem;
   readonly EvalGate: EvalGate;
   readonly AliasTable: AliasTable;
+  readonly Moved: Moved;
   readonly Alias: Alias;
   readonly AudioIndex: AudioIndex;
   readonly ReferenceVoice: ReferenceVoice;
@@ -1821,6 +1822,12 @@ export interface AliasTable {
   readonly aliases: {
     readonly [k: string]: Alias;
   };
+  /**
+   * Lexemes the course has cut otherwise since events of the present shape were logged (ADR 0167): what each became. Read each time a log is folded for a learner (core `asCutNow`), which rewrites nothing. A lexeme that is still in use is listed too where some sentences have another in its place (es 3sg, in compró now part of pret.3sg).
+   */
+  readonly moved?: {
+    readonly [k: string]: Moved;
+  };
 }
 /**
  * One old id. Where the event names its sentence, `byItem` says exactly which parts the id stood for there (tuvo: the lexeme and its stem); elsewhere `part`, never more than the old id can vouch for.
@@ -1845,6 +1852,22 @@ export interface Alias {
    * @minItems 1
    */
   readonly seeds?: readonly PartId[];
+}
+/**
+ * What a lexeme became. An old credit in a sentence goes to those of `becomes` the sentence has now; elsewhere to the lexeme itself while there is one, else to the one it became where that is one alone.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Moved".
+ */
+export interface Moved {
+  /**
+   * The lexemes that stand in its place, over all sentences. Empty where nothing does.
+   */
+  readonly becomes: readonly LexemeId[];
+  /**
+   * What a placement that seeded the lexeme seeds now: what its node introduces in its place. Absent where that is as elsewhere.
+   */
+  readonly seeds?: readonly LexemeId[];
 }
 /**
  * A course's audio clips (courses/<id>/audio/index.yaml), written by `nabu audio` and checked in. Every clip carries its SPDX license and provenance; synthesized clips record their exact input so a changed reading re-synthesizes only the clips it affects (§10.1).

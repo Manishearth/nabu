@@ -8,3 +8,6 @@ aliases:
   form:pret-3s:
     seeds: ['feature:Tense=Past']
     byItem: {s.past.12: ['feature:Tense=Past|use:completed']}
+moved:
+  lexeme:1sg: {becomes: ['lexeme:pres.1sg', 'lexeme:pret.1sg'], seeds: ['lexeme:pres.1sg']}
+  lexeme:neg: {becomes: []}

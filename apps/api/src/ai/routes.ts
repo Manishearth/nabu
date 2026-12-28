@@ -12,7 +12,7 @@
  */
 import { acceptForJudge, accepts, answerUnitsPrompt, checkTurn, explanationOf, gateOpen, judgeable, knownForms, productionAccept, provisionalOutcome, autoTokens, ROLEPLAY_HISTORY, textBase, type ExplanationContext, type TextBase } from "@nabu/core/ai";
 import { localDateOf } from "@nabu/core/game";
-import { replay } from "@nabu/core/learner";
+import { replayFor } from "@nabu/core/learner";
 import { allSentences, sentenceRegisters, TEMPLATES, type CourseView, type TemplateId } from "@nabu/core/lesson";
 import { surfaceOf } from "@nabu/core/text";
 import type { AnswerSubmitted, BundleScenario, BundleSentence, EvalGate, ExplanationOutput, JudgeOutput, JudgeVerdict, OutcomeRevised, RoleplayOutput, RoleplayTurn, TaggedText } from "@nabu/schema";
@@ -246,7 +246,7 @@ export const aiRoutes = (app: Hono<Env>, deps: AiDeps): void => {
     const scenario = course === undefined ? undefined : scenarioOf(course, scenarioId);
     if (course === undefined || scenario === undefined) return c.json({ error: "unknown-scenario" }, 404);
     const card = (field: "title" | "setting" | "character" | "goal"): string => text(scenario[field][supportKey] ?? Object.values(scenario[field])[0]);
-    const state = replay(await eventsOf(db, user, courseId));
+    const state = replayFor(course, await eventsOf(db, user, courseId));
     if (!state.completedNodes.includes(scenario.after)) return c.json({ error: "scenario-locked" }, 403);
     const at = new Date(now()).toISOString();
     const known = knownForms(course, state, at);

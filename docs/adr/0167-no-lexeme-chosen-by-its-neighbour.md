@@ -238,6 +238,13 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   vectors in both harnesses. Bundles change wherever a token's merged lexemes do, so card keys and credit move with
   them. The `upgrade` path and aliases.yaml must carry old memories across (a `1sg` memory becomes the combos'),
   through the same mechanism the lexical-model switch used.
+  **Built 2026-12-28**, in aliases.yaml but not in `upgrade`: a course's table lists what each lexeme it cut otherwise
+  became (`moved`), and core's `asCutNow` reads a log by it wherever a learner's state is folded with the course at
+  hand (`replayFor`). A credit goes to those of its lexeme's successors that its sentence has now (`1sg` in *compré* is
+  `pret.1sg`, in *hablo* `pres.1sg`). `upgrade` rewrites a log once and for all, which suited one switch of the event's
+  shape; conversions come one language at a time, and a device of an older build may send old names at any time, so
+  here the log keeps what was logged. A gate passed for an ending under its old name is not carried: its sentence is
+  used up, and the ending as it is now is asked again.
 - Combos are more lexemes (es 19 units under the rule, against 16 for the fewest-units cut; arb's verbs 12 combos), but none is a form chosen by a
   neighbour, and each is a thing a textbook names.
 - hbo needs phonology the engine lacks: Tiberian reduction by noun class (Joüon–Muraoka §96) and the verbs' III-he

@@ -5122,6 +5122,29 @@ class EvalGate(BaseModel):
     evaluatedAt: AwareDatetime
 
 
+class Moved(BaseModel):
+    """
+    What a lexeme became. An old credit in a sentence goes to those of `becomes` the sentence has now; elsewhere to the lexeme itself while there is one, else to the one it became where that is one alone.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    becomes: Annotated[
+        list[LexemeId],
+        Field(
+            description="The lexemes that stand in its place, over all sentences. Empty where nothing does."
+        ),
+    ]
+    seeds: Annotated[
+        list[LexemeId] | None,
+        Field(
+            description="What a placement that seeded the lexeme seeds now: what its node introduces in its place. Absent where that is as elsewhere."
+        ),
+    ] = None
+
+
 class Alias(BaseModel):
     """
     One old id. Where the event names its sentence, `byItem` says exactly which parts the id stood for there (tuvo: the lexeme and its stem); elsewhere `part`, never more than the old id can vouch for.
@@ -7955,6 +7978,12 @@ class AliasTable(BaseModel):
     )
     course: Slug
     aliases: dict[KcId, Alias]
+    moved: Annotated[
+        dict[LexemeId, Moved] | None,
+        Field(
+            description="Lexemes the course has cut otherwise since events of the present shape were logged (ADR 0167): what each became. Read each time a log is folded for a learner (core `asCutNow`), which rewrites nothing. A lexeme that is still in use is listed too where some sentences have another in its place (es 3sg, in compró now part of pret.3sg)."
+        ),
+    ] = None
 
 
 class AudioIndex(BaseModel):
