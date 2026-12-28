@@ -309,3 +309,11 @@ The owner ruled on #30 (2026-12-24) that unsettled heads go to zero, but for kin
   id without it, since learners' logs name it; of two lines with one text, the one with the plain id is kept.
 - A composed line's relations are its source's, numbered as the line writes its own lexemes. A word copied from another
   sentence no longer brings that one's numbers. The compiler checks them as it checks an authored form's.
+
+## Amendment of 2026-12-28 (Proposed): no composed sentence shows the word a gate asks (issue #600)
+
+A gate asks a rule on a word its track never writes with it (ADR 0172 §2), but the composer could write that word first: a
+card then showed the learner the answer, and the gate asked what had been seen. The words of 19 to 98 gates a course were
+so given away (chg's 98 of 621). A composed sentence is now left out where a word it changes shows an atom on the word a gate
+of its track asks it on, or is the very word such a gate writes, unless the track's lessons write it (`spare_gates`).
+The courses lose 0 to 11% of their composed sentences, grc 23% (410 to 315); no other line is made in place of one left out.

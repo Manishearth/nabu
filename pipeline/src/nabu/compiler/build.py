@@ -1141,10 +1141,11 @@ def compile_course(
                 ctx.lang.loc(r.lexeme),
             )
     # ---- the gate pool's analysis (ADR 0173), where the course has gate sentences
-    from nabu.compiler.gates import gate_units, seen_gates
+    from nabu.compiler.gates import gate_units, seen_gates, spare_gates
 
     seen_gates(ctx, units, compiled)
     gate_units(ctx, course, units, compiled)
+    spare_gates(compiled)
     # ---- the words a build card asks (ADR 0172 §4), where the course asks them
     from nabu.compiler.builds import build_into
 
