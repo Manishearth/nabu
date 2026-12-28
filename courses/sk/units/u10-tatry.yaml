@@ -406,7 +406,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovoríme o babkách.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: babkách, lexemes: [{lexeme: babka,
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: babkách, lexemes: [{lexeme: babka,
               surface: babk, base: true}, {lexeme: loc.pl, surface: ách}]}]
       reverse: Hovoríme o babkách
   translations:
@@ -420,7 +420,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovoríme o chatách.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: chatách, lexemes: [{lexeme: chata,
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: chatách, lexemes: [{lexeme: chata,
               surface: chat, base: true}, {lexeme: loc.pl, surface: ách}]}]
       reverse: Hovoríme o chatách
   translations:
@@ -434,7 +434,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovoríme o jariach.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: jariach, lexemes: [{lexeme: jar,
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: jariach, lexemes: [{lexeme: jar,
               surface: jar, base: true}, {lexeme: loc.pl, surface: iach}]}]
       reverse: Hovoríme o jariach
   translations:
@@ -448,7 +448,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovoríme o počasí.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: počasí, lexemes: [{lexeme: počasie,
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: počasí, lexemes: [{lexeme: počasie,
               surface: počas, base: true}, {lexeme: loc.sg, surface: í}]}]
       reverse: Hovoríme o počasí
   translations:
@@ -462,7 +462,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovoríme o babke.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: babke, lexemes: [{lexeme: babka,
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: babke, lexemes: [{lexeme: babka,
               surface: babk, base: true}, {lexeme: loc.sg, surface: e}]}]
       reverse: Hovoríme o babke
   translations:
@@ -476,7 +476,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovoríme o jari.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: jari, lexemes: [{lexeme: jar,
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: jari, lexemes: [{lexeme: jar,
               surface: jar, base: true}, {lexeme: loc.sg, surface: i}]}]
       reverse: Hovoríme o jari
   translations:
@@ -612,7 +612,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovoríme o kávach.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: kávach, lexemes: [{lexeme: káva,
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: kávach, lexemes: [{lexeme: káva,
               surface: káv, base: true}, {lexeme: loc.pl, surface: ach}]}]
       reverse: Hovoríme o kávach
   translations:
@@ -796,8 +796,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ako sa má babka?
-      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: má, lexemes: [{lexeme: mať-sa, surface: m, base: true}, {lexeme: pres}, {lexeme: 3sg,
-              surface: á}]}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: má, lexemes: [{lexeme: mať-sa, surface: m, base: true}, {lexeme: pres, surface: á}, {lexeme: 3sg}]}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}]
       reverse: Ako sa má babka
   translations:
     en: How is Grandma?
@@ -909,7 +908,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovoríme o bryndzových haluškách.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: bryndzových, lexemes: [{lexeme: bryndzový,
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: bryndzových, lexemes: [{lexeme: bryndzový,
               surface: bryndzov, base: true}, {lexeme: fem}, {lexeme: loc.pl, surface: ých}]}, {surface: haluškách, lexemes: [{lexeme: halušky, surface: halušk, base: true}, {lexeme: loc.pl, surface: ách}]}]
       reverse: Hovoríme o bryndzových haluškách
   translations:

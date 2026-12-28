@@ -258,7 +258,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hráte hokej?
-      tokens: [{surface: Hráte, lexemes: [{lexeme: hrať, surface: Hr, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: áte}]}, {surface: hokej, lexemes: [{lexeme: hokej, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Hráte, lexemes: [{lexeme: hrať, surface: Hr, base: true}, {lexeme: pres, surface: á}, {lexeme: 2pl, surface: te}]}, {surface: hokej, lexemes: [{lexeme: hokej, base: true}, {lexeme: acc.sg}]}]
       reverse: (Hráte|Vy hráte) hokej
   translations:
     en: Do you play hockey?
@@ -282,8 +282,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Otcovia hrajú hokej.
-      tokens: [{surface: Otcovia, lexemes: [{lexeme: otec, surface: Otc, base: true}, {lexeme: nom.pl, surface: ovia}]}, {surface: hrajú, lexemes: [{lexeme: hrať, surface: hr, base: true}, {lexeme: pres},
-            {lexeme: 3pl, surface: ajú}]}, {surface: hokej, lexemes: [{lexeme: hokej, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Otcovia, lexemes: [{lexeme: otec, surface: Otc, base: true}, {lexeme: nom.pl, surface: ovia}]}, {surface: hrajú, lexemes: [{lexeme: hrať, surface: hr, base: true}, {lexeme: pres, surface: a},
+            {lexeme: 3pl, surface: jú}]}, {surface: hokej, lexemes: [{lexeme: hokej, base: true}, {lexeme: acc.sg}]}]
       reverse: Otcovia hrajú hokej
   translations:
     en: The fathers (are playing|play) hockey.
@@ -295,8 +295,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Slováci hrajú hokej.
-      tokens: [{surface: Slováci, lexemes: [{lexeme: slovák, surface: Slovác, base: true}, {lexeme: nom.pl, surface: i}]}, {surface: hrajú, lexemes: [{lexeme: hrať, surface: hr, base: true}, {lexeme: pres},
-            {lexeme: 3pl, surface: ajú}]}, {surface: hokej, lexemes: [{lexeme: hokej, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Slováci, lexemes: [{lexeme: slovák, surface: Slovác, base: true}, {lexeme: nom.pl, surface: i}]}, {surface: hrajú, lexemes: [{lexeme: hrať, surface: hr, base: true}, {lexeme: pres, surface: a},
+            {lexeme: 3pl, surface: jú}]}, {surface: hokej, lexemes: [{lexeme: hokej, base: true}, {lexeme: acc.sg}]}]
       reverse: Slováci hrajú hokej
   translations:
     en: (Slovaks|The Slovaks) play hockey.
@@ -311,8 +311,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: O čom hovoríš?
-      tokens: [{surface: O, lexeme: o}, {surface: čom, lexemes: [{lexeme: čo, base: true}, {lexeme: loc}]}, {surface: hovoríš, lexemes: [{lexeme: hovoriť, surface: hovor, base: true}, {lexeme: pres}, {
-              lexeme: 2sg, surface: íš}]}]
+      tokens: [{surface: O, lexeme: o}, {surface: čom, lexemes: [{lexeme: čo, base: true}, {lexeme: loc}]}, {surface: hovoríš, lexemes: [{lexeme: hovoriť, surface: hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 2sg, surface: š}]}]
       reverse: O čom hovoríš
   translations:
     en: What are you talking about?
@@ -339,7 +338,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Poznáš môjho brata?
-      tokens: [{surface: Poznáš, lexemes: [{lexeme: poznať, surface: Pozn, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: áš}]}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: masc},
+      tokens: [{surface: Poznáš, lexemes: [{lexeme: poznať, surface: Pozn, base: true}, {lexeme: pres, surface: á}, {lexeme: 2sg, surface: š}]}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: masc},
             {lexeme: anim}, {lexeme: acc.sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
       reverse: (Poznáš|Ty poznáš) môjho brata
   translations:
@@ -355,7 +354,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo robíte?
-      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: robíte, lexemes: [{lexeme: robiť, surface: rob, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: íte}]}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: robíte, lexemes: [{lexeme: robiť, surface: rob, base: true}, {lexeme: pres, surface: í}, {lexeme: 2pl, surface: te}]}]
       reverse: Čo (robíte|vy robíte)
   translations:
     en: (What are you doing|What do you do)?
@@ -368,7 +367,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hrám hokej.
-      tokens: [{surface: Hrám, lexemes: [{lexeme: hrať, surface: Hr, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ám}]}, {surface: hokej, lexemes: [{lexeme: hokej, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Hrám, lexemes: [{lexeme: hrať, surface: Hr, base: true}, {lexeme: pres, surface: á}, {lexeme: 1sg, surface: m}]}, {surface: hokej, lexemes: [{lexeme: hokej, base: true}, {lexeme: acc.sg}]}]
       reverse: Hrám hokej
   translations:
     en: (I play|(I'm|I am) playing) hockey.
@@ -381,7 +380,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Fandím tímu.
-      tokens: [{surface: Fandím, lexemes: [{lexeme: fandiť, surface: Fand, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ím}]}, {surface: tímu, lexemes: [{lexeme: tím, surface: tím, base: true}, {
+      tokens: [{surface: Fandím, lexemes: [{lexeme: fandiť, surface: Fand, base: true}, {lexeme: pres, surface: í}, {lexeme: 1sg, surface: m}]}, {surface: tímu, lexemes: [{lexeme: tím, surface: tím, base: true}, {
               lexeme: dat.sg, surface: u}]}]
       reverse: Fandím tímu
   translations:
@@ -398,7 +397,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Odbočíte doľava.
-      tokens: [{surface: Odbočíte, lexemes: [{lexeme: odbočiť, surface: Odboč, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: íte}]}, {surface: doľava, lexeme: doľava}]
+      tokens: [{surface: Odbočíte, lexemes: [{lexeme: odbočiť, surface: Odboč, base: true}, {lexeme: pres, surface: í}, {lexeme: 2pl, surface: te}]}, {surface: doľava, lexeme: doľava}]
       reverse: Odbočíte doľava
   translations:
     en: You will turn left.
@@ -414,7 +413,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prosíte.
-      tokens: [{surface: Prosíte, lexemes: [{lexeme: prosiť, surface: Pros, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: íte}]}]
+      tokens: [{surface: Prosíte, lexemes: [{lexeme: prosiť, surface: Pros, base: true}, {lexeme: pres, surface: í}, {lexeme: 2pl, surface: te}]}]
       reverse: Prosíte
   translations:
     en: (You ask|You are asking).
@@ -430,7 +429,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Riadite auto.
-      tokens: [{surface: Riadite, lexemes: [{lexeme: riadiť, surface: Riad, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ite}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Riadite, lexemes: [{lexeme: riadiť, surface: Riad, base: true}, {lexeme: pres, surface: i}, {lexeme: 2pl, surface: te}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: Riadite auto
   translations:
     en: (You drive|You are driving) the car.
@@ -457,7 +456,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka fandí tímu.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: fandí, lexemes: [{lexeme: fandiť, surface: fand, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: fandí, lexemes: [{lexeme: fandiť, surface: fand, base: true}, {lexeme: pres, surface: í}, {lexeme: 3sg}]},
         {surface: tímu, lexemes: [{lexeme: tím, surface: tím, base: true}, {lexeme: dat.sg, surface: u}]}]
       reverse: Lucka fandí tímu
   translations:
@@ -545,7 +544,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovoríme o hokeji.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: hokeji, lexemes: [{lexeme: hokej,
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: hokeji, lexemes: [{lexeme: hokej,
               surface: hokej, base: true}, {lexeme: loc.sg, surface: i}]}]
       reverse: Hovoríme o hokeji
   translations:
@@ -589,7 +588,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hľadám tvojho brata.
-      tokens: [{surface: Hľadám, lexemes: [{lexeme: hľadať, surface: Hľad, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ám}]}, {surface: tvojho, lexemes: [{lexeme: tvoj, surface: tvoj, base: true},
+      tokens: [{surface: Hľadám, lexemes: [{lexeme: hľadať, surface: Hľad, base: true}, {lexeme: pres, surface: á}, {lexeme: 1sg, surface: m}]}, {surface: tvojho, lexemes: [{lexeme: tvoj, surface: tvoj, base: true},
             {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
       reverse: Hľadám tvojho brata
   translations:
@@ -606,7 +605,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hľadám vášho brata.
-      tokens: [{surface: Hľadám, lexemes: [{lexeme: hľadať, surface: Hľad, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ám}]}, {surface: vášho, lexemes: [{lexeme: váš, surface: váš, base: true},
+      tokens: [{surface: Hľadám, lexemes: [{lexeme: hľadať, surface: Hľad, base: true}, {lexeme: pres, surface: á}, {lexeme: 1sg, surface: m}]}, {surface: vášho, lexemes: [{lexeme: váš, surface: váš, base: true},
             {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
       reverse: Hľadám vášho brata
   translations:
@@ -635,7 +634,7 @@ sentences:
     sk-Latn/standard:
       text: Čomu nerozumie Lucka?
       tokens: [{surface: Čomu, lexemes: [{lexeme: čo, surface: Č, base: true}, {lexeme: dat, surface: omu}]}, {surface: nerozumie, lexemes: [{lexeme: neg, surface: ne}, {lexeme: rozumieť, surface: rozum,
-              base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ie}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
+              base: true}, {lexeme: pres, surface: ie}, {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
       reverse: Čomu nerozumie Lucka
   translations:
     en: What (doesn't|does not) Lucka understand?
@@ -649,7 +648,7 @@ sentences:
     sk-Latn/standard:
       text: Čomu nerozumie Samko?
       tokens: [{surface: Čomu, lexemes: [{lexeme: čo, surface: Č, base: true}, {lexeme: dat, surface: omu}]}, {surface: nerozumie, lexemes: [{lexeme: neg, surface: ne}, {lexeme: rozumieť, surface: rozum,
-              base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ie}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
+              base: true}, {lexeme: pres, surface: ie}, {lexeme: 3sg}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
       reverse: Čomu nerozumie Samko
   translations:
     en: What (doesn't|does not) Samko understand?
@@ -663,7 +662,7 @@ sentences:
     sk-Latn/standard:
       text: Čomu nerozumie Simona?
       tokens: [{surface: Čomu, lexemes: [{lexeme: čo, surface: Č, base: true}, {lexeme: dat, surface: omu}]}, {surface: nerozumie, lexemes: [{lexeme: neg, surface: ne}, {lexeme: rozumieť, surface: rozum,
-              base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ie}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}]
+              base: true}, {lexeme: pres, surface: ie}, {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}]
       reverse: Čomu nerozumie Simona
   translations:
     en: What (doesn't|does not) Simona understand?

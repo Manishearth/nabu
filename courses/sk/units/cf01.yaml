@@ -12,7 +12,6 @@ nodes:
   introduces:
   - lexeme:ja
   - lexeme:byť
-  - lexeme:pres
   - lexeme:1sg
   - lexeme:brat
   - lexeme:nom.sg
@@ -390,4 +389,17 @@ sentences:
       No, I am not.
   provenance:
     author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf01.23
+  node: sk.cf01.we-they
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Brat a sestra.
+      tokens: [{surface: Brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
+      reverse: Brat a sestra
+  translations:
+    en: (A brother|Brother) and (a sister|sister).
+  provenance:
+    author: llm:claude@sk-one-ending-gates-v1
     status: draft

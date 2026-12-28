@@ -290,7 +290,7 @@ sentences:
     sk-Latn/standard:
       text: Brat a sestra bývajú v meste.
       tokens: [{surface: Brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: bývajú,
-          lexemes: [{lexeme: bývať, surface: býv, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ajú}]}, {surface: v, lexeme: v}, {surface: meste, lexemes: [{lexeme: mesto, base: true}, {lexeme: loc.sg}]}]
+          lexemes: [{lexeme: bývať, surface: býv, base: true}, {lexeme: pres, surface: a}, {lexeme: 3pl, surface: jú}]}, {surface: v, lexeme: v}, {surface: meste, lexemes: [{lexeme: mesto, base: true}, {lexeme: loc.sg}]}]
       reverse: (Brat a sestra bývajú v meste|V meste bývajú brat a sestra)
   translations:
     en: (My brother and sister|The brother and sister) live in the (city|town).
@@ -316,7 +316,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Bývame tu.
-      tokens: [{surface: Bývame, lexemes: [{lexeme: bývať, surface: Býv, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: ame}]}, {surface: tu, lexeme: tu}]
+      tokens: [{surface: Bývame, lexemes: [{lexeme: bývať, surface: Býv, base: true}, {lexeme: pres, surface: a}, {lexeme: 1pl, surface: me}]}, {surface: tu, lexeme: tu}]
       reverse: Bývame tu
   translations:
     en: We live here.
@@ -332,7 +332,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Voláte sa Lucka.
-      tokens: [{surface: Voláte, lexemes: [{lexeme: volať-sa, surface: Vol, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: áte}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]},
+      tokens: [{surface: Voláte, lexemes: [{lexeme: volať-sa, surface: Vol, base: true}, {lexeme: pres, surface: á}, {lexeme: 2pl, surface: te}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]},
         {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
       reverse: Voláte sa Lucka
   translations:
@@ -376,7 +376,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka napíše to.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: napíše, lexemes: [{lexeme: napísať, surface: napíš, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]},
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: napíše, lexemes: [{lexeme: napísať, surface: napíš, base: true}, {lexeme: pres, surface: e}, {lexeme: 3sg}]},
         {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}]
       reverse: Lucka napíše to
   translations:
@@ -443,7 +443,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovoríme o Dominikovi.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: Dominikovi, lexemes: [{lexeme: dominik,
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: Dominikovi, lexemes: [{lexeme: dominik,
               surface: Dominik, base: true}, {lexeme: loc.sg, surface: ovi}]}]
       reverse: Hovoríme o Dominikovi
   translations:
@@ -579,7 +579,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ďakujeme všetkým bratom.
-      tokens: [{surface: Ďakujeme, lexemes: [{lexeme: ďakovať, surface: Ďakuj, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: eme}]}, {surface: všetkým, lexemes: [{lexeme: všetok, surface: všetk, base: true},
+      tokens: [{surface: Ďakujeme, lexemes: [{lexeme: ďakovať, surface: Ďakuj, base: true}, {lexeme: pres, surface: e}, {lexeme: 1pl, surface: me}]}, {surface: všetkým, lexemes: [{lexeme: všetok, surface: všetk, base: true},
             {lexeme: masc}, {lexeme: anim}, {lexeme: dat.pl, surface: ým}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
       reverse: Ďakujeme všetkým bratom
   translations:
@@ -607,7 +607,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ďakujeme všetkým študentom.
-      tokens: [{surface: Ďakujeme, lexemes: [{lexeme: ďakovať, surface: Ďakuj, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: eme}]}, {surface: všetkým, lexemes: [{lexeme: všetok, surface: všetk, base: true},
+      tokens: [{surface: Ďakujeme, lexemes: [{lexeme: ďakovať, surface: Ďakuj, base: true}, {lexeme: pres, surface: e}, {lexeme: 1pl, surface: me}]}, {surface: všetkým, lexemes: [{lexeme: všetok, surface: všetk, base: true},
             {lexeme: masc}, {lexeme: anim}, {lexeme: dat.pl, surface: ým}]}, {surface: študentom, lexemes: [{lexeme: študent, surface: študent, base: true}, {lexeme: dat.pl, surface: om}]}]
       reverse: Ďakujeme všetkým študentom
   translations:
@@ -621,8 +621,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Komu ďakuje Lucka?
-      tokens: [{surface: Komu, lexemes: [{lexeme: kto, surface: K, base: true}, {lexeme: dat, surface: omu}]}, {surface: ďakuje, lexemes: [{lexeme: ďakovať, surface: ďakuj, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: e}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Komu, lexemes: [{lexeme: kto, surface: K, base: true}, {lexeme: dat, surface: omu}]}, {surface: ďakuje, lexemes: [{lexeme: ďakovať, surface: ďakuj, base: true}, {lexeme: pres, surface: e},
+            {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
       reverse: Komu ďakuje Lucka
   translations:
     en: Who is Lucka thanking?
@@ -963,8 +963,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nikto nehovorí s Luckou.
-      tokens: [{surface: Nikto, lexemes: [{lexeme: nikto, base: true}, {lexeme: nom}]}, {surface: nehovorí, lexemes: [{lexeme: neg, surface: ne}, {lexeme: hovoriť, surface: hovor, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: í}]}, {surface: s, lexeme: s}, {surface: Luckou, lexemes: [{lexeme: lucka, surface: Luck, base: true}, {lexeme: ins.sg, surface: ou}]}]
+      tokens: [{surface: Nikto, lexemes: [{lexeme: nikto, base: true}, {lexeme: nom}]}, {surface: nehovorí, lexemes: [{lexeme: neg, surface: ne}, {lexeme: hovoriť, surface: hovor, base: true}, {lexeme: pres, surface: í},
+            {lexeme: 3sg}]}, {surface: s, lexeme: s}, {surface: Luckou, lexemes: [{lexeme: lucka, surface: Luck, base: true}, {lexeme: ins.sg, surface: ou}]}]
       reverse: Nikto nehovorí s Luckou
   translations:
     en: (Nobody|No one) is talking (to|with) Lucka.
@@ -978,7 +978,7 @@ sentences:
     sk-Latn/standard:
       text: Dominik nič nevidí.
       tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: nevidí, lexemes: [{lexeme: neg,
-              surface: ne}, {lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}]
+              surface: ne}, {lexeme: vidieť, surface: vid, base: true}, {lexeme: pres, surface: í}, {lexeme: 3sg}]}]
       reverse: Dominik nič nevidí
   translations:
     en: Dominik (doesn't|does not|can't|cannot) see anything.
@@ -992,7 +992,7 @@ sentences:
     sk-Latn/standard:
       text: Liam nič nevidí.
       tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: nevidí, lexemes: [{lexeme: neg, surface: ne},
-            {lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}]
+            {lexeme: vidieť, surface: vid, base: true}, {lexeme: pres, surface: í}, {lexeme: 3sg}]}]
       reverse: Liam nič nevidí
   translations:
     en: Liam (doesn't|does not|can't|cannot) see anything.
@@ -1281,7 +1281,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo vidí Lucka?
-      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}, {surface: Lucka,
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres, surface: í}, {lexeme: 3sg}]}, {surface: Lucka,
           lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
       reverse: Čo vidí Lucka
   translations:
@@ -1417,7 +1417,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prečítam knihu.
-      tokens: [{surface: Prečítam, lexemes: [{lexeme: prečítať, surface: Prečít, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: am}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Prečítam, lexemes: [{lexeme: prečítať, surface: Prečít, base: true}, {lexeme: pres, surface: a}, {lexeme: 1sg, surface: m}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Prečítam knihu
   translations:
     en: I('ll| will) read the book( to the end)?.
@@ -1499,7 +1499,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka vidí môjho brata.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres, surface: í}, {lexeme: 3sg}]},
         {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
       reverse: Lucka vidí môjho brata
   translations:

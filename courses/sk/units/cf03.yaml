@@ -27,6 +27,7 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:mať
+  - lexeme:pres
   - lexeme:acc.sg
   - lexeme:auto
   - lexeme:vy.formal
@@ -209,6 +210,24 @@ sentences:
       Their sister's there.
   provenance:
     author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.33
+  node: sk.cf03.have
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Čo máš?
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: máš, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Čo máš
+  translations:
+    en: |-
+      What do you have?
+      What have you got?
+  provenance:
+    author: llm:claude@sk-one-ending-v1
     status: draft
 - id: s.cf03.11
   node: sk.cf03.have

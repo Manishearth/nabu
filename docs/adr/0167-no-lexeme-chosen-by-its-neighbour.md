@@ -258,9 +258,13 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   a singular as on a plural. `impf-3fp` is apart from `impf-3`. 70,132 words were written before and after: none
   that the course writes changed but *ʾaḇ hammeleḵ*, which was wrong (*ʾăḇî*). A pronoun on a verb still reads the verb
   for its linking vowel (55 allomorphs), verbs being left as built.
-- **Still to go through:** sk, grc, bar, fa. The expectation, to be checked: most of grc's and sk's
-  conditions are declension class (move 2), and the rest are an agreeing word's ending chosen by its own gender
-  lexeme, which would fuse into gender.case.number combos.
+- **sk's verbs and fa built (2026-12-28, katantra#9)**: sk's present writes its own vowel by paradigm (*rob-í-m, nes-ie-m*),
+  so each person has one ending in all of them; it was the person's before, chosen by `Tense=Pres` (84 allomorphs). They's
+  *-ú* and *-ia* drop the vowel and *-jú* shortens it, by sound (`rule:sk-theme`). fa's copula is *hast-* before an ending
+  that is heard and *ast* where none is, no longer by the person.
+- **Proposed, for the owner (katantra#9)**: sk's, grc's and bar's agreeing words, and grc's persons. An agreeing word's
+  ending is chosen by its own gender lexeme, which would fuse with it into gender.case.number; grc's persons would be
+  four sets, active or middle by primary or secondary.
 
 ## Consequences
 

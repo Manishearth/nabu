@@ -7,9 +7,9 @@ title:
 cefr: A1
 nodes:
 - {id: sk.u01.ahoj, kind: lesson, introduces: ['lexeme:ahoj', 'lexeme:dobrý-deň', 'lexeme:dobré-ráno', 'lexeme:dobrý-večer', 'lexeme:dovidenia', 'lexeme:lucka', 'lexeme:nom.sg']}
-- {id: sk.u01.dakujem, kind: lesson, introduces: ['lexeme:ďakovať', 'lexeme:prosiť', 'lexeme:áno', 'lexeme:nie', 'lexeme:1sg', 'lexeme:pres']}
+- {id: sk.u01.dakujem, kind: lesson, introduces: ['lexeme:ďakovať', 'lexeme:prosiť', 'lexeme:áno', 'lexeme:nie', 'lexeme:1sg']}
 - {id: sk.u01.volam-sa, kind: lesson, introduces: ['lexeme:volať-sa', 'lexeme:sa', 'lexeme:ako', 'lexeme:ja', 'lexeme:ty', 'lexeme:dominik', 'lexeme:a', 'lexeme:2sg', 'lexeme:nom']}
-- {id: sk.u01.ako-sa-mas, kind: lesson, introduces: ['lexeme:mať-sa', 'lexeme:dobre', 'lexeme:veľmi', 'lexeme:aj']}
+- {id: sk.u01.ako-sa-mas, kind: lesson, introduces: ['lexeme:mať-sa', 'lexeme:pres', 'lexeme:dobre', 'lexeme:veľmi', 'lexeme:aj']}
 - {id: sk.u01.som, kind: lesson, introduces: ['lexeme:byť', 'lexeme:kto', 'lexeme:ten', 'lexeme:tereza', 'lexeme:on', 'lexeme:ona', 'lexeme:3sg']}
 - {id: sk.u01.vy, kind: lesson, introduces: ['lexeme:vy.formal', 'lexeme:pani', 'lexeme:tóthová', 'lexeme:pán', 'lexeme:baláž', 'lexeme:simona', 'lexeme:rudo']}
 - {id: sk.u01.story, kind: story}
@@ -423,6 +423,34 @@ sentences:
         Toto je Simona a toto je Rudo
   translations:
     en: (That's|That is|This is) Simona and (that's|that is|this is) Rudo.
+- id: s.u01.38
+  node: sk.u01.volam-sa
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ahoj, Dominik a Lucka!
+      tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true},
+            {lexeme: nom.sg}]}]
+      reverse: Ahoj, Dominik a Lucka
+  translations:
+    en: (Hi|Hello|Hey), Dominik and Lucka!
+  provenance:
+    author: llm:claude@sk-one-ending-gates-v1
+    status: draft
+- id: s.u01.39
+  node: sk.u01.volam-sa
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dovidenia, Lucka a Dominik!
+      tokens: [{surface: Dovidenia, lexeme: dovidenia}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik,
+              base: true}, {lexeme: nom.sg}]}]
+      reverse: Dovidenia, Lucka a Dominik
+  translations:
+    en: (Goodbye|Bye|See you), Lucka and Dominik!
+  provenance:
+    author: llm:claude@sk-one-ending-gates-v1
+    status: draft
 stories:
 - id: sk.story.u01
   node: sk.u01.story
