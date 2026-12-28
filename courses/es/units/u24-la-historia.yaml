@@ -402,7 +402,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela todavía extraña a Marisol todos los días.
-      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: todavía, lexeme: todavía}, {surface: extraña, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Marisol, lexeme: marisol, n: 5}, {surface: todos, lexemes: [{lexeme: todo, base: true, n: 6, head: 8, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: día, base: true, n: 8}, {lexeme: pl}]}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: todavía, lexeme: todavía}, {surface: extraña, lexemes: [{lexeme: extrañar, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Marisol, lexeme: marisol, n: 5, head: 3, rel: obj}, {surface: todos, lexemes: [{lexeme: todo, base: true, n: 6, head: 8, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: día, base: true, n: 8, head: 3, rel: obl}, {lexeme: pl}]}]
       reverse: (Abuela|La abuela|Mi abuela) todavía (extraña|echa de menos) a Marisol todos los días
   translations:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) still misses Marisol every day.

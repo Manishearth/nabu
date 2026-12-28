@@ -591,7 +591,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellas son hermanas y son cubanas.
-      tokens: [{surface: Ellas, lexeme: ellas}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: cubanas, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {lexeme: pl}]}]
+      tokens: [{surface: Ellas, lexeme: ellas, n: 1, head: 2, rel: nsubj}, {surface: son, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: cubanas, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {lexeme: pl}]}]
       reverse: |-
         [Ellas] son hermanas y [son] cubanas
   translations:
@@ -638,7 +638,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotras somos hermanas y somos cubanas.
-      tokens: [{surface: Nosotras, lexeme: nosotras}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true},
+      tokens: [{surface: Nosotras, lexeme: nosotras, n: 1, head: 2, rel: nsubj}, {surface: somos, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true},
             {lexeme: fem}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: cubanas, lexemes: [{lexeme: cubano, base: true},
             {lexeme: fem}, {lexeme: pl}]}]
       reverse: '[Nosotras] somos hermanas y [somos] cubanas'

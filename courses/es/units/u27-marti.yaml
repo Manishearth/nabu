@@ -233,7 +233,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ese poema me llegó al alma, abuela.
-      tokens: [{surface: Ese, lexemes: [{lexeme: ese, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: poema, lexemes: [{lexeme: poema, base: true, n: 2}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: al, lexeme: al, n: 5, head: 6, rel: case}, {surface: alma, lexemes: [{lexeme: alma, base: true, n: 6}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Ese, lexemes: [{lexeme: ese, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: poema, lexemes: [{lexeme: poema, base: true, n: 2, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: llegó, lexemes: [{lexeme: llegar, base: true, n: 4}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: al, lexeme: al, n: 5, head: 6, rel: case}, {surface: alma, lexemes: [{lexeme: alma, base: true, n: 6}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 7, head: 4, rel: vocative}, {lexeme: sg}]}]
       reverse: (Ese|Este) poema me llegó al alma [abuela]
   translations:
     en: |-
@@ -372,7 +372,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'Yasiel es un muchacho franco: siempre dice la verdad.'
-      tokens: [{surface: Yasiel, lexeme: yasiel}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: muchacho, lexemes: [{lexeme: muchacho, base: true, n: 4}, {lexeme: masc}, {lexeme: sg}]}, {surface: franco, lexemes: [{lexeme: franco, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: siempre, lexeme: siempre}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: verdad, lexemes: [{lexeme: verdad, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: Yasiel, lexeme: yasiel, n: 1, head: 2, rel: nsubj}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: muchacho, lexemes: [{lexeme: muchacho, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}, {surface: franco, lexemes: [{lexeme: franco, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: siempre, lexeme: siempre}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: verdad, lexemes: [{lexeme: verdad, base: true, n: 9}, {lexeme: sg}]}]
       reverse: Yasiel es un (muchacho|joven) franco [y] siempre dice la verdad
   translations:
     en: |-

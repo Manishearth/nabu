@@ -1255,11 +1255,11 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠰᡝᡶᡠ ᡨᠠᡴᠠᠰᡠ᠉
-      tokens: [{surface: ᠰᡝᡶᡠ, lexeme: sefu, readings: {mollendorff: sefu}}, {surface: ᡨᠠᡴᠠᠰᡠ, lexemes: [{lexeme: takambi, surface: ᡨᠠᡴᠠ, base: true}, {lexeme: imp, surface: ᠰᡠ}], readings: {mollendorff: takasu}}]
+      tokens: [{surface: ᠰᡝᡶᡠ, lexeme: sefu, n: 1, head: 2, rel: obj, readings: {mollendorff: sefu}}, {surface: ᡨᠠᡴᠠᠰᡠ, lexemes: [{lexeme: takambi, surface: ᡨᠠᡴᠠ, base: true, n: 2}, {lexeme: imp, surface: ᠰᡠ}], readings: {mollendorff: takasu}}]
       reverse: ᠰᡝᡶᡠ ᡨᠠᡴᠠᠰᡠ
     mnc-Latn/mollendorff:
       text: Sefu takasu!
-      tokens: [{surface: Sefu, lexeme: sefu}, {surface: takasu, lexemes: [{lexeme: takambi, surface: taka, base: true}, {lexeme: imp, surface: su}]}]
+      tokens: [{surface: Sefu, lexeme: sefu, n: 1, head: 2, rel: obj}, {surface: takasu, lexemes: [{lexeme: takambi, surface: taka, base: true, n: 2}, {lexeme: imp, surface: su}]}]
       reverse: Sefu takasu
   translations:
     en: Know the teacher!

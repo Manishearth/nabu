@@ -124,7 +124,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Compré este pulóver por diez dólares para Yunior.
-      tokens: [{surface: Compré, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: este, lexemes: [{lexeme: este, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 3}, {lexeme: sg}]}, {surface: por, lexeme: por, n: 4, head: 5, rel: case}, {surface: diez, lexeme: diez, n: 5}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}, {surface: para, lexeme: para, n: 7, head: 8, rel: case}, {surface: Yunior, lexeme: yunior, n: 8}]
+      tokens: [{surface: Compré, lexemes: [{lexeme: comprar, base: true, n: 1}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: este, lexemes: [{lexeme: este, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 3, head: 1, rel: obj}, {lexeme: sg}]}, {surface: por, lexeme: por, n: 4, head: 5, rel: case}, {surface: diez, lexeme: diez, n: 5}, {surface: dólares, lexemes: [{lexeme: dólar, base: true, n: 6, head: 1, rel: obl}, {lexeme: pl}]}, {surface: para, lexeme: para, n: 7, head: 8, rel: case}, {surface: Yunior, lexeme: yunior, n: 8}]
       reverse: |-
         [Yo] compré este (pulóver|pullover) por diez dólares para Yunior
         [Yo] compré este (pulóver|pullover) para Yunior por diez dólares
@@ -230,7 +230,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Al que madruga, Dios lo ayuda.
-      tokens: [{surface: Al, lexeme: al}, {surface: que, lexeme: que}, {surface: madruga, lexemes: [{lexeme: madrugar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dios, lexeme: dios}, {surface: lo, lexeme: lo}, {surface: ayuda, lexemes: [{lexeme: ayudar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      tokens: [{surface: Al, lexeme: al}, {surface: que, lexeme: que}, {surface: madruga, lexemes: [{lexeme: madrugar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dios, lexeme: dios, n: 4, head: 6, rel: nsubj}, {surface: lo, lexeme: lo}, {surface: ayuda, lexemes: [{lexeme: ayudar, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: Al que madruga Dios (lo|le) ayuda
   translations:
     en: |-

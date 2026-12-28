@@ -373,7 +373,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tengo una data con cinco dobles.
-      tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: data, lexemes: [{lexeme: data, base: true, n: 3}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: cinco, lexeme: cinco, n: 5}, {surface: dobles, lexemes: [{lexeme: doble, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true, n: 1}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: data, lexemes: [{lexeme: data, base: true, n: 3, head: 1, rel: obj}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: cinco, lexeme: cinco, n: 5}, {surface: dobles, lexemes: [{lexeme: doble, base: true, n: 6, head: 3, rel: nmod}, {lexeme: pl}]}]
       reverse: '[Yo] tengo una data con cinco dobles'
   translations:
     en: (I have|I've got) a hand with five doubles.
@@ -715,7 +715,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Daniel, mi pareja todavía no ha venido.
-          tokens: [{surface: Daniel, lexeme: daniel}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pareja, lexemes: [{lexeme: pareja, base: true, n: 3}, {lexeme: sg}]}, {surface: todavía, lexeme: todavía}, {surface: 'no', lexeme: 'no'}, {surface: ha, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: venido, lexemes: [{lexeme: venir, base: true}, {lexeme: part}]}]
+          tokens: [{surface: Daniel, lexeme: daniel, n: 1, head: 7, rel: vocative}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pareja, lexemes: [{lexeme: pareja, base: true, n: 3, head: 7, rel: nsubj}, {lexeme: sg}]}, {surface: todavía, lexeme: todavía}, {surface: 'no', lexeme: 'no'}, {surface: ha, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: venido, lexemes: [{lexeme: venir, base: true, n: 7}, {lexeme: part}]}]
       translations:
         en: Daniel, my partner still hasn't come.
   - line:
@@ -793,7 +793,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yasiel ya ha pasado dos veces. ¡Vamos bien, pareja!
-          tokens: [{surface: Yasiel, lexeme: yasiel}, {surface: ya, lexeme: ya}, {surface: ha, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pasado, lexemes: [{lexeme: pasar, base: true}, {lexeme: part}]}, {surface: dos, lexeme: dos}, {surface: veces, lexemes: [{lexeme: vez, base: true}, {lexeme: pl}]}, {surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: bien, lexeme: bien}, {surface: pareja, lexemes: [{lexeme: pareja, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: Yasiel, lexeme: yasiel, n: 1, head: 4, rel: nsubj}, {surface: ya, lexeme: ya}, {surface: ha, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pasado, lexemes: [{lexeme: pasar, base: true, n: 4}, {lexeme: part}]}, {surface: dos, lexeme: dos}, {surface: veces, lexemes: [{lexeme: vez, base: true}, {lexeme: pl}]}, {surface: Vamos, lexemes: [{lexeme: ir, base: true, n: 7}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: bien, lexeme: bien}, {surface: pareja, lexemes: [{lexeme: pareja, base: true, n: 9, head: 7, rel: vocative}, {lexeme: sg}]}]
       translations:
         en: Yasiel has already passed twice. We're doing well, partner!
   - choose:
@@ -809,7 +809,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuelo, esta ficha va aquí... ¡y aquí también!
-          tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ficha, lexemes: [{lexeme: ficha, base: true, n: 3}, {lexeme: sg}]}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}, {surface: y, lexeme: y}, {surface: aquí, lexeme: aquí}, {surface: también, lexeme: también}]
+          tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true, n: 1, head: 4, rel: vocative}, {lexeme: sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ficha, lexemes: [{lexeme: ficha, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: va, lexemes: [{lexeme: ir, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}, {surface: y, lexeme: y}, {surface: aquí, lexeme: aquí}, {surface: también, lexeme: también}]
       translations:
         en: Grandpa, this tile goes here... and here too!
   - line:
