@@ -40,7 +40,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hablo español.
-      tokens: [{surface: Hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres.1sg}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
       reverse: Hablo español
   translations:
     en: I speak Spanish.
@@ -132,7 +132,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Como arroz.
-      tokens: [{surface: Como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres.1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: Como arroz
   translations:
     en: |-
@@ -166,7 +166,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo vivo aquí.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}, {surface: aquí, lexeme: aquí}]
       reverse: '[Yo] vivo aquí'
   translations:
     en: I live here.
@@ -178,7 +178,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo vivo en Miami.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en}, {surface: Miami, lexeme: miami}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}, {surface: en, lexeme: en}, {surface: Miami, lexeme: miami}]
       reverse: '[Yo] vivo en Miami'
   translations:
     en: I live in Miami.
@@ -237,7 +237,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo también hablo español.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: español, lexemes: [{lexeme: español,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres.1sg}]}, {surface: español, lexemes: [{lexeme: español,
               base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo también hablo español
@@ -298,7 +298,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no tengo café ni agua.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: café, lexemes: [{lexeme: café,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: café, lexemes: [{lexeme: café,
               base: true}, {lexeme: sg}]}, {surface: ni, lexeme: ni}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] no tengo café ni agua'
   translations:
@@ -332,7 +332,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo trabajo aquí.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: aquí, lexeme: aquí}]
       reverse: '[Yo] trabajo aquí'
   translations:
     en: I work here.
@@ -412,7 +412,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros trabajamos aquí.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: trabajamos, lexemes: [{lexeme: trabajar, surface: trabaj, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: trabajamos, lexemes: [{lexeme: trabajar, surface: trabaj, base: true}, {lexeme: pres, surface: a}, {lexeme: 1pl, surface: mos}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
         (Nosotros|Nosotras) trabajamos aquí
         trabajamos aquí
@@ -457,7 +457,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros trabajamos en Miami.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: trabajamos, lexemes: [{lexeme: trabajar, surface: trabaj, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: en, lexeme: en},
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: trabajamos, lexemes: [{lexeme: trabajar, surface: trabaj, base: true}, {lexeme: pres, surface: a}, {lexeme: 1pl, surface: mos}]}, {surface: en, lexeme: en},
         {surface: Miami, lexeme: miami}]
       reverse: |-
         (Nosotros|Nosotras) trabajamos en Miami
@@ -527,7 +527,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Ustedes comen aquí?
-      tokens: [{surface: Ustedes, lexeme: ustedes}, {surface: comen, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: en}]}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: Ustedes, lexeme: ustedes}, {surface: comen, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pres, surface: e}, {lexeme: 3pl, surface: 'n'}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
         Ustedes comen aquí
         comen aquí

@@ -114,7 +114,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tengo una hermana.
-      tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true, n: 3}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true, n: 3}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: '[Yo] tengo una hermana'
   translations:
     en: |-
@@ -850,7 +850,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, señora. Soy cubano.
-          tokens: [{surface: Sí, lexeme: sí}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: Yes, ma'am. I'm Cuban.
   - line:
@@ -858,7 +858,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Yo también soy cubano!
-          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: I'm Cuban too!
   - line:
@@ -920,7 +920,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Yunior? ¡Yo también tengo un primo Yunior!
-          tokens: [{surface: Yunior, lexeme: yunior}, {surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 6}, {lexeme: masc}, {lexeme: sg}]}, {surface: Yunior, lexeme: yunior}]
+          tokens: [{surface: Yunior, lexeme: yunior}, {surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 6}, {lexeme: masc}, {lexeme: sg}]}, {surface: Yunior, lexeme: yunior}]
       translations:
         en: Yunior? I have a cousin called Yunior too!
   - choose:

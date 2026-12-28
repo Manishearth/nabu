@@ -42,7 +42,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Quiero café.
-      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: Quiero café
   translations:
     en: |-
@@ -76,7 +76,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Quiero comer.
-      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: comer, lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: comer, lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}]
       reverse: Quiero comer
   translations:
     en: |-
@@ -128,7 +128,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo puedo hablar inglés.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hablar, lexemes: [{lexeme: hablar, base: true}, {lexeme: inf}]},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres.1sg}]}, {surface: hablar, lexemes: [{lexeme: hablar, base: true}, {lexeme: inf}]},
         {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] puedo hablar inglés'
   translations:
@@ -176,7 +176,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo sé hablar español.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hablar, lexemes: [{lexeme: hablar, base: true}, {lexeme: inf}]},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres.1sg}]}, {surface: hablar, lexemes: [{lexeme: hablar, base: true}, {lexeme: inf}]},
         {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] sé hablar español'
   translations:
@@ -213,7 +213,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no sé.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres.1sg}]}]
       reverse: '[Yo] no sé'
   translations:
     en: |-
@@ -227,7 +227,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo que trabajar.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: tener-que}, {surface: trabajar, lexemes: [{
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres.1sg}]}, {surface: que, lexeme: tener-que}, {surface: trabajar, lexemes: [{
               lexeme: trabajar, base: true}, {lexeme: inf}]}]
       reverse: '[Yo] tengo que trabajar'
   translations:
@@ -296,7 +296,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo voy a comer.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: comer, lexemes: [{lexeme: comer, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: comer, lexemes: [{lexeme: comer, base: true},
             {lexeme: inf}]}]
       reverse: '[Yo] voy a comer'
   translations:
@@ -330,7 +330,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo estoy bien.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien, lexeme: bien}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres.1sg}]}, {surface: bien, lexeme: bien}]
       reverse: '[Yo] estoy bien'
   translations:
     en: |-
@@ -346,7 +346,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo estoy muy bien.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres.1sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}]
       reverse: '[Yo] estoy muy bien'
   translations:
     en: |-
@@ -361,7 +361,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo hablo inglés muy mal.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres.1sg}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]},
         {surface: muy, lexeme: muy}, {surface: mal, lexeme: mal}]
       reverse: |-
         [Yo] hablo inglés muy mal
@@ -378,7 +378,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo trabajo mucho.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: '[Yo] trabajo mucho'
   translations:
     en: |-
@@ -392,7 +392,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo como poco.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: poco, lexeme: poco}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres.1sg}]}, {surface: poco, lexeme: poco}]
       reverse: '[Yo] como poco'
   translations:
     en: |-
@@ -488,7 +488,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo debo estudiar.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: debo, lexemes: [{lexeme: deber, surface: deb, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: estudiar, lexemes: [{lexeme: estudiar,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: debo, lexemes: [{lexeme: deber, surface: deb, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: estudiar, lexemes: [{lexeme: estudiar,
               base: true}, {lexeme: inf}]}]
       reverse: |-
         Yo debo estudiar
@@ -522,7 +522,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo estoy mal.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mal, lexeme: mal}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres.1sg}]}, {surface: mal, lexeme: mal}]
       reverse: |-
         Yo estoy mal
         estoy mal
@@ -537,7 +537,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo estudio mucho.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres.1sg}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
         Yo estudio mucho
         estudio mucho
@@ -600,7 +600,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros queremos comer.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: queremos, lexemes: [{lexeme: querer, surface: quer, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: emos}]}, {surface: comer, lexemes: [
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: queremos, lexemes: [{lexeme: querer, surface: quer, base: true}, {lexeme: pres, surface: e}, {lexeme: 1pl, surface: mos}]}, {surface: comer, lexemes: [
             {lexeme: comer, base: true}, {lexeme: inf}]}]
       reverse: |-
         (Nosotros|Nosotras) queremos comer
@@ -632,7 +632,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros sabemos hablar español.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: sabemos, lexemes: [{lexeme: saber, surface: sab, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: emos}]}, {surface: hablar, lexemes: [
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: sabemos, lexemes: [{lexeme: saber, surface: sab, base: true}, {lexeme: pres, surface: e}, {lexeme: 1pl, surface: mos}]}, {surface: hablar, lexemes: [
             {lexeme: hablar, base: true}, {lexeme: inf}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Nosotros|Nosotras) sabemos hablar español

@@ -49,15 +49,17 @@ describe("a tapped word's dialog (ADR 0157)", () => {
     expect(table).toMatch(/<span lang="apc-Arab-LB" dir="rtl"/u);
   });
 
-  it("glosses a word made of several lexemes piece by piece, a zero with the piece that says it (ADR 0164: tengo)", () => {
+  it("glosses a word made of several lexemes piece by piece, a zero with the piece that says it (ADR 0164: es)", () => {
     const es = loadCourse("es");
-    const tap = tapOf(es, "lexeme:tener");
-    const html = render(<Content course={es} tap={tap} />);
+    // Daniel es de Miami.
+    const sentence = allSentences(es).find((s) => s.id === "s.u01.26")?.forms[es.orthography]?.text;
+    if (sentence === undefined) throw new Error("no s.u01.26");
+    const html = render(<Content course={es} tap={{ text: sentence, token: sentence.tokens.findIndex((t) => t.surface === "es") }} />);
     const section = html.slice(html.indexOf("data-gloss-parts"));
     const line = section.slice(0, section.indexOf("</ol>"));
     const cells = [...line.matchAll(/data-line-cell="([^"]+)"/gu)].map((m) => m[1]);
-    expect(cells[0]).toBe("lexeme:tener");
-    // The present writes nothing in tengo: no ∅ of its own, its label with the ending's (PRS.1SG), each named.
+    expect(cells[0]?.split(" ")[0]).toBe("lexeme:ser");
+    // The present writes nothing in es: no ∅ of its own, its label with the piece that says it (PRS), each named.
     const present = cells.find((c) => c?.split(" ").includes("lexeme:pres"));
     expect(present).toBeDefined();
     const at = line.slice(line.indexOf(`data-line-cell="${present ?? ""}"`));

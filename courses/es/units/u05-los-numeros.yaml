@@ -28,7 +28,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Quiero tres tostones.
-      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tres, lexeme: tres}, {surface: tostones, lexemes: [{lexeme: tostón, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: tres, lexeme: tres}, {surface: tostones, lexemes: [{lexeme: tostón, base: true}, {lexeme: pl}]}]
       reverse: '[Yo] quiero tres tostones'
   translations:
     en: |-
@@ -249,7 +249,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tengo veinticuatro años.
-      tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: veinticuatro, lexeme: veinticuatro}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: veinticuatro, lexeme: veinticuatro}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
       reverse: '[Yo] tengo veinticuatro [años]'
   translations:
     en: (I'm|I am) twenty-four [years old].
@@ -340,7 +340,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tengo treinta dólares.
-      tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: treinta, lexeme: treinta}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: treinta, lexeme: treinta}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
       reverse: '[Yo] tengo treinta dólares'
   translations:
     en: |-
@@ -420,7 +420,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo soy el último.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: último, lexemes: [{lexeme: último, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres.1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: último, lexemes: [{lexeme: último, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Yo] soy el último'
   translations:
     en: |-
@@ -433,7 +433,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo soy la última.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: última, lexemes: [{lexeme: último, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres.1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: última, lexemes: [{lexeme: último, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: '[Yo] soy la última'
   translations:
     en: |-
@@ -445,7 +445,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo dos dólares.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dos, lexeme: dos}, {surface: dólares, lexemes: [{lexeme: dólar,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: dos, lexeme: dos}, {surface: dólares, lexemes: [{lexeme: dólar,
               base: true}, {lexeme: pl}]}]
       reverse: |-
         Yo tengo dos dólares
@@ -461,7 +461,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo cinco primos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cinco, lexeme: cinco}, {surface: primos, lexemes: [{lexeme: primo,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: cinco, lexeme: cinco}, {surface: primos, lexemes: [{lexeme: primo,
               base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         Yo tengo cinco primos
@@ -491,7 +491,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo cuatro hermanos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cuatro, lexeme: cuatro}, {surface: hermanos, lexemes: [{lexeme: hermano,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: cuatro, lexeme: cuatro}, {surface: hermanos, lexemes: [{lexeme: hermano,
               base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         Yo tengo cuatro hermanos
@@ -538,7 +538,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo diez primos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: diez, lexeme: diez}, {surface: primos, lexemes: [{lexeme: primo,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: diez, lexeme: diez}, {surface: primos, lexemes: [{lexeme: primo,
               base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         Yo tengo diez primos
@@ -554,7 +554,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo dos hijos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dos, lexeme: dos}, {surface: hijos, lexemes: [{lexeme: hijo,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: dos, lexeme: dos}, {surface: hijos, lexemes: [{lexeme: hijo,
               base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         Yo tengo dos hijos
@@ -570,7 +570,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo nueve primos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nueve, lexeme: nueve}, {surface: primos, lexemes: [{lexeme: primo,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: nueve, lexeme: nueve}, {surface: primos, lexemes: [{lexeme: primo,
               base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         Yo tengo nueve primos
@@ -586,7 +586,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo ocho primos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ocho, lexeme: ocho}, {surface: primos, lexemes: [{lexeme: primo,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: ocho, lexeme: ocho}, {surface: primos, lexemes: [{lexeme: primo,
               base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         Yo tengo ocho primos
@@ -616,7 +616,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo seis primos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: seis, lexeme: seis}, {surface: primos, lexemes: [{lexeme: primo,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: seis, lexeme: seis}, {surface: primos, lexemes: [{lexeme: primo,
               base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         Yo tengo seis primos
@@ -646,7 +646,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo siete primos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: siete, lexeme: siete}, {surface: primos, lexemes: [{lexeme: primo,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: siete, lexeme: siete}, {surface: primos, lexemes: [{lexeme: primo,
               base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         Yo tengo siete primos
@@ -692,7 +692,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo tres hermanos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tres, lexeme: tres}, {surface: hermanos, lexemes: [{lexeme: hermano,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: tres, lexeme: tres}, {surface: hermanos, lexemes: [{lexeme: hermano,
               base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         Yo tengo tres hermanos
@@ -708,7 +708,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo uno.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: uno, lexemes: [{lexeme: uno, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: uno, lexemes: [{lexeme: uno, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Yo tengo uno
         tengo uno
@@ -813,7 +813,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo soy la última, mi vida.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: última, lexemes: [{lexeme: último, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 6}, {lexeme: sg}]}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: última, lexemes: [{lexeme: último, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 6}, {lexeme: sg}]}]
       translations:
         en: I'm last, darling.
   - line:
@@ -921,7 +921,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Tengo diecinueve años.
-          tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: diecinueve, lexeme: diecinueve}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+          tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: diecinueve, lexeme: diecinueve}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
       translations:
         en: I'm nineteen.
   - line:
@@ -929,7 +929,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Diecinueve! Y yo tengo setenta y nueve.
-          tokens: [{surface: Diecinueve, lexeme: diecinueve}, {surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: setenta, lexeme: setenta}, {surface: y, lexeme: y}, {surface: nueve, lexeme: nueve}]
+          tokens: [{surface: Diecinueve, lexeme: diecinueve}, {surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: setenta, lexeme: setenta}, {surface: y, lexeme: y}, {surface: nueve, lexeme: nueve}]
       translations:
         en: Nineteen! And I'm seventy-nine.
   - choose:

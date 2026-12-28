@@ -218,29 +218,34 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 | ADV | temprano | temprano | early | cf10 | es.cf10.will |
 | ADV | así | así | like this; like that; so | cf12 | es.cf12.but-so |
 | bound | 1pl | (unwritten) | we (nosotros): the verb's ending | cf01 | es.cf01.we-they |
-| bound | 1sg | (unwritten) | I (yo): the verb's ending | cf01 | es.cf01.i-you |
 | bound | 2sg | (unwritten) | you (tú): the verb's ending | cf01 | es.cf01.i-you |
 | bound | 3pl | (unwritten) | they, you all (ellos, ustedes): the verb's ending | cf01 | es.cf01.we-they |
-| bound | 3sg | (unwritten) | he, she, it, you (usted): the verb's ending | cf01 | es.cf01.he-she |
+| bound | 3sg | (unwritten) | he, she, it, you (usted): no ending | cf01 | es.cf01.he-she |
 | bound | fem | (unwritten) | feminine: -a (buena, la, una, cubana) | cf01 | es.cf01.i-you |
 | bound | masc | (unwritten) | masculine: no ending of its own (bueno, el, un, cubano) | cf01 | es.cf01.i-you |
 | bound | pl | (unwritten) | plural: -s, -es (casas, mujeres, cubanos) | cf01 | es.cf01.we-they |
-| bound | pres | (unwritten) | the present: no ending of its own (hablo, hablas) | cf01 | es.cf01.i-you |
+| bound | pres | (unwritten) | the present: hablas, comes, vives | cf01 | es.cf01.i-you |
+| bound | pres.1sg | (unwritten) | I (yo), in the present: -o | cf01 | es.cf01.i-you |
 | bound | sg | (unwritten) | singular: one (casa, buena) | cf01 | es.cf01.i-you |
 | bound | neut | (unwritten) | neuter: esto, eso (no noun: this, that) | cf02 | es.cf02.this-that |
 | bound | prep | (unwritten) | after a preposition: mí, ti (para mí, a ti) | cf03 | es.cf03.with-for |
 | bound | inf | (unwritten) | the infinitive: to … (hablar), as the verb is cited | cf05 | es.cf05.want |
 | bound | com | (unwritten) | with (con): conmigo, contigo | cf06 | es.cf06.go-to |
-| bound | pret | (unwritten) | the past (preterite): hablé, comí | cf09 | es.cf09.yesterday |
-| bound | cond | (unwritten) | the conditional: would (hablaría, podría) | cf10 | es.cf10.would |
-| bound | fut | (unwritten) | the future: will (hablaré, comerá) | cf10 | es.cf10.will |
-| bound | impf | (unwritten) | the imperfect: was …ing, used to (hablaba, comía) | cf10 | es.cf10.used-to |
-| bound | sg.verb | (unwritten) | one person, I or he, she or you (usted): the verb's ending | cf10 | es.cf10.used-to |
+| bound | pret.1pl | (unwritten) | we (nosotros), in the past (preterite): -amos, -imos | cf09 | es.cf09.yesterday |
+| bound | pret.1sg | (unwritten) | I (yo), in the past (preterite): -é, -í | cf09 | es.cf09.yesterday |
+| bound | pret.2sg | (unwritten) | you (tú), in the past (preterite): -aste, -iste | cf09 | es.cf09.yesterday |
+| bound | pret.3pl | (unwritten) | they, you all (ellos, ustedes), in the past (preterite): -aron, -ieron | cf09 | es.cf09.yesterday |
+| bound | pret.3sg | (unwritten) | he, she, it, you (usted), in the past (preterite): -ó, -ió | cf09 | es.cf09.yesterday |
+| bound | cond | (unwritten) | would: hablaría, comería | cf10 | es.cf10.would |
+| bound | fut | (unwritten) | the future: hablará, será | cf10 | es.cf10.will |
+| bound | fut.1pl | (unwritten) | we (nosotros), in the future: -emos | cf10 | es.cf10.will |
+| bound | fut.1sg | (unwritten) | I (yo), in the future: -é | cf10 | es.cf10.will |
+| bound | impf | (unwritten) | the imperfect: hablaba, comía | cf10 | es.cf10.used-to |
+| bound | sg.verb | (unwritten) | I, he, she, it, you (usted): no ending | cf10 | es.cf10.used-to |
 | bound | ger | (unwritten) | the gerund: -ando, -iendo (estoy trabajando) | cf11 | es.cf11.doing |
-| bound | imp | (unwritten) | a command (¡habla!, ¡hable!) | cf11 | es.cf11.commands |
-| bound | neg | (unwritten) | a command not to (¡no hables!): the subjunctive's ending | cf11 | es.cf11.commands |
+| bound | imp.2sg | (unwritten) | a command for one person (tú): ¡habla!, ¡come! | cf11 | es.cf11.commands |
 | bound | part | (unwritten) | the past participle: -ado, -ido (hablado, comido) | cf11 | es.cf11.doing |
-| bound | subj | (unwritten) | the present subjunctive (que hable, que coma) | cf11 | es.cf11.wish |
-| bound | subj.impf | (unwritten) | the imperfect subjunctive (si hablara, si tuviera) | cf11 | es.cf11.if |
+| bound | subj | (unwritten) | the present subjunctive: que hable, que coma | cf11 | es.cf11.commands |
+| bound | subj.impf | (unwritten) | the imperfect subjunctive: si hablara, si comiera | cf11 | es.cf11.if |
 
-171 closed lexemes.
+176 closed lexemes.

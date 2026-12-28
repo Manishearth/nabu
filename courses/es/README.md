@@ -81,7 +81,7 @@ Further back: Daniel's great-grandfather cut cane at a *central* in Matanzas (u2
     [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}` and `{surface: días, lexemes:
     [{lexeme: buenos-días, base: true}, {lexeme: pl}]}`. Keep these few; teach the words. Where only one
     word inflects, the others name the lexeme alone: *tengo que* is `{surface: Tengo, lexemes: [{lexeme:
-    tener-que, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: tener-que}`.
+    tener-que, base: true}, {lexeme: pres.1sg}]}, {surface: que, lexeme: tener-que}`.
   - **A noun's gender** is its lexeme's ([ADR 0132](../../docs/adr/0132-a-choice-asks-one-thing.md)'s
     amendment). `language.yaml`'s `defaults` give it by the ending (-a, -ión, -dad, -tad, -tud,
     -umbre feminine; -o, -ón, -aje, -or masculine), so *casa* and *agua* store nothing. Write
@@ -99,9 +99,13 @@ Further back: Daniel's great-grandfather cut cane at a *central* in Matanzas (u2
   bound lexemes its values come from, zeros included ([ADR 0158](../../docs/adr/0158-morphology-is-merging-lexemes.md),
   [0159](../../docs/adr/0159-learning-merged-lexemes.md)). Never `feats` on a base (`token.chosen-value`, an
   error), but for a pronoun's own values (*ella*: `{Gender: Fem, Number: Sing}`; *nos*: `{Number: Plur}`).
-  - **Verbs:** *Tengo* is `{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme:
-    1sg}]}`. *Me levanto* is two tokens, *levanto* `[{lexeme: levantarse, base: true}, {lexeme: pres},
-    {lexeme: 1sg}]`. An infinitive takes `inf`, a gerund `ger`, the preterite `pret`, the imperfect `impf`.
+  - **Verbs:** *Tienes* is `{surface: Tienes, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme:
+    2sg}]}`: the tense's vowel, then the person's ending. Where the two are one sound they are one lexeme
+    ([ADR 0167](../../docs/adr/0167-no-lexeme-chosen-by-its-neighbour.md)): *tengo* takes `pres.1sg`, every
+    preterite its person's (`pret.1sg` … `pret.3pl`), *hablaré* `fut.1sg`, *hablaremos* `fut.1pl`, *¡habla!*
+    `imp.2sg`. Any other command is the subjunctive: *hable*, *no hables* take `subj` and the person. *Me
+    levanto* is two tokens, *levanto* `[{lexeme: levantarse, base: true}, {lexeme: pres.1sg}]`. An
+    infinitive takes `inf`, a gerund `ger`, a participle `part`, the imperfect `impf` and the person.
   - A clitic joined to its verb is one of the token's lexemes, each with its own `surface`: *vernos* is
     `{surface: vernos, lexemes: [{lexeme: ver, surface: ver, base: true}, {lexeme: inf}, {lexeme: nos,
     surface: nos, feats: {Number: Plur}}]}`.
@@ -130,8 +134,8 @@ Further back: Daniel's great-grandfather cut cane at a *central* in Matanzas (u2
 
   A label also has `notes`, and `was`, the old id of the form it names.
 - **Nodes:** a node's `introduces` lists the lexemes it teaches, bound ones too: `lexeme:pres` and
-  `lexeme:1sg` in `es.u01.como-estas`, `lexeme:fem` in `es.u01.soy`, `lexeme:pl` in `es.u02.tengo`,
-  `lexeme:ger` in `es.u07.estoy-trabajando`, `lexeme:pret` in `es.u09.ayer`.
+  `lexeme:pres.1sg` in `es.u01.como-estas`, `lexeme:fem` in `es.u01.soy`, `lexeme:pl` in `es.u02.tengo`,
+  `lexeme:ger` in `es.u07.estoy-trabajando`, `lexeme:pret.1sg` in `es.u09.ayer`.
 - **i+1:** a sentence brings in at most `iPlusOne` lexemes no earlier sentence
   used (default 1; `iPlusOne: 2` here). Order the sentences of a node so each adds one.
 - **Sentences:** about 30–36 a unit, short in the early units, longer from unit 11. Every
@@ -162,7 +166,7 @@ Further back: Daniel's great-grandfather cut cane at a *central* in Matanzas (u2
 --check`; a unit is done when it has no errors and no warnings. What the linter catches most:
 
 - **i+1** (`iPlusOne: 2` here): a new verb in a new tense is already two new parts (`lexeme:hablar`
-  and `lexeme:pret`, both introduced by `es.u09.ayer`).
+  and `lexeme:pret.1sg`, both introduced by `es.u09.ayer`).
 - **Duplicate answers** (`grading.duplicate`): accept sets are compared after normalization, which
   drops punctuation and case. Never vary only punctuation (`(,| )`, `[.]`), and do not list the
   displayed translation on its own line when a later line generates it too. Write one pattern whose

@@ -159,7 +159,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Porque no tengo hambre.
-      tokens: [{surface: Porque, lexeme: porque}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hambre, lexemes: [{lexeme: hambre,
+      tokens: [{surface: Porque, lexeme: porque}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: hambre, lexemes: [{lexeme: hambre,
               base: true}, {lexeme: sg}]}]
       reverse: Porque no tengo hambre
   translations:
@@ -208,7 +208,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo creo que sí.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: creo, lexemes: [{lexeme: creer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: sí, lexeme: sí}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: creo, lexemes: [{lexeme: creer, base: true}, {lexeme: pres.1sg}]}, {surface: que, lexeme: que}, {surface: sí, lexeme: sí}]
       reverse: '[Yo] creo que sí'
   translations:
     en: |-
@@ -222,7 +222,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo sé que ella vive aquí.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: ella, lexeme: ella}, {surface: vive,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres.1sg}]}, {surface: que, lexeme: que}, {surface: ella, lexeme: ella}, {surface: vive,
           lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
         [Yo] sé que ella vive aquí
@@ -240,7 +240,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si puedo, voy.
-      tokens: [{surface: Si, lexeme: si}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Si, lexeme: si}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres.1sg}]}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}]
       reverse: Si puedo voy
   translations:
     en: |-
@@ -255,8 +255,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando trabajo, no como.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: 'no', lexeme: 'no'}, {surface: como, lexemes: [
-            {lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: 'no', lexeme: 'no'}, {surface: como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres.1sg}]}]
       reverse: Cuando trabajo no como
   translations:
     en: |-
@@ -271,7 +270,7 @@ sentences:
     es-Latn/standard:
       text: Mientras ella trabaja, yo estudio.
       tokens: [{surface: Mientras, lexeme: mientras}, {surface: ella, lexeme: ella}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: yo, lexeme: yo},
-        {surface: estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+        {surface: estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres.1sg}]}]
       reverse: |-
         Mientras ella trabaja yo estudio
         Mientras ella trabaja, estudio
@@ -289,8 +288,8 @@ sentences:
   forms:
     es-Latn/standard:
       text: Aunque no tengo dinero, estoy bien.
-      tokens: [{surface: Aunque, lexeme: aunque}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dinero, lexemes: [{lexeme: dinero,
-              base: true}, {lexeme: sg}]}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien, lexeme: bien}]
+      tokens: [{surface: Aunque, lexeme: aunque}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: dinero, lexemes: [{lexeme: dinero,
+              base: true}, {lexeme: sg}]}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres.1sg}]}, {surface: bien, lexeme: bien}]
       reverse: Aunque no tengo dinero estoy bien
   translations:
     en: |-
@@ -354,7 +353,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lo que quiero es café.
-      tokens: [{surface: Lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: es, lexemes: [{lexeme: ser,
+      tokens: [{surface: Lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: es, lexemes: [{lexeme: ser,
               base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: Lo que quiero es café
   translations:
@@ -370,7 +369,7 @@ sentences:
     es-Latn/standard:
       text: La casa donde vivo
       tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: vivo,
-          lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+          lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}]
       reverse: La casa donde vivo
   translations:
     en: |-
@@ -643,8 +642,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lo que nosotros queremos es comer.
-      tokens: [{surface: Lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: nosotros, lexeme: nosotros}, {surface: queremos, lexemes: [{lexeme: querer, surface: quer, base: true}, {lexeme: pres}, {
-              lexeme: 1pl, surface: emos}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: comer, lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: nosotros, lexeme: nosotros}, {surface: queremos, lexemes: [{lexeme: querer, surface: quer, base: true}, {lexeme: pres, surface: e}, {lexeme: 1pl, surface: mos}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: comer, lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}]
       reverse: |-
         Lo que (nosotros|nosotras) queremos es comer
         Lo que queremos es comer
@@ -659,7 +657,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lo que yo quiero es arroz.
-      tokens: [{surface: Lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: es,
+      tokens: [{surface: Lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: es,
           lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
         Lo que yo quiero es arroz

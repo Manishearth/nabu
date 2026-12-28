@@ -158,7 +158,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Una noche, cuando yo estaba bailando con mi primo, llegó tu abuelo.
-      tokens: [{surface: Una, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: sg}]}, {surface: cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: estaba, lexemes: [{lexeme: estar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: bailando, lexemes: [{lexeme: bailar, base: true}, {lexeme: ger}]}, {surface: con, lexeme: con, n: 7, head: 9, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 9}, {lexeme: masc}, {lexeme: sg}]}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 11, head: 12, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 12}, {lexeme: sg}]}]
+      tokens: [{surface: Una, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: sg}]}, {surface: cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: estaba, lexemes: [{lexeme: estar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: bailando, lexemes: [{lexeme: bailar, base: true}, {lexeme: ger}]}, {surface: con, lexeme: con, n: 7, head: 9, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 9}, {lexeme: masc}, {lexeme: sg}]}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret.3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 11, head: 12, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 12}, {lexeme: sg}]}]
       reverse: Una noche (cuando|mientras) [yo] (estaba bailando|bailaba) con mi primo (llegó tu abuelo|tu abuelo llegó)
   translations:
     en: One (night|evening), (when|while) I was dancing with my cousin, your (grandfather|grandpa) (arrived|came|showed up|got there).
@@ -169,7 +169,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tu abuelo llegó en una máquina vieja.
-      tokens: [{surface: Tu, lexemes: [{lexeme: tu, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2}, {lexeme: sg}]}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: una, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 6}, {lexeme: sg}]}, {surface: vieja, lexemes: [{lexeme: viejo, base: true, n: 7, head: 6, rel: amod}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Tu, lexemes: [{lexeme: tu, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2}, {lexeme: sg}]}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret.3sg}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: una, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 6}, {lexeme: sg}]}, {surface: vieja, lexemes: [{lexeme: viejo, base: true, n: 7, head: 6, rel: amod}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: Tu abuelo llegó en (una máquina vieja|un carro viejo|un auto viejo|un coche viejo)
   translations:
     en: Your (grandfather|grandpa) (arrived|came|showed up|got there) in an old car.
@@ -201,7 +201,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando llegó, todos lo miraron.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: lo, lexeme: lo}, {surface: miraron, lexemes: [{lexeme: mirar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret.3sg}]}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: lo, lexeme: lo}, {surface: miraron, lexemes: [{lexeme: mirar, base: true}, {lexeme: pret.3pl}]}]
       reverse: |-
         Cuando [él] llegó todos lo miraron
         Todos lo miraron cuando [él] llegó
@@ -225,7 +225,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Esa noche, la máquina se rompió en el guateque.
-      tokens: [{surface: Esa, lexemes: [{lexeme: ese, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 4}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: rompió, lexemes: [{lexeme: romperse, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guateque, lexemes: [{lexeme: guateque, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: Esa, lexemes: [{lexeme: ese, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 4}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: rompió, lexemes: [{lexeme: romperse, base: true}, {lexeme: pret.3sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guateque, lexemes: [{lexeme: guateque, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         Esa noche (la máquina|el carro|el auto|el coche) se (rompió|descompuso) en el guateque
         (La máquina|El carro|El auto|El coche) se (rompió|descompuso) en el guateque esa noche
@@ -238,7 +238,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Pepe la arregló mientras todos miraban.
-      tokens: [{surface: Pepe, lexeme: pepe}, {surface: la, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: arregló, lexemes: [{lexeme: arreglar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: mientras, lexeme: mientras}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: miraban, lexemes: [{lexeme: mirar, base: true}, {lexeme: impf}, {lexeme: 3pl}]}]
+      tokens: [{surface: Pepe, lexeme: pepe}, {surface: la, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: arregló, lexemes: [{lexeme: arreglar, base: true}, {lexeme: pret.3sg}]}, {surface: mientras, lexeme: mientras}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: miraban, lexemes: [{lexeme: mirar, base: true}, {lexeme: impf}, {lexeme: 3pl}]}]
       reverse: |-
         Pepe (la|lo) arregló mientras todos miraban
         Mientras todos miraban Pepe (la|lo) arregló
@@ -253,7 +253,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Esa noche conocí a tu abuelo.
-      tokens: [{surface: Esa, lexemes: [{lexeme: ese, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: sg}]}, {surface: conocí, lexemes: [{lexeme: conocer, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 4, head: 6, rel: case}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 6}, {lexeme: sg}]}]
+      tokens: [{surface: Esa, lexemes: [{lexeme: ese, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: sg}]}, {surface: conocí, lexemes: [{lexeme: conocer, base: true}, {lexeme: pret.1sg}]}, {surface: a, lexeme: a, n: 4, head: 6, rel: case}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 6}, {lexeme: sg}]}]
       reverse: |-
         Esa noche [yo] conocí a tu abuelo
         [Yo] conocí a tu abuelo esa noche
@@ -268,7 +268,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo, ¿dónde tú conociste a Abuela?
-      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: conociste, lexemes: [{lexeme: conocer, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 6}, {lexeme: sg}]}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: conociste, lexemes: [{lexeme: conocer, base: true}, {lexeme: pret.2sg}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 6}, {lexeme: sg}]}]
       reverse: |-
         [Abuelo] (dónde tú conociste|dónde conociste [tú]) a (Abuela|la abuela|mi abuela)
         Abuelo, ¿tú dónde conociste a Abuela?
@@ -279,7 +279,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La conocí en un guateque en Matanzas.
-      tokens: [{surface: La, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: conocí, lexemes: [{lexeme: conocer, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: un, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guateque, lexemes: [{lexeme: guateque, base: true, n: 5}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 7}]
+      tokens: [{surface: La, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: conocí, lexemes: [{lexeme: conocer, base: true}, {lexeme: pret.1sg}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: un, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guateque, lexemes: [{lexeme: guateque, base: true, n: 5}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 7}]
       reverse: '[Yo] la conocí en un guateque en Matanzas'
   translations:
     en: I met her at a (guateque|country party|party) in Matanzas.
@@ -290,7 +290,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Después, tu abuelo me sacó a bailar.
-      tokens: [{surface: Después, lexeme: después}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 3}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: sacó, lexemes: [{lexeme: sacar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: bailar, lexemes: [{lexeme: bailar, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Después, lexeme: después}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 3}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: sacó, lexemes: [{lexeme: sacar, base: true}, {lexeme: pret.3sg}]}, {surface: a, lexeme: a}, {surface: bailar, lexemes: [{lexeme: bailar, base: true}, {lexeme: inf}]}]
       reverse: Después tu abuelo me (sacó|invitó) a bailar
   translations:
     en: (Afterwards|Afterward|Later|Then|After that), your (grandfather|grandpa) asked me (to dance|for a dance).
@@ -299,7 +299,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Fue la primera vez que bailé con él.
-      tokens: [{surface: Fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: primera, lexemes: [{lexeme: primero, base: true, n: 3, head: 4, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: vez, lexemes: [{lexeme: vez, base: true, n: 4}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: bailé, lexemes: [{lexeme: bailar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: con, lexeme: con, n: 7, head: 8, rel: case}, {surface: él, lexeme: él, n: 8}]
+      tokens: [{surface: Fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret.3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: primera, lexemes: [{lexeme: primero, base: true, n: 3, head: 4, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: vez, lexemes: [{lexeme: vez, base: true, n: 4}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: bailé, lexemes: [{lexeme: bailar, base: true}, {lexeme: pret.1sg}]}, {surface: con, lexeme: con, n: 7, head: 8, rel: case}, {surface: él, lexeme: él, n: 8}]
       reverse: Fue la primera vez que [yo] bailé con él
   translations:
     en: It was the first time [that] (I danced|I'd danced|I had danced) with him.
@@ -317,7 +317,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me dijo que yo bailaba muy bien.
-      tokens: [{surface: Me, lexeme: me}, {surface: dijo, lexemes: [{lexeme: decir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}]
+      tokens: [{surface: Me, lexeme: me}, {surface: dijo, lexemes: [{lexeme: decir, base: true}, {lexeme: pret.3sg}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}]
       reverse: '[Él] me dijo que [yo] bailaba muy bien'
   translations:
     en: |-
@@ -330,7 +330,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Y qué tú dijiste, abuela?
-      tokens: [{surface: Y, lexeme: y}, {surface: qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: dijiste, lexemes: [{lexeme: decir, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Y, lexeme: y}, {surface: qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: dijiste, lexemes: [{lexeme: decir, base: true}, {lexeme: pret.2sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: '[Y] (qué tú dijiste|qué dijiste [tú]|tú qué dijiste) [abuela]'
   translations:
     en: And what did you say, (Grandma|Grandmother|Abuela)?
@@ -339,7 +339,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Dije que sí, y bailamos toda la noche.
-      tokens: [{surface: Dije, lexemes: [{lexeme: decir, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: sí, lexeme: sí}, {surface: y, lexeme: y}, {surface: bailamos, lexemes: [{lexeme: bailar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: toda, lexemes: [{lexeme: todo, base: true, n: 6, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: Dije, lexemes: [{lexeme: decir, base: true}, {lexeme: pret.1sg}]}, {surface: que, lexeme: que}, {surface: sí, lexeme: sí}, {surface: y, lexeme: y}, {surface: bailamos, lexemes: [{lexeme: bailar, base: true}, {lexeme: pret.1pl}]}, {surface: toda, lexemes: [{lexeme: todo, base: true, n: 6, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 8}, {lexeme: sg}]}]
       reverse: |-
         [Yo] dije que sí y bailamos toda la noche
         Dije que sí, y (nosotros|nosotras) bailamos toda la noche.
@@ -372,7 +372,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Pepe fue mi primer novio.
-      tokens: [{surface: Pepe, lexeme: pepe}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: primer, lexemes: [{lexeme: primero, base: true, n: 4, head: 5, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: novio, lexemes: [{lexeme: novio, base: true, n: 5}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Pepe, lexeme: pepe}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret.3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: primer, lexemes: [{lexeme: primero, base: true, n: 4, head: 5, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: novio, lexemes: [{lexeme: novio, base: true, n: 5}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Pepe fue mi primer novio
   translations:
     en: Pepe was my first boyfriend.
@@ -381,7 +381,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me enamoré de él en ese guateque.
-      tokens: [{surface: Me, lexeme: me}, {surface: enamoré, lexemes: [{lexeme: enamorarse, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: él, lexeme: él, n: 4}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: ese, lexemes: [{lexeme: ese, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guateque, lexemes: [{lexeme: guateque, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Me, lexeme: me}, {surface: enamoré, lexemes: [{lexeme: enamorarse, base: true}, {lexeme: pret.1sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: él, lexeme: él, n: 4}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: ese, lexemes: [{lexeme: ese, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guateque, lexemes: [{lexeme: guateque, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         [Yo] me enamoré de él en ese guateque
         En ese guateque [yo] me enamoré de él
@@ -394,7 +394,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nos casamos un año después.
-      tokens: [{surface: Nos, lexeme: nos, feats: {Number: Plur}, n: 1, head: 2, rel: 'expl:pv'}, {surface: casamos, lexemes: [{lexeme: casarse, base: true, n: 2}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: año, lexemes: [{lexeme: año, base: true, n: 4}, {lexeme: sg}]}, {surface: después, lexeme: después}]
+      tokens: [{surface: Nos, lexeme: nos, feats: {Number: Plur}, n: 1, head: 2, rel: 'expl:pv'}, {surface: casamos, lexemes: [{lexeme: casarse, base: true, n: 2}, {lexeme: pret.1pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: año, lexemes: [{lexeme: año, base: true, n: 4}, {lexeme: sg}]}, {surface: después, lexeme: después}]
       reverse: |-
         [(Nosotros|Nosotras)] nos casamos un año después
         Un año después [(nosotros|nosotras)] nos casamos
@@ -408,7 +408,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando vinimos a Miami, la máquina no vino con nosotros.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: vinimos, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Miami, lexeme: miami, n: 4}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 6}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: con, lexeme: con, n: 9, head: 10, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 10}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: vinimos, lexemes: [{lexeme: venir, base: true}, {lexeme: pret.1pl}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Miami, lexeme: miami, n: 4}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 6}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret.3sg}]}, {surface: con, lexeme: con, n: 9, head: 10, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 10}]
       reverse: |-
         Cuando [(nosotros|nosotras)] vinimos a Miami (la máquina|el carro|el auto|el coche) no vino con (nosotros|nosotras)
         (La máquina|El carro|El auto|El coche) no vino con (nosotros|nosotras) cuando [(nosotros|nosotras)] vinimos a Miami
@@ -435,8 +435,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela se rio mucho.
-      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: rio, lexemes: [{lexeme: reírse, surface: ri, base: true}, {lexeme: pret}, {
-              lexeme: 3sg, surface: o}]}, {surface: mucho, lexeme: mucho.adv}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: rio, lexemes: [{lexeme: reírse, surface: ri, base: true}, {lexeme: pret.3sg, surface: o}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: Abuela se rio mucho
   translations:
     en: (Grandma|Grandmother) laughed a lot.
@@ -449,7 +448,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes nosotros arreglábamos el ventilador.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: arreglábamos, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: impf}, {lexeme: 1pl, surface: ábamos}]},
+      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: arreglábamos, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: impf, surface: ába}, {lexeme: 1pl, surface: mos}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: |-
         Antes (nosotros|nosotras) arreglábamos el ventilador
@@ -465,7 +464,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros arreglamos el ventilador.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: arreglamos, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: el, lexemes: [
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: arreglamos, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: pres, surface: a}, {lexeme: 1pl, surface: mos}]}, {surface: el, lexemes: [
             {lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Nosotros|Nosotras) arreglamos el ventilador
@@ -484,7 +483,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes tú arreglabas el ventilador.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: tú, lexeme: tú}, {surface: arreglabas, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: impf}, {lexeme: 2sg, surface: abas}]},
+      tokens: [{surface: Antes, lexeme: antes}, {surface: tú, lexeme: tú}, {surface: arreglabas, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: impf, surface: aba}, {lexeme: 2sg, surface: s}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: |-
         Antes tú arreglabas el ventilador
@@ -503,7 +502,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer tú arreglaste el ventilador.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: arreglaste, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: pret}, {lexeme: 2sg, surface: aste}]},
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: arreglaste, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: pret.2sg, surface: aste}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer tú arreglaste el ventilador
@@ -522,7 +521,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tú arreglas el ventilador.
-      tokens: [{surface: Tú, lexeme: tú}, {surface: arreglas, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: as}]}, {surface: el, lexemes: [{lexeme: el,
+      tokens: [{surface: Tú, lexeme: tú}, {surface: arreglas, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: pres, surface: a}, {lexeme: 2sg, surface: s}]}, {surface: el, lexemes: [{lexeme: el,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: |-
         Tú arreglas el ventilador
@@ -538,7 +537,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes ellos arreglaban el ventilador.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: ellos, lexeme: ellos}, {surface: arreglaban, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: impf}, {lexeme: 3pl, surface: aban}]},
+      tokens: [{surface: Antes, lexeme: antes}, {surface: ellos, lexeme: ellos}, {surface: arreglaban, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: impf, surface: aba}, {lexeme: 3pl, surface: 'n'}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: |-
         Antes (ellos|ellas) arreglaban el ventilador
@@ -570,7 +569,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes él arreglaba el ventilador.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: él, lexeme: él}, {surface: arreglaba, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: impf}, {lexeme: sg.verb, surface: aba}]},
+      tokens: [{surface: Antes, lexeme: antes}, {surface: él, lexeme: él}, {surface: arreglaba, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: impf, surface: aba}, {lexeme: sg.verb}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: Antes él arreglaba el ventilador
   translations:
@@ -585,7 +584,7 @@ sentences:
     es-Latn/standard:
       text: Los viernes nosotros bailamos.
       tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: viernes, lexemes: [{lexeme: viernes, base: true}, {lexeme: pl}]}, {surface: nosotros, lexeme: nosotros},
-        {surface: bailamos, lexemes: [{lexeme: bailar, surface: bail, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}]
+        {surface: bailamos, lexemes: [{lexeme: bailar, surface: bail, base: true}, {lexeme: pres, surface: a}, {lexeme: 1pl, surface: mos}]}]
       reverse: |-
         Los viernes (nosotros|nosotras) bailamos
         Los viernes bailamos
@@ -600,7 +599,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Anoche nosotros bailamos mucho.
-      tokens: [{surface: Anoche, lexeme: anoche}, {surface: nosotros, lexeme: nosotros}, {surface: bailamos, lexemes: [{lexeme: bailar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: mucho, lexeme: mucho.adv}]
+      tokens: [{surface: Anoche, lexeme: anoche}, {surface: nosotros, lexeme: nosotros}, {surface: bailamos, lexemes: [{lexeme: bailar, base: true}, {lexeme: pret.1pl}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
         Anoche (nosotros|nosotras) bailamos mucho
         Anoche bailamos mucho
@@ -648,7 +647,7 @@ sentences:
     es-Latn/standard:
       text: La casa donde yo vivo es vieja.
       tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: yo,
-          lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vieja,
+          lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vieja,
           lexemes: [{lexeme: viejo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         La casa donde yo vivo es vieja
@@ -692,7 +691,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo lo llamo mañana.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: lo, lexeme: lo}, {surface: llamo, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mañana, lexeme: mañana}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: lo, lexeme: lo}, {surface: llamo, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres.1sg}]}, {surface: mañana, lexeme: mañana}]
       reverse: |-
         Yo lo llamo mañana
         lo llamo mañana
@@ -801,7 +800,7 @@ sentences:
     es-Latn/standard:
       text: Toda la noche nosotros bailamos.
       tokens: [{surface: Toda, lexemes: [{lexeme: todo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [
-            {lexeme: noche, base: true}, {lexeme: sg}]}, {surface: nosotros, lexeme: nosotros}, {surface: bailamos, lexemes: [{lexeme: bailar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}]
+            {lexeme: noche, base: true}, {lexeme: sg}]}, {surface: nosotros, lexeme: nosotros}, {surface: bailamos, lexemes: [{lexeme: bailar, base: true}, {lexeme: pret.1pl}]}]
       reverse: |-
         Toda la noche (nosotros|nosotras) bailamos
         Toda la noche bailamos
@@ -838,7 +837,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, ¿cómo tú conociste a Abuelo?
-          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: cómo, lexeme: cómo}, {surface: tú, lexeme: tú}, {surface: conociste, lexemes: [{lexeme: conocer, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Abuelo, lexemes: [{lexeme: abuelo, base: true, n: 6}, {lexeme: sg}]}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: cómo, lexeme: cómo}, {surface: tú, lexeme: tú}, {surface: conociste, lexemes: [{lexeme: conocer, base: true}, {lexeme: pret.2sg}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Abuelo, lexemes: [{lexeme: abuelo, base: true, n: 6}, {lexeme: sg}]}]
       translations:
         en: Grandma, how did you meet Grandpa?
   - line:
@@ -883,7 +882,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Una noche, mientras yo bailaba con mi primo, llegó un joven en una máquina vieja.
-          tokens: [{surface: Una, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: sg}]}, {surface: mientras, lexeme: mientras}, {surface: yo, lexeme: yo}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 8}, {lexeme: masc}, {lexeme: sg}]}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: joven, lexemes: [{lexeme: joven, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 12, head: 14, rel: case}, {surface: una, lexemes: [{lexeme: un, base: true, n: 13, head: 14, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 14}, {lexeme: sg}]}, {surface: vieja, lexemes: [{lexeme: viejo, base: true, n: 15, head: 14, rel: amod}, {lexeme: fem}, {lexeme: sg}]}]
+          tokens: [{surface: Una, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: sg}]}, {surface: mientras, lexeme: mientras}, {surface: yo, lexeme: yo}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 8}, {lexeme: masc}, {lexeme: sg}]}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret.3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: joven, lexemes: [{lexeme: joven, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 12, head: 14, rel: case}, {surface: una, lexemes: [{lexeme: un, base: true, n: 13, head: 14, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 14}, {lexeme: sg}]}, {surface: vieja, lexemes: [{lexeme: viejo, base: true, n: 15, head: 14, rel: amod}, {lexeme: fem}, {lexeme: sg}]}]
       translations:
         en: One night, while I was dancing with my cousin, a young man arrived in an old car.
   - line:
@@ -915,7 +914,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Esa noche la máquina se rompió, pero yo la arreglé.
-          tokens: [{surface: Esa, lexemes: [{lexeme: ese, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 4}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: rompió, lexemes: [{lexeme: romperse, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: la, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: arreglé, lexemes: [{lexeme: arreglar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}]
+          tokens: [{surface: Esa, lexemes: [{lexeme: ese, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 4}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: rompió, lexemes: [{lexeme: romperse, base: true}, {lexeme: pret.3sg}]}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: la, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: arreglé, lexemes: [{lexeme: arreglar, base: true}, {lexeme: pret.1sg}]}]
       translations:
         en: That night the car broke down, but I fixed it.
   - line:
@@ -923,7 +922,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Y después me sacó a bailar. ¡No bailaba muy bien!
-          tokens: [{surface: Y, lexeme: y}, {surface: después, lexeme: después}, {surface: me, lexeme: me}, {surface: sacó, lexemes: [{lexeme: sacar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: bailar, lexemes: [{lexeme: bailar, base: true}, {lexeme: inf}]}, {surface: 'No', lexeme: 'no'}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}]
+          tokens: [{surface: Y, lexeme: y}, {surface: después, lexeme: después}, {surface: me, lexeme: me}, {surface: sacó, lexemes: [{lexeme: sacar, base: true}, {lexeme: pret.3sg}]}, {surface: a, lexeme: a}, {surface: bailar, lexemes: [{lexeme: bailar, base: true}, {lexeme: inf}]}, {surface: 'No', lexeme: 'no'}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}]
       translations:
         en: And then he asked me to dance. He didn't dance very well!
   - line:
@@ -932,7 +931,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Pero tú me dijiste que yo bailaba bien!
-          tokens: [{surface: Pero, lexeme: pero}, {surface: tú, lexeme: tú}, {surface: me, lexeme: me}, {surface: dijiste, lexemes: [{lexeme: decir, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: bien, lexeme: bien}]
+          tokens: [{surface: Pero, lexeme: pero}, {surface: tú, lexeme: tú}, {surface: me, lexeme: me}, {surface: dijiste, lexemes: [{lexeme: decir, base: true}, {lexeme: pret.2sg}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: bien, lexeme: bien}]
       translations:
         en: But you told me I danced well!
   - line:
@@ -956,7 +955,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y cuándo se casaron ustedes?
-          tokens: [{surface: Y, lexeme: y}, {surface: cuándo, lexeme: cuándo}, {surface: se, lexeme: se}, {surface: casaron, lexemes: [{lexeme: casarse, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}}]
+          tokens: [{surface: Y, lexeme: y}, {surface: cuándo, lexeme: cuándo}, {surface: se, lexeme: se}, {surface: casaron, lexemes: [{lexeme: casarse, base: true}, {lexeme: pret.3pl}]}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}}]
       translations:
         en: And when did you two get married?
   - line:
@@ -969,7 +968,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Nos casamos un año después, en Matanzas.
-          tokens: [{surface: Nos, lexeme: nos, feats: {Number: Plur}, n: 1, head: 2, rel: 'expl:pv'}, {surface: casamos, lexemes: [{lexeme: casarse, base: true, n: 2}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: año, lexemes: [{lexeme: año, base: true, n: 4}, {lexeme: sg}]}, {surface: después, lexeme: después}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 7}]
+          tokens: [{surface: Nos, lexeme: nos, feats: {Number: Plur}, n: 1, head: 2, rel: 'expl:pv'}, {surface: casamos, lexemes: [{lexeme: casarse, base: true, n: 2}, {lexeme: pret.1pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: año, lexemes: [{lexeme: año, base: true, n: 4}, {lexeme: sg}]}, {surface: después, lexeme: después}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 7}]
       translations:
         en: We got married a year later, in Matanzas.
   - line:
@@ -985,7 +984,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Cuando vinimos a Miami, la máquina no vino con nosotros.
-          tokens: [{surface: Cuando, lexeme: cuando}, {surface: vinimos, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Miami, lexeme: miami, n: 4}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 6}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: con, lexeme: con, n: 9, head: 10, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 10}]
+          tokens: [{surface: Cuando, lexeme: cuando}, {surface: vinimos, lexemes: [{lexeme: venir, base: true}, {lexeme: pret.1pl}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Miami, lexeme: miami, n: 4}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 6}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret.3sg}]}, {surface: con, lexeme: con, n: 9, head: 10, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 10}]
       translations:
         en: When we came to Miami, the car didn't come with us.
   - line:

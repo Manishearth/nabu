@@ -39,7 +39,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo iré de viaje a Cuba.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: iré, lexemes: [{lexeme: ir, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: de, lexeme: de}, {surface: viaje, lexemes: [{lexeme: viaje, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: iré, lexemes: [{lexeme: ir, base: true}, {lexeme: fut.1sg}]}, {surface: de, lexeme: de}, {surface: viaje, lexemes: [{lexeme: viaje, base: true},
             {lexeme: sg}]}, {surface: a, lexeme: a}, {surface: Cuba, lexeme: cuba}]
       reverse: '[Yo] iré de viaje a Cuba'
   translations:
@@ -54,7 +54,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo necesito mi pasaporte.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres.1sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc},
             {lexeme: sg}]}, {surface: pasaporte, lexemes: [{lexeme: pasaporte, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] necesito mi pasaporte'
   translations:
@@ -128,7 +128,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros visitamos la ciudad.
-      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: visitamos, lexemes: [{lexeme: visitar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: la, lexemes: [{lexeme: el,
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: visitamos, lexemes: [{lexeme: visitar, base: true}, {lexeme: pret.1pl}]}, {surface: la, lexemes: [{lexeme: el,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ciudad, lexemes: [{lexeme: ciudad, base: true}, {lexeme: sg}]}]
       reverse: '[(Nosotros|Nosotras)] visitamos la ciudad'
   translations:
@@ -169,7 +169,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tomé muchas fotos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tomé, lexemes: [{lexeme: tomar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: muchas, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tomé, lexemes: [{lexeme: tomar, base: true}, {lexeme: pret.1sg}]}, {surface: muchas, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem},
             {lexeme: pl}]}, {surface: fotos, lexemes: [{lexeme: foto, base: true}, {lexeme: pl}]}]
       reverse: '[Yo] tomé muchas fotos'
   translations:
@@ -184,7 +184,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo volví el domingo.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: volví, lexemes: [{lexeme: volver, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: volví, lexemes: [{lexeme: volver, base: true}, {lexeme: pret.1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
         {surface: domingo, lexemes: [{lexeme: domingo, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] volví el domingo'
   translations:
@@ -199,8 +199,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El viaje fue muy bueno.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: viaje, lexemes: [{lexeme: viaje, base: true}, {lexeme: sg}]}, {surface: fue, lexemes: [{lexeme: ser,
-              base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: viaje, lexemes: [{lexeme: viaje, base: true}, {lexeme: sg}]}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret.3sg}]}, {surface: muy, lexeme: muy}, {surface: bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: El viaje fue muy bueno
   translations:
     en: |-
@@ -214,7 +213,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo quiero volver pronto.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: volver, lexemes: [{lexeme: volver, base: true}, {lexeme: inf}]},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: volver, lexemes: [{lexeme: volver, base: true}, {lexeme: inf}]},
         {surface: pronto, lexeme: pronto}]
       reverse: '[Yo] quiero volver pronto'
   translations:
@@ -245,7 +244,7 @@ sentences:
     es-Latn/standard:
       text: Los aviones llegan tarde.
       tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: aviones, lexemes: [{lexeme: avión, surface: avion, base: true}, {lexeme: pl, surface: es}]}, {
-          surface: llegan, lexemes: [{lexeme: llegar, surface: lleg, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: an}]}, {surface: tarde, lexeme: tarde}]
+          surface: llegan, lexemes: [{lexeme: llegar, surface: lleg, base: true}, {lexeme: pres, surface: a}, {lexeme: 3pl, surface: 'n'}]}, {surface: tarde, lexeme: tarde}]
       reverse: 'Los aviones (llegan|están llegando) tarde'
   translations:
     en: The (planes|airplanes) (arrive|are arriving) late.
@@ -257,7 +256,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Voy a deshacer la maleta.
-      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: deshacer, lexemes: [{lexeme: deshacer, base: true}, {lexeme: inf}]},
+      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: deshacer, lexemes: [{lexeme: deshacer, base: true}, {lexeme: inf}]},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] voy a deshacer (la|mi) maleta'
   translations:
@@ -270,7 +269,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella deshizo la maleta.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: deshizo, lexemes: [{lexeme: deshacer, surface: deshiz, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: o}]}, {surface: la, lexemes: [{lexeme: el,
+      tokens: [{surface: Ella, lexeme: ella}, {surface: deshizo, lexemes: [{lexeme: deshacer, surface: deshiz, base: true}, {lexeme: pret.3sg, surface: o}]}, {surface: la, lexemes: [{lexeme: el,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: '[Ella] deshizo (la|su) maleta'
   translations:
@@ -286,7 +285,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Haz la maleta.
-      tokens: [{surface: Haz, lexemes: [{lexeme: hacer, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [
+      tokens: [{surface: Haz, lexemes: [{lexeme: hacer, base: true}, {lexeme: imp.2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [
             {lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: Haz (la|tu) maleta
   translations:
@@ -299,7 +298,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lili traduce para su abuela.
-      tokens: [{surface: Lili, lexeme: lili}, {surface: traduce, lexemes: [{lexeme: traducir, surface: traduc, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}, {surface: para, lexeme: para}, {
+      tokens: [{surface: Lili, lexeme: lili}, {surface: traduce, lexemes: [{lexeme: traducir, surface: traduc, base: true}, {lexeme: pres, surface: e}, {lexeme: 3sg}]}, {surface: para, lexeme: para}, {
           surface: su, lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: Lili traduce para su abuela
   translations:
@@ -312,7 +311,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo traduje para mi abuelo.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: traduje, lexemes: [{lexeme: traducir, surface: traduj, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: para, lexeme: para}, {surface: mi,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: traduje, lexemes: [{lexeme: traducir, surface: traduj, base: true}, {lexeme: pret.1sg, surface: e}]}, {surface: para, lexeme: para}, {surface: mi,
           lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] traduje para mi abuelo'
   translations:
@@ -328,7 +327,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Te envío una foto.
-      tokens: [{surface: Te, lexeme: te}, {surface: envío, lexemes: [{lexeme: enviar, surface: enví, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: una, lexemes: [{lexeme: un, base: true},
+      tokens: [{surface: Te, lexeme: te}, {surface: envío, lexemes: [{lexeme: enviar, surface: enví, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: una, lexemes: [{lexeme: un, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: foto, lexemes: [{lexeme: foto, base: true}, {lexeme: sg}]}]
       reverse: |-
         [Yo] te (envío|mando) una foto
@@ -343,7 +342,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella envía fotos del viaje.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: envía, lexemes: [{lexeme: enviar, surface: enví, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: fotos, lexemes: [{lexeme: foto,
+      tokens: [{surface: Ella, lexeme: ella}, {surface: envía, lexemes: [{lexeme: enviar, surface: enví, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: fotos, lexemes: [{lexeme: foto,
               base: true}, {lexeme: pl}]}, {surface: del, lexeme: del}, {surface: viaje, lexemes: [{lexeme: viaje, base: true}, {lexeme: sg}]}]
       reverse: |-
         [Ella] (envía|manda) fotos del viaje
@@ -371,8 +370,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mis abuelos criaron a mi papi.
-      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: abuelos, lexemes: [{lexeme: abuelo, base: true}, {lexeme: pl}]}, {surface: criaron, lexemes: [
-            {lexeme: criar, surface: cri, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: aron}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: abuelos, lexemes: [{lexeme: abuelo, base: true}, {lexeme: pl}]}, {surface: criaron, lexemes: [{lexeme: criar, surface: cri, base: true}, {lexeme: pret.3pl, surface: aron}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
         {surface: papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}]
       reverse: Mis abuelos criaron a mi papi
   translations:
@@ -388,8 +386,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué foto escoges?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: foto, lexemes: [{lexeme: foto, base: true}, {lexeme: sg}]}, {surface: escoges, lexemes: [{lexeme: escoger, surface: escog, base: true}, {lexeme: pres},
-            {lexeme: 2sg, surface: es}]}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: foto, lexemes: [{lexeme: foto, base: true}, {lexeme: sg}]}, {surface: escoges, lexemes: [{lexeme: escoger, surface: escog, base: true}, {lexeme: pres, surface: e}, {lexeme: 2sg, surface: s}]}]
       reverse: (Qué|Cuál) foto [tú] escoges
   translations:
     en: Which (photo|picture) (do you choose|are you choosing|do you pick|are you picking)?
@@ -401,7 +398,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella escogió una maleta roja.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: escogió, lexemes: [{lexeme: escoger, surface: escog, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: una, lexemes: [{lexeme: un,
+      tokens: [{surface: Ella, lexeme: ella}, {surface: escogió, lexemes: [{lexeme: escoger, surface: escog, base: true}, {lexeme: pret.3sg, surface: ió}]}, {surface: una, lexemes: [{lexeme: un,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}, {surface: roja, lexemes: [{lexeme: rojo, base: true}, {lexeme: fem}, {
               lexeme: sg}]}]
       reverse: '[Ella] escogió una maleta roja'
@@ -415,7 +412,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer yo vi el mar.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: vi, lexemes: [{lexeme: ver, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: vi, lexemes: [{lexeme: ver, base: true}, {lexeme: pret.1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true},
             {lexeme: masc}, {lexeme: sg}]}, {surface: mar, lexemes: [{lexeme: mar, base: true}, {lexeme: sg}]}]
       reverse: '[Ayer] [yo] vi el mar [ayer]'
   translations:
@@ -428,7 +425,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella vio el avión.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: vio, lexemes: [{lexeme: ver, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+      tokens: [{surface: Ella, lexeme: ella}, {surface: vio, lexemes: [{lexeme: ver, base: true}, {lexeme: pret.3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
         {surface: avión, lexemes: [{lexeme: avión, base: true}, {lexeme: sg}]}]
       reverse: '[Ella] vio el avión'
   translations:
@@ -441,7 +438,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo conozco a tu abuela.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: conozco, lexemes: [{lexeme: conocer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: tu, lexemes: [{lexeme: tu, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: conozco, lexemes: [{lexeme: conocer, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: tu, lexemes: [{lexeme: tu, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] conozco a tu abuela'
   translations:
@@ -454,7 +451,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes nosotros caminábamos mucho.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: caminábamos, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: impf}, {lexeme: 1pl, surface: ábamos}]},
+      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: caminábamos, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: impf, surface: ába}, {lexeme: 1pl, surface: mos}]},
         {surface: mucho, lexeme: mucho.adv}]
       reverse: '[Antes] [(nosotros|nosotras)] caminábamos mucho [antes]'
   translations:
@@ -467,7 +464,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes nosotros viajábamos a Cuba.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: viajábamos, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: impf}, {lexeme: 1pl, surface: ábamos}]},
+      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: viajábamos, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: impf, surface: ába}, {lexeme: 1pl, surface: mos}]},
         {surface: a, lexeme: a}, {surface: Cuba, lexeme: cuba}]
       reverse: '[Antes] [(nosotros|nosotras)] viajábamos a Cuba [antes]'
   translations:
@@ -480,7 +477,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá nosotros viajáramos más.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: viajáramos, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: subj.impf}, {lexeme: 1pl, surface: áramos}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: viajáramos, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: subj.impf, surface: ára}, {lexeme: 1pl, surface: mos}]},
         {surface: más, lexeme: más}]
       reverse: Ojalá [que] [(nosotros|nosotras)] viajáramos más
   translations:
@@ -493,8 +490,8 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si nosotros trabajáramos menos, descansaríamos.
-      tokens: [{surface: Si, lexeme: si}, {surface: nosotros, lexeme: nosotros, n: 2, head: 3, rel: nsubj}, {surface: trabajáramos, lexemes: [{lexeme: trabajar, surface: trabaj, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: 1pl, surface: áramos}]},
-        {surface: menos, lexeme: menos}, {surface: descansaríamos, lexemes: [{lexeme: descansar, surface: descansar, base: true}, {lexeme: cond}, {lexeme: 1pl, surface: íamos}]}]
+      tokens: [{surface: Si, lexeme: si}, {surface: nosotros, lexeme: nosotros, n: 2, head: 3, rel: nsubj}, {surface: trabajáramos, lexemes: [{lexeme: trabajar, surface: trabaj, base: true, n: 3}, {lexeme: subj.impf, surface: ára}, {lexeme: 1pl, surface: mos}]},
+        {surface: menos, lexeme: menos}, {surface: descansaríamos, lexemes: [{lexeme: descansar, surface: descansar, base: true}, {lexeme: cond, surface: ía}, {lexeme: 1pl, surface: mos}]}]
       reverse: Si [(nosotros|nosotras)] trabajáramos menos, [(nosotros|nosotras)] descansaríamos
   translations:
     en: If we worked less, we('d| would) rest.
@@ -506,7 +503,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá nosotros viviéramos en la playa.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: viviéramos, lexemes: [{lexeme: vivir, surface: viv, base: true}, {lexeme: subj.impf}, {lexeme: 1pl, surface: iéramos}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: viviéramos, lexemes: [{lexeme: vivir, surface: viv, base: true}, {lexeme: subj.impf, surface: iéra}, {lexeme: 1pl, surface: mos}]},
         {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
       reverse: Ojalá [que] [(nosotros|nosotras)] viviéramos en la playa
   translations:
@@ -519,8 +516,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá nosotros conociéramos Cuba.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: conociéramos, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: subj.impf}, {lexeme: 1pl,
-              surface: iéramos}]}, {surface: Cuba, lexeme: cuba}]
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: conociéramos, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: subj.impf, surface: iéra}, {lexeme: 1pl, surface: mos}]}, {surface: Cuba, lexeme: cuba}]
       reverse: Ojalá [que] [(nosotros|nosotras)] conociéramos Cuba
   translations:
     en: I wish we knew Cuba.
@@ -535,7 +531,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá tú estudiaras más.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: estudiaras, lexemes: [{lexeme: estudiar, surface: estudi, base: true}, {lexeme: subj.impf}, {lexeme: 2sg, surface: aras}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: estudiaras, lexemes: [{lexeme: estudiar, surface: estudi, base: true}, {lexeme: subj.impf, surface: ara}, {lexeme: 2sg, surface: s}]},
         {surface: más, lexeme: más}]
       reverse: Ojalá [que] [tú] estudiaras más
   translations:
@@ -551,8 +547,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si tú me llamaras, yo iría.
-      tokens: [{surface: Si, lexeme: si}, {surface: tú, lexeme: tú}, {surface: me, lexeme: me}, {surface: llamaras, lexemes: [{lexeme: llamar, surface: llam, base: true}, {lexeme: subj.impf}, {lexeme: 2sg,
-              surface: aras}]}, {surface: yo, lexeme: yo}, {surface: iría, lexemes: [{lexeme: ir, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}]
+      tokens: [{surface: Si, lexeme: si}, {surface: tú, lexeme: tú}, {surface: me, lexeme: me}, {surface: llamaras, lexemes: [{lexeme: llamar, surface: llam, base: true}, {lexeme: subj.impf, surface: ara}, {lexeme: 2sg, surface: s}]}, {surface: yo, lexeme: yo}, {surface: iría, lexemes: [{lexeme: ir, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}]
       reverse: Si [tú] me llamaras, [yo] iría
   translations:
     en: If you called me, I('d| would) go.
@@ -567,7 +562,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá tú vivieras en Miami.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: vivieras, lexemes: [{lexeme: vivir, surface: viv, base: true}, {lexeme: subj.impf}, {lexeme: 2sg, surface: ieras}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: vivieras, lexemes: [{lexeme: vivir, surface: viv, base: true}, {lexeme: subj.impf, surface: iera}, {lexeme: 2sg, surface: s}]},
         {surface: en, lexeme: en}, {surface: Miami, lexeme: miami}]
       reverse: Ojalá [que] [tú] vivieras en Miami
   translations:
@@ -580,7 +575,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mañana ellos llegarán temprano.
-      tokens: [{surface: Mañana, lexeme: mañana}, {surface: ellos, lexeme: ellos}, {surface: llegarán, lexemes: [{lexeme: llegar, surface: llegar, base: true}, {lexeme: fut}, {lexeme: 3pl, surface: án}]},
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: ellos, lexeme: ellos}, {surface: llegarán, lexemes: [{lexeme: llegar, surface: llegar, base: true}, {lexeme: fut, surface: á}, {lexeme: 3pl, surface: 'n'}]},
         {surface: temprano, lexeme: temprano}]
       reverse: |-
         [Mañana] [(ellos|ellas)] llegarán temprano [mañana]
@@ -595,7 +590,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos comprarán un regalo.
-      tokens: [{surface: Ellos, lexeme: ellos}, {surface: comprarán, lexemes: [{lexeme: comprar, surface: comprar, base: true}, {lexeme: fut}, {lexeme: 3pl, surface: án}]}, {surface: un, lexemes: [{lexeme: un,
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: comprarán, lexemes: [{lexeme: comprar, surface: comprar, base: true}, {lexeme: fut, surface: á}, {lexeme: 3pl, surface: 'n'}]}, {surface: un, lexemes: [{lexeme: un,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo, base: true}, {lexeme: sg}]}]
       reverse: |-
         [(Ellos|Ellas)] comprarán un regalo
@@ -610,7 +605,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ellos viajaran a Miami.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: viajaran, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: aran}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: viajaran, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: subj.impf, surface: ara}, {lexeme: 3pl, surface: 'n'}]},
         {surface: a, lexeme: a}, {surface: Miami, lexeme: miami}]
       reverse: Ojalá [que] [(ellos|ellas)] viajaran a Miami
   translations:
@@ -636,7 +631,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ellos comieran más.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: comieran, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: ieran}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: comieran, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: subj.impf, surface: iera}, {lexeme: 3pl, surface: 'n'}]},
         {surface: más, lexeme: más}]
       reverse: Ojalá [que] [(ellos|ellas)] comieran más
   translations:
@@ -650,7 +645,7 @@ sentences:
     es-Latn/standard:
       text: Ojalá mis primos vivieran aquí.
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: primos, lexemes: [{lexeme: primo, base: true}, {lexeme: masc},
-            {lexeme: pl}]}, {surface: vivieran, lexemes: [{lexeme: vivir, surface: viv, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: ieran}]}, {surface: aquí, lexeme: aquí}]
+            {lexeme: pl}]}, {surface: vivieran, lexemes: [{lexeme: vivir, surface: viv, base: true}, {lexeme: subj.impf, surface: iera}, {lexeme: 3pl, surface: 'n'}]}, {surface: aquí, lexeme: aquí}]
       reverse: Ojalá [que] mis primos vivieran aquí
   translations:
     en: I wish my cousins lived here.
@@ -675,7 +670,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos comían mucho arroz.
-      tokens: [{surface: Ellos, lexeme: ellos}, {surface: comían, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: impf}, {lexeme: 3pl, surface: ían}]}, {surface: mucho, lexemes: [{lexeme: mucho,
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: comían, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: impf, surface: ía}, {lexeme: 3pl, surface: 'n'}]}, {surface: mucho, lexemes: [{lexeme: mucho,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: '[(Ellos|Ellas)] comían mucho arroz'
   translations:
@@ -702,7 +697,7 @@ sentences:
     es-Latn/standard:
       text: Ojalá mi abuela viajara a Miami.
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]},
-        {surface: viajara, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb, surface: ara}]}, {surface: a, lexeme: a}, {surface: Miami, lexeme: miami}]
+        {surface: viajara, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: subj.impf, surface: ara}, {lexeme: sg.verb}]}, {surface: a, lexeme: a}, {surface: Miami, lexeme: miami}]
       reverse: Ojalá [que] mi abuela viajara a Miami
   translations:
     en: I wish my grandmother traveled to Miami.
@@ -715,7 +710,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes nosotros ayudábamos a mi abuela.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: ayudábamos, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: impf}, {lexeme: 1pl, surface: ábamos}]},
+      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: ayudábamos, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: impf, surface: ába}, {lexeme: 1pl, surface: mos}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Antes (nosotros|nosotras) ayudábamos a mi abuela
@@ -731,7 +726,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes nosotros cocinábamos el arroz.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: cocinábamos, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: impf}, {lexeme: 1pl, surface: ábamos}]},
+      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: cocinábamos, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: impf, surface: ába}, {lexeme: 1pl, surface: mos}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
         Antes (nosotros|nosotras) cocinábamos el arroz
@@ -747,7 +742,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes nosotros comprábamos la leche.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: comprábamos, lexemes: [{lexeme: comprar, surface: compr, base: true}, {lexeme: impf}, {lexeme: 1pl, surface: ábamos}]},
+      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: comprábamos, lexemes: [{lexeme: comprar, surface: compr, base: true}, {lexeme: impf, surface: ába}, {lexeme: 1pl, surface: mos}]},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}]
       reverse: |-
         Antes (nosotros|nosotras) comprábamos la leche
@@ -763,8 +758,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá nosotros camináramos a la escuela.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: camináramos, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj.impf}, {lexeme: 1pl,
-              surface: áramos}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: camináramos, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj.impf, surface: ára}, {lexeme: 1pl, surface: mos}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {
               lexeme: sg}]}]
       reverse: |-
         Ojalá (nosotros|nosotras) camináramos a la escuela
@@ -780,8 +774,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá nosotros cocináramos el arroz.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: cocináramos, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: subj.impf}, {lexeme: 1pl,
-              surface: áramos}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: cocináramos, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: subj.impf, surface: ára}, {lexeme: 1pl, surface: mos}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá (nosotros|nosotras) cocináramos el arroz
         Ojalá cocináramos el arroz
@@ -796,7 +789,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer nosotros conocimos a mi vecino.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: conocimos, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: imos}]},
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: conocimos, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: pret.1pl, surface: imos}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Ayer (nosotros|nosotras) conocimos a mi vecino
@@ -812,7 +805,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá nosotros comiéramos arroz.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: comiéramos, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: subj.impf}, {lexeme: 1pl, surface: iéramos}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: comiéramos, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: subj.impf, surface: iéra}, {lexeme: 1pl, surface: mos}]},
         {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá (nosotros|nosotras) comiéramos arroz
@@ -828,7 +821,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá nosotros creyéramos a mi abuela.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: creyéramos, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: subj.impf}, {lexeme: 1pl, surface: yéramos}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: creyéramos, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: subj.impf, surface: yéra}, {lexeme: 1pl, surface: mos}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá (nosotros|nosotras) creyéramos a mi abuela
@@ -844,7 +837,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo traje la maleta.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: traje, lexemes: [{lexeme: traer, surface: traj, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: traje, lexemes: [{lexeme: traer, surface: traj, base: true}, {lexeme: pret.1sg, surface: e}]}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo traje la maleta
@@ -860,7 +853,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer yo conocí a mi vecino.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: conocí, lexemes: [{lexeme: conocer, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: mi,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: conocí, lexemes: [{lexeme: conocer, base: true}, {lexeme: pret.1sg}]}, {surface: a, lexeme: a}, {surface: mi,
           lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Ayer yo conocí a mi vecino
@@ -879,7 +872,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Conoce a mi vecino.
-      tokens: [{surface: Conoce, lexemes: [{lexeme: conocer, surface: Conoc, base: true}, {lexeme: imp}, {lexeme: 2sg, surface: e}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true},
+      tokens: [{surface: Conoce, lexemes: [{lexeme: conocer, surface: Conoc, base: true}, {lexeme: imp.2sg, surface: e}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true},
             {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Conoce a mi vecino
   translations:
@@ -896,7 +889,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá tú ayudaras a mi abuela.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: ayudaras, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: subj.impf}, {lexeme: 2sg, surface: aras}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: ayudaras, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: subj.impf, surface: ara}, {lexeme: 2sg, surface: s}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá tú ayudaras a mi abuela
@@ -915,7 +908,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá tú caminaras a la escuela.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: caminaras, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj.impf}, {lexeme: 2sg, surface: aras}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: caminaras, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj.impf, surface: ara}, {lexeme: 2sg, surface: s}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá tú caminaras a la escuela
@@ -934,7 +927,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá tú cocinaras el arroz.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: cocinaras, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: subj.impf}, {lexeme: 2sg, surface: aras}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: cocinaras, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: subj.impf, surface: ara}, {lexeme: 2sg, surface: s}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá tú cocinaras el arroz
@@ -953,7 +946,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá tú conocieras a mi vecino.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: conocieras, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: subj.impf}, {lexeme: 2sg, surface: ieras}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: conocieras, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: subj.impf, surface: iera}, {lexeme: 2sg, surface: s}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Ojalá tú conocieras a mi vecino
@@ -972,7 +965,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer tú conociste a mi vecino.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: conociste, lexemes: [{lexeme: conocer, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: a, lexeme: a}, {surface: mi,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: conociste, lexemes: [{lexeme: conocer, base: true}, {lexeme: pret.2sg}]}, {surface: a, lexeme: a}, {surface: mi,
           lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Ayer tú conociste a mi vecino
@@ -988,7 +981,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mañana ellos ayudarán a mi abuela.
-      tokens: [{surface: Mañana, lexeme: mañana}, {surface: ellos, lexeme: ellos}, {surface: ayudarán, lexemes: [{lexeme: ayudar, surface: ayudar, base: true}, {lexeme: fut}, {lexeme: 3pl, surface: án}]},
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: ellos, lexeme: ellos}, {surface: ayudarán, lexemes: [{lexeme: ayudar, surface: ayudar, base: true}, {lexeme: fut, surface: á}, {lexeme: 3pl, surface: 'n'}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Mañana (ellos|ellas) ayudarán a mi abuela
@@ -1004,7 +997,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mañana ellos caminarán a la escuela.
-      tokens: [{surface: Mañana, lexeme: mañana}, {surface: ellos, lexeme: ellos}, {surface: caminarán, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: fut}, {lexeme: 3pl, surface: án}]},
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: ellos, lexeme: ellos}, {surface: caminarán, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: fut, surface: á}, {lexeme: 3pl, surface: 'n'}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Mañana (ellos|ellas) caminarán a la escuela
@@ -1020,7 +1013,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mañana ellos cocinarán el arroz.
-      tokens: [{surface: Mañana, lexeme: mañana}, {surface: ellos, lexeme: ellos}, {surface: cocinarán, lexemes: [{lexeme: cocinar, surface: cocinar, base: true}, {lexeme: fut}, {lexeme: 3pl, surface: án}]},
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: ellos, lexeme: ellos}, {surface: cocinarán, lexemes: [{lexeme: cocinar, surface: cocinar, base: true}, {lexeme: fut, surface: á}, {lexeme: 3pl, surface: 'n'}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
         Mañana (ellos|ellas) cocinarán el arroz
@@ -1036,7 +1029,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ellos ayudaran a mi abuela.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: ayudaran, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: aran}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: ayudaran, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: subj.impf, surface: ara}, {lexeme: 3pl, surface: 'n'}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá (ellos|ellas) ayudaran a mi abuela
@@ -1052,7 +1045,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ellos caminaran a la escuela.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: caminaran, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: aran}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: caminaran, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj.impf, surface: ara}, {lexeme: 3pl, surface: 'n'}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá (ellos|ellas) caminaran a la escuela
@@ -1068,7 +1061,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ellos cocinaran el arroz.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: cocinaran, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: aran}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: cocinaran, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: subj.impf, surface: ara}, {lexeme: 3pl, surface: 'n'}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá (ellos|ellas) cocinaran el arroz
@@ -1084,7 +1077,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ellos cogieran la guagua.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: cogieran, lexemes: [{lexeme: coger, surface: cog, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: ieran}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: cogieran, lexemes: [{lexeme: coger, surface: cog, base: true}, {lexeme: subj.impf, surface: iera}, {lexeme: 3pl, surface: 'n'}]},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá (ellos|ellas) cogieran la guagua
@@ -1100,7 +1093,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ellos conocieran a mi vecino.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: conocieran, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: ieran}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: conocieran, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: subj.impf, surface: iera}, {lexeme: 3pl, surface: 'n'}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Ojalá (ellos|ellas) conocieran a mi vecino
@@ -1116,7 +1109,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ellos creyeran a mi abuela.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: creyeran, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: yeran}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: creyeran, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: subj.impf, surface: yera}, {lexeme: 3pl, surface: 'n'}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá (ellos|ellas) creyeran a mi abuela
@@ -1132,7 +1125,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer ellos conocieron a mi vecino.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: conocieron, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: ieron}]},
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: conocieron, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: pret.3pl, surface: ieron}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Ayer (ellos|ellas) conocieron a mi vecino
@@ -1148,7 +1141,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos ayudarían a mi abuela.
-      tokens: [{surface: Ellos, lexeme: ellos}, {surface: ayudarían, lexemes: [{lexeme: ayudar, surface: ayudar, base: true}, {lexeme: cond}, {lexeme: 3pl, surface: ían}]}, {surface: a, lexeme: a}, {surface: mi,
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: ayudarían, lexemes: [{lexeme: ayudar, surface: ayudar, base: true}, {lexeme: cond, surface: ía}, {lexeme: 3pl, surface: 'n'}]}, {surface: a, lexeme: a}, {surface: mi,
           lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Ellos|Ellas) ayudarían a mi abuela
@@ -1164,7 +1157,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos caminarían a la escuela.
-      tokens: [{surface: Ellos, lexeme: ellos}, {surface: caminarían, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: cond}, {lexeme: 3pl, surface: ían}]}, {surface: a, lexeme: a}, {
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: caminarían, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: cond, surface: ía}, {lexeme: 3pl, surface: 'n'}]}, {surface: a, lexeme: a}, {
           surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Ellos|Ellas) caminarían a la escuela
@@ -1180,7 +1173,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos cocinarían el arroz.
-      tokens: [{surface: Ellos, lexeme: ellos}, {surface: cocinarían, lexemes: [{lexeme: cocinar, surface: cocinar, base: true}, {lexeme: cond}, {lexeme: 3pl, surface: ían}]}, {surface: el, lexemes: [{
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: cocinarían, lexemes: [{lexeme: cocinar, surface: cocinar, base: true}, {lexeme: cond, surface: ía}, {lexeme: 3pl, surface: 'n'}]}, {surface: el, lexemes: [{
               lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Ellos|Ellas) cocinarían el arroz
@@ -1196,7 +1189,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer él conoció a mi vecino.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: él, lexeme: él}, {surface: conoció, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: a,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: él, lexeme: él}, {surface: conoció, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: pret.3sg, surface: ió}]}, {surface: a,
           lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Ayer él conoció a mi vecino
@@ -1212,7 +1205,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo diez fotos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: diez, lexeme: diez}, {surface: fotos, lexemes: [{lexeme: foto,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: diez, lexeme: diez}, {surface: fotos, lexemes: [{lexeme: foto,
               base: true}, {lexeme: pl}]}]
       reverse: |-
         Yo tengo diez fotos
@@ -1260,7 +1253,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes él ayudaba a mi abuela.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: él, lexeme: él}, {surface: ayudaba, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: impf}, {lexeme: sg.verb, surface: aba}]}, {
+      tokens: [{surface: Antes, lexeme: antes}, {surface: él, lexeme: él}, {surface: ayudaba, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: impf, surface: aba}, {lexeme: sg.verb}]}, {
           surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: Antes él ayudaba a mi abuela
   translations:
@@ -1274,7 +1267,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes ella caminaba a la escuela.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: ella, lexeme: ella}, {surface: caminaba, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: impf}, {lexeme: sg.verb, surface: aba}]},
+      tokens: [{surface: Antes, lexeme: antes}, {surface: ella, lexeme: ella}, {surface: caminaba, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: impf, surface: aba}, {lexeme: sg.verb}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: Antes ella caminaba a la escuela
   translations:
@@ -1302,7 +1295,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá él ayudara a mi abuela.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: ayudara, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb, surface: ara}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: ayudara, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: subj.impf, surface: ara}, {lexeme: sg.verb}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: Ojalá él ayudara a mi abuela
   translations:
@@ -1316,7 +1309,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ella caminara a la escuela.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: caminara, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb, surface: ara}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: caminara, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj.impf, surface: ara}, {lexeme: sg.verb}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: Ojalá ella caminara a la escuela
   translations:
@@ -1330,7 +1323,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá él cocinara el arroz.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: cocinara, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb, surface: ara}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: cocinara, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: subj.impf, surface: ara}, {lexeme: sg.verb}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: Ojalá él cocinara el arroz
   translations:
@@ -1344,7 +1337,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ella conozca a mi vecino.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: conozca, lexemes: [{lexeme: conocer, surface: conozc, base: true}, {lexeme: subj}, {lexeme: sg.verb, surface: a}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: conozca, lexemes: [{lexeme: conocer, surface: conozc, base: true}, {lexeme: subj, surface: a}, {lexeme: sg.verb}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Ojalá ella conozca a mi vecino
   translations:
@@ -1358,7 +1351,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá él conociera a mi vecino.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: conociera, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb, surface: iera}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: conociera, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: subj.impf, surface: iera}, {lexeme: sg.verb}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Ojalá él conociera a mi vecino
   translations:
@@ -1372,8 +1365,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi abuela crio a mi papi.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: crio, lexemes: [{lexeme: criar,
-              surface: cri, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: o}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: papi,
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: crio, lexemes: [{lexeme: criar, surface: cri, base: true}, {lexeme: pret.3sg, surface: o}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: papi,
           lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}]
       reverse: Mi abuela crio a mi papi
   translations:
@@ -1387,7 +1379,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo me crie en Cuba.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: crie, lexemes: [{lexeme: criar, surface: cri, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: en, lexeme: en},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: crie, lexemes: [{lexeme: criar, surface: cri, base: true}, {lexeme: pret.1sg, surface: e}]}, {surface: en, lexeme: en},
         {surface: Cuba, lexeme: cuba}]
       reverse: |-
         Yo me crie en Cuba
@@ -1417,7 +1409,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy yo deshago mi maleta.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: yo, lexeme: yo}, {surface: deshago, lexemes: [{lexeme: deshacer, surface: deshag, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: mi,
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: yo, lexeme: yo}, {surface: deshago, lexemes: [{lexeme: deshacer, surface: deshag, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: mi,
           lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
         Hoy yo deshago mi maleta
@@ -1433,7 +1425,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Después yo deshago la maleta.
-      tokens: [{surface: Después, lexeme: después}, {surface: yo, lexeme: yo}, {surface: deshago, lexemes: [{lexeme: deshacer, surface: deshag, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]},
+      tokens: [{surface: Después, lexeme: después}, {surface: yo, lexeme: yo}, {surface: deshago, lexemes: [{lexeme: deshacer, surface: deshag, base: true}, {lexeme: pres.1sg, surface: o}]},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
         Después yo deshago la maleta
@@ -1449,7 +1441,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos tradujeron para mi abuela.
-      tokens: [{surface: Ellos, lexeme: ellos}, {surface: tradujeron, lexemes: [{lexeme: traducir, surface: traduj, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: eron}]}, {surface: para, lexeme: para},
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: tradujeron, lexemes: [{lexeme: traducir, surface: traduj, base: true}, {lexeme: pret.3pl, surface: eron}]}, {surface: para, lexeme: para},
         {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Ellos|Ellas) tradujeron para mi abuela
@@ -1466,7 +1458,7 @@ sentences:
     es-Latn/standard:
       text: Mis primos tradujeron el libro.
       tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: primos, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: tradujeron,
-          lexemes: [{lexeme: traducir, surface: traduj, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: eron}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro,
+          lexemes: [{lexeme: traducir, surface: traduj, base: true}, {lexeme: pret.3pl, surface: eron}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro,
           lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
       reverse: Mis primos tradujeron el libro
   translations:
@@ -1500,7 +1492,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Deshaz tu maleta.
-      tokens: [{surface: Deshaz, lexemes: [{lexeme: deshacer, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta,
+      tokens: [{surface: Deshaz, lexemes: [{lexeme: deshacer, base: true}, {lexeme: imp.2sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta,
           lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: Deshaz tu maleta
   translations:
@@ -1514,7 +1506,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo escojo la foto.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: escojo, lexemes: [{lexeme: escoger, surface: escoj, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: escojo, lexemes: [{lexeme: escoger, surface: escoj, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: foto, lexemes: [{lexeme: foto, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo escojo la foto
@@ -1530,7 +1522,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy yo escojo el regalo.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: yo, lexeme: yo}, {surface: escojo, lexemes: [{lexeme: escoger, surface: escoj, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: el,
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: yo, lexeme: yo}, {surface: escojo, lexemes: [{lexeme: escoger, surface: escoj, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: el,
           lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo, base: true}, {lexeme: sg}]}]
       reverse: |-
         Hoy yo escojo el regalo
@@ -1546,7 +1538,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer yo deshice mi maleta.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: deshice, lexemes: [{lexeme: deshacer, surface: deshic, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: mi,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: deshice, lexemes: [{lexeme: deshacer, surface: deshic, base: true}, {lexeme: pret.1sg, surface: e}]}, {surface: mi,
           lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer yo deshice mi maleta
@@ -1562,7 +1554,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros deshicimos la maleta.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: deshicimos, lexemes: [{lexeme: deshacer, surface: deshic, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: imos}]}, {surface: la, lexemes: [
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: deshicimos, lexemes: [{lexeme: deshacer, surface: deshic, base: true}, {lexeme: pret.1pl, surface: imos}]}, {surface: la, lexemes: [
             {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Nosotros|Nosotras) deshicimos la maleta
@@ -1578,8 +1570,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi abuela cría a mi primo.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: cría, lexemes: [{lexeme: criar,
-              surface: crí, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo,
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: cría, lexemes: [{lexeme: criar, surface: crí, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo,
           lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Mi abuela cría a mi primo
   translations:
@@ -1593,7 +1584,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos crían a sus hijos.
-      tokens: [{surface: Ellos, lexeme: ellos}, {surface: crían, lexemes: [{lexeme: criar, surface: crí, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: an}]}, {surface: a, lexeme: a}, {surface: sus,
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: crían, lexemes: [{lexeme: criar, surface: crí, base: true}, {lexeme: pres, surface: a}, {lexeme: 3pl, surface: 'n'}]}, {surface: a, lexeme: a}, {surface: sus,
           lexemes: [{lexeme: su, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: hijos, lexemes: [{lexeme: hijo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         (Ellos|Ellas) crían a sus hijos
@@ -1609,7 +1600,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo traduzco el libro.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: traduzco, lexemes: [{lexeme: traducir, surface: traduzc, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: el, lexemes: [{lexeme: el,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: traduzco, lexemes: [{lexeme: traducir, surface: traduzc, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: el, lexemes: [{lexeme: el,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo traduzco el libro
@@ -1625,7 +1616,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy yo traduzco para mi abuelo.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: yo, lexeme: yo}, {surface: traduzco, lexemes: [{lexeme: traducir, surface: traduzc, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: para,
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: yo, lexeme: yo}, {surface: traduzco, lexemes: [{lexeme: traducir, surface: traduzc, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: para,
           lexeme: para}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}]
       reverse: |-
         Hoy yo traduzco para mi abuelo
@@ -1641,7 +1632,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo dos maletas.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dos, lexeme: dos}, {surface: maletas, lexemes: [{lexeme: maleta,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: dos, lexeme: dos}, {surface: maletas, lexemes: [{lexeme: maleta,
               surface: maleta, base: true}, {lexeme: pl, surface: s}]}]
       reverse: |-
         Yo tengo dos maletas
@@ -1673,7 +1664,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo algunas fotos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: algunas, lexemes: [{lexeme: alguno, surface: algun, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: algunas, lexemes: [{lexeme: alguno, surface: algun, base: true},
             {lexeme: fem, surface: a}, {lexeme: pl, surface: s}]}, {surface: fotos, lexemes: [{lexeme: foto, base: true}, {lexeme: pl}]}]
       reverse: |-
         Yo tengo algunas fotos
@@ -1716,7 +1707,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo cien fotos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cien, lexeme: cien}, {surface: fotos, lexemes: [{lexeme: foto,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: cien, lexeme: cien}, {surface: fotos, lexemes: [{lexeme: foto,
               base: true}, {lexeme: pl}]}]
       reverse: |-
         Yo tengo cien fotos
@@ -1841,7 +1832,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella durmió durante el viaje.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: durmió, lexemes: [{lexeme: dormir, surface: durm, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: durante, lexeme: durante},
+      tokens: [{surface: Ella, lexeme: ella}, {surface: durmió, lexemes: [{lexeme: dormir, surface: durm, base: true}, {lexeme: pret.3sg, surface: ió}]}, {surface: durante, lexeme: durante},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: viaje, lexemes: [{lexeme: viaje, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ella durmió durante el viaje
@@ -1902,7 +1893,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él le envía una foto a su mami.
-      tokens: [{surface: Él, lexeme: él}, {surface: le, lexeme: le}, {surface: envía, lexemes: [{lexeme: enviar, surface: enví, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: una, lexemes: [
+      tokens: [{surface: Él, lexeme: él}, {surface: le, lexeme: le}, {surface: envía, lexemes: [{lexeme: enviar, surface: enví, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: una, lexemes: [
             {lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: foto, lexemes: [{lexeme: foto, base: true}, {lexeme: sg}]}, {surface: a, lexeme: a}, {surface: su, lexemes: [{lexeme: su, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}]
       reverse: |-
@@ -1922,7 +1913,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú lo conoces?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: lo, lexeme: lo}, {surface: conoces, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: es}]}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: lo, lexeme: lo}, {surface: conoces, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: pres, surface: e}, {lexeme: 2sg, surface: s}]}]
       reverse: |-
         Tú lo conoces
         lo conoces
@@ -2168,9 +2159,7 @@ sentences:
     es-Latn/standard:
       text: Mi abuelo es muy conocido en el barrio.
       tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
-              base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: conocido, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: part, surface: id}, {lexeme: masc,
-              surface: o}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true, n: 10},
-            {lexeme: sg}]}]
+              base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: conocido, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: part, surface: ido}, {lexeme: masc}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true, n: 9}, {lexeme: sg}]}]
       reverse: Mi abuelo es muy conocido en el barrio
   translations:
     en: My grandfather is very well known in the neighborhood.
@@ -2202,7 +2191,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Deshaz tu maleta ahora.
-      tokens: [{surface: Deshaz, lexemes: [{lexeme: deshacer, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta,
+      tokens: [{surface: Deshaz, lexemes: [{lexeme: deshacer, base: true}, {lexeme: imp.2sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta,
           lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}, {surface: ahora, lexeme: ahora}]
       reverse: Deshaz tu maleta ahora
   translations:
@@ -2219,7 +2208,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi'jo, deshaz la maleta.
-      tokens: [{surface: Mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: sg}]}, {surface: deshaz, lexemes: [{lexeme: deshacer, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: la, lexemes: [
+      tokens: [{surface: Mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: sg}]}, {surface: deshaz, lexemes: [{lexeme: deshacer, base: true}, {lexeme: imp.2sg}]}, {surface: la, lexemes: [
             {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: Mi'jo, deshaz la maleta
   translations:
@@ -2250,7 +2239,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Daniel! ¿Cómo fue el viaje?
-          tokens: [{surface: Daniel, lexeme: daniel}, {surface: Cómo, lexeme: cómo}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el,
+          tokens: [{surface: Daniel, lexeme: daniel}, {surface: Cómo, lexeme: cómo}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret.3sg}]}, {surface: el, lexemes: [{lexeme: el,
                   base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: viaje, lexemes: [{lexeme: viaje, base: true}, {lexeme: sg}]}]
       translations:
         en: Daniel! How was the trip?
@@ -2278,7 +2267,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Fuiste a la playa?
-          tokens: [{surface: Fuiste, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+          tokens: [{surface: Fuiste, lexemes: [{lexeme: ir, base: true}, {lexeme: pret.2sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
             {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
       translations:
         en: Did you go to the beach?
@@ -2287,7 +2276,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, y tomé muchas fotos. El mar es muy azul.
-          tokens: [{surface: Sí, lexeme: sí}, {surface: y, lexeme: y}, {surface: tomé, lexemes: [{lexeme: tomar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: muchas, lexemes: [{lexeme: mucho,
+          tokens: [{surface: Sí, lexeme: sí}, {surface: y, lexeme: y}, {surface: tomé, lexemes: [{lexeme: tomar, base: true}, {lexeme: pret.1sg}]}, {surface: muchas, lexemes: [{lexeme: mucho,
                   base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: fotos, lexemes: [{lexeme: foto, base: true}, {lexeme: pl}]}, {surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
             {surface: mar, lexemes: [{lexeme: mar, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: azul,
               lexemes: [{lexeme: azul, base: true}, {lexeme: masc}, {lexeme: sg}]}]

@@ -534,10 +534,10 @@ def test_the_manifest_says_where_words_are_asked_by_their_parts(
 # fut, subj, subj-past): the lexemes that make them (ADR 0159: es merges lexemes).
 ES_TENSES = [
     "lexeme:pres",
-    "lexeme:pret",
+    "lexeme:pret.1sg",
     "lexeme:impf",
     "lexeme:fut",
-    "lexeme:imp",
+    "lexeme:imp.2sg",
     "lexeme:cond",
     "lexeme:subj",
     "lexeme:subj.impf",

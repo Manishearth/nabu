@@ -89,7 +89,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo duermo en mi cuarto.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: duermo, lexemes: [{lexeme: dormir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en}, {surface: mi, lexemes: [{lexeme: mi, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: duermo, lexemes: [{lexeme: dormir, base: true}, {lexeme: pres.1sg}]}, {surface: en, lexeme: en}, {surface: mi, lexemes: [{lexeme: mi, base: true},
             {lexeme: masc}, {lexeme: sg}]}, {surface: cuarto, lexemes: [{lexeme: cuarto, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] duermo en mi cuarto'
   translations:
@@ -186,8 +186,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hace calor. Pon el ventilador.
-      tokens: [{surface: Hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true}, {lexeme: sg}]}, {surface: Pon, lexemes: [{
-              lexeme: poner, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador,
+      tokens: [{surface: Hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true}, {lexeme: sg}]}, {surface: Pon, lexemes: [{lexeme: poner, base: true}, {lexeme: imp.2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador,
               base: true}, {lexeme: sg}]}]
       reverse: Hace calor Pon el ventilador
   translations:
@@ -331,7 +330,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer yo puse el libro en la mesa.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: puse, lexemes: [{lexeme: poner, surface: pus, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: el, lexemes: [
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: puse, lexemes: [{lexeme: poner, surface: pus, base: true}, {lexeme: pret.1sg, surface: e}]}, {surface: el, lexemes: [
             {lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}]
       reverse: |-
@@ -362,7 +361,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros pondremos la mesa.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: pondremos, lexemes: [{lexeme: poner, surface: pondr, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]}, {surface: la, lexemes: [
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: pondremos, lexemes: [{lexeme: poner, surface: pondr, base: true}, {lexeme: fut.1pl, surface: emos}]}, {surface: la, lexemes: [
             {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Nosotros|Nosotras) pondremos la mesa
@@ -378,7 +377,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo pongo la ropa aquí.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: pongo, lexemes: [{lexeme: poner, surface: pon, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: go}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: pongo, lexemes: [{lexeme: poner, surface: pon, base: true}, {lexeme: pres.1sg, surface: go}]}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
         Yo pongo la ropa aquí
@@ -394,7 +393,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Siempre pongo el agua en la mesa.
-      tokens: [{surface: Siempre, lexeme: siempre}, {surface: pongo, lexemes: [{lexeme: poner, surface: pon, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: go}]}, {surface: el, lexemes: [{lexeme: el,
+      tokens: [{surface: Siempre, lexeme: siempre}, {surface: pongo, lexemes: [{lexeme: poner, surface: pon, base: true}, {lexeme: pres.1sg, surface: go}]}, {surface: el, lexemes: [{lexeme: el,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}]
       reverse: Siempre pongo el agua en la mesa
@@ -438,7 +437,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo jugué con mi primo.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: jugué, lexemes: [{lexeme: jugar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: con, lexeme: con}, {surface: mi, lexemes: [{lexeme: mi, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: jugué, lexemes: [{lexeme: jugar, base: true}, {lexeme: pret.1sg}]}, {surface: con, lexeme: con}, {surface: mi, lexemes: [{lexeme: mi, base: true},
             {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Yo jugué con mi primo
@@ -710,9 +709,8 @@ stories:
       forms:
         es-Latn/standard:
           text: Estoy en el balcón. Desde aquí veo la calle.
-          tokens: [{surface: Estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {
-                  lexeme: sg}]}, {surface: balcón, lexemes: [{lexeme: balcón, base: true}, {lexeme: sg}]}, {surface: Desde, lexeme: desde}, {surface: aquí, lexeme: aquí}, {surface: veo, lexemes: [{lexeme: ver,
-                  base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true}, {
+          tokens: [{surface: Estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres.1sg}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {
+                  lexeme: sg}]}, {surface: balcón, lexemes: [{lexeme: balcón, base: true}, {lexeme: sg}]}, {surface: Desde, lexeme: desde}, {surface: aquí, lexeme: aquí}, {surface: veo, lexemes: [{lexeme: ver, base: true}, {lexeme: pres.1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true}, {
                   lexeme: sg}]}]
       translations:
         en: I'm on the balcony. From here I can see the street.

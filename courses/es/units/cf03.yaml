@@ -199,7 +199,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo un libro.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]},
         {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] tengo un libro'
   translations:
@@ -288,7 +288,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no tengo hermanos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hermanos, lexemes: [{lexeme: hermano,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: hermanos, lexemes: [{lexeme: hermano,
               base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: '[Yo] no tengo hermanos'
   translations:

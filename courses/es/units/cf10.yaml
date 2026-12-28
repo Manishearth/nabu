@@ -20,6 +20,8 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:fut
+  - lexeme:fut.1sg
+  - lexeme:fut.1pl
   - lexeme:fiesta
   - lexeme:después
   - lexeme:ahora
@@ -142,7 +144,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mañana hablaré con él.
-      tokens: [{surface: Mañana, lexeme: mañana}, {surface: hablaré, lexemes: [{lexeme: hablar, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: con, lexeme: con}, {surface: él, lexeme: él}]
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: hablaré, lexemes: [{lexeme: hablar, base: true}, {lexeme: fut.1sg}]}, {surface: con, lexeme: con}, {surface: él, lexeme: él}]
       reverse: |-
         Mañana hablaré con él
         [Yo] hablaré con él mañana
@@ -207,7 +209,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros comeremos temprano.
-      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: comeremos, lexemes: [{lexeme: comer, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: temprano, lexeme: temprano}]
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: comeremos, lexemes: [{lexeme: comer, base: true}, {lexeme: fut.1pl}]}, {surface: temprano, lexeme: temprano}]
       reverse: '[(Nosotros|Nosotras)] comeremos temprano'
   translations:
     en: |-
@@ -268,7 +270,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy yo llego tarde.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: yo, lexeme: yo}, {surface: llego, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tarde, lexeme: tarde}]
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: yo, lexeme: yo}, {surface: llego, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres.1sg}]}, {surface: tarde, lexeme: tarde}]
       reverse: |-
         Hoy [yo] llego tarde
         [Yo] llego tarde hoy
@@ -299,7 +301,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer yo llegué tarde.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: llegué, lexemes: [{lexeme: llegar, surface: llegu, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: tarde,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: llegué, lexemes: [{lexeme: llegar, surface: llegu, base: true}, {lexeme: pret.1sg, surface: é}]}, {surface: tarde,
           lexeme: tarde}]
       reverse: '[Ayer] [yo] llegué tarde [ayer]'
   translations:
@@ -313,7 +315,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer yo vine tarde.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: vine, lexemes: [{lexeme: venir, surface: vin, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: tarde,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: vine, lexemes: [{lexeme: venir, surface: vin, base: true}, {lexeme: pret.1sg, surface: e}]}, {surface: tarde,
           lexeme: tarde}]
       reverse: |-
         Ayer yo vine tarde
@@ -329,7 +331,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella vino temprano.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: temprano, lexeme: temprano}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret.3sg}]}, {surface: temprano, lexeme: temprano}]
       reverse: |-
         Ella vino temprano
         vino temprano
@@ -344,7 +346,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo doy una fiesta.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: doy, lexemes: [{lexeme: dar, surface: d, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: oy}]}, {surface: una, lexemes: [{lexeme: un, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: doy, lexemes: [{lexeme: dar, surface: d, base: true}, {lexeme: pres.1sg, surface: oy}]}, {surface: una, lexemes: [{lexeme: un, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: fiesta, lexemes: [{lexeme: fiesta, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo doy una fiesta
@@ -363,7 +365,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy yo te doy el libro.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: doy, lexemes: [{lexeme: dar, surface: d, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: oy}]},
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: doy, lexemes: [{lexeme: dar, surface: d, base: true}, {lexeme: pres.1sg, surface: oy}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
       reverse: |-
         Hoy yo te doy el libro
@@ -409,7 +411,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes nosotros vivíamos en Cuba.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: vivíamos, lexemes: [{lexeme: vivir, surface: viv, base: true}, {lexeme: impf}, {lexeme: 1pl, surface: íamos}]},
+      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: vivíamos, lexemes: [{lexeme: vivir, surface: viv, base: true}, {lexeme: impf, surface: ía}, {lexeme: 1pl, surface: mos}]},
         {surface: en, lexeme: en}, {surface: Cuba, lexeme: cuba}]
       reverse: |-
         Antes (nosotros|nosotras) vivíamos en Cuba
@@ -457,7 +459,7 @@ sentences:
     es-Latn/standard:
       text: Durante la fiesta nosotros comimos mucho.
       tokens: [{surface: Durante, lexeme: durante}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: fiesta, lexemes: [{lexeme: fiesta, base: true}, {lexeme: sg}]},
-        {surface: nosotros, lexeme: nosotros}, {surface: comimos, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: imos}]}, {surface: mucho, lexeme: mucho.adv}]
+        {surface: nosotros, lexeme: nosotros}, {surface: comimos, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pret.1pl, surface: imos}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
         Durante la fiesta (nosotros|nosotras) comimos mucho
         Durante la fiesta comimos mucho
@@ -523,7 +525,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros creemos que él llega hoy.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: creemos, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: emos}]}, {surface: que, lexeme: que},
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: creemos, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pres, surface: e}, {lexeme: 1pl, surface: mos}]}, {surface: que, lexeme: que},
         {surface: él, lexeme: él}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hoy, lexeme: hoy}]
       reverse: |-
         (Nosotros|Nosotras) creemos que él llega hoy
@@ -578,7 +580,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo te ayudo.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: ayudo, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: ayudo, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pres.1sg, surface: o}]}]
       reverse: |-
         Yo te ayudo
         te ayudo
@@ -608,7 +610,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella ya trabajó hoy.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: ya, lexeme: ya}, {surface: trabajó, lexemes: [{lexeme: trabajar, surface: trabaj, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ó}]}, {surface: hoy,
+      tokens: [{surface: Ella, lexeme: ella}, {surface: ya, lexeme: ya}, {surface: trabajó, lexemes: [{lexeme: trabajar, surface: trabaj, base: true}, {lexeme: pret.3sg, surface: ó}]}, {surface: hoy,
           lexeme: hoy}]
       reverse: |-
         Ella ya trabajó hoy
@@ -624,7 +626,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mañana nosotros podremos comer aquí.
-      tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: podremos, lexemes: [{lexeme: poder, surface: podr, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]},
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: podremos, lexemes: [{lexeme: poder, surface: podr, base: true}, {lexeme: fut.1pl, surface: emos}]},
         {surface: comer, lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
         Mañana (nosotros|nosotras) podremos comer aquí
@@ -640,13 +642,92 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él querrá un café.
-      tokens: [{surface: Él, lexeme: él}, {surface: querrá, lexemes: [{lexeme: querer, surface: querr, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: á}]}, {surface: un, lexemes: [{lexeme: un, base: true},
+      tokens: [{surface: Él, lexeme: él}, {surface: querrá, lexemes: [{lexeme: querer, surface: querr, base: true}, {lexeme: fut, surface: á}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true},
             {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: |-
         Él querrá un café
         querrá un café
   translations:
     en: He('ll| will) want a coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.39
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana yo comeré arroz.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: yo, lexeme: yo}, {surface: comeré, lexemes: [{lexeme: comer, surface: comer, base: true}, {lexeme: fut.1sg, surface: é}]}, {surface: arroz, lexemes: [
+            {lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana yo comeré arroz
+        Mañana comeré arroz
+  translations:
+    en: Tomorrow I('ll| will) eat rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.40
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo trabajaré mañana.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajaré, lexemes: [{lexeme: trabajar, surface: trabajar, base: true}, {lexeme: fut.1sg, surface: é}]}, {surface: mañana, lexeme: mañana}]
+      reverse: |-
+        Yo trabajaré mañana
+        trabajaré mañana
+  translations:
+    en: I('ll| will) work tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.41
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Antes nosotros teníamos una casa.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: teníamos, lexemes: [{lexeme: tener, surface: ten, base: true}, {lexeme: impf, surface: ía}, {lexeme: 1pl,
+              surface: mos}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Antes nosotros teníamos una casa
+        Antes teníamos una casa
+  translations:
+    en: (Before, we had|We used to have) a house.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.42
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él no podía venir.
+      tokens: [{surface: Él, lexeme: él}, {surface: 'no', lexeme: 'no'}, {surface: podía, lexemes: [{lexeme: poder, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: venir, lexemes: [{lexeme: venir,
+              base: true}, {lexeme: inf}]}]
+      reverse: Él no podía venir
+  translations:
+    en: He (couldn't|could not|wasn't able to) come.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.43
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros sabemos que ella trabaja hoy.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: sabemos, lexemes: [{lexeme: saber, surface: sab, base: true}, {lexeme: pres, surface: e}, {lexeme: 1pl, surface: mos}]}, {surface: que, lexeme: que},
+        {surface: ella, lexeme: ella}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hoy, lexeme: hoy}]
+      reverse: |-
+        Nosotros sabemos que ella trabaja hoy
+        Nosotros sabemos que trabaja hoy
+        sabemos que ella trabaja hoy
+        sabemos que trabaja hoy
+  translations:
+    en: We know (that|) she('s working| is working| works) today.
   provenance:
     author: llm:claude@es-gates-v1
     status: draft

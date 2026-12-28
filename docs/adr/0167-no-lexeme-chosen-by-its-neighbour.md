@@ -9,7 +9,8 @@
   beside an audible competitor). Amends, once accepted: packages/katantra/languages/{es,arb,hbo}/notes/rules.md (what each language's
   affixes are), and the lexicons they describe. Built: apc (2026-12-02, 271faa99, with the engine's `vowelDefaults`)
   and chg (2026-12-03: its fleeting vowel, n and y, no dative or genitive chosen by the word before, its plural
-  person endings split; §8, "chg built"); the decisions for es, arb, hbo and uz are recorded in §8 and not built.
+  person endings split; §8, "chg built") and es (2026-12-28; §8, "es built"); the decisions for arb, hbo and uz are
+  recorded in §8 and not built.
 - The owner, 2026-12-01, on es *tengo*: "why is tengo tener + PRES + 1sg? seems like it could easily also be
   tener + PRES.1sg … wouldn't a learner effectively have to learn PRES.1sg, IMPF.1sg, etc. individually anyway?"
   Then: "1sg and 3sg should stay as always-0. we don't want to override person/number, we want to underspecify
@@ -155,6 +156,16 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   predicts every cell of pedir, sentir and dormir. The class is a default (an -ir verb with e or o in its last stem
   syllable changes), with annotations for what stress does (siento, duermo against pido) and for the exceptions
   (sumergir; discernir diphthongs but never rises).
+- **es built** (2026-12-28, [katantra#9](https://github.com/iwsfutcmd/katantra/issues/9); its rules' notes say how each
+  ending was settled). As decided above, and three things the cut showed. `1sg` is gone, not a zero everywhere: where a
+  first person has no ending of its own (hablaba, hablaría, hable) the form is the third person's too, and the course
+  already writes both `sg.verb`; where it has one it is a combo. `pret.2pl` and `fut.2pl` complete the sets, which the
+  course never writes. The imperfect, the conditional and the subjunctives keep a vowel of their own and take the plain
+  person endings, so *hablabas* is habl + aba + s. Why no combo is sound (§5): *habla* ends the word in the vowel *hablo*
+  lacks; *hablaré* and *hablará* both end it after a person that writes nothing; *hablábamos* keeps an a before the -mos
+  of *hablaremos*; the preterite's endings share nothing a tense could own; the short commands (*ten*, *pon*, *haz*) are
+  not the present's *habla*, *come*. All 15,472 cells were written before and after: 213 differ, each wrong before (*no
+  hable* for *no habléis*, *amos* for *vayamos*, *haban* for *hayan*).
 - **arb** (2026-12-02): verbs as built, with mood fused into the five verbs' suffix (`du.ind` -āni, `mpl.sub` -ū,
   `fpl` -na). The template stays with the verb, its base the imperfect stem, the perfect's vowel annotated only
   where it isn't the default. Nouns: the dual and the sound masculine plural fuse with case and state (four lexemes

@@ -202,22 +202,22 @@ describe("the deploy's job (upgradeStored)", () => {
     }
 
     // The form KC (form:pres-1s) was the present tense "estoy bien" teaches (no person was a value es taught), and es
-    // merges lexemes (ADR 0159): it is the present's lexeme, pres, recognized on a card that is read; the senses are
-    // the sentence's lexemes. Its parts are the bundle's, but the person's ending (1sg), which no old KC was.
+    // merges lexemes (ADR 0159): it is the first person's in the present, pres.1sg (ADR 0167), recognized on a card that
+    // is read; the senses are the sentence's lexemes. Its parts are the bundle's.
     const read = (await stored(old[1]?.id ?? ""))?.payload as AnswerSubmitted;
-    expect(read.exercise.parts).toEqual(sentenceParts("s.u01.15").filter((p) => p !== "lexeme:1sg"));
-    expect(sentenceParts("s.u01.15")).toContain("lexeme:1sg");
+    expect(read.exercise.parts).toEqual(sentenceParts("s.u01.15"));
+    expect(sentenceParts("s.u01.15")).toContain("lexeme:pres.1sg");
     expect(creditsOf(read)).toEqual([
       { part: "lexeme:estar", skill: "recognize", status: "right" },
-      { part: "lexeme:pres", skill: "recognize", status: "right" },
+      { part: "lexeme:pres.1sg", skill: "recognize", status: "right" },
       { part: "lexeme:bien", skill: "recognize", status: "right" },
     ]);
     // On a typed card the same lexeme is produced, and so are the others.
     const typed = (await stored(old[2]?.id ?? ""))?.payload as AnswerSubmitted;
-    expect(typed.exercise.parts).toEqual(sentenceParts("s.u01.21").filter((p) => p !== "lexeme:1sg"));
+    expect(typed.exercise.parts).toEqual(sentenceParts("s.u01.21"));
     expect(creditsOf(typed)).toEqual([
       { part: "lexeme:ser", skill: "produce", status: "right" },
-      { part: "lexeme:pres", skill: "produce", status: "wrong" },
+      { part: "lexeme:pres.1sg", skill: "produce", status: "wrong" },
       { part: "lexeme:daniel", skill: "produce", status: "right" },
     ]);
     expect(JSON.stringify(after.map((r) => r.payload))).not.toMatch(/"(?:sense|form|construction):/u);
@@ -251,7 +251,7 @@ describe("the deploy's job (upgradeStored)", () => {
     // The answer was typed: its credits are produced (lexemes, the present's too), now right.
     expect(creditsOf(now)).toEqual([
       { part: "lexeme:ser", skill: "produce", status: "right" },
-      { part: "lexeme:pres", skill: "produce", status: "right" },
+      { part: "lexeme:pres.1sg", skill: "produce", status: "right" },
       { part: "lexeme:daniel", skill: "produce", status: "right" },
     ]);
     expect(now.outcome.labels).toEqual([]);

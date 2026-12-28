@@ -21,7 +21,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: He jugado dominó con abuelo Pepe.
-      tokens: [{surface: He, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: jugado, lexemes: [{lexeme: jugar, base: true}, {lexeme: part}]}, {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 5}, {lexeme: sg}]}, {surface: Pepe, lexeme: pepe}]
+      tokens: [{surface: He, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: jugado, lexemes: [{lexeme: jugar, base: true}, {lexeme: part}]}, {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 5}, {lexeme: sg}]}, {surface: Pepe, lexeme: pepe}]
       reverse: '[Yo] he jugado [al] dominó con (abuelo|mi abuelo|el abuelo) Pepe'
   translations:
     en: (I've|I have) played (dominoes|domino) with (Grandpa|Abuelo|Grandfather|my grandpa|my grandfather) Pepe.
@@ -76,7 +76,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy he tenido mucha suerte.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tenido, lexemes: [{lexeme: tener, base: true}, {lexeme: part}]}, {surface: mucha, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: suerte, lexemes: [{lexeme: suerte, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: tenido, lexemes: [{lexeme: tener, base: true}, {lexeme: part}]}, {surface: mucha, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: suerte, lexemes: [{lexeme: suerte, base: true}, {lexeme: sg}]}]
       reverse: |-
         Hoy [yo] he tenido mucha suerte
         [Yo] he tenido mucha suerte hoy
@@ -104,7 +104,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, abuela, ya he comido.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: comido, lexemes: [{lexeme: comer, base: true}, {lexeme: part}]}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: comido, lexemes: [{lexeme: comer, base: true}, {lexeme: part}]}]
       reverse: Sí (abuela|mi abuela) (ya [yo] he comido|ya [yo] comí|yo ya he comido|yo ya comí)
   translations:
     en: |-
@@ -116,7 +116,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Todavía no he hablado con tía Marisol.
-      tokens: [{surface: Todavía, lexeme: todavía}, {surface: 'no', lexeme: 'no'}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hablado, lexemes: [{lexeme: hablar, base: true}, {lexeme: part}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 6}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
+      tokens: [{surface: Todavía, lexeme: todavía}, {surface: 'no', lexeme: 'no'}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: hablado, lexemes: [{lexeme: hablar, base: true}, {lexeme: part}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 6}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
       reverse: |-
         (Todavía|Todavía yo|Yo todavía|Aún|Yo aún) no he hablado con (tía|mi tía) Marisol
         [Yo] no he hablado con (tía|mi tía) Marisol (todavía|aún)
@@ -155,7 +155,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo nunca he ido a Cuba.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ido, lexemes: [{lexeme: ir, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Cuba, lexeme: cuba, n: 6}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: ido, lexemes: [{lexeme: ir, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Cuba, lexeme: cuba, n: 6}]
       reverse: |-
         [Yo] nunca he (ido a|estado en) Cuba
         [Yo] no he (ido a|estado en) Cuba nunca
@@ -221,7 +221,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ya te he dicho que no, Lili.
-      tokens: [{surface: Ya, lexeme: ya}, {surface: te, lexeme: te}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dicho, lexemes: [{lexeme: decir, base: true}, {lexeme: part}]}, {surface: que, lexeme: que}, {surface: 'no', lexeme: 'no'}, {surface: Lili, lexeme: lili}]
+      tokens: [{surface: Ya, lexeme: ya}, {surface: te, lexeme: te}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: dicho, lexemes: [{lexeme: decir, base: true}, {lexeme: part}]}, {surface: que, lexeme: que}, {surface: 'no', lexeme: 'no'}, {surface: Lili, lexeme: lili}]
       reverse: (Ya te he dicho|Ya yo te he dicho|Te he dicho ya|Ya te dije|Ya yo te dije|Te dije ya) que no Lili
   translations:
     en: |-
@@ -373,7 +373,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tengo una data con cinco dobles.
-      tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true, n: 1}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: data, lexemes: [{lexeme: data, base: true, n: 3, head: 1, rel: obj}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: cinco, lexeme: cinco, n: 5}, {surface: dobles, lexemes: [{lexeme: doble, base: true, n: 6, head: 3, rel: nmod}, {lexeme: pl}]}]
+      tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true, n: 1}, {lexeme: pres.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: data, lexemes: [{lexeme: data, base: true, n: 3, head: 1, rel: obj}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: cinco, lexeme: cinco, n: 5}, {surface: dobles, lexemes: [{lexeme: doble, base: true, n: 6, head: 3, rel: nmod}, {lexeme: pl}]}]
       reverse: '[Yo] tengo una data con cinco dobles'
   translations:
     en: (I have|I've got) a hand with five doubles.
@@ -382,7 +382,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No tengo fichas con seis. Paso.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: fichas, lexemes: [{lexeme: ficha, base: true}, {lexeme: pl}]}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: seis, lexeme: seis, n: 5}, {surface: Paso, lexemes: [{lexeme: pasar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: fichas, lexemes: [{lexeme: ficha, base: true}, {lexeme: pl}]}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: seis, lexeme: seis, n: 5}, {surface: Paso, lexemes: [{lexeme: pasar, base: true}, {lexeme: pres.1sg}]}]
       reverse: |-
         [Yo] no tengo (fichas|ninguna ficha) con (seis|un seis) [así que] [yo] paso
         [Yo] paso [porque] no tengo (fichas|ninguna ficha) con (seis|un seis)
@@ -441,8 +441,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo he abierto la maleta.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: abierto, lexemes: [{lexeme: abrir, surface: abiert, base: true},
-            {lexeme: part, surface: o}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: abierto, lexemes: [{lexeme: abrir, base: true}, {lexeme: part}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo he abierto la maleta
         he abierto la maleta
@@ -506,7 +505,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo siempre pierdo la guagua.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: siempre, lexeme: siempre}, {surface: pierdo, lexemes: [{lexeme: perder, surface: pierd, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: la,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: siempre, lexeme: siempre}, {surface: pierdo, lexemes: [{lexeme: perder, surface: pierd, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo siempre pierdo la guagua
@@ -523,7 +522,7 @@ sentences:
     es-Latn/standard:
       text: Mi primo bateó un jonrón.
       tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: bateó,
-          lexemes: [{lexeme: batear, surface: bate, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ó}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: jonrón,
+          lexemes: [{lexeme: batear, surface: bate, base: true}, {lexeme: pret.3sg, surface: ó}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: jonrón,
           lexemes: [{lexeme: jonrón, base: true}, {lexeme: sg}]}]
       reverse: Mi primo bateó un jonrón
   translations:
@@ -537,7 +536,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo voy al parque.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: al, lexeme: al}, {surface: parque, lexemes: [{lexeme: parque, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: al, lexeme: al}, {surface: parque, lexemes: [{lexeme: parque, base: true},
             {lexeme: sg}]}]
       reverse: |-
         Yo voy al parque
@@ -553,7 +552,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo vivo cerca del parque.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cerca, lexeme: cerca}, {surface: del, lexeme: del}, {surface: parque,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}, {surface: cerca, lexeme: cerca}, {surface: del, lexeme: del}, {surface: parque,
           lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo vivo cerca del parque
@@ -570,7 +569,7 @@ sentences:
     es-Latn/standard:
       text: El parque donde nosotros jugamos está cerca.
       tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}, {surface: donde, lexeme: donde},
-        {surface: nosotros, lexeme: nosotros}, {surface: jugamos, lexemes: [{lexeme: jugar, surface: jug, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: está, lexemes: [{lexeme: estar,
+        {surface: nosotros, lexeme: nosotros}, {surface: jugamos, lexemes: [{lexeme: jugar, surface: jug, base: true}, {lexeme: pres, surface: a}, {lexeme: 1pl, surface: mos}]}, {surface: está, lexemes: [{lexeme: estar,
               base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cerca, lexeme: cerca}]
       reverse: |-
         El parque donde (nosotros|nosotras) jugamos está cerca
@@ -586,7 +585,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo he comprado la leche.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: comprado, lexemes: [{lexeme: comprar, surface: compr, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: comprado, lexemes: [{lexeme: comprar, surface: compr, base: true},
             {lexeme: part, surface: ado}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo he comprado la leche
@@ -619,7 +618,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo nunca tomo cerveza.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: tomo, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cerveza, lexemes: [{lexeme: cerveza,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: tomo, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres.1sg}]}, {surface: cerveza, lexemes: [{lexeme: cerveza,
               base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo nunca tomo cerveza
@@ -681,7 +680,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo todavía vivo en Hialeah.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: todavía, lexeme: todavía}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en}, {surface: Hialeah,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: todavía, lexeme: todavía}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}, {surface: en, lexeme: en}, {surface: Hialeah,
           lexeme: hialeah}]
       reverse: |-
         Yo todavía vivo en Hialeah
@@ -723,7 +722,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuelo, yo nunca he jugado aquí en el parque.
-          tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: jugado, lexemes: [{lexeme: jugar, base: true}, {lexeme: part}]}, {surface: aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true, n: 9}, {lexeme: sg}]}]
+          tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: jugado, lexemes: [{lexeme: jugar, base: true}, {lexeme: part}]}, {surface: aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true, n: 9}, {lexeme: sg}]}]
       translations:
         en: Grandpa, I've never played here in the park.
   - line:
@@ -744,7 +743,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Buenas tardes, abuelo. Yo voy a jugar con su amigo.
-          tokens: [{surface: Buenas, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: tardes, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: pl}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: jugar, lexemes: [{lexeme: jugar, base: true}, {lexeme: inf}]}, {surface: con, lexeme: con, n: 8, head: 10, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: amigo, lexemes: [{lexeme: amigo, base: true, n: 10}, {lexeme: sg}]}]
+          tokens: [{surface: Buenas, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: tardes, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: pl}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: jugar, lexemes: [{lexeme: jugar, base: true}, {lexeme: inf}]}, {surface: con, lexeme: con, n: 8, head: 10, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: amigo, lexemes: [{lexeme: amigo, base: true, n: 10}, {lexeme: sg}]}]
       translations:
         en: Good afternoon, Grandpa. I'm going to play with your friend.
   - choose:
@@ -769,7 +768,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Yo! Y tengo una data muy buena.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: Y, lexeme: y}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: data, lexemes: [{lexeme: data, base: true, n: 5}, {lexeme: sg}]}, {surface: muy, lexeme: muy}, {surface: buena, lexemes: [{lexeme: bueno, base: true, n: 7, head: 5, rel: amod}, {lexeme: fem}, {lexeme: sg}]}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: Y, lexeme: y}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: data, lexemes: [{lexeme: data, base: true, n: 5}, {lexeme: sg}]}, {surface: muy, lexeme: muy}, {surface: buena, lexemes: [{lexeme: bueno, base: true, n: 7, head: 5, rel: amod}, {lexeme: fem}, {lexeme: sg}]}]
       translations:
         en: Me! And I have a very good hand.
   - line:
@@ -785,7 +784,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Paso. No tengo fichas con nueve.
-          tokens: [{surface: Paso, lexemes: [{lexeme: pasar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: 'No', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: fichas, lexemes: [{lexeme: ficha, base: true}, {lexeme: pl}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: nueve, lexeme: nueve, n: 6}]
+          tokens: [{surface: Paso, lexemes: [{lexeme: pasar, base: true}, {lexeme: pres.1sg}]}, {surface: 'No', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: fichas, lexemes: [{lexeme: ficha, base: true}, {lexeme: pl}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: nueve, lexeme: nueve, n: 6}]
       translations:
         en: I pass. I don't have any tiles with a nine.
   - line:
@@ -838,7 +837,7 @@ stories:
       forms:
         es-Latn/standard:
           text: He perdido muchas veces, mi'jo. ¡Pero hoy no!
-          tokens: [{surface: He, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: perdido, lexemes: [{lexeme: perder, base: true}, {lexeme: part}]}, {surface: muchas, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: veces, lexemes: [{lexeme: vez, base: true}, {lexeme: pl}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Pero, lexeme: pero}, {surface: hoy, lexeme: hoy}, {surface: 'no', lexeme: 'no'}]
+          tokens: [{surface: He, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: perdido, lexemes: [{lexeme: perder, base: true}, {lexeme: part}]}, {surface: muchas, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: veces, lexemes: [{lexeme: vez, base: true}, {lexeme: pl}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Pero, lexeme: pero}, {surface: hoy, lexeme: hoy}, {surface: 'no', lexeme: 'no'}]
       translations:
         en: I've lost many times, son. But not today!
   - line:
@@ -854,7 +853,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Los Marlins? Yo soy de los Industriales, mi'jo.
-          tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: Marlins, lexeme: marlins, n: 2}, {surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: los, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: Industriales, lexeme: industriales, n: 7}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+          tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: Marlins, lexeme: marlins, n: 2}, {surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: los, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: Industriales, lexeme: industriales, n: 7}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: The Marlins? I root for Industriales, son.
   - line:

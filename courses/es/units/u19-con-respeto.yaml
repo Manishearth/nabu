@@ -51,7 +51,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Siempre le hablo de usted a doña Ofelia.
-      tokens: [{surface: Siempre, lexeme: siempre}, {surface: le, lexeme: le}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: usted, lexeme: usted, n: 5}, {surface: a, lexeme: a, n: 6, head: 7, rel: case}, {surface: doña, lexemes: [{lexeme: don, base: true, n: 7}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}]
+      tokens: [{surface: Siempre, lexeme: siempre}, {surface: le, lexeme: le}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres.1sg}]}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: usted, lexeme: usted, n: 5}, {surface: a, lexeme: a, n: 6, head: 7, rel: case}, {surface: doña, lexemes: [{lexeme: don, base: true, n: 7}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}]
       reverse: |-
         [Yo] siempre le hablo de usted a doña Ofelia
         A doña Ofelia [yo] siempre le hablo de usted
@@ -67,7 +67,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Doña Ofelia me habla de tú, pero yo le hablo de usted.
-      tokens: [{surface: Doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: me, lexeme: me}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: tú, lexeme: tú, n: 6}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: le, lexeme: le}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de, n: 11, head: 12, rel: case}, {surface: usted, lexeme: usted, n: 12}]
+      tokens: [{surface: Doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: me, lexeme: me}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: tú, lexeme: tú, n: 6}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: le, lexeme: le}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres.1sg}]}, {surface: de, lexeme: de, n: 11, head: 12, rel: case}, {surface: usted, lexeme: usted, n: 12}]
       reverse: |-
         Doña Ofelia me habla de tú pero [yo] le hablo de usted
         Doña Ofelia me trata de tú pero [yo] la trato de usted
@@ -83,7 +83,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cómo amaneció usted, don Pepe?
-      tokens: [{surface: Cómo, lexeme: cómo}, {surface: amaneció, lexemes: [{lexeme: amanecer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}, {surface: don, lexemes: [{lexeme: don, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Pepe, lexeme: pepe}]
+      tokens: [{surface: Cómo, lexeme: cómo}, {surface: amaneció, lexemes: [{lexeme: amanecer, base: true}, {lexeme: pret.3sg}]}, {surface: usted, lexeme: usted}, {surface: don, lexemes: [{lexeme: don, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Pepe, lexeme: pepe}]
       reverse: |-
         (Cómo amaneció [usted]|Cómo usted amaneció) don Pepe
         Don Pepe (cómo amaneció [usted]|cómo usted amaneció)
@@ -96,7 +96,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Bendición, abuela! Me voy para el trabajo.
-      tokens: [{surface: Bendición, lexemes: [{lexeme: bendición, base: true}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Me, lexeme: me}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: para, lexeme: para, n: 5, head: 7, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: trabajo, lexemes: [{lexeme: trabajo, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Bendición, lexemes: [{lexeme: bendición, base: true}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Me, lexeme: me}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: para, lexeme: para, n: 5, head: 7, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: trabajo, lexemes: [{lexeme: trabajo, base: true, n: 7}, {lexeme: sg}]}]
       reverse: '[La] bendición (abuela|abuelita) [ya] me voy (para el|al|pa''l) trabajo'
   translations:
     en: (Bless me|Your blessing|Give me your blessing), (Grandma|Grandmother|Granny|Abuela)! (I'm|I am) (leaving|going|off) (for work|to work).
@@ -127,7 +127,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Con los mayores, yo hablo con respeto.
-      tokens: [{surface: Con, lexeme: con}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: mayores, lexemes: [{lexeme: mayor, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: yo, lexeme: yo}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: respeto, lexemes: [{lexeme: respeto, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Con, lexeme: con}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: mayores, lexemes: [{lexeme: mayor, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: yo, lexeme: yo}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres.1sg}]}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: respeto, lexemes: [{lexeme: respeto, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         Con los mayores [yo] hablo con respeto
         [Yo] hablo con respeto (con|a) los mayores
@@ -140,7 +140,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Por la noche, le pido la bendición a mi abuela.
-      tokens: [{surface: Por, lexeme: por, n: 1, head: 3, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 3}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: pido, lexemes: [{lexeme: pedir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bendición, lexemes: [{lexeme: bendición, base: true, n: 7}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 8, head: 10, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 10}, {lexeme: sg}]}]
+      tokens: [{surface: Por, lexeme: por, n: 1, head: 3, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 3}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: pido, lexemes: [{lexeme: pedir, base: true}, {lexeme: pres.1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bendición, lexemes: [{lexeme: bendición, base: true, n: 7}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 8, head: 10, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 10}, {lexeme: sg}]}]
       reverse: |-
         (Por|En) la noche [yo] le pido la bendición a (mi abuela|la abuela|abuela)
         [Yo] le pido la bendición a (mi abuela|la abuela|abuela) (por|en) la noche
@@ -164,7 +164,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Con permiso, señora, ¿puedo pasar?
-      tokens: [{surface: Con, lexeme: con, n: 1, head: 2, rel: case}, {surface: permiso, lexemes: [{lexeme: permiso, base: true, n: 2}, {lexeme: sg}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: pasar, lexemes: [{lexeme: pasar, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Con, lexeme: con, n: 1, head: 2, rel: case}, {surface: permiso, lexemes: [{lexeme: permiso, base: true, n: 2}, {lexeme: sg}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres.1sg}]}, {surface: pasar, lexemes: [{lexeme: pasar, base: true}, {lexeme: inf}]}]
       reverse: |-
         Con permiso señora (puedo pasar|se puede pasar|se puede)
         Con permiso, señora, ¿puedo entrar?
@@ -178,7 +178,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Disculpe, señor, ¿dónde está la parada de la guagua?
-      tokens: [{surface: Disculpe, lexemes: [{lexeme: disculpar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: señor, lexemes: [{lexeme: señor, base: true}, {lexeme: sg}]}, {surface: dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: parada, lexemes: [{lexeme: parada, base: true, n: 6}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 7, head: 9, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: Disculpe, lexemes: [{lexeme: disculpar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: señor, lexemes: [{lexeme: señor, base: true}, {lexeme: sg}]}, {surface: dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: parada, lexemes: [{lexeme: parada, base: true, n: 6}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 7, head: 9, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 9}, {lexeme: sg}]}]
       reverse: (Disculpe|Perdone|Perdón) señor (dónde está|dónde queda) la parada (de la guagua|del autobús|del bus)
   translations:
     en: (Excuse me|Sorry|Pardon me), sir, (where's|where is) the bus stop?
@@ -190,7 +190,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Perdone, señora, ¿usted vive en este barrio?
-      tokens: [{surface: Perdone, lexemes: [{lexeme: perdonar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: usted, lexeme: usted, n: 3, head: 4, rel: nsubj}, {surface: vive, lexemes: [{lexeme: vivir, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: este, lexemes: [{lexeme: este, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Perdone, lexemes: [{lexeme: perdonar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: usted, lexeme: usted, n: 3, head: 4, rel: nsubj}, {surface: vive, lexemes: [{lexeme: vivir, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: este, lexemes: [{lexeme: este, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true, n: 7}, {lexeme: sg}]}]
       reverse: (Perdone|Disculpe|Perdón) señora (usted vive|vive [usted]) en este barrio
   translations:
     en: (Excuse me|Sorry|Pardon me), (ma'am|madam), do you live in this (neighbourhood|neighborhood)?
@@ -202,7 +202,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Pase, pase, doña Ofelia. Está en su casa.
-      tokens: [{surface: Pase, lexemes: [{lexeme: pasar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: pase, lexemes: [{lexeme: pasar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: Está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: Pase, lexemes: [{lexeme: pasar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: pase, lexemes: [{lexeme: pasar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: Está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 8}, {lexeme: sg}]}]
       reverse: (Pase [pase]|Pase adelante|Adelante|Entre) doña Ofelia (está [usted] en su casa|usted está en su casa|esta es su casa)
   translations:
     en: |-
@@ -216,7 +216,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Disculpe la molestia, señora. ¿Está su hijo en casa?
-      tokens: [{surface: Disculpe, lexemes: [{lexeme: disculpar, base: true, n: 1}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: molestia, lexemes: [{lexeme: molestia, base: true, n: 3, head: 1, rel: obj}, {lexeme: sg}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Está, lexemes: [{lexeme: estar, base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: su, lexemes: [{lexeme: su, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: hijo, lexemes: [{lexeme: hijo, base: true, n: 7, head: 5, rel: nsubj}, {lexeme: masc}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: Disculpe, lexemes: [{lexeme: disculpar, base: true, n: 1}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: molestia, lexemes: [{lexeme: molestia, base: true, n: 3, head: 1, rel: obj}, {lexeme: sg}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Está, lexemes: [{lexeme: estar, base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: su, lexemes: [{lexeme: su, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: hijo, lexemes: [{lexeme: hijo, base: true, n: 7, head: 5, rel: nsubj}, {lexeme: masc}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 9}, {lexeme: sg}]}]
       reverse: (Disculpe|Perdone) la molestia señora (está su hijo|su hijo está) en (casa|la casa)
   translations:
     en: |-
@@ -257,7 +257,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Disculpe, señora, ¿me podría ayudar?
-      tokens: [{surface: Disculpe, lexemes: [{lexeme: disculpar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: podría, lexemes: [{lexeme: poder, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: ayudar, lexemes: [{lexeme: ayudar, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Disculpe, lexemes: [{lexeme: disculpar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: podría, lexemes: [{lexeme: poder, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: ayudar, lexemes: [{lexeme: ayudar, base: true}, {lexeme: inf}]}]
       reverse: (Disculpe|Perdone) señora (me podría ayudar [usted]|usted me podría ayudar|podría ayudarme|me puede ayudar|puede ayudarme)
   translations:
     en: (Excuse me|Sorry|Pardon me), (ma'am|madam), (could|would|can) you help me?
@@ -355,7 +355,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo iría con ustedes, pero hoy trabajo.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: iría, lexemes: [{lexeme: ir, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}, n: 4}, {surface: pero, lexeme: pero}, {surface: hoy, lexeme: hoy}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: iría, lexemes: [{lexeme: ir, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}, n: 4}, {surface: pero, lexeme: pero}, {surface: hoy, lexeme: hoy}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}]
       reverse: |-
         [Yo] iría con ustedes pero hoy (trabajo|tengo que trabajar|estoy trabajando)
         [Yo] iría con ustedes pero (trabajo|tengo que trabajar|estoy trabajando) hoy
@@ -379,7 +379,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Voy a llamar al médico de abuelo.
-      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: llamar, lexemes: [{lexeme: llamar, base: true}, {lexeme: inf}]}, {surface: al, lexeme: al, n: 4, head: 5, rel: case}, {surface: médico, lexemes: [{lexeme: médico, base: true, n: 5}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: llamar, lexemes: [{lexeme: llamar, base: true}, {lexeme: inf}]}, {surface: al, lexeme: al, n: 4, head: 5, rel: case}, {surface: médico, lexemes: [{lexeme: médico, base: true, n: 5}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         [Yo] voy a llamar al (médico|doctor) (de abuelo|de mi abuelo|del abuelo)
         Llamaré al médico de abuelo
@@ -410,7 +410,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Consultorio, buenos días. ¿En qué le puedo ayudar?
-      tokens: [{surface: Consultorio, lexemes: [{lexeme: consultorio, base: true}, {lexeme: sg}]}, {surface: buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: En, lexeme: en, n: 4, head: 5, rel: case}, {surface: qué, lexeme: qué, n: 5}, {surface: le, lexeme: le}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ayudar, lexemes: [{lexeme: ayudar, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Consultorio, lexemes: [{lexeme: consultorio, base: true}, {lexeme: sg}]}, {surface: buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: En, lexeme: en, n: 4, head: 5, rel: case}, {surface: qué, lexeme: qué, n: 5}, {surface: le, lexeme: le}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres.1sg}]}, {surface: ayudar, lexemes: [{lexeme: ayudar, base: true}, {lexeme: inf}]}]
       reverse: '[Consultorio] (buenos días|buen día|buenas) (en qué le puedo ayudar|en qué puedo ayudarle|en qué lo puedo ayudar|en qué la puedo ayudar)'
   translations:
     en: |-
@@ -462,7 +462,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros arreglaríamos el ventilador.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: arreglaríamos, lexemes: [{lexeme: arreglar, surface: arreglar, base: true}, {lexeme: cond}, {lexeme: 1pl, surface: íamos}]}, {surface: el,
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: arreglaríamos, lexemes: [{lexeme: arreglar, surface: arreglar, base: true}, {lexeme: cond, surface: ía}, {lexeme: 1pl, surface: mos}]}, {surface: el,
           lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Nosotros|Nosotras) arreglaríamos el ventilador
@@ -481,7 +481,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayuda a mi abuela.
-      tokens: [{surface: Ayuda, lexemes: [{lexeme: ayudar, surface: Ayud, base: true}, {lexeme: imp}, {lexeme: 2sg, surface: a}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true},
+      tokens: [{surface: Ayuda, lexemes: [{lexeme: ayudar, surface: Ayud, base: true}, {lexeme: imp.2sg, surface: a}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: Ayuda a mi abuela
   translations:
@@ -498,7 +498,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tú ayudas a mi abuela.
-      tokens: [{surface: Tú, lexeme: tú}, {surface: ayudas, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: as}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [
+      tokens: [{surface: Tú, lexeme: tú}, {surface: ayudas, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pres, surface: a}, {lexeme: 2sg, surface: s}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [
             {lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Tú ayudas a mi abuela
@@ -517,7 +517,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tú abrirías la maleta.
-      tokens: [{surface: Tú, lexeme: tú}, {surface: abrirías, lexemes: [{lexeme: abrir, surface: abrir, base: true}, {lexeme: cond}, {lexeme: 2sg, surface: ías}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Tú, lexeme: tú}, {surface: abrirías, lexemes: [{lexeme: abrir, surface: abrir, base: true}, {lexeme: cond, surface: ía}, {lexeme: 2sg, surface: s}]}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
         Tú abrirías la maleta
@@ -536,7 +536,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tú arreglarías el ventilador.
-      tokens: [{surface: Tú, lexeme: tú}, {surface: arreglarías, lexemes: [{lexeme: arreglar, surface: arreglar, base: true}, {lexeme: cond}, {lexeme: 2sg, surface: ías}]}, {surface: el, lexemes: [{lexeme: el,
+      tokens: [{surface: Tú, lexeme: tú}, {surface: arreglarías, lexemes: [{lexeme: arreglar, surface: arreglar, base: true}, {lexeme: cond, surface: ía}, {lexeme: 2sg, surface: s}]}, {surface: el, lexemes: [{lexeme: el,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: |-
         Tú arreglarías el ventilador
@@ -552,7 +552,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer ellos ayudaron a mi abuela.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: ayudaron, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: aron}]},
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: ayudaron, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pret.3pl, surface: aron}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer (ellos|ellas) ayudaron a mi abuela
@@ -568,7 +568,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos abrirían la maleta.
-      tokens: [{surface: Ellos, lexeme: ellos}, {surface: abrirían, lexemes: [{lexeme: abrir, surface: abrir, base: true}, {lexeme: cond}, {lexeme: 3pl, surface: ían}]}, {surface: la, lexemes: [{lexeme: el,
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: abrirían, lexemes: [{lexeme: abrir, surface: abrir, base: true}, {lexeme: cond, surface: ía}, {lexeme: 3pl, surface: 'n'}]}, {surface: la, lexemes: [{lexeme: el,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Ellos|Ellas) abrirían la maleta
@@ -584,7 +584,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer ella ayudó a mi abuela.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: ayudó, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ó}]}, {surface: a,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: ayudó, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pret.3sg, surface: ó}]}, {surface: a,
           lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer ella ayudó a mi abuela
@@ -600,7 +600,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella arreglaría el ventilador.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: arreglaría, lexemes: [{lexeme: arreglar, surface: arreglar, base: true}, {lexeme: cond}, {lexeme: sg.verb, surface: ía}]}, {surface: el, lexemes: [
+      tokens: [{surface: Ella, lexeme: ella}, {surface: arreglaría, lexemes: [{lexeme: arreglar, surface: arreglar, base: true}, {lexeme: cond, surface: ía}, {lexeme: sg.verb}]}, {surface: el, lexemes: [
             {lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: Ella arreglaría el ventilador
   translations:
@@ -617,7 +617,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayúdame con la maleta.
-      tokens: [{surface: Ayúdame, lexemes: [{lexeme: ayudar, surface: Ayúd, base: true}, {lexeme: imp}, {lexeme: 2sg, surface: a}, {lexeme: me, surface: me}]}, {surface: con, lexeme: con}, {surface: la,
+      tokens: [{surface: Ayúdame, lexemes: [{lexeme: ayudar, surface: Ayúd, base: true}, {lexeme: imp.2sg, surface: a}, {lexeme: me, surface: me}]}, {surface: con, lexeme: con}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: Ayúdame con la maleta
   translations:
@@ -676,7 +676,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo trabajo para ayudar a mi familia.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: para, lexeme: para}, {surface: ayudar, lexemes: [{lexeme: ayudar,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: para, lexeme: para}, {surface: ayudar, lexemes: [{lexeme: ayudar,
               base: true}, {lexeme: inf}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true},
             {lexeme: sg}]}]
       reverse: |-
@@ -851,7 +851,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Qué bolá? Mi'jo, yo no soy tu asere. ¡Soy doña Ofelia!
-          tokens: [{surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: Mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: yo, lexeme: yo, n: 4, head: 6, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 6}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: asere, lexemes: [{lexeme: asere, base: true, n: 8}, {lexeme: sg}]}, {surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}]
+          tokens: [{surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: Mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: yo, lexeme: yo, n: 4, head: 6, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 6}, {lexeme: pres.1sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: asere, lexemes: [{lexeme: asere, base: true, n: 8}, {lexeme: sg}]}, {surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}]
       translations:
         en: '"What''s up"? Son, I''m not your buddy. I''m Doña Ofelia!'
   - choose:
@@ -868,7 +868,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Perdone, doña Ofelia. ¿Cómo está usted?
-          tokens: [{surface: Perdone, lexemes: [{lexeme: perdonar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: Cómo, lexeme: cómo}, {surface: está, lexemes: [{lexeme: estar, base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted, n: 6, head: 5, rel: nsubj}]
+          tokens: [{surface: Perdone, lexemes: [{lexeme: perdonar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: Cómo, lexeme: cómo}, {surface: está, lexemes: [{lexeme: estar, base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted, n: 6, head: 5, rel: nsubj}]
       translations:
         en: Sorry, Doña Ofelia. How are you?
   - line:
@@ -900,7 +900,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Mi'jo, ¿tú me podrías llamar al consultorio? Necesito una cita.
-          tokens: [{surface: Mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: me, lexeme: me}, {surface: podrías, lexemes: [{lexeme: poder, base: true}, {lexeme: cond}, {lexeme: 2sg}]}, {surface: llamar, lexemes: [{lexeme: llamar, base: true}, {lexeme: inf}]}, {surface: al, lexeme: al, n: 6, head: 7, rel: case}, {surface: consultorio, lexemes: [{lexeme: consultorio, base: true, n: 7}, {lexeme: sg}]}, {surface: Necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cita, lexemes: [{lexeme: cita, base: true, n: 10}, {lexeme: sg}]}]
+          tokens: [{surface: Mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: me, lexeme: me}, {surface: podrías, lexemes: [{lexeme: poder, base: true}, {lexeme: cond}, {lexeme: 2sg}]}, {surface: llamar, lexemes: [{lexeme: llamar, base: true}, {lexeme: inf}]}, {surface: al, lexeme: al, n: 6, head: 7, rel: case}, {surface: consultorio, lexemes: [{lexeme: consultorio, base: true, n: 7}, {lexeme: sg}]}, {surface: Necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cita, lexemes: [{lexeme: cita, base: true, n: 10}, {lexeme: sg}]}]
       translations:
         en: Son, could you call the doctor's office for me? I need an appointment.
   - choose:
@@ -916,7 +916,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Consultorio, buenos días. ¿En qué le puedo ayudar?
-          tokens: [{surface: Consultorio, lexemes: [{lexeme: consultorio, base: true}, {lexeme: sg}]}, {surface: buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: En, lexeme: en, n: 4, head: 5, rel: case}, {surface: qué, lexeme: qué, n: 5}, {surface: le, lexeme: le}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ayudar, lexemes: [{lexeme: ayudar, base: true}, {lexeme: inf}]}]
+          tokens: [{surface: Consultorio, lexemes: [{lexeme: consultorio, base: true}, {lexeme: sg}]}, {surface: buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: En, lexeme: en, n: 4, head: 5, rel: case}, {surface: qué, lexeme: qué, n: 5}, {surface: le, lexeme: le}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres.1sg}]}, {surface: ayudar, lexemes: [{lexeme: ayudar, base: true}, {lexeme: inf}]}]
       translations:
         en: Doctor's office, good morning. How can I help you?
   - line:
@@ -969,7 +969,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y? ¿Tú le hablaste de usted?
-          tokens: [{surface: Y, lexeme: y}, {surface: Tú, lexeme: tú}, {surface: le, lexeme: le}, {surface: hablaste, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: usted, lexeme: usted, n: 6}]
+          tokens: [{surface: Y, lexeme: y}, {surface: Tú, lexeme: tú}, {surface: le, lexeme: le}, {surface: hablaste, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret.2sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: usted, lexeme: usted, n: 6}]
       translations:
         en: So? Did you use usted with her?
   - line:

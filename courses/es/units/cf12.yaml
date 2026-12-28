@@ -60,7 +60,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no quiero nada.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nada, lexeme: nada}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: nada, lexeme: nada}]
       reverse: '[Yo] no quiero nada'
   translations:
     en: |-
@@ -156,7 +156,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no tengo ningún libro.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ningún, lexemes: [{lexeme: ninguno,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: ningún, lexemes: [{lexeme: ninguno,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] no tengo ningún libro'
   translations:
@@ -259,8 +259,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo mismo lo hice.
-      tokens: [{surface: Yo, lexeme: yo, n: 1}, {surface: mismo, lexemes: [{lexeme: mismo, base: true, n: 2, head: 1, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lo, lexeme: lo}, {surface: hice, lexemes: [{lexeme: hacer, base: true},
-            {lexeme: pret}, {lexeme: 1sg}]}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1}, {surface: mismo, lexemes: [{lexeme: mismo, base: true, n: 2, head: 1, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lo, lexeme: lo}, {surface: hice, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret.1sg}]}]
       reverse: Yo mismo lo hice
   translations:
     en: |-
@@ -290,7 +289,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Pues no sé.
-      tokens: [{surface: Pues, lexeme: pues}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Pues, lexeme: pues}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres.1sg}]}]
       reverse: Pues no sé
   translations:
     en: |-
@@ -411,7 +410,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo quiero algo.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: algo, lexeme: algo}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: algo, lexeme: algo}]
       reverse: |-
         Yo quiero algo
         quiero algo
@@ -454,7 +453,7 @@ sentences:
     es-Latn/standard:
       text: Algún día yo iré a Cuba.
       tokens: [{surface: Algún, lexemes: [{lexeme: alguno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: día, lexemes: [{lexeme: día, base: true}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: iré,
-          lexemes: [{lexeme: ir, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: Cuba, lexeme: cuba}]
+          lexemes: [{lexeme: ir, base: true}, {lexeme: fut.1sg}]}, {surface: a, lexeme: a}, {surface: Cuba, lexeme: cuba}]
       reverse: |-
         Algún día yo iré a Cuba
         Algún día iré a Cuba
@@ -469,7 +468,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo como así.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: así, lexeme: así}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres.1sg}]}, {surface: así, lexeme: así}]
       reverse: |-
         Yo como así
         como así
@@ -650,7 +649,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no veo a nadie.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: veo, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: nadie, lexeme: nadie}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: veo, lexemes: [{lexeme: ver, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: nadie, lexeme: nadie}]
       reverse: |-
         Yo no veo a nadie
         no veo a nadie
@@ -727,7 +726,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Pues yo no sé.
-      tokens: [{surface: Pues, lexeme: pues}, {surface: yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Pues, lexeme: pues}, {surface: yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres.1sg}]}]
       reverse: |-
         Pues yo no sé
         Pues no sé
@@ -803,7 +802,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no quiero café, sino agua.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: café, lexemes: [{lexeme: café,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: café, lexemes: [{lexeme: café,
               base: true}, {lexeme: sg}]}, {surface: sino, lexeme: sino}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo no quiero café, sino agua
@@ -880,7 +879,7 @@ sentences:
     es-Latn/standard:
       text: A pesar de la fiesta, yo estudio.
       tokens: [{surface: A, lexeme: a-pesar-de}, {surface: pesar, lexeme: a-pesar-de}, {surface: de, lexeme: a-pesar-de}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: fiesta, lexemes: [{lexeme: fiesta, base: true},
-            {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+            {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres.1sg}]}]
       reverse: |-
         A pesar de la fiesta, yo estudio
         A pesar de la fiesta, estudio

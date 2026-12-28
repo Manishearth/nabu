@@ -13,7 +13,7 @@ nodes:
   - lexeme:tú
   - lexeme:ser
   - lexeme:pres
-  - lexeme:1sg
+  - lexeme:pres.1sg
   - lexeme:cubano
   - lexeme:masc
   - lexeme:sg
@@ -83,7 +83,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Soy yo.
-      tokens: [{surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: yo, lexeme: yo}]
+      tokens: [{surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: yo, lexeme: yo}]
       reverse: |-
         Soy yo
         Soy
@@ -103,7 +103,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo soy cubano.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres.1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Yo] soy cubano'
   translations:
     en: |-
@@ -120,7 +120,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo soy cubana.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres.1sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: '[Yo] soy cubana'
   translations:
     en: |-
@@ -472,7 +472,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no soy cubano.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: pres.1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Yo] no soy cubano'
   translations:
     en: |-
@@ -558,7 +558,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No, soy cubana.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem},
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem},
             {lexeme: sg}]}]
       reverse: No soy cubana
   translations:

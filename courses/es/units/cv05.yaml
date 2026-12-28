@@ -39,7 +39,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo me levanto temprano.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me, n: 2, head: 3, rel: 'expl:pv'}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: temprano, lexeme: temprano}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me, n: 2, head: 3, rel: 'expl:pv'}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true, n: 3}, {lexeme: pres.1sg}]}, {surface: temprano, lexeme: temprano}]
       reverse: '[Yo] me levanto temprano'
   translations:
     en: I get up early.
@@ -70,7 +70,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo me levanto a las seis.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me, n: 2, head: 3, rel: 'expl:pv'}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: las,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me, n: 2, head: 3, rel: 'expl:pv'}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true, n: 3}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: las,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: seis, lexeme: seis}]
       reverse: '[Yo] me levanto a las seis'
   translations:
@@ -85,8 +85,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Por la mañana desayuno un cafecito.
-      tokens: [{surface: Por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mañana, lexeme: mañana}, {surface: desayuno, lexemes: [{lexeme: desayunar,
-              base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true},
+      tokens: [{surface: Por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mañana, lexeme: mañana}, {surface: desayuno, lexemes: [{lexeme: desayunar, base: true}, {lexeme: pres.1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true},
             {lexeme: sg}]}]
       reverse: Por la mañana desayuno un cafecito
   translations:
@@ -101,7 +100,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Después me baño.
-      tokens: [{surface: Después, lexeme: después}, {surface: me, lexeme: me}, {surface: baño, lexemes: [{lexeme: bañarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Después, lexeme: después}, {surface: me, lexeme: me}, {surface: baño, lexemes: [{lexeme: bañarse, base: true}, {lexeme: pres.1sg}]}]
       reverse: Después me baño
   translations:
     en: |-
@@ -191,8 +190,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El lunes trabajo.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true}, {lexeme: sg}]}, {surface: trabajo, lexemes: [{lexeme: trabajar,
-              base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true}, {lexeme: sg}]}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}]
       reverse: |-
         El lunes trabajo
         [Yo] trabajo el lunes
@@ -224,8 +222,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El domingo descanso.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: domingo, lexemes: [{lexeme: domingo, base: true}, {lexeme: sg}]}, {surface: descanso, lexemes: [
-            {lexeme: descansar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: domingo, lexemes: [{lexeme: domingo, base: true}, {lexeme: sg}]}, {surface: descanso, lexemes: [{lexeme: descansar, base: true}, {lexeme: pres.1sg}]}]
       reverse: El domingo descanso
   translations:
     en: |-
@@ -275,7 +272,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mañana saldremos.
-      tokens: [{surface: Mañana, lexeme: mañana}, {surface: saldremos, lexemes: [{lexeme: salir, surface: saldr, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]}]
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: saldremos, lexemes: [{lexeme: salir, surface: saldr, base: true}, {lexeme: fut.1pl, surface: emos}]}]
       reverse: '[Mañana] [(nosotros|nosotras)] (saldremos|vamos a salir) [mañana]'
   translations:
     en: (We'll|We will|We're going to|We are going to) go out tomorrow.
@@ -287,7 +284,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer nosotros leímos mucho.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: leímos, lexemes: [{lexeme: leer, surface: le, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: ímos}]},
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: leímos, lexemes: [{lexeme: leer, surface: le, base: true}, {lexeme: pret.1pl, surface: ímos}]},
         {surface: mucho, lexeme: mucho.adv}]
       reverse: '[Ayer] [(nosotros|nosotras)] leímos mucho [ayer]'
   translations:
@@ -300,7 +297,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella leyó mucho.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: leyó, lexemes: [{lexeme: leer, surface: le, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: yó}]}, {surface: mucho, lexeme: mucho.adv}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: leyó, lexemes: [{lexeme: leer, surface: le, base: true}, {lexeme: pret.3sg, surface: yó}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: '[Ella] leyó mucho'
   translations:
     en: She read a lot.
@@ -312,8 +309,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella no lo creyó.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: 'no', lexeme: 'no'}, {surface: lo, lexeme: lo}, {surface: creyó, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pret}, {lexeme: 3sg,
-              surface: yó}]}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: 'no', lexeme: 'no'}, {surface: lo, lexeme: lo}, {surface: creyó, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pret.3sg, surface: yó}]}]
       reverse: '[Ella] no lo creyó'
   translations:
     en: She (didn't|did not) believe it.
@@ -325,8 +321,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros no lo creímos.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: 'no', lexeme: 'no'}, {surface: lo, lexeme: lo}, {surface: creímos, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pret}, {
-              lexeme: 1pl, surface: ímos}]}]
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: 'no', lexeme: 'no'}, {surface: lo, lexeme: lo}, {surface: creímos, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pret.1pl, surface: ímos}]}]
       reverse: '[(Nosotros|Nosotras)] no lo creímos'
   translations:
     en: We (didn't|did not) believe it.
@@ -338,7 +333,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros pensamos ir a la playa.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: pensamos, lexemes: [{lexeme: pensar, surface: pens, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: ir, lexemes: [
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: pensamos, lexemes: [{lexeme: pensar, surface: pens, base: true}, {lexeme: pres, surface: a}, {lexeme: 1pl, surface: mos}]}, {surface: ir, lexemes: [
             {lexeme: ir, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa,
               base: true}, {lexeme: sg}]}]
       reverse: '[(Nosotros|Nosotras)] pensamos ir a la playa'
@@ -352,7 +347,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella seca la ropa.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: seca, lexemes: [{lexeme: secar, surface: sec, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Ella, lexeme: ella}, {surface: seca, lexemes: [{lexeme: secar, surface: sec, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}]
       reverse: '[Ella] (seca|está secando) la ropa'
   translations:
@@ -399,7 +394,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer tú creíste a mi abuela.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: creíste, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pret}, {lexeme: 2sg, surface: íste}]}, {surface: a,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: creíste, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pret.2sg, surface: íste}]}, {surface: a,
           lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer tú creíste a mi abuela
@@ -432,7 +427,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ella desayune temprano.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: desayune, lexemes: [{lexeme: desayunar, surface: desayun, base: true}, {lexeme: subj}, {lexeme: sg.verb, surface: e}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: desayune, lexemes: [{lexeme: desayunar, surface: desayun, base: true}, {lexeme: subj, surface: e}, {lexeme: sg.verb}]},
         {surface: temprano, lexeme: temprano}]
       reverse: Ojalá ella desayune temprano
   translations:
@@ -446,7 +441,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá él descanse en la casa.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: descanse, lexemes: [{lexeme: descansar, surface: descans, base: true}, {lexeme: subj}, {lexeme: sg.verb, surface: e}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: descanse, lexemes: [{lexeme: descansar, surface: descans, base: true}, {lexeme: subj, surface: e}, {lexeme: sg.verb}]},
         {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
       reverse: Ojalá él descanse en la casa
   translations:
@@ -460,7 +455,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo he traído el libro.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: traído, lexemes: [{lexeme: traer, surface: tra, base: true}, {lexeme: part,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: traído, lexemes: [{lexeme: traer, surface: tra, base: true}, {lexeme: part,
               surface: ído}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo he traído el libro
@@ -543,7 +538,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ahora me ducho.
-      tokens: [{surface: Ahora, lexeme: ahora}, {surface: me, lexeme: me}, {surface: ducho, lexemes: [{lexeme: ducharse, surface: duch, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}]
+      tokens: [{surface: Ahora, lexeme: ahora}, {surface: me, lexeme: me}, {surface: ducho, lexemes: [{lexeme: ducharse, surface: duch, base: true}, {lexeme: pres.1sg, surface: o}]}]
       reverse: Ahora me ducho
   translations:
     en: I'm taking a shower now.
@@ -556,7 +551,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros nos duchamos temprano.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: nos, lexeme: nos}, {surface: duchamos, lexemes: [{lexeme: ducharse, surface: duch, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]},
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: nos, lexeme: nos}, {surface: duchamos, lexemes: [{lexeme: ducharse, surface: duch, base: true}, {lexeme: pres, surface: a}, {lexeme: 1pl, surface: mos}]},
         {surface: temprano, lexeme: temprano}]
       reverse: |-
         (Nosotros|Nosotras) nos duchamos temprano
@@ -575,7 +570,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sal de aquí.
-      tokens: [{surface: Sal, lexemes: [{lexeme: salir, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: de, lexeme: de}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: Sal, lexemes: [{lexeme: salir, base: true}, {lexeme: imp.2sg}]}, {surface: de, lexeme: de}, {surface: aquí, lexeme: aquí}]
       reverse: Sal de aquí
   translations:
     en: Get out of here.
@@ -588,7 +583,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo pienso mucho.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: pienso, lexemes: [{lexeme: pensar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: pienso, lexemes: [{lexeme: pensar, base: true}, {lexeme: pres.1sg}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
         Yo pienso mucho
         pienso mucho
@@ -637,7 +632,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él descansa cuando llega a la casa.
-      tokens: [{surface: Él, lexeme: él}, {surface: descansa, lexemes: [{lexeme: descansar, surface: descans, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: cuando, lexeme: cuando},
+      tokens: [{surface: Él, lexeme: él}, {surface: descansa, lexemes: [{lexeme: descansar, surface: descans, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: cuando, lexeme: cuando},
         {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
         {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
       reverse: |-
@@ -654,7 +649,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy él descansa.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: él, lexeme: él}, {surface: descansa, lexemes: [{lexeme: descansar, surface: descans, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}]
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: él, lexeme: él}, {surface: descansa, lexemes: [{lexeme: descansar, surface: descans, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}]
       reverse: |-
         Hoy él descansa
         Hoy descansa
@@ -683,7 +678,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él se levanta tarde.
-      tokens: [{surface: Él, lexeme: él}, {surface: se, lexeme: se}, {surface: levanta, lexemes: [{lexeme: levantarse, surface: levant, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: tarde,
+      tokens: [{surface: Él, lexeme: él}, {surface: se, lexeme: se}, {surface: levanta, lexemes: [{lexeme: levantarse, surface: levant, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: tarde,
           lexeme: tarde}]
       reverse: |-
         Él se levanta tarde
@@ -715,7 +710,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella se levanta muy tarde.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: se, lexeme: se}, {surface: levanta, lexemes: [{lexeme: levantarse, surface: levant, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: muy,
+      tokens: [{surface: Ella, lexeme: ella}, {surface: se, lexeme: se}, {surface: levanta, lexemes: [{lexeme: levantarse, surface: levant, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: muy,
           lexeme: muy}, {surface: tarde, lexeme: tarde}]
       reverse: |-
         Ella se levanta muy tarde
@@ -731,12 +726,28 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo desayuno temprano.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: desayuno, lexemes: [{lexeme: desayunar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: temprano, lexeme: temprano}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: desayuno, lexemes: [{lexeme: desayunar, base: true}, {lexeme: pres.1sg}]}, {surface: temprano, lexeme: temprano}]
       reverse: |-
         Yo desayuno temprano
         desayuno temprano
   translations:
     en: I have breakfast early.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.48
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella lee un libro.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: lee, lexemes: [{lexeme: leer, surface: le, base: true}, {lexeme: pres, surface: e}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella lee un libro
+        lee un libro
+  translations:
+    en: She('s reading| is reading| reads) a book.
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
@@ -773,7 +784,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Me levanto a las seis. ¡Muy temprano!
-          tokens: [{surface: Me, lexeme: me}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: las, lexemes: [{lexeme: el,
+          tokens: [{surface: Me, lexeme: me}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: las, lexemes: [{lexeme: el,
                   base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: seis, lexeme: seis}, {surface: Muy, lexeme: muy}, {surface: temprano, lexeme: temprano}]
       translations:
         en: I get up at six. Very early!
@@ -782,8 +793,8 @@ stories:
       forms:
         es-Latn/standard:
           text: Desayuno un cafecito y salgo a las siete.
-          tokens: [{surface: Desayuno, lexemes: [{lexeme: desayunar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito,
-              lexemes: [{lexeme: cafecito, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: salgo, lexemes: [{lexeme: salir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a},
+          tokens: [{surface: Desayuno, lexemes: [{lexeme: desayunar, base: true}, {lexeme: pres.1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito,
+              lexemes: [{lexeme: cafecito, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: salgo, lexemes: [{lexeme: salir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a},
             {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: siete, lexeme: siete}]
       translations:
         en: I have a cafecito for breakfast and leave at seven.
@@ -809,7 +820,7 @@ stories:
         es-Latn/standard:
           text: Por la noche. Estudio todo el día.
           tokens: [{surface: Por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true}, {lexeme: sg}]}, {
-              surface: Estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: todo, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: el,
+              surface: Estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres.1sg}]}, {surface: todo, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: el,
               lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: día, lexemes: [{lexeme: día, base: true}, {lexeme: sg}]}]
       translations:
         en: At night. I study all day.

@@ -44,7 +44,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo vivo en este barrio.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en}, {surface: este, lexemes: [{lexeme: este, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}, {surface: en, lexeme: en}, {surface: este, lexemes: [{lexeme: este, base: true},
             {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] vivo en este barrio'
   translations:
@@ -121,7 +121,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo cojo la guagua en la esquina.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres.1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
         {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: esquina,
           lexemes: [{lexeme: esquina, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] cojo la guagua en la esquina'
@@ -197,7 +197,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo busco una tienda.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: busco, lexemes: [{lexeme: buscar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: busco, lexemes: [{lexeme: buscar, base: true}, {lexeme: pres.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]},
         {surface: tienda, lexemes: [{lexeme: tienda, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] busco una tienda'
   translations:
@@ -292,7 +292,7 @@ sentences:
     es-Latn/standard:
       text: Los lunes yo trabajo.
       tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true}, {lexeme: pl}]}, {surface: yo, lexeme: yo}, {surface: trabajo,
-          lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+          lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}]
       reverse: |-
         Los lunes [yo] trabajo
         [Yo] trabajo los lunes
@@ -307,7 +307,7 @@ sentences:
     es-Latn/standard:
       text: Los viernes yo no trabajo.
       tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: viernes, lexemes: [{lexeme: viernes, base: true}, {lexeme: pl}]}, {surface: yo, lexeme: yo}, {
-          surface: 'no', lexeme: 'no'}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+          surface: 'no', lexeme: 'no'}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}]
       reverse: |-
         Los viernes [yo] no trabajo
         [Yo] no trabajo los viernes
@@ -321,8 +321,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: A veces yo trabajo los lunes.
-      tokens: [{surface: A, lexeme: a}, {surface: veces, lexemes: [{lexeme: vez, base: true}, {lexeme: pl}]}, {surface: yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres},
-            {lexeme: 1sg}]}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: A, lexeme: a}, {surface: veces, lexemes: [{lexeme: vez, base: true}, {lexeme: pl}]}, {surface: yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true}, {lexeme: pl}]}]
       reverse: |-
         A veces [yo] trabajo los lunes
         [Yo] a veces trabajo los lunes
@@ -336,7 +335,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo recojo a los niños.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: recojo, lexemes: [{lexeme: recoger, surface: recoj, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: a, lexeme: a}, {surface: los,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: recojo, lexemes: [{lexeme: recoger, surface: recoj, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: a, lexeme: a}, {surface: los,
           lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: niños, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: '[Yo] recojo a los niños'
   translations:
@@ -350,7 +349,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá nosotros cojamos la guagua.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: cojamos, lexemes: [{lexeme: coger, surface: coj, base: true}, {lexeme: subj}, {lexeme: 1pl, surface: amos}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: cojamos, lexemes: [{lexeme: coger, surface: coj, base: true}, {lexeme: subj, surface: a}, {lexeme: 1pl, surface: mos}]},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá (nosotros|nosotras) cojamos la guagua
@@ -366,7 +365,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mañana nosotros caminaremos a la escuela.
-      tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: caminaremos, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]},
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: caminaremos, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: fut.1pl, surface: emos}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Mañana (nosotros|nosotras) caminaremos a la escuela
@@ -382,7 +381,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer nosotros cogimos la guagua.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: cogimos, lexemes: [{lexeme: coger, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: la, lexemes: [{
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: cogimos, lexemes: [{lexeme: coger, base: true}, {lexeme: pret.1pl}]}, {surface: la, lexemes: [{
               lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer (nosotros|nosotras) cogimos la guagua
@@ -398,7 +397,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros caminaríamos a la escuela.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: caminaríamos, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: cond}, {lexeme: 1pl, surface: íamos}]}, {surface: a, lexeme: a},
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: caminaríamos, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: cond, surface: ía}, {lexeme: 1pl, surface: mos}]}, {surface: a, lexeme: a},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Nosotros|Nosotras) caminaríamos a la escuela
@@ -414,7 +413,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer yo caminé a la escuela.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: caminé, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: a,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: caminé, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pret.1sg, surface: é}]}, {surface: a,
           lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer yo caminé a la escuela
@@ -433,7 +432,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Coge la guagua.
-      tokens: [{surface: Coge, lexemes: [{lexeme: coger, surface: Cog, base: true}, {lexeme: imp}, {lexeme: 2sg, surface: e}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+      tokens: [{surface: Coge, lexemes: [{lexeme: coger, surface: Cog, base: true}, {lexeme: imp.2sg, surface: e}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
         {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: Coge la guagua
   translations:
@@ -450,7 +449,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mañana tú caminarás a la escuela.
-      tokens: [{surface: Mañana, lexeme: mañana}, {surface: tú, lexeme: tú}, {surface: caminarás, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: fut}, {lexeme: 2sg, surface: ás}]},
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: tú, lexeme: tú}, {surface: caminarás, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: fut, surface: á}, {lexeme: 2sg, surface: s}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Mañana tú caminarás a la escuela
@@ -469,7 +468,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes tú caminabas a la escuela.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: tú, lexeme: tú}, {surface: caminabas, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: impf}, {lexeme: 2sg, surface: abas}]}, {
+      tokens: [{surface: Antes, lexeme: antes}, {surface: tú, lexeme: tú}, {surface: caminabas, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: impf, surface: aba}, {lexeme: 2sg, surface: s}]}, {
           surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Antes tú caminabas a la escuela
@@ -488,7 +487,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tú caminas a la escuela.
-      tokens: [{surface: Tú, lexeme: tú}, {surface: caminas, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: as}]}, {surface: a, lexeme: a}, {surface: la,
+      tokens: [{surface: Tú, lexeme: tú}, {surface: caminas, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres, surface: a}, {lexeme: 2sg, surface: s}]}, {surface: a, lexeme: a}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Tú caminas a la escuela
@@ -507,7 +506,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá tú camines a la escuela.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: camines, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj}, {lexeme: 2sg, surface: es}]}, {surface: a,
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: camines, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj, surface: e}, {lexeme: 2sg, surface: s}]}, {surface: a,
           lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá tú camines a la escuela
@@ -526,7 +525,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer tú cogiste la guagua.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: cogiste, lexemes: [{lexeme: coger, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: cogiste, lexemes: [{lexeme: coger, base: true}, {lexeme: pret.2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer tú cogiste la guagua
@@ -545,7 +544,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tú caminarías a la escuela.
-      tokens: [{surface: Tú, lexeme: tú}, {surface: caminarías, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: cond}, {lexeme: 2sg, surface: ías}]}, {surface: a, lexeme: a}, {surface: la,
+      tokens: [{surface: Tú, lexeme: tú}, {surface: caminarías, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: cond, surface: ía}, {lexeme: 2sg, surface: s}]}, {surface: a, lexeme: a}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Tú caminarías a la escuela
@@ -561,7 +560,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes ellos caminaban a la escuela.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: ellos, lexeme: ellos}, {surface: caminaban, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: impf}, {lexeme: 3pl, surface: aban}]},
+      tokens: [{surface: Antes, lexeme: antes}, {surface: ellos, lexeme: ellos}, {surface: caminaban, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: impf, surface: aba}, {lexeme: 3pl, surface: 'n'}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Antes (ellos|ellas) caminaban a la escuela
@@ -577,7 +576,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer ellos caminaron a la escuela.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: caminaron, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: aron}]},
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: caminaron, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pret.3pl, surface: aron}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer (ellos|ellas) caminaron a la escuela
@@ -593,7 +592,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos caminan a la escuela.
-      tokens: [{surface: Ellos, lexeme: ellos}, {surface: caminan, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: an}]}, {surface: a, lexeme: a}, {surface: la,
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: caminan, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres, surface: a}, {lexeme: 3pl, surface: 'n'}]}, {surface: a, lexeme: a}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Ellos|Ellas) caminan a la escuela
@@ -609,7 +608,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ellos caminen a la escuela.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: caminen, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj}, {lexeme: 3pl, surface: en}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: caminen, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj, surface: e}, {lexeme: 3pl, surface: 'n'}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá (ellos|ellas) caminen a la escuela
@@ -625,7 +624,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer ellos cogieron la guagua.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: cogieron, lexemes: [{lexeme: coger, surface: cog, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: ieron}]}, {
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: cogieron, lexemes: [{lexeme: coger, surface: cog, base: true}, {lexeme: pret.3pl, surface: ieron}]}, {
           surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer (ellos|ellas) cogieron la guagua
@@ -657,7 +656,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer ella caminó a la escuela.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: caminó, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ó}]}, {surface: a,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: caminó, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pret.3sg, surface: ó}]}, {surface: a,
           lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer ella caminó a la escuela
@@ -673,7 +672,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer él cogió la guagua.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: él, lexeme: él}, {surface: cogió, lexemes: [{lexeme: coger, surface: cog, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: la,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: él, lexeme: él}, {surface: cogió, lexemes: [{lexeme: coger, surface: cog, base: true}, {lexeme: pret.3sg, surface: ió}]}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer él cogió la guagua
@@ -689,7 +688,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella camina a la escuela.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: a, lexeme: a}, {surface: la,
+      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ella camina a la escuela
@@ -705,7 +704,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ella camine a la escuela.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: camine, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj}, {lexeme: sg.verb, surface: e}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: camine, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj, surface: e}, {lexeme: sg.verb}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: Ojalá ella camine a la escuela
   translations:
@@ -752,7 +751,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo he caminado a la escuela.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: caminado, lexemes: [{lexeme: caminar, surface: camin, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: caminado, lexemes: [{lexeme: caminar, surface: camin, base: true},
             {lexeme: part, surface: ado}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true},
             {lexeme: sg}]}]
       reverse: |-
@@ -769,7 +768,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá él cogiera la guagua.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: cogiera, lexemes: [{lexeme: coger, surface: cog, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb, surface: iera}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: cogiera, lexemes: [{lexeme: coger, surface: cog, base: true}, {lexeme: subj.impf, surface: iera}, {lexeme: sg.verb}]},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: Ojalá él cogiera la guagua
   translations:
@@ -783,7 +782,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella caminaría a la escuela.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: caminaría, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: cond}, {lexeme: sg.verb, surface: ía}]}, {surface: a, lexeme: a}, {
+      tokens: [{surface: Ella, lexeme: ella}, {surface: caminaría, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: cond, surface: ía}, {lexeme: sg.verb}]}, {surface: a, lexeme: a}, {
           surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: Ella caminaría a la escuela
   translations:
@@ -858,7 +857,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella busca algo.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: busca, lexemes: [{lexeme: buscar, surface: busc, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: algo, lexeme: algo}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: busca, lexemes: [{lexeme: buscar, surface: busc, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: algo, lexeme: algo}]
       reverse: |-
         Ella busca algo
         busca algo
@@ -873,7 +872,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo espero a alguien.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: espero, lexemes: [{lexeme: esperar, surface: esper, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: a, lexeme: a}, {surface: alguien,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: espero, lexemes: [{lexeme: esperar, surface: esper, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: a, lexeme: a}, {surface: alguien,
           lexeme: alguien}]
       reverse: |-
         Yo espero a alguien
@@ -1077,7 +1076,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él camina hasta la esquina.
-      tokens: [{surface: Él, lexeme: él}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: hasta, lexeme: hasta}, {surface: la,
+      tokens: [{surface: Él, lexeme: él}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: hasta, lexeme: hasta}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: esquina, lexemes: [{lexeme: esquina, base: true}, {lexeme: sg}]}]
       reverse: |-
         Él camina hasta la esquina
@@ -1109,7 +1108,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella me espera.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: me, lexeme: me}, {surface: espera, lexemes: [{lexeme: esperar, surface: esper, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: me, lexeme: me}, {surface: espera, lexemes: [{lexeme: esperar, surface: esper, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}]
       reverse: |-
         Ella me espera
         me espera
@@ -1141,7 +1140,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella nos espera.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: nos, lexeme: nos}, {surface: espera, lexemes: [{lexeme: esperar, surface: esper, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: nos, lexeme: nos}, {surface: espera, lexemes: [{lexeme: esperar, surface: esper, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}]
       reverse: |-
         Ella nos espera
         nos espera
@@ -1221,7 +1220,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué busca ella?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: busca, lexemes: [{lexeme: buscar, surface: busc, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: ella, lexeme: ella}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: busca, lexemes: [{lexeme: buscar, surface: busc, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: ella, lexeme: ella}]
       reverse: |-
         Qué busca ella
         Qué busca
@@ -1255,7 +1254,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella te busca.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: te, lexeme: te}, {surface: busca, lexemes: [{lexeme: buscar, surface: busc, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: te, lexeme: te}, {surface: busca, lexemes: [{lexeme: buscar, surface: busc, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}]
       reverse: |-
         Ella te busca
         te busca
@@ -1270,7 +1269,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo trabajo en la farmacia.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo trabajo en la farmacia
@@ -1301,7 +1300,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo voy a la plaza.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {
+      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {
               lexeme: fem}, {lexeme: sg}]}, {surface: plaza, lexemes: [{lexeme: plaza, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo voy a la plaza
@@ -1414,7 +1413,7 @@ stories:
         es-Latn/standard:
           text: ¿Y la guagua? ¿Dónde la cojo?
           tokens: [{surface: Y, lexeme: y}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}, {surface: Dónde,
-              lexeme: dónde}, {surface: la, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+              lexeme: dónde}, {surface: la, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres.1sg}]}]
       translations:
         en: And the bus? Where do I catch it?
   - line:
@@ -1424,7 +1423,7 @@ stories:
           text: En la esquina. Pero llega tarde. Mejor camina.
           tokens: [{surface: En, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: esquina, lexemes: [{lexeme: esquina, base: true}, {lexeme: sg}]},
             {surface: Pero, lexeme: pero}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tarde, lexeme: tarde}, {surface: Mejor, lexemes: [{lexeme: mejor,
-                  base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: camina, lexemes: [{lexeme: caminar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}]
+                  base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: camina, lexemes: [{lexeme: caminar, base: true}, {lexeme: imp.2sg}]}]
       translations:
         en: On the corner. But it's late. Better walk.
   - line:

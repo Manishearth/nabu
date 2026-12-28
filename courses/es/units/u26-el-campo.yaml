@@ -174,7 +174,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En Matanzas visitamos el campo donde vivía Abuela de niña.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 2}, {surface: visitamos, lexemes: [{lexeme: visitar, base: true, n: 3}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 5, head: 3, rel: obj}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: vivía, lexemes: [{lexeme: vivir, base: true, n: 7}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 8, head: 7, rel: nsubj}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: niña, lexemes: [{lexeme: niño, base: true, n: 10}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 2}, {surface: visitamos, lexemes: [{lexeme: visitar, base: true, n: 3}, {lexeme: pret.1pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 5, head: 3, rel: obj}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: vivía, lexemes: [{lexeme: vivir, base: true, n: 7}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 8, head: 7, rel: nsubj}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: niña, lexemes: [{lexeme: niño, base: true, n: 10}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: En Matanzas [(nosotros|nosotras)] visitamos el campo (donde|en que|en el que) (vivía Abuela|Abuela vivía|vivía la abuela|la abuela vivía) de niña
   translations:
     en: |-
@@ -227,7 +227,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El bohío de Abuela fue construido por su padre.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bohío, lexemes: [{lexeme: bohío, base: true, n: 2}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 4}, {lexeme: sg}]}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: construido, lexemes: [{lexeme: construir, base: true}, {lexeme: part}]}, {surface: por, lexeme: por, n: 7, head: 9, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: padre, lexemes: [{lexeme: padre, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bohío, lexemes: [{lexeme: bohío, base: true, n: 2}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 4}, {lexeme: sg}]}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret.3sg}]}, {surface: construido, lexemes: [{lexeme: construir, base: true}, {lexeme: part}]}, {surface: por, lexeme: por, n: 7, head: 9, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: padre, lexemes: [{lexeme: padre, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         El bohío de (Abuela|la abuela|mi abuela) fue construido por su (padre|papá)
         (El padre|El papá) de (Abuela|la abuela|mi abuela) construyó (el|su) bohío
@@ -310,7 +310,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lo que más me gustó del campo fue ver un tocororo.
-      tokens: [{surface: Lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: más, lexeme: más}, {surface: me, lexeme: me}, {surface: gustó, lexemes: [{lexeme: gustar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: del, lexeme: del, n: 6, head: 7, rel: case}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 7}, {lexeme: sg}]}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: ver, lexemes: [{lexeme: ver, base: true}, {lexeme: inf}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: tocororo, lexemes: [{lexeme: tocororo, base: true, n: 11}, {lexeme: sg}]}]
+      tokens: [{surface: Lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: más, lexeme: más}, {surface: me, lexeme: me}, {surface: gustó, lexemes: [{lexeme: gustar, base: true}, {lexeme: pret.3sg}]}, {surface: del, lexeme: del, n: 6, head: 7, rel: case}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 7}, {lexeme: sg}]}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret.3sg}]}, {surface: ver, lexemes: [{lexeme: ver, base: true}, {lexeme: inf}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: tocororo, lexemes: [{lexeme: tocororo, base: true, n: 11}, {lexeme: sg}]}]
       reverse: Lo que (más me gustó|me gustó más) del campo fue ver un tocororo
   translations:
     en: |-
@@ -321,7 +321,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El guajiro con quien hablamos llevaba un sombrero de yarey.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guajiro, lexemes: [{lexeme: guajiro, base: true, n: 2, head: 6, rel: nsubj}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: quien, lexeme: quien, n: 4}, {surface: hablamos, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: llevaba, lexemes: [{lexeme: llevar, base: true, n: 6}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: sombrero, lexemes: [{lexeme: sombrero, base: true, n: 8, head: 6, rel: obj}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: yarey, lexemes: [{lexeme: yarey, base: true, n: 10}, {lexeme: sg}]}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guajiro, lexemes: [{lexeme: guajiro, base: true, n: 2, head: 6, rel: nsubj}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: quien, lexeme: quien, n: 4}, {surface: hablamos, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret.1pl}]}, {surface: llevaba, lexemes: [{lexeme: llevar, base: true, n: 6}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: sombrero, lexemes: [{lexeme: sombrero, base: true, n: 8, head: 6, rel: obj}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: yarey, lexemes: [{lexeme: yarey, base: true, n: 10}, {lexeme: sg}]}]
       reverse: El guajiro con (quien|el que|el cual) hablamos (llevaba|tenía puesto) un sombrero de yarey
   translations:
     en: |-
@@ -361,7 +361,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Estos sombreros fueron hechos por un guajiro de Viñales.
-      tokens: [{surface: Estos, lexemes: [{lexeme: este, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: sombreros, lexemes: [{lexeme: sombrero, base: true, n: 2}, {lexeme: pl}]}, {surface: fueron, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: hechos, lexemes: [{lexeme: hacer, base: true}, {lexeme: part}, {lexeme: masc}, {lexeme: pl}]}, {surface: por, lexeme: por, n: 5, head: 7, rel: case}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guajiro, lexemes: [{lexeme: guajiro, base: true, n: 7}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 8, head: 9, rel: case}, {surface: Viñales, lexeme: viñales, n: 9}]
+      tokens: [{surface: Estos, lexemes: [{lexeme: este, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: sombreros, lexemes: [{lexeme: sombrero, base: true, n: 2}, {lexeme: pl}]}, {surface: fueron, lexemes: [{lexeme: ser, base: true}, {lexeme: pret.3pl}]}, {surface: hechos, lexemes: [{lexeme: hacer, base: true}, {lexeme: part}, {lexeme: masc}, {lexeme: pl}]}, {surface: por, lexeme: por, n: 5, head: 7, rel: case}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guajiro, lexemes: [{lexeme: guajiro, base: true, n: 7}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 8, head: 9, rel: case}, {surface: Viñales, lexeme: viñales, n: 9}]
       reverse: |-
         Estos sombreros fueron hechos por un guajiro de Viñales
         Un guajiro de Viñales hizo estos sombreros
@@ -375,8 +375,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi bisabuelo construyó la casa.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: bisabuelo, lexemes: [{lexeme: bisabuelo, base: true}, {lexeme: sg}]}, {surface: construyó, lexemes: [
-            {lexeme: construir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true},
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: bisabuelo, lexemes: [{lexeme: bisabuelo, base: true}, {lexeme: sg}]}, {surface: construyó, lexemes: [{lexeme: construir, base: true}, {lexeme: pret.3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true},
             {lexeme: sg}]}]
       reverse: Mi bisabuelo construyó la casa
   translations:
@@ -389,8 +388,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi abuelo criaba gallinas en el campo.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: criaba, lexemes: [{lexeme: criar,
-              surface: cri, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb, surface: aba}]}, {surface: gallinas, lexemes: [{lexeme: gallina, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: el,
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: criaba, lexemes: [{lexeme: criar, surface: cri, base: true, n: 3}, {lexeme: impf, surface: aba}, {lexeme: sg.verb}]}, {surface: gallinas, lexemes: [{lexeme: gallina, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: el,
           lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 8}, {lexeme: sg}]}]
       reverse: Mi abuelo criaba gallinas en el campo
   translations:
@@ -403,8 +401,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mis abuelos criaron cinco hijos.
-      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: abuelos, lexemes: [{lexeme: abuelo, base: true}, {lexeme: pl}]}, {surface: criaron, lexemes: [
-            {lexeme: criar, surface: cri, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: aron}]}, {surface: cinco, lexeme: cinco}, {surface: hijos, lexemes: [{lexeme: hijo, base: true}, {lexeme: masc},
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: abuelos, lexemes: [{lexeme: abuelo, base: true}, {lexeme: pl}]}, {surface: criaron, lexemes: [{lexeme: criar, surface: cri, base: true}, {lexeme: pret.3pl, surface: aron}]}, {surface: cinco, lexeme: cinco}, {surface: hijos, lexemes: [{lexeme: hijo, base: true}, {lexeme: masc},
             {lexeme: pl}]}]
       reverse: Mis abuelos criaron cinco hijos
   translations:
@@ -433,8 +430,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi abuelo vendía maní en la calle.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: vendía, lexemes: [{lexeme: vender,
-              surface: vend, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb, surface: ía}]}, {surface: maní, lexemes: [{lexeme: maní, base: true, n: 5, head: 3, rel: obj}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la,
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: vendía, lexemes: [{lexeme: vender, surface: vend, base: true, n: 3}, {lexeme: impf, surface: ía}, {lexeme: sg.verb}]}, {surface: maní, lexemes: [{lexeme: maní, base: true, n: 5, head: 3, rel: obj}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la,
           lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true, n: 8}, {lexeme: sg}]}]
       reverse: Mi abuelo vendía maní en la calle
   translations:
@@ -450,8 +446,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué mango escoges?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: mango, lexemes: [{lexeme: mango, base: true}, {lexeme: sg}]}, {surface: escoges, lexemes: [{lexeme: escoger, surface: escog, base: true}, {lexeme: pres},
-            {lexeme: 2sg, surface: es}]}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: mango, lexemes: [{lexeme: mango, base: true}, {lexeme: sg}]}, {surface: escoges, lexemes: [{lexeme: escoger, surface: escog, base: true}, {lexeme: pres, surface: e}, {lexeme: 2sg, surface: s}]}]
       reverse: (Qué|Cuál) mango [tú] escoges
   translations:
     en: Which mango (do you choose|are you choosing|do you pick|are you picking)?
@@ -463,7 +458,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella escogió el mango más grande.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: escogió, lexemes: [{lexeme: escoger, surface: escog, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: el, lexemes: [{lexeme: el,
+      tokens: [{surface: Ella, lexeme: ella}, {surface: escogió, lexemes: [{lexeme: escoger, surface: escog, base: true}, {lexeme: pret.3sg, surface: ió}]}, {surface: el, lexemes: [{lexeme: el,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mango, lexemes: [{lexeme: mango, base: true}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: grande, lexemes: [{lexeme: grande,
               base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Ella] escogió el mango más grande'
@@ -479,7 +474,7 @@ sentences:
     es-Latn/standard:
       text: El pollo está asado.
       tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
-              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: asado, lexemes: [{lexeme: asar, surface: as, base: true}, {lexeme: part, surface: ad}, {lexeme: masc, surface: o}, {lexeme: sg}]}]
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: asado, lexemes: [{lexeme: asar, surface: as, base: true}, {lexeme: part, surface: ado}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: El pollo está asado
   translations:
     en: The chicken is roasted.
@@ -493,7 +488,7 @@ sentences:
     es-Latn/standard:
       text: El arroz está cocinado.
       tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
-              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cocinado, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: part, surface: ad}, {lexeme: masc, surface: o}, {lexeme: sg}]}]
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cocinado, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: part, surface: ado}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: El arroz está cocinado
   translations:
     en: The rice is cooked.
@@ -535,7 +530,7 @@ sentences:
     es-Latn/standard:
       text: Mi abuela me crio.
       tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: crio,
-          lexemes: [{lexeme: criar, surface: cri, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: o}]}]
+          lexemes: [{lexeme: criar, surface: cri, base: true}, {lexeme: pret.3sg, surface: o}]}]
       reverse: Mi abuela me crio
   translations:
     en: My grandmother raised me.
@@ -548,7 +543,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo me crie en Hialeah.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: crie, lexemes: [{lexeme: criar, surface: cri, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: en, lexeme: en},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: crie, lexemes: [{lexeme: criar, surface: cri, base: true}, {lexeme: pret.1sg, surface: e}]}, {surface: en, lexeme: en},
         {surface: Hialeah, lexeme: hialeah}]
       reverse: |-
         Yo me crie en Hialeah
@@ -579,7 +574,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros compramos maníes en la calle.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: compramos, lexemes: [{lexeme: comprar, surface: compr, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: amos}]}, {surface: maníes, lexemes: [
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: compramos, lexemes: [{lexeme: comprar, surface: compr, base: true}, {lexeme: pret.1pl, surface: amos}]}, {surface: maníes, lexemes: [
             {lexeme: maní, surface: maní, base: true}, {lexeme: pl, surface: es}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle,
           lexemes: [{lexeme: calle, base: true}, {lexeme: sg}]}]
       reverse: |-
@@ -596,7 +591,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo sequé la ropa.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: sequé, lexemes: [{lexeme: secar, surface: sequ, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: sequé, lexemes: [{lexeme: secar, surface: sequ, base: true}, {lexeme: pret.1sg, surface: é}]}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo sequé la ropa
@@ -612,7 +607,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo escojo el mango.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: escojo, lexemes: [{lexeme: escoger, surface: escoj, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: el, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: escojo, lexemes: [{lexeme: escoger, surface: escoj, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: el, lexemes: [{lexeme: el, base: true},
             {lexeme: masc}, {lexeme: sg}]}, {surface: mango, lexemes: [{lexeme: mango, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo escojo el mango
@@ -628,7 +623,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Siempre escojo el más grande.
-      tokens: [{surface: Siempre, lexeme: siempre}, {surface: escojo, lexemes: [{lexeme: escoger, surface: escoj, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: el, lexemes: [{lexeme: el,
+      tokens: [{surface: Siempre, lexeme: siempre}, {surface: escojo, lexemes: [{lexeme: escoger, surface: escoj, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: el, lexemes: [{lexeme: el,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Siempre escojo el más grande
   translations:
@@ -642,7 +637,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo crío gallinas.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: crío, lexemes: [{lexeme: criar, surface: crí, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: gallinas, lexemes: [{lexeme: gallina,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: crío, lexemes: [{lexeme: criar, surface: crí, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: gallinas, lexemes: [{lexeme: gallina,
               base: true}, {lexeme: pl}]}]
       reverse: |-
         Yo crío gallinas
@@ -658,7 +653,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos construyen una casa.
-      tokens: [{surface: Ellos, lexeme: ellos}, {surface: construyen, lexemes: [{lexeme: construir, surface: construy, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: en}]}, {surface: una, lexemes: [
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: construyen, lexemes: [{lexeme: construir, surface: construy, base: true}, {lexeme: pres, surface: e}, {lexeme: 3pl, surface: 'n'}]}, {surface: una, lexemes: [
             {lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Ellos|Ellas) construyen una casa
@@ -674,8 +669,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi abuelo construyó la casa.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: construyó, lexemes: [
-            {lexeme: construir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true},
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: construyó, lexemes: [{lexeme: construir, base: true}, {lexeme: pret.3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true},
             {lexeme: sg}]}]
       reverse: Mi abuelo construyó la casa
   translations:
@@ -704,8 +698,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi tía cría gallinas.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cría, lexemes: [
-            {lexeme: criar, surface: crí, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: gallinas, lexemes: [{lexeme: gallina, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cría, lexemes: [{lexeme: criar, surface: crí, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: gallinas, lexemes: [{lexeme: gallina, base: true}, {lexeme: pl}]}]
       reverse: Mi tía cría gallinas
   translations:
     en: My aunt raises (chickens|hens).
@@ -718,12 +711,25 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi papi construye un balcón.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: construye, lexemes: [{lexeme: construir,
-              surface: construy, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: balcón, lexemes: [
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: construye, lexemes: [{lexeme: construir, surface: construy, base: true}, {lexeme: pres, surface: e}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: balcón, lexemes: [
             {lexeme: balcón, base: true}, {lexeme: sg}]}]
       reverse: Mi papi construye un balcón
   translations:
     en: My (dad|father) is building a balcony.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u26.58
+  node: es.u26.el-guajiro
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El niño vende maníes.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: niño, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vende, lexemes: [
+            {lexeme: vender, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: maníes, lexemes: [{lexeme: maní, surface: maní, base: true}, {lexeme: pl, surface: es}]}]
+      reverse: El niño vende maníes
+  translations:
+    en: The (boy|child|kid) (sells|is selling) peanuts.
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
@@ -807,7 +813,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Mira, Yunior! ¿Qué ave es esa?
-          tokens: [{surface: Mira, lexemes: [{lexeme: mirar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: Yunior, lexeme: yunior}, {surface: Qué, lexeme: qué}, {surface: ave, lexemes: [{lexeme: ave, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: esa, lexemes: [{lexeme: ese, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+          tokens: [{surface: Mira, lexemes: [{lexeme: mirar, base: true}, {lexeme: imp.2sg}]}, {surface: Yunior, lexeme: yunior}, {surface: Qué, lexeme: qué}, {surface: ave, lexemes: [{lexeme: ave, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: esa, lexemes: [{lexeme: ese, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       translations:
         en: Look, Yunior! What bird is that?
   - line:
@@ -841,7 +847,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Ese bohío fue construido por mi padre con palma real.
-          tokens: [{surface: Ese, lexemes: [{lexeme: ese, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bohío, lexemes: [{lexeme: bohío, base: true, n: 2}, {lexeme: sg}]}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: construido, lexemes: [{lexeme: construir, base: true}, {lexeme: part}]}, {surface: por, lexeme: por, n: 5, head: 7, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: padre, lexemes: [{lexeme: padre, base: true, n: 7}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: palma, lexemes: [{lexeme: palma-real, base: true, n: 9}, {lexeme: sg}]}, {surface: real, lexemes: [{lexeme: palma-real, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: Ese, lexemes: [{lexeme: ese, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bohío, lexemes: [{lexeme: bohío, base: true, n: 2}, {lexeme: sg}]}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret.3sg}]}, {surface: construido, lexemes: [{lexeme: construir, base: true}, {lexeme: part}]}, {surface: por, lexeme: por, n: 5, head: 7, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: padre, lexemes: [{lexeme: padre, base: true, n: 7}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: palma, lexemes: [{lexeme: palma-real, base: true, n: 9}, {lexeme: sg}]}, {surface: real, lexemes: [{lexeme: palma-real, base: true}, {lexeme: sg}]}]
       translations:
         en: That bohío was built by my father, out of royal palm.
   - choose:
@@ -873,7 +879,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Toma, mi'jo, un sombrero de yarey. ¡Ahora eres un guajiro!
-          tokens: [{surface: Toma, lexemes: [{lexeme: tomar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: sombrero, lexemes: [{lexeme: sombrero, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: yarey, lexemes: [{lexeme: yarey, base: true, n: 6}, {lexeme: sg}]}, {surface: Ahora, lexeme: ahora}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guajiro, lexemes: [{lexeme: guajiro, base: true, n: 10}, {lexeme: sg}]}]
+          tokens: [{surface: Toma, lexemes: [{lexeme: tomar, base: true}, {lexeme: imp.2sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: sombrero, lexemes: [{lexeme: sombrero, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: yarey, lexemes: [{lexeme: yarey, base: true, n: 6}, {lexeme: sg}]}, {surface: Ahora, lexeme: ahora}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guajiro, lexemes: [{lexeme: guajiro, base: true, n: 10}, {lexeme: sg}]}]
       translations:
         en: Here you go, son, a yarey hat. Now you're a guajiro!
   - choose:
@@ -898,6 +904,6 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Mira, el guajiro de Hialeah!
-          tokens: [{surface: Mira, lexemes: [{lexeme: mirar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guajiro, lexemes: [{lexeme: guajiro, base: true, n: 3}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}]
+          tokens: [{surface: Mira, lexemes: [{lexeme: mirar, base: true}, {lexeme: imp.2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guajiro, lexemes: [{lexeme: guajiro, base: true, n: 3}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}]
       translations:
         en: Look, the guajiro from Hialeah!

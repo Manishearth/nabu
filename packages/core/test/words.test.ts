@@ -302,11 +302,11 @@ describe("known words (ADR 0100)", () => {
     const esAsked = skillsAsked(es);
     const esParts = es.units.flatMap((u) => u.sentences.flatMap((s) => s.parts));
     // es merges lexemes (ADR 0159): no sentence teaches a feature value, which asks nothing; a zero merged into a word
-    // (pres) asks nothing of its own, and an affix that writes letters (3sg) is recognized and produced as a word is.
+    // (3sg) asks nothing of its own, and an affix that writes letters (pres, -a, -e) is recognized and produced as a word is.
     expect(esParts.filter((p) => kindOf(p) === "feature" && !p.includes("|"))).toEqual([]);
     expect(esAsked("feature:Tense=Pres")).toEqual([]);
-    expect(esAsked("lexeme:pres")).toEqual([]);
-    expect(esAsked("lexeme:3sg")).toEqual(expect.arrayContaining(["recognize", "produce"]));
+    expect(esAsked("lexeme:3sg")).toEqual([]);
+    expect(esAsked("lexeme:pres")).toEqual(expect.arrayContaining(["recognize", "produce"]));
     // Something of a lexeme (la mano's gender) and a rule ask nothing.
     const ofLexeme = esParts.find((p) => p.includes("|"));
     if (ofLexeme !== undefined) expect(esAsked(ofLexeme)).toEqual([]);
