@@ -129,8 +129,8 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اینی هر کون کلور.
-      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun,
-              base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: کلور, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: aor, surface: ور}, {lexeme: p3}], readings: {schluessel: kälür}}]
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun,
+              base: true, n: 3, head: 4, rel: obl}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: کلور, lexemes: [{lexeme: kal, surface: کل, base: true, n: 4}, {lexeme: aor, surface: ور}, {lexeme: p3}], readings: {schluessel: kälür}}]
       reverse: اینی هر کون کلور
   translations:
     en: |-

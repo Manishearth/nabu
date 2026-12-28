@@ -95,11 +95,11 @@ sentences:
   forms:
     tok-Latn/standard:
       text: soweli ni li jo e lawa suli e uta lili.
-      tokens: [{surface: soweli, lexeme: soweli, readings: {lasina: soweli}}, {surface: ni, lexeme: ni, readings: {lasina: ni}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: jo, lexeme: jo, readings: {lasina: jo}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: lawa, lexeme: lawa, readings: {lasina: lawa}}, {surface: suli, lexeme: suli, readings: {lasina: suli}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: uta, lexeme: uta, readings: {lasina: uta}}, {surface: lili, lexeme: lili, readings: {lasina: lili}}]
+      tokens: [{surface: soweli, lexeme: soweli, readings: {lasina: soweli}}, {surface: ni, lexeme: ni, readings: {lasina: ni}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: jo, lexeme: jo, n: 4, readings: {lasina: jo}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: lawa, lexeme: lawa, n: 6, head: 4, rel: obj, readings: {lasina: lawa}}, {surface: suli, lexeme: suli, readings: {lasina: suli}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: uta, lexeme: uta, n: 9, head: 4, rel: obj, readings: {lasina: uta}}, {surface: lili, lexeme: lili, readings: {lasina: lili}}]
       reverse: soweli ni li jo e lawa suli e uta lili
     tok-Qaap/sitelen-pona:
       text: 󱥢󱥁󱤧󱤓󱤉󱤤󱥣󱤉󱥰󱤨
-      tokens: [{surface: 󱥢, lexeme: soweli, readings: {lasina: soweli}}, {surface: 󱥁, lexeme: ni, readings: {lasina: ni}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤓, lexeme: jo, readings: {lasina: jo}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤤, lexeme: lawa, readings: {lasina: lawa}}, {surface: 󱥣, lexeme: suli, readings: {lasina: suli}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥰, lexeme: uta, readings: {lasina: uta}}, {surface: 󱤨, lexeme: lili, readings: {lasina: lili}}]
+      tokens: [{surface: 󱥢, lexeme: soweli, readings: {lasina: soweli}}, {surface: 󱥁, lexeme: ni, readings: {lasina: ni}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤓, lexeme: jo, n: 4, readings: {lasina: jo}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤤, lexeme: lawa, n: 6, head: 4, rel: obj, readings: {lasina: lawa}}, {surface: 󱥣, lexeme: suli, readings: {lasina: suli}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥰, lexeme: uta, n: 9, head: 4, rel: obj, readings: {lasina: uta}}, {surface: 󱤨, lexeme: lili, readings: {lasina: lili}}]
       reverse: 󱥢󱥁󱤧󱤓󱤉󱤤󱥣󱤉󱥰󱤨
   translations:
     en: This (animal|dog|cat) has a (big|large) head and a (small|little) mouth.
@@ -123,11 +123,11 @@ sentences:
   forms:
     tok-Latn/standard:
       text: jan lawa pi kulupu ni li jo e sijelo wawa.
-      tokens: [{surface: jan, lexeme: jan, readings: {lasina: jan}}, {surface: lawa, lexeme: lawa, readings: {lasina: lawa}}, {surface: pi, lexeme: pi, readings: {lasina: pi}}, {surface: kulupu, lexeme: kulupu, readings: {lasina: kulupu}}, {surface: ni, lexeme: ni, readings: {lasina: ni}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: jo, lexeme: jo, readings: {lasina: jo}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: sijelo, lexeme: sijelo, readings: {lasina: sijelo}}, {surface: wawa, lexeme: wawa, readings: {lasina: wawa}}]
+      tokens: [{surface: jan, lexeme: jan, n: 1, head: 7, rel: nsubj, readings: {lasina: jan}}, {surface: lawa, lexeme: lawa, readings: {lasina: lawa}}, {surface: pi, lexeme: pi, readings: {lasina: pi}}, {surface: kulupu, lexeme: kulupu, n: 4, head: 1, rel: nmod, readings: {lasina: kulupu}}, {surface: ni, lexeme: ni, readings: {lasina: ni}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: jo, lexeme: jo, n: 7, readings: {lasina: jo}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: sijelo, lexeme: sijelo, readings: {lasina: sijelo}}, {surface: wawa, lexeme: wawa, readings: {lasina: wawa}}]
       reverse: jan lawa pi kulupu ni li jo e sijelo wawa
     tok-Qaap/sitelen-pona:
       text: 󱤑󱤤󱥍󱤟󱥁󱤧󱤓󱤉󱥛󱥵
-      tokens: [{surface: 󱤑, lexeme: jan, readings: {lasina: jan}}, {surface: 󱤤, lexeme: lawa, readings: {lasina: lawa}}, {surface: 󱥍, lexeme: pi, readings: {lasina: pi}}, {surface: 󱤟, lexeme: kulupu, readings: {lasina: kulupu}}, {surface: 󱥁, lexeme: ni, readings: {lasina: ni}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤓, lexeme: jo, readings: {lasina: jo}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥛, lexeme: sijelo, readings: {lasina: sijelo}}, {surface: 󱥵, lexeme: wawa, readings: {lasina: wawa}}]
+      tokens: [{surface: 󱤑, lexeme: jan, n: 1, head: 7, rel: nsubj, readings: {lasina: jan}}, {surface: 󱤤, lexeme: lawa, readings: {lasina: lawa}}, {surface: 󱥍, lexeme: pi, readings: {lasina: pi}}, {surface: 󱤟, lexeme: kulupu, n: 4, head: 1, rel: nmod, readings: {lasina: kulupu}}, {surface: 󱥁, lexeme: ni, readings: {lasina: ni}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤓, lexeme: jo, n: 7, readings: {lasina: jo}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥛, lexeme: sijelo, readings: {lasina: sijelo}}, {surface: 󱥵, lexeme: wawa, readings: {lasina: wawa}}]
       reverse: 󱤑󱤤󱥍󱤟󱥁󱤧󱤓󱤉󱥛󱥵
   translations:
     en: |-
@@ -315,11 +315,11 @@ sentences:
   forms:
     tok-Latn/standard:
       text: tenpo suno li pini la suno li kama loje.
-      tokens: [{surface: tenpo, lexeme: tenpo, readings: {lasina: tenpo}}, {surface: suno, lexeme: suno, readings: {lasina: suno}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: pini, lexeme: pini, readings: {lasina: pini}}, {surface: la, lexeme: la, readings: {lasina: la}}, {surface: suno, lexeme: suno, readings: {lasina: suno}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: kama, lexeme: kama, readings: {lasina: kama}}, {surface: loje, lexeme: loje, readings: {lasina: loje}}]
+      tokens: [{surface: tenpo, lexeme: tenpo, n: 1, head: 4, rel: nsubj, readings: {lasina: tenpo}}, {surface: suno, lexeme: suno, readings: {lasina: suno}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: pini, lexeme: pini, n: 4, readings: {lasina: pini}}, {surface: la, lexeme: la, readings: {lasina: la}}, {surface: suno, lexeme: suno, n: 6, head: 8, rel: nsubj, readings: {lasina: suno}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: kama, lexeme: kama, n: 8, readings: {lasina: kama}}, {surface: loje, lexeme: loje, readings: {lasina: loje}}]
       reverse: tenpo suno li pini la suno li kama loje
     tok-Qaap/sitelen-pona:
       text: 󱥫󱥤󱤧󱥐󱤡󱥤󱤧󱤖󱤫
-      tokens: [{surface: 󱥫, lexeme: tenpo, readings: {lasina: tenpo}}, {surface: 󱥤, lexeme: suno, readings: {lasina: suno}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱥐, lexeme: pini, readings: {lasina: pini}}, {surface: 󱤡, lexeme: la, readings: {lasina: la}}, {surface: 󱥤, lexeme: suno, readings: {lasina: suno}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤖, lexeme: kama, readings: {lasina: kama}}, {surface: 󱤫, lexeme: loje, readings: {lasina: loje}}]
+      tokens: [{surface: 󱥫, lexeme: tenpo, n: 1, head: 4, rel: nsubj, readings: {lasina: tenpo}}, {surface: 󱥤, lexeme: suno, readings: {lasina: suno}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱥐, lexeme: pini, n: 4, readings: {lasina: pini}}, {surface: 󱤡, lexeme: la, readings: {lasina: la}}, {surface: 󱥤, lexeme: suno, n: 6, head: 8, rel: nsubj, readings: {lasina: suno}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤖, lexeme: kama, n: 8, readings: {lasina: kama}}, {surface: 󱤫, lexeme: loje, readings: {lasina: loje}}]
       reverse: 󱥫󱥤󱤧󱥐󱤡󱥤󱤧󱤖󱤫
   translations:
     en: |-

@@ -757,10 +757,10 @@ stories:
       forms:
         tok-Latn/standard:
           text: a! jan Sonja li mama pi toki pona.
-          tokens: [{surface: a, lexeme: a, readings: {lasina: a}}, {surface: jan, lexeme: jan, readings: {lasina: jan}}, {surface: Sonja, lexeme: sonja, readings: {lasina: Sonja}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: mama, lexeme: mama, readings: {lasina: mama}}, {surface: pi, lexeme: pi, readings: {lasina: pi}}, {surface: toki, lexeme: toki, readings: {lasina: toki}}, {surface: pona, lexeme: pona, readings: {lasina: pona}}]
+          tokens: [{surface: a, lexeme: a, readings: {lasina: a}}, {surface: jan, lexeme: jan, n: 2, head: 5, rel: nsubj, readings: {lasina: jan}}, {surface: Sonja, lexeme: sonja, n: 3, head: 2, rel: flat, readings: {lasina: Sonja}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: mama, lexeme: mama, n: 5, readings: {lasina: mama}}, {surface: pi, lexeme: pi, readings: {lasina: pi}}, {surface: toki, lexeme: toki, n: 7, head: 5, rel: nmod, readings: {lasina: toki}}, {surface: pona, lexeme: pona, readings: {lasina: pona}}]
         tok-Qaap/sitelen-pona:
           text: "\U000F1900\u3000\U000F1911\U000F1990\U000F1961\U000F1945\U000F193F\U000F1911\U000F1900\U000F1991\U000F1927\U000F1931\U000F194D\U000F196C\U000F1954"
-          tokens: [{surface: 󱤀, lexeme: a, readings: {lasina: a}}, {surface: 󱤑, lexeme: jan, readings: {lasina: jan}}, {surface: 󱦐󱥡󱥅󱤿󱤑󱤀󱦑, lexeme: sonja}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤱, lexeme: mama, readings: {lasina: mama}}, {surface: 󱥍, lexeme: pi, readings: {lasina: pi}}, {surface: 󱥬, lexeme: toki, readings: {lasina: toki}}, {surface: 󱥔, lexeme: pona, readings: {lasina: pona}}]
+          tokens: [{surface: 󱤀, lexeme: a, readings: {lasina: a}}, {surface: 󱤑, lexeme: jan, n: 2, head: 5, rel: nsubj, readings: {lasina: jan}}, {surface: 󱦐󱥡󱥅󱤿󱤑󱤀󱦑, lexeme: sonja, n: 3, head: 2, rel: flat}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤱, lexeme: mama, n: 5, readings: {lasina: mama}}, {surface: 󱥍, lexeme: pi, readings: {lasina: pi}}, {surface: 󱥬, lexeme: toki, n: 7, head: 5, rel: nmod, readings: {lasina: toki}}, {surface: 󱥔, lexeme: pona, readings: {lasina: pona}}]
       translations:
         en: Oh! Sonja is the creator of Toki Pona.
   - choose:

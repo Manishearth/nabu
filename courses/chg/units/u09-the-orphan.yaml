@@ -377,7 +377,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: کتابنی «شجرهٔ تورک» تیب آت قویدوق.
-      tokens: [{surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: شجرهٔ, lexemes: [{lexeme: shajara-turk, surface: شجرهٔ, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: šajarah-i}}, {surface: تورک, lexemes: [{lexeme: shajara-turk, base: true}, {lexeme: nom}], readings: {schluessel: Türk}}, {surface: تیب, lexemes: [{lexeme: de, surface: تی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: tep}}, {surface: آت, lexemes: [{lexeme: at.name, base: true}, {lexeme: nom}], readings: {schluessel: at}}, {surface: قویدوق, lexemes: [{lexeme: qoy.put, surface: قوی, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: qoyduq}}]
+      tokens: [{surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true, n: 1, head: 9, rel: obj}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: شجرهٔ, lexemes: [{lexeme: shajara-turk, surface: شجرهٔ, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: šajarah-i}}, {surface: تورک, lexemes: [{lexeme: shajara-turk, base: true}, {lexeme: nom}], readings: {schluessel: Türk}}, {surface: تیب, lexemes: [{lexeme: de, surface: تی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: tep}}, {surface: آت, lexemes: [{lexeme: at.name, base: true, n: 8, head: 9, rel: 'compound:lvc'}, {lexeme: nom}], readings: {schluessel: at}}, {surface: قویدوق, lexemes: [{lexeme: qoy.put, surface: قوی, base: true, n: 9}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: qoyduq}}]
       reverse: کتابنی شجرهٔ (تورک|ترک) تیب (آت|ات) (قویدوق|قویدوک)
   translations:
     en: (We named|We called) the book “(The Genealogy of the Turks|Shajara-i Turk)”.
@@ -641,8 +641,8 @@ sentences:
   forms:
     chg-Arab/standard:
       text: تانک هر کون اتار.
-      tokens: [{surface: تانک, lexemes: [{lexeme: tang, base: true}, {lexeme: nom}], readings: {schluessel: taŋ}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun,
-              base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اتار, lexemes: [{lexeme: at.shoot, surface: ات, base: true}, {lexeme: aor, surface: ار}, {lexeme: p3}], readings: {schluessel: atar}}]
+      tokens: [{surface: تانک, lexemes: [{lexeme: tang, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom}], readings: {schluessel: taŋ}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun,
+              base: true, n: 3, head: 4, rel: obl}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اتار, lexemes: [{lexeme: at.shoot, surface: ات, base: true, n: 4}, {lexeme: aor, surface: ار}, {lexeme: p3}], readings: {schluessel: atar}}]
       reverse: تانک هر کون اتار
   translations:
     en: (Dawn|The dawn) breaks every day.
