@@ -210,7 +210,7 @@ sentences:
       text: "بو اینیم\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: "اینیم\u200cدور", lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: poss1s, surface: "م\u200c"}, {lexeme: nom}, {lexeme: dur,
               surface: دور}], readings: {schluessel: inim·dur}}]
-      reverse: "بو اینیم\u200cدور"
+      reverse: "بو اینیم\u200cدور\nشو اینیم\u200cدور"
   translations:
     en: |-
       This is my younger brother.
@@ -371,7 +371,9 @@ sentences:
       text: بو سنینک پچاقینکمو؟
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: سنینک, lexemes: [{lexeme: san, surface: س, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: seniŋ}}, {surface: پچاقینکمو,
           lexemes: [{lexeme: pichaq, surface: پچاق, base: true}, {lexeme: poss2s, surface: ینک}, {lexeme: nom}, {lexeme: q, surface: مو}], readings: {schluessel: pičaqiŋmu}}]
-      reverse: بو سنینک پچاقینکمو
+      reverse: |-
+        بو سنینک پچاقینکمو
+        شو سنینک پچاقینکمو
   translations:
     en: Is this your knife?
   provenance:
@@ -551,7 +553,9 @@ sentences:
       text: بو بیر کوزدور.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: کوزدور, lexemes: [{lexeme: koz, surface: کوز, base: true}, {lexeme: nom},
             {lexeme: dur, surface: دور}], readings: {schluessel: közdur}}]
-      reverse: بو بیر کوزدور
+      reverse: |-
+        بو بیر کوزدور
+        شو بیر کوزدور
   translations:
     en: This is an eye.
   provenance:

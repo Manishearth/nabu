@@ -66,7 +66,9 @@ sentences:
     chg-Arab/standard:
       text: بو شهرده سو یوق ایرمیش.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}, {surface: ایرمیش, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}], readings: {schluessel: ermiš}}]
-      reverse: بو (شهرده|شهردا) سو یوق (ایرمیش|ایمیش)
+      reverse: |-
+        بو (شهرده|شهردا) سو یوق (ایرمیش|ایمیش)
+        شو (شهرده|شهردا) سو یوق (ایرمیش|ایمیش)
   translations:
     en: There was no water in this (city|town), (they say|it is said|apparently).
 - id: s.10.6
@@ -441,6 +443,8 @@ sentences:
       reverse: |-
         اول بو کتابنی اوقومیش
         بو کتابنی اوقومیش
+        اول شو کتابنی اوقومیش
+        شو کتابنی اوقومیش
   translations:
     en: (He|She) read this book, (they say|it is said|apparently).
   provenance:
@@ -482,7 +486,9 @@ sentences:
       text: بو کشی پادشاه ایکان.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: پادشاه, lexemes: [{lexeme: padishah,
               base: true}, {lexeme: nom}], readings: {schluessel: pādišāh}}, {surface: ایکان, lexeme: ikan, readings: {schluessel: ikän}}]
-      reverse: بو کشی پادشاه ایکان
+      reverse: |-
+        بو کشی پادشاه ایکان
+        شو کشی پادشاه ایکان
   translations:
     en: This (person|man) (is|was) the king, it (turns out|turned out|seems).
   provenance:

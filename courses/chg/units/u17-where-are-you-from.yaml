@@ -197,6 +197,8 @@ sentences:
         بو (شهرغه|شهرکه|شهرقه|شهرغا) (کلکالی|کلکلی|کیلکالی|کیلکلی) اوچ کون بولدی
         بو (شهرغه|شهرکه|شهرقه|شهرغا) (کلکالی|کلکلی|کیلکالی|کیلکلی) اوچ کونلار بولدی
         بو (شهرغه|شهرکه|شهرقه|شهرغا) (کلکالی|کلکلی|کیلکالی|کیلکلی) اوچ کونلار بولدیلار
+        شو (شهرغه|شهرکه|شهرقه|شهرغا) (کلکالی|کلکلی|کیلکالی|کیلکلی) اوچ کون بولدی
+        شو (شهرغه|شهرکه|شهرقه|شهرغا) (کلکالی|کلکلی|کیلکالی|کیلکلی) اوچ کونلار بولدی
   translations:
     en: It has been three days since (we|I|he|she|they) came to this (city|town).
 - id: s.17.19
@@ -214,7 +216,9 @@ sentences:
     chg-Arab/standard:
       text: بو شهرغه کلکالی نچه کون بولدی.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: کلکالی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: gali, surface: کالی}], readings: {schluessel: kälgäli}}, {surface: نچه, lexeme: nachcha, readings: {schluessel: näččä}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: بولدی, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: boldi}}]
-      reverse: بو (شهرغه|شهرکه|شهرقه|شهرغا) (کلکالی|کلکلی|کیلکالی|کیلکلی) (نچه|نچچه) کون بولدی
+      reverse: |-
+        بو (شهرغه|شهرکه|شهرقه|شهرغا) (کلکالی|کلکلی|کیلکالی|کیلکلی) (نچه|نچچه) کون بولدی
+        شو (شهرغه|شهرکه|شهرقه|شهرغا) (کلکالی|کلکلی|کیلکالی|کیلکلی) (نچه|نچچه) کون بولدی
   translations:
     en: It has been (a few|some|several) days since (we|I|they) came to this (city|town).
 - id: s.17.21
@@ -304,7 +308,9 @@ sentences:
     chg-Arab/standard:
       text: مقصودیمیز بو.
       tokens: [{surface: مقصودیمیز, lexemes: [{lexeme: maqsud, surface: مقصود, base: true}, {lexeme: poss1p, surface: یمیز}, {lexeme: nom}], readings: {schluessel: maqṣūdimiz}}, {surface: بو, lexeme: bu, readings: {schluessel: bu}}]
-      reverse: مقصودیمیز بو
+      reverse: |-
+        مقصودیمیز بو
+        مقصودیمیز شو
   translations:
     en: This is our (goal|aim|intention).
 - id: s.17.31
@@ -313,7 +319,9 @@ sentences:
     chg-Arab/standard:
       text: مدعایمیز بو.
       tokens: [{surface: مدعایمیز, lexemes: [{lexeme: mudda, surface: مدعا, base: true}, {lexeme: poss1p, surface: یمیز}, {lexeme: nom}], readings: {schluessel: mudaʿʿāymiz}}, {surface: بو, lexeme: bu, readings: {schluessel: bu}}]
-      reverse: (مدعایمیز|مدعایمز|مدّعایمیز|مدّعایمز) بو
+      reverse: |-
+        (مدعایمیز|مدعایمز|مدّعایمیز|مدّعایمز) بو
+        (مدعایمیز|مدعایمز|مدّعایمیز|مدّعایمز) شو
   translations:
     en: This is our (purpose|aim).
 - id: s.17.32
@@ -406,6 +414,8 @@ sentences:
         بو اوینی الغالی ایکی ییل بولدی
         بو اوینی الغالی ایکی ییللار بولدی
         بو اوینی الغالی ایکی ییللار بولدیلار
+        شو اوینی الغالی ایکی ییل بولدی
+        شو اوینی الغالی ایکی ییللار بولدی
   translations:
     en: It has been two years since (I|we|he|she|they|you) bought this house.
   provenance:
@@ -442,6 +452,9 @@ sentences:
         بیز بو کتابنی اوقوغایمیز
         بیزلار بو کتابنی اوقوغایمیز
         بو کتابنی اوقوغایمیز
+        بیز شو کتابنی اوقوغایمیز
+        بیزلار شو کتابنی اوقوغایمیز
+        شو کتابنی اوقوغایمیز
   translations:
     en: We (shall|will) read this book.
   provenance:

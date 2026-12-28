@@ -260,7 +260,7 @@ sentences:
       text: "بو اوغلوم\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: "اوغلوم\u200cدور", lexemes: [{lexeme: oghul, surface: اوغل, base: true}, {lexeme: poss1s, surface: "وم\u200c"}, {lexeme: nom}, {lexeme: dur,
               surface: دور}], readings: {schluessel: oǧlum·dur}}]
-      reverse: "بو اوغلوم\u200cدور"
+      reverse: "بو اوغلوم\u200cدور\nشو اوغلوم\u200cدور"
   translations:
     en: This is my son.
   provenance:
@@ -328,7 +328,7 @@ sentences:
       text: "بو بورون قسقه\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: بورون, lexemes: [{lexeme: burun, base: true}, {lexeme: nom}], readings: {schluessel: burun}}, {surface: "قسقه\u200cدور", lexemes: [
             {lexeme: qisqa, surface: "قسقه\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: qisqa·dur}}]
-      reverse: "بو بورون قسقه\u200cدور"
+      reverse: "بو بورون قسقه\u200cدور\nشو بورون قسقه\u200cدور"
   translations:
     en: This nose is short.
   provenance:
@@ -501,7 +501,9 @@ sentences:
       text: بو بویون قسقه ایماس.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: بویون, lexemes: [{lexeme: boyun, base: true}, {lexeme: nom}], readings: {schluessel: boyun}}, {surface: قسقه, lexeme: qisqa,
           readings: {schluessel: qisqa}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
-      reverse: بو بویون قسقه ایماس
+      reverse: |-
+        بو بویون قسقه ایماس
+        شو بویون قسقه ایماس
   translations:
     en: This neck is not short.
   provenance:

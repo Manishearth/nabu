@@ -208,7 +208,7 @@ sentences:
     chg-Arab/standard:
       text: "بو چای یخشی\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: چای, lexemes: [{lexeme: chay, base: true}, {lexeme: nom}], readings: {schluessel: čay}}, {surface: "یخشی\u200cدور", lexemes: [{lexeme: yakhshi, surface: "یخشی\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: yaḫši·dur}}]
-      reverse: "بو چای یخشی\u200cدور"
+      reverse: "بو چای یخشی\u200cدور\nشو چای یخشی\u200cدور"
   translations:
     en: This tea is good.
 - id: s.01.22
@@ -217,7 +217,9 @@ sentences:
     chg-Arab/standard:
       text: بو نان یخشی ایماس.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: نان, lexemes: [{lexeme: nan, base: true}, {lexeme: nom}], readings: {schluessel: nan}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
-      reverse: بو نان یخشی (ایماس|ایرماس)
+      reverse: |-
+        بو نان یخشی (ایماس|ایرماس)
+        شو نان یخشی (ایماس|ایرماس)
   translations:
     en: This bread (is not|isn't) good.
 - id: s.01.23
@@ -226,7 +228,9 @@ sentences:
     chg-Arab/standard:
       text: بو سو ساوق ایماس.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: ساوق, lexeme: sawuq, readings: {schluessel: sawuq}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
-      reverse: بو سو ساوق (ایماس|ایرماس)
+      reverse: |-
+        بو سو ساوق (ایماس|ایرماس)
+        شو سو ساوق (ایماس|ایرماس)
   translations:
     en: This water (is not|isn't) cold.
 - id: s.01.24
@@ -316,7 +320,9 @@ sentences:
     chg-Arab/standard:
       text: بو کوشت ارزان ایماس.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کوشت, lexemes: [{lexeme: gosht, base: true}, {lexeme: nom}], readings: {schluessel: göšt}}, {surface: ارزان, lexeme: arzan, readings: {schluessel: ärzan}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
-      reverse: بو کوشت (ارزان|آرزان) (ایماس|ایرماس)
+      reverse: |-
+        بو کوشت (ارزان|آرزان) (ایماس|ایرماس)
+        شو کوشت (ارزان|آرزان) (ایماس|ایرماس)
   translations:
     en: This meat (is not|isn't) cheap.
 - id: s.01.34
@@ -325,7 +331,7 @@ sentences:
     chg-Arab/standard:
       text: "بو شهر چونک\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهر, lexemes: [{lexeme: shahar, base: true}, {lexeme: nom}], readings: {schluessel: šahar}}, {surface: "چونک\u200cدور", lexemes: [{lexeme: chong, surface: "چونک\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: čoŋ·dur}}]
-      reverse: "بو شهر چونک\u200cدور"
+      reverse: "بو شهر چونک\u200cدور\nشو شهر چونک\u200cدور"
   translations:
     en: This (city|town) is (big|large).
 - id: s.01.35
@@ -343,7 +349,9 @@ sentences:
     chg-Arab/standard:
       text: بو شهر کچیک ایماس.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهر, lexemes: [{lexeme: shahar, base: true}, {lexeme: nom}], readings: {schluessel: šahar}}, {surface: کچیک, lexeme: kichik, readings: {schluessel: kičik}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
-      reverse: بو شهر (کچیک|کیچیک) (ایماس|ایرماس)
+      reverse: |-
+        بو شهر (کچیک|کیچیک) (ایماس|ایرماس)
+        شو شهر (کچیک|کیچیک) (ایماس|ایرماس)
   translations:
     en: This (city|town) (is not|isn't) (small|little).
 - id: s.01.37
@@ -352,7 +360,7 @@ sentences:
     chg-Arab/standard:
       text: "بو ولایت کچیک\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: ولایت, lexemes: [{lexeme: wilayat, base: true}, {lexeme: nom}], readings: {schluessel: wilāyat}}, {surface: "کچیک\u200cدور", lexemes: [{lexeme: kichik, surface: "کچیک\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: kičik·dur}}]
-      reverse: "بو ولایت (کچیک\u200cدور|کیچیک\u200cدور)"
+      reverse: "بو ولایت (کچیک\u200cدور|کیچیک\u200cدور)\nشو ولایت (کچیک\u200cدور|کیچیک\u200cدور)"
   translations:
     en: This (country|province|land) is (small|little).
 - id: s.01.38
@@ -370,7 +378,7 @@ sentences:
     chg-Arab/standard:
       text: بو تاغ بسیار چونک.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: تاغ, lexemes: [{lexeme: tagh, base: true}, {lexeme: nom}], readings: {schluessel: taǧ}}, {surface: بسیار, lexeme: besyar, readings: {schluessel: besyār}}, {surface: چونک, lexeme: chong, readings: {schluessel: čoŋ}}]
-      reverse: "بو تاغ بسیار چونک\nبو تاغ بسیار چونک\u200cدور\nبو تاغ تولا (چونک\u200cدور|چونک)"
+      reverse: "بو تاغ بسیار چونک\nبو تاغ بسیار چونک\u200cدور\nبو تاغ تولا (چونک\u200cدور|چونک)\nشو تاغ بسیار چونک"
   translations:
     en: This mountain is very (big|large).
 - id: s.01.40
@@ -415,7 +423,9 @@ sentences:
     chg-Arab/standard:
       text: بو شهر خوب. هواسی ساوق.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهر, lexemes: [{lexeme: shahar, base: true}, {lexeme: nom}], readings: {schluessel: šahar}}, {surface: خوب, lexeme: khub, readings: {schluessel: ḫūb}}, {surface: هواسی, lexemes: [{lexeme: hawa, surface: هوا, base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: hawāsi}}, {surface: ساوق, lexeme: sawuq, readings: {schluessel: sawuq}}]
-      reverse: بو شهر خوب هواسی ساوق
+      reverse: |-
+        بو شهر خوب هواسی ساوق
+        شو شهر خوب هواسی ساوق
   translations:
     en: This (city|town) is (good|fine). (Its|The) (air|weather) is cold.
 - id: s.01.45
@@ -486,7 +496,7 @@ sentences:
     chg-Arab/standard:
       text: "بو اش\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: "اش\u200cدور", lexemes: [{lexeme: ash, surface: "اش\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: aš·dur}}]
-      reverse: "بو اش\u200cدور"
+      reverse: "بو اش\u200cدور\nشو اش\u200cدور"
   translations:
     en: This is (food|pilaf|rice).
   provenance:
@@ -500,7 +510,7 @@ sentences:
       text: "بو میوه\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: "میوه\u200cدور", lexemes: [{lexeme: mewa, surface: "میوه\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {
             schluessel: mewä·dur}}]
-      reverse: "بو میوه\u200cدور"
+      reverse: "بو میوه\u200cدور\nشو میوه\u200cدور"
   translations:
     en: This is fruit.
   provenance:
@@ -514,7 +524,9 @@ sentences:
       text: بو نان بسیار شیرین.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: نان, lexemes: [{lexeme: nan, base: true}, {lexeme: nom}], readings: {schluessel: nan}}, {surface: بسیار, lexeme: besyar, readings: {
             schluessel: besyār}}, {surface: شیرین, lexeme: shirin, readings: {schluessel: širin}}]
-      reverse: بو نان بسیار شیرین
+      reverse: |-
+        بو نان بسیار شیرین
+        شو نان بسیار شیرین
   translations:
     en: This bread is very sweet.
   provenance:
