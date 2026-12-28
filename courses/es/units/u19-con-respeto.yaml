@@ -33,7 +33,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella es doña Ofelia. Vive al lado.
-      tokens: [{surface: Ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: nsubj}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: Vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: al, lexeme: al, n: 6, head: 7, rel: case}, {surface: lado, lexemes: [{lexeme: lado, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: nsubj}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: Vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: al, lexeme: al, n: 6, head: 7, rel: case}, {surface: lado, lexemes: [{lexeme: lado, base: true, n: 7}, {lexeme: sg}]}]
       reverse: '[Ella] es doña Ofelia [y] (vive|ella vive) (al lado|aquí al lado)'
   translations:
     en: (She's|She is|This is) (Doña|Miss|Mrs.) Ofelia. She lives next door.

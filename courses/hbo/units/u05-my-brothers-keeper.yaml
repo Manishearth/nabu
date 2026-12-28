@@ -173,7 +173,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיָּקָם קַיִן אֶל־הֶבֶל אָחִיו וַיַּהַרְגֵהוּ׃
-      tokens: [{surface: וַיָּקָם, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: qum, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyā́qom}}, {surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}, {surface: וַיַּהַרְגֵהוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: harag, surface: וַיַּהַרְגֵ, base: true}, {lexeme: ms.verb}, {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: wayyaharḡḗhû}}]
+      tokens: [{surface: וַיָּקָם, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: qum, base: true, n: 1}, {lexeme: ms.verb}], readings: {tiberian: wayyā́qom}}, {surface: קַיִן, lexeme: qayin, n: 2, head: 1, rel: nsubj, readings: {tiberian: qáyin}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}, {surface: וַיַּהַרְגֵהוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: harag, surface: וַיַּהַרְגֵ, base: true}, {lexeme: ms.verb}, {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: wayyaharḡḗhû}}]
       reverse: ויקם קין אל הבל אחיו ויהרגהו
   translations:
     en: |-
@@ -184,7 +184,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיֹּאמֶר קַיִן אֶל־הֶבֶל אָחִיו׃
-      tokens: [{surface: וַיֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾmer}}, {surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}]
+      tokens: [{surface: וַיֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true, n: 1}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾmer}}, {surface: קַיִן, lexeme: qayin, n: 2, head: 1, rel: nsubj, readings: {tiberian: qáyin}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}]
       reverse: |-
         (ויאמר|ויואמר) קין אל הבל אחיו
         קין אמר אל הבל אחיו
