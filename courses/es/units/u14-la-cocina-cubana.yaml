@@ -34,7 +34,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy vamos a cocinar picadillo, mi vida.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: cocinar, lexemes: [{lexeme: cocinar, base: true}, {lexeme: inf}]}, {surface: picadillo, lexemes: [{lexeme: picadillo, base: true}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: vamos, lexemes: [{lexeme: ir, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: cocinar, lexemes: [{lexeme: cocinar, base: true}, {lexeme: inf}]}, {surface: picadillo, lexemes: [{lexeme: picadillo, base: true}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 7, head: 2, rel: vocative}, {lexeme: sg}]}]
       reverse: |-
         Hoy vamos a (cocinar|hacer|preparar) picadillo [mi (vida|amor|cielo)]
         Hoy (nosotros|nosotras) vamos a cocinar picadillo, mi vida.
@@ -414,7 +414,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No abras la olla de presión ahora, mi vida.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: abras, lexemes: [{lexeme: abrir, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexemes: [{lexeme: olla-de-presión, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexemes: [{lexeme: olla-de-presión, base: true}, {lexeme: sg}]}, {surface: ahora, lexeme: ahora}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: abras, lexemes: [{lexeme: abrir, base: true, n: 2}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexemes: [{lexeme: olla-de-presión, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexemes: [{lexeme: olla-de-presión, base: true}, {lexeme: sg}]}, {surface: ahora, lexeme: ahora}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 9, head: 2, rel: vocative}, {lexeme: sg}]}]
       reverse: No abras la olla de presión ahora [mi (vida|amor|cielo)]
   translations:
     en: |-
