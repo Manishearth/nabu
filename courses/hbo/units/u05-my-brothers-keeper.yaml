@@ -675,6 +675,21 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v12
     status: draft
+- id: s.05.56
+  node: hbo.u05.the-blood-cries
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: טוֹב לִהְיוֹת בַּשָּׂדֶה׃
+      tokens: [{surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: לִהְיוֹת, lexemes: [{lexeme: le, surface: לִ}, {lexeme: hayah, surface: הְיוֹת, base: true},
+            {lexeme: inf}], readings: {tiberian: lihyôṯ}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}],
+          readings: {tiberian: baśśāḏeh}}]
+      reverse: טוב להיות בשדה
+  translations:
+    en: It is good to be in the field.
+  provenance:
+    author: llm:claude@hbo-gates-v13
+    status: draft
 stories:
 - id: hbo.story.my-brothers-keeper
   node: hbo.u05.story

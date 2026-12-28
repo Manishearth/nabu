@@ -1019,6 +1019,20 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v12
     status: draft
+- id: s.07.85
+  node: hbo.u07.the-fire-and-the-wood
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּקְחוּ אֶת־הָאַיִל׃
+      tokens: [{surface: וַיִּקְחוּ, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3, surface: יִּ}, {lexeme: laqach, surface: קְח, base: true}, {lexeme: mp.verb, surface: וּ}], readings: {
+            tiberian: wayyiqḥû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound}, {surface: הָאַיִל, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ayil, surface: אַיִל, base: true},
+            {lexeme: sg}], readings: {tiberian: hāʾáyil}}]
+      reverse: ויקחו את־האיל
+  translations:
+    en: '[And] they took the ram.'
+  provenance:
+    author: llm:claude@hbo-undoubled-v1
+    status: draft
 stories:
 - id: hbo.story.here-i-am
   node: hbo.u07.story

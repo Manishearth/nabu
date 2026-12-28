@@ -108,6 +108,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   רַחֲמִים have `cells: [{Number: Plur}]`, so their silent plural is no gate's (ADR 0172, amended 2026-12-25).
   Second words v9 (#242, `llm:claude@hbo-second-words-v9`; library: nabu/notes/hbo/second-words-v9/): the same letter
   written once (`rule:hbo-ending-once`, split from נתן's nun) on כָּרַתָּ (main) and נָתַנּוּ (closed-first) beside מַתִּי.
+  Katantra#29's verb rules (lessons `llm:claude@hbo-undoubled-v1`, gates `llm:claude@hbo-gates-v13`): lessons write לָקַח for the
+  nun that leaves no doubling (וַיִּקְחוּ), gates נָשָׂא (וַיִּשְׂאוּ; taught on closed-first only as נָשָׂא), so no lesson may write יִשְׂאוּ;
+  לִהְיוֹת is asked by gates of its own. ברך's hataf (`rule:hbo-hataf|resh`) is its alone and waits for the owner (#723).
 
 ## Closed-first track
 - hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the
