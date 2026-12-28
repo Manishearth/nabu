@@ -255,7 +255,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Quiero fruta bomba, por favor.
-      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexeme: fruta-bomba}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       reverse: '[Yo] quiero (fruta bomba|papaya) por favor'
   translations:
     en: |-
@@ -266,7 +266,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La fruta bomba está rica.
-      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true, n: 2}, {lexeme: sg}]}, {surface: bomba, lexeme: fruta-bomba}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rica, lexemes: [{lexeme: rico, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true, n: 2}, {lexeme: sg}]}, {surface: bomba, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rica, lexemes: [{lexeme: rico, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: La (fruta bomba|papaya) está (rica|buena|sabrosa|deliciosa)
   translations:
     en: |-
@@ -681,7 +681,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, yo quiero fruta bomba.
-          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexeme: fruta-bomba}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}]
       translations:
         en: Grandma, I want papaya.
   - line:
@@ -689,7 +689,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Fruta bomba? Sí, mi vida. ¡Está muy rica!
-          tokens: [{surface: Fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexeme: fruta-bomba}, {surface: Sí, lexeme: sí}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 5}, {lexeme: sg}]}, {surface: Está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: rica, lexemes: [{lexeme: rico, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+          tokens: [{surface: Fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: Sí, lexeme: sí}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 5}, {lexeme: sg}]}, {surface: Está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: rica, lexemes: [{lexeme: rico, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       translations:
         en: Papaya? Yes, darling. It's really good!
   - line:
