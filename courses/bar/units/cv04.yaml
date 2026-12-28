@@ -223,7 +223,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Huckts enk her!
-      tokens: [{surface: Huckts, lexemes: [{lexeme: huckn, base: true}, {lexeme: imp.pl}]}, {surface: enk, lexemes: [{lexeme: es, base: true}, {lexeme: acc}]}, {surface: her, lexeme: her}]
+      tokens: [{surface: Huckts, lexemes: [{lexeme: huckn, base: true, n: 1}, {lexeme: imp.pl}]}, {surface: enk, lexemes: [{lexeme: enk, base: true, n: 2, head: 1, rel: 'expl:pv'}, {lexeme: acc}]}, {surface: her, lexeme: her}]
       reverse: Huckts enk her
   translations:
     en: Sit down!

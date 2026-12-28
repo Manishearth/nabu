@@ -10,8 +10,9 @@ nodes:
 - {id: bar.u05.wo, kind: lesson, introduces: ['lexeme:obm', 'lexeme:untn', 'lexeme:tisch', 'lexeme:bett', 'lexeme:fenschter', 'lexeme:af']}
 - {id: bar.u05.gips, kind: lesson, introduces: ['lexeme:gebm', 'lexeme:hof', 'lexeme:kotz', 'lexeme:hund', 'lexeme:kondominium', 'lexeme:ritten', 'lexeme:imp.sg']}
 - {id: bar.u05.schian, kind: lesson, introduces: ['lexeme:schian', 'lexeme:schiach', 'lexeme:nui']}
-- {id: bar.u05.huckn, kind: lesson, introduces: ['lexeme:huckn', 'lexeme:schlofn', 'lexeme:bei', 'lexeme:za', 'lexeme:hoam', 'lexeme:her', 'lexeme:kemmen']}
+- {id: bar.u05.huckn, kind: lesson, introduces: ['lexeme:huckn', 'lexeme:schlofn', 'lexeme:bei', 'lexeme:za', 'lexeme:hoam', 'lexeme:her', 'lexeme:kemmen', 'lexeme:di']}
 - {id: bar.u05.woschn, kind: lesson, introduces: ['lexeme:woschn', 'lexeme:maus']}
+- {id: bar.u05.own, kind: lesson, introduces: ['lexeme:mi', 'lexeme:ins', 'lexeme:enk', 'lexeme:si']}
 - {id: bar.u05.story, kind: story}
 sentences:
 - id: s.u05.1
@@ -351,7 +352,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Huck di her!
-      tokens: [{surface: Huck, lexemes: [{lexeme: huckn, base: true}, {lexeme: imp.sg}]}, {surface: di, lexemes: [{lexeme: du, base: true}, {lexeme: acc}]}, {surface: her, lexeme: her}]
+      tokens: [{surface: Huck, lexemes: [{lexeme: huckn, base: true, n: 1}, {lexeme: imp.sg}]}, {surface: di, lexemes: [{lexeme: di, base: true, n: 2, head: 1, rel: 'expl:pv'}, {lexeme: acc}]}, {surface: her, lexeme: her}]
       reverse: Huck di her
   translations:
     en: |-
@@ -434,6 +435,22 @@ sentences:
     en: |-
       The cat is sitting on the table.
       The cat sits on the table.
+- id: s.u05.125
+  node: bar.u05.huckn
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Huck di in di Kuchl!
+      tokens: [{surface: Huck, lexemes: [{lexeme: huckn, base: true, n: 1}, {lexeme: imp.sg}]}, {surface: di, lexemes: [{lexeme: di, base: true, n: 2, head: 1, rel: 'expl:pv'}, {lexeme: acc}]}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Kuchl, lexemes: [{lexeme: kuchl, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Huck di in di Kuchl
+  translations:
+    en: |-
+      Sit down in the kitchen!
+      Have a seat in the kitchen!
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
 - id: s.u05.42
   node: bar.u05.woschn
   forms:
@@ -461,6 +478,88 @@ sentences:
       reverse: Di Heiser sein groaß
   translations:
     en: The houses are (big|large).
+- id: s.u05.126
+  node: bar.u05.own
+  forms:
+    bar-Latn/moser:
+      text: I wosch mi.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: wosch, lexemes: [{lexeme: woschn, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 2, rel: 'expl:pv'}, {lexeme: acc}]}]
+      reverse: I wosch mi
+  translations:
+    en: |-
+      (I am|I'm) washing myself.
+      I wash myself.
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.u05.127
+  node: bar.u05.own
+  forms:
+    bar-Latn/moser:
+      text: Di Kotz woscht si.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: woscht, lexemes: [{lexeme: woschn, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: si, lexemes: [{lexeme: si, base: true, n: 4, head: 3, rel: 'expl:pv'}, {lexeme: acc}]}]
+      reverse: Di Kotz woscht si
+  translations:
+    en: The cat (is washing|washes) (itself|herself|himself).
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.u05.128
+  node: bar.u05.own
+  forms:
+    bar-Latn/moser:
+      text: Er huckt si her.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: huckt, lexemes: [{lexeme: huckn, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: si, lexemes: [{lexeme: si, base: true, n: 3, head: 2, rel: 'expl:pv'}, {lexeme: acc}]}, {surface: her, lexeme: her}]
+      reverse: Er huckt si her
+  translations:
+    en: |-
+      (He is|He's) sitting down[ here].
+      He sits down[ here].
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.u05.129
+  node: bar.u05.own
+  forms:
+    bar-Latn/moser:
+      text: Mir huckn ins her.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: huckn, lexemes: [{lexeme: huckn, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: ins, lexemes: [{lexeme: ins, base: true, n: 3, head: 2, rel: 'expl:pv'}, {lexeme: acc}]}, {surface: her, lexeme: her}]
+      reverse: Mir huckn ins her
+  translations:
+    en: |-
+      (We are|We're) sitting down[ here].
+      We sit down[ here].
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.u05.130
+  node: bar.u05.own
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: Es huckts enk in di Kuchl.
+      tokens: [{surface: Es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: huckts, lexemes: [{lexeme: huckn, base: true, n: 2}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: enk, lexemes: [{lexeme: enk, base: true, n: 3, head: 2, rel: 'expl:pv'}, {lexeme: acc}]}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Kuchl, lexemes: [{lexeme: kuchl, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Es huckts enk in di Kuchl
+  translations:
+    en: |-
+      (You are|You're) sitting down in the kitchen.
+      You sit down in the kitchen.
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.u05.131
+  node: bar.u05.own
+  forms:
+    bar-Latn/moser:
+      text: Di Kinder woschn si.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: woschn, lexemes: [{lexeme: woschn, base: true, n: 3}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: si, lexemes: [{lexeme: si, base: true, n: 4, head: 3, rel: 'expl:pv'}, {lexeme: acc}]}]
+      reverse: Di Kinder woschn si
+  translations:
+    en: The (children|kids) (are washing|wash) themselves.
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
 - id: s.u05.45
   node: bar.u05.woschn
   gate: true
@@ -1057,6 +1156,98 @@ sentences:
     en: The living rooms are (big|large).
   provenance:
     author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.u05.132
+  node: bar.u05.own
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    bar-Latn/moser:
+      text: Huck di in di Stube!
+      tokens: [{surface: Huck, lexemes: [{lexeme: huckn, base: true}, {lexeme: imp.sg}]}, {surface: di, lexemes: [{lexeme: di, base: true}, {lexeme: acc}]}, {surface: in, lexeme: in}, {surface: di, lexemes: [
+            {lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Stube, lexemes: [{lexeme: stube, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Huck di in di Stube
+  translations:
+    en: Sit down in the (living room|Stube)!
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.u05.133
+  node: bar.u05.own
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mir woschn ins.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: woschn, lexemes: [{lexeme: woschn, surface: wosch, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: n}]},
+        {surface: ins, lexemes: [{lexeme: ins, base: true}, {lexeme: acc}]}]
+      reverse: Mir woschn ins
+  translations:
+    en: (We're|We are) washing ourselves.
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.u05.134
+  node: bar.u05.own
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mir huckn ins in di Stube.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: huckn, lexemes: [{lexeme: huckn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: ins, lexemes: [{lexeme: ins,
+              base: true}, {lexeme: acc}]}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Stube, lexemes: [{lexeme: stube, base: true},
+            {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Mir huckn ins in di Stube
+  translations:
+    en: (We're|We are) sitting down in the (living room|Stube).
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.u05.135
+  node: bar.u05.own
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    bar-Latn/moser:
+      text: Es woschts enk.
+      tokens: [{surface: Es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: woschts, lexemes: [{lexeme: woschn, surface: wosch, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ts}]},
+        {surface: enk, lexemes: [{lexeme: enk, base: true}, {lexeme: acc}]}]
+      reverse: Es woschts enk
+  translations:
+    en: (You're|You are) washing yourselves.
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.u05.136
+  node: bar.u05.own
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der Opa woscht si.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Opa, lexemes: [{lexeme: opa, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: woscht, lexemes: [
+            {lexeme: woschn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: si, lexemes: [{lexeme: si, base: true}, {lexeme: acc}]}]
+      reverse: Der Opa woscht si
+  translations:
+    en: (Grandpa|Granddad) is washing himself.
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.u05.137
+  node: bar.u05.own
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Oma huckt si in di Kuchl.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: huckt, lexemes: [
+            {lexeme: huckn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: si, lexemes: [{lexeme: si, base: true}, {lexeme: acc}]}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der,
+              base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Kuchl, lexemes: [{lexeme: kuchl, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Di Oma huckt si in di Kuchl
+  translations:
+    en: (Grandma|Granny) is sitting down in the kitchen.
+  provenance:
+    author: llm:claude@bar-gates-reflexives
     status: draft
 stories:
 - id: bar.story.u05

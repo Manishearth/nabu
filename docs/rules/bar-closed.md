@@ -50,7 +50,7 @@ The closed phase, eight units, 27 lessons, 182 sentences, no stories:
 | cf01 | the personal pronouns in the nominative, sein in the present with each person, nit, und, a (also), sehr |
 | cf02 | des, the question words wer, wos, wo, wia, do and dert, oder and ober |
 | cf03 | the article (der, di, 's; a; koan), gender and number, the plural, the possessives, olle, an adjective's endings |
-| cf04 | a verb's present and its person endings, the accusative, the object pronouns, eppes, nix, hobm |
+| cf04 | a verb's present and its person endings, the accusative, the object pronouns, the reflexives (mi, di, ins, enk, si), eppes, nix, hobm |
 | cf05 | the prepositions and their cases, the dative article (mitn, afn) and pronouns (mir, dir, ins) |
 | cf06 | the modals with the infinitive, gearn and liaber, the command (singular and plural), tat and hatt (would) |
 | cf07 | the past: hobm or sein with the participle, sein's own past (wor), schun, nou, iatz, nor, lei, a bissl |

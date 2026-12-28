@@ -499,3 +499,64 @@ sentences:
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft
+- id: s.cf07.40
+  node: bar.cf07.iatz
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Iatz siach i mi.
+      tokens: [{surface: Iatz, lexeme: iatz}, {surface: siach, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {
+          surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: acc}]}]
+      reverse: Iatz siach i mi
+  translations:
+    en: Now I (|can )see myself.
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.cf07.41
+  node: bar.cf07.iatz
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    bar-Latn/moser:
+      text: Iatz siachsch di.
+      tokens: [{surface: Iatz, lexeme: iatz}, {surface: siachsch, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: di, lexemes: [{lexeme: di, base: true}, {lexeme: acc}]}]
+      reverse: Iatz siachsch di
+  translations:
+    en: Now you (|can )see yourself.
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.cf07.42
+  node: bar.cf07.iatz
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Iatz sechn mir ins.
+      tokens: [{surface: Iatz, lexeme: iatz}, {surface: sechn, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]},
+        {surface: ins, lexemes: [{lexeme: ins, base: true}, {lexeme: acc}]}]
+      reverse: Iatz sechn mir ins
+  translations:
+    en: Now we (|can )see (ourselves|each other|one another).
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.cf07.43
+  node: bar.cf07.iatz
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    bar-Latn/moser:
+      text: Iatz sechts enk.
+      tokens: [{surface: Iatz, lexeme: iatz}, {surface: sechts, lexemes: [{lexeme: sechn, surface: sech, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ts}]}, {surface: enk, lexemes: [{lexeme: enk,
+              base: true}, {lexeme: acc}]}]
+      reverse: Iatz sechts enk
+  translations:
+    en: Now you (|can )see (yourselves|each other|one another).
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
