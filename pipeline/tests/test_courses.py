@@ -100,12 +100,9 @@ EXPECTED_WARNINGS = {
         # gate target (#359).
         ("track.closed-untaught", "closed-first never introduces the closed lexeme lexeme:def"),
     },
-    # The possessives of the subject's own thing, in the lexicon because the composer reads them
-    # (#601): taught when #697 (svoj) and #699 (आपला) give them their nodes.
-    "sk": {
-        ("track.closed-untaught", "closed-first never introduces the closed lexeme lexeme:svoj"),
-    },
     "mr": {
+        # The possessive of the subject's own thing, in the lexicon because the composer reads it
+        # (#601): taught when #699 gives it its node.
         (
             "track.closed-untaught",
             "closed-first never introduces the closed lexeme lexeme:apla.own",
