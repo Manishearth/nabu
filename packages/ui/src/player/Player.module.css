@@ -719,6 +719,47 @@
   min-inline-size: 0;
 }
 
+/* Words met before that show a rule (ADR 0172), in groups side by side while they fit: those alike, one unlike. */
+.metBox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nabu-space-2) var(--nabu-space-5);
+}
+
+.met {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nabu-space-1);
+  min-inline-size: 0;
+}
+
+.metLabel {
+  margin: 0;
+  color: var(--nabu-color-muted);
+  font-size: 0.875rem;
+}
+
+.metWords {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nabu-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.metWord {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--nabu-space-2);
+}
+
+.metArrow {
+  align-self: center;
+  color: var(--nabu-color-muted);
+}
+
 .partTile {
   display: flex;
   flex-direction: column;

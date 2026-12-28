@@ -11,3 +11,8 @@
 .mirror:dir(rtl) {
   transform: scaleX(-1);
 }
+
+/* Among text of another direction than the interface's: the build turns :dir(rtl) into a list of interface languages. */
+.mirrored {
+  transform: scaleX(-1);
+}

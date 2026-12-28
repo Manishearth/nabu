@@ -86,7 +86,7 @@ import {
 import styles from "./Player.module.css";
 import { schemeName } from "./Readings.tsx";
 import { GlossLabel } from "./Leipzig.tsx";
-import { PartLabel, PartsList } from "./Parts.tsx";
+import { MetWords, PartLabel, PartsList } from "./Parts.tsx";
 import { FEEDBACK_SOUND_MS, playFeedbackSound } from "./sound.ts";
 import { registerName } from "./registers.ts";
 import {
@@ -1699,7 +1699,7 @@ export const WordBuildView = (props: Props<WordBuild>): JSX.Element => {
 
 /**
  * A word told apart from what it is not (ADR 0172 §4): its parts as a sum, and the ways to write it that
- * differ only where one rule comes out. None is looked up: all but one are no word, and the parts say what it is.
+ * differ only where one rule comes out, under words met before that show how it does. No option is looked up: all but one are no word, and the parts say what it is.
  */
 export const TellApartView = (props: Props<TellApart>): JSX.Element => {
   const { ex } = props;
@@ -1707,6 +1707,7 @@ export const TellApartView = (props: Props<TellApart>): JSX.Element => {
   useShortcuts(props, (i) => chooseByKey(props, i, ex.options.length));
   return (
     <div className={styles.body}>
+      {ex.meet !== undefined && <MetWords like={ex.meet.like} unlike={ex.meet.unlike} ruby={props.ruby} marks={props.marks} />}
       <PartsList
         parts={ex.wordParts}
         lang={ex.options[ex.answer]?.lang ?? ex.orthography}

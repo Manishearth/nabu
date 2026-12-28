@@ -3,5 +3,6 @@ declare const styles: {
   readonly icon: string;
   readonly mark: string;
   readonly mirror: string;
+  readonly mirrored: string;
 };
 export default styles;

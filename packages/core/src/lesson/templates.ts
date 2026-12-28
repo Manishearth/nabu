@@ -33,7 +33,7 @@ import type {
   MatchPairs,
   MinimalPair,
   Outcome,
-  PartsWhole, WordBuild, TellApart,
+  PartsWhole, WordBuild, TellApart, MetWord,
   ReadingDisambiguation,
   SkillRef,
   Transcribe,
@@ -1477,9 +1477,17 @@ export const makeTellApart = (course: CourseView, contrast: BundleContrast, rng:
   if (form === undefined || token === undefined) return undefined;
   const wordParts = wordPartsOf(course, token);
   if (wordParts === undefined) return undefined;
+  const metWord = (text: TaggedText): MetWord | undefined => {
+    const [word] = text.tokens;
+    const base = word === undefined ? undefined : wordPartsOf(course, word)?.find((p) => p.base === true)?.text;
+    return base === undefined ? undefined : { base, whole: text };
+  };
+  const like = (form.like ?? []).flatMap((x) => metWord(x) ?? []);
+  const unlike = form.unlike === undefined ? undefined : metWord(form.unlike);
+  const meet = like.length === 0 ? undefined : { like, ...(unlike === undefined ? {} : { unlike }) };
   const correct: TaggedText = { ...form.text, tokens: [stripRuby(token)] };
   const { options, answer } = withAnswer({ rng }, correct, rng.shuffle([...form.others]).slice(0, 3));
-  return { template: "tell-apart", id: id("tell-apart", contrast.id), item: contrast.id, parts: contrast.parts, orthography, wordParts, options, answer };
+  return { template: "tell-apart", id: id("tell-apart", contrast.id), item: contrast.id, parts: contrast.parts, orthography, ...(meet === undefined ? {} : { meet }), wordParts, options, answer };
 };
 
 /**

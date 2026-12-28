@@ -127,6 +127,12 @@ for (const cell of cells()) {
       expect(await parts.locator("[data-part]").count()).toBeGreaterThanOrEqual(2);
       await expect(parts.locator("[data-part-own]")).toHaveCount(1);
       if (screen.startsWith("tell")) {
+        // The words met go in the target's direction too, whatever the chrome's.
+        await expect(player.locator("[data-met=like] ul")).toHaveAttribute("dir", dir);
+        expect(await player.locator("[data-met=like] li").count()).toBeGreaterThanOrEqual(1);
+        // Its arrows point from the word to what it becomes, in an interface of either direction.
+        const arrow = await player.locator("[data-met=like] svg").first().evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
+        expect(arrow).toBe(dir === "rtl" ? -1 : 1);
         const options = player.locator("[data-option]");
         expect(await options.count()).toBeGreaterThanOrEqual(2);
         await expect(options.first().locator("[data-nabu-text]").first()).toHaveAttribute("dir", dir);

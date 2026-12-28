@@ -91,7 +91,14 @@ const moments = (ex: Exercise): { readonly before: readonly Shown[]; readonly af
       return { before: ex.wordParts.flatMap((p) => (p.text === undefined ? [] : lemma(p.id))), after: text(ex.whole) };
     case "tell-apart":
       // Its options hold the word; the others name no lexeme.
-      return { before: [...ex.wordParts.flatMap((p) => (p.text === undefined ? [] : lemma(p.id))), ...texts(ex.options)], after: [] };
+      return {
+        before: [
+          ...[...(ex.meet?.like ?? []), ...(ex.meet?.unlike === undefined ? [] : [ex.meet.unlike])].flatMap((w) => text(w.whole)),
+          ...ex.wordParts.flatMap((p) => (p.text === undefined ? [] : lemma(p.id))),
+          ...texts(ex.options),
+        ],
+        after: [],
+      };
     case "whole-parts":
       return { before: [...text(ex.prompt), ...ex.options.flatMap((p) => (p.text === undefined ? [] : lemma(p.id)))], after: [] };
     case "listen-speak":

@@ -9382,6 +9382,20 @@ class Forms2(BaseModel):
             description="What it is not: each one lexical token that names no lexeme.", min_length=1
         ),
     ]
+    like: Annotated[
+        list[TaggedText] | None,
+        Field(
+            description="Words the lessons have written by its node that take the atom too: the rule is met on them (§4, 1).",
+            max_length=2,
+            min_length=1,
+        ),
+    ] = None
+    unlike: Annotated[
+        TaggedText | None,
+        Field(
+            description="One they have written that does not take it, with the same endings where there is one."
+        ),
+    ] = None
 
 
 class BundleContrast(BaseModel):

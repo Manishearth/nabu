@@ -19,7 +19,9 @@ A word is offered only where
 
 And the words a card has told apart (§4, 2; a unit's `contrasts`): for each of the same rules, a few
 words the track's lessons do write, each beside what it would be with the rule come out otherwise.
-Core makes those (`realise-token`'s `rivals`): *eshikga* beside *eshikka*.
+Core makes those (`realise-token`'s `rivals`): *eshikga* beside *eshikka*. With it stand words to
+meet the rule on (§4, 1): others the lessons write that take it, and one with the same endings that
+does not (*parkka*, *kitobga*); it is asked no earlier than the first that takes it is met.
 """
 
 from __future__ import annotations
@@ -27,7 +29,7 @@ from __future__ import annotations
 import copy
 import dataclasses
 from collections import defaultdict
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, cast
 
@@ -49,6 +51,8 @@ AUTHOR = "generated:build@1"
 #: Words shipped for one atom on one track: two establish it (ADR 0172, ruling 3), and a word whose
 #: answer was shown is new no more, so as many again. REVIEW.
 WORDS = 4
+#: Words that take the rule, set beside one to tell apart.
+LIKE = 2
 
 #: The endings a word writes: those before it, those after.
 Endings = tuple[tuple[str, ...], tuple[str, ...]]
@@ -150,33 +154,39 @@ def candidates(ctx: Ctx, compiled: Compiled, taught: Taught) -> dict[str, list[_
     return out
 
 
-def _written(ctx: Ctx, compiled: Compiled, taught: Taught) -> dict[str, list[_Build]]:
+def _written(
+    ctx: Ctx, compiled: Compiled, taught: Taught
+) -> dict[str, tuple[list[_Build], list[_Build]]]:
     """Each track's words to tell apart, in the path's order, each for one atom: words its lessons
-    write, those of the fewest endings first and then the earliest."""
+    write, those of the fewest endings first and then the earliest. And every word they write with
+    endings, to set beside them, in the same order."""
     r, needs = compiled.atoms, compiled.gate_needs
     if r is None or needs is None or compiled.tokens is None:
         return {}
     lang = ctx.lang
     zero = {str(e.id) for e in lang.lexicon.lexemes if is_zero(e)}
     met = _met(ctx, compiled, taught, zero)
-    out: dict[str, list[_Build]] = {}
+    out: dict[str, tuple[list[_Build], list[_Build]]] = {}
     for t in needs.tracks:
         on = taught.on.get(t.track, {})
         asked = {x.atom for x in t.rules}
         best: dict[str, dict[str, _Build]] = defaultdict(dict)
+        every: list[_Build] = []
         for host, cells in r.paradigm.items():
             seen = r.seen_forms.get((t.track, host), ())
             for cell in cells:
                 atoms = asked & {*cell.atoms}
-                if not atoms or not cell.given or " " in cell.form or cell.form not in seen:
+                if not cell.given or " " in cell.form or cell.form not in seen:
                     continue
                 endings = _endings(cell, zero)
                 needed = [host, *endings[0], *endings[1]]
                 at = met.get((t.track, endings, _kind(lang, host)), {}).get(host)
                 if at is None or len(needed) == 1 or any(m not in on for m in needed):
                     continue
+                place = max(at, *(on[m] for m in needed))
+                every.append(_Build(host, cell, endings, place, sorted(atoms)))
                 for atom in atoms:
-                    b = _Build(host, cell, endings, max(at, *(on[m] for m in needed)), [atom])
+                    b = _Build(host, cell, endings, place, [atom])
                     if host not in best[atom] or _rank(b) < _rank(best[atom][host]):
                         best[atom][host] = b
         chosen = [
@@ -184,8 +194,30 @@ def _written(ctx: Ctx, compiled: Compiled, taught: Taught) -> dict[str, list[_Bu
             for _, hosts in sorted(best.items())
             for b in sorted(hosts.values(), key=lambda b: (*_rank(b), b.host))[:WORDS]
         ]
-        out[t.track] = sorted(chosen, key=lambda b: (b.at, b.host, b.endings, b.atoms))
+        out[t.track] = (
+            sorted(chosen, key=lambda b: (b.at, b.host, b.endings, b.atoms)),
+            sorted(every, key=lambda b: (*_rank(b), b.host)),
+        )
     return out
+
+
+def _unlike(ctx: Ctx, b: _Build, every: Iterable[_Build], met: set[str]) -> _Build | None:
+    """A word met by then that does not take the word's atom, to set beside it: none of those
+    there already, of its part of speech, with the same endings, else with the ending the atom is
+    of."""
+    (atom,) = b.atoms
+    ending = atom.split("|", 1)[0]
+    pos = _kind(ctx.lang, b.host)[0]
+    others = [
+        x
+        for x in every
+        if x.at <= b.at
+        and x.host not in met
+        and atom not in x.cell.atoms
+        and _kind(ctx.lang, x.host)[0] == pos
+    ]
+    same = next((x for x in others if x.endings == b.endings), None)
+    return same or next((x for x in others if ending in (*x.endings[0], *x.endings[1])), None)
 
 
 def _endings(cell: Cell, zero: set[str]) -> Endings:
@@ -433,32 +465,64 @@ def build_into(ctx: Ctx, units: list[Unit], compiled: Compiled, taught: Taught) 
                 one = BundleBuild.model_validate(entry(b, "b", forms, parts))
                 builds[unit_of[node_at[b.at]]].append(one)
     contrasts: dict[int, list[BundleContrast]] = defaultdict(list)
-    for of in _written(ctx, compiled, taught).values():
+    for of, every in _written(ctx, compiled, taught).values():
+        words_of: dict[str, list[tuple[_Build, Token, dict[str, list[str]]]]] = defaultdict(list)
         for b, token, rivals in made(of):
             (atom,) = b.atoms
-            parts = []
-            forms = {}
-            for orth in orthographies:
-                # Never one the orthography cannot write: a rule's vowel no rule settled.
-                others = [
-                    x for x in rivals.get(orth, {}).get(atom, []) if not words.outside(orth, x)
-                ]
+            others = {
+                orth: x
+                for orth in orthographies
                 # Where the course writes the word otherwise than the rules do, more would differ.
-                if not others or token.by_orth[orth]["surface"] != token.spelled[orth]:
-                    continue
-                text = text_of(b, token, orth, parts)
-                if text is None:
-                    continue
-                forms[orth] = {
-                    "text": text,
-                    "others": [
-                        {**text, "tokens": [{"surface": x, "kind": "lexical"}]} for x in others
-                    ],
-                }
-            if forms:
-                data = entry(b, "c", forms, parts) | {"atom": atom}
-                data["id"] += f".{atom.split(':', 1)[-1]}"
-                contrasts[unit_of[node_at[b.at]]].append(BundleContrast.model_validate(data))
+                if token.by_orth[orth]["surface"] == token.spelled[orth]
+                # Never one the orthography cannot write: a rule's vowel no rule settled.
+                and (
+                    x := [
+                        o for o in rivals.get(orth, {}).get(atom, []) if not words.outside(orth, o)
+                    ]
+                )
+            }
+            if others:
+                words_of[atom].append((b, token, others))
+        for atom, takers in words_of.items():
+            for b, token, others in takers:
+                # The rule is met on other words that take it before it is asked of this one.
+                likes = sorted(
+                    (x for x in takers if x[0].host != b.host),
+                    key=lambda x: (x[0].endings != b.endings, x[0].at),
+                )
+                first = min((x[0].at for x in likes), default=b.at)
+                asked = dataclasses.replace(b, at=max(b.at, first))
+                met = [x for x in likes if x[0].at <= asked.at][:LIKE]
+                against = (
+                    _unlike(ctx, asked, every, {b.host, *(x[0].host for x in met)}) if met else None
+                )
+                other = next(iter(made([against])), None) if against is not None else None
+                parts = []
+                beside: list[str] = []
+                forms = {}
+                for orth, not_it in others.items():
+                    text = text_of(asked, token, orth, parts)
+                    if text is None:
+                        continue
+                    like = [
+                        t
+                        for x, tok, shown in met
+                        if orth in shown and (t := text_of(x, tok, orth, beside)) is not None
+                    ]
+                    unlike = text_of(other[0], other[1], orth, beside) if other and like else None
+                    forms[orth] = {
+                        "text": text,
+                        "others": [
+                            {**text, "tokens": [{"surface": x, "kind": "lexical"}]} for x in not_it
+                        ],
+                        **({"like": like} if like else {}),
+                        **({"unlike": unlike} if unlike is not None else {}),
+                    }
+                if forms:
+                    data = entry(asked, "c", forms, parts) | {"atom": atom}
+                    data["id"] += f".{atom.split(':', 1)[-1]}"
+                    one = BundleContrast.model_validate(data)
+                    contrasts[unit_of[node_at[asked.at]]].append(one)
     return [
         u.model_copy(update={"builds": builds.get(i), "contrasts": contrasts.get(i)})
         if i in builds or i in contrasts
