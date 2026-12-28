@@ -20,7 +20,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En La Habana, me quedo en casa de mi tía Marisol.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 3}, {surface: me, lexeme: me}, {surface: quedo, lexemes: [{lexeme: quedarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 7}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 8, head: 10, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 10}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 3}, {surface: me, lexeme: me}, {surface: quedo, lexemes: [{lexeme: quedarse, base: true}, {lexeme: pres.1sg}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 7}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 8, head: 10, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 10}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
       reverse: |-
         En La Habana [yo] (me quedo|me estoy quedando) en (casa|la casa) de (mi tía|tía) Marisol
         [Yo] (me quedo|me estoy quedando) en (casa|la casa) de (mi tía|tía) Marisol en La Habana
@@ -104,7 +104,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La Habana es una ciudad que siempre quise conocer.
-      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 2}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ciudad, lexemes: [{lexeme: ciudad, base: true, n: 5}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: siempre, lexeme: siempre}, {surface: quise, lexemes: [{lexeme: querer, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: conocer, lexemes: [{lexeme: conocer, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 2}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ciudad, lexemes: [{lexeme: ciudad, base: true, n: 5}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: siempre, lexeme: siempre}, {surface: quise, lexemes: [{lexeme: querer, base: true}, {lexeme: pret.1sg}]}, {surface: conocer, lexemes: [{lexeme: conocer, base: true}, {lexeme: inf}]}]
       reverse: La Habana es una ciudad que [yo] siempre (quise|he querido|quería) conocer
   translations:
     en: Havana is a city [that|which] (I always wanted|I've always wanted|I have always wanted) to (see|visit|get to know|know).
@@ -149,7 +149,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yunior es el primo con quien voy siempre al Malecón.
-      tokens: [{surface: Yunior, lexeme: yunior}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 4}, {lexeme: masc}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: quien, lexeme: quien, n: 6}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: siempre, lexeme: siempre}, {surface: al, lexeme: al, n: 9, head: 10, rel: case}, {surface: Malecón, lexeme: malecón, n: 10}]
+      tokens: [{surface: Yunior, lexeme: yunior}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 4}, {lexeme: masc}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: quien, lexeme: quien, n: 6}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: siempre, lexeme: siempre}, {surface: al, lexeme: al, n: 9, head: 10, rel: case}, {surface: Malecón, lexeme: malecón, n: 10}]
       reverse: Yunior es el primo con (quien|el que|el cual) [yo] (voy siempre|siempre voy) al Malecón
   translations:
     en: |-
@@ -160,7 +160,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tía Marisol, a quien yo nunca había conocido, me recibió en el aeropuerto.
-      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: quien, lexeme: quien, n: 4}, {surface: yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: conocido, lexemes: [{lexeme: conocer, base: true}, {lexeme: part}]}, {surface: me, lexeme: me}, {surface: recibió, lexemes: [{lexeme: recibir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 11, head: 13, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 12, head: 13, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: aeropuerto, lexemes: [{lexeme: aeropuerto, base: true, n: 13}, {lexeme: sg}]}]
+      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: quien, lexeme: quien, n: 4}, {surface: yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: conocido, lexemes: [{lexeme: conocer, base: true}, {lexeme: part}]}, {surface: me, lexeme: me}, {surface: recibió, lexemes: [{lexeme: recibir, base: true}, {lexeme: pret.3sg}]}, {surface: en, lexeme: en, n: 11, head: 13, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 12, head: 13, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: aeropuerto, lexemes: [{lexeme: aeropuerto, base: true, n: 13}, {lexeme: sg}]}]
       reverse: (Tía|Mi tía) Marisol a (quien|la que|la cual) [yo] nunca había (conocido|visto) me (recibió|fue a buscar) en el aeropuerto
   translations:
     en: |-
@@ -196,7 +196,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer caminamos por La Habana Vieja con Yunior.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: caminamos, lexemes: [{lexeme: caminar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: por, lexeme: por, n: 3, head: 5, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 5}, {surface: Vieja, lexemes: [{lexeme: viejo, base: true, n: 6, head: 5, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 7, head: 8, rel: case}, {surface: Yunior, lexeme: yunior, n: 8}]
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: caminamos, lexemes: [{lexeme: caminar, base: true}, {lexeme: pret.1pl}]}, {surface: por, lexeme: por, n: 3, head: 5, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 5}, {surface: Vieja, lexemes: [{lexeme: viejo, base: true, n: 6, head: 5, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 7, head: 8, rel: case}, {surface: Yunior, lexeme: yunior, n: 8}]
       reverse: |-
         Ayer [(nosotros|nosotras)] caminamos por La Habana Vieja con Yunior
         Ayer [(nosotros|nosotras)] caminamos con Yunior por La Habana Vieja
@@ -242,7 +242,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El mojito que tomé en la Bodeguita del Medio estaba muy rico.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mojito, lexemes: [{lexeme: mojito, base: true, n: 2}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: tomé, lexemes: [{lexeme: tomar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Bodeguita, lexemes: [{lexeme: bodeguita-del-medio, base: true, n: 7}, {lexeme: sg}]}, {surface: del, lexeme: bodeguita-del-medio}, {surface: Medio, lexemes: [{lexeme: bodeguita-del-medio, base: true}, {lexeme: sg}]}, {surface: estaba, lexemes: [{lexeme: estar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mojito, lexemes: [{lexeme: mojito, base: true, n: 2}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: tomé, lexemes: [{lexeme: tomar, base: true}, {lexeme: pret.1sg}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Bodeguita, lexemes: [{lexeme: bodeguita-del-medio, base: true, n: 7}, {lexeme: sg}]}, {surface: del, lexeme: bodeguita-del-medio}, {surface: Medio, lexemes: [{lexeme: bodeguita-del-medio, base: true}, {lexeme: sg}]}, {surface: estaba, lexemes: [{lexeme: estar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         El mojito que [me] tomé en la Bodeguita del Medio estaba muy (rico|bueno)
         El mojito que yo tomé en la Bodeguita del Medio estaba muy rico
@@ -253,7 +253,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Los turistas con los que hablamos no hablaban español.
-      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: turistas, lexemes: [{lexeme: turista, base: true, n: 2}, {lexeme: pl}]}, {surface: con, lexeme: con}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: que, lexeme: que}, {surface: hablamos, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: 'no', lexeme: 'no'}, {surface: hablaban, lexemes: [{lexeme: hablar, base: true}, {lexeme: impf}, {lexeme: 3pl}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: turistas, lexemes: [{lexeme: turista, base: true, n: 2}, {lexeme: pl}]}, {surface: con, lexeme: con}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: que, lexeme: que}, {surface: hablamos, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret.1pl}]}, {surface: 'no', lexeme: 'no'}, {surface: hablaban, lexemes: [{lexeme: hablar, base: true}, {lexeme: impf}, {lexeme: 3pl}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
       reverse: Los turistas con (los que|los cuales|quienes) hablamos no hablaban español
   translations:
     en: |-
@@ -278,7 +278,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El Capitolio es el edificio más lindo que he visto en La Habana.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Capitolio, lexeme: capitolio, n: 2}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: edificio, lexemes: [{lexeme: edificio, base: true, n: 5}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: lindo, lexemes: [{lexeme: lindo, base: true, n: 7, head: 5, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: visto, lexemes: [{lexeme: ver, base: true}, {lexeme: part}]}, {surface: en, lexeme: en, n: 11, head: 13, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 12, head: 13, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 13}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Capitolio, lexeme: capitolio, n: 2}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: edificio, lexemes: [{lexeme: edificio, base: true, n: 5}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: lindo, lexemes: [{lexeme: lindo, base: true, n: 7, head: 5, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: visto, lexemes: [{lexeme: ver, base: true}, {lexeme: part}]}, {surface: en, lexeme: en, n: 11, head: 13, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 12, head: 13, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 13}]
       reverse: El Capitolio es el edificio más (lindo|bonito|hermoso) que [yo] (he visto|vi) en La Habana
   translations:
     en: (The Capitol|El Capitolio) is the (most beautiful|prettiest|loveliest|nicest) building [that|which] (I've|I have) (seen|ever seen) in Havana.
@@ -301,7 +301,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Fuimos al Morro, desde el cual se ve toda la bahía.
-      tokens: [{surface: Fuimos, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: al, lexeme: al, n: 2, head: 3, rel: case}, {surface: Morro, lexeme: morro, n: 3}, {surface: desde, lexeme: desde, n: 4, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cual, lexeme: cual, n: 6}, {surface: se, lexeme: se.impersonal}, {surface: ve, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: toda, lexemes: [{lexeme: todo, base: true, n: 9, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bahía, lexemes: [{lexeme: bahía, base: true, n: 11}, {lexeme: sg}]}]
+      tokens: [{surface: Fuimos, lexemes: [{lexeme: ir, base: true}, {lexeme: pret.1pl}]}, {surface: al, lexeme: al, n: 2, head: 3, rel: case}, {surface: Morro, lexeme: morro, n: 3}, {surface: desde, lexeme: desde, n: 4, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cual, lexeme: cual, n: 6}, {surface: se, lexeme: se.impersonal}, {surface: ve, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: toda, lexemes: [{lexeme: todo, base: true, n: 9, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bahía, lexemes: [{lexeme: bahía, base: true, n: 11}, {lexeme: sg}]}]
       reverse: '[(Nosotros|Nosotras)] fuimos al Morro desde (el cual|el que|donde) se (ve|puede ver) toda la bahía'
   translations:
     en: We went to (El Morro|the Morro), from (which|where) (you can see|one can see|you see) (the whole bay|the entire bay|all of the bay|all the bay).
@@ -343,7 +343,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El botero que nos llevó a La Habana Vieja era amigo de Yunior.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: botero, lexemes: [{lexeme: botero, base: true, n: 2, head: 10, rel: nsubj}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: llevó, lexemes: [{lexeme: llevar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 8}, {surface: Vieja, lexemes: [{lexeme: viejo, base: true, n: 9, head: 8, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 10}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: amigo, lexemes: [{lexeme: amigo, base: true, n: 11, head: 10, rel: xcomp}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 12, head: 13, rel: case}, {surface: Yunior, lexeme: yunior, n: 13}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: botero, lexemes: [{lexeme: botero, base: true, n: 2, head: 10, rel: nsubj}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: llevó, lexemes: [{lexeme: llevar, base: true}, {lexeme: pret.3sg}]}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 8}, {surface: Vieja, lexemes: [{lexeme: viejo, base: true, n: 9, head: 8, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 10}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: amigo, lexemes: [{lexeme: amigo, base: true, n: 11, head: 10, rel: xcomp}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 12, head: 13, rel: case}, {surface: Yunior, lexeme: yunior, n: 13}]
       reverse: El botero que nos llevó a La Habana Vieja era (amigo|un amigo|socio|un socio) de Yunior
   translations:
     en: The (driver|taxi driver|botero) (who|that) (took|drove) us to (Old Havana|La Habana Vieja) was (a friend of Yunior's|Yunior's friend|a friend of Yunior).
@@ -355,7 +355,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Perdone, señor, ¿usted va hasta el Capitolio?
-      tokens: [{surface: Perdone, lexemes: [{lexeme: perdonar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: señor, lexemes: [{lexeme: señor, base: true}, {lexeme: sg}]}, {surface: usted, lexeme: usted, n: 3, head: 4, rel: nsubj}, {surface: va, lexemes: [{lexeme: ir, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hasta, lexeme: hasta, n: 5, head: 7, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Capitolio, lexeme: capitolio, n: 7}]
+      tokens: [{surface: Perdone, lexemes: [{lexeme: perdonar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: señor, lexemes: [{lexeme: señor, base: true}, {lexeme: sg}]}, {surface: usted, lexeme: usted, n: 3, head: 4, rel: nsubj}, {surface: va, lexemes: [{lexeme: ir, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hasta, lexeme: hasta, n: 5, head: 7, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Capitolio, lexeme: capitolio, n: 7}]
       reverse: (Perdone|Disculpe|Oiga) señor (usted va|va [usted]) hasta el Capitolio
   translations:
     en: (Excuse me|Sorry|Pardon me), sir, (are you going|do you go) (to|as far as|all the way to) (the Capitol|El Capitolio)?
@@ -364,7 +364,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El botero me cobró cien pesos hasta el Capitolio.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: botero, lexemes: [{lexeme: botero, base: true, n: 2}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: cobró, lexemes: [{lexeme: cobrar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: cien, lexeme: cien}, {surface: pesos, lexemes: [{lexeme: peso, base: true}, {lexeme: pl}]}, {surface: hasta, lexeme: hasta, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Capitolio, lexeme: capitolio, n: 9}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: botero, lexemes: [{lexeme: botero, base: true, n: 2}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: cobró, lexemes: [{lexeme: cobrar, base: true}, {lexeme: pret.3sg}]}, {surface: cien, lexeme: cien}, {surface: pesos, lexemes: [{lexeme: peso, base: true}, {lexeme: pl}]}, {surface: hasta, lexeme: hasta, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Capitolio, lexeme: capitolio, n: 9}]
       reverse: El botero me cobró (cien|100) pesos hasta el Capitolio
   translations:
     en: The (driver|taxi driver|botero) charged me (a hundred|one hundred|100) pesos (to|as far as|for the ride to) (the Capitol|El Capitolio).
@@ -373,7 +373,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En La Habana Vieja cogimos un bicitaxi hasta la Plaza de la Catedral.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 3}, {surface: Vieja, lexemes: [{lexeme: viejo, base: true, n: 4, head: 3, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: cogimos, lexemes: [{lexeme: coger, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bicitaxi, lexemes: [{lexeme: bicitaxi, base: true, n: 7}, {lexeme: sg}]}, {surface: hasta, lexeme: hasta, n: 8, head: 10, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Plaza, lexemes: [{lexeme: plaza, base: true, n: 10}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 11, head: 13, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 12, head: 13, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Catedral, lexemes: [{lexeme: catedral, base: true, n: 13}, {lexeme: sg}]}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 3}, {surface: Vieja, lexemes: [{lexeme: viejo, base: true, n: 4, head: 3, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: cogimos, lexemes: [{lexeme: coger, base: true}, {lexeme: pret.1pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bicitaxi, lexemes: [{lexeme: bicitaxi, base: true, n: 7}, {lexeme: sg}]}, {surface: hasta, lexeme: hasta, n: 8, head: 10, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Plaza, lexemes: [{lexeme: plaza, base: true, n: 10}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 11, head: 13, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 12, head: 13, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Catedral, lexemes: [{lexeme: catedral, base: true, n: 13}, {lexeme: sg}]}]
       reverse: En La Habana Vieja [(nosotros|nosotras)] (cogimos|tomamos) un bicitaxi hasta la Plaza de la Catedral
   translations:
     en: In (Old Havana|La Habana Vieja) we (took|caught|got) a (bicycle taxi|bike taxi|pedicab|bicitaxi) to (Cathedral Square|the Cathedral Square|the Plaza de la Catedral).
@@ -382,7 +382,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El almendrón en el que fuimos al Malecón era rojo y azul.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: almendrón, lexemes: [{lexeme: almendrón, base: true, n: 2}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: fuimos, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: al, lexeme: al, n: 7, head: 8, rel: case}, {surface: Malecón, lexeme: malecón, n: 8}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: rojo, lexemes: [{lexeme: rojo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: azul, lexemes: [{lexeme: azul, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: almendrón, lexemes: [{lexeme: almendrón, base: true, n: 2}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: fuimos, lexemes: [{lexeme: ir, base: true}, {lexeme: pret.1pl}]}, {surface: al, lexeme: al, n: 7, head: 8, rel: case}, {surface: Malecón, lexeme: malecón, n: 8}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: rojo, lexemes: [{lexeme: rojo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: azul, lexemes: [{lexeme: azul, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: El almendrón en (el que|el cual|que) fuimos al Malecón era (rojo y azul|azul y rojo)
   translations:
     en: |-
@@ -472,8 +472,7 @@ sentences:
     es-Latn/standard:
       text: El barrio en el cual yo vivo es lindo.
       tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: el,
-          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cual, lexeme: cual}, {surface: yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres},
-            {lexeme: 1sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lindo, lexemes: [{lexeme: lindo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cual, lexeme: cual}, {surface: yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lindo, lexemes: [{lexeme: lindo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         El barrio en el cual yo vivo es lindo
         El barrio en el cual vivo es lindo
@@ -488,7 +487,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo vivo aquí desde el lunes.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aquí, lexeme: aquí}, {surface: desde, lexeme: desde}, {surface: el,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}, {surface: aquí, lexeme: aquí}, {surface: desde, lexeme: desde}, {surface: el,
           lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo vivo aquí desde el lunes
@@ -519,7 +518,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo trabajo hasta la noche.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hasta, lexeme: hasta}, {surface: la, lexemes: [{lexeme: el,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: hasta, lexeme: hasta}, {surface: la, lexemes: [{lexeme: el,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo trabajo hasta la noche
@@ -568,7 +567,7 @@ sentences:
     es-Latn/standard:
       text: El señor con quien yo trabajo es amable.
       tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: señor, lexemes: [{lexeme: señor, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con}, {surface: quien,
-          lexeme: quien}, {surface: yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres},
+          lexeme: quien}, {surface: yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres},
             {lexeme: 3sg}]}, {surface: amable, lexemes: [{lexeme: amable, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         El señor con quien yo trabajo es amable
@@ -649,7 +648,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lo que yo quiero es un café.
-      tokens: [{surface: Lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: es,
+      tokens: [{surface: Lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: es,
           lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café,
               base: true}, {lexeme: sg}]}]
       reverse: |-
@@ -821,7 +820,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Gracias, señor. ¿Cuánto le debo?
-          tokens: [{surface: Gracias, lexeme: gracias}, {surface: señor, lexemes: [{lexeme: señor, base: true}, {lexeme: sg}]}, {surface: Cuánto, lexeme: cuánto.adv}, {surface: le, lexeme: le}, {surface: debo, lexemes: [{lexeme: deber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+          tokens: [{surface: Gracias, lexeme: gracias}, {surface: señor, lexemes: [{lexeme: señor, base: true}, {lexeme: sg}]}, {surface: Cuánto, lexeme: cuánto.adv}, {surface: le, lexeme: le}, {surface: debo, lexemes: [{lexeme: deber, base: true}, {lexeme: pres.1sg}]}]
       translations:
         en: Thank you, sir. How much do I owe you?
   - line:
@@ -829,7 +828,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Cien pesos, como todos. ¡Y vuelve a La Habana!
-          tokens: [{surface: Cien, lexeme: cien}, {surface: pesos, lexemes: [{lexeme: peso, base: true}, {lexeme: pl}]}, {surface: como, lexeme: como.like}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: Y, lexeme: y}, {surface: vuelve, lexemes: [{lexeme: volver, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: a, lexeme: a, n: 7, head: 9, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 9}]
+          tokens: [{surface: Cien, lexeme: cien}, {surface: pesos, lexemes: [{lexeme: peso, base: true}, {lexeme: pl}]}, {surface: como, lexeme: como.like}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: Y, lexeme: y}, {surface: vuelve, lexemes: [{lexeme: volver, base: true}, {lexeme: imp.2sg}]}, {surface: a, lexeme: a, n: 7, head: 9, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 9}]
       translations:
         en: A hundred pesos, same as everyone. And come back to Havana!
   - line:

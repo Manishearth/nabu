@@ -46,8 +46,8 @@ const NAMED: readonly (readonly [string, string | undefined, string, readonly st
   ["es", undefined, "gap-fill:s.u01.22", ["lexeme:yo", SER_1S, "lexeme:daniel", "lexeme:sí", "lexeme:gracias", "lexeme:hola"], []],
   // A spelling card: only the right spelling is a form of the word (Muy bien.).
   ["es", undefined, "spelling-choice:s.u01.12:bien", ["lexeme:muy", "lexeme:bien"], []],
-  // Soy Daniel., and the parts offered as the lexicon spells them.
-  ["es", undefined, "whole-parts:s.u01.21", [SER_1S, "lexeme:daniel", "lexeme:estar", "lexeme:ser"], []],
+  // Daniel es de Miami., and the parts offered as the lexicon spells them.
+  ["es", undefined, "whole-parts:s.u01.26", ["lexeme:daniel", SER_3S, "lexeme:de", "lexeme:miami", "lexeme:ser", "lexeme:estar"], []],
   // Él es de Cuba. with "es" left out: the word comes with the answer.
   ["es", undefined, "complete-translation:s.u01.33", ["lexeme:él", "lexeme:de", "lexeme:cuba"], [SER_3S]],
   // Typed into Spanish: nothing before the answer, the sentence with it (¡Buenas tardes!).

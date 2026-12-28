@@ -46,7 +46,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo voy a Cuba.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: Cuba, lexeme: cuba}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: Cuba, lexeme: cuba}]
       reverse: '[Yo] voy a Cuba'
   translations:
     en: |-
@@ -116,7 +116,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo vengo de la playa.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: vengo, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de}, {surface: la, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vengo, lexemes: [{lexeme: venir, base: true}, {lexeme: pres.1sg}]}, {surface: de, lexeme: de}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] vengo de la playa'
   translations:
@@ -149,7 +149,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo soy de Cuba.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de}, {surface: Cuba, lexeme: cuba}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: de, lexeme: de}, {surface: Cuba, lexeme: cuba}]
       reverse: '[Yo] soy de Cuba'
   translations:
     en: |-
@@ -163,7 +163,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo trabajo desde casa.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: desde, lexeme: desde}, {surface: casa, lexemes: [{lexeme: casa,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: desde, lexeme: desde}, {surface: casa, lexemes: [{lexeme: casa,
               base: true}, {lexeme: sg}]}]
       reverse: '[Yo] trabajo desde casa'
   translations:
@@ -316,7 +316,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo camino por el parque.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: camino, lexemes: [{lexeme: caminar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: por, lexeme: por}, {surface: el, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: camino, lexemes: [{lexeme: caminar, base: true}, {lexeme: pres.1sg}]}, {surface: por, lexeme: por}, {surface: el, lexemes: [{lexeme: el, base: true},
             {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] camino por el parque'
   translations:
@@ -374,7 +374,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo estudio por la noche.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres.1sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] estudio por la noche'
   translations:
@@ -390,7 +390,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella camina al parque.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: al, lexeme: al}, {surface: parque,
+      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: al, lexeme: al}, {surface: parque,
           lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ella camina al parque
@@ -423,7 +423,7 @@ sentences:
     es-Latn/standard:
       text: Durante la semana yo trabajo mucho.
       tokens: [{surface: Durante, lexeme: durante}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: semana, lexemes: [{lexeme: semana, base: true}, {lexeme: sg}]},
-        {surface: yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}]
+        {surface: yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
         Durante la semana yo trabajo mucho
         Durante la semana trabajo mucho
@@ -484,7 +484,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella camina hacia la playa.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: hacia, lexeme: hacia}, {surface: la,
+      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: hacia, lexeme: hacia}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ella camina hacia la playa
@@ -528,7 +528,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella camina mucho.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: mucho, lexeme: mucho.adv}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
         Ella camina mucho
         camina mucho
@@ -559,7 +559,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella camina por la playa.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: por, lexeme: por}, {surface: la,
+      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: por, lexeme: por}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ella camina por la playa

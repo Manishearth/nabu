@@ -20,7 +20,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Voy, mami!
-      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}]
       reverse: (Voy|Ya voy) (mami|mamá)
   translations:
     en: (Coming|I'm coming|I'm going|I'm on my way), (Mom|Mommy|Mum|Ma)!
@@ -29,7 +29,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Voy a casa.
-      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 2, head: 3, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 3}, {lexeme: sg}]}]
+      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a, n: 2, head: 3, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 3}, {lexeme: sg}]}]
       reverse: |-
         [Yo] voy a casa
         [Yo] me voy a casa
@@ -43,7 +43,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Voy a la bodega.
-      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         [Yo] voy (a|para|pa') la bodega
         Me voy a la bodega.
@@ -171,7 +171,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Vivo en Miami.
-      tokens: [{surface: Vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}]
+      tokens: [{surface: Vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}]
       reverse: '[Yo] vivo en Miami'
   translations:
     en: I live in Miami.
@@ -180,7 +180,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Vivo en Hialeah.
-      tokens: [{surface: Vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 3}]
+      tokens: [{surface: Vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 3}]
       reverse: '[Yo] vivo en Hialeah'
   translations:
     en: I live in Hialeah.
@@ -229,7 +229,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cojo la guagua.
-      tokens: [{surface: Cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 3}, {lexeme: sg}]}]
+      tokens: [{surface: Cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres.1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 3}, {lexeme: sg}]}]
       reverse: '[Yo] (cojo|tomo) (la guagua|el autobús|el bus)'
   translations:
     en: |-
@@ -266,7 +266,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Camino a la parada.
-      tokens: [{surface: Camino, lexemes: [{lexeme: caminar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: parada, lexemes: [{lexeme: parada, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: Camino, lexemes: [{lexeme: caminar, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: parada, lexemes: [{lexeme: parada, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         [Yo] camino (a|hasta) la parada
         [Yo] camino (a|hasta) la parada de la guagua
@@ -366,7 +366,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Trabajo en la Calle Ocho.
-      tokens: [{surface: Trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexemes: [{lexeme: calle-ocho, base: true, n: 4}, {lexeme: sg}]}, {surface: Ocho, lexeme: calle-ocho}]
+      tokens: [{surface: Trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexemes: [{lexeme: calle-ocho, base: true, n: 4}, {lexeme: sg}]}, {surface: Ocho, lexeme: calle-ocho}]
       reverse: '[Yo] trabajo en la Calle Ocho'
   translations:
     en: I work (on|in) (Calle Ocho|Eighth Street|8th Street).
@@ -406,7 +406,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Trabajo y vivo en Hialeah.
-      tokens: [{surface: Trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: y, lexeme: y}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}]
+      tokens: [{surface: Trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: y, lexeme: y}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}]
       reverse: '[Yo] (trabajo y vivo|vivo y trabajo) en Hialeah'
   translations:
     en: I (work and live|live and work) in Hialeah.
@@ -416,7 +416,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo voy a la bodega.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {
+      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {
               lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo voy a la bodega
@@ -531,7 +531,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Voy a la Calle Ocho, mami. Yasiel trabaja en la ventanita.
-          tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexemes: [{lexeme: calle-ocho, base: true, n: 4}, {lexeme: sg}]}, {surface: Ocho, lexeme: calle-ocho}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: Yasiel, lexeme: yasiel}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ventanita, lexemes: [{lexeme: ventanita, base: true, n: 11}, {lexeme: sg}]}]
+          tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexemes: [{lexeme: calle-ocho, base: true, n: 4}, {lexeme: sg}]}, {surface: Ocho, lexeme: calle-ocho}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: Yasiel, lexeme: yasiel}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ventanita, lexemes: [{lexeme: ventanita, base: true, n: 11}, {lexeme: sg}]}]
       translations:
         en: I'm going to Calle Ocho, Mom. Yasiel works at the coffee window.
   - line:
@@ -552,7 +552,7 @@ stories:
       forms:
         es-Latn/standard:
           text: No, mami. Cojo la guagua.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: Cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 5}, {lexeme: sg}]}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: Cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres.1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 5}, {lexeme: sg}]}]
       translations:
         en: No, Mom. I'm taking the bus.
   - choose:
@@ -612,7 +612,7 @@ stories:
       forms:
         es-Latn/standard:
           text: No, yo vivo en Hialeah. Cojo la guagua también.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: yo, lexeme: yo, n: 2, head: 3, rel: nsubj}, {surface: vivo, lexemes: [{lexeme: vivir, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}, {surface: Cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 8}, {lexeme: sg}]}, {surface: también, lexeme: también}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: yo, lexeme: yo, n: 2, head: 3, rel: nsubj}, {surface: vivo, lexemes: [{lexeme: vivir, base: true, n: 3}, {lexeme: pres.1sg}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}, {surface: Cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres.1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 8}, {lexeme: sg}]}, {surface: también, lexeme: también}]
       translations:
         en: No, I live in Hialeah. I take the bus too.
   - line:
@@ -621,7 +621,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo también vivo en Hialeah.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}]
       translations:
         en: I live in Hialeah too.
   - choose:

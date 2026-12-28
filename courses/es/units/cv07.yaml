@@ -89,7 +89,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no me siento bien.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: me, lexeme: me, n: 3, head: 4, rel: 'expl:pv'}, {surface: siento, lexemes: [{lexeme: sentirse, base: true, n: 4}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: me, lexeme: me, n: 3, head: 4, rel: 'expl:pv'}, {surface: siento, lexemes: [{lexeme: sentirse, base: true, n: 4}, {lexeme: pres.1sg}]}, {surface: bien,
           lexeme: bien}]
       reverse: '[Yo] no me siento bien'
   translations:
@@ -194,7 +194,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tome estas pastillas.
-      tokens: [{surface: Tome, lexemes: [{lexeme: tomar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: estas, lexemes: [{lexeme: este, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: pastillas,
+      tokens: [{surface: Tome, lexemes: [{lexeme: tomar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: estas, lexemes: [{lexeme: este, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: pastillas,
           lexemes: [{lexeme: pastilla, base: true}, {lexeme: pl}]}]
       reverse: Tome estas pastillas
   translations:
@@ -277,7 +277,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ya me siento mejor.
-      tokens: [{surface: Ya, lexeme: ya}, {surface: me, lexeme: me}, {surface: siento, lexemes: [{lexeme: sentirse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mejor, lexemes: [{lexeme: mejor,
+      tokens: [{surface: Ya, lexeme: ya}, {surface: me, lexeme: me}, {surface: siento, lexemes: [{lexeme: sentirse, base: true}, {lexeme: pres.1sg}]}, {surface: mejor, lexemes: [{lexeme: mejor,
               base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Ya me siento mejor
   translations:
@@ -292,8 +292,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer ella se sintió mal.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: se, lexeme: se}, {surface: sintió, lexemes: [{lexeme: sentirse, surface: sint, base: true}, {lexeme: pret}, {lexeme: 3sg,
-              surface: ió}]}, {surface: mal, lexeme: mal}]
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: se, lexeme: se}, {surface: sintió, lexemes: [{lexeme: sentirse, surface: sint, base: true}, {lexeme: pret.3sg, surface: ió}]}, {surface: mal, lexeme: mal}]
       reverse: '[Ayer] [ella] se sintió mal [ayer]'
   translations:
     en: (Yesterday she felt bad|She felt bad yesterday|Yesterday she felt sick|She felt sick yesterday).
@@ -306,7 +305,7 @@ sentences:
     es-Latn/standard:
       text: El niño se durmió.
       tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: niño, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: se, lexeme: se},
-        {surface: durmió, lexemes: [{lexeme: dormirse, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
+        {surface: durmió, lexemes: [{lexeme: dormirse, base: true}, {lexeme: pret.3sg}]}]
       reverse: El niño se durmió
   translations:
     en: The (boy|little boy) fell asleep.
@@ -318,7 +317,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella durmió mal.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: durmió, lexemes: [{lexeme: dormir, surface: durm, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: mal, lexeme: mal}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: durmió, lexemes: [{lexeme: dormir, surface: durm, base: true}, {lexeme: pret.3sg, surface: ió}]}, {surface: mal, lexeme: mal}]
       reverse: '[Ella] durmió mal'
   translations:
     en: She slept badly.
@@ -333,7 +332,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡No te caigas!
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: caigas, lexemes: [{lexeme: caerse, surface: ca, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg, surface: igas}]}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: caigas, lexemes: [{lexeme: caerse, surface: ca, base: true}, {lexeme: subj, surface: iga}, {lexeme: 2sg, surface: s}]}]
       reverse: No te caigas
   translations:
     en: (Don't|Do not) fall( down|)!
@@ -346,7 +345,7 @@ sentences:
     es-Latn/standard:
       text: Tu primo me cae bien.
       tokens: [{surface: Tu, lexemes: [{lexeme: tu, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: me, lexeme: me},
-        {surface: cae, lexemes: [{lexeme: caer, surface: ca, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}, {surface: bien, lexeme: bien}]
+        {surface: cae, lexemes: [{lexeme: caer, surface: ca, base: true}, {lexeme: pres, surface: e}, {lexeme: 3sg}]}, {surface: bien, lexeme: bien}]
       reverse: |-
         Tu primo me cae bien
         Me cae bien tu primo
@@ -363,7 +362,7 @@ sentences:
     es-Latn/standard:
       text: Ese doctor me cae mal.
       tokens: [{surface: Ese, lexemes: [{lexeme: ese, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: doctor, lexemes: [{lexeme: doctor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: me,
-          lexeme: me}, {surface: cae, lexemes: [{lexeme: caer, surface: ca, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}, {surface: mal, lexeme: mal}]
+          lexeme: me}, {surface: cae, lexemes: [{lexeme: caer, surface: ca, base: true}, {lexeme: pres, surface: e}, {lexeme: 3sg}]}, {surface: mal, lexeme: mal}]
       reverse: |-
         (Ese|Este) (doctor|médico) me cae mal
         Me cae mal (ese|este) (doctor|médico)
@@ -379,8 +378,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Las flores mueren sin agua.
-      tokens: [{surface: Las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: flores, lexemes: [{lexeme: flor, base: true}, {lexeme: pl}]}, {surface: mueren, lexemes: [{lexeme: morir,
-              surface: muer, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: en}]}, {surface: sin, lexeme: sin}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: flores, lexemes: [{lexeme: flor, base: true}, {lexeme: pl}]}, {surface: mueren, lexemes: [{lexeme: morir, surface: muer, base: true}, {lexeme: pres, surface: e}, {lexeme: 3pl, surface: 'n'}]}, {surface: sin, lexeme: sin}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
       reverse: Las flores (mueren|se mueren) sin agua
   translations:
     en: (The) flowers die without water.
@@ -419,7 +417,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo le caigo bien a tu abuela.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: le, lexeme: le}, {surface: caigo, lexemes: [{lexeme: caer, surface: ca, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: igo}]}, {surface: bien, lexeme: bien},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: le, lexeme: le}, {surface: caigo, lexemes: [{lexeme: caer, surface: ca, base: true}, {lexeme: pres.1sg, surface: igo}]}, {surface: bien, lexeme: bien},
         {surface: a, lexeme: a}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo le caigo bien a tu abuela
@@ -438,7 +436,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Yo te caigo bien?
-      tokens: [{surface: Yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: caigo, lexemes: [{lexeme: caer, surface: ca, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: igo}]}, {surface: bien, lexeme: bien}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: caigo, lexemes: [{lexeme: caer, surface: ca, base: true}, {lexeme: pres.1sg, surface: igo}]}, {surface: bien, lexeme: bien}]
       reverse: |-
         Yo te caigo bien
         ¿te caigo bien
@@ -454,7 +452,7 @@ sentences:
     es-Latn/standard:
       text: El abuelo de Pepe murió.
       tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: Pepe,
-          lexeme: pepe}, {surface: murió, lexemes: [{lexeme: morir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
+          lexeme: pepe}, {surface: murió, lexemes: [{lexeme: morir, base: true}, {lexeme: pret.3sg}]}]
       reverse: El abuelo de Pepe (murió|se murió)
   translations:
     en: Pepe's grandfather died.
@@ -467,8 +465,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Las flores murieron.
-      tokens: [{surface: Las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: flores, lexemes: [{lexeme: flor, base: true}, {lexeme: pl}]}, {surface: murieron, lexemes: [{lexeme: morir,
-              surface: mur, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: ieron}]}]
+      tokens: [{surface: Las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: flores, lexemes: [{lexeme: flor, base: true}, {lexeme: pl}]}, {surface: murieron, lexemes: [{lexeme: morir, surface: mur, base: true}, {lexeme: pret.3pl, surface: ieron}]}]
       reverse: Las flores (murieron|se murieron)
   translations:
     en: The flowers died.
@@ -481,7 +478,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer yo jugué dominó.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: jugué, lexemes: [{lexeme: jugar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: dominó, lexemes: [{lexeme: dominó,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: jugué, lexemes: [{lexeme: jugar, base: true}, {lexeme: pret.1sg}]}, {surface: dominó, lexemes: [{lexeme: dominó,
               base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer yo jugué dominó
@@ -497,7 +494,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo me duermo temprano.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: duermo, lexemes: [{lexeme: dormirse, surface: duerm, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: temprano,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: duermo, lexemes: [{lexeme: dormirse, surface: duerm, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: temprano,
           lexeme: temprano}]
       reverse: |-
         Yo me duermo temprano
@@ -529,7 +526,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella se cayó en la calle.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: se, lexeme: se}, {surface: cayó, lexemes: [{lexeme: caerse, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la,
+      tokens: [{surface: Ella, lexeme: ella}, {surface: se, lexeme: se}, {surface: cayó, lexemes: [{lexeme: caerse, base: true}, {lexeme: pret.3sg}]}, {surface: en, lexeme: en}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ella se cayó en la calle
@@ -675,7 +672,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Tome estas pastillas, una cada ocho horas.
-          tokens: [{surface: Tome, lexemes: [{lexeme: tomar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: estas, lexemes: [{lexeme: este, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: pastillas,
+          tokens: [{surface: Tome, lexemes: [{lexeme: tomar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: estas, lexemes: [{lexeme: este, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: pastillas,
               lexemes: [{lexeme: pastilla, base: true}, {lexeme: pl}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cada, lexeme: cada}, {surface: ocho, lexeme: ocho},
             {surface: horas, lexemes: [{lexeme: hora, base: true}, {lexeme: pl}]}]
       translations:

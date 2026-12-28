@@ -18,7 +18,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Como arroz.
-      tokens: [{surface: Como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres.1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] como arroz'
   translations:
     en: |-
@@ -51,7 +51,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Como arroz con frijoles negros.
-      tokens: [{surface: Como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 4}, {lexeme: pl}]}, {surface: negros, lexemes: [{lexeme: negro, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: pl}]}]
+      tokens: [{surface: Como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres.1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 4}, {lexeme: pl}]}, {surface: negros, lexemes: [{lexeme: negro, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: '[Yo] como arroz con frijoles negros'
   translations:
     en: |-
@@ -208,7 +208,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Quiero arroz con pollo.
-      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: pollo, lexemes: [{lexeme: pollo, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: pollo, lexemes: [{lexeme: pollo, base: true, n: 4}, {lexeme: sg}]}]
       reverse: '[Yo] quiero arroz con pollo'
   translations:
     en: |-
@@ -255,7 +255,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Quiero fruta bomba, por favor.
-      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       reverse: '[Yo] quiero (fruta bomba|papaya) por favor'
   translations:
     en: |-
@@ -288,7 +288,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tomo mucho café.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tomo, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tomo, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres.1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] (tomo|bebo) mucho café'
   translations:
     en: |-
@@ -381,7 +381,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, tengo mucha hambre.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucha, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hambre, lexemes: [{lexeme: hambre, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: mucha, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hambre, lexemes: [{lexeme: hambre, base: true}, {lexeme: sg}]}]
       reverse: Sí [yo] tengo mucha hambre
   translations:
     en: |-
@@ -428,7 +428,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros estamos bien.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: estamos, lexemes: [{lexeme: estar, surface: est, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: bien, lexeme: bien}]
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: estamos, lexemes: [{lexeme: estar, surface: est, base: true}, {lexeme: pres, surface: a}, {lexeme: 1pl, surface: mos}]}, {surface: bien, lexeme: bien}]
       reverse: |-
         (Nosotros|Nosotras) estamos bien
         estamos bien
@@ -443,7 +443,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo vivo con mi abuela.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: con, lexeme: con}, {surface: mi, lexemes: [{lexeme: mi, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}, {surface: con, lexeme: con}, {surface: mi, lexemes: [{lexeme: mi, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo vivo con mi abuela
@@ -487,7 +487,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tengo muchos primos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc},
             {lexeme: pl}]}, {surface: primos, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         Yo tengo muchos primos
@@ -533,7 +533,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo quiero un café.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]},
         {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo quiero un café
@@ -567,7 +567,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué comen ellos?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: comen, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: en}]}, {surface: ellos, lexeme: ellos}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: comen, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pres, surface: e}, {lexeme: 3pl, surface: 'n'}]}, {surface: ellos, lexeme: ellos}]
       reverse: |-
         Qué comen (ellos|ellas)
         Qué comen
@@ -598,7 +598,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tomo café y leche.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tomo, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tomo, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres.1sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {
           surface: y, lexeme: y}, {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo tomo café y leche
@@ -648,7 +648,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Tengo arroz con pollo, congrí y maduros.
-          tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: pollo, lexemes: [{lexeme: pollo, base: true, n: 4}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: maduros, lexemes: [{lexeme: maduro.noun, base: true}, {lexeme: pl}]}]
+          tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: pollo, lexemes: [{lexeme: pollo, base: true, n: 4}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: maduros, lexemes: [{lexeme: maduro.noun, base: true}, {lexeme: pl}]}]
       translations:
         en: I have chicken and rice, congrí and sweet plantains.
   - line:
@@ -673,7 +673,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, tengo mucha hambre.
-          tokens: [{surface: Sí, lexeme: sí}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucha, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hambre, lexemes: [{lexeme: hambre, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: mucha, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hambre, lexemes: [{lexeme: hambre, base: true}, {lexeme: sg}]}]
       translations:
         en: Yes, I'm very hungry.
   - line:
@@ -681,7 +681,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, yo quiero fruta bomba.
-          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}]
       translations:
         en: Grandma, I want papaya.
   - line:

@@ -21,7 +21,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy escribo una carta para tía Marisol.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: carta, lexemes: [{lexeme: carta, base: true, n: 4}, {lexeme: sg}]}, {surface: para, lexeme: para, n: 5, head: 6, rel: case}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 6}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: carta, lexemes: [{lexeme: carta, base: true, n: 4}, {lexeme: sg}]}, {surface: para, lexeme: para, n: 5, head: 6, rel: case}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 6}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
       reverse: |-
         Hoy [yo] escribo una carta (para|pa') [mi|la] tía Marisol
         [Yo] escribo una carta (para|pa') [mi|la] tía Marisol hoy
@@ -51,7 +51,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'Querida tía: ¿cómo estás? Te extraño mucho.'
-      tokens: [{surface: Querida, lexemes: [{lexeme: querido, base: true, n: 1, head: 2, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 2}, {lexeme: fem}, {lexeme: sg}]}, {surface: cómo, lexeme: cómo}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}]
+      tokens: [{surface: Querida, lexemes: [{lexeme: querido, base: true, n: 1, head: 2, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 2}, {lexeme: fem}, {lexeme: sg}]}, {surface: cómo, lexeme: cómo}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres.1sg}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
         Querida tía (cómo estás [tú]|cómo tú estás|qué tal) [yo] te extraño mucho
         Querida tía (cómo estás [tú]|cómo tú estás|qué tal) [yo] te echo mucho de menos
@@ -143,7 +143,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Ya llegó el paquete a La Habana?
-      tokens: [{surface: Ya, lexeme: ya}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 4}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 5, head: 7, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 7}]
+      tokens: [{surface: Ya, lexeme: ya}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret.3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 4}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 5, head: 7, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 7}]
       reverse: (Ya llegó el paquete|Llegó [ya] el paquete|El paquete ya llegó|Ya el paquete llegó) a La Habana
   translations:
     en: |-
@@ -156,7 +156,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, tía Marisol recibió el paquete ayer.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: recibió, lexemes: [{lexeme: recibir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 6}, {lexeme: sg}]}, {surface: ayer, lexeme: ayer}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: recibió, lexemes: [{lexeme: recibir, base: true}, {lexeme: pret.3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 6}, {lexeme: sg}]}, {surface: ayer, lexeme: ayer}]
       reverse: |-
         Sí [mi|la] tía Marisol recibió el paquete ayer
         Sí ayer [mi|la] tía Marisol recibió el paquete
@@ -170,7 +170,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Llegué tarde, pero mandé el paquete.
-      tokens: [{surface: Llegué, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: tarde, lexeme: tarde}, {surface: pero, lexeme: pero}, {surface: mandé, lexemes: [{lexeme: mandar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 6}, {lexeme: sg}]}]
+      tokens: [{surface: Llegué, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret.1sg}]}, {surface: tarde, lexeme: tarde}, {surface: pero, lexeme: pero}, {surface: mandé, lexemes: [{lexeme: mandar, base: true}, {lexeme: pret.1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 6}, {lexeme: sg}]}]
       reverse: '[Yo] llegué tarde pero [yo] (mandé|envié) el paquete'
   translations:
     en: I (got there|arrived|was) late, but I sent the (package|parcel).
@@ -252,7 +252,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Qué bueno! El paquete ya llegó.
-      tokens: [{surface: Qué, lexeme: qué}, {surface: bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: El, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 4}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: El, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 4}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret.3sg}]}]
       reverse: (Qué bueno|Qué bien|Qué bueno que) (el paquete ya llegó|ya llegó el paquete|ya el paquete llegó|el paquete llegó)
   translations:
     en: (Great|Wonderful|How nice|That's great|Good)! The (package|parcel) (has arrived|already arrived|has already arrived|arrived|is here).
@@ -276,7 +276,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Te mando una foto de la familia.
-      tokens: [{surface: Te, lexeme: te}, {surface: mando, lexemes: [{lexeme: mandar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: foto, lexemes: [{lexeme: foto, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Te, lexeme: te}, {surface: mando, lexemes: [{lexeme: mandar, base: true}, {lexeme: pres.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: foto, lexemes: [{lexeme: foto, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 7}, {lexeme: sg}]}]
       reverse: '[Yo] te (mando|envío) una foto de la familia'
   translations:
     en: (I'm sending|I am sending|I send|I'll send) you a (photo|picture) of the family.
@@ -332,7 +332,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer te llamé, pero no cogiste el tubo.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: te, lexeme: te}, {surface: llamé, lexemes: [{lexeme: llamar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: cogiste, lexemes: [{lexeme: coger, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: tubo, lexemes: [{lexeme: tubo, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: te, lexeme: te}, {surface: llamé, lexemes: [{lexeme: llamar, base: true}, {lexeme: pret.1sg}]}, {surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: cogiste, lexemes: [{lexeme: coger, base: true}, {lexeme: pret.2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: tubo, lexemes: [{lexeme: tubo, base: true, n: 8}, {lexeme: sg}]}]
       reverse: |-
         (Ayer te llamé|Te llamé ayer) pero no (cogiste el (tubo|teléfono)|contestaste|me contestaste)
         Yo te llamé ayer, pero no cogiste el tubo.
@@ -346,7 +346,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tía Marisol no tuvo tiempo de hablar.
-      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: 'no', lexeme: 'no'}, {surface: tuvo, lexemes: [{lexeme: tener, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: tiempo, lexemes: [{lexeme: tiempo, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: hablar, lexemes: [{lexeme: hablar, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: 'no', lexeme: 'no'}, {surface: tuvo, lexemes: [{lexeme: tener, base: true}, {lexeme: pret.3sg}]}, {surface: tiempo, lexemes: [{lexeme: tiempo, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: hablar, lexemes: [{lexeme: hablar, base: true}, {lexeme: inf}]}]
       reverse: '[Mi|La] tía Marisol no tuvo tiempo (de|para) hablar'
   translations:
     en: |-
@@ -358,7 +358,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Esta noche le mando un mensaje a Yunior.
-      tokens: [{surface: Esta, lexemes: [{lexeme: este, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: mando, lexemes: [{lexeme: mandar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mensaje, lexemes: [{lexeme: mensaje, base: true, n: 6}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 7, head: 8, rel: case}, {surface: Yunior, lexeme: yunior, n: 8}]
+      tokens: [{surface: Esta, lexemes: [{lexeme: este, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: mando, lexemes: [{lexeme: mandar, base: true}, {lexeme: pres.1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mensaje, lexemes: [{lexeme: mensaje, base: true, n: 6}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 7, head: 8, rel: case}, {surface: Yunior, lexeme: yunior, n: 8}]
       reverse: |-
         Esta noche [yo] [le] (mando|envío|escribo) un mensaje a Yunior
         [Yo] [le] (mando|envío|escribo) un mensaje a Yunior esta noche
@@ -396,7 +396,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tía Marisol dijo que el paquete llegó bien.
-      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: dijo, lexemes: [{lexeme: decir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 6}, {lexeme: sg}]}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: bien, lexeme: bien}]
+      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: dijo, lexemes: [{lexeme: decir, base: true}, {lexeme: pret.3sg}]}, {surface: que, lexeme: que}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 6}, {lexeme: sg}]}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret.3sg}]}, {surface: bien, lexeme: bien}]
       reverse: '[Mi|La] tía Marisol dijo que el paquete llegó bien'
   translations:
     en: |-
@@ -427,7 +427,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Echo los zapatos en el paquete.
-      tokens: [{surface: Echo, lexemes: [{lexeme: echar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: zapatos, lexemes: [{lexeme: zapato, base: true, n: 3}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 6}, {lexeme: sg}]}]
+      tokens: [{surface: Echo, lexemes: [{lexeme: echar, base: true}, {lexeme: pres.1sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: zapatos, lexemes: [{lexeme: zapato, base: true, n: 3}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 6}, {lexeme: sg}]}]
       reverse: '[Yo] (echo|pongo|meto) los zapatos en el paquete'
   translations:
     en: |-
@@ -441,7 +441,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Hecho! Mañana te mando las fotos.
-      tokens: [{surface: Hecho, lexeme: hecho}, {surface: Mañana, lexeme: mañana}, {surface: te, lexeme: te}, {surface: mando, lexemes: [{lexeme: mandar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: fotos, lexemes: [{lexeme: foto, base: true, n: 6}, {lexeme: pl}]}]
+      tokens: [{surface: Hecho, lexeme: hecho}, {surface: Mañana, lexeme: mañana}, {surface: te, lexeme: te}, {surface: mando, lexemes: [{lexeme: mandar, base: true}, {lexeme: pres.1sg}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: fotos, lexemes: [{lexeme: foto, base: true, n: 6}, {lexeme: pl}]}]
       reverse: |-
         Hecho mañana [yo] te (mando|envío) las fotos
         Hecho [yo] te (mando|envío) las fotos mañana
@@ -463,8 +463,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El paquete incluye medicina.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true}, {lexeme: sg}]}, {surface: incluye, lexemes: [
-            {lexeme: incluir, surface: incluy, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}, {surface: medicina, lexemes: [{lexeme: medicina, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true}, {lexeme: sg}]}, {surface: incluye, lexemes: [{lexeme: incluir, surface: incluy, base: true}, {lexeme: pres, surface: e}, {lexeme: 3sg}]}, {surface: medicina, lexemes: [{lexeme: medicina, base: true}, {lexeme: sg}]}]
       reverse: El paquete incluye medicina
   translations:
     en: The package (includes|has) medicine( in it|).
@@ -477,7 +476,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer nosotros bebimos agua.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: bebimos, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: imos}]},
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: bebimos, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret.1pl, surface: imos}]},
         {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer (nosotros|nosotras) bebimos agua
@@ -493,7 +492,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer yo bebí agua.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: bebí, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: í}]}, {surface: agua,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: bebí, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret.1sg, surface: í}]}, {surface: agua,
           lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer yo bebí agua
@@ -512,7 +511,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Bebe agua.
-      tokens: [{surface: Bebe, lexemes: [{lexeme: beber, surface: Beb, base: true}, {lexeme: imp}, {lexeme: 2sg, surface: e}]}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Bebe, lexemes: [{lexeme: beber, surface: Beb, base: true}, {lexeme: imp.2sg, surface: e}]}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
       reverse: Bebe agua
   translations:
     en: Drink water.
@@ -528,7 +527,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer tú bebiste agua.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: bebiste, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret}, {lexeme: 2sg, surface: iste}]}, {surface: agua,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: bebiste, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret.2sg, surface: iste}]}, {surface: agua,
           lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer tú bebiste agua
@@ -544,7 +543,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer ellos bebieron agua.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: bebieron, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: ieron}]}, {
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: bebieron, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret.3pl, surface: ieron}]}, {
           surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer (ellos|ellas) bebieron agua
@@ -560,7 +559,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer él bebió agua.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: él, lexeme: él}, {surface: bebió, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: agua,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: él, lexeme: él}, {surface: bebió, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret.3sg, surface: ió}]}, {surface: agua,
           lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer él bebió agua
@@ -608,7 +607,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ya nosotros comimos.
-      tokens: [{surface: Ya, lexeme: ya}, {surface: nosotros, lexeme: nosotros}, {surface: comimos, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: imos}]}]
+      tokens: [{surface: Ya, lexeme: ya}, {surface: nosotros, lexeme: nosotros}, {surface: comimos, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pret.1pl, surface: imos}]}]
       reverse: |-
         Ya (nosotros|nosotras) comimos
         Ya comimos
@@ -624,10 +623,24 @@ sentences:
     es-Latn/standard:
       text: Mi primo ya llegó.
       tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ya, lexeme: ya},
-        {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
+        {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret.3sg}]}]
       reverse: Mi primo ya llegó
   translations:
     en: My cousin (already arrived|has already arrived|is already here).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u15.47
+  node: es.u15.suena-igual
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Antes mi abuela bebía café.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]},
+        {surface: bebía, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: impf, surface: ía}, {lexeme: sg.verb}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: Antes mi abuela bebía café
+  translations:
+    en: (Before, my grandmother drank|My grandmother used to drink) coffee.
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
@@ -671,7 +684,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, mami. Le escribo una carta y le mando una foto.
-          tokens: [{surface: Sí, lexeme: sí}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: Le, lexeme: le}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: carta, lexemes: [{lexeme: carta, base: true, n: 6}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: le, lexeme: le}, {surface: mando, lexemes: [{lexeme: mandar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: foto, lexemes: [{lexeme: foto, base: true, n: 11}, {lexeme: sg}]}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: Le, lexeme: le}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: carta, lexemes: [{lexeme: carta, base: true, n: 6}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: le, lexeme: le}, {surface: mando, lexemes: [{lexeme: mandar, base: true}, {lexeme: pres.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: foto, lexemes: [{lexeme: foto, base: true, n: 11}, {lexeme: sg}]}]
       translations:
         en: Yes, Mom. I'm writing her a letter and sending her a photo.
   - line:
@@ -692,7 +705,7 @@ stories:
       forms:
         es-Latn/standard:
           text: 'Querida tía: te extraño mucho. Aquí en Miami estamos bien.'
-          tokens: [{surface: Querida, lexemes: [{lexeme: querido, base: true, n: 1, head: 2, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 2}, {lexeme: fem}, {lexeme: sg}]}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: Aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: Miami, lexeme: miami, n: 8}, {surface: estamos, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: bien, lexeme: bien}]
+          tokens: [{surface: Querida, lexemes: [{lexeme: querido, base: true, n: 1, head: 2, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 2}, {lexeme: fem}, {lexeme: sg}]}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres.1sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: Aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: Miami, lexeme: miami, n: 8}, {surface: estamos, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: bien, lexeme: bien}]
       translations:
         en: Dear Aunt, I miss you so much. Here in Miami we're fine.
   - line:
@@ -768,7 +781,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Hola, familia! Ya llegó el paquete. ¡Muchas gracias!
-          tokens: [{surface: Hola, lexeme: hola}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]}, {surface: Ya, lexeme: ya}, {surface: llegó, lexemes: [{lexeme: llegar, base: true, n: 4}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 6, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: Muchas, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: gracias, lexeme: gracias}]
+          tokens: [{surface: Hola, lexeme: hola}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]}, {surface: Ya, lexeme: ya}, {surface: llegó, lexemes: [{lexeme: llegar, base: true, n: 4}, {lexeme: pret.3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 6, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: Muchas, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: gracias, lexeme: gracias}]
       translations:
         en: Hi, family! The package has arrived. Thank you so much!
   - line:
@@ -801,7 +814,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo también te extraño mucho.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres.1sg}]}, {surface: mucho, lexeme: mucho.adv}]
       translations:
         en: I miss you a lot too.
   - line:
@@ -809,7 +822,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Y Daniel escribió hola con hache!
-          tokens: [{surface: Y, lexeme: y}, {surface: Daniel, lexeme: daniel}, {surface: escribió, lexemes: [{lexeme: escribir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: hola, lexeme: hola}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: hache, lexemes: [{lexeme: hache, base: true, n: 6}, {lexeme: sg}]}]
+          tokens: [{surface: Y, lexeme: y}, {surface: Daniel, lexeme: daniel}, {surface: escribió, lexemes: [{lexeme: escribir, base: true}, {lexeme: pret.3sg}]}, {surface: hola, lexeme: hola}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: hache, lexemes: [{lexeme: hache, base: true, n: 6}, {lexeme: sg}]}]
       translations:
         en: And Daniel wrote hola with an h!
   - line:

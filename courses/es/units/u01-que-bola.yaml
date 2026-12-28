@@ -8,7 +8,7 @@ cefr: A1
 nodes:
 - {id: es.u01.hola, kind: lesson, introduces: ['lexeme:hola', 'lexeme:buenos-días', 'lexeme:buenas-tardes', 'lexeme:gracias', 'lexeme:sí', 'lexeme:no', 'lexeme:adiós']}
 - {id: es.u01.que-bola, kind: lesson, introduces: ['lexeme:qué-bolá', 'lexeme:asere', 'lexeme:bien', 'lexeme:muy', 'lexeme:y', 'lexeme:tú', 'lexeme:sg']}
-- {id: es.u01.como-estas, kind: lesson, introduces: ['lexeme:estar', 'lexeme:1sg', 'lexeme:2sg', 'lexeme:3sg', 'lexeme:pres', 'lexeme:cómo', 'lexeme:usted']}
+- {id: es.u01.como-estas, kind: lesson, introduces: ['lexeme:estar', 'lexeme:pres.1sg', 'lexeme:2sg', 'lexeme:3sg', 'lexeme:pres', 'lexeme:cómo', 'lexeme:usted']}
 - {id: es.u01.soy, kind: lesson, introduces: ['lexeme:ser', 'lexeme:daniel', 'lexeme:yo', 'lexeme:de', 'lexeme:miami', 'lexeme:cuba', 'lexeme:cubano', 'lexeme:fem', 'lexeme:masc']}
 - {id: es.u01.me-llamo, kind: lesson, introduces: ['lexeme:llamarse', 'lexeme:me', 'lexeme:te', 'lexeme:yasiel', 'lexeme:se', 'lexeme:él']}
 - {id: es.u01.mi-abuela, kind: lesson, introduces: ['lexeme:ella', 'lexeme:cachita', 'lexeme:mi', 'lexeme:abuela', 'lexeme:vida', 'lexeme:mucho-gusto', 'lexeme:encantado', 'lexeme:señora', 'lexeme:también']}
@@ -188,7 +188,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Estoy bien.
-      tokens: [{surface: Estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien, lexeme: bien}]
+      tokens: [{surface: Estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres.1sg}]}, {surface: bien, lexeme: bien}]
       reverse: '[Yo] estoy bien'
   translations:
     en: |-
@@ -196,6 +196,20 @@ sentences:
       I'm doing well.
       I'm doing fine.
       I'm all right.
+- id: s.u01.20
+  node: es.u01.como-estas
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    es-Latn/standard:
+      text: ¿Tú estás bien?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bien, lexeme: bien}]
+      reverse: (Tú estás bien|Estás [tú] bien)
+  translations:
+    en: |-
+      Are you okay?
+      Are you (OK|alright|all right|well|fine|good)?
+      Are you doing okay?
 - id: s.u01.16
   node: es.u01.como-estas
   tags:
@@ -216,7 +230,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Estoy muy bien, gracias.
-      tokens: [{surface: Estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: gracias, lexeme: gracias}]
+      tokens: [{surface: Estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres.1sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: gracias, lexeme: gracias}]
       reverse: '[Yo] estoy muy bien [muchas] gracias'
   translations:
     en: |-
@@ -251,26 +265,12 @@ sentences:
       reverse: Muy bien [y] usted
   translations:
     en: (Very well|Very good|Really good|Really well), (and you|how about you)?
-- id: s.u01.20
-  node: es.u01.como-estas
-  tags:
-  - {persons: {addressee: sg, address: familiar}}
-  forms:
-    es-Latn/standard:
-      text: ¿Tú estás bien?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bien, lexeme: bien}]
-      reverse: (Tú estás bien|Estás [tú] bien)
-  translations:
-    en: |-
-      Are you okay?
-      Are you (OK|alright|all right|well|fine|good)?
-      Are you doing okay?
 - id: s.u01.21
   node: es.u01.soy
   forms:
     es-Latn/standard:
       text: Soy Daniel.
-      tokens: [{surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Daniel, lexeme: daniel}]
+      tokens: [{surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: Daniel, lexeme: daniel}]
       reverse: '[Yo] soy Daniel'
   translations:
     en: |-
@@ -281,7 +281,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hola, yo soy Daniel.
-      tokens: [{surface: Hola, lexeme: hola}, {surface: yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Daniel, lexeme: daniel}]
+      tokens: [{surface: Hola, lexeme: hola}, {surface: yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: Daniel, lexeme: daniel}]
       reverse: Hola [yo] soy Daniel
   translations:
     en: (Hello|Hi), (I'm|I am) Daniel.
@@ -290,7 +290,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Soy de Miami.
-      tokens: [{surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}]
+      tokens: [{surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: de, lexeme: de, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}]
       reverse: '[Yo] soy de Miami'
   translations:
     en: |-
@@ -317,7 +317,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, soy cubano.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Sí [yo] soy cubano
   translations:
     en: |-
@@ -330,7 +330,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, soy cubana.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: Sí [yo] soy cubana
   translations:
     en: |-
@@ -365,7 +365,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me llamo Daniel.
-      tokens: [{surface: Me, lexeme: me}, {surface: llamo, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Daniel, lexeme: daniel}]
+      tokens: [{surface: Me, lexeme: me}, {surface: llamo, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres.1sg}]}, {surface: Daniel, lexeme: daniel}]
       reverse: |-
         [Yo] me llamo Daniel
         Mi nombre es Daniel.
@@ -396,7 +396,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me llamo Yasiel.
-      tokens: [{surface: Me, lexeme: me}, {surface: llamo, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Yasiel, lexeme: yasiel}]
+      tokens: [{surface: Me, lexeme: me}, {surface: llamo, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres.1sg}]}, {surface: Yasiel, lexeme: yasiel}]
       reverse: |-
         [Yo] me llamo Yasiel
         Mi nombre es Yasiel.
@@ -600,7 +600,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo soy de Miami.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de}, {surface: Miami, lexeme: miami}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: de, lexeme: de}, {surface: Miami, lexeme: miami}]
       reverse: |-
         Yo soy de Miami
         soy de Miami
@@ -687,7 +687,7 @@ stories:
       forms:
         es-Latn/standard:
           text: No, señora. Yo soy de Cuba.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Cuba, lexeme: cuba, n: 6}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Cuba, lexeme: cuba, n: 6}]
       translations:
         en: No, ma'am. I'm from Cuba.
   - choose:
@@ -703,7 +703,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Yo soy de Cuba! ¿Qué bolá, asere?
-          tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}, {surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: asere, lexemes: [{lexeme: asere, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}, {surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: asere, lexemes: [{lexeme: asere, base: true}, {lexeme: sg}]}]
       translations:
         en: I'm from Cuba! What's up, buddy?
   - line:

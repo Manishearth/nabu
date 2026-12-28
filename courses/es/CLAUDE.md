@@ -5,9 +5,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 ## The course (see docs/adr/0076–0077)
 - courses/es: thirty units A1–B2 for heritage speakers; courses/es/README.md is the brief, syllabus and conventions.
   Cuban forms are canonical (guagua, ¿Qué tú quieres?); pan-Hispanic ones are accepted, never the reverse.
-- A verb's tense or mood and its person are lexemes merged with it (Merging lexemes notes: tengo is `{lexeme: tener,
-  base: true}, {lexeme: pres}, {lexeme: 1sg}`), never `feats` on the verb; `iPlusOne: 2`. The node that first teaches a
-  tense introduces its lexeme (`lexeme:pret`), and packages/katantra/languages/es/language.yaml's `labels` name the forms ("past tense
+- A verb's tense or mood and its person are lexemes merged with it (Merging lexemes notes: tienes is `{lexeme: tener,
+  base: true}, {lexeme: pres}, {lexeme: 2sg}`), one where they are one sound (tengo: `pres.1sg`; ADR 0167), never `feats` on the verb; `iPlusOne: 2`. The node that first teaches a
+  tense introduces its lexeme (`lexeme:pret.1sg`), and packages/katantra/languages/es/language.yaml's `labels` name the forms ("past tense
   (preterite): I (yo)").
 - A noun's gender is its lexeme's (ADR 0132 amendment): stored in packages/katantra/languages/es/lexemes.yaml (`feats: {Gender: Fem}`)
   only where language.yaml's `defaults` do not give it (mano, Cuba, Marisol; casa and agua are feminine by their -a), or
@@ -31,11 +31,13 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   or a `speaker` tag decides, and then only one is right.
 
 ## Merging
-- es merges (2026-12-01, packages/katantra/languages/es/notes/rules.md): its twelve realisation rules are affixes' allomorphs, written from them in
-  the rules' order. A verb takes a tense or mood, a zero (`pres`, `impf`, `pret`, `fut`, `cond`, `subj`, `subj.impf`,
-  `imp`; `neg` after `imp`: no hables), then its person's ending (`1sg` … `3pl`, or `sg.verb` where the course leaves
-  the person out: era, sería), by a strong past's class, then the lemma's -ar, -er or -ir (allomorph `base`), then hay's
-  nothing; or `inf`, `ger`, `part` (-o; where it agrees, its gender writes the vowel). An adjective, a determiner, a
+- es merges (2026-12-01, packages/katantra/languages/es/notes/rules.md): no ending is chosen by its neighbour since 2026-12-28 (ADR 0167,
+  katantra#9). A verb takes a tense or mood, which writes the vowel its class gives (`pres` a, e, i; `impf` aba, ía; `fut`
+  á; `cond` ía; `subj` e, a; `subj.impf`), then its person's ending (`2sg` -s, `3sg` none, `1pl` -mos, `3pl` -n, or
+  `sg.verb`, none, where the form leaves the person out: era, sería); or one lexeme for both where they are one sound:
+  `pres.1sg` -o, `pret.1sg` … `pret.3pl`, `fut.1sg` -é, `fut.1pl` -emos, `imp.2sg`. Every other command, and every
+  negative one, is `subj` and the person (hable, no hables). Or `inf`, `ger`, `part` (-ado, -ido, as a masculine lemma
+  carries its -o; fem makes it -a). A combo is only what no sound explains (the owner, 2026-12-22). An adjective, a determiner, a
   numeral, a noun that chooses its gender and lo and le take `masc`, `fem` or `neut` (`none` but after este, ese), then
   `sg` or `pl`; a noun `sg` or `pl`. The pronouns but lo and le choose only values of their own (stored or in `chooses`);
   yo and tú merge their case (`prep`: mí, ti; `com`: conmigo, contigo; listed forms), the other pronouns none.

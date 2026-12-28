@@ -96,7 +96,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no tengo mucho dinero.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] no tengo mucho dinero'
   translations:
@@ -111,7 +111,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo necesito zapatos nuevos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: zapatos, lexemes: [{lexeme: zapato, base: true}, {lexeme: pl}]},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres.1sg}]}, {surface: zapatos, lexemes: [{lexeme: zapato, base: true}, {lexeme: pl}]},
         {surface: nuevos, lexemes: [{lexeme: nuevo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: '[Yo] necesito zapatos nuevos'
   translations:
@@ -158,7 +158,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo compré un pulóver rojo.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: compré, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {
+      tokens: [{surface: Yo, lexeme: yo}, {surface: compré, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret.1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {
               lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true}, {lexeme: sg}]}, {surface: rojo, lexemes: [{lexeme: rojo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Yo] compré un pulóver rojo'
   translations:
@@ -175,7 +175,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto pagaste?
-      tokens: [{surface: Cuánto, lexeme: cuánto.adv}, {surface: pagaste, lexemes: [{lexeme: pagar, base: true}, {lexeme: pret}, {lexeme: 2sg}]}]
+      tokens: [{surface: Cuánto, lexeme: cuánto.adv}, {surface: pagaste, lexemes: [{lexeme: pagar, base: true}, {lexeme: pret.2sg}]}]
       reverse: Cuánto pagaste
   translations:
     en: How much did you pay?
@@ -260,8 +260,7 @@ sentences:
     es-Latn/standard:
       text: El café ya está comprado.
       tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: está,
-          lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: comprado, lexemes: [{lexeme: comprar, surface: compr, base: true}, {lexeme: part, surface: ad}, {lexeme: masc,
-              surface: o}, {lexeme: sg}]}]
+          lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: comprado, lexemes: [{lexeme: comprar, surface: compr, base: true}, {lexeme: part, surface: ado}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         El café ya está comprado
         Ya está comprado el café
@@ -275,7 +274,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo pagué el café.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: pagué, lexemes: [{lexeme: pagar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: pagué, lexemes: [{lexeme: pagar, base: true}, {lexeme: pret.1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
         {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] pagué el café'
   translations:
@@ -288,7 +287,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer yo saqué dinero.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: saqué, lexemes: [{lexeme: sacar, surface: saqu, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: dinero,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: saqué, lexemes: [{lexeme: sacar, surface: saqu, base: true}, {lexeme: pret.1sg, surface: é}]}, {surface: dinero,
           lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}]
       reverse: '[Ayer] [yo] saqué dinero [ayer]'
   translations:
@@ -301,7 +300,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer yo busqué a mi hijo.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: busqué, lexemes: [{lexeme: buscar, surface: busqu, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: a,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: busqué, lexemes: [{lexeme: buscar, surface: busqu, base: true}, {lexeme: pret.1sg, surface: é}]}, {surface: a,
           lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: hijo, lexemes: [{lexeme: hijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Ayer] [yo] busqué a mi hijo [ayer]'
   translations:
@@ -315,7 +314,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo compro la leche.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres.1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
         {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo compro la leche
@@ -334,7 +333,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Compra la leche.
-      tokens: [{surface: Compra, lexemes: [{lexeme: comprar, surface: Compr, base: true}, {lexeme: imp}, {lexeme: 2sg, surface: a}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+      tokens: [{surface: Compra, lexemes: [{lexeme: comprar, surface: Compr, base: true}, {lexeme: imp.2sg, surface: a}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
         {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}]
       reverse: Compra la leche
   translations:
@@ -351,7 +350,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer tú ayudaste a mi abuela.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: ayudaste, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pret}, {lexeme: 2sg, surface: aste}]}, {surface: a,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: ayudaste, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pret.2sg, surface: aste}]}, {surface: a,
           lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer tú ayudaste a mi abuela
@@ -370,7 +369,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer tú caminaste a la escuela.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: caminaste, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pret}, {lexeme: 2sg, surface: aste}]}, {surface: a,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: caminaste, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pret.2sg, surface: aste}]}, {surface: a,
           lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer tú caminaste a la escuela
@@ -389,7 +388,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer tú cocinaste el arroz.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: cocinaste, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pret}, {lexeme: 2sg, surface: aste}]}, {surface: el,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: cocinaste, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pret.2sg, surface: aste}]}, {surface: el,
           lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer tú cocinaste el arroz
@@ -448,7 +447,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer yo compré maníes.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: compré, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: maníes, lexemes: [{lexeme: maní,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: compré, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret.1sg}]}, {surface: maníes, lexemes: [{lexeme: maní,
               surface: maní, base: true}, {lexeme: pl, surface: es}]}]
       reverse: |-
         Ayer yo compré maníes
@@ -493,7 +492,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer yo sequé la ropa.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: sequé, lexemes: [{lexeme: secar, surface: sequ, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: la,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: sequé, lexemes: [{lexeme: secar, surface: sequ, base: true}, {lexeme: pret.1sg, surface: é}]}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer yo sequé la ropa
@@ -509,7 +508,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ella seque la ropa.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: seque, lexemes: [{lexeme: secar, surface: sequ, base: true}, {lexeme: subj}, {lexeme: sg.verb, surface: e}]}, {surface: la,
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: seque, lexemes: [{lexeme: secar, surface: sequ, base: true}, {lexeme: subj, surface: e}, {lexeme: sg.verb}]}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}]
       reverse: Ojalá ella seque la ropa
   translations:
@@ -541,7 +540,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer ella compró un regalo.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: compró, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un,
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: compró, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret.3sg}]}, {surface: un, lexemes: [{lexeme: un,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer ella compró un regalo
@@ -733,7 +732,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ya yo compré la leche.
-      tokens: [{surface: Ya, lexeme: ya}, {surface: yo, lexeme: yo}, {surface: compré, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Ya, lexeme: ya}, {surface: yo, lexeme: yo}, {surface: compré, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret.1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ya yo compré la leche
@@ -795,8 +794,7 @@ sentences:
     es-Latn/standard:
       text: El regalo ya está comprado.
       tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo, base: true}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: está,
-          lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: comprado, lexemes: [{lexeme: comprar, surface: compr, base: true}, {lexeme: part, surface: ad}, {lexeme: masc,
-              surface: o}, {lexeme: sg}]}]
+          lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: comprado, lexemes: [{lexeme: comprar, surface: compr, base: true}, {lexeme: part, surface: ado}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: El regalo ya está comprado
   translations:
     en: The (present|gift) is already bought.
@@ -878,8 +876,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Bueno, pero yo no tengo dinero…
-          tokens: [{surface: Bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres},
-                {lexeme: 1sg}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: Bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}]
       translations:
         en: OK, but I don't have any money…
   - choose:

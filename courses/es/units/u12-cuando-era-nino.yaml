@@ -418,7 +418,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ahora yo hablo más español que antes.
-      tokens: [{surface: Ahora, lexeme: ahora}, {surface: yo, lexeme: yo}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: más, lexeme: más}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: antes, lexeme: antes}]
+      tokens: [{surface: Ahora, lexeme: ahora}, {surface: yo, lexeme: yo}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres.1sg}]}, {surface: más, lexeme: más}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: antes, lexeme: antes}]
       reverse: Ahora [yo] hablo más español que antes
   translations:
     en: (Now|These days) I speak more Spanish than (before|I used to|I did before).
@@ -454,7 +454,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo recojo a los niños.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: recojo, lexemes: [{lexeme: recoger, surface: recoj, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: a, lexeme: a}, {surface: los,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: recojo, lexemes: [{lexeme: recoger, surface: recoj, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: a, lexeme: a}, {surface: los,
           lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: niños, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: '[Yo] recojo a los niños'
   translations:
@@ -496,7 +496,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no hablo inglés.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: inglés, lexemes: [{lexeme: inglés,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres.1sg}]}, {surface: inglés, lexemes: [{lexeme: inglés,
               base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo no hablo inglés
@@ -526,7 +526,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos nos visitan.
-      tokens: [{surface: Ellos, lexeme: ellos}, {surface: nos, lexeme: nos}, {surface: visitan, lexemes: [{lexeme: visitar, surface: visit, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: an}]}]
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: nos, lexeme: nos}, {surface: visitan, lexemes: [{lexeme: visitar, surface: visit, base: true}, {lexeme: pres, surface: a}, {lexeme: 3pl, surface: 'n'}]}]
       reverse: |-
         (Ellos|Ellas) nos visitan
         nos visitan
@@ -541,7 +541,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo voy a la escuela.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {
+      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {
               lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo voy a la escuela
@@ -787,7 +787,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Sí, y ahora no me acuesto con las gallinas!
-          tokens: [{surface: Sí, lexeme: sí}, {surface: y, lexeme: y}, {surface: ahora, lexeme: ahora}, {surface: 'no', lexeme: 'no'}, {surface: me, lexeme: me}, {surface: acuesto, lexemes: [{lexeme: acostarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: con, lexeme: con, n: 7, head: 9, rel: case}, {surface: las, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: gallinas, lexemes: [{lexeme: gallina, base: true, n: 9}, {lexeme: pl}]}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: y, lexeme: y}, {surface: ahora, lexeme: ahora}, {surface: 'no', lexeme: 'no'}, {surface: me, lexeme: me}, {surface: acuesto, lexemes: [{lexeme: acostarse, base: true}, {lexeme: pres.1sg}]}, {surface: con, lexeme: con, n: 7, head: 9, rel: case}, {surface: las, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: gallinas, lexemes: [{lexeme: gallina, base: true, n: 9}, {lexeme: pl}]}]
       translations:
         en: Yes, and now I don't go to bed with the chickens!
   - choose:

@@ -10,12 +10,11 @@ nodes:
 - id: es.cf11.commands
   kind: lesson
   introduces:
-  - lexeme:imp
-  - lexeme:neg
+  - lexeme:imp.2sg
+  - lexeme:subj
 - id: es.cf11.wish
   kind: lesson
   introduces:
-  - lexeme:subj
   - lexeme:ojalá
   - lexeme:llover
 - id: es.cf11.if
@@ -40,7 +39,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Habla.
-      tokens: [{surface: Habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}]
+      tokens: [{surface: Habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: imp.2sg}]}]
       reverse: Habla
   translations:
     en: |-
@@ -59,7 +58,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Come más.
-      tokens: [{surface: Come, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: más, lexeme: más}]
+      tokens: [{surface: Come, lexemes: [{lexeme: comer, base: true}, {lexeme: imp.2sg}]}, {surface: más, lexeme: más}]
       reverse: Come más
   translations:
     en: Eat more.
@@ -75,7 +74,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ven aquí.
-      tokens: [{surface: Ven, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: Ven, lexemes: [{lexeme: venir, base: true}, {lexeme: imp.2sg}]}, {surface: aquí, lexeme: aquí}]
       reverse: Ven aquí
   translations:
     en: Come here.
@@ -91,7 +90,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No hables.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: hables, lexemes: [{lexeme: hablar, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: hables, lexemes: [{lexeme: hablar, base: true}, {lexeme: subj}, {lexeme: 2sg}]}]
       reverse: No hables
   translations:
     en: |-
@@ -109,7 +108,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Venga conmigo.
-      tokens: [{surface: Venga, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: conmigo, lexemes: [{lexeme: yo, base: true}, {lexeme: com}]}]
+      tokens: [{surface: Venga, lexemes: [{lexeme: venir, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: conmigo, lexemes: [{lexeme: yo, base: true}, {lexeme: com}]}]
       reverse: Venga conmigo
   translations:
     en: Come with me.
@@ -124,7 +123,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No coman aquí.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: coman, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 3pl}]}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: coman, lexemes: [{lexeme: comer, base: true}, {lexeme: subj}, {lexeme: 3pl}]}, {surface: aquí, lexeme: aquí}]
       reverse: No coman aquí
   translations:
     en: |-
@@ -142,7 +141,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo quiero que tú vengas.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: tú, lexeme: tú}, {surface: vengas,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: que, lexeme: que}, {surface: tú, lexeme: tú}, {surface: vengas,
           lexemes: [{lexeme: venir, base: true}, {lexeme: subj}, {lexeme: 2sg}]}]
       reverse: |-
         [Yo] quiero que tú vengas
@@ -157,7 +156,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo quiero que ella venga.
-      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: quiero, lexemes: [{lexeme: querer, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: ella, lexeme: ella, n: 4, head: 5, rel: nsubj}, {surface: venga,
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: quiero, lexemes: [{lexeme: querer, base: true, n: 2}, {lexeme: pres.1sg}]}, {surface: que, lexeme: que}, {surface: ella, lexeme: ella, n: 4, head: 5, rel: nsubj}, {surface: venga,
           lexemes: [{lexeme: venir, base: true, n: 5}, {lexeme: subj}, {lexeme: sg.verb}]}]
       reverse: '[Yo] quiero que ella venga'
   translations:
@@ -206,8 +205,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando tú vengas, hablaremos.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: tú, lexeme: tú}, {surface: vengas, lexemes: [{lexeme: venir, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: hablaremos, lexemes: [{lexeme: hablar,
-              base: true}, {lexeme: fut}, {lexeme: 1pl}]}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: tú, lexeme: tú}, {surface: vengas, lexemes: [{lexeme: venir, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: hablaremos, lexemes: [{lexeme: hablar, base: true}, {lexeme: fut.1pl}]}]
       reverse: Cuando [tú] vengas hablaremos
   translations:
     en: |-
@@ -270,7 +268,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo estoy comiendo.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: comiendo, lexemes: [{lexeme: comer, base: true}, {lexeme: ger}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres.1sg}]}, {surface: comiendo, lexemes: [{lexeme: comer, base: true}, {lexeme: ger}]}]
       reverse: '[Yo] estoy comiendo'
   translations:
     en: |-
@@ -320,7 +318,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo he comido.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: comido, lexemes: [{lexeme: comer, base: true}, {lexeme: part}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: comido, lexemes: [{lexeme: comer, base: true}, {lexeme: part}]}]
       reverse: '[Yo] he comido'
   translations:
     en: |-
@@ -353,7 +351,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo nunca he ido a Cuba.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ido, lexemes: [{lexeme: ir, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres.1sg}]}, {surface: ido, lexemes: [{lexeme: ir, base: true},
             {lexeme: part}]}, {surface: a, lexeme: a}, {surface: Cuba, lexeme: cuba}]
       reverse: '[Yo] nunca he ido a Cuba'
   translations:
@@ -373,7 +371,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá tú comieras arroz.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: comieras, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: subj.impf}, {lexeme: 2sg, surface: ieras}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: comieras, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: subj.impf, surface: iera}, {lexeme: 2sg, surface: s}]},
         {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ojalá tú comieras arroz
@@ -389,7 +387,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá él coma arroz.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: coma, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: subj}, {lexeme: sg.verb, surface: a}]}, {surface: arroz,
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: coma, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: subj, surface: a}, {lexeme: sg.verb}]}, {surface: arroz,
           lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: Ojalá él coma arroz
   translations:
@@ -403,7 +401,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá ella comiera arroz.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: comiera, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb, surface: iera}]},
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: comiera, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: subj.impf, surface: iera}, {lexeme: sg.verb}]},
         {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: Ojalá ella comiera arroz
   translations:
@@ -420,7 +418,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ten el café.
-      tokens: [{surface: Ten, lexemes: [{lexeme: tener, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [
+      tokens: [{surface: Ten, lexemes: [{lexeme: tener, base: true}, {lexeme: imp.2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [
             {lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: Ten el café
   translations:
@@ -434,7 +432,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella viaja mucho.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: mucho, lexeme: mucho.adv}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
         Ella viaja mucho
         viaja mucho
@@ -449,7 +447,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él viaja aunque no tiene dinero.
-      tokens: [{surface: Él, lexeme: él}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: aunque, lexeme: aunque}, {surface: 'no',
+      tokens: [{surface: Él, lexeme: él}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: aunque, lexeme: aunque}, {surface: 'no',
           lexeme: 'no'}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}]
       reverse: |-
         Él viaja aunque no tiene dinero
@@ -465,7 +463,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él viaja con su familia.
-      tokens: [{surface: Él, lexeme: él}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: con, lexeme: con}, {surface: su,
+      tokens: [{surface: Él, lexeme: él}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: con, lexeme: con}, {surface: su,
           lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]}]
       reverse: |-
         Él viaja con su familia
@@ -533,7 +531,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella viaja mañana.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: mañana, lexeme: mañana}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: mañana, lexeme: mañana}]
       reverse: |-
         Ella viaja mañana
         viaja mañana
@@ -564,7 +562,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella viaja pronto.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: pronto, lexeme: pronto}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: pronto, lexeme: pronto}]
       reverse: |-
         Ella viaja pronto
         viaja pronto
@@ -580,7 +578,7 @@ sentences:
     es-Latn/standard:
       text: Si él tiene dinero, él viaja.
       tokens: [{surface: Si, lexeme: si}, {surface: él, lexeme: él, n: 2, head: 3, rel: nsubj}, {surface: tiene, lexemes: [{lexeme: tener, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dinero, lexemes: [{lexeme: dinero,
-              base: true}, {lexeme: sg}]}, {surface: él, lexeme: él, n: 5, head: 6, rel: nsubj}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}]
+              base: true}, {lexeme: sg}]}, {surface: él, lexeme: él, n: 5, head: 6, rel: nsubj}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true, n: 6}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}]
       reverse: |-
         Si él tiene dinero, él viaja
         Si él tiene dinero, viaja
@@ -597,7 +595,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él viaja sin dinero.
-      tokens: [{surface: Él, lexeme: él}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: sin, lexeme: sin}, {surface: dinero,
+      tokens: [{surface: Él, lexeme: él}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: sin, lexeme: sin}, {surface: dinero,
           lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}]
       reverse: |-
         Él viaja sin dinero

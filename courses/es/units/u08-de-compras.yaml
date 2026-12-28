@@ -29,7 +29,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, necesito una jaba.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: jaba, lexemes: [{lexeme: jaba, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: jaba, lexemes: [{lexeme: jaba, base: true, n: 4}, {lexeme: sg}]}]
       reverse: Sí [yo] necesito una (jaba|bolsa)
   translations:
     en: Yes, I need a bag.
@@ -60,7 +60,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo compro el pomo.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pomo, lexemes: [{lexeme: pomo, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres.1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pomo, lexemes: [{lexeme: pomo, base: true, n: 4}, {lexeme: sg}]}]
       reverse: '[Yo] compro (el (pomo|frasco)|la botella)'
   translations:
     en: |-
@@ -187,7 +187,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Necesito un pulóver.
-      tokens: [{surface: Necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 3}, {lexeme: sg}]}]
+      tokens: [{surface: Necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres.1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 3}, {lexeme: sg}]}]
       reverse: '[Yo] necesito (un pulóver|una camiseta|una playera)'
   translations:
     en: |-
@@ -223,7 +223,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Necesito un pulóver blanco.
-      tokens: [{surface: Necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 3}, {lexeme: sg}]}, {surface: blanco, lexemes: [{lexeme: blanco, base: true, n: 4, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres.1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 3}, {lexeme: sg}]}, {surface: blanco, lexemes: [{lexeme: blanco, base: true, n: 4, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Yo] necesito (un pulóver blanco|una camiseta blanca|una playera blanca)'
   translations:
     en: I need a white T-shirt.
@@ -256,7 +256,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo compro el pulóver blanco y el azul.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 4}, {lexeme: sg}]}, {surface: blanco, lexemes: [{lexeme: blanco, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: azul, lexemes: [{lexeme: azul, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres.1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 4}, {lexeme: sg}]}, {surface: blanco, lexemes: [{lexeme: blanco, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: azul, lexemes: [{lexeme: azul, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         [Yo] compro el pulóver blanco y el azul
         [Yo] compro la (camiseta|playera) blanca y la azul
@@ -291,7 +291,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡No, no! Yo pago.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: 'no', lexeme: 'no'}, {surface: Yo, lexeme: yo}, {surface: pago, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: 'no', lexeme: 'no'}, {surface: Yo, lexeme: yo}, {surface: pago, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres.1sg}]}]
       reverse: |-
         No [no] [yo] pago
         ¡No, no! Pago yo.
@@ -421,7 +421,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo compro mangos en el agro, no en la shopping.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: agro, lexemes: [{lexeme: agromercado, base: true, n: 6}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: shopping, lexemes: [{lexeme: shopping, base: true, n: 10}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres.1sg}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: agro, lexemes: [{lexeme: agromercado, base: true, n: 6}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: shopping, lexemes: [{lexeme: shopping, base: true, n: 10}, {lexeme: sg}]}]
       reverse: '[Yo] compro mangos en el (agro|agromercado|mercado) no en la (shopping|tienda)'
   translations:
     en: I buy (mangoes|mangos) (at|in) the (farmers' market|market), not (at|in) the (store|shop|hard currency store|dollar store).
@@ -670,7 +670,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo pago por el café.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: pago, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: por, lexeme: por}, {surface: el, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: pago, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres.1sg}]}, {surface: por, lexeme: por}, {surface: el, lexemes: [{lexeme: el, base: true},
             {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: |-
         Yo pago por el café
@@ -806,7 +806,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡No, no! Yo pago, abuela.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: 'no', lexeme: 'no'}, {surface: Yo, lexeme: yo}, {surface: pago, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: 'no', lexeme: 'no'}, {surface: Yo, lexeme: yo}, {surface: pago, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres.1sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       translations:
         en: No, no! I'll pay, Grandma.
   - line:
@@ -819,7 +819,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡No, Daniel! Yo pago.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: Daniel, lexeme: daniel}, {surface: Yo, lexeme: yo}, {surface: pago, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: Daniel, lexeme: daniel}, {surface: Yo, lexeme: yo}, {surface: pago, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres.1sg}]}]
       translations:
         en: No, Daniel! I'll pay.
   - choose:

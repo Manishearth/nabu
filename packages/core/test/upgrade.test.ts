@@ -257,11 +257,12 @@ describe("a log from before the switch (six sessions of es)", () => {
       const part = aliases.aliases[kc]?.part;
       if (part !== undefined) expect(cards.has([part, facet, ...rest].join("|")), key).toBe(true);
     }
-    // The present tense was three KCs (I, you, he or she) with a card each; es merges lexemes (ADR 0159), and it is one
-    // lexeme now, the present's zero (pres: the persons were never taught as values, so no person's ending takes a card),
-    // its cards as they were.
+    // The present tense was three KCs (I, you, he or she) with a card each; es merges lexemes (ADR 0159), and the first
+    // person's is one lexeme now (pres.1sg, ADR 0167), the others' the present's vowel (pres: the persons were never
+    // taught as values, so no person's ending takes a card), their cards as they were.
     expect(before.cards.filter((key) => key.startsWith("form:pres-"))).toEqual(["form:pres-1s|produce", "form:pres-1s|recognize", "form:pres-1s|speak", "form:pres-2s|recognize", "form:pres-3s|recognize", "form:pres-3s|speak"]);
-    expect([...cards].filter((key) => key.startsWith("lexeme:pres|")).sort()).toEqual(["lexeme:pres|produce", "lexeme:pres|recognize", "lexeme:pres|speak"]);
+    expect([...cards].filter((key) => key.startsWith("lexeme:pres|")).sort()).toEqual(["lexeme:pres|recognize", "lexeme:pres|speak"]);
+    expect([...cards].filter((key) => key.startsWith("lexeme:pres.1sg|")).sort()).toEqual(["lexeme:pres.1sg|produce", "lexeme:pres.1sg|recognize", "lexeme:pres.1sg|speak"]);
     // The feminine was said once of a noun alone (form:fem|speak on señora, in "Encantado,
     // señora"), whose gender is its lexeme's now: no word of that sentence writes fem, so that
     // credit has no part.
