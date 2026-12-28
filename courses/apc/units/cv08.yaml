@@ -1154,6 +1154,40 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v4
     status: draft
+- id: s.cv08.623
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: المعلم هون.
+      tokens: [{surface: المعلم, lexemes: [{lexeme: el, surface: ال}, {lexeme: m3allem, surface: معلم, base: true}, {lexeme: sg}]}, {surface: هون, lexeme: hon}]
+      reverse: المعلم هون
+    apc-Latn/arabizi:
+      text: el m3allem hon.
+      tokens: [{surface: el, lexeme: el}, {surface: m3allem, lexemes: [{lexeme: m3allem, base: true}, {lexeme: sg}]}, {surface: hon, lexeme: hon}]
+      reverse: el m3allem hon
+  translations:
+    en: The teacher is here.
+  provenance:
+    author: llm:claude@apc-gates-24
+    status: draft
+- id: s.cv08.624
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: وين المعلم؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: المعلم, lexemes: [{lexeme: el, surface: ال}, {lexeme: m3allem, surface: معلم, base: true}, {lexeme: sg}]}]
+      reverse: وين المعلم
+    apc-Latn/arabizi:
+      text: wen el m3allem?
+      tokens: [{surface: wen, lexeme: wen}, {surface: el, lexeme: el}, {surface: m3allem, lexemes: [{lexeme: m3allem, base: true}, {lexeme: sg}]}]
+      reverse: wen el m3allem
+  translations:
+    en: Where is the teacher?
+  provenance:
+    author: llm:claude@apc-gates-24
+    status: draft
 stories:
 - id: apc.story.cv08
   node: apc.cv08.story

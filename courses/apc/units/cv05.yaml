@@ -247,12 +247,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الولاد عم يلعبوا برّى.
-      tokens: [{surface: الولاد, lexemes: [{lexeme: el, surface: ال}, {lexeme: wlad, surface: ولاد, base: true}, {lexeme: sg}]}, {surface: عم, lexeme: 3am}, {surface: يلعبوا, lexemes: [{lexeme: sub}, {
+      tokens: [{surface: الولاد, lexemes: [{lexeme: el, surface: ال}, {lexeme: wlad, surface: ولاد, base: true}, {lexeme: pl.noun}]}, {surface: عم, lexeme: 3am}, {surface: يلعبوا, lexemes: [{lexeme: sub}, {
               lexeme: impf-3}, {lexeme: le3eb, base: true}, {lexeme: pl.verb}]}, {surface: برّى, lexeme: barra}]
       reverse: الولاد عم يلعبوا برّى
     apc-Latn/arabizi:
       text: el wlad 3am yel3abo barra.
-      tokens: [{surface: el, lexeme: el}, {surface: wlad, lexemes: [{lexeme: wlad, base: true}, {lexeme: sg}]}, {surface: 3am, lexeme: 3am}, {surface: yel3abo, lexemes: [{lexeme: sub}, {lexeme: impf-3},
+      tokens: [{surface: el, lexeme: el}, {surface: wlad, lexemes: [{lexeme: wlad, base: true}, {lexeme: pl.noun}]}, {surface: 3am, lexeme: 3am}, {surface: yel3abo, lexemes: [{lexeme: sub}, {lexeme: impf-3},
             {lexeme: le3eb, base: true}, {lexeme: pl.verb}]}, {surface: barra, lexeme: barra}]
       reverse: el wlad 3am yel3abo barra
   translations:
@@ -459,12 +459,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الشباب كلّهن بالبحر.
-      tokens: [{surface: الشباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: shabeb, surface: شباب, base: true}, {lexeme: sg}]}, {surface: كلّهن, lexemes: [{lexeme: kell, surface: كلّ, base: true}, {
+      tokens: [{surface: الشباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: shabeb, surface: شباب, base: true}, {lexeme: pl.noun}]}, {surface: كلّهن, lexemes: [{lexeme: kell, surface: كلّ, base: true}, {
               lexeme: poss-3pl, surface: هن}], vocalized: كِلّْهُن}, {surface: بالبحر, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]}]
       reverse: الشباب كلّهن بالبحر
     apc-Latn/arabizi:
       text: el shabeb kellon bel ba7r.
-      tokens: [{surface: el, lexeme: el}, {surface: shabeb, lexemes: [{lexeme: shabeb, base: true}, {lexeme: sg}]}, {surface: kellon, lexemes: [{lexeme: kell, surface: kello, base: true}, {lexeme: poss-3pl,
+      tokens: [{surface: el, lexeme: el}, {surface: shabeb, lexemes: [{lexeme: shabeb, base: true}, {lexeme: pl.noun}]}, {surface: kellon, lexemes: [{lexeme: kell, surface: kello, base: true}, {lexeme: poss-3pl,
               surface: n}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true}, {lexeme: sg}]}]
       reverse: el shabeb kellon bel ba7r
   translations:
@@ -802,13 +802,13 @@ stories:
       forms:
         apc-Arab/standard:
           text: الشباب كلّهن بالبحر اليوم. بدّك تروحي؟
-          tokens: [{surface: الشباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: shabeb, surface: شباب, base: true}, {lexeme: sg}]}, {surface: كلّهن, lexemes: [{lexeme: kell, surface: كلّ, base: true},
+          tokens: [{surface: الشباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: shabeb, surface: شباب, base: true}, {lexeme: pl.noun}]}, {surface: كلّهن, lexemes: [{lexeme: kell, surface: كلّ, base: true},
                 {lexeme: poss-3pl, surface: هن}], vocalized: كِلّْهُن}, {surface: بالبحر, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]},
             {surface: اليوم, lexemes: [{lexeme: el, surface: ال}, {lexeme: yom, surface: يوم, base: true}, {lexeme: sg}]}, {surface: بدّك, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-2fs,
                   surface: ك}], vocalized: بَدِّك}, {surface: تروحي, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: ra7, base: true}, {lexeme: fs.verb}]}]
         apc-Latn/arabizi:
           text: el shabeb kellon bel ba7r el yom. baddik tru7i?
-          tokens: [{surface: el, lexeme: el}, {surface: shabeb, lexemes: [{lexeme: shabeb, base: true}, {lexeme: sg}]}, {surface: kellon, lexemes: [{lexeme: kell, surface: kello, base: true}, {lexeme: poss-3pl,
+          tokens: [{surface: el, lexeme: el}, {surface: shabeb, lexemes: [{lexeme: shabeb, base: true}, {lexeme: pl.noun}]}, {surface: kellon, lexemes: [{lexeme: kell, surface: kello, base: true}, {lexeme: poss-3pl,
                   surface: n}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true}, {lexeme: sg}]}, {surface: el,
               lexeme: el}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: baddik, lexemes: [{lexeme: badd, surface: baddi, base: true}, {lexeme: poss-2fs, surface: k}]}, {
               surface: tru7i, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: ra7, base: true}, {lexeme: fs.verb}]}]
