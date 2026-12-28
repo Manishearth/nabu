@@ -60,12 +60,16 @@ The composer (pipeline/src/nabu/compose.py) carries the mark into the composed s
 
 Data: yue states its classes and frames first (the issue's examples; REVIEW), with vectors in
 packages/katantra/vectors/realise-yue-phrases.json. The other courses with `lexicalSwaps` (chg, bar, fa, jv, lzh, mnc, tok, uz, es,
-grc, hbo, mr, sk, apc) are drafted course by course (issue filed); until a course states them its swaps are as before.
+grc, hbo, mr, sk, apc) were drafted course by course (below).
 uz and jv followed (iwsfutcmd/katantra#8, 2026-12-27; REVIEW): a predicate's slots as well as a verb's, a frame changed by what
 is merged onto its head (language.yaml `alternations`: jv's passive has as its subject what the active takes as its object), a
 subject found by its slot though its head marks nothing for it (a slot's `alone`: uz *Olma qimmat*), and an object without an
 ending only right before its verb (`beside`: *otam choy ichadi*).
-mr's `Subcat: Tran` becomes a frame (an `obj` slot) when mr's are drafted, its `phrase` conditions reading the frame.
+The other twelve followed (iwsfutcmd/katantra#8, 2026-12-28; REVIEW). A slot says which adposition or case marker its word stands
+with (`case`: hbo אֵת, fa را, mr -ला, tok *e*) and what may stand without one (`bare`), an argument stands in its head's own
+clause, and an auxiliary leaves its argument to the verb with it. In es, sk, bar, grc, mr, fa and tok only verbs have frames: a
+predicate adjective there depends on nothing its frame could read. mr keeps `Subcat: Tran`, which its `phrase` conditions read,
+beside its frames.
 
 ## Consequences
 
