@@ -502,8 +502,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 弟子欲見子而不敢言。
-      tokens: [{surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 見, lexeme: 見,
-          readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4,
+      tokens: [{surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 見, lexeme: 見, n: 3,
+          readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 子, lexeme: 子, n: 4, head: 3, rel: obj, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4,
             baxter: nyi}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 敢, lexeme: 敢, readings: {pinyin: gǎn, jyutping: gam2, baxter: kamX}}, {surface: 言, lexeme: 言,
           readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}]
       reverse: 弟子欲見子而不敢言
@@ -558,9 +558,9 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 當是時，王方死。
-      tokens: [{surface: 當, lexeme: 當, readings: {pinyin: dāng, jyutping: dong1, baxter: tang}}, {surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 時, lexeme: 時, readings: {
-            pinyin: shí, jyutping: si4, baxter: dzyi}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 方, lexeme: 方.just, readings: {pinyin: fāng, jyutping: fong1,
-            baxter: pjang}}, {surface: 死, lexeme: 死, readings: {pinyin: sǐ, jyutping: sei2, baxter: sijX}}]
+      tokens: [{surface: 當, lexeme: 當, readings: {pinyin: dāng, jyutping: dong1, baxter: tang}}, {surface: 是, lexeme: 是, n: 2, head: 3, rel: det, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 時, lexeme: 時, n: 3, readings: {
+            pinyin: shí, jyutping: si4, baxter: dzyi}}, {surface: 王, lexeme: 王, n: 4, head: 6, rel: nsubj, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 方, lexeme: 方.just, readings: {pinyin: fāng, jyutping: fong1,
+            baxter: pjang}}, {surface: 死, lexeme: 死, n: 6, readings: {pinyin: sǐ, jyutping: sei2, baxter: sijX}}]
       reverse: |-
         當是時[也]王方死
         當彼時，王方死
@@ -614,7 +614,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 王使人問之。
-      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 使, lexeme: 使, readings: {pinyin: shǐ, jyutping: si2, baxter: sriX}}, {surface: 人, lexeme: 人,
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 使, lexeme: 使, n: 2, readings: {pinyin: shǐ, jyutping: si2, baxter: sriX}}, {surface: 人, lexeme: 人, n: 3, head: 2, rel: obj,
           readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 問, lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1,
             baxter: tsyi}}]
       reverse: 王使人問之
@@ -649,7 +649,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 子使弟子學。
-      tokens: [{surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 使, lexeme: 使, readings: {pinyin: shǐ, jyutping: si2, baxter: sriX}}, {surface: 弟子, lexeme: 弟子, readings: {
+      tokens: [{surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 使, lexeme: 使, n: 2, readings: {pinyin: shǐ, jyutping: si2, baxter: sriX}}, {surface: 弟子, lexeme: 弟子, n: 3, head: 2, rel: obj, readings: {
             pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 學, lexeme: 學, readings: {pinyin: xué, jyutping: hok6, baxter: haewk}}]
       reverse: 子使弟子學
   translations:
@@ -752,9 +752,9 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 蓋有之矣，我未之見也。
-      tokens: [{surface: 蓋, lexeme: 蓋, readings: {pinyin: gài, jyutping: goi3, baxter: kajH}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 之, lexeme: 之, readings: {
-            pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}, {surface: 我, lexeme: 我, readings: {pinyin: wǒ, jyutping: ngo5, baxter: ngaX}},
-        {surface: 未, lexeme: 未, readings: {pinyin: wèi, jyutping: mei6, baxter: mj+jH}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 見, lexeme: 見, readings: {
+      tokens: [{surface: 蓋, lexeme: 蓋, readings: {pinyin: gài, jyutping: goi3, baxter: kajH}}, {surface: 有, lexeme: 有, n: 2, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 之, lexeme: 之, n: 3, head: 2, rel: obj, readings: {
+            pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}, {surface: 我, lexeme: 我, n: 5, head: 8, rel: nsubj, readings: {pinyin: wǒ, jyutping: ngo5, baxter: ngaX}},
+        {surface: 未, lexeme: 未, readings: {pinyin: wèi, jyutping: mei6, baxter: mj+jH}}, {surface: 之, lexeme: 之, n: 7, head: 8, rel: obj, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 見, lexeme: 見, n: 8, readings: {
             pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
       reverse: 蓋有之矣(我|吾)未之見[也]
   translations:
