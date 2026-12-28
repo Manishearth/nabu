@@ -81,6 +81,8 @@ facets:
 wordParts: true
 # Sentences composed by the rules (ADR 0171): a subject swapped, its verb or predicate made again.
 composed: true
+# Words the course never writes, built from their parts (ADR 0172 §4, #600).
+builds: true
 # Words whose lexeme the composer also puts another in place of (ADR 0171 amendment): nouns, one each. A word with
 # the ezafe takes only a noun marked as taking it (Katantra's language.yaml `classes`; ADR 0176).
 lexicalSwaps:

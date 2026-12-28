@@ -386,4 +386,21 @@ warnings leave out what `nabu atoms` calls not short (`paired`, `closed`, `quirk
 courses have none. `rule.repeated-alternation` lists alternations chosen by sound alone: the classes several case
 endings share are a declension's table, one rule already.
 
+**The words a build card asks** (§4, 3) are found by the compiler since 2026-12-28 (`nabu.compiler.builds`), for a
+course that switches them on (`builds: true`: chg and uz), and ship in a unit's `builds` (bundle format 25). What §4
+left open is settled so, each REVIEW:
+
+- **Which words.** For each atom the track's gates test, up to four words, those of the fewest endings first. Two
+  establish an atom; one whose answer was shown is new no more, so there are as many again.
+- **Never a gate's.** A card shows its answer, so a word a gate asks an atom on (or writes in that form) is left to it.
+- **Endings met on a word of its kind.** The track's lessons write the same endings, by then, on another word of its part
+  of speech, with the same values of its own and a semantic class in common where it has any. The rules alone put any
+  ending on any word of a part of speech: uz *birinchiroq*, "more first".
+- **What an orthography shows** is worked out by putting something else in the atom's place, as §4 asks. A rule's branch:
+  the word made again by the language without that branch. An ending chosen by sound: another of its forms is written
+  otherwise. chg's -lar and -lär after a person are one spelling in Arabic letters, so neither is asked there.
+- **No phrase's word** (qïl- of ʿazm qïl-, its noun unsaid), and none in a release build until a sample can be read.
+- Not asked at all: an atom left no word by these (a listed stem's; uz's voicing, on the one word its gate asks), and
+  the endings that merge onto more than a paradigm lists (chg's copula). Spellings and readings are left out.
+
 What is left of §8 is [#600](https://github.com/iwsfutcmd/nabu/issues/600).

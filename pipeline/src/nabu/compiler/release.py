@@ -19,6 +19,8 @@ reviewed or published (generated drills are reviewed by construction), and then:
   apply` and `nabu review reject` write; ADR 0184): at least 20 of its sign-offs are lexical swaps
   still composed as they were read (an entry composed otherwise now is dropped, not counted), and
   no rejection is still composed as it was read; else none does.
+- **Words to build** (ADR 0172 §4): none, until there is a sample of them to read and sign off:
+  each is a word no reviewed sentence writes.
 - **Units:** a unit with no node left goes.
 - **The lexicon:** the lexemes the kept units name (a node's, a token's, an alphabet's).
 - **Media:** only the clips of what is kept (sentences, story lines, kept lexemes), and the
@@ -159,6 +161,9 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
             update["stories"] = stories
         if unit.gates is not None:
             update["gates"] = gates or None
+        if unit.builds is not None:
+            update["builds"] = None
+            _count(report.dropped, "words to build", len(unit.builds))
         if unit.composed is not None:
             # A composed sentence goes with the sentence it was made from: a grammatical swap read
             # by a person or not (ADR 0171: the owner, 2026-12-08, "we're still very alpha"), a

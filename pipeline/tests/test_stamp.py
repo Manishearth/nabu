@@ -91,11 +91,13 @@ def test_the_pipeline_code_is_what_nabu_build_imports(tmp_path: Path) -> None:
     }, "another command's imports and unimported modules are no input"
 
 
-def test_the_repository_s_build_reaches_the_compiler_but_not_the_gate_builder() -> None:
+def test_the_repository_s_build_reaches_the_compiler_but_not_the_gate_commands() -> None:
     found = {p.relative_to(REPO).as_posix() for p in stamp.pipeline_files()}
     assert "pipeline/src/nabu/compiler/build.py" in found
     assert "pipeline/src/nabu/schemes.py" in found
-    assert "pipeline/src/nabu/gate_builder.py" not in found
+    # The compiler writes a build card's words as the gate builder writes a gate's (ADR 0172 §4).
+    assert "pipeline/src/nabu/gate_builder.py" in found
+    assert "pipeline/src/nabu/gates_cli.py" not in found
     core = {p.relative_to(REPO).as_posix() for p in stamp.core_files()}
     assert "packages/core-cli/src/main.ts" in core
     assert "packages/katantra/engine/src/lexicon/realise.ts" in core

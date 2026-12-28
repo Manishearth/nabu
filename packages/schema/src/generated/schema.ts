@@ -1155,6 +1155,7 @@ export interface NabuSchemaIndex {
   readonly BundleRule: BundleRule;
   readonly BundleGrapheme: BundleGrapheme;
   readonly BundleUnit: BundleUnit;
+  readonly BundleBuild: BundleBuild;
   readonly BundleComposed: BundleComposed;
   readonly ScriptItem: ScriptItem;
   readonly BundleNode: BundleNode;
@@ -2111,9 +2112,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 24: 23 with the names of what lexemes have of their own (the lexicon's `ownLabels`: ADR 0177, the gloss dialog). 23: 22 with valency frames' verdict on a lexical swap (its swap's `absurd`: a noun its slot expects none of the classes of, ADR 0186: the player says so). 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, grammatical or lexical, ADR 0171: what a release keeps). 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 25: 24 with the words a build card asks (a unit's `builds`: ADR 0172 §4). 24: 23 with the names of what lexemes have of their own (the lexicon's `ownLabels`: ADR 0177, the gloss dialog). 23: 22 with valency frames' verdict on a lexical swap (its swap's `absurd`: a noun its slot expects none of the classes of, ADR 0186: the player says so). 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, grammatical or lexical, ADR 0171: what a release keeps). 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 24;
+  readonly formatVersion: 25;
   /**
    * sha256 of the manifest without this field.
    */
@@ -2159,6 +2160,10 @@ export interface BundleManifest {
    * The course asks sentences composed by its rules (course source `composed`, ADR 0171): the templates `transform` and `compose-gloss` are planned over its units' `composed` sentences. Absent: they are not.
    */
   readonly composed?: true;
+  /**
+   * The course asks words it never writes, built from their parts (course source `builds`, ADR 0172 §4): the template `word-build` is planned over its units' `builds`. Absent: it is not.
+   */
+  readonly builds?: true;
   /**
    * Everything that can change the output: schema, Unicode and CLDR data, analyzers, ICU.
    */
@@ -2663,6 +2668,10 @@ export interface BundleUnit {
    */
   readonly composed?: readonly BundleComposed[];
   /**
+   * Words the course never writes, to build from their parts (ADR 0172 §4), where the course asks them (`builds`).
+   */
+  readonly builds?: readonly BundleBuild[];
+  /**
    * The unit's gate sentences (ADR 0173): the reserve pool a learner finishes learning by, never in `sentences` nor a node's: only a gate shows one.
    */
   readonly gates?: readonly BundleSentence[];
@@ -3007,6 +3016,55 @@ export interface BundleComposed {
   readonly tags?: readonly BundleTag[];
   readonly provenance: Provenance;
   readonly license: string;
+}
+/**
+ * A word its track's lessons, stories and gates never write (ADR 0172 §4, 3): a lexeme they teach (`host`) with endings they write on other words of its kind, its form made by the rules alone. What building it shows is that its rules were carried to a new word. Every part, and another word with the same endings, is taught by its node.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "BundleBuild".
+ */
+export interface BundleBuild {
+  readonly id: string;
+  /**
+   * The first node by which it can be asked.
+   */
+  readonly node: string;
+  /**
+   * A lexeme of a language's lexicon (ADR 0145): a meaning, a part of speech, lexical features and a paradigm; also a feature value with a meaning (PAST) and a function head (AGENT). Unique in its language.
+   */
+  readonly host: string;
+  /**
+   * By orthography: those that show one of its atoms.
+   */
+  readonly forms: {
+    readonly [k: string]: {
+      readonly text: TaggedText2;
+      /**
+       * The word and its free spellings, as an accept set.
+       */
+      readonly accept: string;
+      /**
+       * The atoms it is a new word for, as a gate test's `target` names them, of those this orthography shows: another ending in the atom's place, or the rule not applied, would be written otherwise.
+       *
+       * @minItems 1
+       */
+      readonly atoms: readonly string[];
+    };
+  };
+  readonly parts: readonly PartId[];
+  readonly provenance: Provenance;
+  readonly license: string;
+}
+/**
+ * A run of language data (gameplan §6.1). `tokens` concatenate, in logical order, to the NFC surface text. Language data is never a bare string and never addressed by character offsets.
+ */
+export interface TaggedText2 {
+  readonly lang: ScriptedLangTag;
+  readonly orthography: OrthographyId;
+  /**
+   * @minItems 1
+   */
+  readonly tokens: readonly Token[];
 }
 /**
  * audio.json (role audio-index): playable clips by item. An item is a sentence's id, a story line's (`story#step`), a lexeme's id for its entry's spelling, or a form's key for a clip that says one form of a lexeme or a token built of several (common.schema.json FormKey).
@@ -3507,6 +3565,10 @@ export interface CourseSource {
    * The course asks sentences composed by its rules (ADR 0171): the compiler swaps one word of a sentence for another its head merges with (a subject: man kättim → ular kättilär), has the merge make the head again, and ships each composed sentence every part of which the sentence's place has taught; a lesson may ask one by a transformation (`transform`: the sentence shown, the swap named, the new one typed) or by its words' glosses (`compose-gloss`). Off unless set: a course switches it on once its phrase rules (language.yaml `phrase`) have been checked.
    */
   readonly composed?: boolean;
+  /**
+   * The course asks a word built from its parts where it never writes that word (ADR 0172 §4, `word-build`): for each rule its gates test, the compiler ships a few words of its lexicon with endings the lessons write only on others of their kind, made by the rules. Needs a gate pool. Off unless set.
+   */
+  readonly builds?: boolean;
   /**
    * Where the course composes (`composed`), the words whose lexeme the composer may also put another in place of (ADR 0171 amendment: a lexical swap, man kitābni oqudum → man atni oqudum): a word whose base has one of `pos` takes, in turn, lexemes of that part of speech with its values of its own and another meaning that its sentence's place has taught and no closed class holds, in an order fixed by the sentence, the word and the lexeme, until `each` compose; the merge keeps the word's other lexemes. A part of speech whose words select their dependents (a verb's valency) is not one to list until the rules state it. Absent: only the swaps a head marks (a subject).
    */

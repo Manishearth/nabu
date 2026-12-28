@@ -96,7 +96,8 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 24, format 23 with the names of
+ * The bundle format this build reads (the manifest's `formatVersion`): 25, format 24 with the words a
+ * build card asks (ADR 0172 §4: a unit's `builds`, the manifest's `builds`). 24 was format 23 with the names of
  * what lexemes have of their own (the lexicon's `ownLabels`, ADR 0177: the gloss dialog). 23 was format 22 with a composed sentence known to
  * be absurd (ADR 0186: its swap's `absurd`, which its card says once answered). 22 was format 21 with which kind of
  * swap a composed sentence is (ADR 0171: its swap's `kind`, grammatical or lexical, which a release keeps apart). 21 was
@@ -129,7 +130,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 24;
+export const BUNDLE_FORMAT = 25;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }
