@@ -35,7 +35,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si Yunior consigue la visa, viene a Miami en el verano.
-      tokens: [{surface: Si, lexeme: si}, {surface: Yunior, lexeme: yunior}, {surface: consigue, lexemes: [{lexeme: conseguir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: visa, lexemes: [{lexeme: visa, base: true, n: 5}, {lexeme: sg}]}, {surface: viene, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 7, head: 8, rel: case}, {surface: Miami, lexeme: miami, n: 8}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: verano, lexemes: [{lexeme: verano, base: true, n: 11}, {lexeme: sg}]}]
+      tokens: [{surface: Si, lexeme: si}, {surface: Yunior, lexeme: yunior}, {surface: consigue, lexemes: [{lexeme: conseguir, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: visa, lexemes: [{lexeme: visa, base: true, n: 5, head: 3, rel: obj}, {lexeme: sg}]}, {surface: viene, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 7, head: 8, rel: case}, {surface: Miami, lexeme: miami, n: 8}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: verano, lexemes: [{lexeme: verano, base: true, n: 11}, {lexeme: sg}]}]
       reverse: |-
         Si Yunior consigue la visa (viene|vendrá|va a venir) a Miami (en el verano|este verano)
         Yunior viene a Miami en el verano si consigue la visa
@@ -285,7 +285,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela reclamó a Marisol hace muchos años.
-      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: reclamó, lexemes: [{lexeme: reclamar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Marisol, lexeme: marisol, n: 4}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: reclamó, lexemes: [{lexeme: reclamar, base: true, n: 2}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Marisol, lexeme: marisol, n: 4, head: 2, rel: obj}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: años, lexemes: [{lexeme: año, base: true, n: 7, head: 2, rel: obl}, {lexeme: pl}]}]
       reverse: |-
         (Abuela|La abuela|Mi abuela) reclamó a (Marisol|tía Marisol) hace muchos años
         Hace muchos años (Abuela|la abuela|mi abuela) reclamó a (Marisol|tía Marisol)

@@ -162,7 +162,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ojalá que encuentres una muchacha buena, mi'jo.
-      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: que, lexeme: que}, {surface: encuentres, lexemes: [{lexeme: encontrar, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: muchacha, lexemes: [{lexeme: muchacho, base: true, n: 5}, {lexeme: fem}, {lexeme: sg}]}, {surface: buena, lexemes: [{lexeme: bueno, base: true, n: 6, head: 5, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: que, lexeme: que}, {surface: encuentres, lexemes: [{lexeme: encontrar, base: true, n: 3}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: muchacha, lexemes: [{lexeme: muchacho, base: true, n: 5, head: 3, rel: obj}, {lexeme: fem}, {lexeme: sg}]}, {surface: buena, lexemes: [{lexeme: bueno, base: true, n: 6, head: 5, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true, n: 7, head: 3, rel: vocative}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Ojalá [que] encuentres una (muchacha buena|buena muchacha) (mi'jo|mi hijo|mijito)
         Espero que encuentres una muchacha buena, mi'jo
@@ -1255,7 +1255,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Cachita, el muchacho tiene veinticuatro años.
-          tokens: [{surface: Cachita, lexeme: cachita}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: muchacho, lexemes: [{lexeme: muchacho, base: true, n: 3}, {lexeme: masc}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veinticuatro, lexeme: veinticuatro}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+          tokens: [{surface: Cachita, lexeme: cachita, n: 1, head: 4, rel: vocative}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: muchacho, lexemes: [{lexeme: muchacho, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: masc}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veinticuatro, lexeme: veinticuatro}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
       translations:
         en: Cachita, the boy is twenty-four.
   - line:

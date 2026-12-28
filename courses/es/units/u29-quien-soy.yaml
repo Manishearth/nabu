@@ -309,7 +309,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Eso tiene sentido? Sí, tiene mucho sentido.
-      tokens: [{surface: Eso, lexemes: [{lexeme: ese, base: true}, {lexeme: neut}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sentido, lexemes: [{lexeme: sentido, base: true}, {lexeme: sg}]}, {surface: Sí, lexeme: sí}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: sentido, lexemes: [{lexeme: sentido, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Eso, lexemes: [{lexeme: ese, base: true}, {lexeme: neut}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sentido, lexemes: [{lexeme: sentido, base: true, n: 3, head: 2, rel: obj}, {lexeme: sg}]}, {surface: Sí, lexeme: sí}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: sentido, lexemes: [{lexeme: sentido, base: true}, {lexeme: sg}]}]
       reverse: Eso tiene sentido sí tiene mucho sentido
   translations:
     en: Does that make sense? Yes, it makes (a lot of|lots of|a great deal of) sense.
@@ -1049,7 +1049,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Bueno, solicité un puesto. ¿Ahora hace más sentido?
-          tokens: [{surface: Bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: solicité, lexemes: [{lexeme: solicitar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: puesto, lexemes: [{lexeme: puesto, base: true, n: 4}, {lexeme: sg}]}, {surface: Ahora, lexeme: ahora}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: sentido, lexemes: [{lexeme: sentido, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: Bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: solicité, lexemes: [{lexeme: solicitar, base: true, n: 2}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: puesto, lexemes: [{lexeme: puesto, base: true, n: 4, head: 2, rel: obj}, {lexeme: sg}]}, {surface: Ahora, lexeme: ahora}, {surface: hace, lexemes: [{lexeme: hacer, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: sentido, lexemes: [{lexeme: sentido, base: true, n: 8, head: 6, rel: obj}, {lexeme: sg}]}]
       translations:
         en: OK, I applied for a job. Does that make more sense now?
   - line:
@@ -1057,7 +1057,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Hace sentido? Primo, tú hablas como un yuma. Aquí decimos tiene sentido.
-          tokens: [{surface: Hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sentido, lexemes: [{lexeme: sentido, base: true}, {lexeme: sg}]}, {surface: Primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: hablas, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: como, lexeme: como.like}, {surface: un, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: yuma, lexemes: [{lexeme: yuma, base: true, n: 8}, {lexeme: masc}, {lexeme: sg}]}, {surface: Aquí, lexeme: aquí}, {surface: decimos, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sentido, lexemes: [{lexeme: sentido, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: Hace, lexemes: [{lexeme: hacer, base: true, n: 1}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sentido, lexemes: [{lexeme: sentido, base: true, n: 2, head: 1, rel: obj}, {lexeme: sg}]}, {surface: Primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: hablas, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: como, lexeme: como.like}, {surface: un, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: yuma, lexemes: [{lexeme: yuma, base: true, n: 8}, {lexeme: masc}, {lexeme: sg}]}, {surface: Aquí, lexeme: aquí}, {surface: decimos, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true, n: 11}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sentido, lexemes: [{lexeme: sentido, base: true, n: 12, head: 11, rel: obj}, {lexeme: sg}]}]
       translations:
         en: '"Hace sentido"? Cousin, you talk like a gringo. Here we say tiene sentido.'
   - choose:

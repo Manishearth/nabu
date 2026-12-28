@@ -155,7 +155,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo tiene turno con el médico el lunes.
-      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: turno, lexemes: [{lexeme: turno, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: médico, lexemes: [{lexeme: médico, base: true, n: 6}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: turno, lexemes: [{lexeme: turno, base: true, n: 3, head: 2, rel: obj}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: médico, lexemes: [{lexeme: médico, base: true, n: 6}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true, n: 8, head: 2, rel: obl}, {lexeme: sg}]}]
       reverse: |-
         (Abuelo|Mi abuelo|El abuelo) tiene (turno|un turno|cita|una cita) con el (médico|doctor) el lunes
         El lunes (abuelo|mi abuelo|el abuelo) tiene (turno|un turno|cita|una cita) con el (médico|doctor)
@@ -822,7 +822,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y el pecho? ¿Le duele el pecho?
-          tokens: [{surface: Y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pecho, lexemes: [{lexeme: pecho, base: true, n: 3}, {lexeme: sg}]}, {surface: Le, lexeme: le}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pecho, lexemes: [{lexeme: pecho, base: true, n: 7}, {lexeme: sg}]}]
+          tokens: [{surface: Y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pecho, lexemes: [{lexeme: pecho, base: true, n: 3}, {lexeme: sg}]}, {surface: Le, lexeme: le}, {surface: duele, lexemes: [{lexeme: doler, base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pecho, lexemes: [{lexeme: pecho, base: true, n: 7, head: 5, rel: nsubj}, {lexeme: sg}]}]
       translations:
         en: And your chest? Does your chest hurt?
   - line:
@@ -881,7 +881,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Aquí tiene la receta. Vaya a la farmacia hoy.
-          tokens: [{surface: Aquí, lexeme: aquí}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: receta, lexemes: [{lexeme: receta, base: true, n: 4}, {lexeme: sg}]}, {surface: Vaya, lexemes: [{lexeme: ir, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true, n: 8}, {lexeme: sg}]}, {surface: hoy, lexeme: hoy}]
+          tokens: [{surface: Aquí, lexeme: aquí}, {surface: tiene, lexemes: [{lexeme: tener, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: receta, lexemes: [{lexeme: receta, base: true, n: 4, head: 2, rel: obj}, {lexeme: sg}]}, {surface: Vaya, lexemes: [{lexeme: ir, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true, n: 8}, {lexeme: sg}]}, {surface: hoy, lexeme: hoy}]
       translations:
         en: Here's the prescription. Go to the pharmacy today.
   - choose:
@@ -929,7 +929,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuelo, la doctora dice que por la noche no.
-          tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: doctora, lexemes: [{lexeme: doctor, base: true, n: 3}, {lexeme: fem}, {lexeme: sg}]}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: por, lexeme: por, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 8}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}]
+          tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true, n: 1, head: 4, rel: vocative}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: doctora, lexemes: [{lexeme: doctor, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: fem}, {lexeme: sg}]}, {surface: dice, lexemes: [{lexeme: decir, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: por, lexeme: por, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 8}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}]
       translations:
         en: Grandpa, the doctor says not at night.
   - choose:

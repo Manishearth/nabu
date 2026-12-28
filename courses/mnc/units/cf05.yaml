@@ -312,15 +312,15 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠰᡳ ᠮᡳᠨᡩᡝ ᠠᡳ ᠪᡠᠮᠪᡳ᠉
-      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠮᡳᠨᡩᡝ, lexemes: [{lexeme: bi, surface: ᠮᡳᠨ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: minde}}, {surface: ᠠᡳ,
-          lexeme: ai, readings: {mollendorff: ai}}, {surface: ᠪᡠᠮᠪᡳ, lexemes: [{lexeme: bumbi, surface: ᠪᡠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: bumbi}}]
+      tokens: [{surface: ᠰᡳ, lexeme: si, n: 1, head: 5, rel: nsubj, readings: {mollendorff: si}}, {surface: ᠮᡳᠨᡩᡝ, lexemes: [{lexeme: bi, surface: ᠮᡳᠨ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: minde}}, {surface: ᠠᡳ,
+          lexeme: ai, n: 4, head: 5, rel: obj, readings: {mollendorff: ai}}, {surface: ᠪᡠᠮᠪᡳ, lexemes: [{lexeme: bumbi, surface: ᠪᡠ, base: true, n: 5}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: bumbi}}]
       reverse: |-
         ᠰᡳ ᠮᡳᠨᡩᡝ ᠠᡳ ᠪᡠᠮᠪᡳ
         ᠮᡳᠨᡩᡝ ᠠᡳ ᠪᡠᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: si minde ai bumbi?
-      tokens: [{surface: si, lexeme: si}, {surface: minde, lexemes: [{lexeme: bi, surface: min, base: true}, {lexeme: de, surface: de}]}, {surface: ai, lexeme: ai}, {surface: bumbi, lexemes: [{lexeme: bumbi,
-              surface: bu, base: true}, {lexeme: impf, surface: mbi}]}]
+      tokens: [{surface: si, lexeme: si, n: 1, head: 5, rel: nsubj}, {surface: minde, lexemes: [{lexeme: bi, surface: min, base: true}, {lexeme: de, surface: de}]}, {surface: ai, lexeme: ai, n: 4, head: 5, rel: obj}, {surface: bumbi, lexemes: [{lexeme: bumbi,
+              surface: bu, base: true, n: 5}, {lexeme: impf, surface: mbi}]}]
       reverse: |-
         si minde ai bumbi
         minde ai bumbi

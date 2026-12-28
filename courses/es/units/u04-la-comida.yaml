@@ -656,7 +656,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Maduros? ¡Me gustan mucho los maduros!
-          tokens: [{surface: Maduros, lexemes: [{lexeme: maduro.noun, base: true}, {lexeme: pl}]}, {surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexeme: mucho.adv}, {surface: los, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: maduros, lexemes: [{lexeme: maduro.noun, base: true, n: 6}, {lexeme: pl}]}]
+          tokens: [{surface: Maduros, lexemes: [{lexeme: maduro.noun, base: true}, {lexeme: pl}]}, {surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true, n: 3}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexeme: mucho.adv}, {surface: los, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: maduros, lexemes: [{lexeme: maduro.noun, base: true, n: 6, head: 3, rel: nsubj}, {lexeme: pl}]}]
       translations:
         en: Maduros? I really like maduros!
   - choose:
