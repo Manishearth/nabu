@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from nabu.heads import FormHeads, Relation, find
 
 from .conftest import CoreCli, compiled_course
@@ -29,10 +31,16 @@ def test_chg_subjects_are_found_and_nothing_fails(core_cli: CoreCli) -> None:
     assert not any(f.unsettled for f in forms.values())
 
 
-def test_a_language_with_no_phrase_finds_nothing(core_cli: CoreCli) -> None:
+def test_a_language_with_no_phrase_finds_nothing(
+    core_cli: CoreCli, monkeypatch: pytest.MonkeyPatch
+) -> None:
     # Its forms are listed (a lexical swap stands on them), with no head found and none unsettled.
+    # Every course's language states one now, so tok's is taken away.
     _diags, compiled = compiled_course(core_cli, "tok")
     assert compiled is not None and compiled.tokens is not None
+    forms = find(compiled.tokens, "tok-Latn/standard", core_cli)
+    assert any(r.rel == "obj" for f in forms for r in f.found)
+    monkeypatch.setattr(compiled.tokens.lang.declared, "phrase", None)
     forms = find(compiled.tokens, "tok-Latn/standard", core_cli)
     assert forms
     assert all(not f.found and not f.unsettled and f.error is None for f in forms)
