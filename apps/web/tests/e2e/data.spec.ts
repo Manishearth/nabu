@@ -117,9 +117,9 @@ test("every lexeme of the lexicon opens to everything stored on it, and can be l
   const course = loadCourse("uz", "uz-Latn/standard");
   const source = lexiconSourceOf("uz");
   const lexicon = lexiconData(course, source);
-  const id = "lexeme:dat";
+  const id = "lexeme:loc";
   const entry = source.lexemes.lexemes.find((e) => e["id"] === id);
-  if (entry === undefined) throw new Error("uz has a dative");
+  if (entry === undefined) throw new Error("uz has a locative");
 
   await page.goto("/?sound=off&debug=1#/uz/uz-Latn.standard/data");
   const browser = page.locator("[data-data-browser=uz]");
@@ -145,7 +145,7 @@ test("every lexeme of the lexicon opens to everything stored on it, and can be l
   expect(await seriousAxeViolations(page, "[data-data-page]")).toEqual([]);
 
   // The address names it: opened again from the address.
-  await expect(page).toHaveURL(/#\/uz\/uz-Latn\.standard\/data\/lexicon\/lexeme%3Adat$/u);
+  await expect(page).toHaveURL(/#\/uz\/uz-Latn\.standard\/data\/lexicon\/lexeme%3Aloc$/u);
   await page.reload();
   await expect(page.locator(`[data-data-row="${id}"] [data-lexicon-part=source] [data-key=allomorphs]`)).toBeVisible();
 
