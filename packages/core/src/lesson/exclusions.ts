@@ -72,8 +72,8 @@ export const PARTS: ReadonlySet<TemplateId> = new Set<TemplateId>(["parts-whole"
  */
 export const partsExclusions = (course: CourseView): ReadonlySet<TemplateId> => (course.wordParts === true ? new Set() : PARTS);
 
-/** The card that has a word built the course never writes, unless the course switched it on (ADR 0172 §4, `builds`). */
-export const buildsExclusions = (course: CourseView): ReadonlySet<TemplateId> => (course.builds === true ? new Set() : new Set<TemplateId>(["word-build"]));
+/** The cards that ask a rule (ADR 0172 §4): a word built that the course never writes, a word told apart from what it is not; unless the course switched them on (`builds`). */
+export const buildsExclusions = (course: CourseView): ReadonlySet<TemplateId> => (course.builds === true ? new Set() : new Set<TemplateId>(["word-build", "tell-apart"]));
 
 /** The cards that ask a sentence composed by the rules (ADR 0171). */
 export const COMPOSED: ReadonlySet<TemplateId> = new Set<TemplateId>(["transform", "compose-gloss"]);

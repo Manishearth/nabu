@@ -217,6 +217,7 @@ export const answer = async (page: Page, ex: Exercise, mode: Mode): Promise<void
     case "choose-translation":
     case "gap-fill":
     case "spelling-choice":
+    case "tell-apart":
     case "char-read":
     case "reading-feature":
     case "reading-disambiguation":
@@ -332,6 +333,7 @@ export const canMiss = (ex: Exercise): boolean =>
   ex.template === "select-image" ||
   ex.template === "gap-fill" ||
   ex.template === "spelling-choice" ||
+  ex.template === "tell-apart" ||
   ex.template === "char-read" ||
   ex.template === "reading-feature" ||
   ex.template === "reading-disambiguation" ||

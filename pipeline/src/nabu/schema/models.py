@@ -2553,6 +2553,7 @@ class ExerciseRef(BaseModel):
         "word-write",
         "parts-whole",
         "word-build",
+        "tell-apart",
         "whole-parts",
         "transform",
         "compose-gloss",
@@ -8098,7 +8099,7 @@ class BundleManifest(BaseModel):
     builds: Annotated[
         Literal[True] | None,
         Field(
-            description="The course asks words it never writes, built from their parts (course source `builds`, ADR 0172 §4): the template `word-build` is planned over its units' `builds`. Absent: it is not."
+            description="The course asks words it never writes, built from their parts (course source `builds`, ADR 0172 §4): the templates `word-build` and `tell-apart` are planned over its units' `builds` and `contrasts`. Absent: it is not."
         ),
     ] = None
     versions: Annotated[
@@ -9374,6 +9375,45 @@ class Forms2(BaseModel):
         extra="forbid",
         frozen=True,
     )
+    text: Annotated[TaggedText, Field(description="The word: one lexical token.")]
+    others: Annotated[
+        list[TaggedText],
+        Field(
+            description="What it is not: each one lexical token that names no lexeme.", min_length=1
+        ),
+    ]
+
+
+class BundleContrast(BaseModel):
+    """
+    A word its track's lessons write, told apart from what a learner who does not know one of its rules would write (ADR 0172 §4, 2): another ending of the same lexeme in the atom's place, or the word without the sound change (Katantra's `rivals`).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: str
+    node: Annotated[str, Field(description="The first node by which it can be asked.")]
+    host: Annotated[LexemeId, Field(description="Its base lexeme.")]
+    atom: Annotated[str, Field(description="The atom it asks, as a gate test's `target` names it.")]
+    forms: Annotated[
+        dict[str, Forms2],
+        Field(
+            description="By orthography: those that write one of the others otherwise.",
+            min_length=1,
+        ),
+    ]
+    parts: list[PartId]
+    provenance: Provenance
+    license: str
+
+
+class Forms3(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
     text: TaggedText
     reverse: Annotated[
         str,
@@ -9470,7 +9510,7 @@ type BundleTag = Annotated[
 ]
 
 
-class Forms3(BaseModel):
+class Forms4(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
         frozen=True,
@@ -9495,7 +9535,7 @@ class BundleSentence(BaseModel):
     )
     id: str
     node: str
-    forms: dict[str, Forms3]
+    forms: dict[str, Forms4]
     translations: dict[str, Translations]
     parts: Annotated[
         list[PartId],
@@ -10136,7 +10176,7 @@ class BundleComposed(BaseModel):
     from_: Annotated[str, Field(alias="from", description="The sentence it is composed from.")]
     node: Annotated[str, Field(description="Its sentence's node: what it is taught by.")]
     swap: Swap
-    forms: dict[str, Forms2]
+    forms: dict[str, Forms3]
     parts: list[PartId]
     tags: Annotated[
         list[BundleTag] | None,
@@ -10361,6 +10401,12 @@ class BundleUnit(BaseModel):
         list[BundleBuild] | None,
         Field(
             description="Words the course never writes, to build from their parts (ADR 0172 §4), where the course asks them (`builds`)."
+        ),
+    ] = None
+    contrasts: Annotated[
+        list[BundleContrast] | None,
+        Field(
+            description="Words of the course's lessons, each to tell apart from what it would be with one of its rules' atoms come out otherwise (ADR 0172 §4, 2), where the course asks them (`builds`)."
         ),
     ] = None
     gates: Annotated[

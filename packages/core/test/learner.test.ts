@@ -188,6 +188,7 @@ const draftFor = (ex: Exercise, bad: boolean): Draft => {
     case "choose-translation":
     case "gap-fill":
     case "spelling-choice":
+    case "tell-apart":
     case "char-read":
     case "reading-feature":
     case "reading-disambiguation":

@@ -109,6 +109,9 @@ const NEW_WORDS = [
   ["new-word", "ltr"],
   ["new-word-rtl", "rtl"],
   ["new-word-wrong", "rtl"],
+  ["tell-apart", "ltr"],
+  ["tell-apart-rtl", "rtl"],
+  ["tell-apart-wrong", "rtl"],
 ] as const;
 
 for (const cell of cells()) {
@@ -118,13 +121,17 @@ for (const cell of cells()) {
       await page.goto(storyUrl(`player-parts--${screen}`, cellGlobals(cell)));
       await settle(page, "[data-lesson-player]");
       const player = page.locator("[data-lesson-player]");
-      await expect(player).toHaveAttribute("data-template", "word-build");
+      await expect(player).toHaveAttribute("data-template", screen.startsWith("tell") ? "tell-apart" : "word-build");
       const parts = player.locator("[data-parts]").first();
       await expect(parts).toHaveAttribute("dir", dir);
       expect(await parts.locator("[data-part]").count()).toBeGreaterThanOrEqual(2);
       await expect(parts.locator("[data-part-own]")).toHaveCount(1);
-      await expect(player.locator("[data-answer-input]")).toHaveAttribute("dir", dir);
-      if (screen === "new-word-wrong") {
+      if (screen.startsWith("tell")) {
+        const options = player.locator("[data-option]");
+        expect(await options.count()).toBeGreaterThanOrEqual(2);
+        await expect(options.first().locator("[data-nabu-text]").first()).toHaveAttribute("dir", dir);
+      } else await expect(player.locator("[data-answer-input]")).toHaveAttribute("dir", dir);
+      if (screen.endsWith("-wrong")) {
         await expect(player.locator("[data-feedback]")).toHaveAttribute("data-verdict", /^WRONG/u);
         await expect(player.locator("[data-solution]")).toBeVisible();
       } else await expect(player.locator("[data-feedback]")).toHaveCount(0);

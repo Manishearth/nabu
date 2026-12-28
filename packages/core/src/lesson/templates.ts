@@ -4,7 +4,7 @@
  * not eligible), `grade` turns a response into an outcome. Randomness comes
  * from the injected seeded Rng only.
  */
-import type { BundleBuild, BundleComposed, BundleLabel, BundleLexeme, BundleSentence, LexemeId, PartId, Persons, Question, SchemeId, Skill, TaggedText, Token, UdFeatures } from "@nabu/schema";
+import type { BundleBuild, BundleComposed, BundleContrast, BundleLabel, BundleLexeme, BundleSentence, LexemeId, PartId, Persons, Question, SchemeId, Skill, TaggedText, Token, UdFeatures } from "@nabu/schema";
 import { literalAccept } from "../accept/notation.ts";
 import { glossUnits } from "../match/gloss.ts";
 import { compileAcceptSet, grade, lexiconKey, type CompiledAcceptSet } from "../match/grade.ts";
@@ -33,7 +33,7 @@ import type {
   MatchPairs,
   MinimalPair,
   Outcome,
-  PartsWhole, WordBuild,
+  PartsWhole, WordBuild, TellApart,
   ReadingDisambiguation,
   SkillRef,
   Transcribe,
@@ -144,6 +144,8 @@ export const TEMPLATES: Readonly<Record<TemplateId, TemplateInfo>> = {
   // The same with a word the learner has never seen so (ADR 0172 §4), and no sentence to help: a little harder. A guess
   // (REVIEW on real logs).
   "word-build": { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 0.4, perSession: 1 },
+  // A word among what a learner who does not know its rule would write: a choice of two to four. A guess (REVIEW).
+  "tell-apart": { facet: "recognize", modality: { audioOut: false, mic: false, input: "choice" }, prior: 0, perSession: 1 },
   "whole-parts": { facet: "recognize", modality: { audioOut: false, mic: false, input: "tiles" }, prior: 0.0, perSession: 1 },
   // Sentences composed by the rules (ADR 0171). A transformation shows the sentence and asks only what the change
   // makes of it: easier than typing a sentence from its meaning, harder than a word from its parts. Typing a
@@ -498,7 +500,7 @@ const capitalized = (course: CourseView, text: TaggedText): boolean => {
 };
 
 /** Places `answer` among `others` at a random position. */
-const withAnswer = <T>(ctx: MakeContext, answer: T, others: readonly T[]): { readonly options: readonly T[]; readonly answer: number } => {
+const withAnswer = <T>(ctx: Pick<MakeContext, "rng">, answer: T, others: readonly T[]): { readonly options: readonly T[]; readonly answer: number } => {
   const at = ctx.rng.int(others.length + 1);
   return { options: [...others.slice(0, at), answer, ...others.slice(at)], answer: at };
 };
@@ -1465,6 +1467,19 @@ export const makeWordBuild = (course: CourseView, build: BundleBuild): WordBuild
   const { words: lexicon, inflected, forms } = spellingsIn(course, orthography);
   if (wordParts.some((p) => p.text !== undefined && isCorrect(grade(set.value, surfaceOf(p.text), { lexicon, inflected, forms }).verdict))) return undefined;
   return { template: "word-build", id: id("word-build", build.id), item: build.id, parts: build.parts, orthography, wordParts, whole: form.text, accept: form.accept };
+};
+
+/** A word to tell apart from what it is not (ADR 0172 §4, 2). None where the orthography shows no difference, or a part cannot be named. */
+export const makeTellApart = (course: CourseView, contrast: BundleContrast, rng: Rng): TellApart | undefined => {
+  const { orthography } = course;
+  const form = contrast.forms[orthography];
+  const token = form?.text.tokens[0];
+  if (form === undefined || token === undefined) return undefined;
+  const wordParts = wordPartsOf(course, token);
+  if (wordParts === undefined) return undefined;
+  const correct: TaggedText = { ...form.text, tokens: [stripRuby(token)] };
+  const { options, answer } = withAnswer({ rng }, correct, rng.shuffle([...form.others]).slice(0, 3));
+  return { template: "tell-apart", id: id("tell-apart", contrast.id), item: contrast.id, parts: contrast.parts, orthography, wordParts, options, answer };
 };
 
 /**
@@ -2670,6 +2685,7 @@ export const gradeExercise = (ex: Exercise, response: Response, grader: Grader):
     case "choose-translation":
     case "gap-fill":
     case "spelling-choice":
+    case "tell-apart":
     case "char-read":
     case "reading-feature":
     case "reading-disambiguation":
@@ -2780,6 +2796,7 @@ export const solutionOf = (ex: Exercise): TaggedText | undefined => {
     case "choose-translation":
     case "gap-fill":
     case "spelling-choice":
+    case "tell-apart":
     case "char-read":
     case "reading-feature":
     case "reading-disambiguation":
@@ -2876,6 +2893,7 @@ export const promptOf = (ex: Exercise): TaggedText | undefined => {
     case "match-pairs":
     case "letter-pairs":
     case "word-build": // its prompt is its parts, some named in the support language
+    case "tell-apart":
     case "compose-gloss": // its prompt is its words' glosses, no text of one language
     case "gate-produce": // a gate is never listed after a session (ADR 0173 §2)
     case "gate-understand":

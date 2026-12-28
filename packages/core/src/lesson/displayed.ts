@@ -89,6 +89,9 @@ const moments = (ex: Exercise): { readonly before: readonly Shown[]; readonly af
     case "word-build":
       // The word alone, as the course cites it: which endings it takes is said, not written.
       return { before: ex.wordParts.flatMap((p) => (p.text === undefined ? [] : lemma(p.id))), after: text(ex.whole) };
+    case "tell-apart":
+      // Its options hold the word; the others name no lexeme.
+      return { before: [...ex.wordParts.flatMap((p) => (p.text === undefined ? [] : lemma(p.id))), ...texts(ex.options)], after: [] };
     case "whole-parts":
       return { before: [...text(ex.prompt), ...ex.options.flatMap((p) => (p.text === undefined ? [] : lemma(p.id)))], after: [] };
     case "listen-speak":

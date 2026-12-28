@@ -65,7 +65,7 @@
       "const": true
     },
     "builds": {
-      "description": "The course asks words it never writes, built from their parts (course source `builds`, ADR 0172 §4): the template `word-build` is planned over its units' `builds`. Absent: it is not.",
+      "description": "The course asks words it never writes, built from their parts (course source `builds`, ADR 0172 §4): the templates `word-build` and `tell-apart` are planned over its units' `builds` and `contrasts`. Absent: it is not.",
       "type": "boolean",
       "const": true
     },
@@ -434,6 +434,7 @@
         "scenarios": { "type": "array", "items": { "$ref": "#/$defs/BundleScenario" } },
         "composed": { "description": "Sentences composed from the unit's own by the course's rules (ADR 0171), where the course composes.", "type": "array", "items": { "$ref": "#/$defs/BundleComposed" } },
         "builds": { "description": "Words the course never writes, to build from their parts (ADR 0172 §4), where the course asks them (`builds`).", "type": "array", "items": { "$ref": "#/$defs/BundleBuild" } },
+        "contrasts": { "description": "Words of the course's lessons, each to tell apart from what it would be with one of its rules' atoms come out otherwise (ADR 0172 §4, 2), where the course asks them (`builds`).", "type": "array", "items": { "$ref": "#/$defs/BundleContrast" } },
         "gates": { "description": "The unit's gate sentences (ADR 0173): the reserve pool a learner finishes learning by, never in `sentences` nor a node's: only a gate shows one.", "type": "array", "items": { "$ref": "#/$defs/BundleSentence" } }
       }
     },
@@ -459,6 +460,36 @@
               "text": { "description": "The word: one lexical token.", "$ref": "tagged-text.schema.json" },
               "accept": { "description": "The word and its free spellings, as an accept set.", "type": "string" },
               "atoms": { "description": "The atoms it is a new word for, as a gate test's `target` names them, of those this orthography shows: another ending in the atom's place, or the rule not applied, would be written otherwise.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } }
+            }
+          }
+        },
+        "parts": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/PartId" } },
+        "provenance": { "$ref": "common.schema.json#/$defs/Provenance" },
+        "license": { "type": "string" }
+      }
+    },
+    "BundleContrast": {
+      "title": "BundleContrast",
+      "description": "A word its track's lessons write, told apart from what a learner who does not know one of its rules would write (ADR 0172 §4, 2): another ending of the same lexeme in the atom's place, or the word without the sound change (Katantra's `rivals`).",
+      "type": "object",
+      "required": ["id", "node", "host", "atom", "forms", "parts", "provenance", "license"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "node": { "description": "The first node by which it can be asked.", "type": "string" },
+        "host": { "description": "Its base lexeme.", "$ref": "common.schema.json#/$defs/LexemeId" },
+        "atom": { "description": "The atom it asks, as a gate test's `target` names it.", "type": "string" },
+        "forms": {
+          "description": "By orthography: those that write one of the others otherwise.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": ["text", "others"],
+            "additionalProperties": false,
+            "properties": {
+              "text": { "description": "The word: one lexical token.", "$ref": "tagged-text.schema.json" },
+              "others": { "description": "What it is not: each one lexical token that names no lexeme.", "type": "array", "minItems": 1, "items": { "$ref": "tagged-text.schema.json" } }
             }
           }
         },

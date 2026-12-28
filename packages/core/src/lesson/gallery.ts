@@ -12,7 +12,7 @@ import { courseExclusions } from "./exclusions.ts";
 import { lessonNodes } from "./nodes.ts";
 import { seededRng } from "./rng.ts";
 import { SCRIPT_TEMPLATES, scriptCandidates, scriptNodes } from "./script.ts";
-import { makeWordBuild, TEMPLATES } from "./templates.ts";
+import { makeTellApart, makeWordBuild, TEMPLATES } from "./templates.ts";
 
 /** One card of a kind, or none where the course cannot make that kind. */
 export interface GalleryCard {
@@ -43,6 +43,15 @@ export const sampleExercise = (course: CourseView, template: TemplateId, seed = 
     // No lesson makes it: a session picks it from the course's words to build (ADR 0172 §4, learner/builds.ts).
     for (const build of course.units.flatMap((u) => u.builds ?? [])) {
       const found = makeWordBuild(course, build);
+      if (found !== undefined && where(found)) return found;
+    }
+    return undefined;
+  }
+  if (template === "tell-apart") {
+    // Nor this one: a word to tell apart, picked likewise.
+    const rng = seededRng(seed);
+    for (const contrast of course.units.flatMap((u) => u.contrasts ?? [])) {
+      const found = makeTellApart(course, contrast, rng);
       if (found !== undefined && where(found)) return found;
     }
     return undefined;

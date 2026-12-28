@@ -1,6 +1,6 @@
-"""ADR 0172 §4 (issue #600): the words a build card asks, which the course never writes. Checked
-on the two courses that ask them, from the bundle alone, so that nothing here repeats how they are
-found."""
+"""ADR 0172 §4 (issue #600): the words a build card asks, which the course never writes, and those
+to tell apart. Checked on the two courses that ask them, from the bundle alone, so that nothing here
+repeats how they are found."""
 
 from __future__ import annotations
 
@@ -100,6 +100,60 @@ def test_a_word_to_build_is_taught_by_its_node(core_cli: CoreCli, course: str) -
     assert {a["verdict"] for a in core_cli.batch(asks)} <= {"CORRECT", "CORRECT_ALT"}
 
 
+@pytest.mark.parametrize("course", COURSES)
+def test_a_word_to_tell_apart_is_the_lessons_own(core_cli: CoreCli, course: str) -> None:
+    """Its track's lessons write it by its node, its parts are taught by then, and none of what it
+    is told apart from is a spelling of it."""
+    _, compiled = build(core_cli, course)
+    asks: list[dict[str, Any]] = []
+    for track, units in _tracks(compiled).items():
+        contrasts = [c for u in units for c in u.contrasts or []]
+        assert len(contrasts) > 10, track
+        assert len({c.id for c in contrasts}) == len(contrasts)
+        written: set[Any] = set()
+        for u in units:
+            written |= {
+                (orth, _writes(t))
+                for s in u.sentences
+                for orth, f in s.forms.items()
+                for t in f.text.tokens
+                if t.lexemes
+            }
+            taught = {
+                str(x) for v in units[: units.index(u) + 1] for n in v.nodes for x in n.introduces
+            }
+            for c in u.contrasts or []:
+                assert str(c.node) in {str(n.id) for n in u.nodes}
+                assert {str(p) for p in c.parts} <= taught, c.id
+                for orth, f in c.forms.items():
+                    (token,) = f.text.tokens
+                    assert (orth, _writes(token)) in written, c.id
+                    asks += [
+                        {
+                            "op": "grade",
+                            "profile": orth,
+                            "accept": token.surface,
+                            "answer": other.tokens[0].surface,
+                        }
+                        for other in f.others
+                    ]
+    assert not {a["verdict"] for a in core_cli.batch(asks)} & {"CORRECT", "CORRECT_ALT"}
+
+
+def test_what_a_word_is_told_apart_from_is_its_rule_come_out_otherwise(core_cli: CoreCli) -> None:
+    """Uzbek -ga after k is written -ka: parkka, never parkga."""
+    _, compiled = build(core_cli, "uz")
+    found = {
+        (f.text.tokens[0].surface, tuple(o.tokens[0].surface for o in f.others))
+        for u in compiled.units
+        for c in u.contrasts or []
+        if c.atom == "rule:uz-hard-g|k"
+        for orth, f in c.forms.items()
+        if orth == "uz-Latn/standard"
+    }
+    assert ("parkka", ("parkga",)) in found
+
+
 def test_an_orthography_is_asked_only_what_it_shows(core_cli: CoreCli) -> None:
     """Chaghatay's plural after a person is -lar on some words and -lär on others, one spelling in
     Arabic letters: never asked there. Its possessive -i beside -si is written, and asked."""
@@ -123,11 +177,11 @@ def test_a_word_goes_only_with_endings_met_on_its_kind(core_cli: CoreCli) -> Non
 def test_only_a_course_that_asks_them_ships_them(core_cli: CoreCli) -> None:
     _, compiled = build(core_cli, "tok")
     assert not compiled.course.builds
-    assert all(u.builds is None for u in compiled.units)
+    assert all(u.builds is None and u.contrasts is None for u in compiled.units)
 
 
 def test_a_release_ships_none(core_cli: CoreCli) -> None:
     """No one has read them, and no reviewed sentence writes them."""
     _, compiled = build(core_cli, "uz")
     kept, _ = release(compiled)
-    assert all(not u.builds for u in kept.units)
+    assert all(not u.builds and not u.contrasts for u in kept.units)

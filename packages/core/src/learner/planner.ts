@@ -25,14 +25,14 @@ import { lessonNodes, sentencesOf } from "../lesson/nodes.ts";
 import { seededRng } from "../lesson/rng.ts";
 import { scriptCandidates, scriptNodes } from "../lesson/script.ts";
 import { readingTradition, traditionKey } from "../lesson/traditions.ts";
-import { LEXEME_LISTENING, LEXEME_TEMPLATES, makeWordBuild, SENTENCE_TEMPLATES, skillOf, TEMPLATES, type MakeContext } from "../lesson/templates.ts";
+import { LEXEME_LISTENING, LEXEME_TEMPLATES, makeTellApart, makeWordBuild, SENTENCE_TEMPLATES, skillOf, TEMPLATES, type MakeContext } from "../lesson/templates.ts";
 import { askedParts, creditedParts, facetOf, readingOf } from "./credit.ts";
 import { PERFORMANCE_MODEL, predict } from "./performance.ts";
 import { runTest } from "../lesson/adaptive.ts";
 import { placementTest, type PlacementTest } from "./placement.ts";
 import type { AtomMemories } from "./atoms.ts";
-import { wordsToBuild } from "./builds.ts";
-import { cardKey, meanRetrievability, parseCardKey, readingSkill, retrievability, sameQuestion, type LearnerState } from "./state.ts";
+import { wordsToBuild, wordsToTell } from "./builds.ts";
+import { cardKey, meanRetrievability, parseCardKey, readingSkill, retrievability, sameQuestion, shownBy, type LearnerState } from "./state.ts";
 import { gateCards, gateNeeds } from "./gate.ts";
 import { GATE } from "./gate-settings.ts";
 import { PACE, type PaceBand } from "./pacing.ts";
@@ -337,7 +337,11 @@ const PRONOUNCE: ReadonlySet<TemplateId> = new Set<TemplateId>(["vocalize", "voc
 const RECOGNITION: ReadonlySet<TemplateId> = new Set((Object.keys(TEMPLATES) as TemplateId[]).filter((t) => TEMPLATES[t].presents === true));
 
 /** What an answer to a card is credited to, each part with the skill the card exercises it by. */
-const creditedRefs = (ex: Exercise): readonly SkillRef[] => creditedParts(ex).map((part) => ({ part, skill: skillOf(ex.template, part) }));
+const creditedRefs = (ex: Exercise): readonly SkillRef[] => {
+  const credited = creditedParts(ex).map((part): SkillRef => ({ part, skill: skillOf(ex.template, part) }));
+  // A card credited to none of its parts (a word told apart) is predicted by those it shows, as the fold learns from it.
+  return credited.length > 0 ? credited : shownBy(ex.template, ex.parts);
+};
 
 /** p̂ for an exercise in this state, in the course's orthography, at `now`. */
 export const predictExercise = (state: LearnerState, ex: Exercise, orthography: string, now: string): number => {
@@ -365,14 +369,21 @@ const mistakeExercises = (ctx: MakeContext, state: LearnerState, exclude: Readon
   const byId = new Map(allSentences(ctx.course).map((s) => [s.id, s]));
   const lexemes = lexemesById(ctx.course);
   const builds = new Map((ctx.course.builds === true ? ctx.course.units : []).flatMap((u) => u.builds ?? []).map((b) => [b.id, b]));
+  const contrasts = new Map((ctx.course.builds === true ? ctx.course.units : []).flatMap((u) => u.contrasts ?? []).map((c) => [c.id, c]));
+  const make = (m: LearnerState["mistakes"][number], at: MakeContext): Exercise | undefined => {
+    const build = m.template === "word-build" ? builds.get(m.item) : undefined;
+    if (build !== undefined) return makeWordBuild(ctx.course, build);
+    const contrast = m.template === "tell-apart" ? contrasts.get(m.item) : undefined;
+    if (contrast !== undefined) return makeTellApart(ctx.course, contrast, ctx.rng);
+    const s = byId.get(m.item);
+    if (s !== undefined) return SENTENCE_TEMPLATES[m.template]?.(at, s);
+    const lexeme = lexemes.get(m.item);
+    return lexeme === undefined ? undefined : LEXEME_TEMPLATES[m.template]?.(at, lexeme);
+  };
   const out: Exercise[] = [];
   for (const m of [...state.mistakes].reverse()) {
     if (exclude.has(m.template)) continue;
-    const s = byId.get(m.item);
-    const lexeme = lexemes.get(m.item);
-    const build = m.template === "word-build" ? builds.get(m.item) : undefined;
-    const at = { ...ctx, ask: m.ask, asks: m.asks };
-    const ex = build !== undefined ? makeWordBuild(ctx.course, build) : s !== undefined ? SENTENCE_TEMPLATES[m.template]?.(at, s) : lexeme !== undefined ? LEXEME_TEMPLATES[m.template]?.(at, lexeme) : undefined;
+    const ex = make(m, { ...ctx, ask: m.ask, asks: m.asks });
     if (ex === undefined || (m.ask !== undefined && !sameQuestion(m, askedWord(ex), questionOf(ex)))) continue;
     if (allSeen(ex.parts, seen) && !out.some((e) => e.id === ex.id)) out.push(ex);
   }
@@ -541,9 +552,12 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     size = Math.min(options.size ?? 10, pool.length);
   }
 
-  // Words the course never writes, for the rules the learner has yet to show (ADR 0172 §4).
-  if (script === undefined && options.atoms !== undefined && (request.mode === "lesson" || request.mode === "review") && !exclude.has("word-build"))
-    pool = [...pool, ...wordsToBuild(course, state, options.atoms, options.today ?? now.slice(0, 10))];
+  // Words the course never writes, for the rules the learner has yet to show, and words to tell apart for those not met
+  // so either (ADR 0172 §4).
+  if (script === undefined && options.atoms !== undefined && (request.mode === "lesson" || request.mode === "review")) {
+    if (!exclude.has("word-build")) pool = [...pool, ...wordsToBuild(course, state, options.atoms, options.today ?? now.slice(0, 10))];
+    if (!exclude.has("tell-apart")) pool = [...pool, ...wordsToTell(course, state, options.atoms, rng)];
+  }
 
   // i+1 at runtime: every part that is not new in this lesson has been seen.
   const targets = new Set<string>(introduced);
@@ -621,8 +635,10 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   const pulls = (c: Candidate): boolean => !selfRated(c) && keysOf(c).some((k) => pull.has(k) && !covered.has(k));
   const pullSlots = pull.size > 0 ? GATE.pullSlots : 0;
   let pulled = 0;
-  // The built word's slot, and that of a word the course never writes (ADR 0172 §4): the one card that shows a rule.
-  const buildSlots = [builds, newWord].filter((wanted) => candidates.some(wanted)).map((wanted) => ({ wanted, built: false }));
+  // The built word's slot, that of a word the course never writes (ADR 0172 §4), the one card that shows a rule, and
+  // that of a word told apart, which credits no word and so gains nothing by the scores.
+  const toldApart = (c: Candidate): boolean => c.ex.template === "tell-apart";
+  const buildSlots = [builds, newWord, toldApart].filter((wanted) => candidates.some(wanted)).map((wanted) => ({ wanted, built: false }));
   const pullable = (c: Candidate): boolean => pulls(c) && sameOf(c.ex.template) < capOf(c.ex.template) && gated(c);
   const allowed = (c: Candidate): boolean => {
     const same = sameOf(c.ex.template);

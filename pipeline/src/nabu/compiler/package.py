@@ -36,7 +36,8 @@ from nabu.schema.models import (
     OrthographyProfile,
 )
 
-#: 25: 24 with the words a build card asks (a unit's `builds`, the manifest's; ADR 0172 §4).
+#: 25: 24 with the words a build card asks and those to tell apart (a unit's `builds` and
+#: `contrasts`, the manifest's `builds`; ADR 0172 §4).
 #: 24: 23 with the names of what lexemes have of their own (the lexicon's `ownLabels`, ADR 0177).
 #: 23: 22 with a composed sentence known to be absurd (its swap's `absurd`, ADR 0186).
 #: 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, ADR 0171: what a
@@ -108,6 +109,7 @@ def unit_license(unit: BundleUnit, default: str | None) -> str:
         *(unit.gates or []),
         *(unit.composed or []),
         *(unit.builds or []),
+        *(unit.contrasts or []),
         *(unit.stories or []),
     ]
     found = {item.license or first for item in [*items, *(unit.scenarios or [])]}

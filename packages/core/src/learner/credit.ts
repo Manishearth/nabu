@@ -63,6 +63,8 @@ export const askedParts = (ex: Exercise): readonly PartId[] | undefined => {
   // A word and its parts (ADR 0152), built or taken apart: the word's forms, which the card names.
   // Its other lexemes (its base, a clitic, an article) are given: the card shows each as the course
   // cites it, with what it means, so the answer says nothing of them.
+  // A word told apart (ADR 0172 §4, 2) shows its rule known by sight, which is no lexeme's: the atoms' memories take it.
+  if (ex.template === "tell-apart") return [];
   if (ex.template === "parts-whole" || ex.template === "word-build") return formsOf(ex.wordParts, new Set(ex.parts));
   // A transformation (ADR 0171) shows its sentence: it asks only the words the change makes, the lexeme put in and
   // its head made again (their lexemes, those merged into a base too, of what the sentence teaches).

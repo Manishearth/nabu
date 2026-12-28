@@ -1156,6 +1156,7 @@ export interface NabuSchemaIndex {
   readonly BundleGrapheme: BundleGrapheme;
   readonly BundleUnit: BundleUnit;
   readonly BundleBuild: BundleBuild;
+  readonly BundleContrast: BundleContrast;
   readonly BundleComposed: BundleComposed;
   readonly ScriptItem: ScriptItem;
   readonly BundleNode: BundleNode;
@@ -2161,7 +2162,7 @@ export interface BundleManifest {
    */
   readonly composed?: true;
   /**
-   * The course asks words it never writes, built from their parts (course source `builds`, ADR 0172 §4): the template `word-build` is planned over its units' `builds`. Absent: it is not.
+   * The course asks words it never writes, built from their parts (course source `builds`, ADR 0172 §4): the templates `word-build` and `tell-apart` are planned over its units' `builds` and `contrasts`. Absent: it is not.
    */
   readonly builds?: true;
   /**
@@ -2672,6 +2673,10 @@ export interface BundleUnit {
    */
   readonly builds?: readonly BundleBuild[];
   /**
+   * Words of the course's lessons, each to tell apart from what it would be with one of its rules' atoms come out otherwise (ADR 0172 §4, 2), where the course asks them (`builds`).
+   */
+  readonly contrasts?: readonly BundleContrast[];
+  /**
    * The unit's gate sentences (ADR 0173): the reserve pool a learner finishes learning by, never in `sentences` nor a node's: only a gate shows one.
    */
   readonly gates?: readonly BundleSentence[];
@@ -3059,6 +3064,55 @@ export interface BundleBuild {
  * A run of language data (gameplan §6.1). `tokens` concatenate, in logical order, to the NFC surface text. Language data is never a bare string and never addressed by character offsets.
  */
 export interface TaggedText2 {
+  readonly lang: ScriptedLangTag;
+  readonly orthography: OrthographyId;
+  /**
+   * @minItems 1
+   */
+  readonly tokens: readonly Token[];
+}
+/**
+ * A word its track's lessons write, told apart from what a learner who does not know one of its rules would write (ADR 0172 §4, 2): another ending of the same lexeme in the atom's place, or the word without the sound change (Katantra's `rivals`).
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "BundleContrast".
+ */
+export interface BundleContrast {
+  readonly id: string;
+  /**
+   * The first node by which it can be asked.
+   */
+  readonly node: string;
+  /**
+   * A lexeme of a language's lexicon (ADR 0145): a meaning, a part of speech, lexical features and a paradigm; also a feature value with a meaning (PAST) and a function head (AGENT). Unique in its language.
+   */
+  readonly host: string;
+  /**
+   * The atom it asks, as a gate test's `target` names it.
+   */
+  readonly atom: string;
+  /**
+   * By orthography: those that write one of the others otherwise.
+   */
+  readonly forms: {
+    readonly [k: string]: {
+      readonly text: TaggedText3;
+      /**
+       * What it is not: each one lexical token that names no lexeme.
+       *
+       * @minItems 1
+       */
+      readonly others: readonly TaggedText[];
+    };
+  };
+  readonly parts: readonly PartId[];
+  readonly provenance: Provenance;
+  readonly license: string;
+}
+/**
+ * A run of language data (gameplan §6.1). `tokens` concatenate, in logical order, to the NFC surface text. Language data is never a bare string and never addressed by character offsets.
+ */
+export interface TaggedText3 {
   readonly lang: ScriptedLangTag;
   readonly orthography: OrthographyId;
   /**
@@ -5795,6 +5849,7 @@ export interface ExerciseRef {
     | "word-write"
     | "parts-whole"
     | "word-build"
+    | "tell-apart"
     | "whole-parts"
     | "transform"
     | "compose-gloss"

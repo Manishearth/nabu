@@ -69,7 +69,7 @@ const feats = (given: unknown, what: string): UdFeatures => {
   return Object.fromEntries(Object.entries(given).map(([k, v]) => [k, String(v)]));
 };
 
-const options = (args: Args): { blocking?: boolean; spellings?: boolean; pinned?: boolean; word?: number; next?: string; nextText?: string; strict?: boolean; unsaid?: boolean; context?: readonly string[]; variant?: number } => {
+const options = (args: Args): { blocking?: boolean; spellings?: boolean; pinned?: boolean; word?: number; next?: string; nextText?: string; strict?: boolean; unsaid?: boolean; rivals?: boolean; context?: readonly string[]; variant?: number } => {
   const word = args["word"];
   const next = args["next"];
   const nextText = args["nextText"];
@@ -88,6 +88,7 @@ const options = (args: Args): { blocking?: boolean; spellings?: boolean; pinned?
     ...(args["pinned"] === false && { pinned: false }),
     ...(args["strict"] === true && { strict: true }),
     ...(args["unsaid"] === true && { unsaid: true }),
+    ...(args["rivals"] === true && { rivals: true }),
     ...(typeof word === "number" && { word }),
     ...(typeof next === "string" && { next }),
     ...(typeof nextText === "string" && { nextText }),

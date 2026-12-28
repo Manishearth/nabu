@@ -413,4 +413,16 @@ memories, which the learner state does not hold: the app reads them from the cou
 simulated month (gates open, main track) an able learner established 10 of uz's 31 atoms and 13 of chg's 58 where sessions
 without the card reached one, their success within three points; a weak learner shows hardly any. Tuning it is step 7.
 
+**Telling apart** (`tell-apart`, 2026-12-28): a word the lessons write, its parts as a sum, and two to four ways to write it
+that differ only where one atom comes out: *parkka*, *parkga*. What it is not is the engine's to say (`rivals`: the word made
+again with another form of the ending, or without the rule's branch), so a card is made only where a rule changed
+something: of an ending that stays as it is (*kitobga*) nothing is asked, and between two options the changed one is always
+right. Mixing words that change with words that do not would mend that, and is left open (REVIEW). It comes once the
+word and its endings are recognized, for an atom neither told apart nor shown yet, one a session. The right one chosen
+on a first try is kept as `told`: known by sight, it establishes and maintains nothing, and puts the rule's words to build
+first. It credits no lexeme, for every option has the same ones. A simulated month (four learners each, gates open) keeps
+its success within two points. The able learner established 9 of uz's 31 atoms with the card and 9 without, but 13 of chg's
+58 with it and 17.5 without: a simulated learner gains nothing from telling words apart, so there the card only takes places
+from others. When it should give way is step 7's.
+
 What is left of §8 is [#600](https://github.com/iwsfutcmd/nabu/issues/600).

@@ -36,7 +36,7 @@ const indexOf = (course: CourseView): Index => {
   if (known !== undefined) return known;
   const items = new Map<string, ReadonlySet<string>>();
   for (const unit of course.allUnits ?? course.units) {
-    for (const s of [...unit.sentences, ...(unit.gates ?? []), ...(unit.composed ?? []), ...(unit.builds ?? [])]) items.set(s.id, new Set(s.parts));
+    for (const s of [...unit.sentences, ...(unit.gates ?? []), ...(unit.composed ?? []), ...(unit.builds ?? []), ...(unit.contrasts ?? [])]) items.set(s.id, new Set(s.parts));
     for (const story of unit.stories ?? [])
       story.steps.forEach((step, i) => {
         if (step.line !== undefined) items.set(`${story.id}#${String(i)}`, new Set(step.line.parts));

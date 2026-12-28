@@ -16,6 +16,10 @@ A word is offered only where
 - an orthography shows the rule: another ending or no change in its place would be written
   otherwise (§4, "A rule is asked only where an orthography … shows it"). A form lists only the
   atoms its orthography shows, and there is none in an orthography that shows none.
+
+And the words a card has told apart (§4, 2; a unit's `contrasts`): for each of the same rules, a few
+words the track's lessons do write, each beside what it would be with the rule come out otherwise.
+Core makes those (`realise-token`'s `rivals`): *eshikga* beside *eshikka*.
 """
 
 from __future__ import annotations
@@ -35,7 +39,7 @@ from nabu.compose import lexeme_key, plain_line
 from nabu.gate_builder import Course, Token, Word, Words
 from nabu.lexicon import LEXEME, Language
 from nabu.paradigms import is_zero
-from nabu.schema.models import BundleBuild, BundleUnit, SentenceForm, SourceToken
+from nabu.schema.models import BundleBuild, BundleContrast, BundleUnit, SentenceForm, SourceToken
 
 if TYPE_CHECKING:
     from nabu.compiler.build import Compiled, Ctx, Taught, Unit
@@ -52,6 +56,8 @@ Endings = tuple[tuple[str, ...], tuple[str, ...]]
 
 @dataclass
 class _Build:
+    """A word with its endings: one to build, or one to tell apart."""
+
     host: str
     cell: Cell
     endings: Endings
@@ -144,6 +150,60 @@ def candidates(ctx: Ctx, compiled: Compiled, taught: Taught) -> dict[str, list[_
     return out
 
 
+def _written(ctx: Ctx, compiled: Compiled, taught: Taught) -> dict[str, list[_Build]]:
+    """Each track's words to tell apart, in the path's order, each for one atom: words its lessons
+    write, those of the fewest endings first and then the earliest."""
+    r, needs = compiled.atoms, compiled.gate_needs
+    if r is None or needs is None or compiled.tokens is None:
+        return {}
+    lang = ctx.lang
+    zero = {str(e.id) for e in lang.lexicon.lexemes if is_zero(e)}
+    met = _met(ctx, compiled, taught, zero)
+    out: dict[str, list[_Build]] = {}
+    for t in needs.tracks:
+        on = taught.on.get(t.track, {})
+        asked = {x.atom for x in t.rules}
+        best: dict[str, dict[str, _Build]] = defaultdict(dict)
+        for host, cells in r.paradigm.items():
+            seen = r.seen_forms.get((t.track, host), ())
+            for cell in cells:
+                atoms = asked & {*cell.atoms}
+                if not atoms or not cell.given or " " in cell.form or cell.form not in seen:
+                    continue
+                endings = _endings(cell, zero)
+                needed = [host, *endings[0], *endings[1]]
+                at = met.get((t.track, endings, _kind(lang, host)), {}).get(host)
+                if at is None or len(needed) == 1 or any(m not in on for m in needed):
+                    continue
+                for atom in atoms:
+                    b = _Build(host, cell, endings, max(at, *(on[m] for m in needed)), [atom])
+                    if host not in best[atom] or _rank(b) < _rank(best[atom][host]):
+                        best[atom][host] = b
+        chosen = [
+            b
+            for _, hosts in sorted(best.items())
+            for b in sorted(hosts.values(), key=lambda b: (*_rank(b), b.host))[:WORDS]
+        ]
+        out[t.track] = sorted(chosen, key=lambda b: (b.at, b.host, b.endings, b.atoms))
+    return out
+
+
+def _endings(cell: Cell, zero: set[str]) -> Endings:
+    return (
+        tuple(m for m in cell.before if m not in zero),
+        tuple(m for m in cell.after if m not in zero),
+    )
+
+
+def _lexemes(b: _Build) -> list[dict[str, Any]]:
+    """Every lexeme of the word, zeros too, as core takes them."""
+    return [
+        *({"lexeme": m} for m in b.cell.before),
+        {"lexeme": b.host, "base": True},
+        *({"lexeme": m} for m in b.cell.after),
+    ]
+
+
 def _rank(b: _Build) -> tuple[int, int]:
     return (len(b.endings[0]) + len(b.endings[1]), b.at)
 
@@ -174,10 +234,7 @@ def _build(
     """A form of a word as one to build on a track, or None where it may not be asked there."""
     if not cell.given or " " in cell.form or cell.form in r.seen_forms.get((track, host), ()):
         return None
-    endings = (
-        tuple(m for m in cell.before if m not in zero),
-        tuple(m for m in cell.after if m not in zero),
-    )
+    endings = _endings(cell, zero)
     needed = [host, *endings[0], *endings[1]]
     if len(needed) == 1 or any(m not in on for m in needed):
         return None
@@ -231,88 +288,63 @@ def _pieces(token: Mapping[str, Any]) -> dict[str, str]:
     }
 
 
-def _without(ctx: Ctx, atom: str) -> dict[str, Any] | None:
-    """The language without one branch of a rule (`rule:…|branch`), as core-cli takes it: what a
-    learner who does not know the branch says. None where no rule states it so."""
-    rule, _, branch = atom.partition("|")
-    declared = ctx.lang.declared.model_dump(mode="json", by_alias=True, exclude_none=True)
-
-    def names(p: Mapping[str, Any]) -> bool:
-        body = cast(dict[str, Any], p.get("rewrite") or p.get("accent") or p)
-        return str(body.get("id")) == rule and str(body.get("branch") or "") == branch
-
-    phonology = cast(list[dict[str, Any]], declared.get("phonology") or [])
-    kept = [p for p in phonology if not names(p)]
-    if len(kept) == len(phonology):
-        return None
-    declared["phonology"] = kept
-    lexicon = ctx.lang.lexicon.model_dump(mode="json", by_alias=True, exclude_none=True)
-    return {"language": declared, "lexicon": lexicon}
+#: Orthography → atom → what the orthography writes with the atom come out otherwise.
+Rivals = dict[str, dict[str, list[str]]]
+_Made = tuple[_Build, Token, Rivals]
 
 
-def _shown(
+def _rivals(
     ctx: Ctx, words: Words, built: Sequence[tuple[_Build, Token]], orthographies: Sequence[str]
-) -> dict[tuple[int, str], list[str]]:
-    """(build, orthography) → its atoms that orthography shows. An ending of one form: where it
-    writes letters. One ending among several by its sound: where another of them is written
-    otherwise. A rule's branch: where the word without it would be."""
-    pieces: dict[tuple[str, str], dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
-    for b, token in built:
-        for orth in orthographies:
-            said = _pieces(token.by_orth[orth])
-            for atom in b.cell.atoms:
-                lexeme = atom.split("|", 1)[0]
-                if lexeme in said:
-                    pieces[(orth, lexeme)][atom].add(said[lexeme])
-    out: dict[tuple[int, str], list[str]] = defaultdict(list)
-    changed: dict[str, dict[int, str | None]] = {}
-    for atom in sorted({a for b, _ in built for a in b.atoms if a.startswith("rule:")}):
-        without = _without(ctx, atom)
-        of = [i for i, (b, _) in enumerate(built) if atom in b.atoms]
-        if without is None:
-            continue
-        got = ctx.cli.batch(
-            [
-                {
-                    "op": "realise-token",
-                    **without,
-                    "lexemes": cast(Any, built[i][1].made)[0],
-                    "spellings": False,
-                }
-                for i in of
-            ]
-        )
-        changed[atom] = {
-            i: str(cast(dict[str, Any], g["value"])["form"]) if g and g.get("ok") else None
-            for i, g in zip(of, cast(list[dict[str, Any]], got), strict=True)
-        }
-    for i, (b, token) in enumerate(built):
-        for orth in orthographies:
-            said = _pieces(token.by_orth[orth])
-            layer = words.marks_written(orth)
-            for atom in b.atoms:
-                lexeme = atom.split("|", 1)[0]
-                if atom.startswith("rule:"):
-                    other = changed.get(atom, {}).get(i)
-                    if other is None or orth not in token.spelled:
-                        continue
-                    if words.spell(orth, other, layer) != token.spelled[orth]:
-                        out[(i, orth)].append(atom)
-                elif "|" not in atom:
-                    if said.get(lexeme):
-                        out[(i, orth)].append(atom)
-                elif lexeme in said and any(
-                    said[lexeme] not in theirs
-                    for a, theirs in pieces[(orth, lexeme)].items()
-                    if a != atom
-                ):
-                    out[(i, orth)].append(atom)
+) -> list[Rivals]:
+    """Each word's rivals (core's `rivals`), spelled, but for the word's own spellings."""
+    got = ctx.cli.batch(
+        [
+            {
+                "op": "realise-token",
+                **words.args,
+                "lexemes": cast(Any, token.made)[0],
+                "spellings": False,
+                "rivals": True,
+            }
+            for _, token in built
+        ]
+    )
+    out: list[Rivals] = []
+    for (_, token), g in zip(built, cast(list[dict[str, Any]], got), strict=True):
+        value = cast(dict[str, Any], g.get("value") or {})
+        found: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+        for rival in cast(list[dict[str, str]], value.get("rivals") or []):
+            for orth in orthographies:
+                if orth not in token.spelled:
+                    continue
+                spelled = words.spell(orth, rival["form"], words.marks_written(orth))
+                theirs = found[orth][rival["atom"]]
+                own = {token.spelled[orth], *_free(token, orth)}
+                if spelled and spelled not in {*own, *theirs}:
+                    theirs.append(spelled)
+        out.append(found)
     return out
+
+
+def _free(token: Token, orth: str) -> list[str]:
+    """The word's other spellings an orthography takes whatever stands beside it."""
+    others = cast(list[dict[str, Any]], token.spellings.get(orth, {}).get("alternatives") or [])
+    return [str(a["spelling"]) for a in others if not a.get("beside")]
+
+
+def _shown(b: _Build, token: Token, orth: str, rivals: Rivals) -> list[str]:
+    """A word's atoms that an orthography shows: an ending of one form, where it writes letters;
+    any other, where it would be written otherwise come out otherwise."""
+    said = _pieces(token.by_orth[orth])
+    theirs = rivals.get(orth, {})
+    return [
+        a for a in b.atoms if (theirs.get(a) if a.startswith("rule:") or "|" in a else said.get(a))
+    ]
 
 
 def build_into(ctx: Ctx, units: list[Unit], compiled: Compiled, taught: Taught) -> list[BundleUnit]:
     """The bundle's units, each with the words its nodes let a card ask to be built."""
-    from nabu.compiler.build import compile_form, parts_of
+    from nabu.compiler.build import compile_form, fold_token, parts_of
 
     course = compiled.course
     if not course.builds:
@@ -332,81 +364,104 @@ def build_into(ctx: Ctx, units: list[Unit], compiled: Compiled, taught: Taught) 
     unit_of = {str(n.id): i for i, u in enumerate(compiled.units) for n in u.nodes}
     node_at = {at: node for node, at in taught.node_pos.items()}
     doc_of = {str(u.source.id): u for u in units}
-    out: dict[int, list[BundleBuild]] = defaultdict(list)
     scratch = dataclasses.replace(
         ctx, diags=Diagnostics(), observed=copy.deepcopy(ctx.observed), merged=dict(ctx.merged)
     )
     kept: list[SourceToken] = []  # Folded tokens are known by id(): none may be freed meanwhile.
-    for builds in candidates(ctx, compiled, taught).values():
+
+    def made(of: Sequence[_Build]) -> list[_Made]:
+        """The words core makes of these, each with its rivals."""
         built: list[tuple[_Build, Token]] = []
-        for b in builds:
-            lexemes: list[dict[str, Any]] = [
-                *({"lexeme": m} for m in b.cell.before),
-                {"lexeme": b.host, "base": True},
-                *({"lexeme": m} for m in b.cell.after),
-            ]
-            token, problems = words.word(Word(lexemes))
+        for b in of:
+            token, problems = words.word(Word(_lexemes(b)))
             if token is not None and not problems:
                 built.append((b, token))
-        shown = _shown(ctx, words, built, orthographies)
-        for i, (b, token) in enumerate(built):
-            node = node_at[b.at]
-            ui = unit_of[node]
-            unit = doc_of[str(compiled.units[ui].id)]
+        rivals = _rivals(ctx, words, built, orthographies)
+        return [(b, token, r) for (b, token), r in zip(built, rivals, strict=True)]
+
+    def text_of(b: _Build, token: Token, orth: str, parts: list[str]) -> dict[str, Any] | None:
+        """The word as the bundle writes it, its parts added to `parts`."""
+        unit = doc_of[str(compiled.units[unit_of[node_at[b.at]]].id)]
+        data = token.by_orth[orth]
+        one = SourceToken.model_validate(data)
+        kept.append(one)
+        folded = fold_token(scratch, one)
+        if folded is not None:
+            kept.append(folded)
+            one = folded
+        else:
+            # A word the course writes comes folded, as its token is: what it merges is the cell's.
+            scratch.merged[id(one)] = _lexemes(b)
+        form = SentenceForm.model_construct(text=str(data["surface"]), tokens=[one], reverse=None)
+        errors = len(scratch.diags.errors)
+        tagged = compile_form(scratch, course, unit.doc, ("id",), form, orth, warn=False)
+        if tagged is None or len(scratch.diags.errors) != errors:
+            return None
+        public = [{k: v for k, v in t.items() if not k.startswith("_")} for t in tagged["tokens"]]
+        parts_of(ctx, taught, b.at, public, parts)
+        return {**tagged, "tokens": public}
+
+    def entry(b: _Build, kind: str, forms: Mapping[str, Any], parts: list[str]) -> dict[str, Any]:
+        """What a word to build and one to tell apart have in common."""
+        unit = compiled.units[unit_of[node_at[b.at]]]
+        short = "-".join(x.removeprefix(LEXEME) for x in (*b.endings[0], b.host, *b.endings[1]))
+        return {
+            "id": f"{unit.id}.{kind}.{short}",
+            "node": node_at[b.at],
+            "host": b.host,
+            "forms": forms,
+            "parts": parts,
+            "provenance": {"author": AUTHOR, "status": "draft"},
+            "license": course.license,
+        }
+
+    builds: dict[int, list[BundleBuild]] = defaultdict(list)
+    for of in candidates(ctx, compiled, taught).values():
+        for b, token, rivals in made(of):
             parts: list[str] = []
             forms: dict[str, dict[str, Any]] = {}
             for orth in orthographies:
-                if not shown.get((i, orth)):
+                shown = _shown(b, token, orth, rivals)
+                text = text_of(b, token, orth, parts) if shown else None
+                if text is None:
                     continue
-                data = token.by_orth[orth]
-                one = SourceToken.model_validate(data)
-                kept.append(one)
-                form = SentenceForm.model_construct(
-                    text=str(data["surface"]), tokens=[one], reverse=None
-                )
-                errors = len(scratch.diags.errors)
-                tagged = compile_form(scratch, course, unit.doc, ("id",), form, orth, warn=False)
-                if tagged is None or len(scratch.diags.errors) != errors:
-                    continue
-                public = [
-                    {k: v for k, v in t.items() if not k.startswith("_")} for t in tagged["tokens"]
-                ]
-                parts_of(ctx, taught, b.at, public, parts)
-                lines = [
-                    str(data["surface"]),
-                    *(
-                        str(a["spelling"])
-                        for a in cast(
-                            list[dict[str, Any]],
-                            token.spellings.get(orth, {}).get("alternatives") or [],
-                        )
-                        if not a.get("beside")
-                    ),
-                ]
+                lines = [str(token.by_orth[orth]["surface"]), *_free(token, orth)]
                 if orth in compiled.pointed:
                     lines = [plain_line(ctx.cli, orth, x) for x in lines]
+                forms[orth] = {"text": text, "accept": _accept(lines), "atoms": sorted(shown)}
+            if forms:
+                one = BundleBuild.model_validate(entry(b, "b", forms, parts))
+                builds[unit_of[node_at[b.at]]].append(one)
+    contrasts: dict[int, list[BundleContrast]] = defaultdict(list)
+    for of in _written(ctx, compiled, taught).values():
+        for b, token, rivals in made(of):
+            (atom,) = b.atoms
+            parts = []
+            forms = {}
+            for orth in orthographies:
+                # Never one the orthography cannot write: a rule's vowel no rule settled.
+                others = [
+                    x for x in rivals.get(orth, {}).get(atom, []) if not words.outside(orth, x)
+                ]
+                # Where the course writes the word otherwise than the rules do, more would differ.
+                if not others or token.by_orth[orth]["surface"] != token.spelled[orth]:
+                    continue
+                text = text_of(b, token, orth, parts)
+                if text is None:
+                    continue
                 forms[orth] = {
-                    "text": {**tagged, "tokens": public},
-                    "accept": _accept(lines),
-                    "atoms": sorted(shown[(i, orth)]),
+                    "text": text,
+                    "others": [
+                        {**text, "tokens": [{"surface": x, "kind": "lexical"}]} for x in others
+                    ],
                 }
-            if not forms:
-                continue
-            short = "-".join(x.removeprefix(LEXEME) for x in (*b.endings[0], b.host, *b.endings[1]))
-            out[ui].append(
-                BundleBuild.model_validate(
-                    {
-                        "id": f"{unit.source.id}.b.{short}",
-                        "node": node,
-                        "host": b.host,
-                        "forms": forms,
-                        "parts": parts,
-                        "provenance": {"author": AUTHOR, "status": "draft"},
-                        "license": course.license,
-                    }
-                )
-            )
+            if forms:
+                data = entry(b, "c", forms, parts) | {"atom": atom}
+                data["id"] += f".{atom.split(':', 1)[-1]}"
+                contrasts[unit_of[node_at[b.at]]].append(BundleContrast.model_validate(data))
     return [
-        u.model_copy(update={"builds": out[i]}) if i in out else u
+        u.model_copy(update={"builds": builds.get(i), "contrasts": contrasts.get(i)})
+        if i in builds or i in contrasts
+        else u
         for i, u in enumerate(compiled.units)
     ]

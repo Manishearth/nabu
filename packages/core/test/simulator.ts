@@ -73,6 +73,7 @@ const TRUE_TEMPLATE: Readonly<Record<TemplateId, number>> = {
   "word-write": 0.2,
   "parts-whole": 0.6,
   "word-build": 0.8,
+  "tell-apart": 0.3,
   "whole-parts": 0.4,
   transform: 1.0,
   "compose-gloss": 1.4,
@@ -90,7 +91,9 @@ const recall = (truth: Truth, key: string, now: number): number => {
 
 /** Recall of what the card asks (a blank's word, a pronunciation card's word); the rest is shown. */
 const trueP = (truth: Truth, ex: Exercise, now: number, rng: Rng): number => {
-  const asked = creditedParts(ex);
+  // A card that credits no word (one told apart) is answered by how well those it shows are known.
+  const credited = creditedParts(ex);
+  const asked = credited.length > 0 ? credited : ex.parts;
   const r = asked.length === 0 ? 0 : asked.reduce((s, part) => s + recall(truth, `${part}|${skillOf(ex.template, part)}`, now), 0) / asked.length;
   const parts = ex.parts.map((part) => {
     if (!truth.part.has(part)) truth.part.set(part, 0.4 * gauss(rng));

@@ -43,6 +43,7 @@ export type TemplateId =
   // A word and its parts (ADR 0152): built from them, and taken apart.
   | "parts-whole"
   | "word-build"
+  | "tell-apart"
   | "whole-parts"
   // Sentences composed by the rules (ADR 0171): one changed, and one asked by its words' glosses.
   | "transform"
@@ -410,6 +411,20 @@ export interface WordBuild extends Common {
 }
 
 /**
+ * A word told apart from what it would be with one of its rules come out otherwise (ADR 0172 §4, 2): its parts, and
+ * options that differ only there (*parkka*, *parkga*). It stands alone, as a word to build does (`item`: its id in its
+ * unit's `contrasts`).
+ */
+export interface TellApart extends Common {
+  readonly template: "tell-apart";
+  /** The word's parts, in the word's order. */
+  readonly wordParts: readonly WordPart[];
+  /** The word, and spellings that are none of it: no reading shown on any, which only the word would have. */
+  readonly options: readonly TaggedText[];
+  readonly answer: number;
+}
+
+/**
  * Whole to parts (ADR 0152): a sentence with one word marked. The learner picks that word's parts
  * (its base lexeme, and the form and other lexemes it carries here) among others; every part, and no other.
  * What the sentence means is shown once the card is answered: before, it would name the parts.
@@ -702,6 +717,7 @@ export type Exercise =
   | Transcribe
   | PartsWhole
   | WordBuild
+  | TellApart
   | WholeParts
   | Transform
   | ComposeGloss
