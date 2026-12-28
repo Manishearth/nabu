@@ -9,8 +9,8 @@
   beside an audible competitor). Amends, once accepted: packages/katantra/languages/{es,arb,hbo}/notes/rules.md (what each language's
   affixes are), and the lexicons they describe. Built: apc (2026-12-02, 271faa99, with the engine's `vowelDefaults`)
   and chg (2026-12-03: its fleeting vowel, n and y, no dative or genitive chosen by the word before, its plural
-  person endings split; §8, "chg built"), es and uz (2026-12-28; §8, "es built", "uz built"); the
-  decisions for arb and hbo are recorded in §8 and not built.
+  person endings split; §8, "chg built"), es, uz and arb (2026-12-28; §8, "es built", "uz built",
+  "arb built"); the decisions for hbo are recorded in §8 and not built.
 - The owner, 2026-12-01, on es *tengo*: "why is tengo tener + PRES + 1sg? seems like it could easily also be
   tener + PRES.1sg … wouldn't a learner effectively have to learn PRES.1sg, IMPF.1sg, etc. individually anyway?"
   Then: "1sg and 3sg should stay as always-0. we don't want to override person/number, we want to underspecify
@@ -171,6 +171,12 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   where it isn't the default. Nouns: the dual and the sound masculine plural fuse with case and state (four lexemes
   each). The sound feminine plural is -āt plus its case, nom or `obl`. No "not construct" lexeme. The broken plural
   is a principal part.
+- **arb built** (2026-12-28, [katantra#9](https://github.com/iwsfutcmd/katantra/issues/9)), as decided above. Mood, where a
+  number ending says it, is in that ending (`mpl.ind` -ūna, `mpl.sub` -ū for the subjunctive and the jussive,
+  `fpl.impf` -na for all three). A diptote has one ending for its case and its indefinite state (`dip.nom` -u, `dip.obl`
+  -a). A pronoun suffix goes onto the construct state, as an owner does, and no longer brings it. Tanwīn is one -n and
+  -hu, -hi one lexeme, by sound rules. The dual and the sound masculine plural, whose n is no tanwīn, take a zero for the
+  indefinite (`indef.0`). Every cell of every verb, noun and phrase comes out as it did.
 - **hbo** (2026-12-02): verbs as built, with `impf-3fp` t- of its own; the wayyiqtol short stem is a principal part.
   Nouns: vowel changes are phonology (one base and a class per noun); number and state fuse (`pl.abs` -îm,
   `pl.cons` -ê, `du.abs` -ayim, `du.cons` -ê, `sg.cons` ∅ or -aṯ); the pronoun is its own lexeme after the
