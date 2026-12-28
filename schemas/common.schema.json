@@ -313,7 +313,8 @@
               "marksOnly": { "$ref": "#/$defs/MarksOnly" },
               "drop": { "$ref": "#/$defs/Drop" },
               "unmarked": { "$ref": "#/$defs/Unmarked" },
-              "stored": { "type": "boolean" }
+              "stored": { "type": "boolean" },
+              "at": { "description": "Of a word in a phrase: the side it stands on, where that is not `on`'s (hbo an owner after a noun in the construct, a subject on either side).", "enum": ["before", "after"] }
             }
           }
         },

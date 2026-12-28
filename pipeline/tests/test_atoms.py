@@ -287,7 +287,6 @@ def test_hbo_final_letters_are_their_ordinary_ones_and_the_name_reads_by_itself(
         ("lexeme:du|else", MAIN),
         ("lexeme:du|else", "closed-first"),
         ("rule:hbo-short-tsere|closed", MAIN),
-        ("rule:hbo-article|stressed", MAIN),
         ("rule:hbo-quiescent-alef|prefix", "closed-first"),
         ("rule:hbo-iii-he-noun|apparent-plural", MAIN),
         ("rule:hbo-iii-he-noun|apparent-plural", "closed-first"),

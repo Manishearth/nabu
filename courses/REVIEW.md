@@ -189,6 +189,9 @@ With an account on a server, corrections also reach the review queue at `/admin/
     زندگی, صبحانه with -āne, the ordinals with -om and -in, دیروز دیشب with di-, امروز with em-). Check each split
     and each new gloss (the bases دانش, جستن, آش, پختن, دارو, دست, شستن, ایستادن, مزه, یخ, چال, ابر, آفتاب, ایران,
     فارس, قدیم, زنده); left out as no longer heard as parts: تابستان, زمستان, خانواده, مهربان, پیاده.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
+  is of no class its verb expects ships with a note that it is silly. Check that none so marked is ordinary
+  (`"absurd": true` in the bundle), and that no class is missing from a slot. An adjective has no frame here.
 
 ## yue (Cantonese)
 
@@ -484,6 +487,10 @@ points below land, and its chapter is cited where it does.
     - **Rules:** three new branches (REVIEW): ة as t after a doubled letter, a doubled verb's present in a, and the
       passive participle. `cd pipeline && uv run nabu forms ../courses/apc` lists what the rules do not yet give.
     - **Persons:** 36 to a man, 20 to a woman, 15 to several people; a man speaking 29, a woman 28.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs and adjectives; ADR 0186): a composed
+  line whose noun is of no class its verb expects ships with a note that it is silly (*شي مَرَّة طْلِعْتوا عَالجَبَل
+  بِالعَسّول؟*, *باكُل إِبِن.*). Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no
+  class is missing from a slot.
 
 ## lzh (Classical Chinese)
 
@@ -539,6 +546,9 @@ the reference library (`nabu/notes/lzh/`). A reviewer of Classical Chinese shoul
    Analects' 于. Older and regional forms (爲, 説) are accepted with a note.
 8. **Characters outside CLDR zh_Hant** are in the orthography's `exemplarsExtra` (packages/katantra), marked REVIEW:
    焉 歟 孰 奚 罔 慍 誨 殆 踰 矩 濠 鯈 遽 墜 耕 株 冀 耒 鬻 叟 啼.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs and adjectives; ADR 0186): a composed
+  line whose noun is of no class its verb expects ships with a note that it is silly (*君子學鳥。*, *莊周學刃。*). Check that
+  none so marked is ordinary (`"absurd": true` in the bundle), and that no class is missing from a slot.
 
 ## hbo (Biblical Hebrew)
 
@@ -610,6 +620,10 @@ reference library, nabu/notes/hbo): what they showed wrong is fixed, and what th
 10. **Glosses** agree with Holladay (305 of 312; the others fixed, ADR 0084), but his are narrower for נְאוֹת
    (under נָוָה) and צַלְמָוֶת (he reads צַלְמוּת, "darkness"; the course keeps "the shadow of death" as the
    traditional rendering).
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs and adjectives; ADR 0186): a composed
+  line whose noun is of no class its verb expects ships with a note that it is silly (*הַחֹשֶׁךְ רֹעֶה אֶת־הַצֹּאן׃*,
+  *וַיְדַבֵּר אֶל־הָעָב׃*). Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no class
+  is missing from a slot.
 
 ## es (Cuban Spanish)
 
@@ -786,6 +800,10 @@ By unit, what the drafts were least sure of:
 - Spelling: *espanglish* (RAE) canonical, *spanglish* accepted; *cubanoamericano* as one word.
 - Accept sets: reported-speech tenses (*me preguntó de dónde era/soy*, *le dije que era/soy cubano*); *Cuando era niña / De niña*; the English of the toasts (*Many happy returns*, *Here's to many more*).
 - The u30 scenario: Abuelo Pepe as master of ceremonies, teasing Daniel when he slips into Spanglish.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
+  is of no class its verb expects ships with a note that it is silly (*Ella deshizo la tienda.*, *El tostón ya
+  llegó.*). Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no class is missing from
+  a slot. An adjective has no frame here, since the copula and not the adjective is its clause's head.
 
 ## tok (Toki Pona)
 
@@ -839,6 +857,10 @@ references in the reference library (find them with `nabu refs find`; notes in n
    the listen facet until human recordings exist? Linku has recordings of every word, licence unknown.
 7. **Content about a real person.** u10 says that jan Sonja made Toki Pona and wrote pu (facts), and quotes her
    nowhere. Its sentences about what Toki Pona can do are said by the course's characters.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
+  is of no class its verb expects ships with a note that it is silly (*mi moku e tomo.*, *kili li moku e pipi.*).
+  Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no class is missing from a slot. An
+  adjective has no frame here.
 
 ## grc (Attic Greek)
 
@@ -852,6 +874,11 @@ references in the reference library (find them with `nabu refs find`; notes in n
 - The alphabet track (units/abc.yaml): the letter order, the notes on each letter's sound, the Latin spellings
   (packages/katantra/schemes/attic.yaml, `rewrites.latin`), and which words each node drills.
 - The voice: Piper's Modern Greek voice saying IPA (a stopgap); aspiration said as a following h.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
+  is of no class its verb expects ships with a note that it is silly (*ἡ γλῶττα τὸ παιδίον ἐθήλασεν.*, *ἡ ἀνδρωνῖτις
+  κελεύει τὸν παῖδα μαθεῖν.*). Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no
+  class is missing from a slot. An adjective has no frame here, since the copula and not the adjective is its clause's
+  head.
 
 
 ## chg (Chaghatay)
@@ -897,6 +924,9 @@ references in the reference library (find them with `nabu refs find`; notes in n
   transliteration of the passage has rawī ʿālam) and leaves out the passage's closing threat of a curse. Unit 18's passage is the blacksmiths'
   manual as Schluessel altered it for clarity; it reads ahangirlik as he does (ahangarlik elsewhere in his book). Unit 19's story leaves out one coarse word (qoŋ) of
   its passage.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs and adjectives; ADR 0186): a composed
+  line whose noun is of no class its verb expects ships with a note that it is silly. Check that none so marked is
+  ordinary (`"absurd": true` in the bundle), and that no class is missing from a slot.
 
 ## mnc (Manchu)
 
@@ -924,6 +954,10 @@ references in the reference library (find them with `nabu refs find`; notes in n
 - The grading policies marked REVIEW in profiles/mnc-Mong.standard.yaml and mnc-Latn.mollendorff.yaml: Latin typed
   for the script, v and x for ū and š, the variation selectors removed, the marks of ū and š required; and the
   contrast set of verb endings, in packages/katantra/languages/mnc/orthographies/.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs and adjectives; ADR 0186): a composed
+  line whose noun is of no class its verb expects ships with a note that it is silly (*jui jugūn omimbi.*, *bithe
+  indahūn de gelembi.*). Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no class is
+  missing from a slot.
 
 ## sk (Slovak)
 
@@ -966,6 +1000,10 @@ Slovak* (2012). No one who speaks Slovak has read it yet. Check first:
     listener passes them: start at the audio check (`#/sk/sk-Latn.standard/audio`), the failed clips first.
 12. **Left out** for a later pass: possessive adjectives (*otcov*, *mamin*), *všetci*, the reflexive passive
     (*predáva sa*), years read in full, vocatives (*Mami!*: the course writes *Mama*).
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
+  is of no class its verb expects ships with a note that it is silly (*Na Štedrý večer jeme brata.*, *Paradajka
+  pristala.*). Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no class is missing
+  from a slot. An adjective has no frame here, since the copula and not the adjective is its clause's head.
 
 ## bar (South Tyrolean)
 
@@ -1001,6 +1039,11 @@ from and no norm. No one who speaks the dialect has read it yet. Check first:
    (courses/bar/audio/index.yaml, `references`).
 8. **Names and places:** Lena, Giulia, Hannes, Luis, Flori, Frau Pichler, Herr Gruber; Bozn, Meran, Brixn, the Ritten,
    Sidtirol. Is Sidtirol how people write it, and Bozn?
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
+  is of no class its verb expects ships with a note that it is silly (*I iss zwoa Buabm.*, *Der Wirt bringt Teg.*).
+  Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no class is missing from a slot. An
+  adjective has no frame here, since the copula is its clause's head. A food that is counted (*Apfl*, *Knedl*) has a
+  class of its own, `dish`, as `food` is what stands with no article.
 
 ## mr (Marathi)
 
@@ -1044,6 +1087,11 @@ read it yet. Check first:
     compound tenses but the present progressive (करत होतो, केले आहे), the habitual past, -आवे (should), the passive,
     causatives, relative clauses (जो … तो), the honorific plural beyond kinship words.
 12. **No audio.** No voice reads the course; there are no listening cards (ADR 0169, question 4).
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
+  is of no class its verb expects ships with a note that it is silly (*मी रात्री केळे वाचतो.*, *राहुल रोज खोली
+  धुतो.*). Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no class is missing from a
+  slot. An adjective has no frame here. A person or an animal as object of a verb takes -ला, so none stands in the
+  direct case.
 
 ## jv (Javanese)
 

@@ -118,8 +118,13 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
         lexeme = atom.split("|", 1)[0]
         if lexeme in bound:
             with_atoms.add(lexeme)
-        else:
+        # A gap is written on no word here either (chg's ezafe on a noun not marked as taking it).
+        elif atom not in r.gaps:
             own_atoms[lexeme].append(atom)
+    # A lexeme with one form left where it has any is that form: the lexeme's own gate asks it.
+    for lexeme in {a.split("|", 1)[0] for a in r.gaps}:
+        if len(own_atoms.get(lexeme, [])) == 1:
+            del own_atoms[lexeme]
     # A rule whose every host in the course is closed-class, or one lexeme, is no rule a learner
     # can carry to a word never seen with it: it is those lexemes' own (the fleeting n of ul, bu,
     # män and sän; su's fleeting y), gated with a closed lexeme, set aside with an open one.
