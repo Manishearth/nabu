@@ -3124,10 +3124,13 @@ def _variant_accepts(ctx: Ctx, course: CourseSource, units: list[Unit], compiled
         for ((item, text, loc, _, _), verdict), added in zip(missing, lines, strict=True):
             have = compiled.variants_missing.setdefault((item, orth), (loc, []))[1]
             # A line added for a variant before it may take this one too (es [Yo] las veo ahí).
-            taken = have and ctx.cli.result(
-                "grade", profile=orth, accept="\n".join(have), answer=text
+            taken = bool(have) and (
+                ctx.cli.result("grade", profile=orth, accept="\n".join(have), answer=text)[
+                    "verdict"
+                ]
+                in CORRECT
             )
-            if not taken or taken["verdict"] not in CORRECT:
+            if not taken:
                 have.extend(x for x in added if x not in have)
             ctx.diags.report(
                 "grading.variant-missing",
