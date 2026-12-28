@@ -24,6 +24,32 @@ own:
     lexemes:
     - id: lexeme:kat
       pos: VERB
+      frame:
+        nsubj:
+          at: before
+          pos:
+          - NOUN
+          - PROPN
+          as:
+            Case: Nom
+          alone: true
+          expects:
+          - person
+          - animal
+          - time
+          - vehicle
+        obl:
+          at: before
+          pos:
+          - NOUN
+          - PROPN
+          as:
+            Case: Dat
+          expects:
+          - person
+          - place
+          - nature
+          - event
       gloss:
         en: to leave, go away
       notes:
@@ -386,6 +412,55 @@ own:
       - Part
       Voice:
       - Pass
+    semanticClasses:
+      person:
+        gloss:
+          en: people, by name, role, kin or nation
+      animal:
+        gloss:
+          en: animals
+      body:
+        gloss:
+          en: parts of the body
+      food:
+        gloss:
+          en: things eaten
+      drink:
+        gloss:
+          en: things drunk
+      place:
+        gloss:
+          en: places, buildings, rooms, towns, countries
+      nature:
+        gloss:
+          en: earth, sky, water, light, plants, fire
+      weather:
+        gloss:
+          en: the weather, wind, rain, snow
+      time:
+        gloss:
+          en: days, seasons, hours, moments
+      vehicle:
+        gloss:
+          en: vehicles one rides
+      clothing:
+        gloss:
+          en: things worn
+      artefact:
+        gloss:
+          en: 'made things: furniture, tools, weapons, phones'
+      text:
+        gloss:
+          en: 'things read or written: books, letters, lessons'
+      money:
+        gloss:
+          en: money and prices
+      saying:
+        gloss:
+          en: 'what is said, sung or told: a word, a name, a language'
+      event:
+        gloss:
+          en: 'what is done or happens: work, a journey, a meal'
     phrase:
       PRON:
         'on':
