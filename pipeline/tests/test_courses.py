@@ -100,14 +100,6 @@ EXPECTED_WARNINGS = {
         # gate target (#359).
         ("track.closed-untaught", "closed-first never introduces the closed lexeme lexeme:def"),
     },
-    "mr": {
-        # The possessive of the subject's own thing, in the lexicon because the composer reads it
-        # (#601): taught when #699 gives it its node.
-        (
-            "track.closed-untaught",
-            "closed-first never introduces the closed lexeme lexeme:apla.own",
-        ),
-    },
 }
 TOOLS = {
     "fa": ["hazm", "icu"],
