@@ -40,7 +40,9 @@ sentences:
     chg-Arab/standard:
       text: بو اوغلوم.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: اوغلوم, lexemes: [{lexeme: oghul, surface: اوغل, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: oǧlum}}]
-      reverse: بو اوغلوم
+      reverse: |-
+        بو اوغلوم
+        شو اوغلوم
   translations:
     en: This is my son.
 - id: s.13.4
@@ -366,7 +368,7 @@ sentences:
       text: "بو بورون چونک\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: بورون, lexemes: [{lexeme: burun, base: true}, {lexeme: nom}], readings: {schluessel: burun}}, {surface: "چونک\u200cدور", lexemes: [
             {lexeme: chong, surface: "چونک\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: čoŋ·dur}}]
-      reverse: "بو بورون چونک\u200cدور"
+      reverse: "بو بورون چونک\u200cدور\nشو بورون چونک\u200cدور"
   translations:
     en: This nose is (big|large).
   provenance:
@@ -506,7 +508,7 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کشینینک, lexemes: [{lexeme: kishi, surface: کشی, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: kišiniŋ}},
         {surface: بوغزی, lexemes: [{lexeme: boghuz, surface: بوغز, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: boǧzi}}, {surface: "کینک\u200cدور", lexemes: [{lexeme: keng,
               surface: "کینک\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: keŋ·dur}}]
-      reverse: "بو کشینینک بوغزی کینک\u200cدور"
+      reverse: "بو کشینینک بوغزی کینک\u200cدور\nشو کشینینک بوغزی کینک\u200cدور"
   translations:
     en: This (person's|man's) throat is wide.
   provenance:
@@ -549,7 +551,9 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یرده, lexemes: [{lexeme: yar, surface: یر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: yärdä}}, {surface: اورون,
           lexemes: [{lexeme: orun, base: true}, {lexeme: nom}], readings: {schluessel: orun}}, {surface: بارمو, lexemes: [{lexeme: bar, surface: بار, base: true}, {lexeme: q, surface: مو}], readings: {
             schluessel: barmu}}]
-      reverse: بو یرده اورون بارمو
+      reverse: |-
+        بو یرده اورون بارمو
+        شو یرده اورون بارمو
   translations:
     en: Is there (a place|a seat|room) (here|in this place)?
   provenance:
@@ -580,7 +584,9 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: ولایتته, lexemes: [{lexeme: wilayat, surface: ولایت, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: wilāyattä}},
         {surface: کوب, lexeme: kop, readings: {schluessel: köp}}, {surface: جانکاللار, lexemes: [{lexeme: jangal, surface: جانکال, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: jaŋgallar}},
         {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: بو ولایتته کوب جانکاللار بار
+      reverse: |-
+        بو ولایتته کوب جانکاللار بار
+        شو ولایتته کوب جانکاللار بار
   translations:
     en: There are many (wildernesses|forests|scrublands) in this (country|land).
   provenance:

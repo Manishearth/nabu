@@ -340,7 +340,7 @@ sentences:
     chg-Arab/standard:
       text: "اول منادی\u200cکرنی الیب کلکیل!"
       tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: "منادی\u200cکرنی", lexemes: [{lexeme: munadagar, surface: "منادی\u200cکر", base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: munādà·garni}}, {surface: الیب, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: alip}}, {surface: کلکیل, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: imp, surface: کیل}], readings: {schluessel: kälgil}}]
-      reverse: "اول منادی\u200cکرنی (الیب|آلیب) (کلکیل|کیلکیل)"
+      reverse: "اول منادی\u200cکرنی (الیب|آلیب) (کلکیل|کیلکیل)\nشو منادی\u200cکرنی (الیب|آلیب) (کلکیل|کیلکیل)"
   translations:
     en: Bring (that|the) (herald|crier)!
 - id: s.16.36
@@ -394,7 +394,9 @@ sentences:
       text: بو کتابنی اوقواین.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}},
         {surface: اوقواین, lexemes: [{lexeme: oqu, surface: اوقو, base: true}, {lexeme: vol-1s, surface: این}], readings: {schluessel: oquayin}}]
-      reverse: بو کتابنی اوقواین
+      reverse: |-
+        بو کتابنی اوقواین
+        شو کتابنی اوقواین
   translations:
     en: (Let me|I shall|I will|I want to) read this book.
   provenance:
@@ -408,7 +410,9 @@ sentences:
       text: بو کتاب یازیلدی.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: یازیلدی, lexemes: [
             {lexeme: yaz, surface: یاز, base: true}, {lexeme: pass, surface: یل}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yazildi}}]
-      reverse: بو کتاب یازیلدی
+      reverse: |-
+        بو کتاب یازیلدی
+        شو کتاب یازیلدی
   translations:
     en: This book was written.
   provenance:

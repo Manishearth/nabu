@@ -76,7 +76,7 @@ sentences:
     chg-Arab/standard:
       text: بو اسان.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: اسان, lexeme: asan, readings: {schluessel: asān}}]
-      reverse: "بو (اسان|آسان)\nبو (اسان\u200cدور|آسان\u200cدور)"
+      reverse: "بو (اسان|آسان)\nبو (اسان\u200cدور|آسان\u200cدور)\nشو (اسان|آسان)"
   translations:
     en: (This|It) is easy.
 - id: s.18.8
@@ -85,7 +85,7 @@ sentences:
     chg-Arab/standard:
       text: بو مشکل.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: مشکل, lexeme: mushkil, readings: {schluessel: muškil}}]
-      reverse: "بو مشکل\nبو مشکل\u200cدور"
+      reverse: "بو مشکل\nبو مشکل\u200cدور\nشو مشکل"
   translations:
     en: (This|It) is (difficult|hard).
 - id: s.18.9
@@ -103,7 +103,9 @@ sentences:
     chg-Arab/standard:
       text: بو کار منکا اسان.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کار, lexemes: [{lexeme: kar, base: true}, {lexeme: nom}], readings: {schluessel: kār}}, {surface: منکا, lexemes: [{lexeme: man, surface: م, base: true}, {lexeme: dat, surface: نکا}], readings: {schluessel: maŋa}}, {surface: اسان, lexeme: asan, readings: {schluessel: asān}}]
-      reverse: بو کار (منکا|منکه) (اسان|آسان)
+      reverse: |-
+        بو کار (منکا|منکه) (اسان|آسان)
+        شو کار (منکا|منکه) (اسان|آسان)
   translations:
     en: This (task|work|job) is easy for me.
 - id: s.18.11
@@ -123,7 +125,9 @@ sentences:
     chg-Arab/standard:
       text: بو کسب بیزلارغه مشکل.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کسب, lexemes: [{lexeme: kasb, base: true}, {lexeme: nom}], readings: {schluessel: kasb}}, {surface: بیزلارغه, lexemes: [{lexeme: bizlar, surface: بیزلار, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: bizlärgä}}, {surface: مشکل, lexeme: mushkil, readings: {schluessel: muškil}}]
-      reverse: بو کسب (بیزلارغه|بیزلارکه|بیزلارقه|بیزلارغا) مشکل
+      reverse: |-
+        بو کسب (بیزلارغه|بیزلارکه|بیزلارقه|بیزلارغا) مشکل
+        شو کسب (بیزلارغه|بیزلارکه|بیزلارقه|بیزلارغا) مشکل
   translations:
     en: This (craft|trade) is (difficult|hard) for us.
 - id: s.18.13
@@ -161,7 +165,9 @@ sentences:
     chg-Arab/standard:
       text: بو کتابنی اوقوغانمن.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: اوقوغانمن, lexemes: [{lexeme: oqu, surface: اوقو, base: true}, {lexeme: pcp, surface: غان}, {lexeme: p1s, surface: من}], readings: {schluessel: oquǧanmän}}]
-      reverse: بو کتابنی اوقوغانمن
+      reverse: |-
+        بو کتابنی اوقوغانمن
+        شو کتابنی اوقوغانمن
   translations:
     en: I have read this book.
 - id: s.18.17
@@ -436,6 +442,9 @@ sentences:
         بیزلار بو یرده اولتورورمیز
         بیز بو یرده اولتورورمیز
         بو یرده اولتورورمیز
+        بیزلار شو یرده اولتورورمیز
+        بیز شو یرده اولتورورمیز
+        شو یرده اولتورورمیز
   translations:
     en: We (live|stay) (here|in this place).
   provenance:

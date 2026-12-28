@@ -100,7 +100,9 @@ sentences:
         {surface: قیرغاولی, lexemes: [{lexeme: qirghawul, surface: قیرغاول, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: qirǧawuli}}, {surface: بیحد, lexeme: behadd,
           readings: {schluessel: bē-ḥadd}}, {surface: سیمیز, lexeme: semiz, readings: {schluessel: semiz}}, {surface: بولور, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: aor, surface: ور},
             {lexeme: p3}], readings: {schluessel: bolur}}]
-      reverse: بو ولایتنینک قیرغاولی بیحد سیمیز بولور
+      reverse: |-
+        بو ولایتنینک قیرغاولی بیحد سیمیز بولور
+        شو ولایتنینک قیرغاولی بیحد سیمیز بولور
   translations:
     en: |-
       The pheasants of this country are endlessly fat.
@@ -303,7 +305,7 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: قوش, lexemes: [{lexeme: qush, base: true}, {lexeme: nom}], readings: {schluessel: quš}}, {surface: اول, lexeme: ul.that, readings: {
             schluessel: ul}}, {surface: قوشدین, lexemes: [{lexeme: qush, surface: قوش, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: qušdin}}, {surface: "سیمیزراک\u200cدور", lexemes: [{lexeme: semiz,
               surface: سیمیز, base: true}, {lexeme: cmp, surface: راک}, {lexeme: dur, surface: "\u200cدور"}], readings: {schluessel: semizräk·dur}}]
-      reverse: "بو قوش اول قوشدین سیمیزراک\u200cدور"
+      reverse: "بو قوش اول قوشدین سیمیزراک\u200cدور\nبو قوش شو قوشدین سیمیزراک\u200cدور\nشو قوش اول قوشدین سیمیزراک\u200cدور"
   translations:
     en: This bird is fatter than that bird.
   provenance:
@@ -437,7 +439,7 @@ sentences:
       text: "بو کشی کیم\u200cدور؟"
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: "کیم\u200cدور", lexemes: [
             {lexeme: kim, surface: "کیم\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: kim·dur}}]
-      reverse: "بو کشی کیم\u200cدور"
+      reverse: "بو کشی کیم\u200cدور\nشو کشی کیم\u200cدور"
   translations:
     en: Who is this (person|man)?
   provenance:
@@ -525,7 +527,9 @@ sentences:
       text: بو شهرده کشی کوب.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}},
         {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کوب, lexeme: kop, readings: {schluessel: köp}}]
-      reverse: بو شهرده کشی کوب
+      reverse: |-
+        بو شهرده کشی کوب
+        شو شهرده کشی کوب
   translations:
     en: There are many (people|men) in this (city|town).
   provenance:
@@ -770,7 +774,7 @@ sentences:
       text: "اول کشی کیم\u200cدور؟"
       tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: "کیم\u200cدور", lexemes: [
             {lexeme: kim, surface: "کیم\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: kim·dur}}]
-      reverse: "اول کشی کیم\u200cدور"
+      reverse: "اول کشی کیم\u200cدور\nشو کشی کیم\u200cدور"
   translations:
     en: Who is that (person|man)?
   provenance:
@@ -934,7 +938,7 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: "اشکنه\u200cنی", lexemes: [{lexeme: ishkina, surface: "اشکنه\u200c", base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: iškina·ni}},
         {surface: توکاتکان, lexemes: [{lexeme: tugat, surface: توکات, base: true}, {lexeme: pcp, surface: کان}], readings: {schluessel: tügätkän}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true},
             {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کیم, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}], readings: {schluessel: kim}}]
-      reverse: "بو اشکنه\u200cنی توکاتکان کشی کیم"
+      reverse: "بو اشکنه\u200cنی توکاتکان کشی کیم\nشو اشکنه\u200cنی توکاتکان کشی کیم"
   translations:
     en: Who is the (person|man) who finished this (stew|broth)?
   provenance:
@@ -1053,7 +1057,9 @@ sentences:
       text: بو کوشتته نمه بار؟
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کوشتته, lexemes: [{lexeme: gosht, surface: کوشت, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: göšttä}},
         {surface: نمه, lexemes: [{lexeme: nema, base: true}, {lexeme: nom}], readings: {schluessel: nemä}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: بو کوشتته نمه بار
+      reverse: |-
+        بو کوشتته نمه بار
+        شو کوشتته نمه بار
   translations:
     en: What is in this meat?
   provenance:

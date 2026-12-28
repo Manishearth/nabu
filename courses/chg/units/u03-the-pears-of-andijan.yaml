@@ -117,6 +117,7 @@ sentences:
       reverse: |-
         بو (یرده|یردا|یارده|یاردا) اوزوم یخشی بولور
         اوزوم بو (یرده|یردا|یارده|یاردا) یخشی بولور
+        شو (یرده|یردا|یارده|یاردا) اوزوم یخشی بولور
   translations:
     en: (Here|In this place) the grapes are good.
 - id: s.03.12
@@ -315,7 +316,7 @@ sentences:
     chg-Arab/standard:
       text: بو ناشپاتی یخشیراق.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: ناشپاتی, lexemes: [{lexeme: nashpati, base: true}, {lexeme: nom}], readings: {schluessel: našpati}}, {surface: یخشیراق, lexemes: [{lexeme: yakhshi, surface: یخشی, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: yaḫširaq}}]
-      reverse: "بو ناشپاتی یخشیراق\nبو ناشپاتی یخشیراق\u200cدور"
+      reverse: "بو ناشپاتی یخشیراق\nبو ناشپاتی یخشیراق\u200cدور\nشو ناشپاتی یخشیراق"
   translations:
     en: This pear is better.
 - id: s.03.32
@@ -324,7 +325,7 @@ sentences:
     chg-Arab/standard:
       text: بو شهر اندجاندین چونکراق.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهر, lexemes: [{lexeme: shahar, base: true}, {lexeme: nom}], readings: {schluessel: šahar}}, {surface: اندجاندین, lexemes: [{lexeme: andijan, surface: اندجان, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: Andijāndin}}, {surface: چونکراق, lexemes: [{lexeme: chong, surface: چونک, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: čoŋraq}}]
-      reverse: "بو شهر (اندجاندین|اندجاندن) چونکراق\nبو شهر (اندجاندین|اندجاندن) چونکراق\u200cدور"
+      reverse: "بو شهر (اندجاندین|اندجاندن) چونکراق\nبو شهر (اندجاندین|اندجاندن) چونکراق\u200cدور\nشو شهر (اندجاندین|اندجاندن) چونکراق"
   translations:
     en: This (city|town) is (bigger|larger) than Andijan.
 - id: s.03.33
@@ -351,7 +352,7 @@ sentences:
     chg-Arab/standard:
       text: بو قورغان اولوغراق.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: قورغان, lexemes: [{lexeme: qurghan, base: true}, {lexeme: nom}], readings: {schluessel: qurǧan}}, {surface: اولوغراق, lexemes: [{lexeme: ulugh, surface: اولوغ, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: uluǧraq}}]
-      reverse: "بو قورغان اولوغراق\nبو قورغان اولوغراق\u200cدور"
+      reverse: "بو قورغان اولوغراق\nبو قورغان اولوغراق\u200cدور\nشو قورغان اولوغراق"
   translations:
     en: This (fortress|castle) is (greater|bigger|larger).
 - id: s.03.36
@@ -360,7 +361,9 @@ sentences:
     chg-Arab/standard:
       text: بو یرده قند بولماس.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یرده, lexemes: [{lexeme: yar, surface: یر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: yärdä}}, {surface: قند, lexemes: [{lexeme: qand, base: true}, {lexeme: nom}], readings: {schluessel: qand}}, {surface: بولماس, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: neg, surface: ما}, {lexeme: aor, surface: س}, {lexeme: p3}], readings: {schluessel: bolmas}}]
-      reverse: بو (یرده|یردا|یارده|یاردا) قند بولماس
+      reverse: |-
+        بو (یرده|یردا|یارده|یاردا) قند بولماس
+        شو (یرده|یردا|یارده|یاردا) قند بولماس
   translations:
     en: There is no sugar (here|in this place).
 - id: s.03.37
@@ -398,7 +401,7 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهر, lexemes: [{lexeme: shahar, base: true}, {lexeme: nom}], readings: {schluessel: šahar}}, {surface: اول, lexeme: ul.that,
           readings: {schluessel: ul}}, {surface: شهردین, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: šahardin}}, {surface: "کچیکراک\u200cدور", lexemes: [
             {lexeme: kichik, surface: کچیک, base: true}, {lexeme: cmp, surface: راک}, {lexeme: dur, surface: "\u200cدور"}], readings: {schluessel: kičikräk·dur}}]
-      reverse: "بو شهر اول شهردین کچیکراک\u200cدور"
+      reverse: "بو شهر اول شهردین کچیکراک\u200cدور\nبو شهر شو شهردین کچیکراک\u200cدور\nشو شهر اول شهردین کچیکراک\u200cدور"
   translations:
     en: This (city|town) is smaller than that (city|town).
   provenance:
@@ -413,7 +416,10 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: نان, lexemes: [{lexeme: nan, base: true}, {lexeme: nom}], readings: {schluessel: nan}}, {surface: اول, lexeme: ul.that, readings: {
             schluessel: ul}}, {surface: ناندین, lexemes: [{lexeme: nan, surface: نان, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: nandin}}, {surface: یخشیراق, lexemes: [{lexeme: yakhshi,
               surface: یخشی, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: yaḫširaq}}]
-      reverse: بو نان اول ناندین یخشیراق
+      reverse: |-
+        بو نان اول ناندین یخشیراق
+        بو نان شو ناندین یخشیراق
+        شو نان اول ناندین یخشیراق
   translations:
     en: This bread is better than that bread.
   provenance:
@@ -471,7 +477,9 @@ sentences:
       text: بو چای اچیقراق.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: چای, lexemes: [{lexeme: chay, base: true}, {lexeme: nom}], readings: {schluessel: čay}}, {surface: اچیقراق, lexemes: [{lexeme: acciq,
               surface: اچیق, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: aččiqraq}}]
-      reverse: بو چای اچیقراق
+      reverse: |-
+        بو چای اچیقراق
+        شو چای اچیقراق
   translations:
     en: This tea is (more bitter|stronger).
   provenance:
@@ -485,7 +493,9 @@ sentences:
       text: بو یر ایسیقراک.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یر, lexemes: [{lexeme: yar, base: true}, {lexeme: nom}], readings: {schluessel: yer}}, {surface: ایسیقراک, lexemes: [{lexeme: issiq,
               surface: ایسیق, base: true}, {lexeme: cmp, surface: راک}], readings: {schluessel: issiqräk}}]
-      reverse: بو یر ایسیقراک
+      reverse: |-
+        بو یر ایسیقراک
+        شو یر ایسیقراک
   translations:
     en: This place is (warmer|hotter).
   provenance:
@@ -514,7 +524,9 @@ sentences:
       text: بو یر بزاردور.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یر, lexemes: [{lexeme: yar, base: true}, {lexeme: nom}], readings: {schluessel: yer}}, {surface: بزاردور, lexemes: [{lexeme: bazar,
               surface: بزار, base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: bazārdur}}]
-      reverse: بو یر بزاردور
+      reverse: |-
+        بو یر بزاردور
+        شو یر بزاردور
   translations:
     en: This (place|spot) is a (market|bazaar).
   provenance:
@@ -528,7 +540,9 @@ sentences:
       text: موندین یخشیراق یوق.
       tokens: [{surface: موندین, lexemes: [{lexeme: bu, surface: مون, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: mundin}}, {surface: یخشیراق, lexemes: [{lexeme: yakhshi, surface: یخشی,
               base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: yaḫširaq}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
-      reverse: موندین یخشیراق یوق
+      reverse: |-
+        موندین یخشیراق یوق
+        شودین یخشیراق یوق
   translations:
     en: There is nothing better than this.
   provenance:
@@ -543,7 +557,7 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: اشلیغغه, lexemes: [{lexeme: ashligh,
               surface: اشلیغ, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: ašliǧǧa}}, {surface: "یخشی\u200cدور", lexemes: [{lexeme: yakhshi, surface: "یخشی\u200c", base: true}, {lexeme: dur, surface: دور}],
           readings: {schluessel: yaḫši·dur}}]
-      reverse: "بو سو اشلیغغه یخشی\u200cدور"
+      reverse: "بو سو اشلیغغه یخشی\u200cدور\nشو سو اشلیغغه یخشی\u200cدور"
   translations:
     en: This water is good for the (grain|crops).
   provenance:
@@ -557,7 +571,9 @@ sentences:
       text: بو تاغ کوکراک.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: تاغ, lexemes: [{lexeme: tagh, base: true}, {lexeme: nom}], readings: {schluessel: taǧ}}, {surface: کوکراک, lexemes: [{lexeme: kok,
               surface: کوک, base: true}, {lexeme: cmp, surface: راک}], readings: {schluessel: kökräk}}]
-      reverse: بو تاغ کوکراک
+      reverse: |-
+        بو تاغ کوکراک
+        شو تاغ کوکراک
   translations:
     en: This mountain is (bluer|greener).
   provenance:
@@ -571,7 +587,9 @@ sentences:
       text: بو آط قزلراک.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: آط, lexemes: [{lexeme: at, base: true}, {lexeme: nom}], readings: {schluessel: aṭ}}, {surface: قزلراک, lexemes: [{lexeme: qizil,
               surface: قزل, base: true}, {lexeme: cmp, surface: راک}], readings: {schluessel: qizilräk}}]
-      reverse: بو آط قزلراک
+      reverse: |-
+        بو آط قزلراک
+        شو آط قزلراک
   translations:
     en: This horse is redder.
   provenance:
@@ -586,7 +604,9 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: بزارده, lexemes: [{lexeme: bazar, surface: بزار, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: bazārda}},
         {surface: نان, lexemes: [{lexeme: nan, base: true}, {lexeme: nom}], readings: {schluessel: nan}}, {surface: ارزانراق, lexemes: [{lexeme: arzan, surface: ارزان, base: true}, {lexeme: cmp, surface: راق}],
           readings: {schluessel: ärzanraq}}]
-      reverse: بو بزارده نان ارزانراق
+      reverse: |-
+        بو بزارده نان ارزانراق
+        شو بزارده نان ارزانراق
   translations:
     en: Bread is cheaper at this (market|bazaar).
   provenance:
@@ -601,7 +621,10 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: اول, lexeme: ul.that, readings: {
             schluessel: ul}}, {surface: سودین, lexemes: [{lexeme: su, surface: سو, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: sudin}}, {surface: اقراق, lexemes: [{lexeme: aq, surface: اق,
               base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: aqraq}}]
-      reverse: بو سو اول سودین اقراق
+      reverse: |-
+        بو سو اول سودین اقراق
+        بو سو شو سودین اقراق
+        شو سو اول سودین اقراق
   translations:
     en: This water is (clearer|whiter) than that water.
   provenance:
@@ -616,7 +639,10 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: چای, lexemes: [{lexeme: chay, base: true}, {lexeme: nom}], readings: {schluessel: čay}}, {surface: اول, lexeme: ul.that, readings: {
             schluessel: ul}}, {surface: چایدین, lexemes: [{lexeme: chay, surface: چای, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: čaydin}}, {surface: اچیقراق, lexemes: [{lexeme: acciq,
               surface: اچیق, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: aččiqraq}}]
-      reverse: بو چای اول چایدین اچیقراق
+      reverse: |-
+        بو چای اول چایدین اچیقراق
+        بو چای شو چایدین اچیقراق
+        شو چای اول چایدین اچیقراق
   translations:
     en: This tea is (more bitter|stronger) than that tea.
   provenance:

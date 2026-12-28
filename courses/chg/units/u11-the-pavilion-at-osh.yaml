@@ -31,7 +31,7 @@ sentences:
     chg-Arab/standard:
       text: "بو یول اوزون\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یول, lexemes: [{lexeme: yol, base: true}, {lexeme: nom}], readings: {schluessel: yol}}, {surface: "اوزون\u200cدور", lexemes: [{lexeme: uzun, surface: "اوزون\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: uzun·dur}}]
-      reverse: "بو یول اوزون\u200cدور\nبو یول اوزون"
+      reverse: "بو یول اوزون\u200cدور\nبو یول اوزون\nشو یول اوزون\u200cدور"
   translations:
     en: This road is long.
 - id: s.11.3
@@ -70,6 +70,7 @@ sentences:
       reverse: |-
         بو یول (اوشقه|اوشغه|اوشکه|اوشقا) بارور
         بو یول (اوشقه|اوشغه|اوشکه|اوشقا) بارادور
+        شو یول (اوشقه|اوشغه|اوشکه|اوشقا) بارور
   translations:
     en: This road goes to Osh.
 - id: s.11.7
@@ -110,6 +111,7 @@ sentences:
       reverse: |-
         بو (یرده|یردا|یارده|یاردا) (بیر|بر) تاغ توشوبتور
         بو (یرده|یردا|یارده|یاردا) (بیر|بر) تاغ بار
+        شو (یرده|یردا|یارده|یاردا) (بیر|بر) تاغ توشوبتور
   translations:
     en: There is a mountain (here|in this place).
 - id: s.11.11
@@ -219,7 +221,7 @@ sentences:
     chg-Arab/standard:
       text: "اول حجره مرتفع\u200cدور."
       tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: حجره, lexemes: [{lexeme: hujra, base: true}, {lexeme: nom}], readings: {schluessel: ḥujra}}, {surface: "مرتفع\u200cدور", lexemes: [{lexeme: murtafi, surface: "مرتفع\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: murtafiʿ·dur}}]
-      reverse: "اول حجره مرتفع\u200cدور\nاول حجره مرتفع"
+      reverse: "اول حجره مرتفع\u200cدور\nاول حجره مرتفع\nشو حجره مرتفع\u200cدور"
   translations:
     en: That (pavilion|room) is (high|lofty).
 - id: s.11.23
@@ -228,7 +230,7 @@ sentences:
     chg-Arab/standard:
       text: اگرچه بو حجره کچیک، ولی یخشی.
       tokens: [{surface: اگرچه, lexeme: agarcha, readings: {schluessel: ägärčä}}, {surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: حجره, lexemes: [{lexeme: hujra, base: true}, {lexeme: nom}], readings: {schluessel: ḥujra}}, {surface: کچیک, lexeme: kichik, readings: {schluessel: kičik}}, {surface: ولی, lexeme: wali, readings: {schluessel: walī}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}}]
-      reverse: "اگرچه بو حجره (کچیک|کیچیک) ولی یخشی\nاگرچه بو حجره (کچیک\u200cدور|کیچیک\u200cدور) ولی یخشی\u200cدور"
+      reverse: "اگرچه بو حجره (کچیک|کیچیک) ولی یخشی\nاگرچه بو حجره (کچیک\u200cدور|کیچیک\u200cدور) ولی یخشی\u200cدور\nاگرچه شو حجره (کچیک|کیچیک) ولی یخشی"
   translations:
     en: Although this (pavilion|room) is (small|little), (it is good|yet it is good|it is fine).
 - id: s.11.24
@@ -246,7 +248,9 @@ sentences:
     chg-Arab/standard:
       text: بو حجره بسیار یخشیراق واقع بولوبتور.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: حجره, lexemes: [{lexeme: hujra, base: true}, {lexeme: nom}], readings: {schluessel: ḥujra}}, {surface: بسیار, lexeme: besyar, readings: {schluessel: besyār}}, {surface: یخشیراق, lexemes: [{lexeme: yakhshi, surface: یخشی, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: yaḫširaq}}, {surface: واقع, lexeme: waqi, readings: {schluessel: wāqiʿ}}, {surface: بولوبتور, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: narr, surface: وب}, {lexeme: p3.dur, surface: تور}], readings: {schluessel: boluptur}}]
-      reverse: بو حجره بسیار یخشیراق واقع بولوبتور
+      reverse: |-
+        بو حجره بسیار یخشیراق واقع بولوبتور
+        شو حجره بسیار یخشیراق واقع بولوبتور
   translations:
     en: This (pavilion|room) is (placed|situated) much better.
 - id: s.11.26
@@ -255,7 +259,8 @@ sentences:
     chg-Arab/standard:
       text: "اگرچه اول حجره موندین مرتفع\u200cدور، ولی بو حجره یخشیراق."
       tokens: [{surface: اگرچه, lexeme: agarcha, readings: {schluessel: ägärčä}}, {surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: حجره, lexemes: [{lexeme: hujra, base: true}, {lexeme: nom}], readings: {schluessel: ḥujra}}, {surface: موندین, lexemes: [{lexeme: bu, surface: مون, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: mundin}}, {surface: "مرتفع\u200cدور", lexemes: [{lexeme: murtafi, surface: "مرتفع\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: murtafiʿ·dur}}, {surface: ولی, lexeme: wali, readings: {schluessel: walī}}, {surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: حجره, lexemes: [{lexeme: hujra, base: true}, {lexeme: nom}], readings: {schluessel: ḥujra}}, {surface: یخشیراق, lexemes: [{lexeme: yakhshi, surface: یخشی, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: yaḫširaq}}]
-      reverse: "اگرچه اول حجره (موندین|موندن) مرتفع\u200cدور ولی بو حجره یخشیراق"
+      reverse: "اگرچه اول حجره (موندین|موندن) مرتفع\u200cدور ولی بو حجره یخشیراق\nاگرچه اول حجره (موندین|موندن) مرتفع\u200cدور ولی شو حجره یخشیراق\nاگرچه اول حجره شودین مرتفع\u200cدور ولی بو حجره یخشیراق\nاگرچه شو حجره (موندین|موندن)\
+        \ مرتفع\u200cدور ولی بو حجره یخشیراق\nاگرچه اول حجره شودین مرتفع\u200cدور ولی شو حجره یخشیراق\nاگرچه شو حجره (موندین|موندن) مرتفع\u200cدور ولی شو حجره یخشیراق\nاگرچه شو حجره شودین مرتفع\u200cدور ولی بو حجره یخشیراق"
   translations:
     en: Although that (pavilion|room) is higher than this one, (this one is better|yet this one is better).
 - id: s.11.27
@@ -398,6 +403,10 @@ sentences:
         اولار بو یرده قونوبتور
         بو یرده قونوبتورلار
         بو یرده قونوبتور
+        اولار شو یرده قونوبتورلار
+        اولار شو یرده قونوبتور
+        شو یرده قونوبتورلار
+        شو یرده قونوبتور
   translations:
     en: They (camped|stopped for the night) (here|in this place), (they say|it is told|it seems).
   provenance:
@@ -426,7 +435,9 @@ sentences:
       tokens: [{surface: اگرچه, lexeme: agarcha, readings: {schluessel: ägärčä}}, {surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: نان, lexemes: [{lexeme: nan, base: true}, {lexeme: nom}],
           readings: {schluessel: nan}}, {surface: قرا, lexeme: qara, readings: {schluessel: qara}}, {surface: ولی, lexeme: wali, readings: {schluessel: walī}}, {surface: یخشی, lexeme: yakhshi, readings: {
             schluessel: yaḫši}}]
-      reverse: اگرچه بو نان قرا ولی یخشی
+      reverse: |-
+        اگرچه بو نان قرا ولی یخشی
+        اگرچه شو نان قرا ولی یخشی
   translations:
     en: Although this bread is black, (it is good|yet it is good|it is fine).
   provenance:
@@ -515,7 +526,9 @@ sentences:
       text: بو اوی کچیک ولی یخشی.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: اوی, lexemes: [{lexeme: oy, base: true}, {lexeme: nom}], readings: {schluessel: öy}}, {surface: کچیک, lexeme: kichik, readings: {
             schluessel: kičik}}, {surface: ولی, lexeme: wali, readings: {schluessel: walī}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}}]
-      reverse: بو اوی کچیک ولی یخشی
+      reverse: |-
+        بو اوی کچیک ولی یخشی
+        شو اوی کچیک ولی یخشی
   translations:
     en: This house is (small|little), but (it is|) good.
   provenance:
@@ -562,7 +575,10 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یول, lexemes: [{lexeme: yol, base: true}, {lexeme: nom}], readings: {schluessel: yol}}, {surface: اول, lexeme: ul.that, readings: {
             schluessel: ul}}, {surface: یولدین, lexemes: [{lexeme: yol, surface: یول, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: yoldin}}, {surface: کینکراک, lexemes: [{lexeme: keng,
               surface: کینک, base: true}, {lexeme: cmp, surface: راک}], readings: {schluessel: keŋräk}}]
-      reverse: بو یول اول یولدین کینکراک
+      reverse: |-
+        بو یول اول یولدین کینکراک
+        بو یول شو یولدین کینکراک
+        شو یول اول یولدین کینکراک
   translations:
     en: This road is (wider|broader) than that road.
   provenance:
