@@ -6095,6 +6095,12 @@ class Rewrite(BaseModel):
             ge=0,
         ),
     ] = None
+    stored: Annotated[
+        bool | None,
+        Field(
+            description="It reads a sign that a stem's own form stores (uz's siŋĭl, whose vowel drops in singlim), which only one who knows the word knows: passed over with blocking off, as a class and a listed form are, so that what is built then is the form a learner builds by the rules alone (singilim)."
+        ),
+    ] = None
     when: Annotated[
         Condition | None,
         Field(

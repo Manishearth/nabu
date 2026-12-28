@@ -7,26 +7,26 @@ from nabu.atoms import MAIN, report
 from .conftest import CoreCli, compiled_course
 
 
-def test_uz_writes_every_allomorph_on_two_words_of_each_track(core_cli: CoreCli) -> None:
+def test_uz_writes_every_sound_change_on_two_words_of_each_track(core_cli: CoreCli) -> None:
     _diags, compiled = compiled_course(core_cli, "uz")
     assert compiled is not None and compiled.tokens is not None
     r = report("uz", compiled.tokens, compiled.units, compiled.lexicon, core_cli)
     assert r.tracks == [MAIN, "closed-first"]
-    allomorphs = r.atoms["allomorph"]
-    # The dative's three, named by derivation (core `allomorphAtom`).
-    assert {"lexeme:dat|else", "lexeme:dat|after.endsIn=k", "lexeme:dat|after.endsIn=q"} <= set(
-        allomorphs
-    )
-    for atom in allomorphs:
-        for track in r.tracks:
-            assert r.status("allomorph", atom, track) in ("ok", "-"), (atom, track)
+    # An ending has one form (ADR 0167): the dative's three are the rules' (-ga, -ka, -qa).
+    rules = r.atoms["rule"]
+    assert not any(a.startswith("lexeme:dat|") for a in r.atoms["allomorph"])
+    assert {"rule:uz-hard-g|k", "rule:uz-hard-g|q", "rule:uz-linking-vowel|drop"} <= set(rules)
+    for kind in ("allomorph", "rule"):
+        for atom in r.atoms[kind]:
+            for track in r.tracks:
+                # menga: the main track's -n goes on men and sen alone, which are closed words.
+                own = "closed" if (atom, track) == ("rule:uz-fleeting-n|n", MAIN) else "ok"
+                assert r.status(kind, atom, track) in (own, "-"), (atom, track)
     # Parkka, qishloqqa: written, and askable on the words the track introduces.
-    k = allomorphs["lexeme:dat|after.endsIn=k"][MAIN]
+    k = rules["rule:uz-hard-g|k"][MAIN]
     assert len(k.written) >= 2 and k.askable
-    # The converb is the closed-first track's alone.
-    assert r.status("allomorph", "lexeme:cvb-a|else", MAIN) == "-"
-    # One alternation stated on eleven lexemes (ADR 0172 §8, step 2's first restatement).
-    assert any(len(a.lexemes) >= 10 for a in r.alternations)
+    # An alternation no two lexemes state: the linking vowel is one rule, not eleven endings'.
+    assert not any(len(a.lexemes) >= 3 for a in r.alternations)
     # uz-Cyrl's е and э: a spell atom, uz-Latn none.
     assert any(a.startswith("spell:uz-Cyrl/standard|") for a in r.atoms["spell"])
     assert r.plain == ["uz-Latn/standard"]
@@ -56,8 +56,9 @@ def test_uz_gates_need_a_sentence_per_target_and_direction(core_cli: CoreCli) ->
     assert all(x.new for x in main.rules if x.kind in ("spell", "reading"))
     assert any(x.atom.startswith("spell:uz-Cyrl/standard|") for x in main.in_stems)
     # A bound lexeme with allomorphs is gated by them, never as a lexeme of its own.
-    assert "lexeme:dat" not in main.lexemes
-    k = next(x for x in main.rules if x.atom == "lexeme:dat|after.endsIn=k")
+    assert "lexeme:poss-3" not in {x.atom for x in main.rules}
+    assert "lexeme:poss-3|else" in {x.atom for x in main.rules}
+    k = next(x for x in main.rules if x.atom == "rule:uz-hard-g|k")
     # mushuk: a word the track's paradigms take -ka on that no lesson writes with it.
     assert "lexeme:mushuk" in k.new
 

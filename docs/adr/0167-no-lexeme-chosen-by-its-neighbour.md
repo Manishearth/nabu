@@ -9,8 +9,8 @@
   beside an audible competitor). Amends, once accepted: packages/katantra/languages/{es,arb,hbo}/notes/rules.md (what each language's
   affixes are), and the lexicons they describe. Built: apc (2026-12-02, 271faa99, with the engine's `vowelDefaults`)
   and chg (2026-12-03: its fleeting vowel, n and y, no dative or genitive chosen by the word before, its plural
-  person endings split; §8, "chg built") and es (2026-12-28; §8, "es built"); the decisions for arb, hbo and uz are
-  recorded in §8 and not built.
+  person endings split; §8, "chg built"), es and uz (2026-12-28; §8, "es built", "uz built"); the
+  decisions for arb and hbo are recorded in §8 and not built.
 - The owner, 2026-12-01, on es *tengo*: "why is tengo tener + PRES + 1sg? seems like it could easily also be
   tener + PRES.1sg … wouldn't a learner effectively have to learn PRES.1sg, IMPF.1sg, etc. individually anyway?"
   Then: "1sg and 3sg should stay as always-0. we don't want to override person/number, we want to underspecify
@@ -222,6 +222,12 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   saŋa, meni, meniŋ, seni, seniŋ (S 10.13); the engine's männi, mäniŋ, aǧa are wrong. uz's ŋ, written ng as is n + g
   across a boundary (mening, unga: the profile notes the spelling cannot tell them apart), takes a sign of its own in
   the lexical forms, so that a rule reading n or g never reads half of it.
+- **uz built** (2026-12-28, [katantra#9](https://github.com/iwsfutcmd/katantra/issues/9)), as decided above: every ending
+  has one form but two, whose own shapes answer to the sound before them and to nothing else (the third person's
+  possessive, -i or -si, and *edi*, an e- after an apostrophe). The signs of the lexical forms are ĭ and ă (a vowel
+  that may drop: siŋĭl, shahăr, -ĭm), ṉ (shuṉ), ġ and ḍ (-ġa, -ḍi) and ŋ. 16,031 words were written before and after in
+  both scripts: only shu's and oʻsha's changed (*shunga*, *oʻshanda*, for *shuga*, *oʻshada*). The rewrite that drops a
+  stem's vowel is `stored`, so *singilim* is still known as the form a learner builds by the rules alone.
 - **chg built** (2026-12-03): -sizlAr harmonises (S p. 52, qilasizlar; was -sizlär everywhere). The fleeting vowel
   (oǧŭl, köŋü̆l), the fleeting n (ul's aṉ-, bu's muṉ-, the pronouns' meṉ-, maṉ-: ani, aŋa, anča, muni, muŋa, meniŋ,
   maŋa) and a fleeting y (suẏ: su, suǧa, suyi, suyum; the owner, 2026-12-03) are sound rules over a sign in the form.
