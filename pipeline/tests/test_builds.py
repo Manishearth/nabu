@@ -181,10 +181,39 @@ def test_a_word_goes_only_with_endings_met_on_its_kind(core_cli: CoreCli) -> Non
     assert not more & {"lexeme:birinchi", "lexeme:beshinchi"}
 
 
+@pytest.mark.parametrize("course", COURSES)
+def test_a_composed_sentence_says_the_rules_it_uses_on_a_new_word(
+    core_cli: CoreCli, course: str
+) -> None:
+    """The word is one the sentence changes, and no lesson of its track writes it."""
+    _, compiled = build(core_cli, course)
+    for track, units in _tracks(compiled).items():
+        lessons = {
+            _writes(t)
+            for u in units
+            for s in u.sentences
+            for f in s.forms.values()
+            for t in f.text.tokens
+            if t.lexemes
+        }
+        found = 0
+        for c in (c for u in units for c in u.composed or []):
+            for f in c.forms.values():
+                changed = [_writes(f.text.tokens[i]) for i in f.changed]
+                for a in f.atoms or []:
+                    found += 1
+                    words = [w for w in changed if w[0] == str(a.host)]
+                    assert words, c.id
+                    assert any(w not in lessons for w in words), c.id
+        assert found > 50, track
+
+
 def test_only_a_course_that_asks_them_ships_them(core_cli: CoreCli) -> None:
     _, compiled = build(core_cli, "tok")
     assert not compiled.course.builds
     assert all(u.builds is None and u.contrasts is None for u in compiled.units)
+    forms = [f for u in compiled.units for c in u.composed or [] for f in c.forms.values()]
+    assert forms and all(f.atoms is None for f in forms)
 
 
 def test_a_release_ships_none(core_cli: CoreCli) -> None:

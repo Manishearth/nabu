@@ -433,4 +433,14 @@ which another word that takes the atom is written, so that there is always one t
 59 of its words to tell apart, 46 of them with one that does not; chg: 156 of 157, and 139). The words count as seen, and
 credit nothing.
 
+**Using** (2026-12-28): the composer already puts rules on words the lessons never do (uz: 299 of 1,129 composed sentences; chg:
+485 of 2,122), so it is given no goal of its own. The compiler says which
+atoms each composed sentence uses on a new word (`atoms`, where rules alone give the word and the orthography shows the
+rule), and the planner takes the one whose atom has the fewest words shown, as a `transform` card in the slot of the word
+built. It comes only once the rule was shown on a word built, where the course has one to build: a whole sentence is missed
+more easily, and a word missed is new no more. Asked before that, the able learner on uz's closed-first track established 2
+atoms in a simulated month, not 5. In this order (six learners each) the card moves little but on chg's closed-first
+track, where the able learner established 11 atoms and not 8; elsewhere the difference is under one atom either way, and
+success stays within a point. Phrase rules (agreement, government) are not asked yet: that is §8's last step.
+
 What is left of §8 is [#600](https://github.com/iwsfutcmd/nabu/issues/600).

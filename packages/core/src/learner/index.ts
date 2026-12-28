@@ -58,5 +58,5 @@ export { isStart, studiedCourses, type Studied } from "./studied.ts";
 export { closedPhaseUnits, closedProgress, hasClosedClasses, type ClosedGroup, type ClosedItem, type ClosedProgress, type ClosedStatus, type ClosedUnit } from "./closed.ts";
 export { gateCards, gateIndex, gateNeeds, hintFor, knownPart, learnedOf, nearestGates, openGates, readyOf, standingOf, suspendedParts, type GateIndex, type GateOptions, type NearGate, type OpenGate, type Standing } from "./gate.ts";
 export { GATE } from "./gate-settings.ts";
-export { wordsToBuild, wordsToTell } from "./builds.ts";
+export { sentencesToUse, wordsToBuild, wordsToTell } from "./builds.ts";
 export { atomEstablished, atomKnown, ESTABLISHING_HOSTS, replayAtoms, type AtomMemories, type AtomMemory } from "./atoms.ts";

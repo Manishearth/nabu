@@ -2481,14 +2481,18 @@ const wordOf = (text: TaggedText, lexeme: LexemeId, changed: readonly number[] =
  * produce, with a translation.
  */
 export const makeTransform = (ctx: MakeContext, s: BundleSentence): Transform | undefined => {
-  const form = formOf(ctx.course, s);
-  const translation = translationOf(ctx.course, s);
-  if (!s.production || form === undefined || translation === undefined) return undefined;
   const found = composedOf(ctx, s);
-  if (found === undefined) return undefined;
-  const { c, form: composed } = found;
+  return found === undefined ? undefined : transformInto(ctx.course, s, found.c);
+};
+
+/** The transformation of a sentence into one composed from it. */
+export const transformInto = (course: CourseView, s: BundleSentence, c: BundleComposed): Transform | undefined => {
+  const form = formOf(course, s);
+  const translation = translationOf(course, s);
+  const composed = c.forms[course.orthography];
+  if (!s.production || form === undefined || translation === undefined || composed === undefined) return undefined;
   const word = wordOf(form.text, c.swap.replaced, composed.changed);
-  const about = distinctGloss(ctx.course, c.swap.lexeme);
+  const about = distinctGloss(course, c.swap.lexeme);
   if (word === undefined || about === undefined) return undefined;
   return {
     template: "transform",
@@ -2496,10 +2500,10 @@ export const makeTransform = (ctx: MakeContext, s: BundleSentence): Transform | 
     item: s.id,
     composed: c.id,
     parts: c.parts,
-    orthography: ctx.course.orthography,
+    orthography: course.orthography,
     prompt: form.text,
     translation: translation.text,
-    ...composedPromptTagsOf(ctx.course, s, c),
+    ...composedPromptTagsOf(course, s, c),
     word,
     about,
     swap: { replaced: c.swap.replaced, lexeme: c.swap.lexeme },

@@ -31,7 +31,7 @@ import { PERFORMANCE_MODEL, predict } from "./performance.ts";
 import { runTest } from "../lesson/adaptive.ts";
 import { placementTest, type PlacementTest } from "./placement.ts";
 import type { AtomMemories } from "./atoms.ts";
-import { wordsToBuild, wordsToTell } from "./builds.ts";
+import { sentencesToUse, wordsToBuild, wordsToTell } from "./builds.ts";
 import { cardKey, meanRetrievability, parseCardKey, readingSkill, retrievability, sameQuestion, shownBy, type LearnerState } from "./state.ts";
 import { gateCards, gateNeeds } from "./gate.ts";
 import { GATE } from "./gate-settings.ts";
@@ -552,10 +552,17 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     size = Math.min(options.size ?? 10, pool.length);
   }
 
-  // Words the course never writes, for the rules the learner has yet to show, and words to tell apart for those not met
-  // so either (ADR 0172 §4).
+  // Words the course never writes and composed sentences that use a rule on a new word, for the rules the learner has yet
+  // to show, and words to tell apart for those not met so either (ADR 0172 §4).
+  const using = new Set<string>();
   if (script === undefined && options.atoms !== undefined && (request.mode === "lesson" || request.mode === "review")) {
-    if (!exclude.has("word-build")) pool = [...pool, ...wordsToBuild(course, state, options.atoms, options.today ?? now.slice(0, 10))];
+    const date = options.today ?? now.slice(0, 10);
+    if (!exclude.has("word-build")) pool = [...pool, ...wordsToBuild(course, state, options.atoms, date)];
+    if (!exclude.has("transform")) {
+      const aimed = sentencesToUse(course, state, options.atoms, date);
+      for (const ex of aimed) using.add(ex.id);
+      pool = [...pool.filter((ex) => !using.has(ex.id)), ...aimed];
+    }
     if (!exclude.has("tell-apart")) pool = [...pool, ...wordsToTell(course, state, options.atoms, rng)];
   }
 
@@ -603,7 +610,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   const lacks = (c: Candidate, facet: Facet): boolean =>
     facetOf(c.ex.template) === facet && keysOf(c).some((k) => needs.has(k) && !covered.has(k));
   const shows = (c: Candidate, facet: Facet): boolean => !PART_TYPED.has(c.ex.template) && lacks(c, facet);
-  const newWord = (c: Candidate): boolean => c.ex.template === "word-build";
+  const newWord = (c: Candidate): boolean => c.ex.template === "word-build" || using.has(c.ex.id);
   const builds = (c: Candidate): boolean => PART_TYPED.has(c.ex.template) && !newWord(c) && lacks(c, "produce");
   // Whether SKILL_START words have shown this skill (the fold's `shown`): until they have, the skill's
   // first card a session need not be affordable (below).
@@ -635,8 +642,8 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   const pulls = (c: Candidate): boolean => !selfRated(c) && keysOf(c).some((k) => pull.has(k) && !covered.has(k));
   const pullSlots = pull.size > 0 ? GATE.pullSlots : 0;
   let pulled = 0;
-  // The built word's slot, that of a word the course never writes (ADR 0172 §4), the one card that shows a rule, and
-  // that of a word told apart, which credits no word and so gains nothing by the scores.
+  // The built word's slot, that of a word the course never writes, built or used in a composed sentence (ADR 0172 §4: the
+  // one card that shows a rule), and that of a word told apart, which credits no word and so gains nothing by the scores.
   const toldApart = (c: Candidate): boolean => c.ex.template === "tell-apart";
   const buildSlots = [builds, newWord, toldApart].filter((wanted) => candidates.some(wanted)).map((wanted) => ({ wanted, built: false }));
   const pullable = (c: Candidate): boolean => pulls(c) && sameOf(c.ex.template) < capOf(c.ex.template) && gated(c);
