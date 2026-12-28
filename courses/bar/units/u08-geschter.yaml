@@ -1407,6 +1407,53 @@ sentences:
   provenance:
     author: llm:claude@bar-gates-30
     status: draft
+- id: s.u08.289
+  node: bar.u08.vergessn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I siach mi nit.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: siach, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mi, lexemes: [{lexeme: mi,
+              base: true}, {lexeme: acc}]}, {surface: nit, lexeme: nit}]
+      reverse: I siach mi nit
+  translations:
+    en: I (can't|cannot|don't|do not) see myself.
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.u08.290
+  node: bar.u08.vergessn
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    bar-Latn/moser:
+      text: Siachsch di nit?
+      tokens: [{surface: Siachsch, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: di, lexemes: [{lexeme: di, base: true}, {lexeme: acc}]}, {surface: nit, lexeme: nit}]
+      reverse: Siachsch di nit
+  translations:
+    en: (Can't|Don't) you see yourself?
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.u08.291
+  node: bar.u08.vergessn
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    bar-Latn/moser:
+      text: Sechts enk nit?
+      tokens: [{surface: Sechts, lexemes: [{lexeme: sechn, surface: Sech, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ts}]}, {surface: enk, lexemes: [{lexeme: enk, base: true}, {lexeme: acc}]},
+        {surface: nit, lexeme: nit}]
+      reverse: Sechts enk nit
+  translations:
+    en: (Can't|Don't) you see (yourselves|each other|one another)?
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
 stories:
 - id: bar.story.u08
   node: bar.u08.story

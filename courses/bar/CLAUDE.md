@@ -45,6 +45,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   unit's gate sentences, and a spec's `added:` holds the lesson sentences #188 wrote with their own ids), then
   `nabu variants ../courses/bar --write` (the dropped du and es) and build. A rerun gives the units back but their
   `reverse` sets, which variants restores (#253).
+- Reflexives (#698): `mi`, `di`, `ins`, `enk`, `si` are lexemes of their own beside the plain pronouns (*du siachsch di*
+  is never `du` twice), stated `expl:pv` of their verb on the token's base; a swap of the subject changes them. Taught in
+  bar.cf04.own (sechn), bar.u05.huckn (Huck di her!) and bar.u05.own. These lines, and the reflexives of s.cv04.14 and
+  s.cv08.15, are in the YAML only: put them in the library's specs before rerunning gen.py.
 
 ## Gates (#45, ADR 0173)
 - Main's gate pool (`gate: true` in u01-u10) is written from specs in the library (`nabu/notes/bar/gates`:

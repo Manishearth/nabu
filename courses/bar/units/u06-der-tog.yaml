@@ -747,6 +747,20 @@ sentences:
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft
+- id: s.u06.63
+  node: bar.u06.mochn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Iatz wosch i mi.
+      tokens: [{surface: Iatz, lexeme: iatz}, {surface: wosch, lexemes: [{lexeme: woschn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {
+          surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: acc}]}]
+      reverse: Iatz wosch i mi
+  translations:
+    en: (Now I'm|Now I am|I'm now|I am now) washing myself.
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
 stories:
 - id: bar.story.u06
   node: bar.u06.story

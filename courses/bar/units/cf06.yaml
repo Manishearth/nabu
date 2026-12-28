@@ -586,3 +586,65 @@ sentences:
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft
+- id: s.cf06.43
+  node: bar.cf06.tat
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I konn mi sechn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: konn, lexemes: [{lexeme: kinnen, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mi, lexemes: [{lexeme: mi,
+              base: true}, {lexeme: acc}]}, {surface: sechn, lexemes: [{lexeme: sechn, surface: sech, base: true}, {lexeme: inf, surface: n}]}]
+      reverse: I konn mi sechn
+  translations:
+    en: I can see myself.
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.cf06.44
+  node: bar.cf06.tat
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    bar-Latn/moser:
+      text: Konnsch di sechn?
+      tokens: [{surface: Konnsch, lexemes: [{lexeme: kinnen, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: di, lexemes: [{lexeme: di, base: true}, {lexeme: acc}]}, {surface: sechn, lexemes: [
+            {lexeme: sechn, surface: sech, base: true}, {lexeme: inf, surface: n}]}]
+      reverse: Konnsch di sechn
+  translations:
+    en: Can you see yourself?
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.cf06.45
+  node: bar.cf06.tat
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mir kinnen ins sechn.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: kinnen, lexemes: [{lexeme: kinnen, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: ins, lexemes: [{
+              lexeme: ins, base: true}, {lexeme: acc}]}, {surface: sechn, lexemes: [{lexeme: sechn, surface: sech, base: true}, {lexeme: inf, surface: n}]}]
+      reverse: Mir kinnen ins sechn
+  translations:
+    en: We can see (ourselves|each other|one another).
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.cf06.46
+  node: bar.cf06.tat
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    bar-Latn/moser:
+      text: Kinnts enk sechn?
+      tokens: [{surface: Kinnts, lexemes: [{lexeme: kinnen, surface: Kinn, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ts}]}, {surface: enk, lexemes: [{lexeme: enk, base: true}, {lexeme: acc}]},
+        {surface: sechn, lexemes: [{lexeme: sechn, surface: sech, base: true}, {lexeme: inf, surface: n}]}]
+      reverse: Kinnts enk sechn
+  translations:
+    en: Can you see (yourselves|each other|one another)?
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft

@@ -225,7 +225,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wosch dir di Fiaß!
-      tokens: [{surface: Wosch, lexemes: [{lexeme: woschn, base: true}, {lexeme: imp.sg}]}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}, {surface: di, lexemes: [{lexeme: der, base: true},
+      tokens: [{surface: Wosch, lexemes: [{lexeme: woschn, base: true, n: 1}, {lexeme: imp.sg}]}, {surface: dir, lexemes: [{lexeme: di, base: true, n: 2, head: 1, rel: 'expl:pv'}, {lexeme: dat}]}, {surface: di, lexemes: [{lexeme: der, base: true},
             {lexeme: pl}, {lexeme: acc}]}, {surface: Fiaß, lexemes: [{lexeme: fuass, base: true}, {lexeme: pl}, {lexeme: acc}]}]
       reverse: Wosch dir di Fiaß
   translations:

@@ -32,6 +32,7 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:sechn
+- {id: bar.cf04.own, kind: lesson, introduces: ['lexeme:mi', 'lexeme:di', 'lexeme:si', 'lexeme:ins', 'lexeme:enk']}
 sentences:
 - id: s.cf04.1
   node: bar.cf04.red
@@ -448,6 +449,82 @@ sentences:
   provenance:
     author: llm:claude@bar-closed-first-v1
     status: draft
+- id: s.cf04.57
+  node: bar.cf04.own
+  forms:
+    bar-Latn/moser:
+      text: I siach mi.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: siach, lexemes: [{lexeme: sechn, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 2, rel: 'expl:pv'}, {lexeme: acc}]}]
+      reverse: I siach mi
+  translations:
+    en: I (|can )see myself.
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.cf04.58
+  node: bar.cf04.own
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Siachsch di?
+      tokens: [{surface: Siachsch, lexemes: [{lexeme: sechn, base: true, n: 1}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: di, lexemes: [{lexeme: di, base: true, n: 2, head: 1, rel: 'expl:pv'}, {lexeme: acc}]}]
+      reverse: Siachsch di
+  translations:
+    en: (Do|Can) you see yourself?
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.cf04.59
+  node: bar.cf04.own
+  forms:
+    bar-Latn/moser:
+      text: Er siacht si.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: siacht, lexemes: [{lexeme: sechn, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: si, lexemes: [{lexeme: si, base: true, n: 3, head: 2, rel: 'expl:pv'}, {lexeme: acc}]}]
+      reverse: Er siacht si
+  translations:
+    en: He (sees|can see) himself.
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.cf04.60
+  node: bar.cf04.own
+  forms:
+    bar-Latn/moser:
+      text: Mir sechn ins.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sechn, lexemes: [{lexeme: sechn, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: ins, lexemes: [{lexeme: ins, base: true, n: 3, head: 2, rel: 'expl:pv'}, {lexeme: acc}]}]
+      reverse: Mir sechn ins
+  translations:
+    en: We (|can )see (ourselves|each other|one another).
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.cf04.61
+  node: bar.cf04.own
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: Sechts enk?
+      tokens: [{surface: Sechts, lexemes: [{lexeme: sechn, base: true, n: 1}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: enk, lexemes: [{lexeme: enk, base: true, n: 2, head: 1, rel: 'expl:pv'}, {lexeme: acc}]}]
+      reverse: Sechts enk
+  translations:
+    en: (Do|Can) you see (yourselves|each other|one another)?
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.cf04.62
+  node: bar.cf04.own
+  forms:
+    bar-Latn/moser:
+      text: Di Kotz siacht si nit.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: siacht, lexemes: [{lexeme: sechn, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: si, lexemes: [{lexeme: si, base: true, n: 4, head: 3, rel: 'expl:pv'}, {lexeme: acc}]}, {surface: nit, lexeme: nit}]
+      reverse: Di Kotz siacht si nit
+  translations:
+    en: The cat (doesn't|does not|can't|cannot) see (itself|herself|himself).
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
 - id: s.cf04.30
   node: bar.cf04.mi
   gate: true
@@ -762,4 +839,32 @@ sentences:
     en: We (see|can see) your (small|little) house.
   provenance:
     author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cf04.63
+  node: bar.cf04.own
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Kotz siacht si.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: siacht, lexemes: [
+            {lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: si, lexemes: [{lexeme: si, base: true}, {lexeme: acc}]}]
+      reverse: Di Kotz siacht si
+  translations:
+    en: The cat (sees|can see) (itself|herself|himself).
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.cf04.64
+  node: bar.cf04.own
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der Hund siacht si nit.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: siacht, lexemes: [
+            {lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: si, lexemes: [{lexeme: si, base: true}, {lexeme: acc}]}, {surface: nit, lexeme: nit}]
+      reverse: Der Hund siacht si nit
+  translations:
+    en: The dog (can't|cannot|doesn't|does not) see (itself|himself|herself).
+  provenance:
+    author: llm:claude@bar-gates-reflexives
     status: draft
