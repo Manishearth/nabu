@@ -27,11 +27,13 @@ import {
   plannable,
   practicableMistakes,
   readingsShown,
+  replayAtoms,
   MAIN_TRACK,
   replayFor,
   scriptPathOf,
   wordCounts,
   hasClosedClasses,
+  type AtomMemories,
   type LearnerState,
   type NodeStatus,
   type PaceChoice,
@@ -1257,8 +1259,14 @@ interface Setup {
 /** What the player starts a session's exercises with: retries, or the placement test's search. */
 const startOptions = (request: SessionRequest, planned: SessionPlan) => ({ retries: request.mode !== "placement", ...(planned.placement === undefined ? {} : { adaptive: planned.placement.test }) });
 
+/**
+ * What the learner has shown of the course's rules (ADR 0172 §2), where it has words to build for them (§4): read
+ * from the course's log as a session opens, since the learner state holds none of it.
+ */
+const atomsFor = async (course: CourseView, store: EventStore): Promise<AtomMemories | undefined> => (course.builds === true ? replayAtoms(course, await store.eventsOf(course.id)) : undefined);
+
 /** Plans a new session from the learner's state as it opens (§9.4); its plan is kept from when it starts until it ends (S3). */
-const plannedSetup = (props: SessionProps, route: string): Setup => {
+const plannedSetup = (props: SessionProps, route: string, atoms: AtomMemories | undefined): Setup => {
   const { loaded, request, state, speechTiers } = props;
   const { course } = loaded;
   const seed = seedFor();
@@ -1275,7 +1283,7 @@ const plannedSetup = (props: SessionProps, route: string): Setup => {
   const pace = paceOf(course, state, now.toISOString(), paceChoiceOf(course.id), facetsOff).band;
   // Reading cards ask the tradition the learner reads in, with its own progress (ADR 0138).
   const reading = storedTradition(course.orthography);
-  const planned = plan(course, state, request, { now: now.toISOString(), today: localDate(now), seed, speech, pace, facetsOff, reading, gates: true, ...(exclude.size > 0 ? { exclude } : {}) });
+  const planned = plan(course, state, request, { now: now.toISOString(), today: localDate(now), seed, speech, pace, facetsOff, reading, gates: true, atoms, ...(exclude.size > 0 ? { exclude } : {}) });
   const session = uuidv7(now.getTime());
   const open: OpenSession | undefined = planned.exercises.length === 0 ? undefined : { route, course: course.id, session, seed, bundle: loaded.manifest.id, opened: now.getTime(), plan: planned };
   return { seed, planned, session, open };
@@ -1289,6 +1297,10 @@ const Session = (props: SessionProps): JSX.Element => {
   const { loaded, request, game, gameConfig, store } = props;
   const route = href({ tag: "session", course: loaded.course.id, orthography: loaded.course.orthography, request });
   const [opened, setOpened] = useState<{ readonly setup: Setup } | "gate" | undefined>(undefined);
+  const openNew = async (live: () => boolean): Promise<void> => {
+    const atoms = await atomsFor(loaded.course, store);
+    if (live()) setOpened({ setup: plannedSetup(props, route, atoms) });
+  };
   const known = plannable(loaded.course, request);
   useEffect(() => {
     if (!known) return;
@@ -1305,7 +1317,7 @@ const Session = (props: SessionProps): JSX.Element => {
         // Decided once, when the session opens: answering inside it never closes the gate on it.
         setOpened("gate");
       } else {
-        setOpened({ setup: plannedSetup(props, route) });
+        void openNew(() => live);
       }
     });
     return () => {
@@ -1316,7 +1328,7 @@ const Session = (props: SessionProps): JSX.Element => {
   if (!known) return <Missing course={loaded.course} />;
   if (opened === undefined) return <Loading />;
   return opened === "gate" ? (
-    <GateEmpty course={loaded.course} game={game} gameConfig={gameConfig} onOpen={() => setOpened({ setup: plannedSetup(props, route) })} />
+    <GateEmpty course={loaded.course} game={game} gameConfig={gameConfig} onOpen={() => void openNew(() => true)} />
   ) : (
     <SessionBody {...props} setup={opened.setup} route={route} />
   );

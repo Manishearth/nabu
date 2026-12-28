@@ -4,7 +4,7 @@
  * not eligible), `grade` turns a response into an outcome. Randomness comes
  * from the injected seeded Rng only.
  */
-import type { BundleComposed, BundleLabel, BundleLexeme, BundleSentence, LexemeId, PartId, Persons, Question, SchemeId, Skill, TaggedText, Token, UdFeatures } from "@nabu/schema";
+import type { BundleBuild, BundleComposed, BundleLabel, BundleLexeme, BundleSentence, LexemeId, PartId, Persons, Question, SchemeId, Skill, TaggedText, Token, UdFeatures } from "@nabu/schema";
 import { literalAccept } from "../accept/notation.ts";
 import { glossUnits } from "../match/gloss.ts";
 import { compileAcceptSet, grade, lexiconKey, type CompiledAcceptSet } from "../match/grade.ts";
@@ -33,7 +33,7 @@ import type {
   MatchPairs,
   MinimalPair,
   Outcome,
-  PartsWhole,
+  PartsWhole, WordBuild,
   ReadingDisambiguation,
   SkillRef,
   Transcribe,
@@ -141,6 +141,9 @@ export const TEMPLATES: Readonly<Record<TemplateId, TemplateInfo>> = {
   // Taken apart: several picks among a few, as hard as a sentence arranged from tiles. Guesses, until
   // answers say otherwise (REVIEW on real logs). One of each a session.
   "parts-whole": { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 0.2, perSession: 1 },
+  // The same with a word the learner has never seen so (ADR 0172 §4), and no sentence to help: a little harder. A guess
+  // (REVIEW on real logs).
+  "word-build": { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 0.4, perSession: 1 },
   "whole-parts": { facet: "recognize", modality: { audioOut: false, mic: false, input: "tiles" }, prior: 0.0, perSession: 1 },
   // Sentences composed by the rules (ADR 0171). A transformation shows the sentence and asks only what the change
   // makes of it: easier than typing a sentence from its meaning, harder than a word from its parts. Typing a
@@ -1447,6 +1450,24 @@ export const makePartsWhole = (ctx: MakeContext, s: BundleSentence): PartsWhole 
 };
 
 /**
+ * A word the course never writes, to be built from its parts (ADR 0172 §4, 3). None where the orthography asks
+ * nothing of it, where a part cannot be named, or where a word the card shows would be taken for it.
+ */
+export const makeWordBuild = (course: CourseView, build: BundleBuild): WordBuild | undefined => {
+  const { orthography } = course;
+  const form = build.forms[orthography];
+  const token = form?.text.tokens[0];
+  if (form === undefined || token === undefined) return undefined;
+  const wordParts = wordPartsOf(course, token);
+  if (wordParts === undefined || formsOf(wordParts, new Set(build.parts)).length === 0) return undefined;
+  const set = compileAcceptSet(form.accept, profileOf(course, orthography));
+  if (!set.ok) return undefined;
+  const { words: lexicon, inflected, forms } = spellingsIn(course, orthography);
+  if (wordParts.some((p) => p.text !== undefined && isCorrect(grade(set.value, surfaceOf(p.text), { lexicon, inflected, forms }).verdict))) return undefined;
+  return { template: "word-build", id: id("word-build", build.id), item: build.id, parts: build.parts, orthography, wordParts, whole: form.text, accept: form.accept };
+};
+
+/**
  * The values a named form adds to a word of a part of speech: those that are not the cell its
  * lexemes are cited in (the lexicon's `bare`; all of them where the language names no such cell).
  * "Feminine" adds the feminine; "feminine plural", the feminine and the plural.
@@ -2725,6 +2746,7 @@ export const gradeExercise = (ex: Exercise, response: Response, grader: Grader):
         ? graded(grader, ex, `${surfaceOf(ex.before)}${response.text}${surfaceOf(ex.after)}`, ex.canonical)
         : mismatch(ex, response);
     case "parts-whole":
+    case "word-build":
       return response.tag === "text" ? graded(grader, ex, response.text, ex.whole) : mismatch(ex, response);
     case "transform":
     case "compose-gloss":
@@ -2791,6 +2813,7 @@ export const solutionOf = (ex: Exercise): TaggedText | undefined => {
     case "transcribe":
       return ex.reading;
     case "parts-whole":
+    case "word-build":
       return ex.whole;
     case "transform":
     case "compose-gloss":
@@ -2852,6 +2875,7 @@ export const promptOf = (ex: Exercise): TaggedText | undefined => {
     case "story-complete":
     case "match-pairs":
     case "letter-pairs":
+    case "word-build": // its prompt is its parts, some named in the support language
     case "compose-gloss": // its prompt is its words' glosses, no text of one language
     case "gate-produce": // a gate is never listed after a session (ADR 0173 §2)
     case "gate-understand":

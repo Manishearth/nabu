@@ -52,7 +52,7 @@ interface PartsListProps {
  * first marked +; the lines in the word's language's direction whatever the chrome's.
  */
 export const PartsList = ({ parts, lang, label, ruby, marks, id, ofItself, note }: PartsListProps): JSX.Element => (
-  <ul className={styles.parts} dir={directionOf(lang)} aria-label={label} id={id} data-parts="">
+  <ul className={styles.parts} dir={directionOf(lang)} aria-label={label} id={id} data-parts="" data-ink-container="parts">
     {parts.map((part) => (
       <li
         key={part.id}

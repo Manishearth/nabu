@@ -403,4 +403,14 @@ left open is settled so, each REVIEW:
 - Not asked at all: an atom left no word by these (a listed stem's; uz's voicing, on the one word its gate asks), and
   the endings that merge onto more than a paradigm lists (chg's copula). Spellings and readings are left out.
 
+**The card** (`word-build`, 2026-12-28): a word's parts as a sum and a field, no sentence around them, graded as any typed
+word; its endings are credited, its own word being given. A lesson or a review has one slot for it, beside the built
+word's of ADR 0152, taken once the typed sentences have theirs and only where the session can still come near its target.
+`wordsToBuild` offers words whose lesson is done, whose own word is recognized and whose endings were each read right, for
+an atom not yet established that the learner never met on that word: the atoms fewest words have shown come first (§6).
+A sound change stands for no lexeme of the answer, so a word built right shows it too. The planner is given the atoms'
+memories, which the learner state does not hold: the app reads them from the course's log as a session opens. In a
+simulated month (gates open, main track) an able learner established 10 of uz's 31 atoms and 13 of chg's 58 where sessions
+without the card reached one, their success within three points; a weak learner shows hardly any. Tuning it is step 7.
+
 What is left of §8 is [#600](https://github.com/iwsfutcmd/nabu/issues/600).

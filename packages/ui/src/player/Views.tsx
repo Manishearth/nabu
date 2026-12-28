@@ -26,6 +26,7 @@ import type {
   MinimalPair,
   Outcome,
   PartsWhole,
+  WordBuild,
   ReadingDisambiguation,
   SelectImage,
   SelfRating,
@@ -1664,6 +1665,33 @@ export const PartsWholeView = (props: Props<PartsWhole>): JSX.Element => {
       />
       {/* Last, where the room kept for it (P15) leaves the sentence, its parts and the field together. */}
       <AnswerAudio props={props} />
+    </div>
+  );
+};
+
+/**
+ * A word built that the course never writes (ADR 0172 §4): its parts as a sum, as `PartsWholeView` shows
+ * them, and the field, with no sentence around them.
+ */
+export const WordBuildView = (props: Props<WordBuild>): JSX.Element => {
+  const { ex } = props;
+  const t = useTranslator();
+  return (
+    <div className={styles.body}>
+      <PartsList
+        parts={ex.wordParts}
+        lang={ex.whole.lang}
+        label={t.format("player.parts.label")}
+        ruby={props.ruby}
+        marks={props.marks}
+        id={partId(props.ids, "prompt")}
+      />
+      <TypedAnswer
+        props={props}
+        label={t.format("player.word-build.label")}
+        answer={ex.whole}
+        parts={["prompt"]}
+      />
     </div>
   );
 };

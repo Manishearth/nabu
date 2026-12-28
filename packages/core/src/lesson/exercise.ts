@@ -42,6 +42,7 @@ export type TemplateId =
   | "word-write"
   // A word and its parts (ADR 0152): built from them, and taken apart.
   | "parts-whole"
+  | "word-build"
   | "whole-parts"
   // Sentences composed by the rules (ADR 0171): one changed, and one asked by its words' glosses.
   | "transform"
@@ -395,6 +396,20 @@ export interface PartsWhole extends Common {
 }
 
 /**
+ * A word built from its parts that the course never writes (ADR 0172 §4, 3): a word the learner knows, with
+ * endings met on other words. It stands alone: no sentence of the course has it (`item` is its id in its unit's `builds`).
+ */
+export interface WordBuild extends Common {
+  readonly template: "word-build";
+  /** The word's parts, in the word's order. */
+  readonly wordParts: readonly WordPart[];
+  /** The word itself: the answer. */
+  readonly whole: TaggedText;
+  /** The word, and the spellings of it the orthography takes, as an accept set. */
+  readonly accept: string;
+}
+
+/**
  * Whole to parts (ADR 0152): a sentence with one word marked. The learner picks that word's parts
  * (its base lexeme, and the form and other lexemes it carries here) among others; every part, and no other.
  * What the sentence means is shown once the card is answered: before, it would name the parts.
@@ -686,6 +701,7 @@ export type Exercise =
   | VocalizeBuild
   | Transcribe
   | PartsWhole
+  | WordBuild
   | WholeParts
   | Transform
   | ComposeGloss

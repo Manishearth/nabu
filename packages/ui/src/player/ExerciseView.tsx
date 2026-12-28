@@ -18,6 +18,7 @@ import {
   ListenTypeView,
   MatchPairsView,
   PartsWholeView,
+  WordBuildView,
   SelectImageView,
   SpeakView,
   SpeechView,
@@ -67,6 +68,7 @@ export const INSTRUCTIONS: Readonly<Record<Exercise["template"], MessageId>> = {
   "word-read": "player.instruction.word-read",
   "word-write": "player.instruction.word-write",
   "parts-whole": "player.instruction.parts-whole",
+  "word-build": "player.instruction.word-build",
   "whole-parts": "player.instruction.whole-parts",
   transform: "player.instruction.transform",
   "compose-gloss": "player.instruction.compose-gloss",
@@ -138,6 +140,8 @@ export const ExerciseView = (props: ViewProps & ViewExtras): JSX.Element => {
       return <TranscribeView {...props} ex={ex} />;
     case "parts-whole":
       return <PartsWholeView {...props} ex={ex} />;
+    case "word-build":
+      return <WordBuildView {...props} ex={ex} />;
     case "whole-parts":
       return <WholePartsView {...props} ex={ex} />;
     case "transform":

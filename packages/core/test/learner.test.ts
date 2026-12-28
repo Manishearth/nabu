@@ -164,6 +164,7 @@ const draftFor = (ex: Exercise, bad: boolean): Draft => {
     case "complete-translation":
       return { tag: "text", text: bad ? "zzz" : surfaceOf(ex.blank) };
     case "parts-whole":
+    case "word-build":
       return { tag: "text", text: bad ? "zzz" : surfaceOf(ex.whole) };
     case "whole-parts":
       return { tag: "tiles", order: bad ? ex.solution.slice(1) : ex.solution };

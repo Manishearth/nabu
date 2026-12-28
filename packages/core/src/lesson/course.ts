@@ -62,6 +62,8 @@ export interface CourseView {
   readonly wordParts?: true | undefined;
   /** The course asks sentences composed by its rules (ADR 0171): `transform` and `compose-gloss` are planned. */
   readonly composed?: true | undefined;
+  /** The course asks words it never writes, built from their parts (ADR 0172 §4): `word-build` is planned. */
+  readonly builds?: true | undefined;
   /** The registers the course's sentences are in where they say nothing else (ADR 0147): apc is colloquial throughout. */
   readonly registers?: readonly string[] | undefined;
   /** Situations that call for each register it teaches (ADR 0175), which a unit's prompts may name in its place. */
@@ -245,6 +247,7 @@ export const assembleCourse = (bundle: CourseFiles, orthography?: string): Resul
     ...(manifest.placement === undefined ? {} : { placement: manifest.placement }),
     ...(manifest.wordParts === true ? { wordParts: true as const } : {}),
     ...(manifest.composed === true ? { composed: true as const } : {}),
+    ...(manifest.builds === true ? { builds: true as const } : {}),
     ...(manifest.registers === undefined ? {} : { registers: manifest.registers }),
     ...(manifest.situations === undefined ? {} : { situations: manifest.situations }),
     ...(moved === undefined ? {} : { moved }),

@@ -90,6 +90,7 @@ const rightTo = (ex: Exercise): Draft => {
     case "vocalize-build":
       return { tag: "text", text: surfaceOf(ex.vocalized) };
     case "parts-whole":
+    case "word-build":
       return { tag: "text", text: surfaceOf(ex.whole) };
     case "whole-parts":
       return { tag: "tiles", order: ex.solution };

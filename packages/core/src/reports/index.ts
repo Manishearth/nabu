@@ -174,8 +174,11 @@ const contextOf = (course: CourseView | undefined, s: ItemReport): ItemContext |
   // Every track's units (ADR 0162): the filer reads the course's main view, a report may come from any track.
   const whole = course.allUnits === undefined ? course : { ...course, units: course.allUnits };
   // A gate's sentence is no correctable (a gate offers no correction, ADR 0172), but a claim on a gate card names it (#479).
+  // Nor is a word to build that the course never writes (ADR 0172 §4): the rules made it, and it has no source to edit.
+  const build = step === undefined ? whole.units.flatMap((u) => u.builds ?? []).find((b) => b.id === s.item) : undefined;
   const found =
     correctable(whole, s.item, step) ??
+    (build === undefined ? undefined : { kind: "word" as const, item: build.id, forms: Object.fromEntries(Object.entries(build.forms).map(([o, f]) => [o, f.text])), translation: undefined }) ??
     (sentence === undefined
       ? undefined
       : { kind: "sentence" as const, item: sentence.id, forms: Object.fromEntries(Object.entries(sentence.forms).map(([o, f]) => [o, f.text])), translation: sentence.translations[course.supportKey]?.text });

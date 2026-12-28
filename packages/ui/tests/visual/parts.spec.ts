@@ -5,6 +5,8 @@
  * answered wrongly.
  * Cantonese plans neither card (one form, nothing to tell it from), and no orthography that is
  * written vertically plans them yet: there is no vertical cell to show.
+ * A word built that the course never writes (ADR 0172 §4) has stories of its own courses, one written each way,
+ * in each UI.
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
@@ -99,6 +101,39 @@ for (const cell of cells()) {
       expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.help}`)).toEqual([]);
       expect(errors).toEqual([]);
       if (comparesPixels) await expect(player).toHaveScreenshot(`parts__${cell.name}__${screen}.png`);
+    });
+  }
+}
+
+const NEW_WORDS = [
+  ["new-word", "ltr"],
+  ["new-word-rtl", "rtl"],
+  ["new-word-wrong", "rtl"],
+] as const;
+
+for (const cell of cells()) {
+  if (cell.target !== "uz-Latn" || cell.writingMode !== "horizontal-tb") continue;
+  for (const [screen, dir] of NEW_WORDS) {
+    test(`parts: ${cell.ui} × ${screen}`, async ({ page }) => {
+      await page.goto(storyUrl(`player-parts--${screen}`, cellGlobals(cell)));
+      await settle(page, "[data-lesson-player]");
+      const player = page.locator("[data-lesson-player]");
+      await expect(player).toHaveAttribute("data-template", "word-build");
+      const parts = player.locator("[data-parts]").first();
+      await expect(parts).toHaveAttribute("dir", dir);
+      expect(await parts.locator("[data-part]").count()).toBeGreaterThanOrEqual(2);
+      await expect(parts.locator("[data-part-own]")).toHaveCount(1);
+      await expect(player.locator("[data-answer-input]")).toHaveAttribute("dir", dir);
+      if (screen === "new-word-wrong") {
+        await expect(player.locator("[data-feedback]")).toHaveAttribute("data-verdict", /^WRONG/u);
+        await expect(player.locator("[data-solution]")).toBeVisible();
+      } else await expect(player.locator("[data-feedback]")).toHaveCount(0);
+      const used = await platformFonts(page, "[data-lesson-player] :is(h2, p, label, button, [data-kind], ruby, rt, li)");
+      expect(used.filter((u) => !u.custom), "system-font fallback").toEqual([]);
+      await expectNoClipping(page, player);
+      const axe = await new AxeBuilder({ page }).include("[data-lesson-player]").analyze();
+      expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+      if (comparesPixels) await expect(player).toHaveScreenshot(`parts__${cell.ui}__${screen}.png`);
     });
   }
 }
