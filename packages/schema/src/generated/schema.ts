@@ -5425,7 +5425,7 @@ export interface PhraseRole {
 export interface Bare {
   readonly where?: UdFeatures19;
   /**
-   * What determines it: a word that depends on it by `rel`, with the values of `has` where stated (es al and del, prepositions that hold the article: `case` with a Number of its own), and not of the semantic class `notSemantic` (es mucho says how much, and leaves the noun as bare as it was: mucho café, never mucho sillón). A word before it that states no head counts too where its part of speech merges by `rel` and only words that agree with it stand between. Unstated, nothing does: a name is bare whatever stands beside it.
+   * What determines it: a word that depends on it by `rel`, with the values of `has` where stated (es al and del, prepositions that hold the article: `case` with a Number of its own; bar afn, which writes the article beside its preposition: a Number one of its lexemes brings), and not of the semantic class `notSemantic` (es mucho says how much, and leaves the noun as bare as it was: mucho café, never mucho sillón). A word before it that states no head counts too where its part of speech merges by `rel` and only words that agree with it stand between. Unstated, nothing does: a name is bare whatever stands beside it.
    *
    * @minItems 1
    */
@@ -5440,6 +5440,12 @@ export interface Bare {
    * @minItems 1
    */
   readonly stands: readonly Slug[];
+  /**
+   * The semantic classes whose words never stand bare with the values of `where` (es hermano, a relation each has to the other: somos hermanos, but soy su hermano, never soy hermano). Read by core `swapsAt`: a subject put in that would leave such a word so (nosotras somos hermanas: yo soy hermana) is refused, unless it stood so already.
+   *
+   * @minItems 1
+   */
+  readonly never?: readonly Slug[];
   /**
    * Parts of speech whose words, directly beside it, may be one name with it (abuela Cachita, tía Marisol, don Pepe): a bare word there is given no other, since the words do not say which they are.
    *
