@@ -44,7 +44,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 - Gate pools (#87): `llm:claude@sk-gates-v1`, written by `nabu gates build` from the library's specs
   (`nabu/notes/sk/gates/`: README, gen.py, closed.py, words.py, dump.py, sk.txt, extra*.txt). Rebuild with `nabu gates
   unwrite ... --author llm:claude@sk-gates-v1` and then build again. The specs are the source, not the gate YAML.
-  The subject's own thing is svoj, never môj or náš of the subject (#601), and svoj is not taught yet (#697): a line about
+  The subject's own thing is svoj, never môj or náš of the subject (#601), taught in sk.u05.own and sk.cf04.own (#697): a line about
   my thing has another subject (Vidíš moju knihu?), in lessons and specs alike.
   Every gate target has its gates (#366). Lesson lines written for gates (`llm:claude@sk-lessons-366`, library
   `lessons366.txt`): an ending one track's lessons write, every track's lessons must write (the builder refuses the

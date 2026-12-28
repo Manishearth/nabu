@@ -32,7 +32,7 @@ lexicon lists without a form, and the next word is passed so a preposition can t
 | cf01 | the personal pronouns; byť's present; a, nie, áno | 55, 85 |
 | cf02 | ten, tento; kto, čo; kde, tu, tam; aký, ako, prečo; ale, alebo | 58-59, 94-97, 101-106 |
 | cf03 | môj, tvoj, jeho, jej, náš, váš, ich; mať; ne- on a verb; the accusative; ani | 57, 85 |
-| cf04 | the present and its persons; ísť, kam; čo as an object; tiež, ešte, už | 78-85 |
+| cf04 | the present and its persons; ísť, kam; čo as an object; tiež, ešte, už; svoj, the subject's own | 58, 78-85 |
 | cf05 | chcieť, môcť, musieť, vedieť with the infinitive; treba | 73, 85 |
 | cf06 | v, na, o, po, pri with the locative; do, z, od, u, bez, vedľa, okolo with the genitive; k; cez, pre; kde, kam, odkiaľ | 99-105 |
 | cf07 | the pronouns' cases, short and long; the dative; s, pred, za, nad, pod, medzi with the instrumental | 55-56, 99-105 |
@@ -62,7 +62,7 @@ hovoriť, vidieť, ísť, učiť sa, dať si, napísať, poď; doma, domov, več
   kým; čoho, čomu, čom, čím), môj's animate accusative and its genitive and dative (môjho, môjmu), jeden's
   feminine and masculine accusatives (jednu, jedného), ku (k's spelled variant: ku mne). cf07 and cf11 end with a
   sentence for each.
-- **Not taught**: svoj (the reflexive possessive; the sentences avoid the subject's own thing), niekto, žiadny, sám,
+- **Not taught**: niekto, žiadny, sám,
   the numbers above twenty but the tens, the ordinals as closed words, the verbal aspect as a system (each partner is
   a lexeme of its own), the vocative remnants.
 
@@ -92,6 +92,7 @@ hovoriť, vidieť, ísť, učiť sa, dať si, napísať, poď; doma, domov, več
 | DET | jej.poss | jej | her; hers | cf03 | sk.cf03.his-her |
 | DET | môj | môj | my; mine | cf03 | sk.cf03.my-your |
 | DET | náš | náš | our; ours | cf03 | sk.cf03.his-her |
+| DET | svoj | svoj | one's own (the subject's) | cf04 | sk.cf04.own |
 | DET | tvoj | tvoj | your (ty); yours | cf03 | sk.cf03.my-your |
 | DET | váš | váš | your (vy); yours | cf03 | sk.cf03.his-her |
 | DET | iný | iný | other, another, different | cf11 | sk.cf11.every |
