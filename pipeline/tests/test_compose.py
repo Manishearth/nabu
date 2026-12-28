@@ -745,3 +745,18 @@ def test_a_relation_follows_its_word() -> None:
         {"lexemes": [{"lexeme": "lexeme:y", "n": 3}]},
         {"lexemes": [{"lexeme": "lexeme:z", "n": 4, "head": 3, "rel": "obj"}]},
     ]
+
+
+def test_a_pronoun_ships_in_each_number(core_cli: CoreCli) -> None:
+    # #693: sk on chooses its number where the verb marks it, and each is a line of its own. The
+    # singular, once the only one, keeps its id.
+    _diags, compiled = compiled_course(core_cli, "sk")
+    assert compiled is not None
+    texts = {
+        c.id: "".join(t.surface for t in next(iter(c.forms.values())).text.tokens)
+        for unit in compiled.units
+        for c in unit.composed or []
+    }
+    assert texts["s.cf01.20.c1-on"] == "On tam nie je."
+    assert texts["s.cf01.20.c1-on~Plur"] == "Oni tam nie sú."
+    assert len(set(texts.values())) == len(texts)

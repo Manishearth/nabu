@@ -16,6 +16,7 @@ from nabu import yamlio
 from nabu.cli import app
 from nabu.corecli import CoreCli
 from nabu.corrections import (
+    COMPOSED_ID,
     Outcome,
     apply,
     edit_notation,
@@ -530,6 +531,17 @@ def test_a_composed_sentence_is_listed_with_its_source_never_applied(
     assert second.reason == "s.9999.c1-ali is not in the course source"
     text = summary(outcome)
     assert "this swap is ungrammatical" in text and "سلام علی!" in text
+
+
+def test_a_composed_id_names_its_source() -> None:
+    # A lexeme's id may hold dots, and a line may say a value chosen (#693).
+    for item, source in (
+        ("s.u29.16.c2-maduro.noun", "s.u29.16"),
+        ("s.cf01.20.c1-on~Plur", "s.cf01.20"),
+    ):
+        found = COMPOSED_ID.match(item)
+        assert found is not None and found["source"] == source
+    assert COMPOSED_ID.match("s.cf01.20") is None
 
 
 def test_the_command_writes_checks_compiles_and_summarizes(courses: Path, tmp_path: Path) -> None:

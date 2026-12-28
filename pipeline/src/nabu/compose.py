@@ -89,6 +89,9 @@ class Composed:
     #: Known to be absurd (ADR 0186): core's swap says the lexeme put in has semantic classes,
     #: none of which its head's frame expects in its slot. Shipped all the same, marked.
     absurd: bool = False
+    #: The values the lexeme put in chooses here, where core puts it in once for each (sk on, with
+    #: each number: on je, oni sú).
+    chosen: dict[str, str] = field(default_factory=lambda: {})
 
 
 def _taught(units: Sequence[BundleUnit]) -> dict[str, tuple[str, set[str]]]:
@@ -492,6 +495,7 @@ def compose(
                     [put for _, put in others],
                     kind=ask["kind"],
                     absurd=made.get("absurd") is True,
+                    chosen=cast(dict[str, str], made.get("chosen") or {}),
                 )
             )
     return out
