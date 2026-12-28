@@ -36,6 +36,7 @@ from nabu.schema.models import (
     OrthographyProfile,
 )
 
+#: 25: 24 with the words a build card asks (a unit's `builds`, the manifest's; ADR 0172 §4).
 #: 24: 23 with the names of what lexemes have of their own (the lexicon's `ownLabels`, ADR 0177).
 #: 23: 22 with a composed sentence known to be absurd (its swap's `absurd`, ADR 0186).
 #: 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, ADR 0171: what a
