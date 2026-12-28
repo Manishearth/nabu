@@ -262,7 +262,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: چه رنگی دوست دارید؟
-      tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: رنگی, lexemes: [{lexeme: rang, surface: رنگ, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: rang-i}}, {surface: دوست, lexeme: doost-dashtan, readings: {persian-transcription: dust}}, {surface: دارید, lexemes: [{lexeme: doost-dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: رنگی, lexemes: [{lexeme: rang, surface: رنگ, base: true, n: 2, head: 4, rel: obj}, {lexeme: indef, surface: ی}], readings: {persian-transcription: rang-i}}, {surface: دوست, lexeme: doost-dashtan, n: 4, readings: {persian-transcription: dust}}, {surface: دارید, lexemes: [{lexeme: doost-dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: "[شما] (چه|چی) رنگی دوست دارید\nاز چه رنگی خوشتان می\u200cآید"
   translations:
     en: |-
@@ -1813,7 +1813,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: چه رنگی دوست دارید؟
-          tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: رنگی, lexemes: [{lexeme: rang, surface: رنگ, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: rang-i}}, {surface: دوست, lexeme: doost-dashtan, readings: {persian-transcription: dust}}, {surface: دارید, lexemes: [{lexeme: doost-dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+          tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: رنگی, lexemes: [{lexeme: rang, surface: رنگ, base: true, n: 2, head: 4, rel: obj}, {lexeme: indef, surface: ی}], readings: {persian-transcription: rang-i}}, {surface: دوست, lexeme: doost-dashtan, n: 4, readings: {persian-transcription: dust}}, {surface: دارید, lexemes: [{lexeme: doost-dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       translations:
         en: What colour do you like?
   - line:

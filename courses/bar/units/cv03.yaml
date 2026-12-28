@@ -536,7 +536,7 @@ sentences:
     bar-Latn/moser:
       text: Du mogsch in Kas essn.
       tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: mogsch, lexemes: [{lexeme: megn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: in, lexemes: [{lexeme: der,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kas, lexemes: [{lexeme: kas, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: inf}]}]
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kas, lexemes: [{lexeme: kas, base: true, n: 4, head: 5, rel: obj}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true, n: 5}, {lexeme: inf}]}]
       reverse: Du mogsch in Kas essn
   translations:
     en: You like to eat the cheese.
@@ -958,7 +958,7 @@ sentences:
     bar-Latn/moser:
       text: Du willsch in Kas essn.
       tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: willsch, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: in, lexemes: [{lexeme: der,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kas, lexemes: [{lexeme: kas, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: inf}]}]
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kas, lexemes: [{lexeme: kas, base: true, n: 4, head: 5, rel: obj}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true, n: 5}, {lexeme: inf}]}]
       reverse: Du willsch in Kas essn
   translations:
     en: You want to eat the cheese.

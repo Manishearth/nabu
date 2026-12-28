@@ -557,7 +557,7 @@ sentences:
     bar-Latn/moser:
       text: I mog 's Brot essn.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: mog, lexemes: [{lexeme: megn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: '''s', lexemes: [{lexeme: der,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: inf}]}]
+              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true, n: 4, head: 5, rel: obj}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true, n: 5}, {lexeme: inf}]}]
       reverse: I mog 's Brot essn
   translations:
     en: I like to eat the bread.
@@ -571,7 +571,7 @@ sentences:
     bar-Latn/moser:
       text: I mog in Kas essn.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: mog, lexemes: [{lexeme: megn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kas, lexemes: [{lexeme: kas, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: inf}]}]
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kas, lexemes: [{lexeme: kas, base: true, n: 4, head: 5, rel: obj}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true, n: 5}, {lexeme: inf}]}]
       reverse: I mog in Kas essn
   translations:
     en: I like to eat the cheese.
@@ -700,7 +700,7 @@ sentences:
     bar-Latn/moser:
       text: I will 's Brot essn.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: will, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: '''s', lexemes: [{lexeme: der,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: inf}]}]
+              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true, n: 4, head: 5, rel: obj}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true, n: 5}, {lexeme: inf}]}]
       reverse: I will 's Brot essn
   translations:
     en: I want to eat the bread.
@@ -714,7 +714,7 @@ sentences:
     bar-Latn/moser:
       text: I will in Kas essn.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: will, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kas, lexemes: [{lexeme: kas, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: inf}]}]
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kas, lexemes: [{lexeme: kas, base: true, n: 4, head: 5, rel: obj}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true, n: 5}, {lexeme: inf}]}]
       reverse: I will in Kas essn
   translations:
     en: I want to eat the cheese.
@@ -1061,7 +1061,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: I will Speck fir mei Mamme kafn.
-          tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: will, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Speck, lexemes: [{lexeme: speck, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: fir, lexeme: fir}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: kafn, lexemes: [{lexeme: kafn, base: true}, {lexeme: inf}]}]
+          tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: will, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Speck, lexemes: [{lexeme: speck, base: true, n: 3, head: 7, rel: obj}, {lexeme: sg}, {lexeme: acc}]}, {surface: fir, lexeme: fir}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: kafn, lexemes: [{lexeme: kafn, base: true, n: 7}, {lexeme: inf}]}]
       translations:
         en: I want to buy speck for my mum.
   - line:

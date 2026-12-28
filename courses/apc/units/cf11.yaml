@@ -451,13 +451,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: بدّي تمانتعشر دفتر، مش تسعتعشر دفتر.
-      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: تمانتعشر, lexemes: [{lexeme: tmenta3sh, surface: تمانت, base: true}, {lexeme: ta3sh, surface: عشر}]}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true},
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true, n: 1}, {lexeme: poss-1sg, surface: ي}]}, {surface: تمانتعشر, lexemes: [{lexeme: tmenta3sh, surface: تمانت, base: true}, {lexeme: ta3sh, surface: عشر}]}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true, n: 5, head: 1, rel: obj},
             {lexeme: sg}]}, {surface: مش, lexeme: mish}, {surface: تسعتعشر, lexemes: [{lexeme: tsa3ta3sh, surface: تسعت, base: true}, {lexeme: ta3sh, surface: عشر}]}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
       reverse: بدّي تمانتعشر دفتر مش تسعتعشر دفتر
     apc-Latn/arabizi:
       text: baddi tmenta3shar daftar, mish tsa3ta3shar daftar.
-      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: tmenta3shar, lexemes: [{lexeme: tmenta3sh, surface: tmenta, base: true}, {lexeme: ta3sh, surface: 3shar}]}, {surface: daftar, lexemes: [{lexeme: dafter,
-              base: true}, {lexeme: sg}]}, {surface: mish, lexeme: mish}, {surface: tsa3ta3shar, lexemes: [{lexeme: tsa3ta3sh, surface: tsa3ta, base: true}, {lexeme: ta3sh, surface: 3shar}]}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true, n: 1}, {lexeme: poss-1sg, surface: i}]}, {surface: tmenta3shar, lexemes: [{lexeme: tmenta3sh, surface: tmenta, base: true}, {lexeme: ta3sh, surface: 3shar}]}, {surface: daftar, lexemes: [{lexeme: dafter,
+              base: true, n: 5, head: 1, rel: obj}, {lexeme: sg}]}, {surface: mish, lexeme: mish}, {surface: tsa3ta3shar, lexemes: [{lexeme: tsa3ta3sh, surface: tsa3ta, base: true}, {lexeme: ta3sh, surface: 3shar}]}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
       reverse: baddi tmenta3shar daftar mish tsa3ta3shar daftar
   translations:
     en: |-

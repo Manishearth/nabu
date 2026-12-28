@@ -1246,12 +1246,12 @@ stories:
       forms:
         apc-Arab/standard:
           text: بدّي المنقوشة! وفي قهوة؟
-          tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: المنقوشة, lexemes: [{lexeme: el, surface: ال}, {lexeme: man2oushe, surface: منقوشة,
-                  base: true}, {lexeme: sg}]}, {surface: وفي, lexemes: [{lexeme: w, surface: و}, {lexeme: fi, surface: في, base: true}]}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true, n: 1}, {lexeme: poss-1sg, surface: ي}]}, {surface: المنقوشة, lexemes: [{lexeme: el, surface: ال}, {lexeme: man2oushe, surface: منقوشة,
+                  base: true, n: 4, head: 1, rel: obj}, {lexeme: sg}]}, {surface: وفي, lexemes: [{lexeme: w, surface: و}, {lexeme: fi, surface: في, base: true, n: 6}]}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true, n: 7, head: 6, rel: nsubj}, {lexeme: sg}]}]
         apc-Latn/arabizi:
           text: baddi el man2oushe! w fi ahwe?
-          tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: el, lexeme: el}, {surface: man2oushe, lexemes: [{lexeme: man2oushe, base: true},
-                {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: fi, lexeme: fi}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true, n: 1}, {lexeme: poss-1sg, surface: i}]}, {surface: el, lexeme: el}, {surface: man2oushe, lexemes: [{lexeme: man2oushe, base: true, n: 4, head: 1, rel: obj},
+                {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: fi, lexeme: fi, n: 6}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true, n: 7, head: 6, rel: nsubj}, {lexeme: sg}]}]
       translations:
         en: I want the man'oushe! And is there coffee?
   - line:
