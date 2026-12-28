@@ -4,7 +4,7 @@
   [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0176 …"; "Good, but don't
   worry about giving every N/Adj an origin. Let's go with a marked/unmarked approach, and rather than giving them an
   origin, just have a mark for, e.g. ezafe-able (if it is indeed a class and not just a set of closed expressions)").
-  Nothing here is built.
+  Built 2026-12-28 as amended (below).
 - Date: 2026-12-14
 - Builds on [0175](0175-speech-levels.md) (a lexical feature with `scopes`: a word is said where every lexeme it is
   made of is said, the merge refusing the rest), [0158](0158-morphology-is-merging-lexemes.md) (a bound lexeme says what
@@ -75,3 +75,8 @@ Is the ezafe's host a class? The references say so, with a limit. It is rarely a
 word as its second member is common (Eckmann 1966 §51, p. 103). It is widely used in poetry, but in prose mostly in
 fixed phrases taken from Persian, or to give a certain sacredness (Schluessel 2018 §10.4). So the mark goes on words
 with evidence, the course's own hosts first (REVIEW). Work: [#599](https://github.com/iwsfutcmd/nabu/issues/599).
+
+Built (2026-12-28, iwsfutcmd/katantra#7): the mark is a stated class of the language, `ezafe`, on fifteen nouns, and the ezafe
+has no allomorph after a word without it (`{none: true, after: {notClass: ezafe}}`), both keys the engine had. A class is no
+value of the word's own, so the mark bears on nothing else: a marked noun still takes an unmarked one's place where no ezafe
+is written. `lexicalSwaps.attested` is gone.

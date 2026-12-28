@@ -386,14 +386,11 @@ def candidates(
     pos: Collection[str],
     lexicon: BundleLexicon,
     known: Collection[str],
-    hosts: Collection[Collection[str]] = (),
 ) -> list[str]:
     """The lexemes word `n` of sentence `item` tries in its base's place (a lexical swap): those of
     `pos` its sentence's place has taught (`known`), neither closed-class nor zero nor the base,
-    and in each of `hosts` (the lexemes the course writes with a bound lexeme the word carries
-    whose hosts the rules cannot yet tell apart: `lexicalSwaps.attested`), in an order fixed by the
-    sentence, the word and the lexeme (a hash: the same in every build and orthography, and no
-    lexeme favoured everywhere). Core decides which of them the word takes."""
+    in an order fixed by the sentence, the word and the lexeme (a hash: the same in every build and
+    orthography, and no lexeme favoured everywhere). Core decides which of them the word takes."""
     out = [
         str(x.id)
         for x in lexicon.lexemes
@@ -402,7 +399,6 @@ def candidates(
         and str(x.id) in known
         and not x.closed
         and not x.zero
-        and all(_id(str(x.id)) in h for h in hosts)
     ]
     return sorted(out, key=lambda x: hashlib.sha256(f"{item}|{n}|{x}".encode()).hexdigest())
 
@@ -513,17 +509,6 @@ def _asks(
     pos_of = {str(x.id): str(x.pos) for x in lexicon.lexemes if x.pos is not None}
     swap_pos: set[str] = {str(p) for p in lexical.pos} if lexical is not None else set()
     each = (lexical.each or 1) if lexical is not None else 0
-    # The lexemes the course writes with each bound lexeme whose hosts must be attested.
-    attested: set[str] = (
-        {_id(str(x)) for x in (lexical.attested or [])} if lexical is not None else set()
-    )
-    hosts_of: dict[str, set[str]] = {a: set() for a in attested}
-    for check in report.checks:
-        on = {_id(str(x["lexeme"])) for x in check.site.written}
-        base_of = next((str(x["lexeme"]) for x in check.site.written if x.get("base")), None)
-        for a in attested & on:
-            if base_of is not None:
-                hosts_of[a].add(_id(base_of))
     bare_pos = {
         str(getattr(p, "value", p))
         for p, role in (report.lang.declared.phrase or {}).items()
@@ -549,16 +534,11 @@ def _asks(
             pos = None if base is None else pos_of.get(base)
             if base is None or pos is None or pos not in swap_pos:
                 continue
-            carried = [
-                hosts_of[_id(str(x["lexeme"]))]
-                for x in w["lexemes"]
-                if _id(str(x["lexeme"])) in hosts_of
-            ]
             # A word of a part of speech that states which of its words stand bare may take one of
             # another (es Abuela, Marisol), and only core knows whether it is bare: every candidate
             # is offered, and core tries the first `tried` that may stand there.
             tries = candidates(
-                f.item, n, base, swap_pos if pos in bare_pos else {pos}, lexicon, known, carried
+                f.item, n, base, swap_pos if pos in bare_pos else {pos}, lexicon, known
             )
             if pos not in bare_pos:
                 tries = tries[:tried]
