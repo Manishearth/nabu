@@ -40,7 +40,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   citation cell as before. yue's 哋 (`pl`) says it merges onto a pronoun (`on: {at: after, pos: [PRON]}`) and is
   written, never a zero; a singular pronoun is the pronoun alone (no zero `sg`); its other tokens of several lexemes
   (呢本, 禮拜六, 四十, 得唔得閒) write words of their own and merge nothing. lzh and tok write one lexeme a token.
-  Their bundles stayed byte-identical (REVIEW). A new token of theirs chooses no value; a new bound lexeme says its `on`.
+  All REVIEW. A new token of theirs chooses no value; a new bound lexeme says its `on`.
 
 ## Gate pool
 - yue's pool (538, `llm:claude@yue-gates-v1`, REVIEW; sources in `nabu/notes/yue/gates`): Han written with no spaces

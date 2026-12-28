@@ -21,7 +21,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 - The units and lexicon were first written by a generator (library: `nabu/notes/bar/generator`); edit the YAML now.
 
 ## Merging
-- bar merges (2026-11-29, packages/katantra/languages/bar/notes/rules.md): its realisation rules are affixes' allomorphs now. A verb's tense or mood
+- bar merges (packages/katantra/languages/bar/notes/rules.md): its endings are affixes' allomorphs; it has no realisation rules. A verb's tense or mood
   is a zero (`pres`; `past` and `sub` only after their classes' verbs) and the person an ending (`1sg` … `3pl`; 3sg ∅
   after a past and in the modals); the command is `imp.sg`/`imp.pl`; `ptcp` is a circumfix (g- … -t, an allomorph's
   `prefix`). A noun takes `sg`/`pl` (by class), then a case zero (`nom`, `acc`, `dat`: the noun marks none); an
