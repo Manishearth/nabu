@@ -495,6 +495,18 @@ sentences:
   provenance:
     author: llm:claude@sk-lessons-366
     status: draft
+- id: s.cf07.37
+  node: sk.cf07.before-behind
+  forms:
+    sk-Latn/standard:
+      text: Nevidím svojho brata.
+      tokens: [{surface: Nevidím, lexemes: [{lexeme: neg}, {lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: svojho, lexemes: [{lexeme: svoj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      reverse: '[Ja] nevidím svojho brata'
+  translations:
+    en: I (don't|do not|can't|cannot) see my [own ]brother.
+  provenance:
+    author: llm:claude@sk-svoj
+    status: draft
 - id: s.cf07.31
   node: sk.cf07.before-behind
   gate: true
@@ -569,4 +581,20 @@ sentences:
     en: She has a lamp.
   provenance:
     author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf07.38
+  node: sk.cf07.before-behind
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: My vidíme svojho brata.
+      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: vidíme, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {
+          surface: svojho, lexemes: [{lexeme: svoj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      reverse: |-
+        My vidíme svojho brata
+        vidíme svojho brata
+  translations:
+    en: We (see|can see) our [own ]brother.
+  provenance:
+    author: llm:claude@sk-gates-svoj
     status: draft
