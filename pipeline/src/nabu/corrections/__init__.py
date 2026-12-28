@@ -49,8 +49,9 @@ from nabu.vocalization import remark, unmarker, word_mark
 from nabu.yamlio import INVISIBLE, FlowList, dump
 
 WORDISH = regex.compile(r"[\p{L}\p{M}\p{N}]")
-#: A composed sentence's id (ADR 0171, composed-review.schema.json): its source's, `.c<n>-<lexeme>`.
-COMPOSED_ID = regex.compile(r"^(?P<source>.+)\.c[0-9]+-[^.]+$")
+#: A composed sentence's id (ADR 0171, composed-review.schema.json): its source's, `.c<n>-<lexeme>`
+#: (a lexeme's id may hold dots: `maduro.noun`), and any values chosen for it (`~Plur`).
+COMPOSED_ID = regex.compile(r"^(?P<source>.+?)\.c[0-9]+-.+$")
 
 
 # ------------------------------------------------------------------------------------- reading

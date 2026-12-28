@@ -260,12 +260,17 @@ def compose_into(
     }
     # What the gate pool says: a composed sentence saying it would show a gate (`gate.seen`).
     gated = gate_texts(compiled.units)
-    # A swap is one in every orthography: the same sentence, word, lexeme and kind.
-    by_swap: dict[tuple[str, int, str, str], dict[str, Composed]] = {}
+    # A swap is one in every orthography: the same sentence, word, lexeme, kind and values chosen
+    # for the lexeme (sk on je tam, oni sú tam: one lexeme, each number).
+    by_swap: dict[tuple[str, int, str, str, str], dict[str, Composed]] = {}
     for orth, composed in found.items():
         for c in composed:
             if c.authored is None and not c.untaught:
-                by_swap.setdefault((c.item, c.n, c.lexeme, c.kind), {})[orth] = c
+                chosen = "".join(f"~{v}" for _, v in sorted(c.chosen.items()))
+                by_swap.setdefault((c.item, c.n, c.lexeme, c.kind, chosen), {})[orth] = c
+    # The last of a lexeme's swaps keeps the id that says no value: learners' logs name it so
+    # from when it was the only one made (#693).
+    plain_id = {key[:4]: key for key in by_swap}
     where = {
         str(s.id): (ui, si)
         for ui, unit in enumerate(units)
@@ -286,7 +291,12 @@ def compose_into(
     texts: set[tuple[str, ...]] = set()
     out: dict[int, list[dict[str, Any]]] = {}
     pending: list[tuple[int, dict[str, Any]]] = []
-    for (item, _n, lexeme, kind), forms in by_swap.items():
+    # Those first, so that of two lines with one text the one shipped before keeps shipping.
+    order = {key: i for i, key in enumerate(by_swap)}
+    placed: dict[str, int] = {}
+    for key in sorted(by_swap, key=lambda k: (plain_id[k[:4]] != k, order[k])):
+        forms = by_swap[key]
+        item, _n, lexeme, kind, chosen = key
         if set(forms) != set(orthographies) or item not in where:
             continue
         seen = tuple(forms[o].text for o in orthographies)
@@ -395,7 +405,8 @@ def compose_into(
         texts.add(seen)
         first = forms[orthographies[0]]
         parts += [u for u in dict.fromkeys(str(u) for u in s.uses or []) if u not in parts]
-        short = lexeme.removeprefix(LEXEME)
+        short = lexeme.removeprefix(LEXEME) + ("" if plain_id[key[:4]] == key else chosen)
+        placed[f"{item}.c{first.n}-{short}"] = order[key]
         pending.append(
             (
                 ui,
@@ -433,6 +444,8 @@ def compose_into(
     for ui, c in pending:
         if all(next(verdicts)["verdict"] in CORRECT for _ in orthographies):
             out.setdefault(ui, []).append(c)
+    for made in out.values():
+        made.sort(key=lambda c: placed[c["id"]])
     return [
         unit.model_copy(update={"composed": [BundleComposed.model_validate(c) for c in out[ui]]})
         if ui in out

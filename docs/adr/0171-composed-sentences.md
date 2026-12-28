@@ -12,6 +12,7 @@
   that breaks its grammar and marks one that breaks only its sense (`absurd`, shipped with a note)
 - Amendment of 2026-12-22 (Proposed, issue #560): lines with a preposition compose in es and apc; what the composer
   passes over is reported (at the end)
+- Amendment of 2026-12-28 (Proposed, issues #691 and #693): each value a swap chooses is a line of its own.
 - Amendment of 2026-12-23 (Proposed, issue #588): a noun that nothing determines is swapped only within its class
   (at the end)
 - Date: 2026-12-08
@@ -300,3 +301,11 @@ The owner ruled on #30 (2026-12-24) that unsettled heads go to zero, but for kin
 - **Relations stated on tokens, which mark nothing:** `obj` for grc's pronouns, `vocative` and `obl` for es's nouns.
   Each is REVIEW. A noun said of the subject (bar, grc) is stated `xcomp`, the copula's own frame having the slot.
 - The compiler checks the numbers of story lines' tokens as it does sentences' (`parse.token-relation`).
+
+## Amendment of 2026-12-28 (Proposed): each value a swap chooses is a line of its own (issues #691 and #693)
+
+- A lexeme that leaves a value open which its head marks is put in once for each (sk *on*: *On tam nie je*, *Oni tam nie
+  sú*), and each ships. The value is in the second one's id (`s.cf01.20.c1-on~Plur`). The line made before this keeps the
+  id without it, since learners' logs name it; of two lines with one text, the one with the plain id is kept.
+- A composed line's relations are its source's, numbered as the line writes its own lexemes. A word copied from another
+  sentence no longer brings that one's numbers. The compiler checks them as it checks an authored form's.
