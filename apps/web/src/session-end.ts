@@ -11,7 +11,7 @@
  * Continue says, with more practice beside it (D34).
  */
 import { daysThisWeek, type GameConfig, type GameState } from "@nabu/core/game";
-import { continueOf, DESIRED_RETENTION, learnedWords, paceOf, pathNodes, pathUnits, replay, type LearnerState, type PaceChoice, type PathNode } from "@nabu/core/learner";
+import { continueOf, DESIRED_RETENTION, learnedWords, paceOf, pathNodes, pathUnits, replayFor, type LearnerState, type PaceChoice, type PathNode } from "@nabu/core/learner";
 import type { CourseView, Facet } from "@nabu/core/lesson";
 import type { LearnerEvent, SessionCompleted } from "@nabu/schema";
 import type { useTranslator } from "@nabu/ui";
@@ -177,7 +177,7 @@ export const useSessionEnd = ({ store, config, course, session, ended, state, ga
     let live = true;
     const others = (e: LearnerEvent): boolean => !("session" in e) || e.session !== session;
     void Promise.all([store.eventsOf(course.id), gameOf(store, config, new Date(), others)]).then(([events, gameBefore]) => {
-      if (live) setBefore({ state: replay(events.filter(others)), game: gameBefore });
+      if (live) setBefore({ state: replayFor(course, events.filter(others)), game: gameBefore });
     });
     return () => {
       live = false;

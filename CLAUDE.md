@@ -521,7 +521,8 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   now). The compiler lists a sentence's `parts`; `iPlusOne` counts new parts.
 - Events are schema 2. `upgrade(event, aliases)` (learner/upgrade.ts) is the one reader of schema 1 (the device, the
   server, old downloads). courses/<id>/aliases.yaml records old KC ids: renaming or removing a lexeme, rule or taught
-  value updates its right-hand sides (tests/test_aliases.py).
+  value updates its right-hand sides (tests/test_aliases.py). A lexeme cut otherwise (ADR 0167) is listed in its `moved`
+  with what it became; `replayFor(course, events)` reads old credits by it (learner/moved.ts), the log unchanged.
 - Seen is logged (ADR 0146): `displayed` on presented and answered events, `story_line_read`; core `displayedBefore`/
   `displayedWith` say what, never the UI. The fold's `seen` (`seenIn`, `formsSeen`) is exposure, never a card.
 - Token kinds: `lexical`, `punct`, `space`, `number`, `symbol` (`data-kind`). Raise `BUNDLE_FORMAT` (core) and

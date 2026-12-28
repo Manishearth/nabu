@@ -3,7 +3,7 @@
  * for one taught orthography and one support language. Assembling it is pure;
  * the shell fetches the files (gameplan §7.5 stage 9) and passes them in.
  */
-import type { BundleAudio, BundleAudioItem, BundleClip, BundleComposed, BundleFile, BundleGrapheme, BundleLabel, BundleLexeme, BundleLexicon, BundleManifest, BundleRule, BundleSentence, BundleTrack, BundleUnit, CourseNames, DataTable, Facet, KeyboardLayout, OrthographyProfile, PartId, PlacementPolicy, SchemeId, Situation, TaggedText, Token, UdFeatures } from "@nabu/schema";
+import type { AliasTable, BundleAudio, BundleAudioItem, BundleClip, BundleComposed, BundleFile, BundleGrapheme, BundleLabel, BundleLexeme, BundleLexicon, BundleManifest, BundleRule, BundleSentence, BundleTrack, BundleUnit, CourseNames, DataTable, Facet, KeyboardLayout, OrthographyProfile, PartId, PlacementPolicy, SchemeId, Situation, TaggedText, Token, UdFeatures } from "@nabu/schema";
 import { keyboardDistance, type WordForm } from "../match/compare.ts";
 import { compileAcceptSet, grade, lexiconKey, type CompiledAcceptSet, type Grade, type LexemeForm } from "../match/grade.ts";
 import { compileProfile, type CompiledProfile } from "../profile/compile.ts";
@@ -66,6 +66,8 @@ export interface CourseView {
   readonly registers?: readonly string[] | undefined;
   /** Situations that call for each register it teaches (ADR 0175), which a unit's prompts may name in its place. */
   readonly situations?: readonly Situation[] | undefined;
+  /** The lexemes it has cut otherwise since logs named them, and what each became (ADR 0167; learner/moved.ts). */
+  readonly moved?: AliasTable["moved"] | undefined;
 }
 
 /** Bundle files that stay URLs (pictures, audio); every other file is JSON the course needs. */
@@ -224,6 +226,7 @@ export const assembleCourse = (bundle: CourseFiles, orthography?: string): Resul
   const units = allUnits.filter((u) => u.track === undefined);
   const lexicon = (read("lexicon")[0] as BundleLexicon | undefined) ?? { language: manifest.lexicon, lexemes: [] };
   const audio = audioFor((read("audio-index")[0] as BundleAudio | undefined)?.items ?? {}, allUnits, lexicon, chosen);
+  const moved = (read("aliases")[0] as AliasTable | undefined)?.moved;
   return ok({
     id: manifest.course,
     target: manifest.target,
@@ -243,6 +246,7 @@ export const assembleCourse = (bundle: CourseFiles, orthography?: string): Resul
     ...(manifest.composed === true ? { composed: true as const } : {}),
     ...(manifest.registers === undefined ? {} : { registers: manifest.registers }),
     ...(manifest.situations === undefined ? {} : { situations: manifest.situations }),
+    ...(moved === undefined ? {} : { moved }),
   });
 };
 

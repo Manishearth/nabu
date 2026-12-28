@@ -33,17 +33,17 @@ def _targets(alias: dict[str, Any]) -> list[str]:
     ]
 
 
+def _moved_to(moved: dict[str, Any]) -> list[str]:
+    return [*cast(list[str], moved["becomes"]), *cast(list[str], moved.get("seeds") or [])]
+
+
 def _lost(table: dict[str, Any], known: set[str]) -> list[str]:
     """Each old id sent to something `known` does not hold, as `old -> target`."""
     aliases = cast(dict[str, dict[str, Any]], table["aliases"])
-    return sorted(
-        {
-            f"{old} -> {target}"
-            for old, alias in aliases.items()
-            for target in _targets(alias)
-            if target not in known
-        }
-    )
+    moved = cast(dict[str, dict[str, Any]], table.get("moved") or {})
+    sent = [(old, target) for old, alias in aliases.items() for target in _targets(alias)]
+    sent += [(old, target) for old, to in moved.items() for target in _moved_to(to)]
+    return sorted({f"{old} -> {target}" for old, target in sent if target not in known})
 
 
 def test_there_is_a_table_for_every_course() -> None:
@@ -91,3 +91,13 @@ def test_a_target_the_course_lacks_is_caught() -> None:
         "construction:y -> rule:y",
         "sense:a -> lexeme:a",
     ]
+
+
+def test_a_lexeme_moved_to_one_the_course_lacks_is_caught() -> None:
+    table: dict[str, Any] = {
+        "course": "x",
+        "aliases": {},
+        "moved": {"lexeme:1sg": {"becomes": ["lexeme:pres.1sg"], "seeds": ["lexeme:past.1sg"]}},
+    }
+    assert _lost(table, {"lexeme:pres.1sg", "lexeme:past.1sg"}) == []
+    assert _lost(table, {"lexeme:pres.1sg"}) == ["lexeme:1sg -> lexeme:past.1sg"]

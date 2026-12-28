@@ -28,7 +28,7 @@ import {
   practicableMistakes,
   readingsShown,
   MAIN_TRACK,
-  replay,
+  replayFor,
   scriptPathOf,
   wordCounts,
   hasClosedClasses,
@@ -1769,9 +1769,18 @@ export const App = (): JSX.Element => {
   useEffect(() => {
     if (pulled > 0) setLog(null);
   }, [pulled]);
+  // The course held, once loaded, in whichever orthography: a log is read as the course cuts its words now (ADR 0167).
+  const heldCourse = loaded !== null && "value" in loaded && loaded.value.course.id === heldId ? loaded.value.course : undefined;
+  const heldNow = useRef(heldCourse);
+  useEffect(() => {
+    heldNow.current = heldCourse;
+  }, [heldCourse]);
   useEffect(() => {
     if (revised === 0 || store === null || heldId === null) return;
-    void store.eventsOf(heldId).then((events) => setLog({ course: heldId, state: replay(events) }));
+    void store.eventsOf(heldId).then((events) => {
+      const course = heldNow.current;
+      if (course?.id === heldId) setLog({ course: heldId, state: replayFor(course, events) });
+    });
   }, [revised, store, heldId]);
   useEffect(() => {
     if (held === null || courseKey === null) return;
@@ -1789,9 +1798,9 @@ export const App = (): JSX.Element => {
     );
   }, [held, courseKey, loaded, retry]);
   useEffect(() => {
-    if (store === null || heldId === null || log?.course === heldId) return;
-    void store.eventsOf(heldId).then((events) => setLog({ course: heldId, state: replay(events) }));
-  }, [store, heldId, log]);
+    if (store === null || heldId === null || heldCourse === undefined || log?.course === heldId) return;
+    void store.eventsOf(heldId).then((events) => setLog({ course: heldId, state: replayFor(heldCourse, events) }));
+  }, [store, heldId, heldCourse, log]);
 
   // Live events are the newest in the log, so folding them onto the state equals a replay. A
   // revision rewrites an earlier answer (§8.3): the server issued it, and the log is replayed.
@@ -1807,7 +1816,8 @@ export const App = (): JSX.Element => {
           ?.append([event], fromServer ? { synced: true } : undefined)
           .then(() => store.eventsOf(event.course))
           .then((events) => {
-            setLog((prev) => (prev === null || prev.course !== event.course ? prev : { course: prev.course, state: replay(events) }));
+            const course = heldNow.current;
+            setLog((prev) => (prev === null || prev.course !== event.course || course?.id !== event.course ? prev : { course: prev.course, state: replayFor(course, events) }));
             if (!fromServer) sync?.schedule();
             setPlayed((n) => n + 1);
           });
