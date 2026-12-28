@@ -306,7 +306,9 @@ sentences:
     chg-Arab/standard:
       text: اول یر عظیم معبد بولدی.
       tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: یر, lexemes: [{lexeme: yar, base: true}, {lexeme: nom}], readings: {schluessel: yär}}, {surface: عظیم, lexeme: azim, readings: {schluessel: ʿaẓīm}}, {surface: معبد, lexemes: [{lexeme: mabad, base: true}, {lexeme: nom}], readings: {schluessel: maʿbad}}, {surface: بولدی, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: boldi}}]
-      reverse: اول (یر|یار) عظیم معبد بولدی
+      reverse: |-
+        اول (یر|یار) عظیم معبد بولدی
+        شو (یر|یار) عظیم معبد بولدی
   translations:
     en: That place became a great (shrine|place of worship).
 - id: s.14.32
@@ -317,7 +319,7 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: اقار, lexemes: [{lexeme: aq.flow, surface: اق, base: true}, {lexeme: aor.ptcp, surface: ار}], readings: {schluessel: aqar}},
         {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: "ساوق\u200cدور", lexemes: [{lexeme: sawuq, surface: "ساوق\u200c", base: true}, {lexeme: dur, surface: دور}],
           readings: {schluessel: sawuq·dur}}]
-      reverse: "بو اقار سو ساوق\u200cدور"
+      reverse: "بو اقار سو ساوق\u200cدور\nشو اقار سو ساوق\u200cدور"
   translations:
     en: |-
       This flowing water is cold.
@@ -482,7 +484,9 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یرده, lexemes: [{lexeme: yar, surface: یر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: yärdä}}, {surface: بیر,
           lexeme: bir, readings: {schluessel: bir}}, {surface: سوزلار, lexemes: [{lexeme: sozla, surface: سوزلا, base: true}, {lexeme: aor.ptcp, surface: ر}], readings: {schluessel: sözlär}}, {surface: قوش,
           lexemes: [{lexeme: qush, base: true}, {lexeme: nom}], readings: {schluessel: quš}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: بو یرده بیر سوزلار قوش بار
+      reverse: |-
+        بو یرده بیر سوزلار قوش بار
+        شو یرده بیر سوزلار قوش بار
   translations:
     en: There is a talking bird (here|in this place).
   provenance:

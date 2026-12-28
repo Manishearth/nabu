@@ -245,7 +245,9 @@ sentences:
     chg-Arab/standard:
       text: بو یرده کشی یوق.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یرده, lexemes: [{lexeme: yar, surface: یر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: yärdä}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
-      reverse: بو (یرده|یردا|یارده|یاردا) (کشی|کیشی) یوق
+      reverse: |-
+        بو (یرده|یردا|یارده|یاردا) (کشی|کیشی) یوق
+        شو (یرده|یردا|یارده|یاردا) (کشی|کیشی) یوق
   translations:
     en: There is no one (in|at) this place.
 - id: s.02.24
@@ -254,7 +256,9 @@ sentences:
     chg-Arab/standard:
       text: اول شهرده آط یوق.
       tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}}, {surface: آط, lexemes: [{lexeme: at, base: true}, {lexeme: nom}], readings: {schluessel: aṭ}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
-      reverse: اول (شهرده|شهردا) (آط|آت|ات) یوق
+      reverse: |-
+        اول (شهرده|شهردا) (آط|آت|ات) یوق
+        شو (شهرده|شهردا) (آط|آت|ات) یوق
   translations:
     en: There are no horses in that (city|town).
 - id: s.02.25
@@ -263,7 +267,7 @@ sentences:
     chg-Arab/standard:
       text: "اول باغ چونک\u200cدور."
       tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: باغ, lexemes: [{lexeme: bagh, base: true}, {lexeme: nom}], readings: {schluessel: bāǧ}}, {surface: "چونک\u200cدور", lexemes: [{lexeme: chong, surface: "چونک\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: čoŋ·dur}}]
-      reverse: "اول باغ چونک\u200cدور"
+      reverse: "اول باغ چونک\u200cدور\nشو باغ چونک\u200cدور"
   translations:
     en: That (garden|orchard) is (big|large).
 - id: s.02.26
@@ -418,7 +422,7 @@ sentences:
     chg-Arab/standard:
       text: بو شهرنینک هواسی خوب.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهرنینک, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: šaharniŋ}}, {surface: هواسی, lexemes: [{lexeme: hawa, surface: هوا, base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: hawāsi}}, {surface: خوب, lexeme: khub, readings: {schluessel: ḫūb}}]
-      reverse: "بو شهرنینک هواسی خوب\nبو شهرنینک هواسی خوب\u200cدور"
+      reverse: "بو شهرنینک هواسی خوب\nبو شهرنینک هواسی خوب\u200cدور\nشو شهرنینک هواسی خوب"
   translations:
     en: The (air|weather) of this (city|town) is (good|fine).
 - id: s.02.43
@@ -457,7 +461,7 @@ sentences:
       text: "بو آط قرا\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: آط, lexemes: [{lexeme: at, base: true}, {lexeme: nom}], readings: {schluessel: aṭ}}, {surface: "قرا\u200cدور", lexemes: [{lexeme: qara,
               surface: "قرا\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: qara·dur}}]
-      reverse: "بو آط قرا\u200cدور"
+      reverse: "بو آط قرا\u200cدور\nشو آط قرا\u200cدور"
   translations:
     en: This horse is black.
   provenance:
@@ -470,7 +474,9 @@ sentences:
     chg-Arab/standard:
       text: بو قنددور.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: قنددور, lexemes: [{lexeme: qand, surface: قند, base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: qanddur}}]
-      reverse: بو قنددور
+      reverse: |-
+        بو قنددور
+        شو قنددور
   translations:
     en: This is sugar.
   provenance:
@@ -516,7 +522,9 @@ sentences:
       text: بو یر شهر ایماس.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یر, lexemes: [{lexeme: yar, base: true}, {lexeme: nom}], readings: {schluessel: yer}}, {surface: شهر, lexemes: [{lexeme: shahar,
               base: true}, {lexeme: nom}], readings: {schluessel: šahar}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
-      reverse: بو یر شهر ایماس
+      reverse: |-
+        بو یر شهر ایماس
+        شو یر شهر ایماس
   translations:
     en: This place is not a (city|town).
   provenance:

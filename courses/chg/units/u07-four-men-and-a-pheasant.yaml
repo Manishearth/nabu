@@ -61,6 +61,7 @@ sentences:
       reverse: |-
         بو (یرده|یردا|یارده|یاردا) قوش (کوب|کوپ) بولور
         بو (یرده|یردا|یارده|یاردا) (کوب|کوپ) قوش بولور
+        شو (یرده|یردا|یارده|یاردا) قوش (کوب|کوپ) بولور
   translations:
     en: (Here|In this place) there are many birds.
 - id: s.07.6
@@ -225,7 +226,9 @@ sentences:
     chg-Arab/standard:
       text: من بو کتابنی اوقوی الماسمن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: اوقوی, lexemes: [{lexeme: oqu, surface: اوقو, base: true}, {lexeme: cv-a, surface: ی}], readings: {schluessel: oquy}}, {surface: الماسمن, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: aor, surface: س}, {lexeme: p1s, surface: من}], readings: {schluessel: almasmän}}]
-      reverse: '[من] بو کتابنی اوقوی (الماسمن|آلماسمن)'
+      reverse: |-
+        [من] بو کتابنی اوقوی (الماسمن|آلماسمن)
+        [من] شو کتابنی اوقوی (الماسمن|آلماسمن)
   translations:
     en: I (cannot|can't) read this book.
 - id: s.07.22
@@ -347,7 +350,7 @@ sentences:
     chg-Arab/standard:
       text: "بو لفظ راست\u200cتور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: لفظ, lexemes: [{lexeme: lafaz, base: true}, {lexeme: nom}], readings: {schluessel: lafaẓ}}, {surface: "راست\u200cتور", lexemes: [{lexeme: rast, surface: "راست\u200c", base: true}, {lexeme: dur, surface: تور}], readings: {schluessel: rāst·tur}}]
-      reverse: "بو لفظ راست\u200cتور\nبو لفظ راست"
+      reverse: "بو لفظ راست\u200cتور\nبو لفظ راست\nشو لفظ راست\u200cتور"
   translations:
     en: This (word|speech) is (true|right).
 - id: s.07.34
@@ -400,7 +403,9 @@ sentences:
       text: بو قوش سیمیزدور.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: قوش, lexemes: [{lexeme: qush, base: true}, {lexeme: nom}], readings: {schluessel: quš}}, {surface: سیمیزدور, lexemes: [{lexeme: semiz,
               surface: سیمیز, base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: semizdur}}]
-      reverse: بو قوش سیمیزدور
+      reverse: |-
+        بو قوش سیمیزدور
+        شو قوش سیمیزدور
   translations:
     en: This bird is fat.
   provenance:
@@ -435,6 +440,9 @@ sentences:
         بیز بو یرده اولتورامیز
         بیزلار بو یرده اولتورامیز
         بو یرده اولتورامیز
+        بیز شو یرده اولتورامیز
+        بیزلار شو یرده اولتورامیز
+        شو یرده اولتورامیز
   translations:
     en: We (sit|are sitting|stay|are staying|live) (here|in this place).
   provenance:
@@ -519,6 +527,8 @@ sentences:
       reverse: |-
         من بو یرده اولتوردوم
         بو یرده اولتوردوم
+        من شو یرده اولتوردوم
+        شو یرده اولتوردوم
   translations:
     en: I (sat|stayed|lived) (here|in this place).
   provenance:
@@ -588,6 +598,9 @@ sentences:
         بیز مونی قیلا الامیز
         بیزلار مونی قیلا الامیز
         مونی قیلا الامیز
+        بیز شونی قیلا الامیز
+        بیزلار شونی قیلا الامیز
+        شونی قیلا الامیز
   translations:
     en: We can do this.
   provenance:
@@ -804,7 +817,9 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}},
         {surface: کوب, lexeme: kop, readings: {schluessel: köp}}, {surface: باغ, lexemes: [{lexeme: bagh, base: true}, {lexeme: nom}], readings: {schluessel: bāǧ}}, {surface: بار, lexeme: bar, readings: {
             schluessel: bar}}]
-      reverse: بو شهرده کوب باغ بار
+      reverse: |-
+        بو شهرده کوب باغ بار
+        شو شهرده کوب باغ بار
   translations:
     en: There are many (gardens|orchards) in this (city|town).
   provenance:
