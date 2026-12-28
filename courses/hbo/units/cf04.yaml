@@ -12,6 +12,7 @@ nodes:
 - id: hbo.cf04.my-your
   kind: lesson
   introduces:
+  - lexeme:sg.cons
   - lexeme:sfx-2ms
   - lexeme:shem
   - lexeme:yaaqov
@@ -44,7 +45,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: זֶה קוֹלִי׃
-      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: קוֹלִי, lexemes: [{lexeme: qol, surface: קוֹלִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: qôlî}}]
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: קוֹלִי, lexemes: [{lexeme: qol, surface: קוֹלִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: qôlî}}]
       reverse: זה קולי
   translations:
     en: This is my voice.
@@ -59,7 +60,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הֲקוֹלְךָ זֶה׃
-      tokens: [{surface: הֲקוֹלְךָ, lexemes: [{lexeme: ha.q, surface: הֲ}, {lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: hăqôləḵā}}, {surface: זֶה,
+      tokens: [{surface: הֲקוֹלְךָ, lexemes: [{lexeme: ha.q, surface: הֲ}, {lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: hăqôləḵā}}, {surface: זֶה,
           lexeme: zeh, readings: {tiberian: zeh}}]
       reverse: הקולך זה
   translations:
@@ -72,7 +73,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: שְׁמִי יַעֲקֹב׃
-      tokens: [{surface: שְׁמִי, lexemes: [{lexeme: shem, surface: שְׁמִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: šəmî}}, {surface: יַעֲקֹב, lexeme: yaaqov, readings: {
+      tokens: [{surface: שְׁמִי, lexemes: [{lexeme: shem, surface: שְׁמִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: šəmî}}, {surface: יַעֲקֹב, lexeme: yaaqov, readings: {
             tiberian: yaʿăqōḇ}}]
       reverse: שמי יעקב
   translations:
@@ -88,7 +89,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: מַה־שְׁמֶךָ׃
-      tokens: [{surface: מַה, lexeme: mah, readings: {tiberian: mah-}}, {surface: שְׁמֶךָ, lexemes: [{lexeme: shem, surface: שְׁמֶ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {
+      tokens: [{surface: מַה, lexeme: mah, readings: {tiberian: mah-}}, {surface: שְׁמֶךָ, lexemes: [{lexeme: shem, surface: שְׁמֶ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2ms, surface: ךָ}], readings: {
             tiberian: šəméḵā}, context: pause}]
       reverse: מה שמך
   translations:
@@ -104,7 +105,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: קוֹלֵךְ טוֹב׃
-      tokens: [{surface: קוֹלֵךְ, lexemes: [{lexeme: qol, surface: קוֹלֵ, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: qôlēḵ}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+      tokens: [{surface: קוֹלֵךְ, lexemes: [{lexeme: qol, surface: קוֹלֵ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: qôlēḵ}}, {surface: טוֹב, lexemes: [{lexeme: tov,
               base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
       reverse: קולך טוב
   translations:
@@ -117,7 +118,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: שְׁמוֹ יוֹסֵף׃
-      tokens: [{surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}, {surface: יוֹסֵף, lexeme: yosef, readings: {
+      tokens: [{surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}, {surface: יוֹסֵף, lexeme: yosef, readings: {
             tiberian: yôsēp̄}}]
       reverse: שמו יוסף
   translations:
@@ -130,7 +131,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אָבִיו אִישׁ טוֹב׃
-      tokens: [{surface: אָבִיו, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḇîw}}, {surface: אִישׁ, lexemes: [{lexeme: ish,
+      tokens: [{surface: אָבִיו, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḇîw}}, {surface: אִישׁ, lexemes: [{lexeme: ish,
               base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
       reverse: אביו איש טוב
   translations:
@@ -143,7 +144,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אִישָׁהּ טוֹב׃
-      tokens: [{surface: אִישָׁהּ, lexemes: [{lexeme: ish, surface: אִישָׁ, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הּ}], readings: {tiberian: ʾîšāh}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+      tokens: [{surface: אִישָׁהּ, lexemes: [{lexeme: ish, surface: אִישָׁ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3fs, surface: הּ}], readings: {tiberian: ʾîšāh}}, {surface: טוֹב, lexemes: [{lexeme: tov,
               base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
       reverse: אישה טוב
   translations:
@@ -156,7 +157,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: קוֹלָהּ גָּדוֹל׃
-      tokens: [{surface: קוֹלָהּ, lexemes: [{lexeme: qol, surface: קוֹלָ, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הּ}], readings: {tiberian: qôlāh}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+      tokens: [{surface: קוֹלָהּ, lexemes: [{lexeme: qol, surface: קוֹלָ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3fs, surface: הּ}], readings: {tiberian: qôlāh}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
               base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
       reverse: קולה גדול
   translations:
@@ -171,8 +172,8 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אָבִי וְאִמִּי
-      tokens: [{surface: אָבִי, lexemes: [{lexeme: av, surface: אָבִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḇî}}, {surface: וְאִמִּי, lexemes: [{lexeme: we, surface: וְ},
-            {lexeme: em, surface: אִמִּ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: wəʾimmî}}]
+      tokens: [{surface: אָבִי, lexemes: [{lexeme: av, surface: אָבִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḇî}}, {surface: וְאִמִּי, lexemes: [{lexeme: we, surface: וְ},
+            {lexeme: em, surface: אִמִּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: wəʾimmî}}]
       reverse: אבי ואמי
   translations:
     en: My father and my mother
@@ -184,7 +185,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אָבִינוּ אִישׁ טוֹב׃
-      tokens: [{surface: אָבִינוּ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: ʾāḇî́nû}}, {surface: אִישׁ, lexemes: [{lexeme: ish,
+      tokens: [{surface: אָבִינוּ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: ʾāḇî́nû}}, {surface: אִישׁ, lexemes: [{lexeme: ish,
               base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
       reverse: אבינו איש טוב
   translations:
@@ -197,7 +198,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: קוֹלֵנוּ גָּדוֹל׃
-      tokens: [{surface: קוֹלֵנוּ, lexemes: [{lexeme: qol, surface: קוֹלֵ, base: true}, {lexeme: sg}, {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: qôlḗnû}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+      tokens: [{surface: קוֹלֵנוּ, lexemes: [{lexeme: qol, surface: קוֹלֵ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: qôlḗnû}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
               base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
       reverse: קולנו גדול
   translations:
@@ -213,7 +214,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: קוֹלְכֶם טוֹב׃
-      tokens: [{surface: קוֹלְכֶם, lexemes: [{lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2mp, surface: כֶם}], readings: {tiberian: qôləḵem}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+      tokens: [{surface: קוֹלְכֶם, lexemes: [{lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2mp, surface: כֶם}], readings: {tiberian: qôləḵem}}, {surface: טוֹב, lexemes: [{lexeme: tov,
               base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
       reverse: קולכם טוב
   translations:
@@ -226,7 +227,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: קוֹלָם גָּדוֹל׃
-      tokens: [{surface: קוֹלָם, lexemes: [{lexeme: qol, surface: קוֹלָ, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: qôlām}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+      tokens: [{surface: קוֹלָם, lexemes: [{lexeme: qol, surface: קוֹלָ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: qôlām}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
               base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
       reverse: קולם גדול
   translations:
@@ -241,7 +242,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אִמּוֹ פֹּה׃
-      tokens: [{surface: אִמּוֹ, lexemes: [{lexeme: em, surface: אִמּ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾimmô}}, {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
+      tokens: [{surface: אִמּוֹ, lexemes: [{lexeme: em, surface: אִמּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾimmô}}, {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
       reverse: אמו פה
   translations:
     en: His mother is here.
@@ -361,7 +362,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אָחִי עִמְּךָ׃
-      tokens: [{surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}, {surface: עִמְּךָ, lexemes: [{lexeme: im.with,
+      tokens: [{surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}, {surface: עִמְּךָ, lexemes: [{lexeme: im.with,
               surface: עִמְּ, base: true}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʿimməḵā}}]
       reverse: אחי עמך
   translations:
@@ -403,7 +404,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה אָבִי׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אָבִי, lexemes: [{lexeme: av, surface: אָבִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אָבִי, lexemes: [{lexeme: av, surface: אָבִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {
             tiberian: ʾāḇî}}]
       reverse: הנה אבי
   translations:
@@ -420,7 +421,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה אִמְּכֶם׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אִמְּכֶם, lexemes: [{lexeme: em, surface: אִמְּ, base: true}, {lexeme: sg}, {lexeme: sfx-2mp, surface: כֶם}], readings: {
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אִמְּכֶם, lexemes: [{lexeme: em, surface: אִמְּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2mp, surface: כֶם}], readings: {
             tiberian: ʾimməḵem}}]
       reverse: הנה אמכם
   translations:
@@ -464,7 +465,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אַתָּה בְּנִי׃
-      tokens: [{surface: אַתָּה, lexeme: atta, readings: {tiberian: ʾattâ}}, {surface: בְּנִי, lexemes: [{lexeme: ben, surface: בְּנִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {
+      tokens: [{surface: אַתָּה, lexeme: atta, readings: {tiberian: ʾattâ}}, {surface: בְּנִי, lexemes: [{lexeme: ben, surface: בְּנִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {
             tiberian: bənî}}]
       reverse: אתה בני
   translations:
@@ -481,7 +482,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אַתָּה אָבִיו׃
-      tokens: [{surface: אַתָּה, lexeme: atta, readings: {tiberian: ʾattâ}}, {surface: אָבִיו, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {
+      tokens: [{surface: אַתָּה, lexeme: atta, readings: {tiberian: ʾattâ}}, {surface: אָבִיו, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: ו}], readings: {
             tiberian: ʾāḇîw}}]
       reverse: אתה אביו
   translations:
@@ -495,7 +496,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אָנֹכִי אָחִיו׃
-      tokens: [{surface: אָנֹכִי, lexeme: anokhi, readings: {tiberian: ʾānōḵî}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {
+      tokens: [{surface: אָנֹכִי, lexeme: anokhi, readings: {tiberian: ʾānōḵî}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: ו}], readings: {
             tiberian: ʾāḥîw}}]
       reverse: אנכי אחיו
   translations:
@@ -512,7 +513,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֵי אִמֵּךְ׃
-      tokens: [{surface: אֵי, lexeme: ay, readings: {tiberian: ʾê}}, {surface: אִמֵּךְ, lexemes: [{lexeme: em, surface: אִמֵּ, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: ʾimmēḵ}}]
+      tokens: [{surface: אֵי, lexeme: ay, readings: {tiberian: ʾê}}, {surface: אִמֵּךְ, lexemes: [{lexeme: em, surface: אִמֵּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: ʾimmēḵ}}]
       reverse: אי אמך
   translations:
     en: Where is your mother?
@@ -528,7 +529,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֵי אִמְּכֶם׃
-      tokens: [{surface: אֵי, lexeme: ay, readings: {tiberian: ʾê}}, {surface: אִמְּכֶם, lexemes: [{lexeme: em, surface: אִמְּ, base: true}, {lexeme: sg}, {lexeme: sfx-2mp, surface: כֶם}], readings: {tiberian: ʾimməḵem}}]
+      tokens: [{surface: אֵי, lexeme: ay, readings: {tiberian: ʾê}}, {surface: אִמְּכֶם, lexemes: [{lexeme: em, surface: אִמְּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2mp, surface: כֶם}], readings: {tiberian: ʾimməḵem}}]
       reverse: אי אמכם
   translations:
     en: Where is your mother?
@@ -541,7 +542,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֵי בְּנִי׃
-      tokens: [{surface: אֵי, lexeme: ay, readings: {tiberian: ʾê}}, {surface: בְּנִי, lexemes: [{lexeme: ben, surface: בְּנִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: bənî}}]
+      tokens: [{surface: אֵי, lexeme: ay, readings: {tiberian: ʾê}}, {surface: בְּנִי, lexemes: [{lexeme: ben, surface: בְּנִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: bənî}}]
       reverse: אי בני
   translations:
     en: Where is my son?
@@ -554,7 +555,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: זֶה אָבִינוּ׃
-      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: אָבִינוּ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-1cp, surface: נוּ}], readings: {
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: אָבִינוּ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cp, surface: נוּ}], readings: {
             tiberian: ʾāḇî́nû}}]
       reverse: זה אבינו
   translations:
@@ -571,7 +572,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אַתָּה אָבִינוּ׃
-      tokens: [{surface: אַתָּה, lexeme: atta, readings: {tiberian: ʾattâ}}, {surface: אָבִינוּ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-1cp, surface: נוּ}], readings: {
+      tokens: [{surface: אַתָּה, lexeme: atta, readings: {tiberian: ʾattâ}}, {surface: אָבִינוּ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cp, surface: נוּ}], readings: {
             tiberian: ʾāḇî́nû}}]
       reverse: אתה אבינו
   translations:
@@ -585,7 +586,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֵיפֹה אִישׁוֹ׃
-      tokens: [{surface: אֵיפֹה, lexeme: eifoh, readings: {tiberian: ʾêp̄ōh}}, {surface: אִישׁוֹ, lexemes: [{lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {
+      tokens: [{surface: אֵיפֹה, lexeme: eifoh, readings: {tiberian: ʾêp̄ōh}}, {surface: אִישׁוֹ, lexemes: [{lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {
             tiberian: ʾîšô}}]
       reverse: איפה אישו
   translations:
@@ -602,7 +603,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֵיפֹה אִמְּךָ׃
-      tokens: [{surface: אֵיפֹה, lexeme: eifoh, readings: {tiberian: ʾêp̄ōh}}, {surface: אִמְּךָ, lexemes: [{lexeme: em, surface: אִמְּ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {
+      tokens: [{surface: אֵיפֹה, lexeme: eifoh, readings: {tiberian: ʾêp̄ōh}}, {surface: אִמְּךָ, lexemes: [{lexeme: em, surface: אִמְּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2ms, surface: ךָ}], readings: {
             tiberian: ʾimməḵā}}]
       reverse: איפה אמך
   translations:
@@ -616,7 +617,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אַיֵּה בְּנִי׃
-      tokens: [{surface: אַיֵּה, lexeme: ayyeh, readings: {tiberian: ʾayyēh}}, {surface: בְּנִי, lexemes: [{lexeme: ben, surface: בְּנִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {
+      tokens: [{surface: אַיֵּה, lexeme: ayyeh, readings: {tiberian: ʾayyēh}}, {surface: בְּנִי, lexemes: [{lexeme: ben, surface: בְּנִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {
             tiberian: bənî}}]
       reverse: איה בני
   translations:
@@ -633,7 +634,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אַתְּ אִמָּהּ׃
-      tokens: [{surface: אַתְּ, lexeme: at, readings: {tiberian: ʾatt}}, {surface: אִמָּהּ, lexemes: [{lexeme: em, surface: אִמָּ, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הּ}], readings: {
+      tokens: [{surface: אַתְּ, lexeme: at, readings: {tiberian: ʾatt}}, {surface: אִמָּהּ, lexemes: [{lexeme: em, surface: אִמָּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3fs, surface: הּ}], readings: {
             tiberian: ʾimmāh}}]
       reverse: את אמה
   translations:
@@ -663,7 +664,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִיא אִמֵּךְ׃
-      tokens: [{surface: הִיא, lexeme: hi, readings: {tiberian: hîʾ}}, {surface: אִמֵּךְ, lexemes: [{lexeme: em, surface: אִמֵּ, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: ʾimmēḵ}}]
+      tokens: [{surface: הִיא, lexeme: hi, readings: {tiberian: hîʾ}}, {surface: אִמֵּךְ, lexemes: [{lexeme: em, surface: אִמֵּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: ʾimmēḵ}}]
       reverse: היא אמך
   translations:
     en: She is your mother.
@@ -676,7 +677,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: זֹאת אִמָּם׃
-      tokens: [{surface: זֹאת, lexeme: zot, readings: {tiberian: zōʾṯ}}, {surface: אִמָּם, lexemes: [{lexeme: em, surface: אִמָּ, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: ʾimmām}}]
+      tokens: [{surface: זֹאת, lexeme: zot, readings: {tiberian: zōʾṯ}}, {surface: אִמָּם, lexemes: [{lexeme: em, surface: אִמָּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: ʾimmām}}]
       reverse: זאת אמם
   translations:
     en: This is their mother.
@@ -689,7 +690,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִיא אִמָּם׃
-      tokens: [{surface: הִיא, lexeme: hi, readings: {tiberian: hîʾ}}, {surface: אִמָּם, lexemes: [{lexeme: em, surface: אִמָּ, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: ʾimmām}}]
+      tokens: [{surface: הִיא, lexeme: hi, readings: {tiberian: hîʾ}}, {surface: אִמָּם, lexemes: [{lexeme: em, surface: אִמָּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: ʾimmām}}]
       reverse: היא אמם
   translations:
     en: She is their mother.
@@ -705,7 +706,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה אִישֵׁךְ׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אִישֵׁךְ, lexemes: [{lexeme: ish, surface: אִישֵׁ, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: ךְ}], readings: {
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אִישֵׁךְ, lexemes: [{lexeme: ish, surface: אִישֵׁ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2fs, surface: ךְ}], readings: {
             tiberian: ʾîšēḵ}}]
       reverse: הנה אישך
   translations:
@@ -722,7 +723,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה קוֹלְכֶם׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: קוֹלְכֶם, lexemes: [{lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2mp, surface: כֶם}], readings: {
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: קוֹלְכֶם, lexemes: [{lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2mp, surface: כֶם}], readings: {
             tiberian: qôləḵem}}]
       reverse: הנה קולכם
   translations:
@@ -736,7 +737,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה שְׁמָהּ׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: שְׁמָהּ, lexemes: [{lexeme: shem, surface: שְׁמָ, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הּ}], readings: {
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: שְׁמָהּ, lexemes: [{lexeme: shem, surface: שְׁמָ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3fs, surface: הּ}], readings: {
             tiberian: šəmāh}}]
       reverse: הנה שמה
   translations:
@@ -750,7 +751,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה קוֹלָם׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: קוֹלָם, lexemes: [{lexeme: qol, surface: קוֹלָ, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: ם}], readings: {
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: קוֹלָם, lexemes: [{lexeme: qol, surface: קוֹלָ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3mp, surface: ם}], readings: {
             tiberian: qôlām}}]
       reverse: הנה קולם
   translations:
@@ -764,7 +765,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה בְּנוֹ׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: בְּנוֹ, lexemes: [{lexeme: ben, surface: בְּנ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: בְּנוֹ, lexemes: [{lexeme: ben, surface: בְּנ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {
             tiberian: bənô}}]
       reverse: הנה בנו
   translations:
@@ -778,7 +779,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה אִמּוֹ׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אִמּוֹ, lexemes: [{lexeme: em, surface: אִמּ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אִמּוֹ, lexemes: [{lexeme: em, surface: אִמּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {
             tiberian: ʾimmô}}]
       reverse: הנה אמו
   translations:
@@ -941,7 +942,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: אַיֶּכָּה, אָבִי׃
       tokens: [{surface: אַיֶּכָּה, lexemes: [{lexeme: ay, surface: אַיֶּ, base: true}, {lexeme: sfx-2ms, surface: כָּה}], readings: {tiberian: ʾayyekkâ}}, {surface: אָבִי, lexemes: [{lexeme: av, surface: אָבִ,
-              base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḇî}}]
+              base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḇî}}]
       reverse: איכה אבי
   translations:
     en: Where are you, my father?
@@ -955,7 +956,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: הִנְנִי, אָחִי׃
       tokens: [{surface: הִנְנִי, lexemes: [{lexeme: hinneh, surface: הִנְ, base: true}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hinənî}}, {surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ,
-              base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}]
+              base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}]
       reverse: הנני אחי
   translations:
     en: Here I am, my brother.
@@ -968,7 +969,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: מַה־שְּׁמָהּ׃
-      tokens: [{surface: מַה, lexeme: mah, readings: {tiberian: mah-}}, {surface: שְּׁמָהּ, lexemes: [{lexeme: shem, surface: שְּׁמָ, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הּ}], readings: {
+      tokens: [{surface: מַה, lexeme: mah, readings: {tiberian: mah-}}, {surface: שְּׁמָהּ, lexemes: [{lexeme: shem, surface: שְּׁמָ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3fs, surface: הּ}], readings: {
             tiberian: šəmāh}}]
       reverse: מה שמה
   translations:

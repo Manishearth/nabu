@@ -42,6 +42,7 @@ nodes:
   introduces:
   - lexeme:asher
   - lexeme:natan
+  - lexeme:pl.cons
 sentences:
 - id: s.cf05.1
   node: hbo.cf05.he-she
@@ -130,7 +131,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: שָׁמַעְתִּי אֶת־קוֹלְךָ׃
       tokens: [{surface: שָׁמַעְתִּי, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: šāmáʿtî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
-        {surface: קוֹלְךָ, lexemes: [{lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qôləḵā}}]
+        {surface: קוֹלְךָ, lexemes: [{lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qôləḵā}}]
       reverse: שמעתי את קולך
   translations:
     en: I heard your voice.
@@ -319,7 +320,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: יָדַעְתִּי אֶת־שְׁמוֹ׃
       tokens: [{surface: יָדַעְתִּי, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāḏáʿtî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {
-          surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}]
+          surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}]
       reverse: ידעתי את שמו
   translations:
     en: |-
@@ -451,7 +452,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אַחֵינוּ בָּאוּ׃
-      tokens: [{surface: אַחֵינוּ, lexemes: [{lexeme: ah, surface: אַחֵי, base: true}, {lexeme: pl}, {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: ʾaḥếnû}}, {surface: בָּאוּ, lexemes: [{lexeme: bo,
+      tokens: [{surface: אַחֵינוּ, lexemes: [{lexeme: ah, surface: אַחֵי, base: true}, {lexeme: pl.cons}, {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: ʾaḥếnû}}, {surface: בָּאוּ, lexemes: [{lexeme: bo,
               base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: bā́ʾû}}]
       reverse: אחינו באו
   translations:
@@ -464,7 +465,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: יַעֲקֹב וּבָנָיו בָּאוּ׃
-      tokens: [{surface: יַעֲקֹב, lexeme: yaaqov, readings: {tiberian: yaʿăqōḇ}}, {surface: וּבָנָיו, lexemes: [{lexeme: we, surface: וּ}, {lexeme: ben, surface: בָנָי, base: true}, {lexeme: pl}, {lexeme: sfx-3ms,
+      tokens: [{surface: יַעֲקֹב, lexeme: yaaqov, readings: {tiberian: yaʿăqōḇ}}, {surface: וּבָנָיו, lexemes: [{lexeme: we, surface: וּ}, {lexeme: ben, surface: בָנָי, base: true}, {lexeme: pl.cons}, {lexeme: sfx-3ms,
               surface: ו}], readings: {tiberian: ûḇānāyw}}, {surface: בָּאוּ, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: bā́ʾû}}]
       reverse: יעקב ובניו באו
   translations:
@@ -480,8 +481,8 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אָבִיךְ וְאָחִיךְ בָּאוּ׃
-      tokens: [{surface: אָבִיךְ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: ʾāḇîḵ}}, {surface: וְאָחִיךְ, lexemes: [{lexeme: we,
-              surface: וְ}, {lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: יךְ}], readings: {tiberian: wəʾāḥîḵ}}, {surface: בָּאוּ, lexemes: [{lexeme: bo, base: true},
+      tokens: [{surface: אָבִיךְ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: ʾāḇîḵ}}, {surface: וְאָחִיךְ, lexemes: [{lexeme: we,
+              surface: וְ}, {lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2fs, surface: יךְ}], readings: {tiberian: wəʾāḥîḵ}}, {surface: בָּאוּ, lexemes: [{lexeme: bo, base: true},
             {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: bā́ʾû}}]
       reverse: אביך ואחיך באו
   translations:
@@ -694,7 +695,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֵלֶּה אֲנָשָׁיו׃
-      tokens: [{surface: אֵלֶּה, lexeme: elleh, readings: {tiberian: ʾḗlleh}}, {surface: אֲנָשָׁיו, lexemes: [{lexeme: ish, surface: אֲנָשָׁי, base: true}, {lexeme: pl}, {lexeme: sfx-3ms, surface: ו}],
+      tokens: [{surface: אֵלֶּה, lexeme: elleh, readings: {tiberian: ʾḗlleh}}, {surface: אֲנָשָׁיו, lexemes: [{lexeme: ish, surface: אֲנָשָׁי, base: true}, {lexeme: pl.cons}, {lexeme: sfx-3ms, surface: ו}],
           readings: {tiberian: ʾănāšāyw}}]
       reverse: אלה אנשיו
   translations:
@@ -711,7 +712,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֲנִי אָחִיךְ׃
-      tokens: [{surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}, {surface: אָחִיךְ, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: ךְ}], readings: {
+      tokens: [{surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}, {surface: אָחִיךְ, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2fs, surface: ךְ}], readings: {
             tiberian: ʾāḥîḵ}}]
       reverse: אני אחיך
   translations:
@@ -725,7 +726,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה יָמֵינוּ׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: יָמֵינוּ, lexemes: [{lexeme: yom, surface: יָמֵי, base: true}, {lexeme: pl}, {lexeme: sfx-1cp, surface: נוּ}], readings: {
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: יָמֵינוּ, lexemes: [{lexeme: yom, surface: יָמֵי, base: true}, {lexeme: pl.cons}, {lexeme: sfx-1cp, surface: נוּ}], readings: {
             tiberian: yāmếnû}}]
       reverse: הנה ימינו
   translations:
@@ -739,7 +740,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה בָּנֵינוּ׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: בָּנֵינוּ, lexemes: [{lexeme: ben, surface: בָּנֵי, base: true}, {lexeme: pl}, {lexeme: sfx-1cp, surface: נוּ}],
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: בָּנֵינוּ, lexemes: [{lexeme: ben, surface: בָּנֵי, base: true}, {lexeme: pl.cons}, {lexeme: sfx-1cp, surface: נוּ}],
           readings: {tiberian: bānếnû}}]
       reverse: הנה בנינו
   translations:

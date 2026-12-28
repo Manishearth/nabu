@@ -9,8 +9,8 @@
   beside an audible competitor). Amends, once accepted: packages/katantra/languages/{es,arb,hbo}/notes/rules.md (what each language's
   affixes are), and the lexicons they describe. Built: apc (2026-12-02, 271faa99, with the engine's `vowelDefaults`)
   and chg (2026-12-03: its fleeting vowel, n and y, no dative or genitive chosen by the word before, its plural
-  person endings split; §8, "chg built"), es, uz and arb (2026-12-28; §8, "es built", "uz built",
-  "arb built"); the decisions for hbo are recorded in §8 and not built.
+  person endings split; §8, "chg built"), es, uz, arb and hbo (2026-12-28; §8, "es built", "uz built",
+  "arb built", "hbo built").
 - The owner, 2026-12-01, on es *tengo*: "why is tengo tener + PRES + 1sg? seems like it could easily also be
   tener + PRES.1sg … wouldn't a learner effectively have to learn PRES.1sg, IMPF.1sg, etc. individually anyway?"
   Then: "1sg and 3sg should stay as always-0. we don't want to override person/number, we want to underspecify
@@ -251,6 +251,13 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   the suffix's before it, as Schluessel writes it (-sizlär, -ŋlar, -ŋizlar whatever the stem): an allomorph chosen
   by the lexeme it follows in the same word (`with`). It is the ending's own sound after that suffix, not a form one
   lexeme picks for another's sake (REVIEW).
+- **hbo built** (2026-12-28, [katantra#9](https://github.com/iwsfutcmd/katantra/issues/9)), as decided above for nouns,
+  prepositions and the endings verbs have for person. A noun's number and its state are one ending: `sg.cons`, `pl.cons`
+  and `du.cons` stand before an owner, a noun or a pronoun, and `cons` is gone; no sound makes -îm of -ê. The bound
+  plural is one -ay, which sound turns into -ê, -e-, -āw, -ayiḵ (`rule:hbo-ay`), and so a pronoun has one series, on
+  a singular as on a plural. `impf-3fp` is apart from `impf-3`. 70,132 words were written before and after: none
+  that the course writes changed but *ʾaḇ hammeleḵ*, which was wrong (*ʾăḇî*). A pronoun on a verb still reads the verb
+  for its linking vowel (55 allomorphs), verbs being left as built.
 - **Still to go through:** sk, grc, bar, fa. The expectation, to be checked: most of grc's and sk's
   conditions are declension class (move 2), and the rest are an agreeing word's ending chosen by its own gender
   lexeme, which would fuse into gender.case.number combos.

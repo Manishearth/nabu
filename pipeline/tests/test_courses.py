@@ -100,6 +100,12 @@ EXPECTED_WARNINGS = {
         # gate target (#359).
         ("track.closed-untaught", "closed-first never introduces the closed lexeme lexeme:def"),
     },
+    "hbo": {
+        # The -î of father and brother before an owner: both words are in the lessons and no other
+        # has it, so no gate can ask it (#738, for the owner).
+        ("gate.missing", "lexeme:sg.cons|after.class=construct-i (closed-first)"),
+        ("gate.missing", "lexeme:sg.cons|after.class=construct-i (main)"),
+    },
 }
 TOOLS = {
     "fa": ["hazm", "icu"],

@@ -50,7 +50,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: הָעֵץ בְּתוֹךְ הַגָּן׃
       tokens: [{surface: הָעֵץ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ets, surface: עֵץ, base: true}, {lexeme: sg}], readings: {tiberian: hāʿēṣ}}, {surface: בְּתוֹךְ, lexemes: [{lexeme: be, surface: בְּ},
-            {lexeme: tokh, surface: תוֹךְ, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bəṯôḵ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true},
+            {lexeme: tokh, surface: תוֹךְ, base: true}, {lexeme: sg.cons}], readings: {tiberian: bəṯôḵ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true},
             {lexeme: sg}], readings: {tiberian: haggān}}]
       reverse: העץ בתוך הגן
   translations:
@@ -255,7 +255,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אַדְמַת הַמֶּלֶךְ טוֹבָה׃
-      tokens: [{surface: אַדְמַת, lexemes: [{lexeme: adamah, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ʾaḏmaṯ}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
+      tokens: [{surface: אַדְמַת, lexemes: [{lexeme: adamah, base: true}, {lexeme: sg.cons}], readings: {tiberian: ʾaḏmaṯ}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
               surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: טוֹבָה, lexemes: [{lexeme: tov, base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
       reverse: |-
         אדמת המלך טובה
@@ -347,8 +347,8 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִיא אִשַּׁת אָחִי׃
-      tokens: [{surface: הִיא, lexeme: hi, readings: {tiberian: hîʾ}}, {surface: אִשַּׁת, lexemes: [{lexeme: ishah, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ʾiššaṯ}}, {surface: אָחִי,
-          lexemes: [{lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}]
+      tokens: [{surface: הִיא, lexeme: hi, readings: {tiberian: hîʾ}}, {surface: אִשַּׁת, lexemes: [{lexeme: ishah, base: true}, {lexeme: sg.cons}], readings: {tiberian: ʾiššaṯ}}, {surface: אָחִי,
+          lexemes: [{lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}]
       reverse: היא אשת אחי
   translations:
     en: She is my brother's wife.
@@ -500,7 +500,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה אֵיל הָאִישׁ׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אֵיל, lexemes: [{lexeme: ayil, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ʾêl}}, {surface: הָאִישׁ,
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אֵיל, lexemes: [{lexeme: ayil, base: true}, {lexeme: sg.cons}], readings: {tiberian: ʾêl}}, {surface: הָאִישׁ,
           lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
       reverse: הנה איל האיש
   translations:
@@ -514,7 +514,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֵיל הַמֶּלֶךְ גָּדוֹל׃
-      tokens: [{surface: אֵיל, lexemes: [{lexeme: ayil, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ʾêl}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
+      tokens: [{surface: אֵיל, lexemes: [{lexeme: ayil, base: true}, {lexeme: sg.cons}], readings: {tiberian: ʾêl}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
               surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol, base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
       reverse: |-
         איל המלך גדול
@@ -561,7 +561,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: הָאִישׁ בְּתוֹכֵנוּ׃
       tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: בְּתוֹכֵנוּ, lexemes: [{lexeme: be,
-              surface: בְּ}, {lexeme: tokh, surface: תוֹכֵ, base: true}, {lexeme: sg}, {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: bəṯôḵḗnû}}]
+              surface: בְּ}, {lexeme: tokh, surface: תוֹכֵ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: bəṯôḵḗnû}}]
       reverse: |-
         האיש בתוכנו
         בתוכנו האיש
@@ -576,7 +576,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: יְהוָה בְּתוֹכָם׃
-      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: בְּתוֹכָם, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: tokh, surface: תוֹכָ, base: true}, {lexeme: sg}, {lexeme: sfx-3mp,
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: בְּתוֹכָם, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: tokh, surface: תוֹכָ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3mp,
               surface: ם}], readings: {tiberian: bəṯôḵām}}]
       reverse: |-
         יהוה בתוכם

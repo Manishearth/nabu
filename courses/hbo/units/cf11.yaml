@@ -31,8 +31,10 @@ nodes:
   introduces:
   - lexeme:regel
   - lexeme:du
+  - lexeme:du.cons
   - lexeme:ayin.eye
   - lexeme:fp
+  - lexeme:impf-3fp
   - lexeme:fp.verb
   - lexeme:perf-2fp
 sentences:
@@ -210,7 +212,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: רָאוּ עֵינַי אֶת־הָעִיר׃
       tokens: [{surface: רָאוּ, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: rāʾû}}, {surface: עֵינַי, lexemes: [{lexeme: ayin.eye, surface: עֵינַ, base: true},
-            {lexeme: du}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʿênay}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir,
+            {lexeme: du.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʿênay}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir,
               surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
       reverse: ראו עיני את העיר
   translations:
@@ -269,12 +271,40 @@ sentences:
   provenance:
     author: llm:claude@hbo-closed-first-v1
     status: draft
+- id: s.cf11.70
+  node: hbo.cf11.pairs
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַנָּשִׁים תִּשְׁמַעְנָה אֶת־קוֹלִי׃
+      tokens: [{surface: הַנָּשִׁים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: ishah, surface: נָּשִׁים, base: true}, {lexeme: pl}], readings: {tiberian: hannāšîm}}, {surface: תִּשְׁמַעְנָה, lexemes: [{lexeme: impf-3fp, surface: תִּ}, {lexeme: shama, surface: שְׁמַעְ, base: true}, {lexeme: yiqtol}, {lexeme: fp.verb, surface: נָה}], readings: {tiberian: tišmáʿnâ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קוֹלִי, lexemes: [{lexeme: qol, surface: קוֹלִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: qôlî}}]
+      reverse: |-
+        הנשים תשמענה את קולי
+        תשמענה הנשים את קולי
+  translations:
+    en: The women will hear my voice.
+  provenance:
+    author: llm:claude@hbo-one-ending-v1
+    status: draft
+- id: s.cf11.71
+  node: hbo.cf11.pairs
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַנָּשִׁים תֵּשַׁבְנָה שָׁם׃
+      tokens: [{surface: הַנָּשִׁים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: ishah, surface: נָּשִׁים, base: true}, {lexeme: pl}], readings: {tiberian: hannāšîm}}, {surface: תֵּשַׁבְנָה, lexemes: [{lexeme: impf-3fp, surface: תֵּ}, {lexeme: yashav, surface: שַׁבְ, base: true}, {lexeme: yiqtol}, {lexeme: fp.verb, surface: נָה}], readings: {tiberian: tēšáḇnâ}}, {surface: שָׁם, lexeme: sham, readings: {tiberian: šām}}]
+      reverse: |-
+        הנשים תשבנה שם
+        תשבנה הנשים שם
+  translations:
+    en: The women will (sit|live|dwell|stay) there.
+  provenance:
+    author: llm:claude@hbo-one-ending-v1
+    status: draft
 - id: s.cf11.16
   node: hbo.cf11.pairs
   forms:
     hbo-Hebr/tiberian:
       text: בֵּיתוֹ גָּדוֹל׃
-      tokens: [{surface: בֵּיתוֹ, lexemes: [{lexeme: bayit, surface: בֵּית, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: bêṯô}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+      tokens: [{surface: בֵּיתוֹ, lexemes: [{lexeme: bayit, surface: בֵּית, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: bêṯô}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
               base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
       reverse: |-
         ביתו גדול
@@ -290,7 +320,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: אֲכַבֵּד אֶת־אָבִי׃
       tokens: [{surface: אֲכַבֵּד, lexemes: [{lexeme: impf-1cs, surface: אֲ}, {lexeme: kibbed, surface: כַבֵּד, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾăḵabbēḏ}}, {surface: אֶת, lexeme: et,
-          readings: {tiberian: ʾeṯ-}}, {surface: אָבִי, lexemes: [{lexeme: av, surface: אָבִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḇî}}]
+          readings: {tiberian: ʾeṯ-}}, {surface: אָבִי, lexemes: [{lexeme: av, surface: אָבִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḇî}}]
       reverse: |-
         אכבד את אבי
         (אני|אנכי|אנוכי) אכבד את אבי
@@ -307,7 +337,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: עֵינַיִךְ רָאוּ׃
-      tokens: [{surface: עֵינַיִךְ, lexemes: [{lexeme: ayin.eye, surface: עֵינַ, base: true}, {lexeme: du, surface: יִ}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: ʿênáyiḵ}}, {surface: רָאוּ,
+      tokens: [{surface: עֵינַיִךְ, lexemes: [{lexeme: ayin.eye, surface: עֵינַ, base: true}, {lexeme: du.cons, surface: יִ}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: ʿênáyiḵ}}, {surface: רָאוּ,
           lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: rāʾû}}]
       reverse: עיניך ראו
   translations:
@@ -324,7 +354,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: יְהוָה יִשְׁמֹר רַגְלֶיךָ׃
       tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: יִשְׁמֹר, lexemes: [{lexeme: impf-3}, {lexeme: shamar, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {
-            tiberian: yišmōr}}, {surface: רַגְלֶיךָ, lexemes: [{lexeme: regel, surface: רַגְלֶי, base: true}, {lexeme: du}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: raḡlếḵā}}]
+            tiberian: yišmōr}}, {surface: רַגְלֶיךָ, lexemes: [{lexeme: regel, surface: רַגְלֶי, base: true}, {lexeme: du.cons}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: raḡlếḵā}}]
       reverse: יהוה ישמר רגליך
   translations:
     en: The LORD will keep your feet.
@@ -336,7 +366,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: עֵינֶיהָ טוֹבוֹת׃
-      tokens: [{surface: עֵינֶיהָ, lexemes: [{lexeme: ayin.eye, surface: עֵינֶ, base: true}, {lexeme: du, surface: י}, {lexeme: sfx-3fs, surface: הָ}], readings: {tiberian: ʿênếhā}}, {surface: טוֹבוֹת,
+      tokens: [{surface: עֵינֶיהָ, lexemes: [{lexeme: ayin.eye, surface: עֵינֶ, base: true}, {lexeme: du.cons, surface: י}, {lexeme: sfx-3fs, surface: הָ}], readings: {tiberian: ʿênếhā}}, {surface: טוֹבוֹת,
           lexemes: [{lexeme: tov, base: true}, {lexeme: fp}], readings: {tiberian: ṭôḇôṯ}}]
       reverse: עיניה טובות
   translations:
@@ -409,7 +439,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה עֵינֵיכֶם׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵינֵיכֶם, lexemes: [{lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du, surface: י}, {lexeme: sfx-2mp,
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵינֵיכֶם, lexemes: [{lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du.cons, surface: י}, {lexeme: sfx-2mp,
               surface: כֶם}], readings: {tiberian: ʿênêḵem}}]
       reverse: הנה עיניכם
   translations:
@@ -423,7 +453,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה רַגְלֵיהֶם׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: רַגְלֵיהֶם, lexemes: [{lexeme: regel, surface: רַגְלֵ, base: true}, {lexeme: du, surface: י}, {lexeme: sfx-3mp,
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: רַגְלֵיהֶם, lexemes: [{lexeme: regel, surface: רַגְלֵ, base: true}, {lexeme: du.cons, surface: י}, {lexeme: sfx-3mp,
               surface: הֶם}], readings: {tiberian: raḡlêhem}}]
       reverse: הנה רגליהם
   translations:
@@ -454,7 +484,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אַתֶּם אַחַי׃
-      tokens: [{surface: אַתֶּם, lexeme: attem, readings: {tiberian: ʾattem}}, {surface: אַחַי, lexemes: [{lexeme: ah, surface: אַחַ, base: true}, {lexeme: pl}, {lexeme: sfx-1cs, surface: י}], readings: {
+      tokens: [{surface: אַתֶּם, lexeme: attem, readings: {tiberian: ʾattem}}, {surface: אַחַי, lexemes: [{lexeme: ah, surface: אַחַ, base: true}, {lexeme: pl.cons}, {lexeme: sfx-1cs, surface: י}], readings: {
             tiberian: ʾaḥay}}]
       reverse: אתם אחי
   translations:
@@ -502,7 +532,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אַתֶּם בָּנַי׃
-      tokens: [{surface: אַתֶּם, lexeme: attem, readings: {tiberian: ʾattem}}, {surface: בָּנַי, lexemes: [{lexeme: ben, base: true}, {lexeme: pl}, {lexeme: sfx-1cs}], readings: {tiberian: bānay}}]
+      tokens: [{surface: אַתֶּם, lexeme: attem, readings: {tiberian: ʾattem}}, {surface: בָּנַי, lexemes: [{lexeme: ben, base: true}, {lexeme: pl.cons}, {lexeme: sfx-1cs}], readings: {tiberian: bānay}}]
       reverse: אתם בני
   translations:
     en: You are my sons.
@@ -518,7 +548,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֵלֶּה אֲנָשֶׁיךָ׃
-      tokens: [{surface: אֵלֶּה, lexeme: elleh, readings: {tiberian: ʾḗlleh}}, {surface: אֲנָשֶׁיךָ, lexemes: [{lexeme: ish, surface: אֲנָשֶׁי, base: true}, {lexeme: pl}, {lexeme: sfx-2ms, surface: ךָ}],
+      tokens: [{surface: אֵלֶּה, lexeme: elleh, readings: {tiberian: ʾḗlleh}}, {surface: אֲנָשֶׁיךָ, lexemes: [{lexeme: ish, surface: אֲנָשֶׁי, base: true}, {lexeme: pl.cons}, {lexeme: sfx-2ms, surface: ךָ}],
           readings: {tiberian: ʾănāšếḵā}}]
       reverse: אלה אנשיך
   translations:
@@ -545,7 +575,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה אַחַי׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אַחַי, lexemes: [{lexeme: ah, surface: אַחַ, base: true}, {lexeme: pl}, {lexeme: sfx-1cs, surface: י}], readings: {
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אַחַי, lexemes: [{lexeme: ah, surface: אַחַ, base: true}, {lexeme: pl.cons}, {lexeme: sfx-1cs, surface: י}], readings: {
             tiberian: ʾaḥay}}]
       reverse: הנה אחי
   translations:
@@ -559,7 +589,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה רַגְלַי׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: רַגְלַי, lexemes: [{lexeme: regel, surface: רַגְלַ, base: true}, {lexeme: du, surface: י}, {lexeme: sfx-1cs}], readings: {
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: רַגְלַי, lexemes: [{lexeme: regel, surface: רַגְלַ, base: true}, {lexeme: du.cons, surface: י}, {lexeme: sfx-1cs}], readings: {
             tiberian: raḡlay}}]
       reverse: הנה רגלי
   translations:
@@ -576,7 +606,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה רַגְלַיִךְ׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: רַגְלַיִךְ, lexemes: [{lexeme: regel, surface: רַגְלַ, base: true}, {lexeme: du, surface: יִ}, {lexeme: sfx-2fs,
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: רַגְלַיִךְ, lexemes: [{lexeme: regel, surface: רַגְלַ, base: true}, {lexeme: du.cons, surface: יִ}, {lexeme: sfx-2fs,
               surface: ךְ}], readings: {tiberian: raḡláyiḵ}}]
       reverse: הנה רגליך
   translations:
@@ -593,7 +623,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה רַגְלֵיכֶם׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: רַגְלֵיכֶם, lexemes: [{lexeme: regel, surface: רַגְלֵ, base: true}, {lexeme: du, surface: י}, {lexeme: sfx-2mp,
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: רַגְלֵיכֶם, lexemes: [{lexeme: regel, surface: רַגְלֵ, base: true}, {lexeme: du.cons, surface: י}, {lexeme: sfx-2mp,
               surface: כֶם}], readings: {tiberian: raḡlêḵem}}]
       reverse: הנה רגליכם
   translations:
@@ -610,7 +640,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה אַחֶיךָ׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אַחֶיךָ, lexemes: [{lexeme: ah, surface: אַחֶי, base: true}, {lexeme: pl}, {lexeme: sfx-2ms, surface: ךָ}], readings: {
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אַחֶיךָ, lexemes: [{lexeme: ah, surface: אַחֶי, base: true}, {lexeme: pl.cons}, {lexeme: sfx-2ms, surface: ךָ}], readings: {
             tiberian: ʾaḥếḵā}}]
       reverse: הנה אחיך
   translations:
@@ -627,7 +657,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה יָמֶיךָ׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: יָמֶיךָ, lexemes: [{lexeme: yom, surface: יָמֶי, base: true}, {lexeme: pl}, {lexeme: sfx-2ms, surface: ךָ}], readings: {
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: יָמֶיךָ, lexemes: [{lexeme: yom, surface: יָמֶי, base: true}, {lexeme: pl.cons}, {lexeme: sfx-2ms, surface: ךָ}], readings: {
             tiberian: yāmếḵā}}]
       reverse: הנה ימיך
   translations:
@@ -641,7 +671,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה בֵּיתָהּ׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: בֵּיתָהּ, lexemes: [{lexeme: bayit, surface: בֵּיתָ, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הּ}],
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: בֵּיתָהּ, lexemes: [{lexeme: bayit, surface: בֵּיתָ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3fs, surface: הּ}],
           readings: {tiberian: bêṯāh}}]
       reverse: הנה ביתה
   translations:
@@ -655,7 +685,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה עֵינֶיהָ׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵינֶיהָ, lexemes: [{lexeme: ayin.eye, surface: עֵינֶ, base: true}, {lexeme: du, surface: י}, {lexeme: sfx-3fs,
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵינֶיהָ, lexemes: [{lexeme: ayin.eye, surface: עֵינֶ, base: true}, {lexeme: du.cons, surface: י}, {lexeme: sfx-3fs,
               surface: הָ}], readings: {tiberian: ʿênếhā}}]
       reverse: הנה עיניה
   translations:
@@ -669,7 +699,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה עֵינֵיהֶם׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵינֵיהֶם, lexemes: [{lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du, surface: י}, {lexeme: sfx-3mp,
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵינֵיהֶם, lexemes: [{lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du.cons, surface: י}, {lexeme: sfx-3mp,
               surface: הֶם}], readings: {tiberian: ʿênêhem}}]
       reverse: הנה עיניהם
   translations:
@@ -683,7 +713,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה עֵינָיו׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵינָיו, lexemes: [{lexeme: ayin.eye, surface: עֵינָי, base: true}, {lexeme: du}, {lexeme: sfx-3ms, surface: ו}],
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵינָיו, lexemes: [{lexeme: ayin.eye, surface: עֵינָי, base: true}, {lexeme: du.cons}, {lexeme: sfx-3ms, surface: ו}],
           readings: {tiberian: ʿênāyw}}]
       reverse: הנה עיניו
   translations:
@@ -697,7 +727,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה רַגְלָיו׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: רַגְלָיו, lexemes: [{lexeme: regel, surface: רַגְלָ, base: true}, {lexeme: du, surface: י}, {lexeme: sfx-3ms, surface: ו}],
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: רַגְלָיו, lexemes: [{lexeme: regel, surface: רַגְלָ, base: true}, {lexeme: du.cons, surface: י}, {lexeme: sfx-3ms, surface: ו}],
           readings: {tiberian: raḡlāyw}}]
       reverse: הנה רגליו
   translations:
@@ -711,7 +741,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה בֵּיתוֹ׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: בֵּיתוֹ, lexemes: [{lexeme: bayit, surface: בֵּית, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: בֵּיתוֹ, lexemes: [{lexeme: bayit, surface: בֵּית, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {
             tiberian: bêṯô}}]
       reverse: הנה ביתו
   translations:
@@ -789,7 +819,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה עֵין הַמַּיִם׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵין, lexemes: [{lexeme: ayin.eye, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ʿên}}, {surface: הַמַּיִם,
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵין, lexemes: [{lexeme: ayin.eye, base: true}, {lexeme: sg.cons}], readings: {tiberian: ʿên}}, {surface: הַמַּיִם,
           lexemes: [{lexeme: ha, surface: הַ}, {lexeme: mayim, surface: מַּיִם, base: true}, {lexeme: pl}], readings: {tiberian: hammáyim}}]
       reverse: הנה עין המים
   translations:
@@ -854,7 +884,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: זֶה בֵּיתֶךָ׃
-      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: בֵּיתֶךָ, lexemes: [{lexeme: bayit, surface: בֵּיתֶ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: bêṯéḵā}, context: pause}]
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: בֵּיתֶךָ, lexemes: [{lexeme: bayit, surface: בֵּיתֶ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: bêṯéḵā}, context: pause}]
       reverse: זה ביתך
   translations:
     en: This is your house.

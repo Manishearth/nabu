@@ -26,6 +26,7 @@ import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
+from functools import cache
 from typing import Any, cast
 
 from nabu.corecli import CoreCli
@@ -128,7 +129,8 @@ class Report:
     #: lunga): no word writes one, so none needs words or a gate.
     gaps: set[str] = field(default_factory=lambda: set())
     #: Allomorph atoms that write nothing (core's `silent`), and host → the bound lexemes every
-    #: complete form of it has (hbo's mayim, which has only a plural): see `silent_own`.
+    #: complete form of it has, or has the values of (hbo's mayim, which has only plurals, free
+    #: and bound): see `choosers`.
     silent: set[str] = field(default_factory=lambda: set())
     always: dict[str, set[str]] = field(default_factory=lambda: {})
     #: Allomorph atoms chosen by the word's class (core's `patterns`): covered per pattern.
@@ -538,6 +540,19 @@ def report(
     #: lexeme → form → the lexemes merged to make it (a track can ask it where it has them all).
     form_needs: dict[str, dict[str, list[str]]] = defaultdict(dict)
     always: dict[str, set[str]] = {}
+    brings = {
+        str(e.id): {(k, v) for k, v in (e.realises or {}).items()}
+        for e in lang.lexicon.lexemes
+        if e.realises
+    }
+
+    @cache
+    def had(merged: frozenset[str]) -> frozenset[str]:
+        """The bound lexemes a form has, or has every value of by others: a plural bound to its
+        owner (hbo's pl.cons) is plural as pl makes it."""
+        values = set[tuple[str, Any]]().union(*(brings.get(m, set()) for m in merged))
+        return merged | {b for b, own in brings.items() if own <= values}
+
     for (x, _, _), answer in zip(halves, answers, strict=True):
         for r in cast(list[Any], answer):
             result = cast(dict[str, Any], r.get("result") or {})
@@ -548,7 +563,8 @@ def report(
             sides = cast(list[Any], [*(merged.get("before") or []), *(merged.get("after") or [])])
             needs = [str(m) for m in sides]
             forms.setdefault(x, set()).add(str(value["form"]))
-            always[x] = always.get(x, set(needs)) & set(needs)
+            has = had(frozenset(needs))
+            always[x] = always.get(x, set(has)) & has
             form_needs[x].setdefault(str(value["form"]), needs)
             taken = [("allomorph", str(a)) for a in cast(list[Any], value.get("allomorphs") or [])]
             taken += [("rule", step_id(s)) for s in cast(list[Any], value.get("steps") or [])]
