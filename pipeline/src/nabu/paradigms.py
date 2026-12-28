@@ -267,9 +267,9 @@ def silent_zeros(lang: Language, sites: Iterable[Site], cli: CoreCli) -> set[tup
     value changes is heard (hbo's qatal against the yiqtol, a noun's singular against its plural);
     so is one no other value makes a word of, which nothing shows silent (hbo's jussive, whose
     cells name no person: a cell nothing merges for is the citation form, no word of that cell),
-    but where core says the base has no form for the other value (`_unstored`: apc bet, whose
-    plural the lexicon does not give; wlad, which has no singular): nothing is heard against it,
-    so it is silent."""
+    but where core says the base has no form for the other value (`_unmade`: apc bet, whose plural
+    the lexicon does not give; wlad, which has no singular): nothing is heard against it, so it is
+    silent."""
     if not merging(lang):
         return set()
     values = _names(_dumped(lang.declared).get("features"))
@@ -323,7 +323,7 @@ def silent_zeros(lang: Language, sites: Iterable[Site], cli: CoreCli) -> set[tup
     for (ident, keys), answer in zip(by_base.items(), cli.batch(requests), strict=True):
         for k, r in zip(keys, _items(answer), strict=True):
             form[(ident, k)] = _realised(r)[0] if _merged(r) else None
-            if _unstored(r, ident):
+            if _unmade(r, ident):
                 formless.add((ident, k))
     # The notation's stress marks are the stress, never another word: a stored whole form leaves
     # its stress unmarked where the rules mark a made one's (hbo's רַחֲמִים).
@@ -532,11 +532,11 @@ def _realised(result: Any) -> tuple[str | None, bool]:
     return str(value.get("form")), bool(_items(value.get("steps"))) or bool(value.get("inflected"))
 
 
-def _unstored(result: Any, base: str) -> bool:
-    """Whether a paradigm cell has no word because the lexicon says `base` has none there: it
-    stores no form for it (core's `attach` with `stored`: apc's broken plural, on a noun whose
-    plural the lexicon does not give), or what would bring the value has no form on it (core's
-    `form`, of another lexeme: apc's sg, whose allomorph for a noun only ever plural is `none`)."""
+def _unmade(result: Any, base: str) -> bool:
+    """Whether a paradigm cell has no word because of the base itself: it stores no form for it
+    (core's `attach` with `stored`: apc's broken plural, on a noun whose plural the lexicon does
+    not give), or the lexeme that brings the value has none for it (`form`, of an allomorph that is
+    `none`: apc's singular, on a noun only ever plural, wlad)."""
     r = _table(_table(result).get("result"))
     error = _table(r.get("error"))
     if r.get("ok"):

@@ -883,6 +883,57 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.work.283
+  node: apc.work.that
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: وين المهندس؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: المهندس, lexemes: [{lexeme: el, surface: ال}, {lexeme: mhandes, surface: مهندس, base: true}, {lexeme: sg}], vocalized: المْهَنْدِس}]
+      reverse: وين المهندس
+    apc-Latn/arabizi:
+      text: wen el mhandes?
+      tokens: [{surface: wen, lexeme: wen}, {surface: el, lexeme: el}, {surface: mhandes, lexemes: [{lexeme: mhandes, base: true}, {lexeme: sg}]}]
+      reverse: wen el mhandes
+  translations:
+    en: Where is the engineer?
+  provenance:
+    author: llm:claude@apc-gates-24
+    status: draft
+- id: s.work.284
+  node: apc.work.that
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: المهندس هون.
+      tokens: [{surface: المهندس, lexemes: [{lexeme: el, surface: ال}, {lexeme: mhandes, surface: مهندس, base: true}, {lexeme: sg}], vocalized: المْهَنْدِس}, {surface: هون, lexeme: hon}]
+      reverse: المهندس هون
+    apc-Latn/arabizi:
+      text: el mhandes hon.
+      tokens: [{surface: el, lexeme: el}, {surface: mhandes, lexemes: [{lexeme: mhandes, base: true}, {lexeme: sg}]}, {surface: hon, lexeme: hon}]
+      reverse: el mhandes hon
+  translations:
+    en: The engineer is here.
+  provenance:
+    author: llm:claude@apc-gates-24
+    status: draft
+- id: s.work.285
+  node: apc.work.that
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: وين التلميذ؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: التلميذ, lexemes: [{lexeme: el, surface: ال}, {lexeme: tilmiz, surface: تلميذ, base: true}, {lexeme: sg}]}]
+      reverse: وين التلميذ
+    apc-Latn/arabizi:
+      text: wen el telmiz?
+      tokens: [{surface: wen, lexeme: wen}, {surface: el, lexeme: el}, {surface: telmiz, lexemes: [{lexeme: tilmiz, base: true}, {lexeme: sg}]}]
+      reverse: wen el telmiz
+  translations:
+    en: Where is the (student|pupil)?
+  provenance:
+    author: llm:claude@apc-gates-24
+    status: draft
 stories:
 - id: apc.story.new-job
   node: apc.work.story

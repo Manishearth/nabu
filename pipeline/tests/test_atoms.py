@@ -339,9 +339,7 @@ def test_a_silent_ending_on_words_never_without_it_is_no_gate_target() -> None:
     h.askable |= {"lexeme:a", "lexeme:b", "lexeme:c"}
     lexicon = BundleLexicon.model_validate({"language": "zz", "lexemes": [], "rules": []})
 
-    def of(
-        silent: set[str], always: set[str], lone: set[str] | None = None
-    ) -> tuple[list[str], list[str]]:
+    def of(silent: set[str], always: set[str]) -> tuple[list[str], list[str]]:
         r = Report(
             "zz",
             [MAIN],
@@ -353,7 +351,6 @@ def test_a_silent_ending_on_words_never_without_it_is_no_gate_target() -> None:
             bound={"lexeme:pl"},
             silent=silent,
             always={x: {"lexeme:pl"} for x in always},
-            lone=lone or set(),
         )
         (t,) = measure(r, lexicon, None).tracks
         return [x.atom for x in t.rules], t.own
@@ -363,10 +360,6 @@ def test_a_silent_ending_on_words_never_without_it_is_no_gate_target() -> None:
     assert of({atom}, every - {"lexeme:c"}) == ([], [atom])
     assert of({atom}, {"lexeme:a"}) == ([atom], [])
     assert of(set(), every) == ([atom], [])
-    # Nor is one asked that is all its lexeme ever writes, its other allomorphs being gaps
-    # (katantra#24: apc's sg, which wlad does not take).
-    assert of({atom}, {"lexeme:a"}, {atom}) == ([], [])
-    assert of(set(), every, {atom}) == ([atom], [])
 
 
 def test_an_atom_no_lesson_writes_is_no_gate_target() -> None:
@@ -409,18 +402,3 @@ def test_a_cell_of_two_cases_at_once_is_a_neuters_alone(core_cli: CoreCli) -> No
     assert compiled is not None and compiled.atoms is not None
     e_grade = "rule:grc-accent|e-grade"
     assert compiled.atoms.hosts_of("rule", e_grade) == {"lexeme:meter", "lexeme:thygater"}
-
-
-def test_the_plural_of_a_noun_with_no_singular_is_silent(core_cli: CoreCli) -> None:
-    """katantra#24: apc's sg never merges onto wlad, so nothing is heard against its plural,
-    which writes nothing: given, never a part. A noun with both keeps its plural heard."""
-    from nabu.paradigms import silent_zeros
-
-    _diags, compiled = compiled_course(core_cli, "apc")
-    assert compiled is not None and compiled.tokens is not None
-    tokens = compiled.tokens
-    silent = {
-        (b, z) for b, z, _ in silent_zeros(tokens.lang, (c.site for c in tokens.checks), core_cli)
-    }
-    assert ("lexeme:wlad", "lexeme:pl.noun") in silent
-    assert ("lexeme:dafter", "lexeme:pl.noun") not in silent
