@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import unicodedata
+from collections.abc import Iterable
+from typing import Any, cast
 
 import pytest
 
@@ -193,6 +195,44 @@ def test_a_noun_given_another_lexeme_ships(core_cli: CoreCli) -> None:
             assert said not in gated, c.id
 
 
+@pytest.mark.parametrize("course", ["chg", "fa"])
+def test_no_composed_sentence_writes_the_word_a_gate_asks(core_cli: CoreCli, course: str) -> None:
+    # Nor may it, where no lesson of its track does: the word would be one already seen (ADR 0172
+    # §2). The tables have most such words, but not a copula on a noun in a case (chg öydädürlär).
+    _diags, compiled = compiled_course(core_cli, course)
+    assert compiled is not None
+
+    def words(form: Any, at: Iterable[int]) -> set[tuple[str, ...]]:
+        tokens = [form.text.tokens[i] for i in at]
+        return {
+            tuple(
+                sorted(str(x) for p in every for x in [p.lexeme, *cast(list[Any], p.merged or [])])
+            )
+            for t in tokens
+            if (every := cast(list[Any], t.lexemes))
+        }
+
+    asked: dict[str, set[tuple[str, ...]]] = {}
+    for u in compiled.units:
+        for g in u.gates or []:
+            hosts = {str(t.host) for t in g.tests or [] if t.host}
+            for f in g.forms.values():
+                asked.setdefault(str(u.track), set()).update(
+                    w for w in words(f, range(len(f.text.tokens))) if len(w) > 1 and hosts & {*w}
+                )
+    for u in compiled.units:
+        for s in u.sentences:
+            for f in s.forms.values():
+                asked.get(str(u.track), set()).difference_update(
+                    words(f, range(len(f.text.tokens)))
+                )
+    assert any(asked.values())
+    for u in compiled.units:
+        for c in u.composed or []:
+            for f in c.forms.values():
+                assert not words(f, f.changed) & asked.get(str(u.track), set()), c.id
+
+
 def test_a_swap_its_verbs_frame_finds_absurd_ships_marked(core_cli: CoreCli) -> None:
     # yue's verbs state frames (ADR 0186, REVIEW): 搭 takes a vehicle, so 我搭老師返工
     # (a teacher for the metro) is made, its accept set as any, and marked absurd; a vehicle
@@ -300,30 +340,34 @@ def test_a_name_and_a_noun_standing_as_one_take_each_other_s_place(core_cli: Cor
 
 def test_an_ezafe_takes_only_a_noun_marked_for_it(core_cli: CoreCli) -> None:
     """chg's class `ezafe` (ADR 0176): a noun put where the word carries the ezafe is one marked as
-    taking it; a word of a phrase (a light verb, a set ezafe phrase) is never swapped."""
+    taking it; a word of a phrase (a light verb, a set ezafe phrase) is never swapped. Read off the
+    composer: one shipped may not be left, where a gate asks its word (`spare_gates`)."""
     _diags, compiled = compiled_course(core_cli, "chg")
-    assert compiled is not None
+    assert compiled is not None and compiled.tokens is not None
     lang, errors = load_language(LANGUAGES, "chg")
     assert lang is not None, errors
     source = yamlio.load((LANGUAGES / "chg" / "lexemes.yaml").read_text(encoding="utf-8"))
     hosts = {x["id"] for x in source["lexemes"] if "ezafe" in x.get("classes", [])}
     phrases = {k for k, c in lang.composites.items() if "phrase" in c}
     assert "lexeme:shukr-qil" in phrases and "lexeme:dargah-haqq" in phrases
+    made = compose(
+        compiled.tokens,
+        compiled.units,
+        compiled.lexicon,
+        "chg-Arab/standard",
+        {},
+        core_cli,
+        lexical=compiled.course.lexicalSwaps,
+    )
     swapped = 0
-    for unit in compiled.units:
-        for c in unit.composed or []:
-            form = c.forms["chg-Arab/standard"]
-            for i in form.changed:
-                tok = form.text.tokens[i]
-                base = next(
-                    (str(x.lexeme) for x in tok.lexemes or [] if x.base),
-                    str((tok.lexemes or [])[0].lexeme),
-                )
-                assert base not in phrases
-                merged = [str(m) for x in tok.lexemes or [] for m in x.merged or []]
-                if "lexeme:ezafe" in [str(x.lexeme) for x in tok.lexemes or []] + merged:
-                    swapped += 1
-                    assert base in hosts, (c.id, base)
+    for c in made:
+        for t in c.changed:
+            lexemes = [str(x["lexeme"]) for x in t.lexemes]
+            base = next((str(x["lexeme"]) for x in t.lexemes if x.get("base")), lexemes[0])
+            assert base not in phrases
+            if "lexeme:ezafe" in lexemes:
+                swapped += 1
+                assert base in hosts, (c.item, base)
     assert swapped > 0
 
 
