@@ -107,11 +107,6 @@ EXPECTED_WARNINGS = {
             "track.closed-untaught",
             "closed-first never introduces the closed lexeme lexeme:apla.own",
         ),
-        # तुम्ही's -t after an object's agreement (katantra#5), until #714 teaches it.
-        (
-            "track.closed-untaught",
-            "closed-first never introduces the closed lexeme lexeme:2pl.subj",
-        ),
     },
 }
 TOOLS = {

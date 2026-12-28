@@ -32,7 +32,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   179-182). तू alone of the doers is marked there too, by `2sg.subj` (-स, UD's [subj] layer) after the object's agreement
   or the neutral ending (तू आंबा खाल्लास, पोळी खाल्लीस, मुलाला पाहिलेस; #458, REVIEW), never `2sg`; in a negative it is on
   नाही (केले नाहीस). Write -स in every line; an answer may leave it out beside तू (`unmarked`; `nabu variants` adds it),
-  never with तू left out too. तुम्ही's -त there (`2pl.subj`: तुम्ही आंबा खाल्लात) is optional and no lesson teaches it yet (#714). A subject pronoun drops where its verb marks it: a personal one or the distal तो/ती/ते (`Deixis: Remt`),
+  never with तू left out too. तुम्ही's -त there (`2pl.subj`: तुम्ही आंबा खाल्लात) is optional: lessons write it (mr.u08.you-all, mr.cf09.you-all; #714), and an
+  answer may leave it out. A subject pronoun drops where its verb marks it: a personal one or the distal तो/ती/ते (`Deixis: Remt`),
   never हा (`Prox`) nor a noun (#245; `nabu variants ../courses/mr --write`).
 - An animate object takes -ला (nouns of the class `animate`: people, कुत्रा, मांजर; #603): beside a past verb a bare one is
   refused, and so is a thing with -ला. `whom` (u08, cv06) teaches it against a bare thing; `was-doing` and `has-done` there the
