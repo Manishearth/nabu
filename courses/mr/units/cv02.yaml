@@ -967,6 +967,24 @@ sentences:
   translations:
     en: Did you eat (|the )modaks?
   provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
+- id: s.cv02.113
+  node: mr.cv02.sweets
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही भाजी खाल्लीत का?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: भाजी, lexemes: [{lexeme: bhaji, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: bhājī}}, {surface: खाल्लीत, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}, {lexeme: 2pl.subj}], readings: {marathi-transcription: khāllīt}},
+        {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तुम्ही भाजी खाल्लीत का?
+        तुम्ही भाजी खाल्ली का?
+        भाजी खाल्लीत का?
+  translations:
+    en: Did you eat (|(some|the) )vegetables?
+  provenance: {author: 'llm:claude@mr-gates-2pl-past', status: draft}
 stories:
 - id: mr.story.cv02
   node: mr.cv02.story

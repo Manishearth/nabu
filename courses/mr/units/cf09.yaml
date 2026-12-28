@@ -16,6 +16,10 @@ nodes:
   - lexeme:2sg.subj
   - lexeme:vac
   - lexeme:kar
+- id: mr.cf09.you-all
+  kind: lesson
+  introduces:
+  - lexeme:2pl.subj
 - id: mr.cf09.something
   kind: lesson
   introduces:
@@ -134,6 +138,96 @@ sentences:
   translations:
     en: Did you read (the|a) book?
   provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
+- id: s.cf09.70
+  node: mr.cf09.you-all
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही काय खाल्लेत?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: खाल्लेत, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}, {lexeme: 2pl.subj}], readings: {marathi-transcription: khāllet}}]
+      reverse: |-
+        तुम्ही काय खाल्लेत?
+        काय खाल्लेत?
+        तुम्ही काय खाल्ले?
+  translations:
+    en: What did you eat?
+  provenance:
+    author: llm:claude@mr-2pl-past-v1
+    status: draft
+- id: s.cf09.71
+  node: mr.cf09.you-all
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही आंबा खाल्लात.
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}}, {surface: खाल्लात, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}, {lexeme: 2pl.subj}], readings: {marathi-transcription: khāllāt}}]
+      reverse: |-
+        तुम्ही आंबा खाल्लात.
+        आंबा खाल्लात.
+        तुम्ही आंबा खाल्ला.
+  translations:
+    en: You ate (a|the) mango.
+  provenance:
+    author: llm:claude@mr-2pl-past-v1
+    status: draft
+- id: s.cf09.72
+  node: mr.cf09.you-all
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही पुस्तक वाचलेत का?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचलेत, lexemes: [{lexeme: vac, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}, {lexeme: 2pl.subj}], readings: {marathi-transcription: vāclet}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तुम्ही पुस्तक वाचलेत का?
+        पुस्तक वाचलेत का?
+        तुम्ही पुस्तक वाचले का?
+  translations:
+    en: Did you read (a|the) book?
+  provenance:
+    author: llm:claude@mr-2pl-past-v1
+    status: draft
+- id: s.cf09.73
+  node: mr.cf09.you-all
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही पुस्तके वाचलीत.
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}}, {surface: वाचलीत, lexemes: [{lexeme: vac, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3pl}, {lexeme: 2pl.subj}], readings: {marathi-transcription: vāclīt}}]
+      reverse: |-
+        तुम्ही पुस्तके वाचलीत.
+        पुस्तके वाचलीत.
+        तुम्ही पुस्तके वाचली.
+  translations:
+    en: You read (|the )books.
+  provenance:
+    author: llm:claude@mr-2pl-past-v1
+    status: draft
+- id: s.cf09.74
+  node: mr.cf09.you-all
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही काय केलेत?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: केलेत, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}, {lexeme: 2pl.subj}], readings: {marathi-transcription: kelet}}]
+      reverse: |-
+        तुम्ही काय केलेत?
+        काय केलेत?
+        तुम्ही काय केले?
+  translations:
+    en: What did you do?
+  provenance:
+    author: llm:claude@mr-2pl-past-v1
+    status: draft
 - id: s.cf09.6
   node: mr.cf09.something
   forms:
@@ -823,3 +917,21 @@ sentences:
   translations:
     en: Did you read (|the )books?
   provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
+- id: s.cf09.75
+  node: mr.cf09.why
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही पुस्तके वाचलीत का?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}],
+          readings: {marathi-transcription: pustake}}, {surface: वाचलीत, lexemes: [{lexeme: vac, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3pl}, {lexeme: 2pl.subj}], readings: {marathi-transcription: vāclīt}},
+        {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तुम्ही पुस्तके वाचलीत का?
+        तुम्ही पुस्तके वाचली का?
+        पुस्तके वाचलीत का?
+  translations:
+    en: Did you read (|the )books?
+  provenance: {author: 'llm:claude@mr-gates-2pl-past', status: draft}
