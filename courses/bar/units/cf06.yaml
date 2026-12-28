@@ -518,7 +518,7 @@ sentences:
     bar-Latn/moser:
       text: Du mogsch 's Brot essn.
       tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: mogsch, lexemes: [{lexeme: megn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: '''s', lexemes: [{lexeme: der,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: inf}]}]
+              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true, n: 4, head: 5, rel: obj}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true, n: 5}, {lexeme: inf}]}]
       reverse: Du mogsch 's Brot essn
   translations:
     en: You like to eat the bread.
@@ -532,7 +532,7 @@ sentences:
     bar-Latn/moser:
       text: Mir megn 's Brot essn.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: megn, lexemes: [{lexeme: megn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: '''s', lexemes: [{lexeme: der,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: inf}]}]
+              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true, n: 4, head: 5, rel: obj}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true, n: 5}, {lexeme: inf}]}]
       reverse: Mir megn 's Brot essn
   translations:
     en: We like to eat the bread.
@@ -563,7 +563,7 @@ sentences:
     bar-Latn/moser:
       text: Du willsch 's Brot essn.
       tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: willsch, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: '''s', lexemes: [{
-              lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true},
+              lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true, n: 4, head: 5, rel: obj}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true, n: 5},
             {lexeme: inf}]}]
       reverse: Du willsch 's Brot essn
   translations:
@@ -578,7 +578,7 @@ sentences:
     bar-Latn/moser:
       text: Mir welln 's Brot essn.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: welln, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: '''s', lexemes: [{
-              lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true},
+              lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true, n: 4, head: 5, rel: obj}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true, n: 5},
             {lexeme: inf}]}]
       reverse: Mir welln 's Brot essn
   translations:

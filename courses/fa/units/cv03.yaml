@@ -2093,7 +2093,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: چند اتاق دارد؟
-          tokens: [{surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+          tokens: [{surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: اتاق, lexeme: otagh, n: 2, head: 3, rel: obj, readings: {persian-transcription: otāq}}, {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
       translations:
         en: How many rooms does it have?
   - line:

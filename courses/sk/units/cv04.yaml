@@ -108,7 +108,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nepijem pivo, pijem kofolu.
-      tokens: [{surface: Nepijem, lexemes: [{lexeme: neg}, {lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}, {surface: pijem,
+      tokens: [{surface: Nepijem, lexemes: [{lexeme: neg}, {lexeme: piť, base: true, n: 1}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: pivo, lexemes: [{lexeme: pivo, base: true, n: 2, head: 1, rel: obj}, {lexeme: acc.sg}]}, {surface: pijem,
           lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
       reverse: Nepijem pivo pijem kofolu
   translations:

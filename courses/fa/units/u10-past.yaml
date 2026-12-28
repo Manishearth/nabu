@@ -2375,8 +2375,8 @@ sentences:
   forms:
     fa-Arab/standard:
       text: او کتاب داشته است.
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: داشته, lexemes: [{lexeme: dashtan, surface: داشت,
-              base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: dāšte}, vocalized: داشتِه}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کتاب, lexeme: ketab, n: 2, head: 3, rel: obj, readings: {persian-transcription: ketāb}}, {surface: داشته, lexemes: [{lexeme: dashtan, surface: داشت,
+              base: true, n: 3}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: dāšte}, vocalized: داشتِه}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
           readings: {persian-transcription: ast}}]
       reverse: |-
         او کتاب داشته است
