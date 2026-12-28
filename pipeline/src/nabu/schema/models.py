@@ -1089,7 +1089,7 @@ type Among = Annotated[
     list[LexemeId],
     Field(
         description="In a phrase, with `agrees`: the lexemes that are, between them, the one word that stands here, each written for some values of what it agrees in (es me, te, nos and se, a reflexive verb's pronoun). Only one of them merges here. A value one of them has must be the one it agrees with; a feature it has no value of says nothing (es se: the third person, one or several). Where a swap changes what it agrees with (`swapsAt`, `putsAt`), the first of them that fits takes its place: tú te levantas, él se levanta. `findHeads` finds one under the nearest word of these parts of speech, where its `frame` has a slot of this relation.",
-        min_length=2,
+        min_length=1,
     ),
 ]
 """
@@ -2375,6 +2375,24 @@ class Clause(BaseModel):
     lacks: Annotated[list[Lack1], Field(min_length=1)]
 
 
+class Clause1(BaseModel):
+    """
+    A lexeme of it joins clauses (ADR 0171, amendment of 2026-12-17): the word it stands in, free or bound (chg ammā; -ke after a verb of saying), ends a clause and the next word begins another. `true`, or `lacks` (as `on.lacks`: a lexeme the word must not have, a feature the lexeme must not have) for those that join words, not clauses (chg wa). Read by core `clausesOf` (a swap's binding, and `findHeads`: a word two heads could take is its own clause's); a language stating none has one clause a phrase.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    starts: Annotated[
+        list[LexemeId],
+        Field(
+            description="Lexemes that, merged onto a word of this part of speech, begin a clause with it (hbo a verb with vav: וַיֹּאמֶר).",
+            min_length=1,
+        ),
+    ]
+
+
 class Binding(BaseModel):
     """
     A pronoun of it is free in its clause (`clause`): where its clause's subject is its referent, the reflexive stands, a word with `reflexive`'s values (chg öz, Reflex=Yes). Read by core `swapsAt`: a subject swap that would make a personal pronoun of its clause the subject's referent is not made. Unstated, every personal pronoun of the phrase counts and the reflexive is UD Reflex=Yes.
@@ -3217,6 +3235,18 @@ type PicturesByLexeme = Annotated[
 type Lack2 = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
 
 
+class Bare1(BaseModel):
+    """
+    It may also stand without an adposition `case` states: true, any word; or one with none of its values against these (hbo {Definite: Ind}: an object with no אֵת is indefinite); or one not of a semantic class (es {notSemantic: name}: veo a Lili, a person's name as object always with a).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    notSemantic: Slug
+
+
 class FrameSlot(BaseModel):
     """
     One slot of a head's frame (ADR 0186): who stands in it (`pos`, `at`), what it must have or lack of its own to be grammatical (`has`, `lacks`), whether the clause needs it (`required`), and the semantic classes that make sense in it (`expects`).
@@ -3265,6 +3295,19 @@ class FrameSlot(BaseModel):
             description="The role the word in it plays, where it is not the one the language's `roles` give it (ADR 0190); an override, REVIEW. One equal to what they give is the lint `frame.role-redundant`."
         ),
     ] = None
+    case: Annotated[
+        list[LexemeId] | None,
+        Field(
+            description="The adpositions its word stands with, one of these: merged onto it or a word of its own (hbo אֵת before an object, בְּ, לְ; grc εἰς). A slot that states none takes a word that has none.",
+            min_length=1,
+        ),
+    ] = None
+    bare: Annotated[
+        Literal[True] | UdFeatures | Bare1 | None,
+        Field(
+            description="It may also stand without an adposition `case` states: true, any word; or one with none of its values against these (hbo {Definite: Ind}: an object with no אֵת is indefinite); or one not of a semantic class (es {notSemantic: name}: veo a Lili, a person's name as object always with a)."
+        ),
+    ] = None
     alone: Annotated[
         Literal[True] | None,
         Field(
@@ -3272,9 +3315,9 @@ class FrameSlot(BaseModel):
         ),
     ] = None
     beside: Annotated[
-        UdFeatures | None,
+        Literal[True] | UdFeatures | None,
         Field(
-            description="Values as written with which it stands next to its head, no other noun, name or pronoun between them (uz an object with no ending: otam choy ichadi, where otam is no object)."
+            description="Values as written with which it stands next to its head, no other noun, name or pronoun between them (uz an object with no ending: otam choy ichadi, where otam is no object); true, where it has no adposition `case` states (fa an object with no را: علی چای خواست)."
         ),
     ] = None
     required: Annotated[
@@ -8127,6 +8170,12 @@ class OrItem(BaseModel):
     drop: Drop | None = None
     unmarked: Unmarked | None = None
     stored: bool | None = None
+    at: Annotated[
+        Literal["before", "after"] | None,
+        Field(
+            description="Of a word in a phrase: the side it stands on, where that is not `on`'s (hbo an owner after a noun in the construct, a subject on either side)."
+        ),
+    ] = None
 
 
 class MergeOn(BaseModel):
@@ -8402,7 +8451,7 @@ class PhraseRole(BaseModel):
     realises: UdFeatures | None = None
     default: UdFeatures | None = None
     clause: Annotated[
-        Literal[True] | Clause | None,
+        Literal[True] | Clause | Clause1 | None,
         Field(
             description="A lexeme of it joins clauses (ADR 0171, amendment of 2026-12-17): the word it stands in, free or bound (chg ammā; -ke after a verb of saying), ends a clause and the next word begins another. `true`, or `lacks` (as `on.lacks`: a lexeme the word must not have, a feature the lexeme must not have) for those that join words, not clauses (chg wa). Read by core `clausesOf` (a swap's binding, and `findHeads`: a word two heads could take is its own clause's); a language stating none has one clause a phrase."
         ),

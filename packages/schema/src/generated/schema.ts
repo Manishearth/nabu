@@ -363,7 +363,7 @@ export type UdFeatures3 = Readonly<Record<string, string>>;
 /**
  * In a phrase, with `agrees`: the lexemes that are, between them, the one word that stands here, each written for some values of what it agrees in (es me, te, nos and se, a reflexive verb's pronoun). Only one of them merges here. A value one of them has must be the one it agrees with; a feature it has no value of says nothing (es se: the third person, one or several). Where a swap changes what it agrees with (`swapsAt`, `putsAt`), the first of them that fits takes its place: tú te levantas, él se levanta. `findHeads` finds one under the nearest word of these parts of speech, where its `frame` has a slot of this relation.
  *
- * @minItems 2
+ * @minItems 1
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Among".
@@ -611,10 +611,6 @@ export type UdFeatures15 = Readonly<Record<string, string>>;
  */
 export type UdFeatures16 = Readonly<Record<string, string>>;
 /**
- * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
- */
-export type UdFeatures17 = Readonly<Record<string, string>>;
-/**
  * A knowledge-component id: its kind (§7.1), a colon, and an authored slug.
  */
 export type KcId1 = string & { readonly __brand: "KcId" };
@@ -625,7 +621,7 @@ export type KcId2 = string & { readonly __brand: "KcId" };
 /**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
-export type UdFeatures18 = Readonly<Record<string, string>>;
+export type UdFeatures17 = Readonly<Record<string, string>>;
 /**
  * The token's context it holds in, as a rewrite's `when` reads it (hbo's pausal stems: the vowel before a vowel ending kept, JM § 32d); more specific than a template without one.
  */
@@ -670,7 +666,7 @@ export type Context = string | readonly string[];
 /**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
-export type UdFeatures19 = Readonly<Record<string, string>>;
+export type UdFeatures18 = Readonly<Record<string, string>>;
 /**
  * A well-formed BCP 47 language tag in canonical case (language lowercase, Script titlecase, REGION uppercase). Extlangs and grandfathered tags are not accepted; use their canonical replacements.
  */
@@ -3220,6 +3216,10 @@ export interface MergeOn {
     readonly drop?: Drop;
     readonly unmarked?: Unmarked;
     readonly stored?: boolean;
+    /**
+     * Of a word in a phrase: the side it stands on, where that is not `on`'s (hbo an owner after a noun in the construct, a subject on either side).
+     */
+    readonly at?: "before" | "after";
   }[];
   /**
    * A Universal Dependencies relation, with its subtype where it has one: det, case, nsubj, obl, nmod:poss.
@@ -4670,10 +4670,28 @@ export interface FrameSlot {
   readonly of?: string;
   readonly role?: ThetaRole1;
   /**
+   * The adpositions its word stands with, one of these: merged onto it or a word of its own (hbo אֵת before an object, בְּ, לְ; grc εἰς). A slot that states none takes a word that has none.
+   *
+   * @minItems 1
+   */
+  readonly case?: readonly LexemeId[];
+  /**
+   * It may also stand without an adposition `case` states: true, any word; or one with none of its values against these (hbo {Definite: Ind}: an object with no אֵת is indefinite); or one not of a semantic class (es {notSemantic: name}: veo a Lili, a person's name as object always with a).
+   */
+  readonly bare?:
+    | true
+    | UdFeatures1
+    | {
+        readonly notSemantic: Slug;
+      };
+  /**
    * The slot is evidence enough that a word fitting it is its head's, though the word's own part of speech states a host by that relation and the head marks nothing for it (uz Olma qimmat: a third person predicate shows no person). Unstated, such a word is attached only by what its head marks.
    */
   readonly alone?: true;
-  readonly beside?: UdFeatures14;
+  /**
+   * Values as written with which it stands next to its head, no other noun, name or pronoun between them (uz an object with no ending: otam choy ichadi, where otam is no object); true, where it has no adposition `case` states (fa an object with no را: علی چای خواست).
+   */
+  readonly beside?: true | UdFeatures1;
   /**
    * The clause is ungrammatical without it (*The man sent.).
    */
@@ -4891,7 +4909,7 @@ export interface LanguageDeclaration {
  * via the `definition` "Alternation".
  */
 export interface Alternation {
-  readonly has?: UdFeatures15;
+  readonly has?: UdFeatures14;
   /**
    * Lexemes merged onto the head, any one of them (jv -aké, -i: who it is done for is the object).
    *
@@ -4937,8 +4955,8 @@ export interface RoleRule {
    * @minItems 1
    */
   readonly with?: readonly UdRelation[];
-  readonly as?: UdFeatures16;
-  readonly has?: UdFeatures17;
+  readonly as?: UdFeatures15;
+  readonly has?: UdFeatures16;
   readonly role: ThetaRole;
 }
 /**
@@ -5228,7 +5246,7 @@ export interface Stem {
   readonly vowels?: {
     readonly [k: string]: string;
   };
-  readonly feats?: UdFeatures18;
+  readonly feats?: UdFeatures17;
   /**
    * Features the word must have no value for (hbo's imperfect before an object suffix: no tense, so never the weqatal, whose aspect it shares).
    *
@@ -5401,6 +5419,14 @@ export interface PhraseRole {
          * @minItems 1
          */
         readonly lacks: readonly string[];
+      }
+    | {
+        /**
+         * Lexemes that, merged onto a word of this part of speech, begin a clause with it (hbo a verb with vav: וַיֹּאמֶר).
+         *
+         * @minItems 1
+         */
+        readonly starts: readonly LexemeId[];
       };
   /**
    * A pronoun of it is free in its clause (`clause`): where its clause's subject is its referent, the reflexive stands, a word with `reflexive`'s values (chg öz, Reflex=Yes). Read by core `swapsAt`: a subject swap that would make a personal pronoun of its clause the subject's referent is not made. Unstated, every personal pronoun of the phrase counts and the reflexive is UD Reflex=Yes.
@@ -5423,7 +5449,7 @@ export interface PhraseRole {
  * via the `definition` "Bare".
  */
 export interface Bare {
-  readonly where?: UdFeatures19;
+  readonly where?: UdFeatures18;
   /**
    * What determines it: a word that depends on it by `rel`, with the values of `has` where stated (es al and del, prepositions that hold the article: `case` with a Number of its own; bar afn, which writes the article beside its preposition: a Number one of its lexemes brings), and not of the semantic class `notSemantic` (es mucho says how much, and leaves the noun as bare as it was: mucho café, never mucho sillón). A word before it that states no head counts too where its part of speech merges by `rel` and only words that agree with it stand between. Unstated, nothing does: a name is bare whatever stands beside it.
    *
