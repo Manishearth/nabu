@@ -59,8 +59,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 - sk merges (2026-11-29, packages/katantra/languages/sk/notes/rules.md): its 38 realisation rules are affixes' allomorphs, written from them in the
   rules' order, each with its rule's condition (`own` is read by an allomorph now). A case and number is one ending
   (`nom.sg` … `ins.pl`) by declension, or by an agreeing word's gender (`masc`, `fem`, `neut`) and a masculine's
-  animacy (`anim`, `inan`), zeros before it; `cmp` -š-, `sup` naj- … -š- (a circumfix). A verb takes `pres` or `fut`
-  (byť, ísť) and a person ending by paradigm, or `imp.2sg`/`imp.2pl`/`imp.1pl`, `pst.m`/`f`/`n`/`pl`, `pass`, `inf`;
+  animacy (`anim`, `inan`), zeros before it; `cmp` -š-, `sup` naj- … -š- (a circumfix). A verb takes `pres`, which
+  writes its vowel by paradigm (rob-í-m, nes-ie-m), or `fut` (byť, ísť: nothing, their stems are bude-, pôjde-), and a person
+  ending, one in every paradigm (-m, -š, -, -me, -te; -ú, -jú, -ia by the vowel), or `imp.2sg`/`imp.2pl`/`imp.1pl`, `pst.m`/`f`/`n`/`pl`, `pass`, `inf`;
   `neg` ne- before it (no rewrite); by `cnd`. A defective class is `none` (plural-only, no-degree, no-imperative; poď
   is `imperative-only`). A pronoun merges its case (`nom` … `ins`, case alone: its number is its own, stored or
   in `chooses`: on, ona, ono; the owner, 2026-12-08). A new sk token lists its lexemes, never `feats` on its base.

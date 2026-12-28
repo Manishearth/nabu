@@ -387,7 +387,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pozerám film.
-      tokens: [{surface: Pozerám, lexemes: [{lexeme: pozerať, surface: Pozer, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ám}]}, {surface: film, lexemes: [{lexeme: film, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Pozerám, lexemes: [{lexeme: pozerať, surface: Pozer, base: true}, {lexeme: pres, surface: á}, {lexeme: 1sg, surface: m}]}, {surface: film, lexemes: [{lexeme: film, base: true}, {lexeme: acc.sg}]}]
       reverse: Pozerám film
   translations:
     en: (I watch|(I'm|I am) watching) a film.
@@ -400,7 +400,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ochoriem.
-      tokens: [{surface: Ochoriem, lexemes: [{lexeme: ochorieť, surface: Ochor, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: iem}]}]
+      tokens: [{surface: Ochoriem, lexemes: [{lexeme: ochorieť, surface: Ochor, base: true}, {lexeme: pres, surface: ie}, {lexeme: 1sg, surface: m}]}]
       reverse: Ochoriem
   translations:
     en: I will get sick.
@@ -416,7 +416,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ochorieš.
-      tokens: [{surface: Ochorieš, lexemes: [{lexeme: ochorieť, surface: Ochor, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ieš}]}]
+      tokens: [{surface: Ochorieš, lexemes: [{lexeme: ochorieť, surface: Ochor, base: true}, {lexeme: pres, surface: ie}, {lexeme: 2sg, surface: š}]}]
       reverse: Ochorieš
   translations:
     en: You will get sick.
@@ -430,7 +430,7 @@ sentences:
     sk-Latn/standard:
       text: Lucka a Dominik ochorejú.
       tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: ochorejú,
-          lexemes: [{lexeme: ochorieť, surface: ochor, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ejú}]}]
+          lexemes: [{lexeme: ochorieť, surface: ochor, base: true}, {lexeme: pres, surface: e}, {lexeme: 3pl, surface: jú}]}]
       reverse: Lucka a Dominik ochorejú
   translations:
     en: Lucka and Dominik will get sick.
@@ -443,7 +443,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka ochorie.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: ochorie, lexemes: [{lexeme: ochorieť, surface: ochor, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ie}]}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: ochorie, lexemes: [{lexeme: ochorieť, surface: ochor, base: true}, {lexeme: pres, surface: ie}, {lexeme: 3sg}]}]
       reverse: Lucka ochorie
   translations:
     en: Lucka will get sick.
@@ -543,7 +543,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vešiate lampu.
-      tokens: [{surface: Vešiate, lexemes: [{lexeme: vešať, surface: Veš, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: iate}]}, {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Vešiate, lexemes: [{lexeme: vešať, surface: Veš, base: true}, {lexeme: pres, surface: ia}, {lexeme: 2pl, surface: te}]}, {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}]
       reverse: Vešiate lampu
   translations:
     en: (You hang|You are hanging) the lamp.
@@ -557,7 +557,7 @@ sentences:
     sk-Latn/standard:
       text: Lucka nič nekúpi.
       tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: nekúpi, lexemes: [{lexeme: neg,
-              surface: ne}, {lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]}]
+              surface: ne}, {lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 3sg}]}]
       reverse: Lucka nič nekúpi
   translations:
     en: Lucka (won't|will not) buy anything.
@@ -683,7 +683,7 @@ sentences:
     sk-Latn/standard:
       text: Lucka nič nevidí.
       tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: nevidí, lexemes: [{lexeme: neg,
-              surface: ne}, {lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}]
+              surface: ne}, {lexeme: vidieť, surface: vid, base: true}, {lexeme: pres, surface: í}, {lexeme: 3sg}]}]
       reverse: Lucka nič nevidí
   translations:
     en: Lucka (doesn't|does not|can't|cannot) see anything.
@@ -697,7 +697,7 @@ sentences:
     sk-Latn/standard:
       text: Samko nič nekúpi.
       tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: nekúpi, lexemes: [{lexeme: neg,
-              surface: ne}, {lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]}]
+              surface: ne}, {lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 3sg}]}]
       reverse: Samko nič nekúpi
   translations:
     en: Samko (won't|will not) buy anything.
@@ -711,7 +711,7 @@ sentences:
     sk-Latn/standard:
       text: Samko nič nevidí.
       tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: nevidí, lexemes: [{lexeme: neg,
-              surface: ne}, {lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}]
+              surface: ne}, {lexeme: vidieť, surface: vid, base: true}, {lexeme: pres, surface: í}, {lexeme: 3sg}]}]
       reverse: Samko nič nevidí
   translations:
     en: Samko (doesn't|does not|can't|cannot) see anything.
@@ -725,7 +725,7 @@ sentences:
     sk-Latn/standard:
       text: Simona nič nekúpi.
       tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: nekúpi, lexemes: [{lexeme: neg,
-              surface: ne}, {lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]}]
+              surface: ne}, {lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 3sg}]}]
       reverse: Simona nič nekúpi
   translations:
     en: Simona (won't|will not) buy anything.
@@ -974,7 +974,7 @@ sentences:
     sk-Latn/standard:
       text: Lucka a Samko zmúdrejú.
       tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: zmúdrejú,
-          lexemes: [{lexeme: zmúdrieť, surface: zmúdr, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ejú}]}]
+          lexemes: [{lexeme: zmúdrieť, surface: zmúdr, base: true}, {lexeme: pres, surface: e}, {lexeme: 3pl, surface: jú}]}]
       reverse: Lucka a Samko zmúdrejú
   translations:
     en: Lucka and Samko (will get wiser|will grow wiser|will become wiser).

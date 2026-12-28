@@ -588,7 +588,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: My vidíme svojho brata.
-      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: vidíme, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {
+      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: vidíme, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {
           surface: svojho, lexemes: [{lexeme: svoj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
       reverse: |-
         My vidíme svojho brata
@@ -597,4 +597,32 @@ sentences:
     en: We (see|can see) our [own ]brother.
   provenance:
     author: llm:claude@sk-gates-svoj
+    status: draft
+- id: s.cf07.39
+  node: sk.cf07.before-behind
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Môj brat a tvoja sestra.
+      tokens: [{surface: Môj, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: a,
+          lexeme: a}, {surface: tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
+      reverse: Môj brat a tvoja sestra
+  translations:
+    en: My brother and your sister.
+  provenance:
+    author: llm:claude@sk-one-ending-gates-v1
+    status: draft
+- id: s.cf07.40
+  node: sk.cf07.before-behind
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Tvoj brat a moja sestra.
+      tokens: [{surface: Tvoj, lexemes: [{lexeme: tvoj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: a,
+          lexeme: a}, {surface: moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
+      reverse: Tvoj brat a moja sestra
+  translations:
+    en: Your brother and my sister.
+  provenance:
+    author: llm:claude@sk-one-ending-gates-v1
     status: draft

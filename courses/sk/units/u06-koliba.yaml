@@ -432,7 +432,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nesiem knihu.
-      tokens: [{surface: Nesiem, lexemes: [{lexeme: niesť, surface: Nes, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: iem}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Nesiem, lexemes: [{lexeme: niesť, surface: Nes, base: true}, {lexeme: pres, surface: ie}, {lexeme: 1sg, surface: m}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Nesiem knihu
   translations:
     en: (I carry|(I'm|I am) carrying) a book.
@@ -448,7 +448,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pozvete Lucku.
-      tokens: [{surface: Pozvete, lexemes: [{lexeme: pozvať, surface: Pozv, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ete}]}, {surface: Lucku, lexemes: [{lexeme: lucka, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Pozvete, lexemes: [{lexeme: pozvať, surface: Pozv, base: true}, {lexeme: pres, surface: e}, {lexeme: 2pl, surface: te}]}, {surface: Lucku, lexemes: [{lexeme: lucka, base: true}, {lexeme: acc.sg}]}]
       reverse: Pozvete Lucku
   translations:
     en: You will invite Lucka.
@@ -464,7 +464,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nesieš knihu.
-      tokens: [{surface: Nesieš, lexemes: [{lexeme: niesť, surface: Nes, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ieš}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Nesieš, lexemes: [{lexeme: niesť, surface: Nes, base: true}, {lexeme: pres, surface: ie}, {lexeme: 2sg, surface: š}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Nesieš knihu
   translations:
     en: (You carry|You are carrying) a book.
@@ -480,7 +480,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kúpiš chlieb.
-      tokens: [{surface: Kúpiš, lexemes: [{lexeme: kúpiť, surface: Kúp, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: iš}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Kúpiš, lexemes: [{lexeme: kúpiť, surface: Kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 2sg, surface: š}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
       reverse: Kúpiš chlieb
   translations:
     en: You will buy bread.
@@ -493,7 +493,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka žije tu.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: žije, lexemes: [{lexeme: žiť, surface: ži, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: je}]},
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: žije, lexemes: [{lexeme: žiť, surface: ži, base: true}, {lexeme: pres, surface: je}, {lexeme: 3sg}]},
         {surface: tu, lexeme: tu}]
       reverse: Lucka žije tu
   translations:
@@ -507,7 +507,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dominik žije tu.
-      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: žije, lexemes: [{lexeme: žiť, surface: ži, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: je}]},
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: žije, lexemes: [{lexeme: žiť, surface: ži, base: true}, {lexeme: pres, surface: je}, {lexeme: 3sg}]},
         {surface: tu, lexeme: tu}]
       reverse: Dominik žije tu
   translations:
@@ -521,8 +521,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka nežije tu.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: nežije, lexemes: [{lexeme: neg, surface: ne}, {lexeme: žiť, surface: ži, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: je}]}, {surface: tu, lexeme: tu}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: nežije, lexemes: [{lexeme: neg, surface: ne}, {lexeme: žiť, surface: ži, base: true}, {lexeme: pres, surface: je},
+            {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: Lucka nežije tu
   translations:
     en: Lucka (doesn't|does not) live here.
@@ -535,7 +535,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka rozumie.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: rozumie, lexemes: [{lexeme: rozumieť, surface: rozum, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ie}]}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: rozumie, lexemes: [{lexeme: rozumieť, surface: rozum, base: true}, {lexeme: pres, surface: ie}, {lexeme: 3sg}]}]
       reverse: Lucka rozumie
   translations:
     en: Lucka understands.
@@ -548,7 +548,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka kúpi chlieb.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 3sg}]},
         {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
       reverse: Lucka kúpi chlieb
   translations:
@@ -688,7 +688,7 @@ sentences:
     sk-Latn/standard:
       text: Lucka a Samko pijú vodu.
       tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
-          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: vodu, lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}]
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres, surface: j}, {lexeme: 3pl, surface: ú}]}, {surface: vodu, lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}]
       reverse: Lucka a Samko pijú vodu
   translations:
     en: Lucka and Samko (drink|are drinking) water.
@@ -702,7 +702,7 @@ sentences:
     sk-Latn/standard:
       text: Samko a Simona pijú mlieko.
       tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
-          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres, surface: j}, {lexeme: 3pl, surface: ú}]}, {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
       reverse: Samko a Simona pijú mlieko
   translations:
     en: Samko and Simona (drink|are drinking) milk.
@@ -716,7 +716,7 @@ sentences:
     sk-Latn/standard:
       text: Simona a Dominik pijú čaj.
       tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
-          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres, surface: j}, {lexeme: 3pl, surface: ú}]}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
       reverse: Simona a Dominik pijú čaj
   translations:
     en: Simona and Dominik (drink|are drinking) tea.
@@ -730,7 +730,7 @@ sentences:
     sk-Latn/standard:
       text: Simona a Dominik pijú pivo.
       tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
-          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}]
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres, surface: j}, {lexeme: 3pl, surface: ú}]}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}]
       reverse: Simona a Dominik pijú pivo
   translations:
     en: Simona and Dominik (drink|are drinking) beer.
@@ -1097,7 +1097,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka musí piť vodu.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: musí, lexemes: [{lexeme: musieť, surface: mus, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: musí, lexemes: [{lexeme: musieť, surface: mus, base: true}, {lexeme: pres, surface: í}, {lexeme: 3sg}]},
         {surface: piť, lexemes: [{lexeme: piť, base: true}, {lexeme: inf}]}, {surface: vodu, lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}]
       reverse: Lucka musí piť vodu
   translations:
@@ -1111,7 +1111,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka musí piť víno.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: musí, lexemes: [{lexeme: musieť, surface: mus, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: musí, lexemes: [{lexeme: musieť, surface: mus, base: true}, {lexeme: pres, surface: í}, {lexeme: 3sg}]},
         {surface: piť, lexemes: [{lexeme: piť, base: true}, {lexeme: inf}]}, {surface: víno, lexemes: [{lexeme: víno, base: true}, {lexeme: acc.sg}]}]
       reverse: Lucka musí piť víno
   translations:
@@ -1125,7 +1125,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko musí piť kávu.
-      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: musí, lexemes: [{lexeme: musieť, surface: mus, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: musí, lexemes: [{lexeme: musieť, surface: mus, base: true}, {lexeme: pres, surface: í}, {lexeme: 3sg}]},
         {surface: piť, lexemes: [{lexeme: piť, base: true}, {lexeme: inf}]}, {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
       reverse: Samko musí piť kávu
   translations:
@@ -1139,7 +1139,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko musí piť pivo.
-      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: musí, lexemes: [{lexeme: musieť, surface: mus, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: musí, lexemes: [{lexeme: musieť, surface: mus, base: true}, {lexeme: pres, surface: í}, {lexeme: 3sg}]},
         {surface: piť, lexemes: [{lexeme: piť, base: true}, {lexeme: inf}]}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}]
       reverse: Samko musí piť pivo
   translations:
@@ -1718,7 +1718,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prinesiem darček.
-      tokens: [{surface: Prinesiem, lexemes: [{lexeme: priniesť, surface: Prines, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: iem}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {
+      tokens: [{surface: Prinesiem, lexemes: [{lexeme: priniesť, surface: Prines, base: true}, {lexeme: pres, surface: ie}, {lexeme: 1sg, surface: m}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {
               lexeme: acc.sg}]}]
       reverse: Prinesiem darček
   translations:
@@ -1735,7 +1735,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prinesieš chlieb?
-      tokens: [{surface: Prinesieš, lexemes: [{lexeme: priniesť, surface: Prines, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ieš}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {
+      tokens: [{surface: Prinesieš, lexemes: [{lexeme: priniesť, surface: Prines, base: true}, {lexeme: pres, surface: ie}, {lexeme: 2sg, surface: š}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {
               lexeme: acc.sg}]}]
       reverse: Prinesieš chlieb
   translations:

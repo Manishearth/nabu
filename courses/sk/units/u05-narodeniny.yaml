@@ -753,7 +753,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem tú knihu.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: em}]}, {surface: tú, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: acc.sg}]},
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: tú, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: acc.sg}]},
         {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Chcem tú knihu
   translations:
@@ -767,8 +767,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ako sa má Samko?
-      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: má, lexemes: [{lexeme: mať-sa, surface: m, base: true}, {lexeme: pres}, {lexeme: 3sg,
-              surface: á}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: má, lexemes: [{lexeme: mať-sa, surface: m, base: true}, {lexeme: pres, surface: á}, {lexeme: 3sg}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
       reverse: Ako sa má Samko
   translations:
     en: How is Samko?
@@ -937,7 +936,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem našu knihu.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: em}]}, {surface: našu, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: fem},
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: našu, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: fem},
             {lexeme: acc.sg, surface: u}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Chcem našu knihu
   translations:
@@ -964,7 +963,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka kúpi darček pre mňa.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 3sg}]},
         {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: pre, lexeme: pre}, {surface: mňa, lexemes: [{lexeme: ja, base: true, feats: {PrepCase: Pre}}, {lexeme: acc}]}]
       reverse: Lucka kúpi darček pre mňa
   translations:
@@ -978,7 +977,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko kúpi darček pre mňa.
-      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 3sg}]},
         {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: pre, lexeme: pre}, {surface: mňa, lexemes: [{lexeme: ja, base: true, feats: {PrepCase: Pre}}, {lexeme: acc}]}]
       reverse: Samko kúpi darček pre mňa
   translations:
@@ -992,7 +991,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Simona kúpi darček pre mňa.
-      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 3sg}]},
         {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: pre, lexeme: pre}, {surface: mňa, lexemes: [{lexeme: ja, base: true, feats: {PrepCase: Pre}}, {lexeme: acc}]}]
       reverse: Simona kúpi darček pre mňa
   translations:
@@ -1006,7 +1005,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dominik kúpi darček pre mňa.
-      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 3sg}]},
         {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: pre, lexeme: pre}, {surface: mňa, lexemes: [{lexeme: ja, base: true, feats: {PrepCase: Pre}}, {lexeme: acc}]}]
       reverse: Dominik kúpi darček pre mňa
   translations:
@@ -1020,8 +1019,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ako sa má mama?
-      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: má, lexemes: [{lexeme: mať-sa, surface: m, base: true}, {lexeme: pres}, {lexeme: 3sg,
-              surface: á}]}, {surface: mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: má, lexemes: [{lexeme: mať-sa, surface: m, base: true}, {lexeme: pres, surface: á}, {lexeme: 3sg}]}, {surface: mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}]
       reverse: Ako sa má mama
   translations:
     en: How is (Mum|Mom)?
@@ -1034,8 +1032,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ako sa má otec?
-      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: má, lexemes: [{lexeme: mať-sa, surface: m, base: true}, {lexeme: pres}, {lexeme: 3sg,
-              surface: á}]}, {surface: otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: má, lexemes: [{lexeme: mať-sa, surface: m, base: true}, {lexeme: pres, surface: á}, {lexeme: 3sg}]}, {surface: otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}]
       reverse: Ako sa má otec
   translations:
     en: How is Dad?
@@ -1067,7 +1064,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem tvoju knihu.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: em}]}, {surface: tvoju, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem},
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: tvoju, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem},
             {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Chcem tvoju knihu
   translations:
@@ -1084,7 +1081,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem vašu knihu.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: em}]}, {surface: vašu, lexemes: [{lexeme: váš, surface: vaš, base: true}, {lexeme: fem},
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: vašu, lexemes: [{lexeme: váš, surface: vaš, base: true}, {lexeme: fem},
             {lexeme: acc.sg, surface: u}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Chcem vašu knihu
   translations:
