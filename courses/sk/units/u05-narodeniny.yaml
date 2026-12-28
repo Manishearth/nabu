@@ -105,7 +105,9 @@ sentences:
     sk-Latn/standard:
       text: Čo je to?
       tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
-      reverse: Čo (je to|to je)
+      reverse: |-
+        Čo (je to|to je)
+        Čo je toto
   translations:
     en: (What's|What is) (that|this|it)?
 - id: s.u05.11
@@ -114,7 +116,9 @@ sentences:
     sk-Latn/standard:
       text: To je kniha pre Samka.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: pre, lexeme: pre}, {surface: Samka, lexemes: [{lexeme: samko, base: true}, {lexeme: acc.sg}]}]
-      reverse: (To je|Je to) kniha pre Samka
+      reverse: |-
+        (To je|Je to) kniha pre Samka
+        Toto je kniha pre Samka
   translations:
     en: (That's|That is|This is|It's|It is) a book for Samko.
 - id: s.u05.12
@@ -234,7 +238,9 @@ sentences:
     sk-Latn/standard:
       text: Aká je to farba?
       tokens: [{surface: Aká, lexemes: [{lexeme: aký, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: farba, lexemes: [{lexeme: farba, base: true}, {lexeme: nom.sg}]}]
-      reverse: Aká (je to|to je) farba
+      reverse: |-
+        Aká (je to|to je) farba
+        Aká je toto farba
   translations:
     en: What (colour|color) is (that|this|it)?
 - id: s.u05.24
@@ -657,7 +663,9 @@ sentences:
       text: To je ich auto.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ich, lexeme: ich.poss},
         {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je ich auto
+      reverse: |-
+        To je ich auto
+        Toto je ich auto
   translations:
     en: (That's|That is|This is|It's|It is) their car.
   provenance:
@@ -685,7 +693,9 @@ sentences:
       text: To je jeho auto.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jeho,
           lexeme: jeho.poss}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je jeho auto
+      reverse: |-
+        To je jeho auto
+        Toto je jeho auto
   translations:
     en: (That's|That is|This is|It's|It is) his car.
   provenance:
@@ -713,7 +723,9 @@ sentences:
       text: To je jej auto.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jej, lexeme: jej.poss},
         {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je jej auto
+      reverse: |-
+        To je jej auto
+        Toto je jej auto
   translations:
     en: (That's|That is|This is|It's|It is) her car.
   provenance:
@@ -904,7 +916,9 @@ sentences:
       text: Čia je tá kniha?
       tokens: [{surface: Čia, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: fem}, {lexeme: nom.sg, surface: ia}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
         {surface: tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čia je tá kniha
+      reverse: |-
+        Čia je tá kniha
+        Čia je táto kniha
   translations:
     en: Whose book is (that|this)?
   provenance:
@@ -952,7 +966,9 @@ sentences:
       text: Čia je tá lopta?
       tokens: [{surface: Čia, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: fem}, {lexeme: nom.sg, surface: ia}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
         {surface: tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: lopta, lexemes: [{lexeme: lopta, surface: lopt, base: true}, {lexeme: nom.sg, surface: a}]}]
-      reverse: Čia je tá lopta
+      reverse: |-
+        Čia je tá lopta
+        Čia je táto lopta
   translations:
     en: Whose ball is (that|this)?
   provenance:

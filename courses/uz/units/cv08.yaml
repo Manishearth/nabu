@@ -473,12 +473,16 @@ sentences:
       text: Bu bilet chiroyliroq.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: bilet, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}, {surface: chiroyliroq, lexemes: [{lexeme: chiroyli,
               surface: chiroyli, base: true}, {lexeme: comp, surface: roq}]}]
-      reverse: Bu bilet chiroyliroq
+      reverse: |-
+        Bu bilet chiroyliroq
+        Shu bilet chiroyliroq
     uz-Cyrl/standard:
       text: Бу билет чиройлироқ.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: билет, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}, {surface: чиройлироқ, lexemes: [{lexeme: chiroyli,
               surface: чиройли, base: true}, {lexeme: comp, surface: роқ}]}]
-      reverse: Бу билет чиройлироқ
+      reverse: |-
+        Бу билет чиройлироқ
+        Шу билет чиройлироқ
   translations:
     en: This ticket is (more beautiful|prettier|nicer).
   provenance:
@@ -702,11 +706,15 @@ sentences:
     uz-Latn/standard:
       text: Bu ikkinchi bilet.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: ikkinchi, lexeme: ikkinchi}, {surface: bilet, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}]
-      reverse: Bu ikkinchi bilet
+      reverse: |-
+        Bu ikkinchi bilet
+        Shu ikkinchi bilet
     uz-Cyrl/standard:
       text: Бу иккинчи билет.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: иккинчи, lexeme: ikkinchi}, {surface: билет, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}]
-      reverse: Бу иккинчи билет
+      reverse: |-
+        Бу иккинчи билет
+        Шу иккинчи билет
   translations:
     en: This is the second ticket.
   provenance:
@@ -742,11 +750,17 @@ sentences:
     uz-Latn/standard:
       text: Shu bilet uzoq.
       tokens: [{surface: Shu, lexemes: [{lexeme: shu, base: true}, {lexeme: nom}]}, {surface: bilet, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}, {surface: uzoq, lexeme: uzoq}]
-      reverse: Shu bilet uzoq
+      reverse: |-
+        Shu bilet uzoq
+        Bu bilet uzoq
+        Oʻsha bilet uzoq
     uz-Cyrl/standard:
       text: Шу билет узоқ.
       tokens: [{surface: Шу, lexemes: [{lexeme: shu, base: true}, {lexeme: nom}]}, {surface: билет, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}, {surface: узоқ, lexeme: uzoq}]
-      reverse: Шу билет узоқ
+      reverse: |-
+        Шу билет узоқ
+        Бу билет узоқ
+        Ўша билет узоқ
   translations:
     en: (This|That) ticket is far.
   provenance:

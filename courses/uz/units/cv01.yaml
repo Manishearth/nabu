@@ -38,11 +38,15 @@ sentences:
     uz-Latn/standard:
       text: Bu onam.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: onam, lexemes: [{lexeme: ona, surface: ona, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}]
-      reverse: Bu onam
+      reverse: |-
+        Bu onam
+        Shu onam
     uz-Cyrl/standard:
       text: Бу онам.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: онам, lexemes: [{lexeme: ona, surface: она, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}]
-      reverse: Бу онам
+      reverse: |-
+        Бу онам
+        Шу онам
   translations:
     en: |-
       This is my mother.

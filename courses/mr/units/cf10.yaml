@@ -88,7 +88,9 @@ sentences:
           lexeme: ek, readings: {marathi-transcription: ek}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: हवे, lexemes: [
             {lexeme: hava, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: have}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
             marathi-transcription: āhe}}]
-      reverse: तिला एक पुस्तक हवे आहे.
+      reverse: |-
+        तिला एक पुस्तक हवे आहे.
+        हिला एक पुस्तक हवे आहे.
   translations:
     en: She (wants|would like) (a|one) book.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -115,6 +117,7 @@ sentences:
       reverse: |-
         ती पुस्तक वाचायला आली.
         पुस्तक वाचायला आली.
+        ही पुस्तक वाचायला आली.
   translations:
     en: She came to read (a|the) book.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -156,6 +159,7 @@ sentences:
       reverse: |-
         तो काय करत आहे?
         काय करत आहे?
+        हा काय करत आहे?
   translations:
     en: (What is|What's) he doing?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -198,6 +202,7 @@ sentences:
       reverse: |-
         तो मुंबईला जाऊन आला.
         मुंबईला जाऊन आला.
+        हा मुंबईला जाऊन आला.
   translations:
     en: He (went to Mumbai and came back|has been to Mumbai|went to Mumbai and back).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -211,6 +216,7 @@ sentences:
       reverse: |-
         तो शिक्षक झाला.
         शिक्षक झाला.
+        हा शिक्षक झाला.
   translations:
     en: He became a teacher.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -272,6 +278,7 @@ sentences:
       reverse: |-
         ती आंबा खात आहे.
         आंबा खात आहे.
+        ही आंबा खात आहे.
   translations:
     en: (She is eating (the mango|a mango)|She's eating (the mango|a mango)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -326,6 +333,7 @@ sentences:
       reverse: |-
         ती शाळेत जाईल.
         शाळेत जाईल.
+        ही शाळेत जाईल.
   translations:
     en: (She will go to school|She'll go to school).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -352,7 +360,9 @@ sentences:
         {surface: ऐंशी, lexeme: ainshi, readings: {marathi-transcription: aiṁśī}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}}, {surface: हवे,
           lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: have}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: āhet}}]
-      reverse: त्याला ऐंशी आंबे हवे आहेत.
+      reverse: |-
+        त्याला ऐंशी आंबे हवे आहेत.
+        याला ऐंशी आंबे हवे आहेत.
   translations:
     en: He (wants|would like) eighty mangoes
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -366,7 +376,9 @@ sentences:
         {surface: आठ, lexeme: ath, readings: {marathi-transcription: āṭh}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}}, {surface: हवे,
           lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: have}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: āhet}}]
-      reverse: त्याला आठ आंबे हवे आहेत.
+      reverse: |-
+        त्याला आठ आंबे हवे आहेत.
+        याला आठ आंबे हवे आहेत.
   translations:
     en: He (wants|would like) eight mangoes
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -380,7 +392,9 @@ sentences:
         {surface: दहा, lexeme: daha, readings: {marathi-transcription: dahā}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}}, {surface: हवे,
           lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: have}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: āhet}}]
-      reverse: त्याला दहा आंबे हवे आहेत.
+      reverse: |-
+        त्याला दहा आंबे हवे आहेत.
+        याला दहा आंबे हवे आहेत.
   translations:
     en: He (wants|would like) ten mangoes
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -394,7 +408,9 @@ sentences:
         {surface: एक, lexeme: ek, readings: {marathi-transcription: ek}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}}, {surface: हवा,
           lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: havā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
           readings: {marathi-transcription: āhe}}]
-      reverse: त्याला एक आंबा हवा आहे.
+      reverse: |-
+        त्याला एक आंबा हवा आहे.
+        याला एक आंबा हवा आहे.
   translations:
     en: He (wants|would like) one mango
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -408,7 +424,9 @@ sentences:
         {surface: नऊ, lexeme: nau, readings: {marathi-transcription: naū}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}}, {surface: हवे,
           lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: have}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: āhet}}]
-      reverse: त्याला नऊ आंबे हवे आहेत.
+      reverse: |-
+        त्याला नऊ आंबे हवे आहेत.
+        याला नऊ आंबे हवे आहेत.
   translations:
     en: He (wants|would like) nine mangoes
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -422,7 +440,9 @@ sentences:
         {surface: पाच, lexeme: pac, readings: {marathi-transcription: pāc}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}}, {surface: हवे,
           lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: have}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: āhet}}]
-      reverse: त्याला पाच आंबे हवे आहेत.
+      reverse: |-
+        त्याला पाच आंबे हवे आहेत.
+        याला पाच आंबे हवे आहेत.
   translations:
     en: He (wants|would like) five mangoes
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -436,7 +456,9 @@ sentences:
         {surface: सहा, lexeme: saha, readings: {marathi-transcription: sahā}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}}, {surface: हवे,
           lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: have}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: āhet}}]
-      reverse: त्याला सहा आंबे हवे आहेत.
+      reverse: |-
+        त्याला सहा आंबे हवे आहेत.
+        याला सहा आंबे हवे आहेत.
   translations:
     en: He (wants|would like) six mangoes
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -450,7 +472,9 @@ sentences:
         {surface: सात, lexeme: sat, readings: {marathi-transcription: sāt}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}}, {surface: हवे,
           lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: have}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: āhet}}]
-      reverse: त्याला सात आंबे हवे आहेत.
+      reverse: |-
+        त्याला सात आंबे हवे आहेत.
+        याला सात आंबे हवे आहेत.
   translations:
     en: He (wants|would like) seven mangoes
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -464,7 +488,9 @@ sentences:
         {surface: शंभर, lexeme: shambhar, readings: {marathi-transcription: śaṁbhar}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}},
         {surface: हवे, lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: have}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
             {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
-      reverse: त्याला शंभर आंबे हवे आहेत.
+      reverse: |-
+        त्याला शंभर आंबे हवे आहेत.
+        याला शंभर आंबे हवे आहेत.
   translations:
     en: He (wants|would like) a hundred mangoes
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -478,7 +504,9 @@ sentences:
         {surface: वीस, lexeme: vis, readings: {marathi-transcription: vīs}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}}, {surface: हवे,
           lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: have}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: āhet}}]
-      reverse: त्याला वीस आंबे हवे आहेत.
+      reverse: |-
+        त्याला वीस आंबे हवे आहेत.
+        याला वीस आंबे हवे आहेत.
   translations:
     en: He (wants|would like) twenty mangoes
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -492,7 +520,9 @@ sentences:
         {surface: तीन, lexeme: tin, readings: {marathi-transcription: tīn}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}}, {surface: हवे,
           lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: have}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: āhet}}]
-      reverse: त्याला तीन आंबे हवे आहेत.
+      reverse: |-
+        त्याला तीन आंबे हवे आहेत.
+        याला तीन आंबे हवे आहेत.
   translations:
     en: He (wants|would like) three mangoes
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -506,7 +536,9 @@ sentences:
         {surface: चार, lexeme: car, readings: {marathi-transcription: cār}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}}, {surface: हवे,
           lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: have}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: āhet}}]
-      reverse: त्याला चार आंबे हवे आहेत.
+      reverse: |-
+        त्याला चार आंबे हवे आहेत.
+        याला चार आंबे हवे आहेत.
   translations:
     en: He (wants|would like) four mangoes
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -520,7 +552,9 @@ sentences:
         {surface: दोन, lexeme: don, readings: {marathi-transcription: don}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}}, {surface: हवे,
           lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: have}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: āhet}}]
-      reverse: त्याला दोन आंबे हवे आहेत.
+      reverse: |-
+        त्याला दोन आंबे हवे आहेत.
+        याला दोन आंबे हवे आहेत.
   translations:
     en: He (wants|would like) two mangoes
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -586,6 +620,7 @@ sentences:
       reverse: |-
         ती नंतर जाईल.
         नंतर जाईल.
+        ही नंतर जाईल.
   translations:
     en: (She will|She'll) go later
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

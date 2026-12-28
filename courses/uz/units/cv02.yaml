@@ -40,11 +40,15 @@ sentences:
     uz-Latn/standard:
       text: Bu uyimiz.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: uyimiz, lexemes: [{lexeme: uy, surface: uy, base: true}, {lexeme: poss-1pl, surface: imiz}, {lexeme: nom}]}]
-      reverse: Bu uyimiz
+      reverse: |-
+        Bu uyimiz
+        Shu uyimiz
     uz-Cyrl/standard:
       text: Бу уйимиз.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: уйимиз, lexemes: [{lexeme: uy, surface: уй, base: true}, {lexeme: poss-1pl, surface: имиз}, {lexeme: nom}]}]
-      reverse: Бу уйимиз
+      reverse: |-
+        Бу уйимиз
+        Шу уйимиз
   translations:
     en: |-
       This is our house.
@@ -237,12 +241,16 @@ sentences:
       text: Bu xonam, u xonang.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: xonam, lexemes: [{lexeme: xona, surface: xona, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {
           surface: u, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: xonang, lexemes: [{lexeme: xona, surface: xona, base: true}, {lexeme: poss-2sg, surface: ng}, {lexeme: nom}]}]
-      reverse: Bu xonam u xonang
+      reverse: |-
+        Bu xonam u xonang
+        Shu xonam u xonang
     uz-Cyrl/standard:
       text: Бу хонам, у хонанг.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: хонам, lexemes: [{lexeme: xona, surface: хона, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {
           surface: у, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: хонанг, lexemes: [{lexeme: xona, surface: хона, base: true}, {lexeme: poss-2sg, surface: нг}, {lexeme: nom}]}]
-      reverse: Бу хонам у хонанг
+      reverse: |-
+        Бу хонам у хонанг
+        Шу хонам у хонанг
   translations:
     en: |-
       This is my room, that is your room.
@@ -683,12 +691,16 @@ sentences:
       text: Bu uy tozaroq.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: uy, lexemes: [{lexeme: uy, base: true}, {lexeme: nom}]}, {surface: tozaroq, lexemes: [{lexeme: toza, surface: toza,
               base: true}, {lexeme: comp, surface: roq}]}]
-      reverse: Bu uy tozaroq
+      reverse: |-
+        Bu uy tozaroq
+        Shu uy tozaroq
     uz-Cyrl/standard:
       text: Бу уй тозароқ.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: уй, lexemes: [{lexeme: uy, base: true}, {lexeme: nom}]}, {surface: тозароқ, lexemes: [{lexeme: toza, surface: тоза,
               base: true}, {lexeme: comp, surface: роқ}]}]
-      reverse: Бу уй тозароқ
+      reverse: |-
+        Бу уй тозароқ
+        Шу уй тозароқ
   translations:
     en: This (house|home) is cleaner.
   provenance:
@@ -965,11 +977,15 @@ sentences:
     uz-Latn/standard:
       text: Bu birinchi telefon.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: birinchi, lexeme: birinchi}, {surface: telefon, lexemes: [{lexeme: telefon, base: true}, {lexeme: nom}]}]
-      reverse: Bu birinchi telefon
+      reverse: |-
+        Bu birinchi telefon
+        Shu birinchi telefon
     uz-Cyrl/standard:
       text: Бу биринчи телефон.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: биринчи, lexeme: birinchi}, {surface: телефон, lexemes: [{lexeme: telefon, base: true}, {lexeme: nom}]}]
-      reverse: Бу биринчи телефон
+      reverse: |-
+        Бу биринчи телефон
+        Шу биринчи телефон
   translations:
     en: This is the first (phone|telephone).
   provenance:
@@ -982,11 +998,15 @@ sentences:
     uz-Latn/standard:
       text: Bu telefon yaxshi.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: telefon, lexemes: [{lexeme: telefon, base: true}, {lexeme: nom}]}, {surface: yaxshi, lexeme: yaxshi}]
-      reverse: Bu telefon yaxshi
+      reverse: |-
+        Bu telefon yaxshi
+        Shu telefon yaxshi
     uz-Cyrl/standard:
       text: Бу телефон яхши.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: телефон, lexemes: [{lexeme: telefon, base: true}, {lexeme: nom}]}, {surface: яхши, lexeme: yaxshi}]
-      reverse: Бу телефон яхши
+      reverse: |-
+        Бу телефон яхши
+        Шу телефон яхши
   translations:
     en: This (phone|telephone) is good.
   provenance:
@@ -999,11 +1019,15 @@ sentences:
     uz-Latn/standard:
       text: Bu kalit toza.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: kalit, lexemes: [{lexeme: kalit, base: true}, {lexeme: nom}]}, {surface: toza, lexeme: toza}]
-      reverse: Bu kalit toza
+      reverse: |-
+        Bu kalit toza
+        Shu kalit toza
     uz-Cyrl/standard:
       text: Бу калит тоза.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: калит, lexemes: [{lexeme: kalit, base: true}, {lexeme: nom}]}, {surface: тоза, lexeme: toza}]
-      reverse: Бу калит тоза
+      reverse: |-
+        Бу калит тоза
+        Шу калит тоза
   translations:
     en: This key is clean.
   provenance:
@@ -1080,12 +1104,16 @@ sentences:
       text: Bu kalit kichik emas.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: kalit, lexemes: [{lexeme: kalit, base: true}, {lexeme: nom}]}, {surface: kichik, lexeme: kichik}, {surface: emas,
           lexeme: emas}]
-      reverse: Bu kalit kichik emas
+      reverse: |-
+        Bu kalit kichik emas
+        Shu kalit kichik emas
     uz-Cyrl/standard:
       text: Бу калит кичик эмас.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: калит, lexemes: [{lexeme: kalit, base: true}, {lexeme: nom}]}, {surface: кичик, lexeme: kichik}, {surface: эмас,
           lexeme: emas}]
-      reverse: Бу калит кичик эмас
+      reverse: |-
+        Бу калит кичик эмас
+        Шу калит кичик эмас
   translations:
     en: This key is not (small|little).
   provenance:
@@ -1099,12 +1127,16 @@ sentences:
       text: Bu divan toza emas.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: divan, lexemes: [{lexeme: divan, base: true}, {lexeme: nom}]}, {surface: toza, lexeme: toza}, {surface: emas,
           lexeme: emas}]
-      reverse: Bu divan toza emas
+      reverse: |-
+        Bu divan toza emas
+        Shu divan toza emas
     uz-Cyrl/standard:
       text: Бу диван тоза эмас.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: диван, lexemes: [{lexeme: divan, base: true}, {lexeme: nom}]}, {surface: тоза, lexeme: toza}, {surface: эмас,
           lexeme: emas}]
-      reverse: Бу диван тоза эмас
+      reverse: |-
+        Бу диван тоза эмас
+        Шу диван тоза эмас
   translations:
     en: This (sofa|couch) is not clean.
   provenance:
@@ -1117,11 +1149,15 @@ sentences:
     uz-Latn/standard:
       text: Bu xona eng kichik.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: xona, lexemes: [{lexeme: xona, base: true}, {lexeme: nom}]}, {surface: eng, lexeme: eng}, {surface: kichik, lexeme: kichik}]
-      reverse: Bu xona eng kichik
+      reverse: |-
+        Bu xona eng kichik
+        Shu xona eng kichik
     uz-Cyrl/standard:
       text: Бу хона энг кичик.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: хона, lexemes: [{lexeme: xona, base: true}, {lexeme: nom}]}, {surface: энг, lexeme: eng}, {surface: кичик, lexeme: kichik}]
-      reverse: Бу хона энг кичик
+      reverse: |-
+        Бу хона энг кичик
+        Шу хона энг кичик
   translations:
     en: This room is the smallest.
   provenance:
@@ -1355,11 +1391,15 @@ sentences:
     uz-Latn/standard:
       text: Oʻsha kalit toza.
       tokens: [{surface: Oʻsha, lexemes: [{lexeme: osha, base: true}, {lexeme: nom}]}, {surface: kalit, lexemes: [{lexeme: kalit, base: true}, {lexeme: nom}]}, {surface: toza, lexeme: toza}]
-      reverse: Oʻsha kalit toza
+      reverse: |-
+        Oʻsha kalit toza
+        Shu kalit toza
     uz-Cyrl/standard:
       text: Ўша калит тоза.
       tokens: [{surface: Ўша, lexemes: [{lexeme: osha, base: true}, {lexeme: nom}]}, {surface: калит, lexemes: [{lexeme: kalit, base: true}, {lexeme: nom}]}, {surface: тоза, lexeme: toza}]
-      reverse: Ўша калит тоза
+      reverse: |-
+        Ўша калит тоза
+        Шу калит тоза
   translations:
     en: That key is clean.
   provenance:
@@ -1456,11 +1496,15 @@ sentences:
     uz-Latn/standard:
       text: Bu deraza qancha?
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: deraza, lexemes: [{lexeme: deraza, base: true}, {lexeme: nom}]}, {surface: qancha, lexeme: qancha}]
-      reverse: Bu deraza qancha
+      reverse: |-
+        Bu deraza qancha
+        Shu deraza qancha
     uz-Cyrl/standard:
       text: Бу дераза қанча?
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: дераза, lexemes: [{lexeme: deraza, base: true}, {lexeme: nom}]}, {surface: қанча, lexeme: qancha}]
-      reverse: Бу дераза қанча
+      reverse: |-
+        Бу дераза қанча
+        Шу дераза қанча
   translations:
     en: How much is this window?
   provenance:

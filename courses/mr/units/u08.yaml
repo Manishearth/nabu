@@ -71,7 +71,9 @@ sentences:
       tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}},
         {surface: भात, lexemes: [{lexeme: bhat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāt}}, {surface: खाल्ला, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: m},
             {lexeme: 3sg}], readings: {marathi-transcription: khāllā}}]
-      reverse: त्याने भात खाल्ला.
+      reverse: |-
+        त्याने भात खाल्ला.
+        याने भात खाल्ला.
   translations:
     en: He ate (|the )rice.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -83,7 +85,9 @@ sentences:
       tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: पोळी,
           lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: poḷī}}, {surface: खाल्ली, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}],
           readings: {marathi-transcription: khāllī}}]
-      reverse: तिने पोळी खाल्ली.
+      reverse: |-
+        तिने पोळी खाल्ली.
+        हिने पोळी खाल्ली.
   translations:
     en: She ate (a|the) (chapati|roti).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -277,7 +281,9 @@ sentences:
       tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: पुस्तक,
           lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचले, lexemes: [{lexeme: vac, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}],
           readings: {marathi-transcription: vācle}}]
-      reverse: तिने पुस्तक वाचले.
+      reverse: |-
+        तिने पुस्तक वाचले.
+        हिने पुस्तक वाचले.
   translations:
     en: She read (the|a) book.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -360,7 +366,9 @@ sentences:
     mr-Deva/standard:
       text: तिने मुलाला पाहिले.
       tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: मुलाला, lexemes: [{lexeme: mulga, surface: मुला, base: true, n: 3, head: 5, rel: obj}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: mulālā}}, {surface: पाहिले, lexemes: [{lexeme: pah, base: true, n: 5}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: pāhile}}]
-      reverse: तिने मुलाला पाहिले.
+      reverse: |-
+        तिने मुलाला पाहिले.
+        हिने मुलाला पाहिले.
   translations:
     en: She saw (the boy|her son|the son).
   provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
@@ -370,7 +378,9 @@ sentences:
     mr-Deva/standard:
       text: तिने चित्रपट पाहिला.
       tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: चित्रपट, lexemes: [{lexeme: chitrapat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: citrapaṭ}}, {surface: पाहिला, lexemes: [{lexeme: pah, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: pāhilā}}]
-      reverse: तिने चित्रपट पाहिला.
+      reverse: |-
+        तिने चित्रपट पाहिला.
+        हिने चित्रपट पाहिला.
   translations:
     en: She (saw|watched) (a|the) (film|movie).
   provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
@@ -400,7 +410,9 @@ sentences:
     mr-Deva/standard:
       text: त्याने बहिणीला पाहिले.
       tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}}, {surface: बहिणीला, lexemes: [{lexeme: bahin, surface: बहिणी, base: true, n: 3, head: 5, rel: obj}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: bahiṇīlā}}, {surface: पाहिले, lexemes: [{lexeme: pah, base: true, n: 5}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: pāhile}}]
-      reverse: त्याने बहिणीला पाहिले.
+      reverse: |-
+        त्याने बहिणीला पाहिले.
+        याने बहिणीला पाहिले.
   translations:
     en: He saw (his|the) sister.
   provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
@@ -501,7 +513,9 @@ sentences:
       tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: एक,
           lexeme: ek, readings: {marathi-transcription: ek}}, {surface: गाडी, lexemes: [{lexeme: gadi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāḍī}}, {surface: विकत, lexeme: vikat,
           readings: {marathi-transcription: vikat}}, {surface: घेतली, lexemes: [{lexeme: ghe, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: ghetlī}}]
-      reverse: तिने एक गाडी विकत घेतली.
+      reverse: |-
+        तिने एक गाडी विकत घेतली.
+        हिने एक गाडी विकत घेतली.
   translations:
     en: She bought (a|one) car.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -512,7 +526,9 @@ sentences:
       text: तिने मला सांगितले.
       tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: सांगितले, lexemes: [{lexeme: sang, base: true},
             {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: sāṁgitle}}]
-      reverse: तिने मला सांगितले.
+      reverse: |-
+        तिने मला सांगितले.
+        हिने मला सांगितले.
   translations:
     en: She told me.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -524,7 +540,9 @@ sentences:
       tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}},
         {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: म्हटले, lexemes: [{lexeme: mhan, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {
             marathi-transcription: mhaṭle}}]
-      reverse: त्याने काय म्हटले?
+      reverse: |-
+        त्याने काय म्हटले?
+        याने काय म्हटले?
   translations:
     en: What did he say?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -563,7 +581,9 @@ sentences:
       tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}},
         {surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: फोन, lexemes: [{lexeme: phon, base: true},
             {lexeme: dir.sg}], readings: {marathi-transcription: phon}}, {surface: केला, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: kelā}}]
-      reverse: त्याने मला फोन केला.
+      reverse: |-
+        त्याने मला फोन केला.
+        याने मला फोन केला.
   translations:
     en: He (phoned|called|rang) me.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -652,6 +672,7 @@ sentences:
       reverse: |-
         ती जेवत होती.
         जेवत होती.
+        ही जेवत होती.
   translations:
     en: She was (eating|having a meal|having dinner|having lunch).
   provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
@@ -764,6 +785,7 @@ sentences:
       reverse: |-
         ती मुंबईला गेली आहे.
         मुंबईला गेली आहे.
+        ही मुंबईला गेली आहे.
   translations:
     en: She has gone to Mumbai.
   provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
@@ -826,6 +848,7 @@ sentences:
       reverse: |-
         ती पुण्याला गेली होती.
         पुण्याला गेली होती.
+        ही पुण्याला गेली होती.
   translations:
     en: She had gone to Pune.
   provenance: {author: 'llm:claude@mr-object-la-v1', status: draft}
@@ -913,7 +936,9 @@ sentences:
       tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {
           surface: लोणी, lexemes: [{lexeme: loni, surface: लोण, base: true}, {lexeme: dir.sg, surface: ी}], readings: {marathi-transcription: loṇī}}, {surface: आणले, lexemes: [{lexeme: an, surface: आण,
               base: true}, {lexeme: pst, surface: ल}, {lexeme: 3sg, surface: े}, {lexeme: n}], readings: {marathi-transcription: āṇle}}]
-      reverse: तिने लोणी आणले.
+      reverse: |-
+        तिने लोणी आणले.
+        हिने लोणी आणले.
   translations:
     en: She brought (butter|the butter).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -942,6 +967,7 @@ sentences:
       reverse: |-
         तो शहरात राहिला.
         शहरात राहिला.
+        हा शहरात राहिला.
   translations:
     en: He lived in the city.
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -971,7 +997,9 @@ sentences:
       tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {
           surface: भात, lexemes: [{lexeme: bhat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāt}}, {surface: खाल्ला, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: m},
             {lexeme: 3sg}], readings: {marathi-transcription: khāllā}}]
-      reverse: तिने भात खाल्ला.
+      reverse: |-
+        तिने भात खाल्ला.
+        हिने भात खाल्ला.
   translations:
     en: She ate (rice|the rice).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1011,6 +1039,7 @@ sentences:
       reverse: |-
         ती मुंबईत राहिली.
         मुंबईत राहिली.
+        ही मुंबईत राहिली.
   translations:
     en: She lived in Mumbai.
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1099,7 +1128,9 @@ sentences:
       tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {
           surface: कपडा, lexemes: [{lexeme: kapda, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kapḍā}}, {surface: धुतला, lexemes: [{lexeme: dhu, surface: धु, base: true}, {lexeme: pst,
               surface: तल}, {lexeme: 3sg, surface: ा}, {lexeme: m}], readings: {marathi-transcription: dhutlā}}]
-      reverse: तिने कपडा धुतला.
+      reverse: |-
+        तिने कपडा धुतला.
+        हिने कपडा धुतला.
   translations:
     en: She washed (the cloth|a cloth).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1285,7 +1316,9 @@ sentences:
       tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {
           surface: नाव, lexemes: [{lexeme: nav, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: nāv}}, {surface: लिहिले, lexemes: [{lexeme: lih, base: true}, {lexeme: pst}, {lexeme: n},
             {lexeme: 3sg}], readings: {marathi-transcription: lihile}}]
-      reverse: तिने नाव लिहिले.
+      reverse: |-
+        तिने नाव लिहिले.
+        हिने नाव लिहिले.
   translations:
     en: She wrote (name|the name).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1310,7 +1343,9 @@ sentences:
       text: त्याला दही नको.
       tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
         {surface: दही, lexemes: [{lexeme: dahi, surface: दह, base: true}, {lexeme: dir.sg, surface: ी}], readings: {marathi-transcription: dahī}}, {surface: नको, lexeme: nako, readings: {marathi-transcription: nako}}]
-      reverse: त्याला दही नको.
+      reverse: |-
+        त्याला दही नको.
+        याला दही नको.
   translations:
     en: (He doesn't want|He does not want) (|any )(yogurt|curd)
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

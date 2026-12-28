@@ -227,7 +227,9 @@ sentences:
       text: To je môj strýko.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: môj, lexemes: [
             {lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: strýko, lexemes: [{lexeme: strýko, base: true}, {lexeme: nom.sg}]}]
-      reverse: (To je môj strýko|Je to môj strýko)
+      reverse: |-
+        (To je môj strýko|Je to môj strýko)
+        Toto je môj strýko
   translations:
     en: (That's|That is|This is|It's|It is) my uncle.
   provenance:

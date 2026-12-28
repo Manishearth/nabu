@@ -151,6 +151,7 @@ sentences:
       reverse: |-
         तो कोण आहे?
         कोण आहे?
+        हा कोण आहे?
   translations:
     en: (Who is|Who's) (he|that)?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -164,6 +165,7 @@ sentences:
       reverse: |-
         ती कोण आहे?
         कोण आहे?
+        ही कोण आहे?
   translations:
     en: (Who is|Who's) (she|that)?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -177,6 +179,7 @@ sentences:
       reverse: |-
         तो अमित आहे.
         अमित आहे.
+        हा अमित आहे.
   translations:
     en: (He is|He's|That is|That's) Amit.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -190,6 +193,7 @@ sentences:
       reverse: |-
         ती प्रिया आहे.
         प्रिया आहे.
+        ही प्रिया आहे.
   translations:
     en: (She is|She's|That is|That's) Priya.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -321,6 +325,7 @@ sentences:
       reverse: |-
         तो शिक्षक आहे.
         शिक्षक आहे.
+        हा शिक्षक आहे.
   translations:
     en: (He is|He's) a teacher.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -334,6 +339,7 @@ sentences:
       reverse: |-
         ती शिक्षिका आहे.
         शिक्षिका आहे.
+        ही शिक्षिका आहे.
   translations:
     en: (She is|She's) a teacher.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -423,6 +429,7 @@ sentences:
       reverse: |-
         ती विद्यार्थिनी नाही.
         विद्यार्थिनी नाही.
+        ही विद्यार्थिनी नाही.
   translations:
     en: (She is not|She's not|She isn't) a student.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -464,7 +471,9 @@ sentences:
       text: हा राहुल आहे.
       tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: rāhul}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हा राहुल आहे.
+      reverse: |-
+        हा राहुल आहे.
+        तो राहुल आहे.
   translations:
     en: (This is|This's|He is|He's) Rahul.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -475,7 +484,9 @@ sentences:
       text: ही सीमा आहे.
       tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {
             marathi-transcription: sīmā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ही सीमा आहे.
+      reverse: |-
+        ही सीमा आहे.
+        ती सीमा आहे.
   translations:
     en: (This is|This's|She is|She's) Seema.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -487,7 +498,9 @@ sentences:
       tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.sg}],
           readings: {marathi-transcription: mājhā}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: mitra}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हा माझा मित्र आहे.
+      reverse: |-
+        हा माझा मित्र आहे.
+        तो माझा मित्र आहे.
   translations:
     en: (This is|This's|He is|He's) my friend.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -499,7 +512,9 @@ sentences:
       tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
           readings: {marathi-transcription: mājhī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: आहे, lexemes: [
             {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ही माझी मैत्रीण आहे.
+      reverse: |-
+        ही माझी मैत्रीण आहे.
+        ती माझी मैत्रीण आहे.
   translations:
     en: (This is|This's|She is|She's) my friend.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -514,6 +529,7 @@ sentences:
       reverse: |-
         ती माझी मैत्रीण नाही.
         माझी मैत्रीण नाही.
+        ही माझी मैत्रीण नाही.
   translations:
     en: (She is not|She's not|She isn't|That is not|That isn't|That's not) my friend.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -528,6 +544,7 @@ sentences:
       reverse: |-
         हा आमचा शिक्षक आहे.
         हा आपला शिक्षक आहे.
+        तो आमचा शिक्षक आहे.
   translations:
     en: (This is|This's|He is|He's) our teacher.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -755,6 +772,7 @@ sentences:
       reverse: |-
         तो शिक्षक नाही.
         शिक्षक नाही.
+        हा शिक्षक नाही.
   translations:
     en: He is not a teacher
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -770,6 +788,7 @@ sentences:
       reverse: |-
         ती शिक्षिका आहे का?
         शिक्षिका आहे का?
+        ही शिक्षिका आहे का?
   translations:
     en: Is she a teacher?
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -832,6 +851,7 @@ sentences:
       reverse: |-
         तो राहुल नाही.
         राहुल नाही.
+        हा राहुल नाही.
   translations:
     en: He is not Rahul
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -924,6 +944,7 @@ sentences:
       reverse: |-
         तो विद्यार्थी आहे.
         विद्यार्थी आहे.
+        हा विद्यार्थी आहे.
   translations:
     en: He is a student
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -938,6 +959,7 @@ sentences:
       reverse: |-
         ती सीमा नाही.
         सीमा नाही.
+        ही सीमा नाही.
   translations:
     en: She is not Seema
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

@@ -213,7 +213,7 @@ they are (jv *aku kesel nanging aku kudu sinau*, "I'm tired but I have to study"
 ### 7. *This*, *that*, *he*
 
 The composer does nothing wrong here: a swap changes no distance. The question is what a card accepts.
-[ADR 0085](adr/0085-permissive-answers.md) already gives the answer: what the prompt does not decide, the learner may
+[ADR 0085](adr/0085-what-the-prompt-leaves-open.md) already gives the answer: what the prompt does not decide, the learner may
 choose. So:
 
 - English *that* takes both jv *kuwi* and *kaé*, unless the prompt says "(near you)" or "(over there)".
@@ -225,6 +225,7 @@ To check this by machine, each demonstrative needs its distance stated (UD `Deix
 and तो have it today.
 
 **Recommended:** state it in Katantra for every course language, then have a lint list the accept sets that miss a form.
+**Done:** ADR 0085's amendment of 2026-12-27.
 
 ### 8. How far to look
 

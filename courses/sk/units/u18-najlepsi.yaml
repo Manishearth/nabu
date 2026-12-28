@@ -97,7 +97,9 @@ sentences:
     sk-Latn/standard:
       text: Toto auto je drahšie.
       tokens: [{surface: Toto, lexemes: [{lexeme: tento, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: drahšie, lexemes: [{lexeme: drahý, base: true}, {lexeme: cmp}, {lexeme: neut}, {lexeme: nom.sg}]}]
-      reverse: Toto auto je drahšie
+      reverse: |-
+        Toto auto je drahšie
+        To auto je drahšie
   translations:
     en: This car is more expensive.
 - id: s.u18.10
@@ -257,7 +259,9 @@ sentences:
       tokens: [{surface: Táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
             {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ľahšia, lexemes: [{lexeme: ľahký, surface: ľah, base: true}, {lexeme: cmp, surface: š}, {lexeme: fem}, {lexeme: nom.sg,
               surface: ia}]}]
-      reverse: Táto kniha je ľahšia
+      reverse: |-
+        Táto kniha je ľahšia
+        Tá kniha je ľahšia
   translations:
     en: This book is (lighter|easier).
   provenance:
@@ -691,7 +695,9 @@ sentences:
       text: Čie je to auto?
       tokens: [{surface: Čie, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: neut}, {lexeme: nom.sg, surface: ie}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
         {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čie je to auto
+      reverse: |-
+        Čie je to auto
+        Čie je toto auto
   translations:
     en: Whose car is (that|this)?
   provenance:
@@ -705,7 +711,9 @@ sentences:
       text: Čie je toto auto?
       tokens: [{surface: Čie, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: neut}, {lexeme: nom.sg, surface: ie}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
         {surface: toto, lexemes: [{lexeme: tento, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čie je toto auto
+      reverse: |-
+        Čie je toto auto
+        Čie je to auto
   translations:
     en: Whose car is this?
   provenance:
@@ -719,7 +727,9 @@ sentences:
       text: Čie je to kreslo?
       tokens: [{surface: Čie, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: neut}, {lexeme: nom.sg, surface: ie}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
         {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: kreslo, lexemes: [{lexeme: kreslo, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čie je to kreslo
+      reverse: |-
+        Čie je to kreslo
+        Čie je toto kreslo
   translations:
     en: Whose armchair is (that|this)?
   provenance:
@@ -732,7 +742,9 @@ sentences:
       text: Táto kniha je tenká.
       tokens: [{surface: Táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
             {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tenká, lexemes: [{lexeme: tenký, surface: tenk, base: true}, {lexeme: fem}, {lexeme: nom.sg, surface: á}]}]
-      reverse: Táto kniha je tenká
+      reverse: |-
+        Táto kniha je tenká
+        Tá kniha je tenká
   translations:
     en: This book is thin.
   provenance:
@@ -765,7 +777,9 @@ sentences:
       tokens: [{surface: Tento, lexemes: [{lexeme: tento, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: nom.sg}]}, {
           surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tenší, lexemes: [{lexeme: tenký, surface: ten, base: true}, {lexeme: cmp, surface: š}, {lexeme: masc},
             {lexeme: inan}, {lexeme: nom.sg, surface: í}]}]
-      reverse: Tento chlieb je tenší
+      reverse: |-
+        Tento chlieb je tenší
+        Ten chlieb je tenší
   translations:
     en: This (bread|loaf) is thinner.
   provenance:

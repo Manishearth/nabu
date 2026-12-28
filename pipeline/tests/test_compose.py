@@ -13,6 +13,7 @@ from nabu import writing, yamlio
 from nabu.compiler.build import load_profiles
 from nabu.compiler.gates import gate_texts, says
 from nabu.compose import (
+    Body,
     Composed,
     add_to_reverse,
     candidates,
@@ -20,6 +21,7 @@ from nabu.compose import (
     plain_line,
     refusals,
     reverse_lines,
+    variants,
 )
 from nabu.heads import find
 from nabu.lexicon import load_language
@@ -103,6 +105,31 @@ def test_a_composed_sentence_has_its_variants(core_cli: CoreCli) -> None:
     assert siz.variants == ["سیز یخشی.", "یخشیسیز."]
     # män kättim with ular: the pronoun, -lAr or both left out.
     assert made[("s.cf07.1", "ular")].variants == ["اولار کتتی.", "کتتیلار.", "کتتی."]
+
+
+def test_a_demonstrative_the_prompt_fits_is_a_variant(core_cli: CoreCli) -> None:
+    # ADR 0085, amended: English that is jv kuwi or kaé; that (near you) is kuwi alone.
+    def said_of(word: str) -> list[dict[str, object]]:
+        return [
+            {"text": word, "lexemes": [{"lexeme": f"lexeme:{word.lower().replace('é', 'e')}"}]},
+            {"text": " "},
+            {"text": "tas", "lexemes": [{"lexeme": "lexeme:tas"}]},
+            {"text": "."},
+        ]
+
+    body = Body(
+        args={
+            "lang": "jv",
+            "profile": "jv-Latn/pujl",
+            "sentences": [said_of("Kuwi"), said_of("Kaé")],
+        },
+        at={"kuwi": 0, "kae": 1},
+    )
+    said = {"kuwi": ("en", "(That's|That is) a bag.")}
+    assert variants(core_cli, body, ["kuwi"], said) == [[("Kaé tas.", {1: "Kaé"})]]
+    said = {"kuwi": ("en", "That (near you) is a bag.")}
+    assert variants(core_cli, body, ["kuwi"], said) == [[]]
+    assert variants(core_cli, body, ["kuwi"], {}) == [[]]
 
 
 def test_a_variant_joins_its_reverse_set() -> None:

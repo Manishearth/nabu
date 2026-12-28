@@ -73,7 +73,7 @@ Policies the pass adopted, to confirm or reverse:
 Every course's accept sets were then read against
 [ADR 0085](../docs/adr/0085-what-the-prompt-leaves-open.md): an answer is right if its own
 translation would be the prompt. The answers a model was sure of were added, about 3,400 across
-the courses. [accept-doubts.md](accept-doubts.md) lists the 433 it was not sure of, sentence by
+the courses. [accept-doubts.md](accept-doubts.md) lists the 427 it was not sure of, sentence by
 sentence, and eight questions of policy (English contractions, register, yue spellings, digits).
 Answering a policy question settles many rows at once.
 

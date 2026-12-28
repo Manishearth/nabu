@@ -1659,7 +1659,9 @@ sentences:
       text: La maleta está ahí.
       tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
               base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ahí, lexeme: ahí}]
-      reverse: La maleta está ahí
+      reverse: |-
+        La maleta está ahí
+        La maleta está allá
   translations:
     en: The suitcase is there.
   provenance:

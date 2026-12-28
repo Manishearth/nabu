@@ -42,7 +42,9 @@ sentences:
       text: To je môj dom.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: môj, lexemes: [
             {lexeme: môj, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je môj dom
+      reverse: |-
+        To je môj dom
+        Toto je môj dom
   translations:
     en: |-
       That is my house.
@@ -58,7 +60,9 @@ sentences:
       text: To je moja kniha.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: moja,
           lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je moja kniha
+      reverse: |-
+        To je moja kniha
+        Toto je moja kniha
   translations:
     en: |-
       That is my book.
@@ -127,7 +131,9 @@ sentences:
       text: To je jeho dom.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jeho,
           lexeme: jeho.poss}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je jeho dom
+      reverse: |-
+        To je jeho dom
+        Toto je jeho dom
   translations:
     en: |-
       That is his house.
@@ -143,7 +149,9 @@ sentences:
       text: To je jej kniha.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jej, lexeme: jej.poss},
         {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je jej kniha
+      reverse: |-
+        To je jej kniha
+        Toto je jej kniha
   translations:
     en: |-
       That is her book.
@@ -422,7 +430,9 @@ sentences:
       text: To je ich kniha.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ich, lexeme: ich.poss},
         {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je ich kniha
+      reverse: |-
+        To je ich kniha
+        Toto je ich kniha
   translations:
     en: (That's|That is|This is|It's|It is) their book.
   provenance:
@@ -450,7 +460,9 @@ sentences:
       text: To je jeho kniha.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jeho,
           lexeme: jeho.poss}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je jeho kniha
+      reverse: |-
+        To je jeho kniha
+        Toto je jeho kniha
   translations:
     en: (That's|That is|This is|It's|It is) his book.
   provenance:

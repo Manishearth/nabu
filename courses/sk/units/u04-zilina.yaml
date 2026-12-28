@@ -39,7 +39,9 @@ sentences:
     sk-Latn/standard:
       text: To je stará ulica.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stará, lexemes: [{lexeme: starý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: ulica, lexemes: [{lexeme: ulica, base: true}, {lexeme: nom.sg}]}]
-      reverse: (To je|Je to) stará ulica
+      reverse: |-
+        (To je|Je to) stará ulica
+        Toto je stará ulica
   translations:
     en: (That's|That is|This is|It's|It is) an old street.
 - id: s.u04.4

@@ -345,12 +345,16 @@ sentences:
       text: Bu quti siz uchun.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: siz, lexemes: [{lexeme: siz, base: true},
             {lexeme: nom}]}, {surface: uchun, lexeme: uchun}]
-      reverse: Bu quti siz uchun
+      reverse: |-
+        Bu quti siz uchun
+        Shu quti siz uchun
     uz-Cyrl/standard:
       text: Бу қути сиз учун.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: сиз, lexemes: [{lexeme: siz, base: true},
             {lexeme: nom}]}, {surface: учун, lexeme: uchun}]
-      reverse: Бу қути сиз учун
+      reverse: |-
+        Бу қути сиз учун
+        Шу қути сиз учун
   translations:
     en: This box is for you.
   provenance:

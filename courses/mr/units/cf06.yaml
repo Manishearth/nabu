@@ -56,6 +56,7 @@ sentences:
       reverse: |-
         ती पुण्याला जाते.
         पुण्याला जाते.
+        ही पुण्याला जाते.
   translations:
     en: She goes to Pune.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -129,6 +130,7 @@ sentences:
       reverse: |-
         तो मुंबईतून येतो.
         मुंबईतून येतो.
+        हा मुंबईतून येतो.
   translations:
     en: He comes from Mumbai.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -185,7 +187,9 @@ sentences:
       tokens: [{surface: तिला, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tilā}}, {surface: बहीण,
           lexemes: [{lexeme: bahin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bahīṇ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
             marathi-transcription: āhe}}]
-      reverse: तिला बहीण आहे.
+      reverse: |-
+        तिला बहीण आहे.
+        हिला बहीण आहे.
   translations:
     en: (She has|She's got) a sister.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -271,6 +275,7 @@ sentences:
         तो आमच्याबरोबर येतो.
         तो आपल्याबरोबर येतो.
         आमच्याबरोबर येतो.
+        हा आमच्याबरोबर येतो.
   translations:
     en: He comes with us.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -322,7 +327,9 @@ sentences:
       text: त्याच्याकडे घर आहे.
       tokens: [{surface: त्याच्याकडे, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ca, surface: च्या}, {lexeme: obl}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: tyācyākaḍe}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: त्याच्याकडे घर आहे.
+      reverse: |-
+        त्याच्याकडे घर आहे.
+        याच्याकडे घर आहे.
   translations:
     en: (He has|He's got) a (house|home).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -414,6 +421,7 @@ sentences:
       reverse: |-
         तो इथे येतो.
         इथे येतो.
+        हा इथे येतो.
   translations:
     en: (He comes here|He is coming here).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -524,6 +532,7 @@ sentences:
       reverse: |-
         ती शाळेत जाते.
         शाळेत जाते.
+        ही शाळेत जाते.
   translations:
     en: (She goes to school|She is going to school).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

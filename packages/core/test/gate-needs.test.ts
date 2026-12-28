@@ -16,7 +16,7 @@ import { simulate } from "./simulator.ts";
 describe("nearestGates", () => {
   const course = onTrack(loadCourse("jv", undefined), "closed-first");
   const log: LearnerEvent[] = [];
-  simulate("jv", undefined, 41, 1.3, (e) => log.push(e), { days: 7, gates: true, track: "closed-first" });
+  simulate("jv", undefined, 43, 1.3, (e) => log.push(e), { days: 7, gates: true, track: "closed-first" });
   const state = replay(log);
   const today = log.at(-1)?.localDate ?? "2026-01-07";
   const near = nearestGates(course, state, { today });
@@ -46,7 +46,7 @@ describe("nearestGates", () => {
     }
   });
 
-  it("counts the skills of another target its sentence lets stand at ready, where that target is a lexeme's own", () => {
+  it("counts the skills of another target its sentence lets stand at ready, where that target is a lexeme's", () => {
     // Such a target is ready once its lexeme is known: its skills stand between the gate and opening as the rest do.
     const index = gateIndex(course);
     const asked = skillsAsked(course);
@@ -57,9 +57,12 @@ describe("nearestGates", () => {
       for (const { atom } of sentence?.atoms ?? []) {
         if (atom === n.target || learnedOf(state, atom) || readyOf(course, state, atom)) continue;
         expect(test?.ready ?? [], `${n.sentence} ${atom}`).toContain(atom);
-        const kind = index.targets.get(atom);
-        expect(kind === "closed" || kind === "own", `${n.sentence} ${atom}`).toBe(true);
         const lexeme = targetLexeme(atom) as string;
+        expect(lexeme, `${n.sentence} ${atom}`).toBeDefined();
+        // A bound lexeme's (jv -ku) waits on skills only while it lacks some (#563).
+        const kind = index.targets.get(atom);
+        const lacks = asked(lexeme).some((skill) => state.shown[cardKey(lexeme, skill, course.orthography)] === undefined);
+        expect(kind === "closed" || kind === "own" || lacks, `${n.sentence} ${atom}`).toBe(true);
         expect(knownPart(course, state, lexeme)).toBe(false);
         cases++;
         for (const skill of asked(lexeme)) {
@@ -68,7 +71,7 @@ describe("nearestGates", () => {
         }
       }
     }
-    // This walk has such targets (seed 41, day 7), so the check is exercised.
+    // This walk has such targets (seed 43, day 7), so the check is exercised.
     expect(cases).toBeGreaterThan(0);
   });
 

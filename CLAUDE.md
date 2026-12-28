@@ -593,7 +593,8 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   but for words a conjunction joins under one head (`joined`, the owner on #30, counted apart). A
   word two verbs could take is its own clause's (`clause`, #472; the other told as `across`). Never guess a head in
   Python. A sentence's `reverse` must take every phrase variant (`grading.variant-missing`): `nabu variants
-  <course> --write`, never by hand. A role's `clause` (conjunctions joining clauses; `clausesOf`) and `binding`
+  <course> --write`, never by hand; so must it take every demonstrative the prompt fits (`Deixis`, `said`; ADR 0085,
+  amended: "that" is jv kuwi and kaé, "that (near you)" kuwi alone). A role's `clause` (conjunctions joining clauses; `clausesOf`) and `binding`
   (`reflexive`) bound where `swapsAt` looks for a pronoun a subject swap would bind (ADR 0171, 2026-12-17).
   A `postpositive` lexeme (grc μέν, δέ) leans on the word before it: a variant never leaves that word out.
   A role's `controller` (ADR 0187) reads its `has`, `lacks`, `needs` and `agrees` off its head's dependent by that

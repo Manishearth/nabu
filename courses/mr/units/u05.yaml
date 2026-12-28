@@ -94,6 +94,7 @@ sentences:
         तो सकाळी चहा पितो.
         सकाळी तो चहा पितो.
         सकाळी चहा पितो.
+        हा सकाळी चहा पितो.
   translations:
     en: He drinks tea in the morning.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -170,6 +171,7 @@ sentences:
         ती रात्री लवकर झोपते.
         रात्री ती लवकर झोपते.
         रात्री लवकर झोपते.
+        ही रात्री लवकर झोपते.
   translations:
     en: She (goes to bed|sleeps|goes to sleep) early [at night].
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -228,6 +230,7 @@ sentences:
         तो संध्याकाळी घरी येतो.
         संध्याकाळी तो घरी येतो.
         संध्याकाळी घरी येतो.
+        हा संध्याकाळी घरी येतो.
   translations:
     en: He comes home in the evening.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -256,6 +259,7 @@ sentences:
       reverse: |-
         तो पत्र लिहितो.
         पत्र लिहितो.
+        हा पत्र लिहितो.
   translations:
     en: He writes (a letter|letters).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -271,6 +275,7 @@ sentences:
         ती रोज पुस्तक वाचते.
         रोज ती पुस्तक वाचते.
         रोज पुस्तक वाचते.
+        ही रोज पुस्तक वाचते.
   translations:
     en: She reads (a book|books) every day.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -370,7 +375,9 @@ sentences:
       tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
         {surface: मराठी, lexemes: [{lexeme: marathi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: marāṭhī}}, {surface: येत, lexemes: [{lexeme: ye, base: true}, {lexeme: ipfv}], readings: {
             marathi-transcription: yet}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}]
-      reverse: त्याला मराठी येत नाही.
+      reverse: |-
+        त्याला मराठी येत नाही.
+        याला मराठी येत नाही.
   translations:
     en: (He doesn't|He does not) (know|speak) Marathi.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -396,6 +403,7 @@ sentences:
       reverse: |-
         ती इंग्रजी बोलते.
         इंग्रजी बोलते.
+        ही इंग्रजी बोलते.
   translations:
     en: She speaks English.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -536,6 +544,7 @@ sentences:
         तो आता जेवत आहे.
         आता तो जेवत आहे.
         आता जेवत आहे.
+        हा आता जेवत आहे.
   translations:
     en: (He is|He's) (eating|having a meal) (|right )now.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -564,6 +573,7 @@ sentences:
       reverse: |-
         ती पत्र लिहीत आहे.
         पत्र लिहीत आहे.
+        ही पत्र लिहीत आहे.
   translations:
     en: (She is|She's) writing a letter.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -819,6 +829,7 @@ sentences:
       reverse: |-
         ती लाडू खात आहे.
         लाडू खात आहे.
+        ही लाडू खात आहे.
   translations:
     en: (She is eating (the ladoo|a ladoo)|She's eating (the ladoo|a ladoo)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -845,6 +856,7 @@ sentences:
       reverse: |-
         ती घरी जेवली.
         घरी जेवली.
+        ही घरी जेवली.
   translations:
     en: She ate at home.
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -860,6 +872,7 @@ sentences:
       reverse: |-
         तो पत्रे वाचतो.
         पत्रे वाचतो.
+        हा पत्रे वाचतो.
   translations:
     en: (He reads (the letters|letters)|He is reading (the letters|letters)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -875,6 +888,7 @@ sentences:
       reverse: |-
         तो पत्रे लिहितो.
         पत्रे लिहितो.
+        हा पत्रे लिहितो.
   translations:
     en: (He writes (the letters|letters)|He is writing (the letters|letters)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -903,6 +917,7 @@ sentences:
       reverse: |-
         ती इंग्रजी बोलत आहे.
         इंग्रजी बोलत आहे.
+        ही इंग्रजी बोलत आहे.
   translations:
     en: (She is speaking English|She's speaking English).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -933,6 +948,7 @@ sentences:
       reverse: |-
         ती लवकर झोपली.
         लवकर झोपली.
+        ही लवकर झोपली.
   translations:
     en: She slept early.
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -960,6 +976,7 @@ sentences:
       reverse: |-
         ती इंग्रजी शिकत आहे.
         इंग्रजी शिकत आहे.
+        ही इंग्रजी शिकत आहे.
   translations:
     en: (She is learning English|She's learning English).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1014,6 +1031,7 @@ sentences:
       reverse: |-
         ती सकाळी उठली.
         सकाळी उठली.
+        ही सकाळी उठली.
   translations:
     en: She got up in the morning.
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1029,6 +1047,7 @@ sentences:
       reverse: |-
         ती पोळी खात आहे.
         पोळी खात आहे.
+        ही पोळी खात आहे.
   translations:
     en: (She is eating (the chapati|a chapati)|She's eating (the chapati|a chapati)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1131,6 +1150,7 @@ sentences:
       reverse: |-
         ती मोदक खात आहे.
         मोदक खात आहे.
+        ही मोदक खात आहे.
   translations:
     en: (She is eating (the modak|a modak)|She's eating (the modak|a modak)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

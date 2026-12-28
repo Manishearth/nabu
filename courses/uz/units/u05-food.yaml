@@ -372,11 +372,15 @@ sentences:
     uz-Latn/standard:
       text: Bu olmani olaman.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: olmani, lexemes: [{lexeme: olma, surface: olma, base: true}, {lexeme: acc, surface: ni}]}, {surface: olaman, lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
-      reverse: '[Men] bu olmani olaman'
+      reverse: |-
+        [Men] bu olmani olaman
+        Shu olmani olaman
     uz-Cyrl/standard:
       text: Бу олмани оламан.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: олмани, lexemes: [{lexeme: olma, surface: олма, base: true}, {lexeme: acc, surface: ни}]}, {surface: оламан, lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
-      reverse: '[Мен] бу олмани оламан'
+      reverse: |-
+        [Мен] бу олмани оламан
+        Шу олмани оламан
   translations:
     en: I('ll| will) (take|buy|have) this apple.
 - id: s.food.23
@@ -759,11 +763,15 @@ sentences:
     uz-Latn/standard:
       text: Bu olma toza emas.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: olma, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: toza, lexeme: toza}, {surface: emas, lexeme: emas}]
-      reverse: Bu olma toza emas
+      reverse: |-
+        Bu olma toza emas
+        Shu olma toza emas
     uz-Cyrl/standard:
       text: Бу олма тоза эмас.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: олма, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: тоза, lexeme: toza}, {surface: эмас, lexeme: emas}]
-      reverse: Бу олма тоза эмас
+      reverse: |-
+        Бу олма тоза эмас
+        Шу олма тоза эмас
   translations:
     en: This apple is not clean.
   provenance:
@@ -776,11 +784,15 @@ sentences:
     uz-Latn/standard:
       text: Bu olma juda yangi.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: olma, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: yangi, lexeme: yangi}]
-      reverse: Bu olma juda yangi
+      reverse: |-
+        Bu olma juda yangi
+        Shu olma juda yangi
     uz-Cyrl/standard:
       text: Бу олма жуда янги.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: олма, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: янги, lexeme: yangi}]
-      reverse: Бу олма жуда янги
+      reverse: |-
+        Бу олма жуда янги
+        Шу олма жуда янги
   translations:
     en: This apple is very new.
   provenance:
@@ -794,12 +806,16 @@ sentences:
       text: Bu kitob tayyormi?
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: kitob, lexemes: [{lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: tayyormi, lexemes: [{lexeme: tayyor,
               surface: tayyor, base: true}, {lexeme: q, surface: mi}]}]
-      reverse: Bu kitob tayyormi
+      reverse: |-
+        Bu kitob tayyormi
+        Shu kitob tayyormi
     uz-Cyrl/standard:
       text: Бу китоб тайёрми?
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: китоб, lexemes: [{lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: тайёрми, lexemes: [{lexeme: tayyor, surface: тайёр,
               base: true}, {lexeme: q, surface: ми}]}]
-      reverse: Бу китоб тайёрми
+      reverse: |-
+        Бу китоб тайёрми
+        Шу китоб тайёрми
   translations:
     en: Is this book ready?
   provenance:

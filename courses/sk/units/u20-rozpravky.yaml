@@ -171,7 +171,9 @@ sentences:
     sk-Latn/standard:
       text: Vieš, kto to napísal?
       tokens: [{surface: Vieš, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: napísal, lexemes: [{lexeme: napísať, base: true}, {lexeme: pst.m}]}]
-      reverse: (Vieš|Viete) kto to napísal
+      reverse: |-
+        (Vieš|Viete) kto to napísal
+        (Vieš|Viete) kto toto napísal
   translations:
     en: Do you know who wrote (it|that|this)?
 - id: s.u20.17

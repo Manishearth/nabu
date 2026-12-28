@@ -136,7 +136,9 @@ sentences:
     sk-Latn/standard:
       text: To je pre mňa?
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pre, lexeme: pre}, {surface: mňa, lexemes: [{lexeme: ja, base: true, feats: {PrepCase: Pre}}, {lexeme: acc}]}]
-      reverse: (To je pre mňa|Je to pre mňa)
+      reverse: |-
+        (To je pre mňa|Je to pre mňa)
+        Toto je pre mňa
   translations:
     en: Is (that|this|it) for me?
 - id: s.u16.14

@@ -64,11 +64,15 @@ sentences:
     uz-Latn/standard:
       text: Bu qalam.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}]
-      reverse: Bu qalam
+      reverse: |-
+        Bu qalam
+        Shu qalam
     uz-Cyrl/standard:
       text: Бу қалам.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}]
-      reverse: Бу қалам
+      reverse: |-
+        Бу қалам
+        Шу қалам
   translations:
     en: |-
       This is a pen.
@@ -100,11 +104,17 @@ sentences:
     uz-Latn/standard:
       text: Shu quti.
       tokens: [{surface: Shu, lexemes: [{lexeme: shu, base: true}, {lexeme: nom}]}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
-      reverse: Shu quti
+      reverse: |-
+        Shu quti
+        Bu quti
+        Oʻsha quti
     uz-Cyrl/standard:
       text: Шу қути.
       tokens: [{surface: Шу, lexemes: [{lexeme: shu, base: true}, {lexeme: nom}]}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
-      reverse: Шу қути
+      reverse: |-
+        Шу қути
+        Бу қути
+        Ўша қути
   translations:
     en: |-
       That is a box.
@@ -120,12 +130,16 @@ sentences:
       text: Oʻsha qalam band emas.
       tokens: [{surface: Oʻsha, lexemes: [{lexeme: osha, base: true}, {lexeme: nom}]}, {surface: qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: band, lexeme: band}, {surface: emas,
           lexeme: emas}]
-      reverse: Oʻsha qalam band emas
+      reverse: |-
+        Oʻsha qalam band emas
+        Shu qalam band emas
     uz-Cyrl/standard:
       text: Ўша қалам банд эмас.
       tokens: [{surface: Ўша, lexemes: [{lexeme: osha, base: true}, {lexeme: nom}]}, {surface: қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: банд, lexeme: band}, {surface: эмас,
           lexeme: emas}]
-      reverse: Ўша қалам банд эмас
+      reverse: |-
+        Ўша қалам банд эмас
+        Шу қалам банд эмас
   translations:
     en: That pen is not busy.
   provenance:
@@ -137,11 +151,15 @@ sentences:
     uz-Latn/standard:
       text: Bu nima?
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}]
-      reverse: Bu nima
+      reverse: |-
+        Bu nima
+        Shu nima
     uz-Cyrl/standard:
       text: Бу нима?
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}]
-      reverse: Бу нима
+      reverse: |-
+        Бу нима
+        Шу нима
   translations:
     en: |-
       What is this?

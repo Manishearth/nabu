@@ -199,7 +199,11 @@ sentences:
       text: 此適吾志。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 適, lexeme: 適, readings: {pinyin: shì, jyutping: sik1, baxter: syek}}, {surface: 吾, lexeme: 吾, readings: {
             pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 志, lexeme: 志, readings: {pinyin: zhì, jyutping: zi3, baxter: tsyiH}}]
-      reverse: 此適(吾|我)志
+      reverse: |-
+        此適(吾|我)志
+        斯適吾志
+        是適吾志
+        茲適吾志
   translations:
     en: |-
       This suits my wishes.
@@ -474,7 +478,10 @@ sentences:
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 謂, lexeme: 謂, readings: {
             pinyin: wèi, jyutping: wai6, baxter: hjw+jH}}, {surface: 物, lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 化, lexeme: 化, readings: {pinyin: huà, jyutping: faa3,
             baxter: xwaeH}}]
-      reverse: (此|是)之謂物化
+      reverse: |-
+        (此|是)之謂物化
+        斯之謂物化
+        茲之謂物化
   translations:
     en: |-
       This is what is called the transformation of things.
@@ -491,7 +498,10 @@ sentences:
       text: 此之謂君子。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 謂, lexeme: 謂, readings: {
             pinyin: wèi, jyutping: wai6, baxter: hjw+jH}}, {surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}]
-      reverse: (此|是)之謂君子
+      reverse: |-
+        (此|是)之謂君子
+        斯之謂君子
+        茲之謂君子
   translations:
     en: |-
       This is what is called a gentleman.
@@ -512,6 +522,8 @@ sentences:
       reverse: |-
         茲物新
         此物新
+        斯物新
+        是物新
   translations:
     en: This thing is new.
   provenance:

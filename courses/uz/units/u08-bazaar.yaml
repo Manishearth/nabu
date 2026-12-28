@@ -20,11 +20,15 @@ sentences:
     uz-Latn/standard:
       text: Bu necha pul?
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: necha, lexeme: necha}, {surface: pul, lexemes: [{lexeme: pul, base: true}, {lexeme: nom}]}]
-      reverse: Bu (necha pul|qancha)
+      reverse: |-
+        Bu (necha pul|qancha)
+        Shu necha pul
     uz-Cyrl/standard:
       text: Бу неча пул?
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: неча, lexeme: necha}, {surface: пул, lexemes: [{lexeme: pul, base: true}, {lexeme: nom}]}]
-      reverse: Бу (неча пул|қанча)
+      reverse: |-
+        Бу (неча пул|қанча)
+        Шу неча пул
   translations:
     en: |-
       How much is (this|it)?
@@ -173,11 +177,15 @@ sentences:
     uz-Latn/standard:
       text: Bu uzum juda shirin.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: uzum, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: shirin, lexeme: shirin}]
-      reverse: Bu uzum juda shirin
+      reverse: |-
+        Bu uzum juda shirin
+        Shu uzum juda shirin
     uz-Cyrl/standard:
       text: Бу узум жуда ширин.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: узум, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: ширин, lexeme: shirin}]
-      reverse: Бу узум жуда ширин
+      reverse: |-
+        Бу узум жуда ширин
+        Шу узум жуда ширин
   translations:
     en: (These grapes are|This grape is) very sweet.
 - id: s.bazaar.10
@@ -358,12 +366,14 @@ sentences:
       reverse: |-
         Menga bu yoqmaydi
         Bu menga yoqmaydi
+        Menga shu yoqmaydi
     uz-Cyrl/standard:
       text: Менга бу ёқмайди.
       tokens: [{surface: Менга, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: dat, surface: га}]}, {surface: бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: ёқмайди, lexemes: [{lexeme: yoqmoq, surface: ёқ, base: true}, {lexeme: neg, surface: ма}, {lexeme: pres, surface: й}, {lexeme: pres-3sg, surface: ди}]}]
       reverse: |-
         Менга бу ёқмайди
         Бу менга ёқмайди
+        Менга шу ёқмайди
   translations:
     en: I (don't|do not) like (this|it|this one).
 - id: s.bazaar.22
@@ -945,12 +955,16 @@ sentences:
       text: Bu xona kichikroq.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: xona, lexemes: [{lexeme: xona, base: true}, {lexeme: nom}]}, {surface: kichikroq, lexemes: [{lexeme: kichik, surface: kichik,
               base: true}, {lexeme: comp, surface: roq}]}]
-      reverse: Bu xona kichikroq
+      reverse: |-
+        Bu xona kichikroq
+        Shu xona kichikroq
     uz-Cyrl/standard:
       text: Бу хона кичикроқ.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: хона, lexemes: [{lexeme: xona, base: true}, {lexeme: nom}]}, {surface: кичикроқ, lexemes: [{lexeme: kichik, surface: кичик,
               base: true}, {lexeme: comp, surface: роқ}]}]
-      reverse: Бу хона кичикроқ
+      reverse: |-
+        Бу хона кичикроқ
+        Шу хона кичикроқ
   translations:
     en: This room is (smaller|littler).
   provenance:
@@ -964,12 +978,16 @@ sentences:
       text: Bu divan kichikroq.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: divan, lexemes: [{lexeme: divan, base: true}, {lexeme: nom}]}, {surface: kichikroq, lexemes: [{lexeme: kichik,
               surface: kichik, base: true}, {lexeme: comp, surface: roq}]}]
-      reverse: Bu divan kichikroq
+      reverse: |-
+        Bu divan kichikroq
+        Shu divan kichikroq
     uz-Cyrl/standard:
       text: Бу диван кичикроқ.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: диван, lexemes: [{lexeme: divan, base: true}, {lexeme: nom}]}, {surface: кичикроқ, lexemes: [{lexeme: kichik,
               surface: кичик, base: true}, {lexeme: comp, surface: роқ}]}]
-      reverse: Бу диван кичикроқ
+      reverse: |-
+        Бу диван кичикроқ
+        Шу диван кичикроқ
   translations:
     en: This (sofa|couch) is (smaller|littler).
   provenance:
@@ -983,12 +1001,16 @@ sentences:
       text: Bu osh chiroyliroq.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: osh, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: chiroyliroq, lexemes: [{lexeme: chiroyli,
               surface: chiroyli, base: true}, {lexeme: comp, surface: roq}]}]
-      reverse: Bu osh chiroyliroq
+      reverse: |-
+        Bu osh chiroyliroq
+        Shu osh chiroyliroq
     uz-Cyrl/standard:
       text: Бу ош чиройлироқ.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: ош, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: чиройлироқ, lexemes: [{lexeme: chiroyli, surface: чиройли,
               base: true}, {lexeme: comp, surface: роқ}]}]
-      reverse: Бу ош чиройлироқ
+      reverse: |-
+        Бу ош чиройлироқ
+        Шу ош чиройлироқ
   translations:
     en: This (plov|pilaf) is (more beautiful|prettier|nicer).
   provenance:
@@ -1002,12 +1024,16 @@ sentences:
       text: Bu uy chiroyliroq.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: uy, lexemes: [{lexeme: uy, base: true}, {lexeme: nom}]}, {surface: chiroyliroq, lexemes: [{lexeme: chiroyli, surface: chiroyli,
               base: true}, {lexeme: comp, surface: roq}]}]
-      reverse: Bu uy chiroyliroq
+      reverse: |-
+        Bu uy chiroyliroq
+        Shu uy chiroyliroq
     uz-Cyrl/standard:
       text: Бу уй чиройлироқ.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: уй, lexemes: [{lexeme: uy, base: true}, {lexeme: nom}]}, {surface: чиройлироқ, lexemes: [{lexeme: chiroyli, surface: чиройли,
               base: true}, {lexeme: comp, surface: роқ}]}]
-      reverse: Бу уй чиройлироқ
+      reverse: |-
+        Бу уй чиройлироқ
+        Шу уй чиройлироқ
   translations:
     en: This (house|home) is (more beautiful|prettier|nicer).
   provenance:
@@ -1194,11 +1220,15 @@ sentences:
     uz-Latn/standard:
       text: Bu sabzi arzon.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: sabzi, lexemes: [{lexeme: sabzi, base: true}, {lexeme: nom}]}, {surface: arzon, lexeme: arzon}]
-      reverse: Bu sabzi arzon
+      reverse: |-
+        Bu sabzi arzon
+        Shu sabzi arzon
     uz-Cyrl/standard:
       text: Бу сабзи арзон.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: сабзи, lexemes: [{lexeme: sabzi, base: true}, {lexeme: nom}]}, {surface: арзон, lexeme: arzon}]
-      reverse: Бу сабзи арзон
+      reverse: |-
+        Бу сабзи арзон
+        Шу сабзи арзон
   translations:
     en: This carrot is cheap.
   provenance:
@@ -1211,11 +1241,15 @@ sentences:
     uz-Latn/standard:
       text: Bu qovun yangi.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: qovun, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]}, {surface: yangi, lexeme: yangi}]
-      reverse: Bu qovun yangi
+      reverse: |-
+        Bu qovun yangi
+        Shu qovun yangi
     uz-Cyrl/standard:
       text: Бу қовун янги.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: қовун, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]}, {surface: янги, lexeme: yangi}]
-      reverse: Бу қовун янги
+      reverse: |-
+        Бу қовун янги
+        Шу қовун янги
   translations:
     en: This melon is new.
   provenance:
@@ -1250,12 +1284,16 @@ sentences:
       text: Bu pomidor tayyor emas.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: pomidor, lexemes: [{lexeme: pomidor, base: true}, {lexeme: nom}]}, {surface: tayyor, lexeme: tayyor}, {surface: emas,
           lexeme: emas}]
-      reverse: Bu pomidor tayyor emas
+      reverse: |-
+        Bu pomidor tayyor emas
+        Shu pomidor tayyor emas
     uz-Cyrl/standard:
       text: Бу помидор тайёр эмас.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: помидор, lexemes: [{lexeme: pomidor, base: true}, {lexeme: nom}]}, {surface: тайёр, lexeme: tayyor}, {surface: эмас,
           lexeme: emas}]
-      reverse: Бу помидор тайёр эмас
+      reverse: |-
+        Бу помидор тайёр эмас
+        Шу помидор тайёр эмас
   translations:
     en: This tomato is not ready.
   provenance:
@@ -1375,12 +1413,16 @@ sentences:
       text: Bu xona eski lekin qimmat.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: xona, lexemes: [{lexeme: xona, base: true}, {lexeme: nom}]}, {surface: eski, lexeme: eski}, {surface: lekin, lexeme: lekin},
         {surface: qimmat, lexeme: qimmat}]
-      reverse: Bu xona eski lekin qimmat
+      reverse: |-
+        Bu xona eski lekin qimmat
+        Shu xona eski lekin qimmat
     uz-Cyrl/standard:
       text: Бу хона эски лекин қиммат.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: хона, lexemes: [{lexeme: xona, base: true}, {lexeme: nom}]}, {surface: эски, lexeme: eski}, {surface: лекин, lexeme: lekin},
         {surface: қиммат, lexeme: qimmat}]
-      reverse: Бу хона эски лекин қиммат
+      reverse: |-
+        Бу хона эски лекин қиммат
+        Шу хона эски лекин қиммат
   translations:
     en: This room is old but expensive.
   provenance:
@@ -1394,12 +1436,16 @@ sentences:
       text: Bu tarvuz eski lekin qimmat.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: tarvuz, lexemes: [{lexeme: tarvuz, base: true}, {lexeme: nom}]}, {surface: eski, lexeme: eski}, {surface: lekin,
           lexeme: lekin}, {surface: qimmat, lexeme: qimmat}]
-      reverse: Bu tarvuz eski lekin qimmat
+      reverse: |-
+        Bu tarvuz eski lekin qimmat
+        Shu tarvuz eski lekin qimmat
     uz-Cyrl/standard:
       text: Бу тарвуз эски лекин қиммат.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: тарвуз, lexemes: [{lexeme: tarvuz, base: true}, {lexeme: nom}]}, {surface: эски, lexeme: eski}, {surface: лекин,
           lexeme: lekin}, {surface: қиммат, lexeme: qimmat}]
-      reverse: Бу тарвуз эски лекин қиммат
+      reverse: |-
+        Бу тарвуз эски лекин қиммат
+        Шу тарвуз эски лекин қиммат
   translations:
     en: This watermelon is old but expensive.
   provenance:
@@ -1413,12 +1459,16 @@ sentences:
       text: Bu stol eski lekin qimmat.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: stol, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: eski, lexeme: eski}, {surface: lekin, lexeme: lekin},
         {surface: qimmat, lexeme: qimmat}]
-      reverse: Bu stol eski lekin qimmat
+      reverse: |-
+        Bu stol eski lekin qimmat
+        Shu stol eski lekin qimmat
     uz-Cyrl/standard:
       text: Бу стол эски лекин қиммат.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: стол, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: эски, lexeme: eski}, {surface: лекин, lexeme: lekin},
         {surface: қиммат, lexeme: qimmat}]
-      reverse: Бу стол эски лекин қиммат
+      reverse: |-
+        Бу стол эски лекин қиммат
+        Шу стол эски лекин қиммат
   translations:
     en: This table is old but expensive.
   provenance:
@@ -1583,11 +1633,15 @@ sentences:
     uz-Latn/standard:
       text: Bu pomidor qancha?
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: pomidor, lexemes: [{lexeme: pomidor, base: true}, {lexeme: nom}]}, {surface: qancha, lexeme: qancha}]
-      reverse: Bu pomidor qancha
+      reverse: |-
+        Bu pomidor qancha
+        Shu pomidor qancha
     uz-Cyrl/standard:
       text: Бу помидор қанча?
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: помидор, lexemes: [{lexeme: pomidor, base: true}, {lexeme: nom}]}, {surface: қанча, lexeme: qancha}]
-      reverse: Бу помидор қанча
+      reverse: |-
+        Бу помидор қанча
+        Шу помидор қанча
   translations:
     en: How much is this tomato?
   provenance:
@@ -1600,11 +1654,15 @@ sentences:
     uz-Latn/standard:
       text: Bu qovun qancha?
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: qovun, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]}, {surface: qancha, lexeme: qancha}]
-      reverse: Bu qovun qancha
+      reverse: |-
+        Bu qovun qancha
+        Shu qovun qancha
     uz-Cyrl/standard:
       text: Бу қовун қанча?
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: қовун, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]}, {surface: қанча, lexeme: qancha}]
-      reverse: Бу қовун қанча
+      reverse: |-
+        Бу қовун қанча
+        Шу қовун қанча
   translations:
     en: How much is this melon?
   provenance:

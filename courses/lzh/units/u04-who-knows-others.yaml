@@ -110,7 +110,11 @@ sentences:
     lzh-Hant/standard:
       text: 是孔子之道也。
       tokens: [{surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 孔子, lexeme: 孔子, readings: {pinyin: kǒng zǐ, jyutping: hung2 zi2, baxter: khuwngX tsiX}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 道, lexeme: 道, readings: {pinyin: dào, jyutping: dou6, baxter: dawX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (是|此)孔子之道也
+      reverse: |-
+        (是|此)孔子之道也
+        彼孔子之道也
+        斯孔子之道也
+        茲孔子之道也
   translations:
     en: |-
       (This|That) is the Way of Confucius.

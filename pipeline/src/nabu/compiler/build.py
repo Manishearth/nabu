@@ -1113,7 +1113,7 @@ def compile_course(
     _unaccounted(ctx, units, compiled)
     _forms(ctx, compiled)
     sites = _token_forms(ctx, units, compiled)
-    _variant_accepts(ctx, units, compiled)
+    _variant_accepts(ctx, course, units, compiled)
     # ---- sentences composed by the rules (ADR 0171), where the course composes
     from nabu.compiler.composed import compose_into
 
@@ -3069,13 +3069,14 @@ def _grading(ctx: Ctx, course: CourseSource, units: list[Unit]) -> None:
                 )
 
 
-def _variant_accepts(ctx: Ctx, units: list[Unit], compiled: Compiled) -> None:
+def _variant_accepts(ctx: Ctx, course: CourseSource, units: list[Unit], compiled: Compiled) -> None:
     """Each sentence's `reverse` against its variants by the subject rules (language.yaml `drop`
     and `unmarked`; core-cli `find-heads`, then `phrase-variants`, through nabu.compose): what the
-    prompt does not decide, the learner may choose (ADR 0085). A variant the set does not take is
-    `grading.variant-missing`. Only for a language that states `phrase`."""
+    prompt does not decide, the learner may choose (ADR 0085), a demonstrative of another distance
+    than the prompt tells of with it (#601). A variant the set does not take is
+    `grading.variant-missing`."""
     report = compiled.tokens
-    if report is None or not ctx.lang.declared.phrase:
+    if report is None:
         return
     where: dict[tuple[str, str], tuple[str, Loc]] = {}
     for unit in units:
@@ -3084,11 +3085,18 @@ def _variant_accepts(ctx: Ctx, units: list[Unit], compiled: Compiled) -> None:
                 if form.reverse is not None:
                     loc = unit.doc.loc("sentences", si, "forms", orth, "reverse")
                     where[(str(s.id), orth)] = (form.reverse, loc)
+    key = support_key(ctx, course.support[0])
+    said = {
+        str(s.id): (key, s.translations[key])
+        for unit in units
+        for s in unit.source.sentences
+        if key in s.translations
+    }
     for orth in sorted({c.site.orth for c in report.checks}):
         heads = find_heads(report, orth, ctx.cli)
-        if orth == compiled.orthographies[0]:
+        if ctx.lang.declared.phrase and orth == compiled.orthographies[0]:
             compiled.heads = heads
-        found = [f for f in heads if f.error is None and f.found and (f.item, orth) in where]
+        found = [f for f in heads if f.error is None and (f.item, orth) in where]
         texts = {
             str(s.id): s.forms[orth].text
             for unit in units
@@ -3096,7 +3104,7 @@ def _variant_accepts(ctx: Ctx, units: list[Unit], compiled: Compiled) -> None:
             if orth in s.forms
         }
         body = body_of(report, orth, texts, heads, layer=pointed_layer(ctx, orth))
-        made = phrase_variants(ctx.cli, body, [f.item for f in found])
+        made = phrase_variants(ctx.cli, body, [f.item for f in found], said)
         asks: list[tuple[str, str, Loc, list[str], dict[int, str | None]]] = []
         for f, others in zip(found, made, strict=True):
             _accept, loc = where[(f.item, orth)]
@@ -3115,7 +3123,15 @@ def _variant_accepts(ctx: Ctx, units: list[Unit], compiled: Compiled) -> None:
         lines = _variant_lines(ctx, orth, where, [a for a, _ in missing])
         for ((item, text, loc, _, _), verdict), added in zip(missing, lines, strict=True):
             have = compiled.variants_missing.setdefault((item, orth), (loc, []))[1]
-            have.extend(x for x in added if x not in have)
+            # A line added for a variant before it may take this one too (es [Yo] las veo ahí).
+            taken = bool(have) and (
+                ctx.cli.result("grade", profile=orth, accept="\n".join(have), answer=text)[
+                    "verdict"
+                ]
+                in CORRECT
+            )
+            if not taken:
+                have.extend(x for x in added if x not in have)
             ctx.diags.report(
                 "grading.variant-missing",
                 f"{item} ({orth}): its reverse set does not take {text!r}, which the subject "

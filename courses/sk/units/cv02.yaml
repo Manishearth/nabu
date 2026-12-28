@@ -710,7 +710,9 @@ sentences:
       text: To je ich byt.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ich, lexeme: ich.poss},
         {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je ich byt
+      reverse: |-
+        To je ich byt
+        Toto je ich byt
   translations:
     en: (That's|That is|This is|It's|It is) their flat.
   provenance:
@@ -794,7 +796,9 @@ sentences:
       text: To je jeho byt.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jeho,
           lexeme: jeho.poss}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je jeho byt
+      reverse: |-
+        To je jeho byt
+        Toto je jeho byt
   translations:
     en: (That's|That is|This is|It's|It is) his flat.
   provenance:
@@ -822,7 +826,9 @@ sentences:
       text: To je jej byt.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jej, lexeme: jej.poss},
         {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je jej byt
+      reverse: |-
+        To je jej byt
+        Toto je jej byt
   translations:
     en: (That's|That is|This is|It's|It is) her flat.
   provenance:
@@ -963,7 +969,9 @@ sentences:
       text: Čie je toto kreslo?
       tokens: [{surface: Čie, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: neut}, {lexeme: nom.sg, surface: ie}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
         {surface: toto, lexemes: [{lexeme: tento, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: kreslo, lexemes: [{lexeme: kreslo, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čie je toto kreslo
+      reverse: |-
+        Čie je toto kreslo
+        Čie je to kreslo
   translations:
     en: Whose armchair is this?
   provenance:

@@ -1171,12 +1171,16 @@ sentences:
       text: Bu bilet shirin emas.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: bilet, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}, {surface: shirin, lexeme: shirin}, {surface: emas,
           lexeme: emas}]
-      reverse: Bu bilet shirin emas
+      reverse: |-
+        Bu bilet shirin emas
+        Shu bilet shirin emas
     uz-Cyrl/standard:
       text: Бу билет ширин эмас.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: билет, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}, {surface: ширин, lexeme: shirin}, {surface: эмас,
           lexeme: emas}]
-      reverse: Бу билет ширин эмас
+      reverse: |-
+        Бу билет ширин эмас
+        Шу билет ширин эмас
   translations:
     en: This ticket is not sweet.
   provenance:
@@ -1285,12 +1289,16 @@ sentences:
       text: Bu bilet kichikmi?
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: bilet, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}, {surface: kichikmi, lexemes: [{lexeme: kichik,
               surface: kichik, base: true}, {lexeme: q, surface: mi}]}]
-      reverse: Bu bilet kichikmi
+      reverse: |-
+        Bu bilet kichikmi
+        Shu bilet kichikmi
     uz-Cyrl/standard:
       text: Бу билет кичикми?
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: билет, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}, {surface: кичикми, lexemes: [{lexeme: kichik, surface: кичик,
               base: true}, {lexeme: q, surface: ми}]}]
-      reverse: Бу билет кичикми
+      reverse: |-
+        Бу билет кичикми
+        Шу билет кичикми
   translations:
     en: Is this ticket (small|little)?
   provenance:
@@ -1445,12 +1453,16 @@ sentences:
       text: Bu rasm oʻqituvchim uchun.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: rasm, lexemes: [{lexeme: rasm, base: true}, {lexeme: nom}]}, {surface: oʻqituvchim, lexemes: [{lexeme: oqituvchi,
               surface: oʻqituvchi, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: uchun, lexeme: uchun}]
-      reverse: Bu rasm oʻqituvchim uchun
+      reverse: |-
+        Bu rasm oʻqituvchim uchun
+        Shu rasm oʻqituvchim uchun
     uz-Cyrl/standard:
       text: Бу расм ўқитувчим учун.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: расм, lexemes: [{lexeme: rasm, base: true}, {lexeme: nom}]}, {surface: ўқитувчим, lexemes: [{lexeme: oqituvchi,
               surface: ўқитувчи, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: учун, lexeme: uchun}]
-      reverse: Бу расм ўқитувчим учун
+      reverse: |-
+        Бу расм ўқитувчим учун
+        Шу расм ўқитувчим учун
   translations:
     en: This (picture|photo) is for my teacher.
   provenance:
