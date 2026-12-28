@@ -147,11 +147,11 @@ test("a lexicon no course uses: what brings a feature is found by its name, and 
     await offered(id).click();
   }
   await expect(root.locator("[data-rules-live] [data-rules-missing]").first()).toHaveAttribute("data-rules-missing", /Number/u);
-  await root.locator("[data-field=rules-add]").fill("mpl");
-  await offered("mpl").click();
+  await root.locator("[data-field=rules-add]").fill("ms");
+  await offered("ms").click();
   await expect(root.locator("[data-around=after] [data-attached]")).toHaveCount(3);
   expect(await root.locator("[data-around=after] [data-attached]").evaluateAll((els) => els.map((e) => e.getAttribute("data-attached")))).toEqual([
-    "lexeme:mpl",
+    "lexeme:ms",
     "lexeme:ind",
     "lexeme:obj-3ms",
   ]);
