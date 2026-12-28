@@ -26,6 +26,7 @@ import type {
   MinimalPair,
   Outcome,
   PartsWhole,
+  TellApart,
   WordBuild,
   ReadingDisambiguation,
   SelectImage,
@@ -1691,6 +1692,41 @@ export const WordBuildView = (props: Props<WordBuild>): JSX.Element => {
         label={t.format("player.word-build.label")}
         answer={ex.whole}
         parts={["prompt"]}
+      />
+    </div>
+  );
+};
+
+/**
+ * A word told apart from what it is not (ADR 0172 §4): its parts as a sum, and the ways to write it that
+ * differ only where one rule comes out. None is looked up: all but one are no word, and the parts say what it is.
+ */
+export const TellApartView = (props: Props<TellApart>): JSX.Element => {
+  const { ex } = props;
+  const t = useTranslator();
+  useShortcuts(props, (i) => chooseByKey(props, i, ex.options.length));
+  return (
+    <div className={styles.body}>
+      <PartsList
+        parts={ex.wordParts}
+        lang={ex.options[ex.answer]?.lang ?? ex.orthography}
+        label={t.format("player.parts.label")}
+        ruby={props.ruby}
+        marks={props.marks}
+        id={partId(props.ids, "prompt")}
+      />
+      <Options
+        texts={ex.options}
+        grid
+        describedBy={describedBy(props.ids, ["prompt"])}
+        options={ex.options.map((o, i) => (
+          <T key={i} text={o} ruby={props.ruby} marks={props.marks} />
+        ))}
+        selected={selectedOf(props)}
+        answer={ex.answer}
+        outcome={props.outcome}
+        locked={props.locked}
+        onSelect={(i) => choose(props, i)}
       />
     </div>
   );

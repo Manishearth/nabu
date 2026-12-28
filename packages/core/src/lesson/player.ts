@@ -385,6 +385,7 @@ export const retryOf = (ex: Exercise, attempt: number): Exercise => {
     case "choose-translation":
     case "gap-fill":
     case "spelling-choice":
+    case "tell-apart":
     case "char-read":
     case "reading-feature":
     case "letter-read":

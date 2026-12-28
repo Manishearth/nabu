@@ -10,6 +10,8 @@
  * - **Established**: shown on two words. From then on a right answer on a word already seen is a review of it too; before
  *   that it counts for the word alone.
  * - **Known**: established, and its recall above the target now.
+ * - **Told apart** (§4, 2): the word's right spelling chosen, on a first try and unhinted, among what it would be with the
+ *   atom come out otherwise: known by sight, which shows and maintains nothing here.
  * - **Missed**: a first try whose credit misses the atom's own lexeme (*parkga* for *parkka*), where the sentence
  *   has one atom of that lexeme: with two the log does not say which. A rule's own branch (a sound change) names no
  *   lexeme, so no miss is pinned on it, as ADR 0159 has it.
@@ -33,6 +35,8 @@ export interface AtomMemory {
   readonly seen: Readonly<Record<LexemeId, string>>;
   /** The words that showed it, each with the local date: in order, each later than the last. */
   readonly shown: Readonly<Record<LexemeId, string>>;
+  /** The words it was told apart on, each with the local date. */
+  readonly told: Readonly<Record<LexemeId, string>>;
   /** Its FSRS card, from the first word that showed it. */
   readonly card?: StoredCard | undefined;
 }
@@ -58,6 +62,8 @@ interface AtomIndex {
   readonly lexemes: ReadonlyMap<string, ReadonlySet<LexemeId>>;
   /** Every atom the course writes on a word, whichever sentence does. */
   readonly byHost: ReadonlyMap<LexemeId, ReadonlySet<string>>;
+  /** What each word to tell apart asks, by its id. */
+  readonly contrasts: ReadonlyMap<string, Pair>;
 }
 
 const RULES: ReadonlySet<BundleGateTest["kind"]> = new Set<BundleGateTest["kind"]>(["allomorph", "rule", "affix", "spell"]);
@@ -113,7 +119,18 @@ const atomIndex = (course: CourseView): AtomIndex => {
     lexemes.set(b.id, lexemesIn(form.text.tokens));
     bySentence.set(b.id, form.atoms.flatMap((atom) => (atoms.has(atom) ? [{ atom, host: b.host }] : [])));
   }
-  const index: AtomIndex = { bySentence, lexemes, byHost };
+  // A word to tell apart is one the lessons write, with the atoms it has there.
+  const contrasts = new Map<string, Pair>();
+  for (const c of units.flatMap((u) => u.contrasts ?? [])) {
+    const form = c.forms[orthography];
+    if (form === undefined || !atoms.has(c.atom)) continue;
+    const pair = { atom: c.atom, host: c.host };
+    const pairs = form.text.tokens.flatMap((t) => byWord.get(madeOf(t)) ?? []);
+    contrasts.set(c.id, pair);
+    lexemes.set(c.id, lexemesIn(form.text.tokens));
+    bySentence.set(c.id, pairs.some((p) => p.atom === c.atom) ? pairs : [...pairs, pair]);
+  }
+  const index: AtomIndex = { bySentence, lexemes, byHost, contrasts };
   indexes.set(course, index);
   return index;
 };
@@ -121,6 +138,7 @@ const atomIndex = (course: CourseView): AtomIndex => {
 interface Draft {
   readonly seen: Record<LexemeId, string>;
   readonly shown: Record<LexemeId, string>;
+  readonly told: Record<LexemeId, string>;
   card?: StoredCard;
 }
 
@@ -139,12 +157,12 @@ const saysOf = (e: AnswerSubmitted, pair: Pair, pairs: readonly Pair[]): "right"
 
 /** The memory of every atom the learner has met, from one course's whole log, in any order and with any duplicates. */
 export const replayAtoms = (course: CourseView, events: readonly LearnerEvent[]): AtomMemories => {
-  const { bySentence, lexemes: lexemesOfSentence, byHost } = atomIndex(course);
+  const { bySentence, lexemes: lexemesOfSentence, byHost, contrasts } = atomIndex(course);
   const memories = new Map<string, Draft>();
   const of = (atom: string): Draft => {
     let memory = memories.get(atom);
     if (memory === undefined) {
-      memory = { seen: {}, shown: {} };
+      memory = { seen: {}, shown: {}, told: {} };
       memories.set(atom, memory);
     }
     return memory;
@@ -191,6 +209,8 @@ export const replayAtoms = (course: CourseView, events: readonly LearnerEvent[])
         if (e.type === "answer_submitted") {
           if (e.session !== session) [session, rated] = [e.session, new Set()];
           answer(e, pairs, of, rated);
+          const told = e.exercise.template === "tell-apart" ? contrasts.get(sentence) : undefined;
+          if (told !== undefined && e.attempt === 1 && e.input.hinted !== true && e.outcome.kind === "CORRECT") of(told.atom).told[told.host] ??= e.localDate;
         }
         // A skipped card reveals its answer, but a gate's and one put off for want of sound (ADR 0173 §2) do not.
         if (e.type === "exercise_skipped" && (e.reason !== "skip" || e.exercise.gate !== undefined)) break;

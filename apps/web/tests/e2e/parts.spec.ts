@@ -139,4 +139,17 @@ for (const [id, orthography] of [
     await expect(player.locator("[data-feedback]")).toHaveAttribute("data-verdict", "CORRECT");
     expect(await seriousAxeViolations(page)).toEqual([]);
   });
+
+  test(`${id}: a word is told apart from what it is not`, async ({ page }, info) => {
+    const mode = info.project.name as Mode;
+    const ex = cardGallery(loadCourse(id, orthography), 7).find((c) => c.template === "tell-apart")?.exercise;
+    if (ex?.template !== "tell-apart") throw new Error(`${id}'s gallery has a tell-apart card`);
+    await tryCard(page, id, orthography, "tell-apart");
+    const player = page.locator("[data-lesson-player]");
+    await expect(player.locator("[data-parts] [data-part]")).toHaveCount(ex.wordParts.length);
+    expect(await seriousAxeViolations(page)).toEqual([]);
+    await answer(page, ex, mode);
+    await expect(player.locator("[data-feedback]")).toHaveAttribute("data-verdict", "CORRECT");
+    expect(await seriousAxeViolations(page)).toEqual([]);
+  });
 }

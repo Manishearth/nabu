@@ -685,7 +685,9 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
 - `builds: true` (ADR 0172 §4; chg, uz) ships words the course never writes, to be built from their parts
   (`nabu.compiler.builds`, a unit's `builds`): made by the rules alone, never a pair a gate asks, with endings the
   lessons write on another word of its kind, and only where the orthography shows the atom. None in a release build.
-  The card is `word-build` (core `wordsToBuild`, one a session): `plan` asks it only where given `atoms` (`replayAtoms` of
+  It also ships words the lessons write beside what each would be with one atom come out otherwise (a unit's `contrasts`;
+  the engine's `rivals`, never worked out in Python). The cards are `word-build` (core `wordsToBuild`) and `tell-apart`
+  (`wordsToTell`: before the rule is first shown; credits no lexeme, only the atom's `told`), one of each a session: `plan` asks them only where given `atoms` (`replayAtoms` of
   the course's log; the web's `atomsFor`, the e2e solver, the simulator).
 
 ## Losses and labels (ADR 0148, 0153)

@@ -407,7 +407,7 @@ const noteMistake = (d: Draft, item: string, template: TemplateId, at: string, w
 const questionOf = (e: AnswerSubmitted): Question | undefined => (askOf(e.outcome.parts, e.exercise.template) === undefined ? undefined : e.exercise.asks);
 
 /** An exercise's parts a card of its template can show, each with the skill it shows it by. */
-const shownBy = (template: TemplateId, parts: readonly string[]): readonly SkillRef[] => parts.filter((part) => asksOf(template, part)).map((part) => ({ part, skill: skillOf(template, part) }));
+export const shownBy = (template: TemplateId, parts: readonly string[]): readonly SkillRef[] => parts.filter((part) => asksOf(template, part)).map((part) => ({ part, skill: skillOf(template, part) }));
 
 const answered = (d: Draft, e: AnswerSubmitted): void => {
   const { template, item, parts } = e.exercise;

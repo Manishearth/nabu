@@ -164,6 +164,9 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
         if unit.builds is not None:
             update["builds"] = None
             _count(report.dropped, "words to build", len(unit.builds))
+        if unit.contrasts is not None:
+            update["contrasts"] = None
+            _count(report.dropped, "words to tell apart", len(unit.contrasts))
         if unit.composed is not None:
             # A composed sentence goes with the sentence it was made from: a grammatical swap read
             # by a person or not (ADR 0171: the owner, 2026-12-08, "we're still very alpha"), a

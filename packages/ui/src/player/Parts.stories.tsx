@@ -4,7 +4,7 @@
  * toolbar's four, Uzbek (suffixes), Persian (verb endings, the ezafe) and Lebanese Arabic (endings
  * and verb prefixes). Cantonese plans neither (one form, nothing to tell it from), and says so here.
  * A word built that the course never writes (word-build, ADR 0172 §4) is asked by two courses, one written
- * each way, whatever the toolbar's target: Uzbek and Chaghatay.
+ * each way, whatever the toolbar's target: Uzbek and Chaghatay. So is a word told apart from what it is not (tell-apart).
  */
 import { createGrader, gradeExercise, sampleExercise, start, step, type Draft, type Exercise, type Grader, type PlayerState, type TemplateId } from "@nabu/core/lesson";
 import { surfaceOf } from "@nabu/core/text";
@@ -24,7 +24,7 @@ const COURSES: Readonly<Record<NabuGlobals["target"], readonly [string, string]>
   "apc-Arab": ["apc", "apc-Arab/standard"],
 };
 
-type Screen = "build" | "build-wrong" | "apart" | "apart-wrong" | "new" | "new-wrong";
+type Screen = "build" | "build-wrong" | "apart" | "apart-wrong" | "new" | "new-wrong" | "tell" | "tell-wrong";
 const TEMPLATE: Readonly<Record<Screen, TemplateId>> = {
   build: "parts-whole",
   "build-wrong": "parts-whole",
@@ -32,6 +32,8 @@ const TEMPLATE: Readonly<Record<Screen, TemplateId>> = {
   "apart-wrong": "whole-parts",
   new: "word-build",
   "new-wrong": "word-build",
+  tell: "tell-apart",
+  "tell-wrong": "tell-apart",
 };
 const SEED = 7;
 
@@ -44,6 +46,7 @@ const draftFor = (screen: Screen, ex: Exercise): Draft | undefined => {
     const own = ex.wordParts.find((p) => p.base === true)?.text;
     return { tag: "text", text: own === undefined ? "?" : surfaceOf(own) };
   }
+  if (ex.template === "tell-apart" && screen === "tell-wrong") return { tag: "choice", index: (ex.answer + 1) % ex.options.length };
   if (ex.template !== "whole-parts") return undefined;
   if (screen === "apart") return { tag: "tiles", order: ex.solution.slice(0, 1) };
   const other = ex.options.findIndex((_, i) => !ex.solution.includes(i));
@@ -119,3 +122,9 @@ export const NewWord: Story = storyIn("new", "uz", "uz-Latn/standard");
 export const NewWordRtl: Story = storyIn("new", "chg", "chg-Arab/standard");
 /** The word's own word typed for it: refused, and the word shown. */
 export const NewWordWrong: Story = storyIn("new-wrong", "chg", "chg-Arab/standard");
+/** A word told apart from what it would be with its rule come out otherwise: left to right. */
+export const TellApart: Story = storyIn("tell", "uz", "uz-Latn/standard");
+/** The same, right to left. */
+export const TellApartRtl: Story = storyIn("tell", "chg", "chg-Arab/standard");
+/** What it is not chosen: refused, and the word marked. */
+export const TellApartWrong: Story = storyIn("tell-wrong", "chg", "chg-Arab/standard");

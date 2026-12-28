@@ -9,6 +9,7 @@ export const rightAnswer = (ex: Exercise): Response => {
     case "choose-translation":
     case "gap-fill":
     case "spelling-choice":
+    case "tell-apart":
     case "char-read":
     case "reading-feature":
     case "reading-disambiguation":
@@ -65,6 +66,7 @@ export const wrongAnswer = (ex: Exercise): Response | undefined => {
     case "choose-translation":
     case "gap-fill":
     case "spelling-choice":
+    case "tell-apart":
     case "char-read":
     case "reading-feature":
     case "reading-disambiguation":

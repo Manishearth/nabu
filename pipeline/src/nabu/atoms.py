@@ -312,7 +312,7 @@ def _texts(
         if "forms" in d and isinstance(d.get("id"), str):
             item = str(d["id"])
         for k, v in d.items():
-            if k in ("composed", "builds", "gates"):
+            if k in ("composed", "builds", "contrasts", "gates"):
                 continue
             here = {"sentences": "lesson", "stories": "story"}.get(k, kind)
             yield from _texts(v, here, item)
