@@ -72,6 +72,9 @@ export const PARTS: ReadonlySet<TemplateId> = new Set<TemplateId>(["parts-whole"
  */
 export const partsExclusions = (course: CourseView): ReadonlySet<TemplateId> => (course.wordParts === true ? new Set() : PARTS);
 
+/** The card that has a word built the course never writes, unless the course switched it on (ADR 0172 §4, `builds`). */
+export const buildsExclusions = (course: CourseView): ReadonlySet<TemplateId> => (course.builds === true ? new Set() : new Set<TemplateId>(["word-build"]));
+
 /** The cards that ask a sentence composed by the rules (ADR 0171). */
 export const COMPOSED: ReadonlySet<TemplateId> = new Set<TemplateId>(["transform", "compose-gloss"]);
 
@@ -80,7 +83,7 @@ export const composedExclusions = (course: CourseView): ReadonlySet<TemplateId> 
 
 /** Everything the course itself rules out: its facets' exclusions, its voice's, and the parts and composed cards it has not switched on. */
 export const courseExclusions = (course: CourseView): ReadonlySet<TemplateId> =>
-  new Set([...facetExclusions(course), ...voiceExclusions(course), ...partsExclusions(course), ...composedExclusions(course)]);
+  new Set([...facetExclusions(course), ...voiceExclusions(course), ...partsExclusions(course), ...composedExclusions(course), ...buildsExclusions(course)]);
 
 /** The templates a speech support rules out. */
 export const speechExclusions = (

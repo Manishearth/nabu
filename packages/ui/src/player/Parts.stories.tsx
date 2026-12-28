@@ -3,8 +3,10 @@
  * word's parts picked out (whole-parts). Courses whose words carry forms switch the cards on: of the
  * toolbar's four, Uzbek (suffixes), Persian (verb endings, the ezafe) and Lebanese Arabic (endings
  * and verb prefixes). Cantonese plans neither (one form, nothing to tell it from), and says so here.
+ * A word built that the course never writes (word-build, ADR 0172 §4) is asked by two courses, one written
+ * each way, whatever the toolbar's target: Uzbek and Chaghatay.
  */
-import { createGrader, gradeExercise, sampleExercise, start, step, type Draft, type Exercise, type Grader, type PlayerState } from "@nabu/core/lesson";
+import { createGrader, gradeExercise, sampleExercise, start, step, type Draft, type Exercise, type Grader, type PlayerState, type TemplateId } from "@nabu/core/lesson";
 import { surfaceOf } from "@nabu/core/text";
 import { courseName } from "@nabu/i18n";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -22,7 +24,15 @@ const COURSES: Readonly<Record<NabuGlobals["target"], readonly [string, string]>
   "apc-Arab": ["apc", "apc-Arab/standard"],
 };
 
-type Screen = "build" | "build-wrong" | "apart" | "apart-wrong";
+type Screen = "build" | "build-wrong" | "apart" | "apart-wrong" | "new" | "new-wrong";
+const TEMPLATE: Readonly<Record<Screen, TemplateId>> = {
+  build: "parts-whole",
+  "build-wrong": "parts-whole",
+  apart: "whole-parts",
+  "apart-wrong": "whole-parts",
+  new: "word-build",
+  "new-wrong": "word-build",
+};
 const SEED = 7;
 
 /**
@@ -30,7 +40,7 @@ const SEED = 7;
  * must refuse); one of the word's parts picked; or all but one of its parts with one that is not its.
  */
 const draftFor = (screen: Screen, ex: Exercise): Draft | undefined => {
-  if (ex.template === "parts-whole" && screen === "build-wrong") {
+  if ((ex.template === "parts-whole" || ex.template === "word-build") && (screen === "build-wrong" || screen === "new-wrong")) {
     const own = ex.wordParts.find((p) => p.base === true)?.text;
     return { tag: "text", text: own === undefined ? "?" : surfaceOf(own) };
   }
@@ -56,7 +66,7 @@ const Card = ({ loaded, screen }: { loaded: LoadedCourse; screen: Screen }): JSX
   const t = useTranslator();
   const { course, imageUrl } = loaded;
   const grader = useMemo(() => createGrader(course), [course]);
-  const ex = useMemo(() => sampleExercise(course, screen === "build" || screen === "build-wrong" ? "parts-whole" : "whole-parts", SEED), [course, screen]);
+  const ex = useMemo(() => sampleExercise(course, TEMPLATE[screen], SEED), [course, screen]);
   const initialState = useMemo(() => (ex === undefined ? undefined : stateFor(screen, ex, grader)), [screen, ex, grader]);
   if (ex === undefined || initialState === undefined) return <p data-no-parts="">{t.format("debug.cards.none")}</p>;
   return (
@@ -100,3 +110,12 @@ export const BuildWrong: Story = story("build-wrong");
 export const Apart: Story = story("apart");
 /** A part left out and another picked: the word's parts are marked, and the one that is not its. */
 export const ApartWrong: Story = story("apart-wrong");
+
+const storyIn = (screen: Screen, id: string, orthography: string): Story => ({ ...story(screen), loaders: [async () => ({ course: await fetchCourse(BUNDLES, id, orthography) })] });
+
+/** A word the course never writes, from its parts alone: left to right. */
+export const NewWord: Story = storyIn("new", "uz", "uz-Latn/standard");
+/** The same, right to left. */
+export const NewWordRtl: Story = storyIn("new", "chg", "chg-Arab/standard");
+/** The word's own word typed for it: refused, and the word shown. */
+export const NewWordWrong: Story = storyIn("new-wrong", "chg", "chg-Arab/standard");

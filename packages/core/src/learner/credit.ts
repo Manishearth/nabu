@@ -63,7 +63,7 @@ export const askedParts = (ex: Exercise): readonly PartId[] | undefined => {
   // A word and its parts (ADR 0152), built or taken apart: the word's forms, which the card names.
   // Its other lexemes (its base, a clitic, an article) are given: the card shows each as the course
   // cites it, with what it means, so the answer says nothing of them.
-  if (ex.template === "parts-whole") return formsOf(ex.wordParts, new Set(ex.parts));
+  if (ex.template === "parts-whole" || ex.template === "word-build") return formsOf(ex.wordParts, new Set(ex.parts));
   // A transformation (ADR 0171) shows its sentence: it asks only the words the change makes, the lexeme put in and
   // its head made again (their lexemes, those merged into a base too, of what the sentence teaches).
   // A sentence said again in another level (ADR 0175) asks likewise the words that level writes otherwise.

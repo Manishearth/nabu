@@ -52,7 +52,7 @@ interface Pair {
 }
 
 interface AtomIndex {
-  /** The atoms each sentence writes, by its id (a lesson's, a gate's, a composed one's), on which word. */
+  /** The atoms each sentence writes, by its id (a lesson's, a gate's, a composed one's; a word's to build), on which word. */
   readonly bySentence: ReadonlyMap<string, readonly Pair[]>;
   /** Every lexeme each sentence writes. */
   readonly lexemes: ReadonlyMap<string, ReadonlySet<LexemeId>>;
@@ -106,6 +106,13 @@ const atomIndex = (course: CourseView): AtomIndex => {
     lexemes.set(c.id, lexemesIn(tokens));
     bySentence.set(c.id, tokens.flatMap((t) => byWord.get(madeOf(t)) ?? []));
   }
+  // A word to build that the course never writes (§4) says what it shows in each orthography.
+  for (const b of units.flatMap((u) => u.builds ?? [])) {
+    const form = b.forms[orthography];
+    if (form === undefined) continue;
+    lexemes.set(b.id, lexemesIn(form.text.tokens));
+    bySentence.set(b.id, form.atoms.flatMap((atom) => (atoms.has(atom) ? [{ atom, host: b.host }] : [])));
+  }
   const index: AtomIndex = { bySentence, lexemes, byHost };
   indexes.set(course, index);
   return index;
@@ -123,6 +130,9 @@ const saysOf = (e: AnswerSubmitted, pair: Pair, pairs: readonly Pair[]): "right"
   const lexeme = targetLexeme(pair.atom);
   const own = statusOf(lexeme);
   const host = statusOf(pair.host);
+  // A word built from its parts (§4) credits its endings alone, its own word being given: built right, it shows every
+  // rule it asks, a sound change among them, which no lexeme of the answer's stands for.
+  if (e.exercise.template === "word-build" && lexeme === undefined) return e.outcome.parts.some((c) => c.status === "right") && e.outcome.parts.every((c) => c.status !== "wrong") ? "right" : undefined;
   if (own === "wrong") return pairs.filter((p) => targetLexeme(p.atom) === lexeme).length === 1 ? "missed" : undefined;
   return host !== "wrong" && (own === "right" || host === "right") ? "right" : undefined;
 };
@@ -184,6 +194,12 @@ export const replayAtoms = (course: CourseView, events: readonly LearnerEvent[])
         }
         // A skipped card reveals its answer, but a gate's and one put off for want of sound (ADR 0173 §2) do not.
         if (e.type === "exercise_skipped" && (e.reason !== "skip" || e.exercise.gate !== undefined)) break;
+        // A word to build (§4) is new until it is answered: the card names its endings and writes none. Answered, or its
+        // answer revealed, it is met whole (the answer's `displayed` leaves out its own word, which the card had shown).
+        if (e.exercise.template === "word-build") {
+          if (e.type !== "exercise_presented") for (const { atom, host } of pairs) meet(atom, host, e.localDate);
+          break;
+        }
         // A log that does not say what was displayed counts as having shown the sentence, so an old pair never looks new.
         const displayed = e.type === "exercise_skipped" ? undefined : e.displayed;
         if (displayed === undefined) for (const { atom, host } of pairs) meet(atom, host, e.localDate);

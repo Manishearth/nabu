@@ -19,7 +19,7 @@ import {
   placementEvidence,
   placementOf,
   placementTest,
-  plan,
+  plan, replayAtoms,
   practiceFirst,
   type LearnerState,
 } from "../src/learner/index.ts";
@@ -72,6 +72,7 @@ const TRUE_TEMPLATE: Readonly<Record<TemplateId, number>> = {
   "word-read": -0.4,
   "word-write": 0.2,
   "parts-whole": 0.6,
+  "word-build": 0.8,
   "whole-parts": 0.4,
   transform: 1.0,
   "compose-gloss": 1.4,
@@ -209,8 +210,10 @@ export const simulate = (
   const drawn = gauss(rng);
   const truth: Truth = { theta: ability + ABILITY_SD * (options.spread ?? drawn), learning: options.learning ?? 1, template: TRUE_TEMPLATE, part: new Map(), memory: new Map() };
   let state: LearnerState = emptyLearnerState();
+  const log: LearnerEvent[] = [];
   const apply = (e: LearnerEvent): void => {
     state = applyEvents(state, [e]);
+    if (course.builds === true) log.push(e);
     onEvent?.(e);
   };
   const nodes = lessonNodes(course).map((n) => n.node.id);
@@ -237,7 +240,7 @@ export const simulate = (
       const practice = pace !== undefined && pace.due > 0 && (practiceFirst(pace) || next === undefined);
       if (!practice && next === undefined && dueFacets(course, state, iso()).length < 3) continue;
       const request = next !== undefined && !practice ? ({ mode: "lesson", node: next } as const) : ({ mode: "review" } as const);
-      const p = plan(course, state, request, { now: iso(), today: iso().slice(0, 10), seed: seed * 1000 + day * hours.length + slot, pace: pace?.band, gates: options.gates, ...(options.exclude === undefined ? {} : { exclude: options.exclude }) });
+      const p = plan(course, state, request, { now: iso(), today: iso().slice(0, 10), seed: seed * 1000 + day * hours.length + slot, pace: pace?.band, gates: options.gates, atoms: course.builds === true ? replayAtoms(course, log) : undefined, ...(options.exclude === undefined ? {} : { exclude: options.exclude }) });
       if (p.exercises.length === 0) continue;
       sessions++;
       if (request.mode === "lesson") lessons++;

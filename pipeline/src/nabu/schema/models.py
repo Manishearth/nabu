@@ -2552,6 +2552,7 @@ class ExerciseRef(BaseModel):
         "word-read",
         "word-write",
         "parts-whole",
+        "word-build",
         "whole-parts",
         "transform",
         "compose-gloss",
@@ -2562,7 +2563,7 @@ class ExerciseRef(BaseModel):
     item: Annotated[
         str,
         Field(
-            description="What the exercise was built from: a sentence id, a lexeme id or a grapheme id.",
+            description="What the exercise was built from: a sentence id, a lexeme id, a grapheme id, or the id of a word to build (ADR 0172 §4: in its unit's `builds`).",
             min_length=1,
         ),
     ]
