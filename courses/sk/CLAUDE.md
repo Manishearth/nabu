@@ -56,8 +56,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   Mistrík's pages.
 
 ## Merging
-- sk merges (2026-11-29, packages/katantra/languages/sk/notes/rules.md): its 38 realisation rules are affixes' allomorphs, written from them in the
-  rules' order, each with its rule's condition (`own` is read by an allomorph now). A case and number is one ending
+- sk merges (packages/katantra/languages/sk/notes/rules.md): its endings are affixes' allomorphs, whose conditions may
+  read `own`; it has no realisation rules. A case and number is one ending
   (`nom.sg` … `ins.pl`) by declension, or by an agreeing word's gender (`masc`, `fem`, `neut`) and a masculine's
   animacy (`anim`, `inan`), zeros before it; `cmp` -š-, `sup` naj- … -š- (a circumfix). A verb takes `pres`, which
   writes its vowel by paradigm (rob-í-m, nes-ie-m), or `fut` (byť, ísť: nothing, their stems are bude-, pôjde-), and a person

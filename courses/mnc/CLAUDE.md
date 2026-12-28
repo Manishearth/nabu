@@ -26,9 +26,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   the generator (its specs are stale).
 
 ## Closed-first track
-- mnc's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a main-track unit's story), written with the main track
-  by the course's generator (`nabu/notes/mnc/generator`: `gen.py` over one spec a unit, `cvspecs.py` writes the cv specs
-  from the main track's); docs/rules/mnc-closed.md lists every closed lexeme with Gorelova's pages (`closed_table.py`).
+- mnc's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a main-track unit's story). The YAML is the source here
+  too (the generator is superseded, above); docs/rules/mnc-closed.md lists every closed lexeme with Gorelova's pages.
 
 ## Gate pool
 - mnc's pool (both tracks, `llm:claude@mnc-gates-v1`, REVIEW; sources in `nabu/notes/mnc/gates`): edit

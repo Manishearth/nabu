@@ -53,7 +53,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   adjective's or noun's values (`{lexeme: ind}, {lexeme: impf-3}, {lexeme: shereb, base: true}, {lexeme: pl.verb}`);
   one merged into its base has no `surface`, nor has a base that writes the whole token. The compiler folds them into
   the base's values (`_fold_merged`: the lexicon's `realises`, no realising in Python) for every step but the token
-  check, which realises the lexemes (`Site.merged`); so bundles stayed byte-identical. A cell is realised through the
+  check, which realises the lexemes (`Site.merged`). A cell is realised through the
   lexemes that bring it (core `mergeFor`, `realise` by cell); a cell none inflects (`Realisation.inflected`: writes a
   letter, chooses the stem, or is a zero beside forms it writes elsewhere) is no-rule when strict, unless the
   citation. `on.or` names further hosts (apc -e: an adjective or a noun, a verb only as its participle); a base's

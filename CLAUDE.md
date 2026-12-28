@@ -665,7 +665,7 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   role is the usual cause. A word with a `case` word of its own, or a clitic pronoun, is never
   found as a subject. `on.fits`: a value a word has
   of its own must be its host's (es al, del). A profile's `writing.never`: two words never written side by side (de el).
-- `lexicalSwaps: {pos, each}` (Proposed): Python picks candidates, core decides (`putsAt`). The composer drops a sentence
+- `lexicalSwaps: {pos, each}`: Python picks candidates, core decides (`putsAt`). The composer drops a sentence
   that says what a gate says. Valency is a lexeme's `frame` (ADR 0186, REVIEW): its grammatical slots (`required`, `has`,
   `lacks`) block a swap; `expects` against a noun's `semantic` classes (language.yaml `semanticClasses`) only marks it
   `absurd`, shipped with a note on the card (core `frameFindings`). Never list verbs until their frames are stated.
