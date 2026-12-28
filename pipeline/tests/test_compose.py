@@ -11,6 +11,7 @@ import pytest
 
 from nabu import writing, yamlio
 from nabu.compiler.build import load_profiles
+from nabu.compiler.composed import relate
 from nabu.compiler.gates import gate_texts, says
 from nabu.compose import (
     Body,
@@ -26,7 +27,7 @@ from nabu.compose import (
 from nabu.heads import find
 from nabu.lexicon import load_language
 from nabu.paths import LANGUAGES
-from nabu.schema.models import LexicalSwaps
+from nabu.schema.models import LexicalSwaps, SourceToken
 
 from .conftest import ROOT, CoreCli, compiled_course
 
@@ -696,3 +697,51 @@ def test_the_lines_core_refuses_are_reported(core_cli: CoreCli) -> None:
     # Yo canto como él is refused no more: como stands before what is compared (#586).
     assert not any("attach case SCONJ" in x for x in lines)
     assert not any("attach case ADP" in x for x in lines)
+
+
+def test_a_composed_line_numbers_its_own_words(core_cli: CoreCli) -> None:
+    # #691: a word copied from another sentence brought that one's numbers. ἐν τῇ οἰκίᾳ εἰμί: the
+    # preposition and the article name the noun put in, by its number here.
+    _diags, compiled = compiled_course(core_cli, "grc")
+    assert compiled is not None
+    seen = 0
+    for c in (c for unit in compiled.units for c in unit.composed or []):
+        for form in c.forms.values():
+            parts = [p for t in form.text.tokens for p in t.lexemes or []]
+            for i, p in enumerate(parts, 1):
+                assert p.n in (None, i), c.id
+                if p.head is not None:
+                    seen += 1
+                    assert parts[p.head - 1].n == p.head, c.id
+        if c.id == "s.cv03.24.c3-oikia":
+            parts = [p for t in next(iter(c.forms.values())).text.tokens for p in t.lexemes or []]
+            assert parts[(parts[0].head or 0) - 1].lexeme == "lexeme:oikia"
+    assert seen > 0
+
+
+def test_a_relation_follows_its_word() -> None:
+    # A word written with one lexeme more moves the numbers after it; its base stands for the old.
+    def word(surface: str, **more: object) -> SourceToken:
+        return SourceToken.model_validate({"surface": surface, **more})
+
+    source = [
+        word("a", lexeme="x", n=1, head=2, rel="nsubj"),
+        word("b", lexeme="y", n=2),
+        word("c", lexeme="z", n=3, head=2, rel="obj"),
+    ]
+    tokens = [
+        {"lexemes": [{"lexeme": "lexeme:w", "base": True, "n": 7}, {"lexeme": "lexeme:end"}]},
+        {"lexemes": [{"lexeme": "lexeme:y", "n": 2}]},
+        {"lexemes": [{"lexeme": "lexeme:z", "n": 3, "head": 2, "rel": "obj"}]},
+    ]
+    relate(source, tokens)
+    assert tokens == [
+        {
+            "lexemes": [
+                {"lexeme": "lexeme:w", "base": True, "n": 1, "head": 3, "rel": "nsubj"},
+                {"lexeme": "lexeme:end"},
+            ]
+        },
+        {"lexemes": [{"lexeme": "lexeme:y", "n": 3}]},
+        {"lexemes": [{"lexeme": "lexeme:z", "n": 4, "head": 3, "rel": "obj"}]},
+    ]

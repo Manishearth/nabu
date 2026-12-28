@@ -236,7 +236,7 @@ def compose_into(
     ctx: Ctx, units: list[Unit], compiled: Compiled, taught: Taught, orthographies: Sequence[str]
 ) -> list[BundleUnit]:
     """The bundle's units, each with its sentences composed (ADR 0171)."""
-    from nabu.compiler.build import compile_form, parts_of, word_mark
+    from nabu.compiler.build import check_relations, compile_form, parts_of, word_mark
 
     course = compiled.course
     report = compiled.tokens
@@ -349,6 +349,10 @@ def compose_into(
             )
             if tagged is None or len(scratch.diags.errors) != errors:
                 break
+            relate(source.tokens, tagged["tokens"])
+            check_relations(
+                ctx, f"{item} with {lexeme}", tagged["tokens"], unit.doc.loc("sentences", si)
+            )
             public = [
                 {k: v for k, v in t.items() if not k.startswith("_")} for t in tagged["tokens"]
             ]
@@ -435,6 +439,43 @@ def compose_into(
         else unit
         for ui, unit in enumerate(compiled.units)
     ]
+
+
+def relate(source: Sequence[SourceToken], tokens: Sequence[dict[str, Any]]) -> None:
+    """Gives the words of a composed form (`tokens`, one for each word of its `source`) the
+    relations its source states, numbered as it writes its own lexemes: a word copied from another
+    sentence brings that one's numbers (#691), and one written with more lexemes or fewer moves
+    those after it. Of a changed word, a lexeme takes the place of the same lexeme, else the base
+    the base's; one whose place is gone is named by its word's base."""
+    before = [tk.written(t) for t in source if tk.written(t)]
+    after = [parts for t in tokens if (parts := tk.lexemes_of(t))]
+    stated: list[tuple[dict[str, Any], int, str]] = []
+    # The source's numbers, each with the lexeme that now stands there.
+    now: dict[int, dict[str, Any]] = {}
+    for old, new in zip(before, after, strict=True):
+        base = next((p for p in new if p.get("base")), new[0])
+        for part in new:
+            for key in ("n", "head", "rel"):
+                part.pop(key, None)
+        same = [p["lexeme"] for p in old] == [p["lexeme"] for p in new]
+        for i, was in enumerate(old):
+            own = (
+                new[i]
+                if same
+                else next((p for p in new if p["lexeme"] == was["lexeme"]), None)
+                or (base if was.get("base") or len(old) == 1 else None)
+            )
+            if "n" in was:
+                now[int(was["n"])] = own or base
+            if own is not None and "head" in was:
+                stated.append((own, int(was["head"]), str(was["rel"])))
+    numbers = {id(p): i for i, p in enumerate((p for new in after for p in new), 1)}
+    for part, at, rel in stated:
+        head = now.get(at)
+        if head is None or head is part:
+            continue
+        part.update(n=numbers[id(part)], head=numbers[id(head)], rel=rel)
+        head["n"] = numbers[id(head)]
 
 
 def _levels(

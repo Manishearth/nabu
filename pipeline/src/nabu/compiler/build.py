@@ -1026,7 +1026,7 @@ def compile_course(
     stories = compile_stories(ctx, course, units, compiled_forms, taught)
     _register_scopes(ctx, course, units, compiled_forms, stories.lines)
     for line in stories.lines:
-        _relations(ctx, "a story line", line.tokens, line.doc.loc(*line.at))
+        check_relations(ctx, "a story line", line.tokens, line.doc.loc(*line.at))
     if not course.situations:
         for unit in units:
             if (
@@ -2365,7 +2365,7 @@ def heard(part: Mapping[str, Any]) -> list[str]:
     return [str(m) for m in cast(list[Any], part.get("merged") or []) if str(m) not in silent]
 
 
-def _relations(ctx: Ctx, name: str, tokens: list[dict[str, Any]], loc: Loc) -> None:
+def check_relations(ctx: Ctx, name: str, tokens: list[dict[str, Any]], loc: Loc) -> None:
     """A form's relations hold together: a lexeme with a head has a relation and the other way
     round, numbers count the lexemes the form writes, and a head is one of them. And every
     feature value a token names is one its language declares."""
@@ -2519,7 +2519,7 @@ def _curriculum(
             for orth in course.orthographies:
                 tokens = forms.get((ui, si), {}).get(orth, {}).get("tokens", [])
                 parts_of(ctx, taught, taught.node_pos[s.node], tokens, parts)
-                _relations(ctx, s.id, tokens, unit.doc.loc("sentences", si, "forms", orth))
+                check_relations(ctx, s.id, tokens, unit.doc.loc("sentences", si, "forms", orth))
                 # A lexeme merged into a word, met before the node that teaches it, is still to be
                 # taught by some node of the sentence's track (ADR 0159, 0162).
                 position = taught.node_pos[s.node]
