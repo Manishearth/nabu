@@ -11,7 +11,7 @@ nodes:
 - {id: sk.u05.rad, kind: lesson, introduces: ['lexeme:rád', 'lexeme:auto', 'lexeme:hra']}
 - {id: sk.u05.chciet, kind: lesson, introduces: ['lexeme:chcieť', 'lexeme:lopta', 'lexeme:kúpiť', 'lexeme:môcť', 'lexeme:musieť', 'lexeme:inf']}
 - {id: sk.u05.farby, kind: lesson, introduces: ['lexeme:farba', 'lexeme:červený', 'lexeme:modrý', 'lexeme:zelený', 'lexeme:čierny', 'lexeme:biely', 'lexeme:žltý', 'lexeme:alebo']}
-- {id: sk.u05.ist, kind: lesson, introduces: ['lexeme:ísť', 'lexeme:na', 'lexeme:mama', 'lexeme:otec', 'lexeme:kam', 'lexeme:1pl']}
+- {id: sk.u05.ist, kind: lesson, introduces: ['lexeme:ísť', 'lexeme:na', 'lexeme:mama', 'lexeme:otec', 'lexeme:kam', 'lexeme:1pl', 'lexeme:vy']}
 - {id: sk.u05.story, kind: story}
 sentences:
 - id: s.u05.1
@@ -371,6 +371,36 @@ sentences:
     en: What do you want?
   provenance:
     author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u05.82
+  node: sk.u05.ist
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Ideme na námestie. A vy?
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: na, lexeme: na}, {surface: námestie, lexemes: [{lexeme: námestie, base: true}, {lexeme: acc.sg}]}, {surface: A, lexeme: a}, {surface: vy, lexemes: [{lexeme: vy, base: true}, {lexeme: nom}]}]
+      reverse: '(Ideme|My ideme) na námestie a vy'
+  translations:
+    en: (We're|We are) going to the square. And you?
+  provenance:
+    author: llm:claude@sk-two-vy
+    status: draft
+- id: s.u05.83
+  node: sk.u05.ist
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Vy idete na narodeniny?
+      tokens: [{surface: Vy, lexemes: [{lexeme: vy, base: true}, {lexeme: nom}]}, {surface: idete, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: na, lexeme: na}, {surface: narodeniny, lexemes: [{lexeme: narodeniny, base: true}, {lexeme: acc.pl}]}]
+      reverse: '(Vy idete|Idete|Idete vy) na narodeniny'
+  translations:
+    en: Are you going to a birthday party?
+  provenance:
+    author: llm:claude@sk-two-vy
     status: draft
 - id: s.u05.37
   node: sk.u05.ist

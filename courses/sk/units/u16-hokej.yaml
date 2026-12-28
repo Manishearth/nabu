@@ -979,6 +979,24 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
+- id: s.u16.76
+  node: sk.u16.zamena
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Simona hovorí o vás.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
+        {surface: vás, lexemes: [{lexeme: vy.formal, base: true}, {lexeme: loc}]}]
+      reverse: Simona hovorí o vás
+  translations:
+    en: Simona is talking about you.
+  provenance:
+    author: llm:claude@sk-gates-vy
+    status: draft
 stories:
 - id: sk.story.u16
   node: sk.u16.story

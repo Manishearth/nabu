@@ -879,6 +879,24 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
+- id: s.u12.71
+  node: sk.u12.pomoct
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Simona ide k vám.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: k, lexeme: k},
+        {surface: vám, lexemes: [{lexeme: vy.formal, base: true}, {lexeme: dat}]}]
+      reverse: Simona ide k vám
+  translations:
+    en: Simona is coming to you.
+  provenance:
+    author: llm:claude@sk-gates-vy
+    status: draft
 stories:
 - id: sk.story.u12
   node: sk.u12.story

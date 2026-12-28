@@ -72,7 +72,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   So is a name (*On je Dominik*; *pán Baláž*: pán `xcomp`, the name `flat` of it): it is one person's, of its own gender, as
   a noun of the class `sexed` is (brat, Slovák), so no swap makes *Ona je Dominik* or *Ona je brat* (#561, the owner).
   The noun reads its subject's number (`controller: nsubj`, ADR 0187):
-  a vy addressing one person states `feats: {Polite: Form}` on its token (vy `chooses: [Polite]`) and takes either number
-  (vy ste brat, #319); the composer offers the polite swap too (*Vy nie ste brat*). A new polite line states it. REVIEW. Names are not stated.
+  *vy* is two lexemes (katantra#10): `vy`, to several (*vy ste bratia*), and `vy.formal`, to one person politely (*vy ste brat*,
+  #319), whose predicate noun is singular alone. A token names the one its line's `persons` tag says; a bare *vy* in a new
+  line needs that tag. REVIEW. Names are not stated.
 - Verbs in -ieť like rozumieť (`llm:claude@sk-second-words-v3`): lessons write rozumejú and zmúdrejú, and the commands of
   ochorieť and rozumieť; the gates ask ochorejú and zmúdrej(te, me), which no lesson line may write.
