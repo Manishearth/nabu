@@ -40,6 +40,7 @@ def gate_units(ctx: Ctx, course: CourseSource, units: list[Unit], compiled: Comp
     compiled.atoms, compiled.gate_needs = r, needs
     rule_lints(ctx, course, units, r)
     found = analyse(r, needs, compiled.tokens, compiled.units, ctx.cli, schemes)
+    compiled.gate_analysis = found
     where: dict[str, Loc] = {}
     first: dict[str, Loc] = {}
     for unit in units:

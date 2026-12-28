@@ -89,6 +89,19 @@ def by_sound(a: Alternation) -> bool:
     return all(c == "else" or _SOUND.match(c) is not None for c in a.conditions)
 
 
+@dataclass(frozen=True)
+class Cell:
+    """A form of a lexeme's paradigm as core merges it: the bound lexemes written before and after
+    the lexeme, and the atoms it takes (allomorphs, rules' branches)."""
+
+    form: str
+    before: tuple[str, ...]
+    after: tuple[str, ...]
+    atoms: tuple[str, ...]
+    #: Whether rules alone give it (never a pinned or listed form: ADR 0172 §4, 3).
+    given: bool
+
+
 @dataclass
 class Report:
     course: str
@@ -128,6 +141,8 @@ class Report:
     #: Allomorph atoms that are gaps (`none`: the lexeme does not merge there, jv's voices before
     #: lunga): no word writes one, so none needs words or a gate.
     gaps: set[str] = field(default_factory=lambda: set())
+    #: Lexeme → its paradigm's forms, in its category's order of cells.
+    paradigm: dict[str, list[Cell]] = field(default_factory=lambda: {})
     #: Allomorph atoms that write nothing (core's `silent`), and host → the bound lexemes every
     #: complete form of it has, or has the values of (hbo's mayim, which has only plurals, free
     #: and bound): see `choosers`.
@@ -287,8 +302,8 @@ def _texts(
     node: Any, kind: str | None = None, item: str = ""
 ) -> Iterable[tuple[str, str, dict[str, Any]]]:
     """Every tagged text of a unit (dumped), with whether it is a lesson's or a story's and the
-    id of the sentence or story it is in; a composed sentence's and a gate sentence's are left
-    out (the rules made the one, and no lesson shows the other)."""
+    id of the sentence or story it is in; a composed sentence's, a word's to build and a gate
+    sentence's are left out (the rules made the first two, and no lesson shows the last)."""
     if isinstance(node, dict):
         d = cast(dict[str, Any], node)
         if "tokens" in d and "orthography" in d and kind is not None:
@@ -297,7 +312,7 @@ def _texts(
         if "forms" in d and isinstance(d.get("id"), str):
             item = str(d["id"])
         for k, v in d.items():
-            if k in ("composed", "gates"):
+            if k in ("composed", "builds", "gates"):
                 continue
             here = {"sentences": "lesson", "stories": "story"}.get(k, kind)
             yield from _texts(v, here, item)
@@ -540,6 +555,7 @@ def report(
     #: lexeme → form → the lexemes merged to make it (a track can ask it where it has them all).
     form_needs: dict[str, dict[str, list[str]]] = defaultdict(dict)
     always: dict[str, set[str]] = {}
+    paradigm: dict[str, list[Cell]] = defaultdict(list)
     brings = {
         str(e.id): {(k, v) for k, v in (e.realises or {}).items()}
         for e in lang.lexicon.lexemes
@@ -568,6 +584,15 @@ def report(
             form_needs[x].setdefault(str(value["form"]), needs)
             taken = [("allomorph", str(a)) for a in cast(list[Any], value.get("allomorphs") or [])]
             taken += [("rule", step_id(s)) for s in cast(list[Any], value.get("steps") or [])]
+            paradigm[x].append(
+                Cell(
+                    str(value["form"]),
+                    tuple(str(m) for m in cast(list[Any], merged.get("before") or [])),
+                    tuple(str(m) for m in cast(list[Any], merged.get("after") or [])),
+                    tuple(dict.fromkeys(a for _, a in taken)),
+                    value.get("status") == "given",
+                )
+            )
             for track in tracks:
                 have = introduced.get(track, set())
                 if x in have and all(m in have for m in needs):
@@ -808,6 +833,7 @@ def report(
         },
         atom_patterns=dict(atom_patterns),
         pattern_words=dict(pattern_words),
+        paradigm=dict(paradigm),
     )
     # A quirk of an atom that a word not stating it takes too, or none does, is not one: said, not
     # hidden.

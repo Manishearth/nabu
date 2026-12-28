@@ -73,7 +73,7 @@ from nabu.schemes import plugins, schemes
 
 if TYPE_CHECKING:
     from nabu.atoms import Report
-    from nabu.gates import Needs
+    from nabu.gates import Analysis, Needs
     from nabu.heads import FormHeads
 
 #: What counts towards a sentence's new material (i+1): lexemes, the feature values a node
@@ -144,6 +144,7 @@ class Compiled:
     lang: lx.Language | None = None
     atoms: Report | None = None
     gate_needs: Needs | None = None
+    gate_analysis: Analysis | None = None
     heads: list[FormHeads] | None = None
     #: The read sample of its composed sentences (courses/<id>/composed-review.yaml), where it has
     #: one: a release keeps its lexical swaps only while the sample holds (compiler/release.py).
@@ -1144,6 +1145,10 @@ def compile_course(
 
     seen_gates(ctx, units, compiled)
     gate_units(ctx, course, units, compiled)
+    # ---- the words a build card asks (ADR 0172 §4), where the course asks them
+    from nabu.compiler.builds import build_into
+
+    compiled.units = build_into(ctx, units, compiled, taught)
     aliases = course_file.parent / "aliases.yaml"
     if aliases.is_file():
         compiled.aliases = yamlio.load(aliases.read_text(encoding="utf-8"))

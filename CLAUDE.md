@@ -682,6 +682,10 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   variations, and an `optional` one's plain line accepted too; elsewhere only as the course writes them side by side,
   else the sentence is not composed (`refused`: `beside`). Never guess sandhi in code (#226).
 
+- `builds: true` (ADR 0172 §4; chg, uz) ships words the course never writes, to be built from their parts
+  (`nabu.compiler.builds`, a unit's `builds`): made by the rules alone, never a pair a gate asks, with endings the
+  lessons write on another word of its kind, and only where the orthography shows the atom. None in a release build.
+
 ## Losses and labels (ADR 0148, 0153)
 - A profile states what its orthography writes of the sound (`sound`, `stress`, `correspondences`; Katantra's spec/sound.md):
   `kind: fixed` (another spelling is an orthographic miss) or `free`; `rare` ways are read alike, never offered. No

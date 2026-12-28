@@ -129,7 +129,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 24;
+export const BUNDLE_FORMAT = 25;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }

@@ -68,9 +68,9 @@ for (const { id, opens, profiles } of FROZEN) {
   const manifest = readJson(join(from, "manifest.json")) as BundleManifest & { tracks?: readonly { readonly units: readonly string[] }[]; units: readonly { id: string; file: string; assets?: readonly string[] }[] };
   const onTracks = new Set((manifest.tracks ?? []).flatMap((t) => t.units));
   const main = manifest.units.filter((u) => !onTracks.has(u.id));
-  // A unit as frozen: its nodes, sentences and stories; no gate pool, composed sentences or scenarios, which
+  // A unit as frozen: its nodes, sentences and stories; no gate pool, composed sentences, words to build or scenarios, which
   // the debug pages' stories never show and which outweigh the rest (grc's u10: 1.7 MB of gates).
-  const frozenUnit = (file: string): string => `${JSON.stringify({ ...(readJson(join(from, file)) as object), gates: [], composed: [], scenarios: [] })}\n`;
+  const frozenUnit = (file: string): string => `${JSON.stringify({ ...(readJson(join(from, file)) as object), gates: [], composed: [], builds: [], scenarios: [] })}\n`;
   const texts = new Map(main.map((u) => [u.id, frozenUnit(u.file)]));
   const kept = new Set([main[0]?.id ?? ""]);
   for (const lexeme of opens) {

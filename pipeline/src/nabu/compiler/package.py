@@ -60,7 +60,7 @@ from nabu.schema.models import (
 #: place of `soundAlike` and `variants`, and each lexeme's `leftovers` (ADR 0148). 3: 2 with the
 #: token kind `lexical` (it was `word`). 2: lexemes where a bundle had KCs (ADR 0145). 1 defined
 #: credits once (ADR 0110).
-FORMAT_VERSION = 24
+FORMAT_VERSION = 25
 
 
 def _composes(compiled: Compiled) -> bool:
@@ -102,7 +102,13 @@ def unit_license(unit: BundleUnit, default: str | None) -> str:
     """A unit file's license: the course's, and with it every other license an item of the unit
     states (a quoted story's or line's, issue #16), as one SPDX expression joined by AND."""
     first = default or "NOASSERTION"
-    items = [*unit.sentences, *(unit.gates or []), *(unit.composed or []), *(unit.stories or [])]
+    items = [
+        *unit.sentences,
+        *(unit.gates or []),
+        *(unit.composed or []),
+        *(unit.builds or []),
+        *(unit.stories or []),
+    ]
     found = {item.license or first for item in [*items, *(unit.scenarios or [])]}
     for story in unit.stories or []:
         found |= {s.line.license for s in story.steps if s.line is not None and s.line.license}
@@ -419,6 +425,8 @@ def write_bundle(
         **({"wordParts": True} if course.wordParts else {}),
         # Only where the course composes (ADR 0171): its composed sentences are asked.
         **({"composed": True} if course.composed and _composes(compiled) else {}),
+        # Only where the course asks words it never writes to be built (ADR 0172 §4).
+        **({"builds": True} if course.builds and any(u.builds for u in compiled.units) else {}),
         "versions": tool_versions(analyzers, *_used_tools(compiled, profiles)),
         "files": sorted(files, key=lambda f: f["path"]),
         "credits": dict(sorted(credit.texts.items())),

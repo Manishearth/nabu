@@ -78,6 +78,8 @@ wordParts: true
 iPlusOne: 2
 # Sentences composed by the rules (ADR 0171, #94): a subject swapped, its verb or predicate made again.
 composed: true
+# Words the course never writes, built from their parts (ADR 0172 §4, #600).
+builds: true
 # Words whose lexeme the composer also puts another in place of (ADR 0171 amendment): nouns, one each.
 lexicalSwaps:
   pos: [NOUN]
