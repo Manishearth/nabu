@@ -63,6 +63,12 @@ declare const styles: {
   readonly markKey: string;
   readonly menu: string;
   readonly menuBody: string;
+  readonly met: string;
+  readonly metArrow: string;
+  readonly metBox: string;
+  readonly metLabel: string;
+  readonly metWord: string;
+  readonly metWords: string;
   readonly missedCard: string;
   readonly missedPrompt: string;
   readonly modal: string;

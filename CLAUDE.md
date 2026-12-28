@@ -687,7 +687,7 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   lessons write on another word of its kind, and only where the orthography shows the atom. None in a release build.
   It also ships words the lessons write beside what each would be with one atom come out otherwise (a unit's `contrasts`;
   the engine's `rivals`, never worked out in Python). The cards are `word-build` (core `wordsToBuild`) and `tell-apart`
-  (`wordsToTell`: before the rule is first shown; credits no lexeme, only the atom's `told`), one of each a session: `plan` asks them only where given `atoms` (`replayAtoms` of
+  (`wordsToTell`: before the rule is first shown; credits no lexeme, only the atom's `told`; over it other words that take the atom and one that does not, `like`/`unlike`), one of each a session: `plan` asks them only where given `atoms` (`replayAtoms` of
   the course's log; the web's `atomsFor`, the e2e solver, the simulator).
 
 ## Losses and labels (ADR 0148, 0153)

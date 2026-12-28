@@ -410,6 +410,12 @@ export interface WordBuild extends Common {
   readonly accept: string;
 }
 
+/** A word with its endings, beside its own word: *park*, *parkka*. */
+export interface MetWord {
+  readonly base: TaggedText;
+  readonly whole: TaggedText;
+}
+
 /**
  * A word told apart from what it would be with one of its rules come out otherwise (ADR 0172 §4, 2): its parts, and
  * options that differ only there (*parkka*, *parkga*). It stands alone, as a word to build does (`item`: its id in its
@@ -417,6 +423,11 @@ export interface WordBuild extends Common {
  */
 export interface TellApart extends Common {
   readonly template: "tell-apart";
+  /**
+   * Words met before to meet the rule on (§4, 1): some that take it, and one that does not. Shown above, crediting
+   * nothing; absent where the course has written no other word that takes it by then.
+   */
+  readonly meet?: { readonly like: readonly MetWord[]; readonly unlike?: MetWord | undefined } | undefined;
   /** The word's parts, in the word's order. */
   readonly wordParts: readonly WordPart[];
   /** The word, and spellings that are none of it: no reading shown on any, which only the word would have. */

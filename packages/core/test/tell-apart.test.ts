@@ -5,7 +5,8 @@
 import type { AnswerSubmitted, LearnerEvent } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { atomEstablished, replay, replayAtoms, wordsToTell } from "../src/learner/index.ts";
-import { cardGallery, createGrader, gradeExercise, makeTellApart, seededRng, type CourseView, type TellApart } from "../src/lesson/index.ts";
+import { cardGallery, createGrader, displayedBefore, gradeExercise, makeTellApart, seededRng, type CourseView, type TellApart } from "../src/lesson/index.ts";
+import { lexemesOf } from "../src/lesson/lexemes.ts";
 import { surfaceOf } from "../src/text/index.ts";
 import { eventFactory, loadCourse } from "./learner-fixtures.ts";
 import { simulate } from "./simulator.ts";
@@ -51,6 +52,31 @@ describe.each(COURSES)("a word to tell apart in %s (%s)", (id, orthography) => {
 });
 
 const uz = loadCourse("uz", "uz-Latn/standard");
+
+describe("the words a rule is met on, over a word to tell apart (§4, 1)", () => {
+  const cards = contrastsOf(uz).flatMap((c) => makeTellApart(uz, c, seededRng(7)) ?? []);
+  const shown = (ex: TellApart | undefined) =>
+    ex?.meet && { like: ex.meet.like.map((w) => [surfaceOf(w.base), surfaceOf(w.whole)]), unlike: ex.meet.unlike && [surfaceOf(ex.meet.unlike.base), surfaceOf(ex.meet.unlike.whole)] };
+
+  it("are one or two that take it, and one that does not, each beside its own word", () => {
+    const ex = cards.find((c) => surfaceOf(c.options[c.answer] ?? c.options[0]!) === "qishloqqa");
+    expect(shown(ex)).toEqual({ like: [["qoshiq", "qoshiqqa"]], unlike: ["bozor", "bozorga"] });
+    for (const c of cards) {
+      expect(c.meet?.like.length, c.id).toBeGreaterThanOrEqual(1);
+      expect(c.meet?.like.length, c.id).toBeLessThanOrEqual(2);
+    }
+  });
+
+  it("never show the word asked, and count as seen", () => {
+    for (const c of cards) {
+      const met = [...(c.meet?.like ?? []), ...(c.meet?.unlike === undefined ? [] : [c.meet.unlike])];
+      const options = new Set(c.options.map((o) => surfaceOf(o)));
+      expect(met.some((w) => options.has(surfaceOf(w.whole))), c.id).toBe(false);
+      const seen = new Set(displayedBefore(uz, c).map((d) => d.lexeme));
+      for (const w of met) for (const l of w.whole.tokens.flatMap(lexemesOf)) expect(seen.has(l.lexeme), `${c.id} ${l.lexeme}`).toBe(true);
+    }
+  });
+});
 
 describe("what a word told apart says of a rule", () => {
   const contrast = contrastsOf(uz).find((c) => c.forms[uz.orthography] !== undefined);

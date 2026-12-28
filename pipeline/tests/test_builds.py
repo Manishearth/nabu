@@ -137,6 +137,13 @@ def test_a_word_to_tell_apart_is_the_lessons_own(core_cli: CoreCli, course: str)
                         }
                         for other in f.others
                     ]
+                    # Those beside it are the lessons' too: words that take the rule, and one not.
+                    beside = [*(f.like or []), *([f.unlike] if f.unlike else [])]
+                    assert f.like or not f.unlike, c.id
+                    hosts = [_writes(t)[0] for x in beside for t in x.tokens]
+                    assert len({str(c.host), *hosts}) == 1 + len(hosts), c.id
+                    for x in beside:
+                        assert (orth, _writes(x.tokens[0])) in written, c.id
     assert not {a["verdict"] for a in core_cli.batch(asks)} & {"CORRECT", "CORRECT_ALT"}
 
 

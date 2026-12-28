@@ -489,7 +489,9 @@
             "additionalProperties": false,
             "properties": {
               "text": { "description": "The word: one lexical token.", "$ref": "tagged-text.schema.json" },
-              "others": { "description": "What it is not: each one lexical token that names no lexeme.", "type": "array", "minItems": 1, "items": { "$ref": "tagged-text.schema.json" } }
+              "others": { "description": "What it is not: each one lexical token that names no lexeme.", "type": "array", "minItems": 1, "items": { "$ref": "tagged-text.schema.json" } },
+              "like": { "description": "Words the lessons have written by its node that take the atom too: the rule is met on them (§4, 1).", "type": "array", "minItems": 1, "maxItems": 2, "items": { "$ref": "tagged-text.schema.json" } },
+              "unlike": { "description": "One they have written that does not take it, with the same endings where there is one.", "$ref": "tagged-text.schema.json" }
             }
           }
         },

@@ -3103,6 +3103,14 @@ export interface BundleContrast {
        * @minItems 1
        */
       readonly others: readonly TaggedText[];
+      /**
+       * Words the lessons have written by its node that take the atom too: the rule is met on them (§4, 1).
+       *
+       * @minItems 1
+       * @maxItems 2
+       */
+      readonly like?: readonly TaggedText[];
+      readonly unlike?: TaggedText4;
     };
   };
   readonly parts: readonly PartId[];
@@ -3113,6 +3121,17 @@ export interface BundleContrast {
  * A run of language data (gameplan §6.1). `tokens` concatenate, in logical order, to the NFC surface text. Language data is never a bare string and never addressed by character offsets.
  */
 export interface TaggedText3 {
+  readonly lang: ScriptedLangTag;
+  readonly orthography: OrthographyId;
+  /**
+   * @minItems 1
+   */
+  readonly tokens: readonly Token[];
+}
+/**
+ * A run of language data (gameplan §6.1). `tokens` concatenate, in logical order, to the NFC surface text. Language data is never a bare string and never addressed by character offsets.
+ */
+export interface TaggedText4 {
   readonly lang: ScriptedLangTag;
   readonly orthography: OrthographyId;
   /**

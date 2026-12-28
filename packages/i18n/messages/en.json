@@ -3006,6 +3006,18 @@
       "message": "The whole word",
       "description": "Accessible name of the field where the learner types a word put together from the parts listed above it (ADR 0172)."
     },
+    "player.met.label": {
+      "message": "Other words to compare",
+      "description": "Accessible name of the box on a card that asks how a word with endings is written (player.instruction.tell-apart). The box shows other words the lessons have used by then, each before and after its endings, so that they can see the language's rule at work before they apply it to another word."
+    },
+    "player.met.like": {
+      "message": ".input {$count :number}\n.match $count\none {{This one goes the same way}}\n* {{These go the same way}}",
+      "description": "Label in the box of other words to compare (player.met.label), over one or two words that follow the same rule as the word asked: $count is how many. Each is shown without its endings, then an arrow, then with them. Select plural forms as your language needs; drop the selection if it needs none."
+    },
+    "player.met.unlike": {
+      "message": "This one does not",
+      "description": "Label in the box of other words to compare (player.met.label), beside player.met.like, over one word that does not follow the rule the others do."
+    },
     "player.parts.label": {
       "message": "The word's parts",
       "description": "Accessible name of the list of a word's parts: on the card where the learner puts a word together from them, and at the end of a session under a word whose parts they picked wrongly. The word's dictionary form with its meaning, then each ending, prefix or form it takes."

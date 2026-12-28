@@ -425,4 +425,12 @@ its success within two points. The able learner established 9 of uz's 31 atoms w
 58 with it and 17.5 without: a simulated learner gains nothing from telling words apart, so there the card only takes places
 from others. When it should give way is step 7's.
 
+**Meeting** (2026-12-28) is no card of its own, which would have nothing to answer: the words stand at the head of the card
+that tells one apart (`like`, `unlike`), each beside its own word: *qoshiq, qoshiqqa*, then *bozor, bozorga*, over the
+question how *qishloq* goes. One or two take the atom; the one that does not has the same endings where a word met by then
+does, else the same ending among others, else there is none. Nothing states the rule. The question waits for the lesson by
+which another word that takes the atom is written, so that there is always one to look at where the track has two (uz: all
+59 of its words to tell apart, 46 of them with one that does not; chg: 156 of 157, and 139). The words count as seen, and
+credit nothing.
+
 What is left of §8 is [#600](https://github.com/iwsfutcmd/nabu/issues/600).
