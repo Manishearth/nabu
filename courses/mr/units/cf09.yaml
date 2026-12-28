@@ -20,6 +20,10 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:2pl.subj
+- id: mr.cf09.own
+  kind: lesson
+  introduces:
+  - lexeme:apla.own
 - id: mr.cf09.something
   kind: lesson
   introduces:
@@ -227,6 +231,93 @@ sentences:
     en: What did you do?
   provenance:
     author: llm:claude@mr-2pl-past-v1
+    status: draft
+- id: s.cf09.76
+  node: mr.cf09.own
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    mr-Deva/standard:
+      text: मी आपले पुस्तक वाचतो.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: आपले, lexemes: [{lexeme: apla.own, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: āple}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचतो, lexemes: [{lexeme: vac, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: vācto}}]
+      reverse: |-
+        मी (आपले|माझे) पुस्तक वाचतो
+        (आपले|माझे) पुस्तक वाचतो
+  translations:
+    en: I (read|am reading) my [own ]book.
+  provenance:
+    author: llm:claude@mr-own-v1
+    status: draft
+- id: s.cf09.77
+  node: mr.cf09.own
+  forms:
+    mr-Deva/standard:
+      text: ती आपले पुस्तक वाचते.
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: आपले, lexemes: [{lexeme: apla.own, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: āple}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचते, lexemes: [{lexeme: vac, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: vācte}}]
+      reverse: |-
+        ती (आपले|तिचे) पुस्तक वाचते
+        (आपले|तिचे) पुस्तक वाचते
+        ही (आपले|तिचे) पुस्तक वाचते
+  translations:
+    en: She (reads|is reading) her [own ]book.
+  provenance:
+    author: llm:claude@mr-own-v1
+    status: draft
+- id: s.cf09.78
+  node: mr.cf09.own
+  forms:
+    mr-Deva/standard:
+      text: राहुल आपले पुस्तक वाचतो.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: आपले, lexemes: [{lexeme: apla.own, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: āple}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचतो, lexemes: [{lexeme: vac, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: vācto}}]
+      reverse: राहुल (आपले|त्याचे) पुस्तक वाचतो
+  translations:
+    en: Rahul (reads|is reading) his [own ]book.
+  provenance:
+    author: llm:claude@mr-own-v1
+    status: draft
+- id: s.cf09.79
+  node: mr.cf09.own
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही आपले पुस्तक वाचता का?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: आपले, lexemes: [{lexeme: apla.own, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: āple}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचता, lexemes: [{lexeme: vac, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: vāctā}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तुम्ही (आपले|तुमचे) पुस्तक वाचता का
+        (आपले|तुमचे) पुस्तक वाचता का
+  translations:
+    en: (Do you read|Are you reading) your [own ]book?
+  provenance:
+    author: llm:claude@mr-own-v1
+    status: draft
+- id: s.cf09.80
+  node: mr.cf09.own
+  forms:
+    mr-Deva/standard:
+      text: ते आपली पुस्तके वाचतात.
+      tokens: [{surface: ते, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: te}}, {surface: आपली, lexemes: [{lexeme: apla.own, base: true}, {lexeme: n}, {lexeme: dir.pl}], readings: {marathi-transcription: āplī}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}}, {surface: वाचतात, lexemes: [{lexeme: vac, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: vāctāt}}]
+      reverse: |-
+        ते (आपली|त्यांची) पुस्तके वाचतात
+        (आपली|त्यांची) पुस्तके वाचतात
+  translations:
+    en: They (read|are reading) their [own ]books.
+  provenance:
+    author: llm:claude@mr-own-v1
+    status: draft
+- id: s.cf09.81
+  node: mr.cf09.own
+  forms:
+    mr-Deva/standard:
+      text: मी आपला आंबा खाल्ला.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: आपला, lexemes: [{lexeme: apla.own, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: āplā}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}}, {surface: खाल्ला, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: khāllā}}]
+      reverse: मी (आपला|माझा) आंबा खाल्ला
+  translations:
+    en: I ate my [own ]mango.
+  provenance:
+    author: llm:claude@mr-own-v1
     status: draft
 - id: s.cf09.6
   node: mr.cf09.something
@@ -935,3 +1026,42 @@ sentences:
   translations:
     en: Did you read (|the )books?
   provenance: {author: 'llm:claude@mr-gates-2pl-past', status: draft}
+- id: s.cf09.82
+  node: mr.cf09.why
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: सीमा आपले पुस्तक वाचते.
+      tokens: [{surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: आपले, lexemes: [{lexeme: apla.own, base: true}, {lexeme: n}, {
+              lexeme: dir.sg}], readings: {marathi-transcription: āple}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचते,
+          lexemes: [{lexeme: vac, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: vācte}}]
+      reverse: सीमा (आपले|तिचे) पुस्तक वाचते
+  translations:
+    en: Seema (reads|is reading) her [own ]book.
+  provenance: {author: 'llm:claude@mr-gates-own', status: draft}
+- id: s.cf09.83
+  node: mr.cf09.why
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: प्रिया आपला आंबा खाते.
+      tokens: [{surface: प्रिया, lexemes: [{lexeme: priya, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: priyā}}, {surface: आपला, lexemes: [{lexeme: apla.own, base: true}, {lexeme: m},
+            {lexeme: dir.sg}], readings: {marathi-transcription: āplā}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}}, {surface: खाते,
+          lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāte}}]
+      reverse: प्रिया (आपला|तिचा) आंबा खाते
+  translations:
+    en: Priya (eats|is eating) her [own ]mango.
+  provenance: {author: 'llm:claude@mr-gates-own', status: draft}
+- id: s.cf09.84
+  node: mr.cf09.why
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: अमित आपली पुस्तके वाचतो.
+      tokens: [{surface: अमित, lexemes: [{lexeme: amit, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: amit}}, {surface: आपली, lexemes: [{lexeme: apla.own, base: true}, {lexeme: n}, {
+              lexeme: dir.pl}], readings: {marathi-transcription: āplī}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}}, {surface: वाचतो,
+          lexemes: [{lexeme: vac, surface: वाच, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: ो}, {lexeme: m}], readings: {marathi-transcription: vācto}}]
+      reverse: अमित (आपली|त्याची) पुस्तके वाचतो
+  translations:
+    en: Amit (reads|is reading) his [own ]books.
+  provenance: {author: 'llm:claude@mr-gates-own', status: draft}

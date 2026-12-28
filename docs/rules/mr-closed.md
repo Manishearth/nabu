@@ -88,6 +88,7 @@ one whose past is regular (बोलला, वाचले), a verb of motion f
 | PRON | kahi | काही | something, some; (with a negative) nothing | cf09 | mr.cf09.something |
 | DET | amca | आमचा | our (not yours) | cf03 | mr.cf03.our |
 | DET | apla | आपला | our (yours and mine); one's own | cf03 | mr.cf03.our |
+| DET | apla.own | आपला | one's own (the subject's); written as our (Dhongade & Wali 2009, pp. 265-266) | cf09 | mr.cf09.own |
 | DET | konta | कोणता | which | cf03 | mr.cf03.which |
 | DET | maza | माझा | my | cf03 | mr.cf03.my |
 | DET | tumca | तुमचा | your (तुम्ही's) | cf03 | mr.cf03.your |
