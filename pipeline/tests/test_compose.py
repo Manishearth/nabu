@@ -4,8 +4,6 @@
 from __future__ import annotations
 
 import unicodedata
-from pathlib import Path
-from typing import cast
 
 import pytest
 
@@ -273,11 +271,6 @@ def test_candidates_are_taught_open_and_in_a_fixed_order(core_cli: CoreCli) -> N
     assert got == candidates("s.x", 2, known[0], {"NOUN"}, compiled.lexicon, list(reversed(known)))
     # Another sentence or word tries them in another order.
     assert got != candidates("s.y", 2, known[0], {"NOUN"}, compiled.lexicon, known)
-    # A word with a bound lexeme whose hosts must be attested (chg's ezafe) takes only its hosts.
-    hosts = {known[3], known[5], "lexeme:not-taught"}
-    assert candidates("s.x", 2, known[0], {"NOUN"}, compiled.lexicon, known, [hosts]) == [
-        x for x in got if x in hosts
-    ]
 
 
 def test_a_name_and_a_noun_standing_as_one_take_each_other_s_place(core_cli: CoreCli) -> None:
@@ -305,37 +298,15 @@ def test_a_name_and_a_noun_standing_as_one_take_each_other_s_place(core_cli: Cor
     assert all(named(a) and named(b) for a, b in swaps if a in propn or b in propn)
 
 
-def test_an_ezafe_takes_only_a_noun_the_course_writes_with_it(core_cli: CoreCli) -> None:
-    """chg's `lexicalSwaps.attested`: a noun swapped where it carries the ezafe is one the course
-    writes with it; a word of a phrase (a light verb, a set ezafe phrase) is never swapped."""
+def test_an_ezafe_takes_only_a_noun_marked_for_it(core_cli: CoreCli) -> None:
+    """chg's class `ezafe` (ADR 0176): a noun put where the word carries the ezafe is one marked as
+    taking it; a word of a phrase (a light verb, a set ezafe phrase) is never swapped."""
     _diags, compiled = compiled_course(core_cli, "chg")
     assert compiled is not None
-    # Every token the course writes with the ezafe (lessons, stories, gates), as the composer
-    # reads them.
-    hosts: set[str] = set()
-
-    def visit(node: object) -> None:
-        if isinstance(node, list):
-            for x in cast(list[object], node):
-                visit(x)
-        elif isinstance(node, dict):
-            for key, value in cast(dict[str, object], node).items():
-                if key == "lexemes" and isinstance(value, list):
-                    parts = [
-                        cast(dict[str, object], x)
-                        for x in cast(list[object], value)
-                        if isinstance(x, dict)
-                    ]
-                    if any(p.get("lexeme") == "ezafe" for p in parts):
-                        hosts.update(f"lexeme:{p['lexeme']}" for p in parts if p.get("base"))
-                else:
-                    visit(value)
-
-    units = Path(__file__).parents[2] / "courses" / "chg" / "units"
-    for path in sorted(units.glob("*.yaml")):
-        visit(yamlio.load(path.read_text(encoding="utf-8")))
     lang, errors = load_language(LANGUAGES, "chg")
     assert lang is not None, errors
+    source = yamlio.load((LANGUAGES / "chg" / "lexemes.yaml").read_text(encoding="utf-8"))
+    hosts = {x["id"] for x in source["lexemes"] if "ezafe" in x.get("classes", [])}
     phrases = {k for k, c in lang.composites.items() if "phrase" in c}
     assert "lexeme:shukr-qil" in phrases and "lexeme:dargah-haqq" in phrases
     swapped = 0

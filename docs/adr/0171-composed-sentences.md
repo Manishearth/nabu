@@ -111,8 +111,8 @@ and made again by the merge on the new stem.
   (ADR 0170), so their words are the phrase's and never swapped, and `putsAt` puts no phrase in; a phrase may list an
   affix beside a word (the ezafe after the first word's nominative), which joins it (core `phraseWords`), so the case
   goes to the last word; a token of a phrase is realised as its word in a phrase (`realisePhrase`), so a sentence with
-  one is composed. A bound lexeme whose hosts the rules cannot yet tell apart is listed in `lexicalSwaps.attested`
-  (chg: the ezafe): a word carrying it takes only a lexeme the course writes with it. The productive ezafe (ḥażrat-i +
+  one is composed. A bound lexeme that takes only some words of its hosts' part of speech (chg: the ezafe) has them
+  marked in the lexicon, and the merge refuses the rest (ADR 0176; until 2026-12-28 a list, `lexicalSwaps.attested`). The productive ezafe (ḥażrat-i +
   a name) stays free (packages/katantra/languages/chg/notes/rules.md).
 - The composer now also leaves out a sentence that says what a gate sentence says (ADR 0173 `gate.seen`, the same
   comparison: `nabu.compiler.gates.gate_texts`, `says`); with nouns swapped, some would.
