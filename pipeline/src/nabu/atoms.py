@@ -130,6 +130,9 @@ class Report:
     #: Allomorph atoms that write nothing (core's `silent`), and host → the bound lexemes every
     #: complete form of it has (hbo's mayim, which has only a plural): see `silent_own`.
     silent: set[str] = field(default_factory=lambda: set())
+    #: The atoms that are all their lexeme ever writes, its others being gaps (apc's sg, which a
+    #: noun only ever plural does not take): nothing to choose among, as with one allomorph.
+    lone: set[str] = field(default_factory=lambda: set())
     always: dict[str, set[str]] = field(default_factory=lambda: {})
     #: Allomorph atoms chosen by the word's class (core's `patterns`): covered per pattern.
     class_chosen: set[str] = field(default_factory=lambda: set())
@@ -194,10 +197,13 @@ class Report:
     def choosers(self, atom: str) -> set[str]:
         """The words of an allomorph atom that ask anything of a learner: for an ending that writes
         nothing, those that have a form without it. On a word that never stands without it, nothing
-        shows the ending and nothing is chosen (ADR 0172, amended 2026-12-25)."""
+        shows the ending and nothing is chosen (ADR 0172, amended 2026-12-25). Nor is anything
+        where writing nothing is all its lexeme ever does (`lone`)."""
         hosts = self.hosts_of("allomorph", atom)
         if atom not in self.silent:
             return hosts
+        if atom in self.lone:
+            return set()
         bound = atom.split("|", 1)[0]
         return {h for h in hosts if bound not in self.always.get(h, set())}
 
@@ -783,6 +789,11 @@ def report(
             str(a)
             for e in cast(list[dict[str, Any]], inventory["allomorphs"])
             for a in cast(list[Any], e.get("silent") or [])
+        },
+        lone={
+            str(written[0])
+            for e in cast(list[dict[str, Any]], inventory["allomorphs"])
+            if len(written := [x for x in e["atoms"] if x not in (e.get("gaps") or [])]) == 1
         },
         always=always,
         class_chosen={
