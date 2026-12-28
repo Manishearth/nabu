@@ -337,7 +337,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tú hablas como tu abuela, mi vida.
-      tokens: [{surface: Tú, lexeme: tú}, {surface: hablas, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: como, lexeme: como.like}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 5}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: hablas, lexemes: [{lexeme: hablar, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: como, lexeme: como.like}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 5}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 7, head: 2, rel: vocative}, {lexeme: sg}]}]
       reverse: (Tú hablas|Hablas [tú]) como tu abuela (mi vida|mi amor|mi cielo)
   translations:
     en: You (talk|speak|sound) like your (grandmother|grandma), (darling|sweetheart|honey|my love|my dear|dear|sweetie).

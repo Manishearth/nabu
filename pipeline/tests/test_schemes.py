@@ -88,7 +88,9 @@ def test_toneless() -> None:
 def test_what_the_pipeline_does_with_each_scheme() -> None:
     assert reader("yue") == "jyutping"
     assert reader("cmn") is None
-    assert plugins("pinyin") == Plugins()
+    # Baxter's is a notation, no reconstruction of sounds: nothing says or respells it.
+    assert plugins("baxter") == Plugins()
+    assert plugins("pinyin").ipa is not None
     assert plugins("attic").cite is not None and plugins("tiberian").piper is not None
     with pytest.raises(ValueError, match="no reading scheme"):
         plugins("yale")
