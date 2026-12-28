@@ -216,7 +216,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 子謂弟子曰：「吾將行矣。」
-      tokens: [{surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 謂, lexeme: 謂, readings: {pinyin: wèi, jyutping: wai6, baxter: hjw+jH}}, {surface: 弟子, lexeme: 弟子, readings: {
+      tokens: [{surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 謂, lexeme: 謂, n: 2, readings: {pinyin: wèi, jyutping: wai6, baxter: hjw+jH}}, {surface: 弟子, lexeme: 弟子, n: 3, head: 2, rel: obj, readings: {
             pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 曰, lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6, baxter: hjwot}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4,
             baxter: ngu}}, {surface: 將, lexeme: 將, readings: {pinyin: jiāng, jyutping: zoeng1, baxter: tsjang}}, {surface: 行, lexeme: 行, readings: {pinyin: xíng, jyutping: hang4, baxter: haeng}}, {surface: 矣,
           lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
@@ -295,8 +295,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 此其所以為君子也。
-      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 所以, lexeme: 所以, readings: {
-            pinyin: suǒ yǐ, jyutping: so2 ji5, baxter: srjoX yiX}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1
+      tokens: [{surface: 此, lexeme: 此, n: 1, head: 4, rel: 'nsubj:outer', readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 所以, lexeme: 所以, n: 3, head: 4, rel: obl, readings: {
+            pinyin: suǒ yǐ, jyutping: so2 ji5, baxter: srjoX yiX}}, {surface: 為, lexeme: 為, n: 4, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1
               zi2, baxter: kjun tsiX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
       reverse: |-
         (此|是)其所以為君子[也]
@@ -368,7 +368,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 知人者智，自知者明。
-      tokens: [{surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 者, lexeme: 者, readings: {
+      tokens: [{surface: 知, lexeme: 知, n: 1, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 人, lexeme: 人, n: 2, head: 1, rel: obj, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 者, lexeme: 者, readings: {
             pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 智, lexeme: 智, readings: {pinyin: zhì, jyutping: zi3, baxter: trjeH}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6,
             baxter: dzijH}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 明,
           lexeme: 明, readings: {pinyin: míng, jyutping: ming4, baxter: mjaeng}}]
@@ -686,8 +686,8 @@ sentences:
     lzh-Hant/standard:
       text: 吾不欲為人笑也。
       tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 欲, lexeme: 欲, readings: {
-            pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}},
-        {surface: 笑, lexeme: 笑, readings: {pinyin: xiào, jyutping: siu3, baxter: sjewH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+            pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 人, lexeme: 人, n: 5, head: 6, rel: nsubj, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}},
+        {surface: 笑, lexeme: 笑, n: 6, readings: {pinyin: xiào, jyutping: siu3, baxter: sjewH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
       reverse: (吾|我)不欲為人笑[也]
   translations:
     en: |-
@@ -704,7 +704,7 @@ sentences:
     lzh-Hant/standard:
       text: 小人為君子笑。
       tokens: [{surface: 小人, lexeme: 小人, readings: {pinyin: xiǎo rén, jyutping: siu2 jan4, baxter: sjewX nyin}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 君子,
-          lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 笑, lexeme: 笑, readings: {pinyin: xiào, jyutping: siu3, baxter: sjewH}}]
+          lexeme: 君子, n: 3, head: 4, rel: nsubj, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 笑, lexeme: 笑, n: 4, readings: {pinyin: xiào, jyutping: siu3, baxter: sjewH}}]
       reverse: 小人為君子笑
   translations:
     en: |-
@@ -721,7 +721,7 @@ sentences:
     lzh-Hant/standard:
       text: 汝將為人笑矣。
       tokens: [{surface: 汝, lexeme: 汝, readings: {pinyin: rǔ, jyutping: jyu5, baxter: nyoX}}, {surface: 將, lexeme: 將, readings: {pinyin: jiāng, jyutping: zoeng1, baxter: tsjang}}, {surface: 為, lexeme: 為,
-          readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 笑, lexeme: 笑, readings: {pinyin: xiào, jyutping: siu3,
+          readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 人, lexeme: 人, n: 4, head: 5, rel: nsubj, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 笑, lexeme: 笑, n: 5, readings: {pinyin: xiào, jyutping: siu3,
             baxter: sjewH}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
       reverse: (汝|爾)將為人笑矣
   translations:
@@ -739,8 +739,8 @@ sentences:
     lzh-Hant/standard:
       text: 吾不欲為天下笑。
       tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 欲, lexeme: 欲, readings: {
-            pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 天下, lexeme: 天下, readings: {pinyin: tiān xià, jyutping: tin1
-              haa6, baxter: then haeX}}, {surface: 笑, lexeme: 笑, readings: {pinyin: xiào, jyutping: siu3, baxter: sjewH}}]
+            pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 天下, lexeme: 天下, n: 5, head: 6, rel: nsubj, readings: {pinyin: tiān xià, jyutping: tin1
+              haa6, baxter: then haeX}}, {surface: 笑, lexeme: 笑, n: 6, readings: {pinyin: xiào, jyutping: siu3, baxter: sjewH}}]
       reverse: (吾|我)不欲為天下笑[也]
   translations:
     en: |-
@@ -869,8 +869,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 此王所以笑也。
-      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 所以, lexeme: 所以,
-          readings: {pinyin: suǒ yǐ, jyutping: so2 ji5, baxter: srjoX yiX}}, {surface: 笑, lexeme: 笑, readings: {pinyin: xiào, jyutping: siu3, baxter: sjewH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě,
+      tokens: [{surface: 此, lexeme: 此, n: 1, head: 4, rel: 'nsubj:outer', readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 所以, lexeme: 所以, n: 3, head: 4, rel: obl,
+          readings: {pinyin: suǒ yǐ, jyutping: so2 ji5, baxter: srjoX yiX}}, {surface: 笑, lexeme: 笑, n: 4, readings: {pinyin: xiào, jyutping: siu3, baxter: sjewH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě,
             jyutping: jaa5, baxter: yaeX}}]
       reverse: |-
         此王所以笑也

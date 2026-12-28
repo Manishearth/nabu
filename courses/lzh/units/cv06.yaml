@@ -202,7 +202,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 方引嬰兒。
-      tokens: [{surface: 方, lexeme: 方, readings: {pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 引, lexeme: 引, readings: {pinyin: yǐn, jyutping: jan5, baxter: yinX}}, {surface: 嬰兒, lexeme: 嬰兒,
+      tokens: [{surface: 方, lexeme: 方.just, readings: {pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 引, lexeme: 引, readings: {pinyin: yǐn, jyutping: jan5, baxter: yinX}}, {surface: 嬰兒, lexeme: 嬰兒,
           readings: {pinyin: yīng ér, jyutping: jing1 ji4, baxter: '''jieng nye'}}]
       reverse: 方引嬰兒
   translations:
@@ -235,8 +235,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 見人方引嬰兒而欲投之江中。
-      tokens: [{surface: 見, lexeme: 見, readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 方, lexeme: 方, readings: {
-            pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 引, lexeme: 引, readings: {pinyin: yǐn, jyutping: jan5, baxter: yinX}}, {surface: 嬰兒, lexeme: 嬰兒, readings: {pinyin: yīng ér, jyutping: jing1
+      tokens: [{surface: 見, lexeme: 見, n: 1, readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 人, lexeme: 人, n: 2, head: 1, rel: obj, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 方, lexeme: 方.just, readings: {
+            pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 引, lexeme: 引, n: 4, readings: {pinyin: yǐn, jyutping: jan5, baxter: yinX}}, {surface: 嬰兒, lexeme: 嬰兒, n: 5, head: 4, rel: obj, readings: {pinyin: yīng ér, jyutping: jing1
               ji4, baxter: '''jieng nye'}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {
           surface: 投, lexeme: 投, readings: {pinyin: tóu, jyutping: tau4, baxter: duw}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 江, lexeme: 江, readings: {
             pinyin: jiāng, jyutping: gong1, baxter: kaewng}}, {surface: 中, lexeme: 中, readings: {pinyin: zhōng, jyutping: zung1, baxter: trjuwng}}]
@@ -304,8 +304,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 此其父善游。
-      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 父, lexeme: 父, readings: {
-            pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 善, lexeme: 善, readings: {pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 游, lexeme: 游, readings: {pinyin: yóu, jyutping: jau4,
+      tokens: [{surface: 此, lexeme: 此, n: 1, head: 4, rel: 'nsubj:outer', readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 父, lexeme: 父, n: 3, head: 4, rel: nsubj, readings: {
+            pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 善, lexeme: 善, n: 4, readings: {pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 游, lexeme: 游, readings: {pinyin: yóu, jyutping: jau4,
             baxter: yuw}}]
       reverse: |-
         此其父善游
@@ -386,8 +386,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 以此任物，亦必悖矣。
-      tokens: [{surface: 以, lexeme: 以, readings: {pinyin: yǐ, jyutping: ji5, baxter: yiX}}, {surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 任, lexeme: 任, readings: {
-            pinyin: rèn, jyutping: jam6, baxter: nyimH}}, {surface: 物, lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6, baxter: yek}},
+      tokens: [{surface: 以, lexeme: 以, readings: {pinyin: yǐ, jyutping: ji5, baxter: yiX}}, {surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 任, lexeme: 任, n: 3, readings: {
+            pinyin: rèn, jyutping: jam6, baxter: nyimH}}, {surface: 物, lexeme: 物, n: 4, head: 3, rel: obj, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6, baxter: yek}},
         {surface: 必, lexeme: 必, readings: {pinyin: bì, jyutping: bit1, baxter: pjit}}, {surface: 悖, lexeme: 悖, readings: {pinyin: bèi, jyutping: bui6, baxter: bwojH}}, {surface: 矣, lexeme: 矣, readings: {
             pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
       reverse: |-
@@ -497,8 +497,8 @@ stories:
       forms:
         lzh-Hant/standard:
           text: 見人方引嬰兒而欲投之江中，
-          tokens: [{surface: 見, lexeme: 見, readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 方, lexeme: 方,
-              readings: {pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 引, lexeme: 引, readings: {pinyin: yǐn, jyutping: jan5, baxter: yinX}}, {surface: 嬰兒, lexeme: 嬰兒, readings: {pinyin: yīng
+          tokens: [{surface: 見, lexeme: 見, n: 1, readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 人, lexeme: 人, n: 2, head: 1, rel: obj, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 方, lexeme: 方.just,
+              readings: {pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 引, lexeme: 引, n: 4, readings: {pinyin: yǐn, jyutping: jan5, baxter: yinX}}, {surface: 嬰兒, lexeme: 嬰兒, n: 5, head: 4, rel: obj, readings: {pinyin: yīng
                   ér, jyutping: jing1 ji4, baxter: '''jieng nye'}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6,
                 baxter: yowk}}, {surface: 投, lexeme: 投, readings: {pinyin: tóu, jyutping: tau4, baxter: duw}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 江,
               lexeme: 江, readings: {pinyin: jiāng, jyutping: gong1, baxter: kaewng}}, {surface: 中, lexeme: 中, readings: {pinyin: zhōng, jyutping: zung1, baxter: trjuwng}}]
@@ -516,8 +516,8 @@ stories:
       forms:
         lzh-Hant/standard:
           text: 人問其故，曰：
-          tokens: [{surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 問, lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}, {surface: 其, lexeme: 其,
-              readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 故, lexeme: 故, readings: {pinyin: gù, jyutping: gu3, baxter: kuH}}, {surface: 曰, lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6,
+          tokens: [{surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 問, lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}, {surface: 其, lexeme: 其, n: 3, head: 4, rel: 'nmod:poss',
+              readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 故, lexeme: 故, n: 4, readings: {pinyin: gù, jyutping: gu3, baxter: kuH}}, {surface: 曰, lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6,
                 baxter: hjwot}}]
       translations:
         en: 'He asked the reason, and the man said:'
@@ -531,8 +531,8 @@ stories:
       forms:
         lzh-Hant/standard:
           text: 「此其父善游。」
-          tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 父, lexeme: 父, readings: {
-                pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 善, lexeme: 善, readings: {pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 游, lexeme: 游, readings: {pinyin: yóu, jyutping: jau4,
+          tokens: [{surface: 此, lexeme: 此, n: 1, head: 4, rel: 'nsubj:outer', readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 父, lexeme: 父, n: 3, head: 4, rel: nsubj, readings: {
+                pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 善, lexeme: 善, n: 4, readings: {pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 游, lexeme: 游, readings: {pinyin: yóu, jyutping: jau4,
                 baxter: yuw}}]
       translations:
         en: “This one's father is a good swimmer.”
@@ -560,8 +560,8 @@ stories:
       forms:
         lzh-Hant/standard:
           text: 以此任物，亦必悖矣。
-          tokens: [{surface: 以, lexeme: 以, readings: {pinyin: yǐ, jyutping: ji5, baxter: yiX}}, {surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 任, lexeme: 任, readings: {
-                pinyin: rèn, jyutping: jam6, baxter: nyimH}}, {surface: 物, lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6,
+          tokens: [{surface: 以, lexeme: 以, readings: {pinyin: yǐ, jyutping: ji5, baxter: yiX}}, {surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 任, lexeme: 任, n: 3, readings: {
+                pinyin: rèn, jyutping: jam6, baxter: nyimH}}, {surface: 物, lexeme: 物, n: 4, head: 3, rel: obj, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6,
                 baxter: yek}}, {surface: 必, lexeme: 必, readings: {pinyin: bì, jyutping: bit1, baxter: pjit}}, {surface: 悖, lexeme: 悖, readings: {pinyin: bèi, jyutping: bui6, baxter: bwojH}}, {surface: 矣,
               lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
       translations:

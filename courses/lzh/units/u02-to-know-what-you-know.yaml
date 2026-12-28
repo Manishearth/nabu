@@ -43,7 +43,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 吾不汝知。
-      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 汝, lexeme: 汝, readings: {pinyin: rǔ, jyutping: jyu5, baxter: nyoX}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}]
+      tokens: [{surface: 吾, lexeme: 吾, n: 1, head: 4, rel: nsubj, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 汝, lexeme: 汝, n: 3, head: 4, rel: obj, readings: {pinyin: rǔ, jyutping: jyu5, baxter: nyoX}}, {surface: 知, lexeme: 知, n: 4, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}]
       reverse: |-
         (吾|我)不(汝|爾|女)知[也]
         (吾|我)不知(汝|爾|女|子)
@@ -431,7 +431,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 子路問，子不言。
-      tokens: [{surface: 子路, lexeme: 子路, readings: {pinyin: zǐ lù, jyutping: zi2 lou6, baxter: tsiX luH}}, {surface: 問, lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}, {surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}]
+      tokens: [{surface: 子路, lexeme: 子路, readings: {pinyin: zǐ lù, jyutping: zi2 lou6, baxter: tsiX luH}}, {surface: 問, lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}, {surface: 子, lexeme: 子, n: 3, head: 5, rel: nsubj, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 言, lexeme: 言, n: 5, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}]
       reverse: 子路問子不言
   translations:
     en: |-
@@ -705,8 +705,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 王不吾知。
-      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 吾, lexeme: 吾,
-          readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}]
+      tokens: [{surface: 王, lexeme: 王, n: 1, head: 4, rel: nsubj, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 吾, lexeme: 吾, n: 3, head: 4, rel: obj,
+          readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 知, lexeme: 知, n: 4, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}]
       reverse: |-
         王不吾知
         王不我知

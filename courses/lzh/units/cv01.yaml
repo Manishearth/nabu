@@ -164,7 +164,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 溫故而知新。
-      tokens: [{surface: 溫, lexeme: 溫, readings: {pinyin: wēn, jyutping: wan1, baxter: '''won'}}, {surface: 故, lexeme: 故.old, readings: {pinyin: gù, jyutping: gu3, baxter: kuH}}, {surface: 而, lexeme: 而,
+      tokens: [{surface: 溫, lexeme: 溫, n: 1, readings: {pinyin: wēn, jyutping: wan1, baxter: '''won'}}, {surface: 故, lexeme: 故.old, n: 2, head: 1, rel: obj, readings: {pinyin: gù, jyutping: gu3, baxter: kuH}}, {surface: 而, lexeme: 而,
           readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 新, lexeme: 新, readings: {pinyin: xīn, jyutping: san1,
             baxter: sin}}]
       reverse: 溫故而知新
@@ -182,7 +182,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 溫故而知新，可以為師矣。
-      tokens: [{surface: 溫, lexeme: 溫, readings: {pinyin: wēn, jyutping: wan1, baxter: '''won'}}, {surface: 故, lexeme: 故.old, readings: {pinyin: gù, jyutping: gu3, baxter: kuH}}, {surface: 而, lexeme: 而,
+      tokens: [{surface: 溫, lexeme: 溫, n: 1, readings: {pinyin: wēn, jyutping: wan1, baxter: '''won'}}, {surface: 故, lexeme: 故.old, n: 2, head: 1, rel: obj, readings: {pinyin: gù, jyutping: gu3, baxter: kuH}}, {surface: 而, lexeme: 而,
           readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 新, lexeme: 新, readings: {pinyin: xīn, jyutping: san1,
             baxter: sin}}, {surface: 可以, lexeme: 可以, readings: {pinyin: kě yǐ, jyutping: ho2 ji5, baxter: khaX yiX}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 師,
           lexeme: 師, readings: {pinyin: shī, jyutping: si1, baxter: srij}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
@@ -218,7 +218,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 擇其善者。
-      tokens: [{surface: 擇, lexeme: 擇, readings: {pinyin: zé, jyutping: zaak6, baxter: draek}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 善, lexeme: 善, readings: {
+      tokens: [{surface: 擇, lexeme: 擇, readings: {pinyin: zé, jyutping: zaak6, baxter: draek}}, {surface: 其, lexeme: 其, n: 2, head: 3, rel: 'nmod:poss', readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 善, lexeme: 善, n: 3, readings: {
             pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}]
       reverse: 擇其善者
   translations:
@@ -320,7 +320,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 擇其善者而從之。
-      tokens: [{surface: 擇, lexeme: 擇, readings: {pinyin: zé, jyutping: zaak6, baxter: draek}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 善, lexeme: 善, readings: {
+      tokens: [{surface: 擇, lexeme: 擇, readings: {pinyin: zé, jyutping: zaak6, baxter: draek}}, {surface: 其, lexeme: 其, n: 2, head: 3, rel: 'nmod:poss', readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 善, lexeme: 善, n: 3, readings: {
             pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4,
             baxter: nyi}}, {surface: 從, lexeme: 從, readings: {pinyin: cóng, jyutping: cung4, baxter: dzjowng}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
       reverse: 擇其善者而從之
@@ -898,7 +898,7 @@ stories:
       forms:
         lzh-Hant/standard:
           text: 「溫故而知新，可以為師矣。」
-          tokens: [{surface: 溫, lexeme: 溫, readings: {pinyin: wēn, jyutping: wan1, baxter: '''won'}}, {surface: 故, lexeme: 故.old, readings: {pinyin: gù, jyutping: gu3, baxter: kuH}}, {surface: 而, lexeme: 而,
+          tokens: [{surface: 溫, lexeme: 溫, n: 1, readings: {pinyin: wēn, jyutping: wan1, baxter: '''won'}}, {surface: 故, lexeme: 故.old, n: 2, head: 1, rel: obj, readings: {pinyin: gù, jyutping: gu3, baxter: kuH}}, {surface: 而, lexeme: 而,
               readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 新, lexeme: 新, readings: {pinyin: xīn, jyutping: san1,
                 baxter: sin}}, {surface: 可以, lexeme: 可以, readings: {pinyin: kě yǐ, jyutping: ho2 ji5, baxter: khaX yiX}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}},
             {surface: 師, lexeme: 師, readings: {pinyin: shī, jyutping: si1, baxter: srij}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
@@ -941,10 +941,10 @@ stories:
       forms:
         lzh-Hant/standard:
           text: 擇其善者而從之，其不善者而改之。」
-          tokens: [{surface: 擇, lexeme: 擇, readings: {pinyin: zé, jyutping: zaak6, baxter: draek}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 善, lexeme: 善, readings: {
+          tokens: [{surface: 擇, lexeme: 擇, readings: {pinyin: zé, jyutping: zaak6, baxter: draek}}, {surface: 其, lexeme: 其, n: 2, head: 3, rel: 'nmod:poss', readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 善, lexeme: 善, n: 3, readings: {
                 pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4,
                 baxter: nyi}}, {surface: 從, lexeme: 從, readings: {pinyin: cóng, jyutping: cung4, baxter: dzjowng}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 其,
-              lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 善, lexeme: 善, readings: {pinyin: shàn,
+              lexeme: 其, n: 8, head: 10, rel: 'nmod:poss', readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 善, lexeme: 善, n: 10, readings: {pinyin: shàn,
                 jyutping: sin6, baxter: dzyenX}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4, baxter: nyi}},
             {surface: 改, lexeme: 改, readings: {pinyin: gǎi, jyutping: goi2, baxter: kojX}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
       translations:

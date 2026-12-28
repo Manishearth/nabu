@@ -178,7 +178,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 地有山，山有鳥。
-      tokens: [{surface: 地, lexeme: 地, readings: {pinyin: dì, jyutping: dei6, baxter: dijH}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 山, lexeme: 山, readings: {
+      tokens: [{surface: 地, lexeme: 地, readings: {pinyin: dì, jyutping: dei6, baxter: dijH}}, {surface: 有, lexeme: 有, n: 2, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 山, lexeme: 山, n: 3, head: 2, rel: obj, readings: {
             pinyin: shān, jyutping: saan1, baxter: srean}}, {surface: 山, lexeme: 山, readings: {pinyin: shān, jyutping: saan1, baxter: srean}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5,
             baxter: hjuwX}}, {surface: 鳥, lexeme: 鳥, readings: {pinyin: niǎo, jyutping: niu5, baxter: tewX}}]
       reverse: 地有山山有鳥
@@ -195,8 +195,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 王有子一人。
-      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子,
-          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 一, lexeme: 一, readings: {pinyin: yī, jyutping: jat1, baxter: '''jit'}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, n: 2, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子, n: 3, head: 2, rel: obj,
+          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 一, lexeme: 一, readings: {pinyin: yī, jyutping: jat1, baxter: '''jit'}}, {surface: 人, lexeme: 人, n: 5, head: 3, rel: nmod, readings: {pinyin: rén, jyutping: jan4,
             baxter: nyin}}]
       reverse: 王有子一人
   translations:
@@ -213,8 +213,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 王有子二人。
-      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子,
-          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 二, lexeme: 二, readings: {pinyin: èr, jyutping: ji6, baxter: nyijH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, n: 2, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子, n: 3, head: 2, rel: obj,
+          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 二, lexeme: 二, readings: {pinyin: èr, jyutping: ji6, baxter: nyijH}}, {surface: 人, lexeme: 人, n: 5, head: 3, rel: nmod, readings: {pinyin: rén, jyutping: jan4,
             baxter: nyin}}]
       reverse: 王有子二人
   translations:
@@ -230,8 +230,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 有弟子三人。
-      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 三,
-          lexeme: 三, readings: {pinyin: sān, jyutping: saam1, baxter: sam}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      tokens: [{surface: 有, lexeme: 有, n: 1, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, n: 2, head: 1, rel: obj, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 三,
+          lexeme: 三, readings: {pinyin: sān, jyutping: saam1, baxter: sam}}, {surface: 人, lexeme: 人, n: 4, head: 2, rel: nmod, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
       reverse: 有弟子三人
   translations:
     en: |-
@@ -247,8 +247,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 吾有弟子四人。
-      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, readings: {
-            pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 四, lexeme: 四, readings: {pinyin: sì, jyutping: sei3, baxter: sijH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 有, lexeme: 有, n: 2, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, n: 3, head: 2, rel: obj, readings: {
+            pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 四, lexeme: 四, readings: {pinyin: sì, jyutping: sei3, baxter: sijH}}, {surface: 人, lexeme: 人, n: 5, head: 3, rel: nmod, readings: {pinyin: rén, jyutping: jan4,
             baxter: nyin}}]
       reverse: (吾|我)有弟子四人
   translations:
@@ -319,8 +319,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 王有子六人。
-      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子,
-          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 六, lexeme: 六, readings: {pinyin: liù, jyutping: luk6, baxter: ljuwk}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, n: 2, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子, n: 3, head: 2, rel: obj,
+          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 六, lexeme: 六, readings: {pinyin: liù, jyutping: luk6, baxter: ljuwk}}, {surface: 人, lexeme: 人, n: 5, head: 3, rel: nmod, readings: {pinyin: rén, jyutping: jan4,
             baxter: nyin}}]
       reverse: 王有子六人
   translations:
@@ -336,8 +336,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 有弟子七人。
-      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 七,
-          lexeme: 七, readings: {pinyin: qī, jyutping: cat1, baxter: tshit}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      tokens: [{surface: 有, lexeme: 有, n: 1, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, n: 2, head: 1, rel: obj, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 七,
+          lexeme: 七, readings: {pinyin: qī, jyutping: cat1, baxter: tshit}}, {surface: 人, lexeme: 人, n: 4, head: 2, rel: nmod, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
       reverse: 有弟子七人
   translations:
     en: |-
@@ -387,8 +387,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 吾有弟子十人。
-      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, readings: {
-            pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 十, lexeme: 十, readings: {pinyin: shí, jyutping: sap6, baxter: dzyip}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 有, lexeme: 有, n: 2, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, n: 3, head: 2, rel: obj, readings: {
+            pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 十, lexeme: 十, readings: {pinyin: shí, jyutping: sap6, baxter: dzyip}}, {surface: 人, lexeme: 人, n: 5, head: 3, rel: nmod, readings: {pinyin: rén, jyutping: jan4,
             baxter: nyin}}]
       reverse: (吾|我)有弟子十人
   translations:
@@ -404,9 +404,9 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 王有子十二人。
-      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子,
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, n: 2, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子, n: 3, head: 2, rel: obj,
           readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 十, lexeme: 十, readings: {pinyin: shí, jyutping: sap6, baxter: dzyip}}, {surface: 二, lexeme: 二, readings: {pinyin: èr, jyutping: ji6,
-            baxter: nyijH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+            baxter: nyijH}}, {surface: 人, lexeme: 人, n: 6, head: 3, rel: nmod, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
       reverse: 王有子十二人
   translations:
     en: |-
@@ -421,8 +421,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 有弟子七十人。
-      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 七,
-          lexeme: 七, readings: {pinyin: qī, jyutping: cat1, baxter: tshit}}, {surface: 十, lexeme: 十, readings: {pinyin: shí, jyutping: sap6, baxter: dzyip}}, {surface: 人, lexeme: 人, readings: {pinyin: rén,
+      tokens: [{surface: 有, lexeme: 有, n: 1, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, n: 2, head: 1, rel: obj, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 七,
+          lexeme: 七, readings: {pinyin: qī, jyutping: cat1, baxter: tshit}}, {surface: 十, lexeme: 十, readings: {pinyin: shí, jyutping: sap6, baxter: dzyip}}, {surface: 人, lexeme: 人, n: 5, head: 2, rel: nmod, readings: {pinyin: rén,
             jyutping: jan4, baxter: nyin}}]
       reverse: 有弟子七十人
   translations:
@@ -439,10 +439,10 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 王有子八人，吾有子一人。
-      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子,
-          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 八, lexeme: 八, readings: {pinyin: bā, jyutping: baat3, baxter: peat}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
-            baxter: nyin}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子,
-          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 一, lexeme: 一, readings: {pinyin: yī, jyutping: jat1, baxter: '''jit'}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, n: 2, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子, n: 3, head: 2, rel: obj,
+          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 八, lexeme: 八, readings: {pinyin: bā, jyutping: baat3, baxter: peat}}, {surface: 人, lexeme: 人, n: 5, head: 3, rel: nmod, readings: {pinyin: rén, jyutping: jan4,
+            baxter: nyin}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 有, lexeme: 有, n: 7, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子, n: 8, head: 7, rel: obj,
+          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 一, lexeme: 一, readings: {pinyin: yī, jyutping: jat1, baxter: '''jit'}}, {surface: 人, lexeme: 人, n: 10, head: 8, rel: nmod, readings: {pinyin: rén, jyutping: jan4,
             baxter: nyin}}]
       reverse: 王有子八人(吾|我)有子一人
   translations:
@@ -475,8 +475,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 有弟子百人。
-      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 百,
-          lexeme: 百, readings: {pinyin: bǎi, jyutping: baak3, baxter: paek}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      tokens: [{surface: 有, lexeme: 有, n: 1, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, n: 2, head: 1, rel: obj, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 百,
+          lexeme: 百, readings: {pinyin: bǎi, jyutping: baak3, baxter: paek}}, {surface: 人, lexeme: 人, n: 4, head: 2, rel: nmod, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
       reverse: 有弟子百人
   translations:
     en: |-
@@ -563,8 +563,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 有弟子三千人。
-      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 三,
-          lexeme: 三, readings: {pinyin: sān, jyutping: saam1, baxter: sam}}, {surface: 千, lexeme: 千, readings: {pinyin: qiān, jyutping: cin1, baxter: tshen}}, {surface: 人, lexeme: 人, readings: {pinyin: rén,
+      tokens: [{surface: 有, lexeme: 有, n: 1, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, n: 2, head: 1, rel: obj, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 三,
+          lexeme: 三, readings: {pinyin: sān, jyutping: saam1, baxter: sam}}, {surface: 千, lexeme: 千, readings: {pinyin: qiān, jyutping: cin1, baxter: tshen}}, {surface: 人, lexeme: 人, n: 5, head: 2, rel: nmod, readings: {pinyin: rén,
             jyutping: jan4, baxter: nyin}}]
       reverse: 有弟子三千人
   translations:
@@ -581,9 +581,9 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 國有人千，王有萬人。
-      tokens: [{surface: 國, lexeme: 國, readings: {pinyin: guó, jyutping: gwok3, baxter: kwok}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 人, lexeme: 人, readings: {
-            pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 千, lexeme: 千, readings: {pinyin: qiān, jyutping: cin1, baxter: tshen}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4,
-            baxter: hjwang}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 萬, lexeme: 萬, readings: {pinyin: wàn, jyutping: maan6, baxter: mjonH}}, {surface: 人,
+      tokens: [{surface: 國, lexeme: 國, readings: {pinyin: guó, jyutping: gwok3, baxter: kwok}}, {surface: 有, lexeme: 有, n: 2, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 人, lexeme: 人, n: 3, head: 2, rel: obj, readings: {
+            pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 千, lexeme: 千, readings: {pinyin: qiān, jyutping: cin1, baxter: tshen}}, {surface: 王, lexeme: 王, n: 5, head: 6, rel: nsubj, readings: {pinyin: wáng, jyutping: wong4,
+            baxter: hjwang}}, {surface: 有, lexeme: 有, n: 6, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 萬, lexeme: 萬, readings: {pinyin: wàn, jyutping: maan6, baxter: mjonH}}, {surface: 人,
           lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
       reverse: 國有人千王有萬人
   translations:

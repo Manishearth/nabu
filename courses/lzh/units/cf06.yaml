@@ -162,7 +162,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 有朋自遠方來。
-      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 朋, lexeme: 朋, readings: {pinyin: péng, jyutping: pang4, baxter: bong}}, {surface: 自, lexeme: 自,
+      tokens: [{surface: 有, lexeme: 有, n: 1, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 朋, lexeme: 朋, n: 2, head: 1, rel: obj, readings: {pinyin: péng, jyutping: pang4, baxter: bong}}, {surface: 自, lexeme: 自,
           readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 遠, lexeme: 遠, readings: {pinyin: yuǎn, jyutping: jyun5, baxter: hjwonX}}, {surface: 方, lexeme: 方, readings: {pinyin: fāng, jyutping: fong1,
             baxter: pjang}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}]
       reverse: 有朋自遠方來
@@ -345,8 +345,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 吾為王求之。
-      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 王, lexeme: 王, readings: {
-            pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 求, lexeme: 求, readings: {pinyin: qiú, jyutping: kau4, baxter: gjuw}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1,
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 王, lexeme: 王, n: 3, head: 4, rel: obl, readings: {
+            pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 求, lexeme: 求, n: 4, readings: {pinyin: qiú, jyutping: kau4, baxter: gjuw}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1,
             baxter: tsyi}}]
       reverse: (吾|我)為王求之
   translations:
@@ -751,9 +751,9 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 如此，則吾將行矣。
-      tokens: [{surface: 如, lexeme: 如, readings: {pinyin: rú, jyutping: jyu4, baxter: nyo}}, {surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 則, lexeme: 則, readings: {
-            pinyin: zé, jyutping: zak1, baxter: tsok}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 將, lexeme: 將, readings: {pinyin: jiāng, jyutping: zoeng1, baxter: tsjang}},
-        {surface: 行, lexeme: 行, readings: {pinyin: xíng, jyutping: hang4, baxter: haeng}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      tokens: [{surface: 如, lexeme: 如, n: 1, readings: {pinyin: rú, jyutping: jyu4, baxter: nyo}}, {surface: 此, lexeme: 此, n: 2, head: 1, rel: obj, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 則, lexeme: 則, readings: {
+            pinyin: zé, jyutping: zak1, baxter: tsok}}, {surface: 吾, lexeme: 吾, n: 4, head: 6, rel: nsubj, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 將, lexeme: 將, readings: {pinyin: jiāng, jyutping: zoeng1, baxter: tsjang}},
+        {surface: 行, lexeme: 行, n: 6, readings: {pinyin: xíng, jyutping: hang4, baxter: haeng}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
       reverse: |-
         如此則(吾|我)將行[矣]
         如斯，則吾將行矣
@@ -773,9 +773,9 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 若是，則吾不行。
-      tokens: [{surface: 若, lexeme: 若, readings: {pinyin: ruò, jyutping: joek6, baxter: nyak}}, {surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 則, lexeme: 則, readings: {
-            pinyin: zé, jyutping: zak1, baxter: tsok}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}},
-        {surface: 行, lexeme: 行, readings: {pinyin: xíng, jyutping: hang4, baxter: haeng}}]
+      tokens: [{surface: 若, lexeme: 若, n: 1, readings: {pinyin: ruò, jyutping: joek6, baxter: nyak}}, {surface: 是, lexeme: 是, n: 2, head: 1, rel: obj, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 則, lexeme: 則, readings: {
+            pinyin: zé, jyutping: zak1, baxter: tsok}}, {surface: 吾, lexeme: 吾, n: 4, head: 6, rel: nsubj, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}},
+        {surface: 行, lexeme: 行, n: 6, readings: {pinyin: xíng, jyutping: hang4, baxter: haeng}}]
       reverse: |-
         (若是|如此)則(吾|我)不行
         若彼，則吾不行

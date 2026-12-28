@@ -279,7 +279,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 知人者智。
-      tokens: [{surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 智, lexeme: 智, readings: {pinyin: zhì, jyutping: zi3, baxter: trjeH}}]
+      tokens: [{surface: 知, lexeme: 知, n: 1, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 人, lexeme: 人, n: 2, head: 1, rel: obj, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 智, lexeme: 智, readings: {pinyin: zhì, jyutping: zi3, baxter: trjeH}}]
       reverse: 知人者(智|知)
   translations:
     en: |-
@@ -343,7 +343,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 勝人者有力。
-      tokens: [{surface: 勝, lexeme: 勝, readings: {pinyin: shèng, jyutping: sing3, baxter: syingH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 力, lexeme: 力, readings: {pinyin: lì, jyutping: lik6, baxter: lik}}]
+      tokens: [{surface: 勝, lexeme: 勝, n: 1, readings: {pinyin: shèng, jyutping: sing3, baxter: syingH}}, {surface: 人, lexeme: 人, n: 2, head: 1, rel: obj, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 力, lexeme: 力, readings: {pinyin: lì, jyutping: lik6, baxter: lik}}]
       reverse: 勝人者有力
   translations:
     en: |-
@@ -656,7 +656,7 @@ stories:
       forms:
         lzh-Hant/standard:
           text: 知人者智，自知者明。
-          tokens: [{surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 智, lexeme: 智, readings: {pinyin: zhì, jyutping: zi3, baxter: trjeH}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 明, lexeme: 明, readings: {pinyin: míng, jyutping: ming4, baxter: mjaeng}}]
+          tokens: [{surface: 知, lexeme: 知, n: 1, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 人, lexeme: 人, n: 2, head: 1, rel: obj, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 智, lexeme: 智, readings: {pinyin: zhì, jyutping: zi3, baxter: trjeH}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 明, lexeme: 明, readings: {pinyin: míng, jyutping: ming4, baxter: mjaeng}}]
       translations:
         en: Those who know others are wise; those who know themselves are enlightened.
   - line:
@@ -669,7 +669,7 @@ stories:
       forms:
         lzh-Hant/standard:
           text: 勝人者有力，自勝者強。
-          tokens: [{surface: 勝, lexeme: 勝, readings: {pinyin: shèng, jyutping: sing3, baxter: syingH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 力, lexeme: 力, readings: {pinyin: lì, jyutping: lik6, baxter: lik}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 勝, lexeme: 勝, readings: {pinyin: shèng, jyutping: sing3, baxter: syingH}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 強, lexeme: 強, readings: {pinyin: qiáng, jyutping: koeng4, baxter: gjang}}]
+          tokens: [{surface: 勝, lexeme: 勝, n: 1, readings: {pinyin: shèng, jyutping: sing3, baxter: syingH}}, {surface: 人, lexeme: 人, n: 2, head: 1, rel: obj, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 有, lexeme: 有, n: 4, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 力, lexeme: 力, n: 5, head: 4, rel: obj, readings: {pinyin: lì, jyutping: lik6, baxter: lik}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 勝, lexeme: 勝, readings: {pinyin: shèng, jyutping: sing3, baxter: syingH}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 強, lexeme: 強, readings: {pinyin: qiáng, jyutping: koeng4, baxter: gjang}}]
       translations:
         en: Those who overcome others have strength; those who overcome themselves are strong.
   - choose:
