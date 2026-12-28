@@ -948,6 +948,51 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v12
     status: draft
+- id: s.20.71
+  node: hbo.u20.the-blessing
+  forms:
+    hbo-Hebr/tiberian:
+      text: יִשְׁמֹר אֶתְכֶם יְהוָה וִיבָרֵךְ אֶתְכֶם׃
+      tokens: [{surface: יִשְׁמֹר, lexemes: [{lexeme: impf-3, surface: יִ}, {lexeme: shamar, surface: שְׁמֹר, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: yišmōr}}, {surface: אֶתְכֶם,
+          lexemes: [{lexeme: et, surface: אֶתְ, base: true}, {lexeme: sfx-2mp, surface: כֶם}], readings: {tiberian: ʾeṯḵem}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: וִיבָרֵךְ,
+          lexemes: [{lexeme: we, surface: וִ}, {lexeme: impf-3, surface: י}, {lexeme: barakh, surface: בָרֵךְ, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: wîḇārēḵ}}, {surface: אֶתְכֶם,
+          lexemes: [{lexeme: et, surface: אֶתְ, base: true}, {lexeme: sfx-2mp, surface: כֶם}], readings: {tiberian: ʾeṯḵem}}]
+      reverse: ישמר אתכם יהוה ויברך אתכם
+  translations:
+    en: May the Lord (keep|guard|watch over) you and bless you.
+  provenance:
+    author: llm:claude@hbo-undoubled-v1
+    status: draft
+- id: s.20.72
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּשְׂאוּ אֶת־הָעֵץ׃
+      tokens: [{surface: וַיִּשְׂאוּ, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3, surface: יִּ}, {lexeme: nasa, surface: שְׂא, base: true}, {lexeme: mp.verb, surface: וּ}], readings: {
+            tiberian: wayyiśʾû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound}, {surface: הָעֵץ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ets, surface: עֵץ, base: true}, {
+              lexeme: sg}], readings: {tiberian: hāʿēṣ}}]
+      reverse: וישאו את־העץ
+  translations:
+    en: '[And] they (carried|lifted) the tree.'
+  provenance:
+    author: llm:claude@hbo-gates-v13
+    status: draft
+- id: s.20.73
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא יִשְׂאוּ אֶת־הָאַיִל׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: יִשְׂאוּ, lexemes: [{lexeme: impf-3, surface: יִ}, {lexeme: nasa, surface: שְׂא, base: true}, {lexeme: yiqtol}, {lexeme: mp.verb,
+              surface: וּ}], readings: {tiberian: yiśʾû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound}, {surface: הָאַיִל, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ayil,
+              surface: אַיִל, base: true}, {lexeme: sg}], readings: {tiberian: hāʾáyil}}]
+      reverse: לא ישאו את־האיל
+  translations:
+    en: They will not (carry|lift) the ram.
+  provenance:
+    author: llm:claude@hbo-gates-v13
+    status: draft
 stories:
 - id: hbo.story.a-time-for-everything
   node: hbo.u20.story

@@ -822,6 +822,21 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v12
     status: draft
+- id: s.06.64
+  node: hbo.u06.as-he-said
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא טוֹב לִהְיוֹת בַּבַּיִת׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: לִהְיוֹת, lexemes: [{lexeme: le,
+              surface: לִ}, {lexeme: hayah, surface: הְיוֹת, base: true}, {lexeme: inf}], readings: {tiberian: lihyôṯ}}, {surface: בַּבַּיִת, lexemes: [{lexeme: be, surface: בַּ}, {lexeme: ha, surface: ''},
+            {lexeme: bayit, surface: בַּיִת, base: true}, {lexeme: sg}], readings: {tiberian: babbáyiṯ}}]
+      reverse: לא טוב להיות בבית
+  translations:
+    en: It is not good to be in the house.
+  provenance:
+    author: llm:claude@hbo-gates-v13
+    status: draft
 stories:
 - id: hbo.story.go-forth
   node: hbo.u06.story

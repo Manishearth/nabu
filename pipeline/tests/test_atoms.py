@@ -281,7 +281,7 @@ def test_hbo_final_letters_are_their_ordinary_ones_and_the_name_reads_by_itself(
         assert silent in t.own and not any(x.atom == silent for x in t.rules)
     # Where the language or the course has two words for an atom, lessons write one and gates ask
     # the other (ADR 0172): amar and akhal in pause, kaf and yad, ben and shem, har and am,
-    # le'emor and le'elohim, mar'eh and miqneh, eved and adamah, hanan and kol.
+    # le'emor and le'elohim, mar'eh and miqneh, eved and adamah, hanan and kol, hanan and hayah.
     paired = {
         ("rule:hbo-pause|alef-verb", MAIN),
         ("lexeme:du|else", MAIN),
@@ -291,6 +291,9 @@ def test_hbo_final_letters_are_their_ordinary_ones_and_the_name_reads_by_itself(
         ("rule:hbo-iii-he-noun|apparent-plural", MAIN),
         ("rule:hbo-iii-he-noun|apparent-plural", "closed-first"),
         ("rule:hbo-construct|hataf", "closed-first"),
+        ("rule:hbo-conjunction|yod", "closed-first"),
+        # barakh alone in Hebrew, written by no lesson: a quirk only by the owner's call (#723).
+        ("rule:hbo-hataf|resh", MAIN),
         (
             "spell:hbo-Hebr/tiberian|find=\u05bb;after=[\u05d0-\u05ea][\u05bc\u05c1\u05c2]*",
             "closed-first",

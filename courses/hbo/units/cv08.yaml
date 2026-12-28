@@ -50,6 +50,7 @@ nodes:
   - lexeme:tsedaqah
   - lexeme:nicham
   - lexeme:laqach
+  - lexeme:nasa
   - lexeme:raah.evil
   - lexeme:aher
   - lexeme:adamdam
@@ -2978,6 +2979,63 @@ sentences:
     en: Here is the (man's land|land of the man).
   provenance:
     author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.203
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָשָׂא אֶת־הַבֵּן׃
+      tokens: [{surface: נָשָׂא, lexemes: [{lexeme: nasa, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: nāśāʾ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound},
+        {surface: הַבֵּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: ben, surface: בֵּן, base: true}, {lexeme: sg}], readings: {tiberian: habbēn}}]
+      reverse: נשא את־הבן
+  translations:
+    en: He (carried|lifted) the son.
+  provenance:
+    author: llm:claude@hbo-undoubled-v1
+    status: draft
+- id: s.cv08.204
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּקְחוּ אֶת־הַחֲמוֹר׃
+      tokens: [{surface: וַיִּקְחוּ, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3, surface: יִּ}, {lexeme: laqach, surface: קְח, base: true}, {lexeme: mp.verb, surface: וּ}], readings: {
+            tiberian: wayyiqḥû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound}, {surface: הַחֲמוֹר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: chamor, surface: חֲמוֹר, base: true},
+            {lexeme: sg}], readings: {tiberian: haḥămôr}}]
+      reverse: ויקחו את־החמור
+  translations:
+    en: '[And] they took the donkey.'
+  provenance:
+    author: llm:claude@hbo-undoubled-v1
+    status: draft
+- id: s.cv08.205
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּשְׂאוּ אֶת־הַחֲמוֹר׃
+      tokens: [{surface: וַיִּשְׂאוּ, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3, surface: יִּ}, {lexeme: nasa, surface: שְׂא, base: true}, {lexeme: mp.verb, surface: וּ}], readings: {
+            tiberian: wayyiśʾû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound}, {surface: הַחֲמוֹר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: chamor, surface: חֲמוֹר, base: true},
+            {lexeme: sg}], readings: {tiberian: haḥămôr}}]
+      reverse: וישאו את־החמור
+  translations:
+    en: '[And] they (carried|lifted) the donkey.'
+  provenance:
+    author: llm:claude@hbo-gates-v13
+    status: draft
+- id: s.cv08.206
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא יִשְׂאוּ אֶת־הַבֵּן׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: יִשְׂאוּ, lexemes: [{lexeme: impf-3, surface: יִ}, {lexeme: nasa, surface: שְׂא, base: true}, {lexeme: yiqtol}, {lexeme: mp.verb,
+              surface: וּ}], readings: {tiberian: yiśʾû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound}, {surface: הַבֵּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: ben, surface: בֵּן,
+              base: true}, {lexeme: sg}], readings: {tiberian: habbēn}}]
+      reverse: לא ישאו את־הבן
+  translations:
+    en: They will not (carry|lift) the son.
+  provenance:
+    author: llm:claude@hbo-gates-v13
     status: draft
 stories:
 - id: hbo.story.cv08
