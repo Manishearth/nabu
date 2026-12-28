@@ -2235,7 +2235,7 @@ class Condition(BaseModel):
         list[LexemeId] | None,
         Field(
             alias="with",
-            description="Of an allomorph or a rewrite: the token writes each of these lexemes (ADR 0158: a rule where lexemes meet). arb's case vowel is nothing in a word with the dual's or the sound plural's ending, which says the case itself.",
+            description="Of an allomorph or a rewrite: the token writes each of these lexemes (ADR 0158: a rule where lexemes meet). arb's article loses its alif after li-.",
             min_length=1,
         ),
     ] = None
@@ -8237,13 +8237,13 @@ class MergeOn(BaseModel):
     stored: Annotated[
         bool | None,
         Field(
-            description="true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub), or whose pattern has a stem for such values (apc dafter, dafeter), or that is itself cited with them (apc wlad, children); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural."
+            description="true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub), or whose pattern has a stem for such values (apc dafter, dafeter), or that is itself cited with them (apc wlad, children); false: only onto one that stores none for any feature it brings (arb's sound plurals, which bring a case with their number, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural."
         ),
     ] = None
     complete: Annotated[
         Literal[True] | None,
         Field(
-            description="Belongs only to a complete word: every requirement met by the word, this lexeme's own values counted (arb's pronoun suffixes onto ʾaktubu, never onto ʾaktub-; the possessive brings the construct state a noun requires; a proclitic onto a whole word). It stands outside every lexeme that brings what the word requires."
+            description="Belongs only to a complete word: every requirement met by the word, this lexeme's own values counted (arb's pronoun suffixes onto ʾaktubu, never onto ʾaktub-; a proclitic onto a whole word). It stands outside every lexeme that brings what the word requires."
         ),
     ] = None
     outside: Annotated[

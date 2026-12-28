@@ -146,16 +146,17 @@ describe("lexiconCourse", () => {
     expect(bare).not.toContain("pl");
     // ya-: its number endings, its mood and what stands on the whole word; no second tense or person.
     const ya = offered("kataba", ["impf-3"], []);
-    expect(ya).toEqual(expect.arrayContaining(["ms", "mpl", "pass", "ind", "obj-3ms"]));
-    for (const id of ["perf-3ms", "impf-2", "impf-3", "imp", "ptcp"])
+    expect(ya).toEqual(expect.arrayContaining(["ms", "mpl.ind", "pass", "ind", "obj-3ms"]));
+    // The imperative's -ū is not the present's.
+    for (const id of ["mpl", "perf-3ms", "impf-2", "impf-3", "imp", "ptcp"])
       expect(ya).not.toContain(id);
     // yaktubūna: complete, so its pronoun suffixes and proclitics; no second mood.
-    const whole = offered("kataba", ["impf-3"], ["mpl", "ind"]);
+    const whole = offered("kataba", ["impf-3"], ["mpl.ind"]);
     expect(whole).toEqual(expect.arrayContaining(["obj-3ms", "wa", "sa"]));
     for (const id of ["ind", "sub", "ms"]) expect(whole).not.toContain(id);
     // A feminine noun takes no feminine.
     expect(offered("sayyara", [], [])).not.toContain("fem");
-    // A possessive suffix brings the construct state itself: onto kitābu, never onto al-kitābu or kitābun.
+    // A possessive suffix goes onto a word in the construct state: kitābuhu, never al-kitābu or kitābun with one.
     expect(offered("kitab", [], ["sing", "nom"])).toEqual(
       expect.arrayContaining(["poss-3ms", "al", "indef", "cons"]),
     );
@@ -163,9 +164,8 @@ describe("lexiconCourse", () => {
     expect(offered("kitab", [], ["sing", "nom", "indef"])).not.toContain(
       "poss-3ms",
     );
-    expect(offered("kitab", [], ["sing", "nom", "poss-3ms"])).not.toContain(
-      "cons",
-    );
+    expect(offered("kitab", [], ["sing", "nom", "poss-3ms"])).toContain("cons");
+    expect(offered("kitab", [], ["sing", "nom", "cons"])).toContain("poss-3ms");
     // Onto a verb only as its participle (on.or): kātibuhu, never kataba with a possessive.
     expect(offered("kataba", [], ["perf-3ms"])).toContain("obj-3ms");
     expect(offered("kataba", [], ["perf-3ms"])).not.toContain("poss-3ms");
@@ -184,12 +184,12 @@ describe("lexiconCourse", () => {
           .map((l) => ({ lexeme: `lexeme:${l}` })),
         ...EXPLORE_DEFAULTS,
       });
-    expect(written("sing", "nom", "poss-3ms").ok).toBe(true);
+    expect(written("sing", "nom", "cons", "poss-3ms").ok).toBe(true);
     expect(JSON.stringify(written("al", "sing", "nom", "poss-3ms"))).toContain(
-      '"twice"',
+      '"attach"',
     );
     expect(
-      JSON.stringify(written("sing", "nom", "cons", "poss-3ms")),
+      JSON.stringify(written("al", "sing", "nom", "cons", "poss-3ms")),
     ).toContain('"twice"');
   });
 

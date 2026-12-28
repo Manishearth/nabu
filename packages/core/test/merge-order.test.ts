@@ -54,9 +54,9 @@ describe("mergeOrder", () => {
 
   it("writes a word in its derived order whatever order its lexemes are given in: the suffix after the mood, the mood after the number", () => {
     const token = (...after: string[]): readonly WrittenLexeme[] => [{ lexeme: "lexeme:impf-3" }, { lexeme: "lexeme:kataba", base: true }, ...after.map((a) => ({ lexeme: `lexeme:${a}` }))];
-    const right = realiseToken(lang, token("mpl", "ind", "obj-3ms"));
+    const right = realiseToken(lang, token("ms", "ind", "obj-3ms"));
     expect(right.ok).toBe(true);
-    for (const after of [["mpl", "obj-3ms", "ind"], ["obj-3ms", "ind", "mpl"], ["ind", "mpl", "obj-3ms"]]) expect(realiseToken(lang, token(...after))).toEqual(right);
+    for (const after of [["ms", "obj-3ms", "ind"], ["obj-3ms", "ind", "ms"], ["ind", "ms", "obj-3ms"]]) expect(realiseToken(lang, token(...after))).toEqual(right);
     // Without the number, the mood waits for it: still needed, no error.
     expect(realiseToken(lang, token("ind"))).toMatchObject({ ok: true, value: { missing: ["Number"] } });
   });
