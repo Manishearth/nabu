@@ -672,7 +672,7 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   slot's own `role` is an override. A copula gives no role: its predicate slot (`of: nsubj`) is said of its subject, and
   language.yaml `predication` says which of two nouns is the subject (the more referential one); a token's `rel` wins.
 - A noun nothing determines is swapped only within its class (`phrase` role's `bare`, #588, REVIEW): es abuela, mami and
-  people's names (`name`), café and arroz (`mass`); of no class, never. Mark a noun by how the course writes it bare.
+  people's names (`name`), café and arroz (`mass`); bar foods, drinks, days (katantra#6); of no class, never. Mark a noun by how the course writes it bare.
 - A grammatical swap puts a closed-class word for another (a pronoun); an open-class one is a lexical swap. A composed
   sentence's variants take every value its new subject leaves open (`phraseVariants` `open`: apc ana, either gender).
 - A spelling alternative marked `beside` (profile `spell`; grc's grave, enclitic accents, οὐκ) is chosen by the words
