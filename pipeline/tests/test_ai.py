@@ -212,10 +212,11 @@ def test_promote_adds_weighted_alternatives_and_the_course_still_compiles(
 def test_author_prompt_lists_what_was_taught_up_to_the_node() -> None:
     values = prompt_values(load_course(REPO / "courses" / "uz"), "uz.my", 3)
     # Each lexeme with its spellings and gloss, from the language's lexicon; an ending by its
-    # allomorphs.
+    # allomorphs, or by its gloss where rules write its one form (ADR 0167).
     assert "lexeme:kitob: kitob / китоб (book)" in values["parts"]
     assert "lexeme:salom" in values["parts"] and "lexeme:ism" in values["parts"]
-    assert "lexeme:poss-1sg: m, im / м, им (-(i)m: my)" in values["parts"]
+    assert "lexeme:cop-1sg: man / ман (-man: I am" in values["parts"]
+    assert "lexeme:poss-1sg: (not written alone) (-(i)m: my)" in values["parts"]
     assert "sense:" not in values["parts"]
     assert values["orthographies"] == "uz-Latn/standard, uz-Cyrl/standard"
     assert values["introduces"].startswith("lexeme:poss-1sg")

@@ -380,3 +380,26 @@ sentences:
   provenance:
     author: llm:claude@uz-gates-v1
     status: draft
+- id: s.cf10.17
+  node: uz.cf10.bigger
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Biz unga kitob berdik.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: unga, lexemes: [{lexeme: u, surface: un, base: true}, {lexeme: dat, surface: ga}]}, {surface: kitob, lexemes: [
+            {lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: berdik, lexemes: [{lexeme: bermoq, surface: ber, base: true}, {lexeme: past, surface: di}, {lexeme: past-1pl, surface: k}]}]
+      reverse: |-
+        Biz unga kitob berdik
+        unga kitob berdik
+    uz-Cyrl/standard:
+      text: Биз унга китоб бердик.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: унга, lexemes: [{lexeme: u, surface: ун, base: true}, {lexeme: dat, surface: га}]}, {surface: китоб, lexemes: [
+            {lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: бердик, lexemes: [{lexeme: bermoq, surface: бер, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1pl, surface: к}]}]
+      reverse: |-
+        Биз унга китоб бердик
+        унга китоб бердик
+  translations:
+    en: We gave (him|her) a book.
+  provenance:
+    author: llm:claude@uz-gates-v2
+    status: draft

@@ -159,25 +159,26 @@ def test_a_gate_sentence_tests_what_is_new_in_it(core_cli: CoreCli, tmp_path: Pa
     assert compiled is not None
     gate = next(s for u in compiled.units for s in u.gates or [])
     tests = {t.target: t for t in gate.tests or []}
-    ka = tests["lexeme:dat|after.endsIn=k"]
-    assert ka.kind == "allomorph" and str(ka.host) == "lexeme:mushuk"
+    ka = tests["rule:uz-hard-g|k"]
+    assert ka.kind == "rule" and str(ka.host) == "lexeme:mushuk"
     # suv and mushuk are open-class (no gate of theirs yet); bermoq is closed in uz (a light verb).
     assert not {"lexeme:suv", "lexeme:mushuk"} & set(tests)
     assert tests["lexeme:bermoq"].kind == "closed"
-    # The one sentence is each one's only gate: a cycle, each may stand at ready for the other.
-    assert tests["lexeme:bermoq"].ready == ["lexeme:dat|after.endsIn=k"]
-    assert ka.ready == ["lexeme:bermoq"]
+    # The one sentence is each one's only gate: a cycle, each may stand at ready for the others.
+    assert tests["lexeme:bermoq"].ready == ["lexeme:dat", "rule:uz-hard-g|k"]
+    assert ka.ready == ["lexeme:bermoq", "lexeme:dat"]
     assert {d.message.split(" ", 1)[0] for d in diags.items if d.lint == "gate.circular"} == {
         "lexeme:bermoq",
-        "lexeme:dat|after.endsIn=k",
+        "lexeme:dat",
+        "rule:uz-hard-g|k",
     }
-    # One sentence serves one gate: of -ka's and bermoq's four, the matching fills one.
+    # One sentence serves one gate: of -ka's, the dative's and bermoq's six, the matching fills one.
     got = {
         d.message.split(" ", 1)[0]: int(d.message.split(": ", 1)[1].split(" ", 1)[0])
         for d in diags.items
         if d.lint == "gate.missing" and "(closed-first)" in d.message
     }
-    assert got["lexeme:dat|after.endsIn=k"] + got["lexeme:bermoq"] == 1
+    assert got["rule:uz-hard-g|k"] + got["lexeme:dat"] + got["lexeme:bermoq"] == 1
 
 
 def test_a_sentence_serves_one_gate() -> None:
