@@ -422,7 +422,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: بو شهر خوب. هواسی ساوق.
-      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهر, lexemes: [{lexeme: shahar, base: true}, {lexeme: nom}], readings: {schluessel: šahar}}, {surface: خوب, lexeme: khub, readings: {schluessel: ḫūb}}, {surface: هواسی, lexemes: [{lexeme: hawa, surface: هوا, base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: hawāsi}}, {surface: ساوق, lexeme: sawuq, readings: {schluessel: sawuq}}]
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهر, lexemes: [{lexeme: shahar, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: nom}], readings: {schluessel: šahar}}, {surface: خوب, lexeme: khub, n: 3, readings: {schluessel: ḫūb}}, {surface: هواسی, lexemes: [{lexeme: hawa, surface: هوا, base: true, n: 4, head: 6, rel: nsubj}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: hawāsi}}, {surface: ساوق, lexeme: sawuq, n: 6, readings: {schluessel: sawuq}}]
       reverse: |-
         بو شهر خوب هواسی ساوق
         شو شهر خوب هواسی ساوق

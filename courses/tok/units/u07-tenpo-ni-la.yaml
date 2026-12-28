@@ -76,13 +76,13 @@ sentences:
   forms:
     tok-Latn/standard:
       text: tenpo kama la jan Lina li kama.
-      tokens: [{surface: tenpo, lexeme: tenpo, readings: {lasina: tenpo}}, {surface: kama, lexeme: kama, readings: {lasina: kama}}, {surface: la, lexeme: la, readings: {lasina: la}}, {surface: jan, lexeme: jan, readings: {lasina: jan}}, {surface: Lina, lexeme: lina, readings: {lasina: Lina}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: kama, lexeme: kama, readings: {lasina: kama}}]
+      tokens: [{surface: tenpo, lexeme: tenpo, n: 1, head: 7, rel: obl, readings: {lasina: tenpo}}, {surface: kama, lexeme: kama, readings: {lasina: kama}}, {surface: la, lexeme: la, readings: {lasina: la}}, {surface: jan, lexeme: jan, n: 4, head: 7, rel: nsubj, readings: {lasina: jan}}, {surface: Lina, lexeme: lina, readings: {lasina: Lina}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: kama, lexeme: kama, n: 7, readings: {lasina: kama}}]
       reverse: |-
         tenpo kama la jan Lina li kama
         jan Lina li kama lon tenpo kama
     tok-Qaap/sitelen-pona:
       text: 󱥫󱤖󱤡󱤑󱦐󱤩󱤎󱤿󱤀󱦑󱤧󱤖
-      tokens: [{surface: 󱥫, lexeme: tenpo, readings: {lasina: tenpo}}, {surface: 󱤖, lexeme: kama, readings: {lasina: kama}}, {surface: 󱤡, lexeme: la, readings: {lasina: la}}, {surface: 󱤑, lexeme: jan, readings: {lasina: jan}}, {surface: 󱦐󱤩󱤎󱤿󱤀󱦑, lexeme: lina}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤖, lexeme: kama, readings: {lasina: kama}}]
+      tokens: [{surface: 󱥫, lexeme: tenpo, n: 1, head: 7, rel: obl, readings: {lasina: tenpo}}, {surface: 󱤖, lexeme: kama, readings: {lasina: kama}}, {surface: 󱤡, lexeme: la, readings: {lasina: la}}, {surface: 󱤑, lexeme: jan, n: 4, head: 7, rel: nsubj, readings: {lasina: jan}}, {surface: 󱦐󱤩󱤎󱤿󱤀󱦑, lexeme: lina}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤖, lexeme: kama, n: 7, readings: {lasina: kama}}]
       reverse: |-
         󱥫󱤖󱤡󱤑󱦐󱤩󱤎󱤿󱤀󱦑󱤧󱤖
         󱤑󱦐󱤩󱤎󱤿󱤀󱦑󱤧󱤖󱤬󱥫󱤖
@@ -134,14 +134,14 @@ sentences:
   forms:
     tok-Latn/standard:
       text: tenpo seme la sina kama?
-      tokens: [{surface: tenpo, lexeme: tenpo, readings: {lasina: tenpo}}, {surface: seme, lexeme: seme, readings: {lasina: seme}}, {surface: la, lexeme: la, readings: {lasina: la}}, {surface: sina, lexeme: sina, readings: {lasina: sina}}, {surface: kama, lexeme: kama, readings: {lasina: kama}}]
+      tokens: [{surface: tenpo, lexeme: tenpo, n: 1, head: 5, rel: obl, readings: {lasina: tenpo}}, {surface: seme, lexeme: seme, readings: {lasina: seme}}, {surface: la, lexeme: la, readings: {lasina: la}}, {surface: sina, lexeme: sina, n: 4, head: 5, rel: nsubj, readings: {lasina: sina}}, {surface: kama, lexeme: kama, n: 5, readings: {lasina: kama}}]
       reverse: |-
         tenpo seme la sina kama
         sina kama lon tenpo seme
         tenpo seme la sina mute li kama
     tok-Qaap/sitelen-pona:
       text: 󱥫󱥙󱤡󱥞󱤖
-      tokens: [{surface: 󱥫, lexeme: tenpo, readings: {lasina: tenpo}}, {surface: 󱥙, lexeme: seme, readings: {lasina: seme}}, {surface: 󱤡, lexeme: la, readings: {lasina: la}}, {surface: 󱥞, lexeme: sina, readings: {lasina: sina}}, {surface: 󱤖, lexeme: kama, readings: {lasina: kama}}]
+      tokens: [{surface: 󱥫, lexeme: tenpo, n: 1, head: 5, rel: obl, readings: {lasina: tenpo}}, {surface: 󱥙, lexeme: seme, readings: {lasina: seme}}, {surface: 󱤡, lexeme: la, readings: {lasina: la}}, {surface: 󱥞, lexeme: sina, n: 4, head: 5, rel: nsubj, readings: {lasina: sina}}, {surface: 󱤖, lexeme: kama, n: 5, readings: {lasina: kama}}]
       reverse: |-
         󱥫󱥙󱤡󱥞󱤖
         󱥞󱤖󱤬󱥫󱥙
@@ -652,11 +652,11 @@ sentences:
   forms:
     tok-Latn/standard:
       text: suno li weka la mun li kama.
-      tokens: [{surface: suno, lexeme: suno, readings: {lasina: suno}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: weka, lexeme: weka, readings: {lasina: weka}}, {surface: la, lexeme: la, readings: {lasina: la}}, {surface: mun, lexeme: mun, readings: {lasina: mun}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: kama, lexeme: kama, readings: {lasina: kama}}]
+      tokens: [{surface: suno, lexeme: suno, n: 1, head: 3, rel: nsubj, readings: {lasina: suno}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: weka, lexeme: weka, n: 3, readings: {lasina: weka}}, {surface: la, lexeme: la, readings: {lasina: la}}, {surface: mun, lexeme: mun, n: 5, head: 7, rel: nsubj, readings: {lasina: mun}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: kama, lexeme: kama, n: 7, readings: {lasina: kama}}]
       reverse: suno li weka la mun li kama
     tok-Qaap/sitelen-pona:
       text: 󱥤󱤧󱥶󱤡󱤺󱤧󱤖
-      tokens: [{surface: 󱥤, lexeme: suno, readings: {lasina: suno}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱥶, lexeme: weka, readings: {lasina: weka}}, {surface: 󱤡, lexeme: la, readings: {lasina: la}}, {surface: 󱤺, lexeme: mun, readings: {lasina: mun}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤖, lexeme: kama, readings: {lasina: kama}}]
+      tokens: [{surface: 󱥤, lexeme: suno, n: 1, head: 3, rel: nsubj, readings: {lasina: suno}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱥶, lexeme: weka, n: 3, readings: {lasina: weka}}, {surface: 󱤡, lexeme: la, readings: {lasina: la}}, {surface: 󱤺, lexeme: mun, n: 5, head: 7, rel: nsubj, readings: {lasina: mun}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤖, lexeme: kama, n: 7, readings: {lasina: kama}}]
       reverse: 󱥤󱤧󱥶󱤡󱤺󱤧󱤖
   translations:
     en: |-
@@ -766,10 +766,10 @@ stories:
       forms:
         tok-Latn/standard:
           text: toki, jan Lina! tenpo suno kama la sina pali ala pali?
-          tokens: [{surface: toki, lexeme: toki, readings: {lasina: toki}}, {surface: jan, lexeme: jan, readings: {lasina: jan}}, {surface: Lina, lexeme: lina, readings: {lasina: Lina}}, {surface: tenpo, lexeme: tenpo, readings: {lasina: tenpo}}, {surface: suno, lexeme: suno, readings: {lasina: suno}}, {surface: kama, lexeme: kama, readings: {lasina: kama}}, {surface: la, lexeme: la, readings: {lasina: la}}, {surface: sina, lexeme: sina, readings: {lasina: sina}}, {surface: pali, lexeme: pali, readings: {lasina: pali}}, {surface: ala, lexeme: ala, readings: {lasina: ala}}, {surface: pali, lexeme: pali, readings: {lasina: pali}}]
+          tokens: [{surface: toki, lexeme: toki, readings: {lasina: toki}}, {surface: jan, lexeme: jan, n: 2, head: 9, rel: vocative, readings: {lasina: jan}}, {surface: Lina, lexeme: lina, readings: {lasina: Lina}}, {surface: tenpo, lexeme: tenpo, readings: {lasina: tenpo}}, {surface: suno, lexeme: suno, readings: {lasina: suno}}, {surface: kama, lexeme: kama, readings: {lasina: kama}}, {surface: la, lexeme: la, readings: {lasina: la}}, {surface: sina, lexeme: sina, n: 8, head: 9, rel: nsubj, readings: {lasina: sina}}, {surface: pali, lexeme: pali, n: 9, readings: {lasina: pali}}, {surface: ala, lexeme: ala, readings: {lasina: ala}}, {surface: pali, lexeme: pali, readings: {lasina: pali}}]
         tok-Qaap/sitelen-pona:
           text: "\U000F196C\U000F1911\U000F1990\U000F1929\U000F190E\U000F193F\U000F1900\U000F1991\u3000\U000F196B\U000F1964\U000F1916\U000F1921\U000F195E\U000F1949\U000F1902\U000F1949"
-          tokens: [{surface: 󱥬, lexeme: toki, readings: {lasina: toki}}, {surface: 󱤑, lexeme: jan, readings: {lasina: jan}}, {surface: 󱦐󱤩󱤎󱤿󱤀󱦑, lexeme: lina}, {surface: 󱥫, lexeme: tenpo, readings: {lasina: tenpo}}, {surface: 󱥤, lexeme: suno, readings: {lasina: suno}}, {surface: 󱤖, lexeme: kama, readings: {lasina: kama}}, {surface: 󱤡, lexeme: la, readings: {lasina: la}}, {surface: 󱥞, lexeme: sina, readings: {lasina: sina}}, {surface: 󱥉, lexeme: pali, readings: {lasina: pali}}, {surface: 󱤂, lexeme: ala, readings: {lasina: ala}}, {surface: 󱥉, lexeme: pali, readings: {lasina: pali}}]
+          tokens: [{surface: 󱥬, lexeme: toki, readings: {lasina: toki}}, {surface: 󱤑, lexeme: jan, n: 2, head: 9, rel: vocative, readings: {lasina: jan}}, {surface: 󱦐󱤩󱤎󱤿󱤀󱦑, lexeme: lina}, {surface: 󱥫, lexeme: tenpo, readings: {lasina: tenpo}}, {surface: 󱥤, lexeme: suno, readings: {lasina: suno}}, {surface: 󱤖, lexeme: kama, readings: {lasina: kama}}, {surface: 󱤡, lexeme: la, readings: {lasina: la}}, {surface: 󱥞, lexeme: sina, n: 8, head: 9, rel: nsubj, readings: {lasina: sina}}, {surface: 󱥉, lexeme: pali, n: 9, readings: {lasina: pali}}, {surface: 󱤂, lexeme: ala, readings: {lasina: ala}}, {surface: 󱥉, lexeme: pali, readings: {lasina: pali}}]
       translations:
         en: Hi, Lina! Are you working tomorrow?
   - line:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from nabu.heads import FormHeads, Relation, find
+from nabu.heads import FormHeads, Relation, find, stated_heads
 
 from .conftest import CoreCli, compiled_course
 
@@ -39,7 +39,8 @@ def test_chg_subjects_are_found_and_nothing_fails(core_cli: CoreCli) -> None:
 def test_a_language_with_no_phrase_finds_nothing(
     core_cli: CoreCli,
 ) -> None:
-    # Its forms are listed (a lexical swap stands on them), with no head found and none unsettled.
+    # Its forms are listed (a lexical swap stands on them) with the heads their source states and no
+    # other, none unsettled.
     # Every course's language states one now, so tok's is taken away.
     _diags, compiled = compiled_course(core_cli, "tok")
     assert compiled is not None and compiled.tokens is not None
@@ -49,7 +50,11 @@ def test_a_language_with_no_phrase_finds_nothing(
     bare = replace(lang, declared=lang.declared.model_copy(update={"phrase": None}))
     forms = find(replace(compiled.tokens, lang=bare), "tok-Latn/standard", core_cli)
     assert forms
-    assert all(not f.found and not f.unsettled and f.error is None for f in forms)
+    assert all(not f.unsettled and f.error is None for f in forms)
+    for f in forms:
+        stated = [Relation(n, h, rel) for n, (h, rel) in sorted(stated_heads(f.sites).items())]
+        assert f.found == stated, f.item
+    assert sum(1 for f in forms if not f.found) > len(forms) / 2
 
 
 def test_jv_heads_stated_on_tokens_are_read(core_cli: CoreCli) -> None:

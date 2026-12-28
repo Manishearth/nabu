@@ -104,11 +104,11 @@ sentences:
   forms:
     tok-Latn/standard:
       text: ona li moku e kili e telo.
-      tokens: [{surface: ona, lexeme: ona, readings: {lasina: ona}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: moku, lexeme: moku, readings: {lasina: moku}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: kili, lexeme: kili, readings: {lasina: kili}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: telo, lexeme: telo, readings: {lasina: telo}}]
+      tokens: [{surface: ona, lexeme: ona, readings: {lasina: ona}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: moku, lexeme: moku, n: 3, readings: {lasina: moku}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: kili, lexeme: kili, n: 5, head: 3, rel: obj, readings: {lasina: kili}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: telo, lexeme: telo, n: 7, head: 3, rel: obj, readings: {lasina: telo}}]
       reverse: ona li moku e kili e telo
     tok-Qaap/sitelen-pona:
       text: 󱥆󱤧󱤶󱤉󱤚󱤉󱥪
-      tokens: [{surface: 󱥆, lexeme: ona, readings: {lasina: ona}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤶, lexeme: moku, readings: {lasina: moku}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤚, lexeme: kili, readings: {lasina: kili}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥪, lexeme: telo, readings: {lasina: telo}}]
+      tokens: [{surface: 󱥆, lexeme: ona, readings: {lasina: ona}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤶, lexeme: moku, n: 3, readings: {lasina: moku}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤚, lexeme: kili, n: 5, head: 3, rel: obj, readings: {lasina: kili}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥪, lexeme: telo, n: 7, head: 3, rel: obj, readings: {lasina: telo}}]
       reverse: 󱥆󱤧󱤶󱤉󱤚󱤉󱥪
   translations:
     en: |-
@@ -171,11 +171,11 @@ sentences:
   forms:
     tok-Latn/standard:
       text: jan Pita li wile e kili e pan.
-      tokens: [{surface: jan, lexeme: jan, readings: {lasina: jan}}, {surface: Pita, lexeme: pita, readings: {lasina: Pita}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: wile, lexeme: wile, readings: {lasina: wile}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: kili, lexeme: kili, readings: {lasina: kili}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: pan, lexeme: pan, readings: {lasina: pan}}]
+      tokens: [{surface: jan, lexeme: jan, readings: {lasina: jan}}, {surface: Pita, lexeme: pita, readings: {lasina: Pita}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: wile, lexeme: wile, n: 4, readings: {lasina: wile}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: kili, lexeme: kili, n: 6, head: 4, rel: obj, readings: {lasina: kili}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: pan, lexeme: pan, n: 8, head: 4, rel: obj, readings: {lasina: pan}}]
       reverse: jan Pita li wile e kili e pan
     tok-Qaap/sitelen-pona:
       text: 󱤑󱦐󱥑󱤎󱥭󱤀󱦑󱤧󱥷󱤉󱤚󱤉󱥋
-      tokens: [{surface: 󱤑, lexeme: jan, readings: {lasina: jan}}, {surface: 󱦐󱥑󱤎󱥭󱤀󱦑, lexeme: pita}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱥷, lexeme: wile, readings: {lasina: wile}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤚, lexeme: kili, readings: {lasina: kili}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥋, lexeme: pan, readings: {lasina: pan}}]
+      tokens: [{surface: 󱤑, lexeme: jan, readings: {lasina: jan}}, {surface: 󱦐󱥑󱤎󱥭󱤀󱦑, lexeme: pita}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱥷, lexeme: wile, n: 4, readings: {lasina: wile}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤚, lexeme: kili, n: 6, head: 4, rel: obj, readings: {lasina: kili}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥋, lexeme: pan, n: 8, head: 4, rel: obj, readings: {lasina: pan}}]
       reverse: 󱤑󱦐󱥑󱤎󱥭󱤀󱦑󱤧󱥷󱤉󱤚󱤉󱥋
   translations:
     en: Pita (wants|wanted) fruit and bread.
@@ -296,11 +296,11 @@ sentences:
   forms:
     tok-Latn/standard:
       text: jan Lina li jo e soweli e waso e kala.
-      tokens: [{surface: jan, lexeme: jan, readings: {lasina: jan}}, {surface: Lina, lexeme: lina, readings: {lasina: Lina}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: jo, lexeme: jo, readings: {lasina: jo}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: soweli, lexeme: soweli, readings: {lasina: soweli}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: waso, lexeme: waso, readings: {lasina: waso}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: kala, lexeme: kala, readings: {lasina: kala}}]
+      tokens: [{surface: jan, lexeme: jan, readings: {lasina: jan}}, {surface: Lina, lexeme: lina, readings: {lasina: Lina}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: jo, lexeme: jo, n: 4, readings: {lasina: jo}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: soweli, lexeme: soweli, n: 6, head: 4, rel: obj, readings: {lasina: soweli}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: waso, lexeme: waso, n: 8, head: 4, rel: obj, readings: {lasina: waso}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: kala, lexeme: kala, n: 10, head: 4, rel: obj, readings: {lasina: kala}}]
       reverse: jan Lina li jo e soweli e waso e kala
     tok-Qaap/sitelen-pona:
       text: 󱤑󱦐󱤩󱤎󱤿󱤀󱦑󱤧󱤓󱤉󱥢󱤉󱥴󱤉󱤔
-      tokens: [{surface: 󱤑, lexeme: jan, readings: {lasina: jan}}, {surface: 󱦐󱤩󱤎󱤿󱤀󱦑, lexeme: lina}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤓, lexeme: jo, readings: {lasina: jo}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥢, lexeme: soweli, readings: {lasina: soweli}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥴, lexeme: waso, readings: {lasina: waso}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤔, lexeme: kala, readings: {lasina: kala}}]
+      tokens: [{surface: 󱤑, lexeme: jan, readings: {lasina: jan}}, {surface: 󱦐󱤩󱤎󱤿󱤀󱦑, lexeme: lina}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤓, lexeme: jo, n: 4, readings: {lasina: jo}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥢, lexeme: soweli, n: 6, head: 4, rel: obj, readings: {lasina: soweli}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥴, lexeme: waso, n: 8, head: 4, rel: obj, readings: {lasina: waso}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤔, lexeme: kala, n: 10, head: 4, rel: obj, readings: {lasina: kala}}]
       reverse: 󱤑󱦐󱤩󱤎󱤿󱤀󱦑󱤧󱤓󱤉󱥢󱤉󱥴󱤉󱤔
   translations:
     en: |-
@@ -613,11 +613,11 @@ sentences:
   forms:
     tok-Latn/standard:
       text: jan Lina li olin e lipu e kasi.
-      tokens: [{surface: jan, lexeme: jan, readings: {lasina: jan}}, {surface: Lina, lexeme: lina, readings: {lasina: Lina}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: olin, lexeme: olin, readings: {lasina: olin}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: lipu, lexeme: lipu, readings: {lasina: lipu}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: kasi, lexeme: kasi, readings: {lasina: kasi}}]
+      tokens: [{surface: jan, lexeme: jan, readings: {lasina: jan}}, {surface: Lina, lexeme: lina, readings: {lasina: Lina}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: olin, lexeme: olin, n: 4, readings: {lasina: olin}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: lipu, lexeme: lipu, n: 6, head: 4, rel: obj, readings: {lasina: lipu}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: kasi, lexeme: kasi, n: 8, head: 4, rel: obj, readings: {lasina: kasi}}]
       reverse: jan Lina li olin e lipu e kasi
     tok-Qaap/sitelen-pona:
       text: 󱤑󱦐󱤩󱤎󱤿󱤀󱦑󱤧󱥅󱤉󱤪󱤉󱤗
-      tokens: [{surface: 󱤑, lexeme: jan, readings: {lasina: jan}}, {surface: 󱦐󱤩󱤎󱤿󱤀󱦑, lexeme: lina}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱥅, lexeme: olin, readings: {lasina: olin}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤪, lexeme: lipu, readings: {lasina: lipu}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤗, lexeme: kasi, readings: {lasina: kasi}}]
+      tokens: [{surface: 󱤑, lexeme: jan, readings: {lasina: jan}}, {surface: 󱦐󱤩󱤎󱤿󱤀󱦑, lexeme: lina}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱥅, lexeme: olin, n: 4, readings: {lasina: olin}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤪, lexeme: lipu, n: 6, head: 4, rel: obj, readings: {lasina: lipu}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤗, lexeme: kasi, n: 8, head: 4, rel: obj, readings: {lasina: kasi}}]
       reverse: 󱤑󱦐󱤩󱤎󱤿󱤀󱦑󱤧󱥅󱤉󱤪󱤉󱤗
   translations:
     en: Lina loves (books|the books) and (plants|the plants).
@@ -817,10 +817,10 @@ stories:
       forms:
         tok-Latn/standard:
           text: mi jo e kili e pan e telo.
-          tokens: [{surface: mi, lexeme: mi, readings: {lasina: mi}}, {surface: jo, lexeme: jo, readings: {lasina: jo}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: kili, lexeme: kili, readings: {lasina: kili}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: pan, lexeme: pan, readings: {lasina: pan}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: telo, lexeme: telo, readings: {lasina: telo}}]
+          tokens: [{surface: mi, lexeme: mi, readings: {lasina: mi}}, {surface: jo, lexeme: jo, n: 2, readings: {lasina: jo}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: kili, lexeme: kili, n: 4, head: 2, rel: obj, readings: {lasina: kili}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: pan, lexeme: pan, n: 6, head: 2, rel: obj, readings: {lasina: pan}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: telo, lexeme: telo, n: 8, head: 2, rel: obj, readings: {lasina: telo}}]
         tok-Qaap/sitelen-pona:
           text: 󱤴󱤓󱤉󱤚󱤉󱥋󱤉󱥪
-          tokens: [{surface: 󱤴, lexeme: mi, readings: {lasina: mi}}, {surface: 󱤓, lexeme: jo, readings: {lasina: jo}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤚, lexeme: kili, readings: {lasina: kili}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥋, lexeme: pan, readings: {lasina: pan}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥪, lexeme: telo, readings: {lasina: telo}}]
+          tokens: [{surface: 󱤴, lexeme: mi, readings: {lasina: mi}}, {surface: 󱤓, lexeme: jo, n: 2, readings: {lasina: jo}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤚, lexeme: kili, n: 4, head: 2, rel: obj, readings: {lasina: kili}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥋, lexeme: pan, n: 6, head: 2, rel: obj, readings: {lasina: pan}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱥪, lexeme: telo, n: 8, head: 2, rel: obj, readings: {lasina: telo}}]
       translations:
         en: I have fruit, bread and water.
   - line:
