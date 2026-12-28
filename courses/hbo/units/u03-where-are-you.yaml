@@ -10,7 +10,7 @@ cefr: A1
 nodes:
 - {id: hbo.u03.the-garden, kind: lesson, introduces: ['lexeme:gan', 'lexeme:adam', 'lexeme:ishah', 'lexeme:yhwh', 'lexeme:el']}
 - {id: hbo.u03.the-voice, kind: lesson, introduces: ['lexeme:qol', 'lexeme:shama', 'lexeme:mp.verb', 'lexeme:perf-1cs']}
-- {id: hbo.u03.walking, kind: lesson, introduces: ['lexeme:ets', 'lexeme:tokh', 'lexeme:hithallekh', 'lexeme:cons']}
+- {id: hbo.u03.walking, kind: lesson, introduces: ['lexeme:ets', 'lexeme:tokh', 'lexeme:hithallekh']}
 - {id: hbo.u03.hiding, kind: lesson, introduces: ['lexeme:hitchabbe', 'lexeme:hava', 'lexeme:min', 'lexeme:sfx-3ms']}
 - {id: hbo.u03.where-are-you, kind: lesson, introduces: ['lexeme:ay', 'lexeme:sfx-2ms', 'lexeme:anokhi', 'lexeme:yare', 'lexeme:erom', 'lexeme:impf-1cs']}
 - {id: hbo.u03.story, kind: story}
@@ -117,7 +117,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: קוֹל יְהוָה
-      tokens: [{surface: קוֹל, lexemes: [{lexeme: qol, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: qôl}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      tokens: [{surface: קוֹל, lexemes: [{lexeme: qol, base: true}, {lexeme: sg.cons}], readings: {tiberian: qôl}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
       reverse: קול יהוה
   translations:
     en: the (voice|sound) of the LORD
@@ -139,7 +139,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיִּשְׁמְעוּ אֶת־קוֹל יְהוָה׃
-      tokens: [{surface: וַיִּשְׁמְעוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shama, base: true}, {lexeme: mp.verb}], readings: {tiberian: wayyišməʿû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קוֹל, lexemes: [{lexeme: qol, base: true, n: 3}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: qôl}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}, n: 4, head: 3, rel: nmod}]
+      tokens: [{surface: וַיִּשְׁמְעוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shama, base: true}, {lexeme: mp.verb}], readings: {tiberian: wayyišməʿû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קוֹל, lexemes: [{lexeme: qol, base: true, n: 3}, {lexeme: sg.cons}], readings: {tiberian: qôl}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}, n: 4, head: 3, rel: nmod}]
       reverse: |-
         וישמעו את קול יהוה
         שמעו את קול יהוה
@@ -189,7 +189,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: עֵץ הַגָּן
-      tokens: [{surface: עֵץ, lexemes: [{lexeme: ets, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ʿēṣ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ, n: 2, head: 3, rel: det}, {lexeme: gan, surface: גָּן, base: true, n: 3}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      tokens: [{surface: עֵץ, lexemes: [{lexeme: ets, base: true}, {lexeme: sg.cons}], readings: {tiberian: ʿēṣ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ, n: 2, head: 3, rel: det}, {lexeme: gan, surface: גָּן, base: true, n: 3}, {lexeme: sg}], readings: {tiberian: haggān}}]
       reverse: עץ הגן
   translations:
     en: the (trees|tree) of the garden
@@ -198,7 +198,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: בְּתוֹךְ הַגָּן
-      tokens: [{surface: בְּתוֹךְ, lexemes: [{lexeme: be, surface: בְּ, n: 1, head: 2, rel: case}, {lexeme: tokh, surface: תוֹךְ, base: true, n: 2}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bəṯôḵ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ, n: 3, head: 4, rel: det}, {lexeme: gan, surface: גָּן, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      tokens: [{surface: בְּתוֹךְ, lexemes: [{lexeme: be, surface: בְּ, n: 1, head: 2, rel: case}, {lexeme: tokh, surface: תוֹךְ, base: true, n: 2}, {lexeme: sg.cons}], readings: {tiberian: bəṯôḵ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ, n: 3, head: 4, rel: det}, {lexeme: gan, surface: גָּן, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: haggān}}]
       reverse: בתוך הגן
   translations:
     en: |-
@@ -232,7 +232,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הָאָדָם מִתְהַלֵּךְ בְּתוֹךְ הַגָּן׃
-      tokens: [{surface: הָאָדָם, lexemes: [{lexeme: ha, surface: הָ, n: 1, head: 2, rel: det}, {lexeme: adam, surface: אָדָם, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}], readings: {tiberian: hāʾāḏām}}, {surface: מִתְהַלֵּךְ, lexemes: [{lexeme: hithallekh, base: true, n: 3}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: miṯhallēḵ}}, {surface: בְּתוֹךְ, lexemes: [{lexeme: be, surface: בְּ, n: 4, head: 5, rel: case}, {lexeme: tokh, surface: תוֹךְ, base: true, n: 5}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bəṯôḵ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ, n: 6, head: 7, rel: det}, {lexeme: gan, surface: גָּן, base: true, n: 7}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      tokens: [{surface: הָאָדָם, lexemes: [{lexeme: ha, surface: הָ, n: 1, head: 2, rel: det}, {lexeme: adam, surface: אָדָם, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}], readings: {tiberian: hāʾāḏām}}, {surface: מִתְהַלֵּךְ, lexemes: [{lexeme: hithallekh, base: true, n: 3}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: miṯhallēḵ}}, {surface: בְּתוֹךְ, lexemes: [{lexeme: be, surface: בְּ, n: 4, head: 5, rel: case}, {lexeme: tokh, surface: תוֹךְ, base: true, n: 5}, {lexeme: sg.cons}], readings: {tiberian: bəṯôḵ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ, n: 6, head: 7, rel: det}, {lexeme: gan, surface: גָּן, base: true, n: 7}, {lexeme: sg}], readings: {tiberian: haggān}}]
       reverse: |-
         האדם מתהלך בתוך הגן
         מתהלך האדם בתוך הגן
@@ -245,7 +245,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לְרוּחַ הַיּוֹם
-      tokens: [{surface: לְרוּחַ, lexemes: [{lexeme: le, surface: לְ, n: 1, head: 2, rel: case}, {lexeme: ruach, surface: רוּחַ, base: true, n: 2}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: lərûaḥ}}, {surface: הַיּוֹם, lexemes: [{lexeme: ha, surface: הַ, n: 3, head: 4, rel: det}, {lexeme: yom, surface: יּוֹם, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: hayyôm}}]
+      tokens: [{surface: לְרוּחַ, lexemes: [{lexeme: le, surface: לְ, n: 1, head: 2, rel: case}, {lexeme: ruach, surface: רוּחַ, base: true, n: 2}, {lexeme: sg.cons}], readings: {tiberian: lərûaḥ}}, {surface: הַיּוֹם, lexemes: [{lexeme: ha, surface: הַ, n: 3, head: 4, rel: det}, {lexeme: yom, surface: יּוֹם, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: hayyôm}}]
       reverse: לרוח היום
   translations:
     en: |-
@@ -265,7 +265,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: מִפְּנֵי יְהוָה
-      tokens: [{surface: מִפְּנֵי, lexemes: [{lexeme: min, surface: מִ, n: 1, head: 2, rel: case}, {lexeme: panim, surface: פְּנֵי, base: true, n: 2}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: mippənê}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      tokens: [{surface: מִפְּנֵי, lexemes: [{lexeme: min, surface: מִ, n: 1, head: 2, rel: case}, {lexeme: panim, surface: פְּנֵי, base: true, n: 2}, {lexeme: pl.cons}], readings: {tiberian: mippənê}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
       reverse: מפני יהוה
   translations:
     en: |-
@@ -287,7 +287,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אִשְׁתּוֹ
-      tokens: [{surface: אִשְׁתּוֹ, lexemes: [{lexeme: ishah, surface: אִשְׁתּ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾištô}}]
+      tokens: [{surface: אִשְׁתּוֹ, lexemes: [{lexeme: ishah, surface: אִשְׁתּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾištô}}]
       reverse: אשתו
   translations:
     en: |-
@@ -299,7 +299,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אִשְׁתּוֹ בַּגָּן׃
-      tokens: [{surface: אִשְׁתּוֹ, lexemes: [{lexeme: ishah, surface: אִשְׁתּ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾištô}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ, n: 3, head: 5, rel: case}, {lexeme: ha, surface: ''}, {lexeme: gan, surface: גָּן, base: true, n: 5}, {lexeme: sg}], readings: {tiberian: baggān}}]
+      tokens: [{surface: אִשְׁתּוֹ, lexemes: [{lexeme: ishah, surface: אִשְׁתּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾištô}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ, n: 3, head: 5, rel: case}, {lexeme: ha, surface: ''}, {lexeme: gan, surface: גָּן, base: true, n: 5}, {lexeme: sg}], readings: {tiberian: baggān}}]
       reverse: אשתו בגן
   translations:
     en: His wife is in the garden.
@@ -308,7 +308,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיִּתְחַבֵּא הָאָדָם וְאִשְׁתּוֹ מִפְּנֵי יְהוָה׃
-      tokens: [{surface: וַיִּתְחַבֵּא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: hitchabbe, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyiṯḥabbēʾ}}, {surface: הָאָדָם, lexemes: [{lexeme: ha, surface: הָ, n: 2, head: 3, rel: det}, {lexeme: adam, surface: אָדָם, base: true, n: 3}, {lexeme: sg}], readings: {tiberian: hāʾāḏām}}, {surface: וְאִשְׁתּוֹ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: ishah, surface: אִשְׁתּ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: wəʾištô}}, {surface: מִפְּנֵי, lexemes: [{lexeme: min, surface: מִ, n: 7, head: 8, rel: case}, {lexeme: panim, surface: פְּנֵי, base: true, n: 8}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: mippənê}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      tokens: [{surface: וַיִּתְחַבֵּא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: hitchabbe, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyiṯḥabbēʾ}}, {surface: הָאָדָם, lexemes: [{lexeme: ha, surface: הָ, n: 2, head: 3, rel: det}, {lexeme: adam, surface: אָדָם, base: true, n: 3}, {lexeme: sg}], readings: {tiberian: hāʾāḏām}}, {surface: וְאִשְׁתּוֹ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: ishah, surface: אִשְׁתּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: wəʾištô}}, {surface: מִפְּנֵי, lexemes: [{lexeme: min, surface: מִ, n: 7, head: 8, rel: case}, {lexeme: panim, surface: פְּנֵי, base: true, n: 8}, {lexeme: pl.cons}], readings: {tiberian: mippənê}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
       reverse: ויתחבא האדם ואשתו מפני יהוה
   translations:
     en: |-
@@ -319,7 +319,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיִּשְׁמַע אֶת־קוֹלוֹ׃
-      tokens: [{surface: וַיִּשְׁמַע, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shama, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyišmaʿ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קוֹלוֹ, lexemes: [{lexeme: qol, surface: קוֹל, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: qôlô}}]
+      tokens: [{surface: וַיִּשְׁמַע, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shama, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyišmaʿ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קוֹלוֹ, lexemes: [{lexeme: qol, surface: קוֹל, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: qôlô}}]
       reverse: |-
         וישמע את קולו
         שמע את קולו
@@ -381,7 +381,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: שָׁמַעְתִּי אֶת־קֹלְךָ׃
-      tokens: [{surface: שָׁמַעְתִּי, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: šāmáʿtî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קֹלְךָ, lexemes: [{lexeme: qol, surface: קֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qōləḵā}}]
+      tokens: [{surface: שָׁמַעְתִּי, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: šāmáʿtî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קֹלְךָ, lexemes: [{lexeme: qol, surface: קֹלְ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qōləḵā}}]
       reverse: |-
         שמעתי את (קלך|קולך)
         (אני|אנכי) שמעתי את (קלך|קולך)
@@ -427,7 +427,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֶת־קֹלְךָ שָׁמַעְתִּי בַּגָּן וָאִירָא׃
-      tokens: [{surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קֹלְךָ, lexemes: [{lexeme: qol, surface: קֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qōləḵā}}, {surface: שָׁמַעְתִּי, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: šāmáʿtî}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ, n: 5, head: 7, rel: case}, {lexeme: ha, surface: ''}, {lexeme: gan, surface: גָּן, base: true, n: 7}, {lexeme: sg}], readings: {tiberian: baggān}}, {surface: וָאִירָא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-1cs}, {lexeme: yare, base: true}], readings: {tiberian: wāʾîrāʾ}}]
+      tokens: [{surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קֹלְךָ, lexemes: [{lexeme: qol, surface: קֹלְ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qōləḵā}}, {surface: שָׁמַעְתִּי, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: šāmáʿtî}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ, n: 5, head: 7, rel: case}, {lexeme: ha, surface: ''}, {lexeme: gan, surface: גָּן, base: true, n: 7}, {lexeme: sg}], readings: {tiberian: baggān}}, {surface: וָאִירָא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-1cs}, {lexeme: yare, base: true}], readings: {tiberian: wāʾîrāʾ}}]
       reverse: את (קלך|קולך) שמעתי בגן ואירא
   translations:
     en: |-
@@ -547,14 +547,14 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: וַיִּשְׁמְעוּ אֶת־קוֹל יְהוָה אֱלֹהִים מִתְהַלֵּךְ בַּגָּן לְרוּחַ
-          tokens: [{surface: וַיִּשְׁמְעוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shama, base: true, n: 1}, {lexeme: mp.verb}], readings: {tiberian: wayyišməʿû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, n: 2, head: 3, rel: case}, {surface: קוֹל, lexemes: [{lexeme: qol, base: true, n: 3, head: 1, rel: obj}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: qôl}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}, n: 4, head: 6, rel: nsubj}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true, n: 5, head: 4, rel: appos}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: מִתְהַלֵּךְ, lexemes: [{lexeme: hithallekh, base: true, n: 6}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: miṯhallēḵ}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ, n: 7, head: 9, rel: case}, {lexeme: ha, surface: ''}, {lexeme: gan, surface: גָּן, base: true, n: 9}, {lexeme: sg}], readings: {tiberian: baggān}}, {surface: לְרוּחַ, lexemes: [{lexeme: le, surface: לְ, n: 10, head: 11, rel: case}, {lexeme: ruach, surface: רוּחַ, base: true, n: 11}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: lərûaḥ}}]
+          tokens: [{surface: וַיִּשְׁמְעוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shama, base: true, n: 1}, {lexeme: mp.verb}], readings: {tiberian: wayyišməʿû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, n: 2, head: 3, rel: case}, {surface: קוֹל, lexemes: [{lexeme: qol, base: true, n: 3, head: 1, rel: obj}, {lexeme: sg.cons}], readings: {tiberian: qôl}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}, n: 4, head: 6, rel: nsubj}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true, n: 5, head: 4, rel: appos}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: מִתְהַלֵּךְ, lexemes: [{lexeme: hithallekh, base: true, n: 6}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: miṯhallēḵ}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ, n: 7, head: 9, rel: case}, {lexeme: ha, surface: ''}, {lexeme: gan, surface: גָּן, base: true, n: 9}, {lexeme: sg}], readings: {tiberian: baggān}}, {surface: לְרוּחַ, lexemes: [{lexeme: le, surface: לְ, n: 10, head: 11, rel: case}, {lexeme: ruach, surface: רוּחַ, base: true, n: 11}, {lexeme: sg.cons}], readings: {tiberian: lərûaḥ}}]
       translations:
         en: And they heard the sound of the LORD God walking in the garden in the breeze of the day,
   - line:
       forms:
         hbo-Hebr/tiberian:
           text: הַיּוֹם וַיִּתְחַבֵּא הָאָדָם וְאִשְׁתּוֹ מִפְּנֵי יְהוָה אֱלֹהִים בְּתוֹךְ עֵץ הַגָּן׃
-          tokens: [{surface: הַיּוֹם, lexemes: [{lexeme: ha, surface: הַ, n: 1, head: 2, rel: det}, {lexeme: yom, surface: יּוֹם, base: true, n: 2}, {lexeme: sg}], readings: {tiberian: hayyôm}}, {surface: וַיִּתְחַבֵּא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: hitchabbe, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyiṯḥabbēʾ}}, {surface: הָאָדָם, lexemes: [{lexeme: ha, surface: הָ, n: 4, head: 5, rel: det}, {lexeme: adam, surface: אָדָם, base: true, n: 5}, {lexeme: sg}], readings: {tiberian: hāʾāḏām}}, {surface: וְאִשְׁתּוֹ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: ishah, surface: אִשְׁתּ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: wəʾištô}}, {surface: מִפְּנֵי, lexemes: [{lexeme: min, surface: מִ, n: 9, head: 10, rel: case}, {lexeme: panim, surface: פְּנֵי, base: true, n: 10}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: mippənê}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: בְּתוֹךְ, lexemes: [{lexeme: be, surface: בְּ, n: 13, head: 14, rel: case}, {lexeme: tokh, surface: תוֹךְ, base: true, n: 14}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bəṯôḵ}}, {surface: עֵץ, lexemes: [{lexeme: ets, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ʿēṣ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ, n: 16, head: 17, rel: det}, {lexeme: gan, surface: גָּן, base: true, n: 17}, {lexeme: sg}], readings: {tiberian: haggān}}]
+          tokens: [{surface: הַיּוֹם, lexemes: [{lexeme: ha, surface: הַ, n: 1, head: 2, rel: det}, {lexeme: yom, surface: יּוֹם, base: true, n: 2}, {lexeme: sg}], readings: {tiberian: hayyôm}}, {surface: וַיִּתְחַבֵּא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: hitchabbe, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyiṯḥabbēʾ}}, {surface: הָאָדָם, lexemes: [{lexeme: ha, surface: הָ, n: 4, head: 5, rel: det}, {lexeme: adam, surface: אָדָם, base: true, n: 5}, {lexeme: sg}], readings: {tiberian: hāʾāḏām}}, {surface: וְאִשְׁתּוֹ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: ishah, surface: אִשְׁתּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: wəʾištô}}, {surface: מִפְּנֵי, lexemes: [{lexeme: min, surface: מִ, n: 9, head: 10, rel: case}, {lexeme: panim, surface: פְּנֵי, base: true, n: 10}, {lexeme: pl.cons}], readings: {tiberian: mippənê}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: בְּתוֹךְ, lexemes: [{lexeme: be, surface: בְּ, n: 13, head: 14, rel: case}, {lexeme: tokh, surface: תוֹךְ, base: true, n: 14}, {lexeme: sg.cons}], readings: {tiberian: bəṯôḵ}}, {surface: עֵץ, lexemes: [{lexeme: ets, base: true}, {lexeme: sg.cons}], readings: {tiberian: ʿēṣ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ, n: 16, head: 17, rel: det}, {lexeme: gan, surface: גָּן, base: true, n: 17}, {lexeme: sg}], readings: {tiberian: haggān}}]
       translations:
         en: and the man and his wife hid from the LORD God among the trees of the garden.
   - choose:
@@ -593,7 +593,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: אֶת־קֹלְךָ שָׁמַעְתִּי בַּגָּן וָאִירָא כִּי־עֵירֹם אָנֹכִי וָאֵחָבֵא׃
-          tokens: [{surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קֹלְךָ, lexemes: [{lexeme: qol, surface: קֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qōləḵā}},
+          tokens: [{surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קֹלְךָ, lexemes: [{lexeme: qol, surface: קֹלְ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qōləḵā}},
             {surface: שָׁמַעְתִּי, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: šāmáʿtî}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ, n: 5, head: 7,
                   rel: case}, {lexeme: ha, surface: ''}, {lexeme: gan, surface: גָּן, base: true, n: 7}, {lexeme: sg}], readings: {tiberian: baggān}}, {surface: וָאִירָא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-1cs},
                 {lexeme: yare, base: true}], readings: {tiberian: wāʾîrāʾ}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî-}}, {surface: עֵירֹם, lexemes: [{lexeme: erom, base: true, n: 10}, {lexeme: ms}], readings: {

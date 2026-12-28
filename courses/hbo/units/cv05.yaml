@@ -125,7 +125,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: וַיִּקְרָא שְׁמוֹ יוֹסֵף׃
       tokens: [{surface: וַיִּקְרָא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: qara, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyiqrāʾ}}, {surface: שְׁמוֹ, lexemes: [{lexeme: shem,
-              surface: שְׁמ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}, {surface: יוֹסֵף, lexeme: yosef, readings: {tiberian: yôsēp̄}}]
+              surface: שְׁמ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}, {surface: יוֹסֵף, lexeme: yosef, readings: {tiberian: yôsēp̄}}]
       reverse: ויקרא שמו יוסף
   translations:
     en: |-
@@ -192,7 +192,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: יָדַעְתָּ אֶת־שְׁמִי׃
       tokens: [{surface: יָדַעְתָּ, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-2ms}], readings: {tiberian: yāḏáʿtā}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {
-          surface: שְׁמִי, lexemes: [{lexeme: shem, surface: שְׁמִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: šəmî}}]
+          surface: שְׁמִי, lexemes: [{lexeme: shem, surface: שְׁמִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: šəmî}}]
       reverse: ידעת את שמי
   translations:
     en: |-
@@ -207,7 +207,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: לֹא יָדַעְתִּי מַה־שְׁמוֹ׃
       tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: יָדַעְתִּי, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāḏáʿtî}}, {
-          surface: מַה, lexeme: mah, readings: {tiberian: mah-}}, {surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}]
+          surface: מַה, lexeme: mah, readings: {tiberian: mah-}}, {surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}]
       reverse: לא ידעתי מה שמו
   translations:
     en: |-
@@ -271,7 +271,7 @@ sentences:
       text: הָעָם שָׁמַע אֶת־דִּבְרֵי הַמֶּלֶךְ׃
       tokens: [{surface: הָעָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: am, surface: עָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʿām}}, {surface: שָׁמַע, lexemes: [{lexeme: shama, base: true},
             {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: šāmaʿ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: דִּבְרֵי, lexemes: [{lexeme: davar, surface: דִּבְרֵ, base: true},
-            {lexeme: pl, surface: י}, {lexeme: cons}], readings: {tiberian: diḇrê}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}],
+            {lexeme: pl.cons, surface: י}], readings: {tiberian: diḇrê}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}],
           readings: {tiberian: hamméleḵ}}]
       reverse: |-
         העם שמע את דברי המלך
@@ -286,7 +286,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: דְּבַר הַמֶּלֶךְ טוֹב׃
-      tokens: [{surface: דְּבַר, lexemes: [{lexeme: davar, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: dəḇar}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
+      tokens: [{surface: דְּבַר, lexemes: [{lexeme: davar, base: true}, {lexeme: sg.cons}], readings: {tiberian: dəḇar}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
               surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
       reverse: |-
         דבר המלך טוב
@@ -330,7 +330,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: הַנָּשִׁים תְּדַבֵּרְנָה אֶל־הַמֶּלֶךְ׃
       tokens: [{surface: הַנָּשִׁים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: ishah, surface: נָּשִׁים, base: true}, {lexeme: pl}], readings: {tiberian: hannāšîm}}, {surface: תְּדַבֵּרְנָה, lexemes: [
-            {lexeme: impf-3, surface: תְּ}, {lexeme: dibber, surface: דַבֵּרְ, base: true}, {lexeme: yiqtol}, {lexeme: fp.verb, surface: נָה}], readings: {tiberian: təḏabbḗrnâ}}, {surface: אֶל, lexeme: el,
+            {lexeme: impf-3fp, surface: תְּ}, {lexeme: dibber, surface: דַבֵּרְ, base: true}, {lexeme: yiqtol}, {lexeme: fp.verb, surface: נָה}], readings: {tiberian: təḏabbḗrnâ}}, {surface: אֶל, lexeme: el,
           readings: {tiberian: ʾel-}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
       reverse: |-
         הנשים תדברנה אל המלך
@@ -377,8 +377,8 @@ sentences:
     hbo-Hebr/tiberian:
       text: הַנָּשִׁים תִּשְׁמַעְנָה אֶת־קוֹל הַמֶּלֶךְ׃
       tokens: [{surface: הַנָּשִׁים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: ishah, surface: נָּשִׁים, base: true}, {lexeme: pl}], readings: {tiberian: hannāšîm}}, {surface: תִּשְׁמַעְנָה, lexemes: [
-            {lexeme: impf-3, surface: תִּ}, {lexeme: shama, surface: שְׁמַעְ, base: true}, {lexeme: yiqtol}, {lexeme: fp.verb, surface: נָה}], readings: {tiberian: tišmáʿnâ}}, {surface: אֶת, lexeme: et,
-          readings: {tiberian: ʾeṯ-}}, {surface: קוֹל, lexemes: [{lexeme: qol, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: qôl}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ},
+            {lexeme: impf-3fp, surface: תִּ}, {lexeme: shama, surface: שְׁמַעְ, base: true}, {lexeme: yiqtol}, {lexeme: fp.verb, surface: נָה}], readings: {tiberian: tišmáʿnâ}}, {surface: אֶת, lexeme: et,
+          readings: {tiberian: ʾeṯ-}}, {surface: קוֹל, lexemes: [{lexeme: qol, base: true}, {lexeme: sg.cons}], readings: {tiberian: qôl}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ},
             {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
       reverse: |-
         הנשים תשמענה את קול המלך
@@ -412,7 +412,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: וַיֹּאמְרוּ אִישׁ אֶל־רֵעֵהוּ׃
       tokens: [{surface: וַיֹּאמְרוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: mp.verb}], readings: {tiberian: wayyōʾmərû}}, {surface: אִישׁ, lexemes: [{lexeme: ish,
-              base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: רֵעֵהוּ, lexemes: [{lexeme: rea, surface: רֵעֵ, base: true}, {lexeme: sg},
+              base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: רֵעֵהוּ, lexemes: [{lexeme: rea, surface: רֵעֵ, base: true}, {lexeme: sg.cons},
             {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: rēʿḗhû}}]
       reverse: ויאמרו איש אל רעהו
   translations:
@@ -426,7 +426,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: תֵּלַכְנָה׃
-      tokens: [{surface: תֵּלַכְנָה, lexemes: [{lexeme: impf-3, surface: תֵּ}, {lexeme: halakh, surface: לַכְ, base: true}, {lexeme: yiqtol}, {lexeme: fp.verb, surface: נָה}], readings: {tiberian: tēláḵnâ}}]
+      tokens: [{surface: תֵּלַכְנָה, lexemes: [{lexeme: impf-3fp, surface: תֵּ}, {lexeme: halakh, surface: לַכְ, base: true}, {lexeme: yiqtol}, {lexeme: fp.verb, surface: נָה}], readings: {tiberian: tēláḵnâ}}]
       reverse: תלכנה
   translations:
     en: They will go.
@@ -478,7 +478,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: תִּשְׁלַחְנָה׃
-      tokens: [{surface: תִּשְׁלַחְנָה, lexemes: [{lexeme: impf-3, surface: תִּ}, {lexeme: shalach, surface: שְׁלַחְ, base: true}, {lexeme: yiqtol}, {lexeme: fp.verb, surface: נָה}], readings: {tiberian: tišláḥnâ}}]
+      tokens: [{surface: תִּשְׁלַחְנָה, lexemes: [{lexeme: impf-3fp, surface: תִּ}, {lexeme: shalach, surface: שְׁלַחְ, base: true}, {lexeme: yiqtol}, {lexeme: fp.verb, surface: נָה}], readings: {tiberian: tišláḥnâ}}]
       reverse: תשלחנה
   translations:
     en: They will send.
@@ -491,7 +491,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: תֵּרַדְנָה׃
-      tokens: [{surface: תֵּרַדְנָה, lexemes: [{lexeme: impf-3, surface: תֵּ}, {lexeme: yarad, surface: רַדְ, base: true}, {lexeme: yiqtol}, {lexeme: fp.verb, surface: נָה}], readings: {tiberian: tēráḏnâ}}]
+      tokens: [{surface: תֵּרַדְנָה, lexemes: [{lexeme: impf-3fp, surface: תֵּ}, {lexeme: yarad, surface: רַדְ, base: true}, {lexeme: yiqtol}, {lexeme: fp.verb, surface: נָה}], readings: {tiberian: tēráḏnâ}}]
       reverse: תרדנה
   translations:
     en: They will go down.
@@ -504,7 +504,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַתֵּצֶאנָה׃
-      tokens: [{surface: וַתֵּצֶאנָה, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3, surface: תֵּ}, {lexeme: yatsa, surface: צֶא, base: true}, {lexeme: fp.verb, surface: נָה}], readings: {
+      tokens: [{surface: וַתֵּצֶאנָה, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3fp, surface: תֵּ}, {lexeme: yatsa, surface: צֶא, base: true}, {lexeme: fp.verb, surface: נָה}], readings: {
             tiberian: wattēṣéʾnâ}}]
       reverse: ותצאנה
   translations:
@@ -518,7 +518,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: תָּבוֹאנָה׃
-      tokens: [{surface: תָּבוֹאנָה, lexemes: [{lexeme: impf-3, surface: תָּ}, {lexeme: bo, surface: בוֹא, base: true}, {lexeme: yiqtol}, {lexeme: fp.verb, surface: נָה}], readings: {tiberian: tāḇốʾnâ}}]
+      tokens: [{surface: תָּבוֹאנָה, lexemes: [{lexeme: impf-3fp, surface: תָּ}, {lexeme: bo, surface: בוֹא, base: true}, {lexeme: yiqtol}, {lexeme: fp.verb, surface: נָה}], readings: {tiberian: tāḇốʾnâ}}]
       reverse: תבואנה
   translations:
     en: They will come.
@@ -580,7 +580,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה דְּבָרֵנוּ׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: דְּבָרֵנוּ, lexemes: [{lexeme: davar, surface: דְּבָרֵ, base: true}, {lexeme: sg}, {lexeme: sfx-1cp, surface: נוּ}],
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: דְּבָרֵנוּ, lexemes: [{lexeme: davar, surface: דְּבָרֵ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cp, surface: נוּ}],
           readings: {tiberian: dəḇārḗnû}}]
       reverse: הנה דברנו
   translations:
@@ -594,7 +594,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה דְּבָרַי׃
-      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: דְּבָרַי, lexemes: [{lexeme: davar, surface: דְּבָרַ, base: true}, {lexeme: pl, surface: י}, {lexeme: sfx-1cs}],
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: דְּבָרַי, lexemes: [{lexeme: davar, surface: דְּבָרַ, base: true}, {lexeme: pl.cons, surface: י}, {lexeme: sfx-1cs}],
           readings: {tiberian: dəḇāray}}]
       reverse: הנה דברי
   translations:
@@ -684,7 +684,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: זֶה דְּבַר הַמֶּלֶךְ׃
-      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: דְּבַר, lexemes: [{lexeme: davar, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: dəḇar}}, {surface: הַמֶּלֶךְ,
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: דְּבַר, lexemes: [{lexeme: davar, base: true}, {lexeme: sg.cons}], readings: {tiberian: dəḇar}}, {surface: הַמֶּלֶךְ,
           lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
       reverse: זה דבר המלך
   translations:
@@ -699,7 +699,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: טוֹב הַדָּבָר בְּעֵינֵי יְהוָה׃
       tokens: [{surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: הַדָּבָר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: davar, surface: דָּבָר, base: true},
-            {lexeme: sg}], readings: {tiberian: haddāḇār}}, {surface: בְּעֵינֵי, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du, surface: י}, {lexeme: cons}],
+            {lexeme: sg}], readings: {tiberian: haddāḇār}}, {surface: בְּעֵינֵי, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du.cons, surface: י}],
           readings: {tiberian: bəʿênê}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
       reverse: |-
         טוב הדבר בעיני יהוה

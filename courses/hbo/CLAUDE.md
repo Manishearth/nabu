@@ -33,8 +33,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   feature values, `FormCondition`) carry the verb's person prefixes and endings and agreement; a noun's first letter
   and an infinitive's -ôṯ stay typos.
 - A noun's gender is its lexeme's, stored only where language.yaml's `defaults` (-â, -t feminine) do not give it; its
-  token lists its number and state (ADR 0132 amendment, ADR 0158): `sg`, `pl`, `sg` + `cons`; nouns always plural
-  list `pl` (מַיִם), אֱלֹהִים as God `sg`. הִיא, אַתְּ, זֹאת still choose `{Gender: Fem, Number:
+  token lists its number and state (ADR 0132 amendment, ADR 0158): `sg`, `pl`, `du`, or bound to an owner `sg.cons`,
+  `pl.cons`, `du.cons`, before a pronoun too (ADR 0167); nouns always plural list `pl` (מַיִם), אֱלֹהִים as God `sg`. הִיא, אַתְּ, זֹאת still choose `{Gender: Fem, Number:
   Sing}`; הֵם, אֵלֶּה plural. A new sentence's nouns need them; the agreement contrast (`forms: [{pos: [NOUN, …], feats:
   {Gender: Fem}}, …]`) reaches them.
 - Units read a Bible passage (the WLC, public domain) as their story; lessons teach its words. Verbs are lexemes by
@@ -111,6 +111,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   Katantra#29's verb rules (lessons `llm:claude@hbo-undoubled-v1`, gates `llm:claude@hbo-gates-v13`): lessons write לָקַח for the
   nun that leaves no doubling (וַיִּקְחוּ), gates נָשָׂא (וַיִּשְׂאוּ; taught on closed-first only as נָשָׂא), so no lesson may write יִשְׂאוּ;
   לִהְיוֹת is asked by gates of its own. ברך's hataf (`rule:hbo-hataf|resh`) is its alone and waits for the owner (#723).
+  One ending for number and state (ADR 0167; gates `llm:claude@hbo-one-ending-gates-v1`): lessons write -ôṯ before an owner on
+  צָבָא and gates ask גּוֹרָל (closed-first; main's gates ask צָבָא), צִדְקַת is a gate's alone. The -î of אֲבִי, אֲחִי has no gate: no third word (#738).
 
 ## Closed-first track
 - hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the
@@ -120,10 +122,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 ## Merging
 - hbo merges (2026-11-29, packages/katantra/languages/hbo/notes/rules.md): the conjugation is a lexeme of its own (the wayyiqtol perfective and
   past, the weqatal imperfective and future: JM § 117-119): `qatal` ∅ or the weqatal's וְ before the perfect's endings (`perf-1cs` … `perf-3cp`),
-  `yiqtol` ∅ or the wayyiqtol's וַ with the prefixes (`impf-1cs`, `impf-1cp`, `impf-2`, `impf-3`, `impf-3fs`) and the
+  `yiqtol` ∅ or the wayyiqtol's וַ with the prefixes (`impf-1cs`, `impf-1cp`, `impf-2`, `impf-3`, `impf-3fs`, `impf-3fp`) and the
   endings the imperfect and the imperative share (`fs.verb`, `mp.verb`, `fp.verb`, `ms.verb` ∅); `impv`, `inf`, `ptc`,
-  `pass` zeros; agreement `fs`, `mp`, `fp`, `ms`; a noun's `sg` ∅, and `pl`, `du`, `cons` with no form of their own
-  (the noun stores them). The stems name the values they hold of (wayy Tense=Past, impv Mood=Imp). The perfect's
+  `pass` zeros; agreement `fs`, `mp`, `fp`, `ms`; a noun's `sg` ∅, `pl`, `du`, and bound `sg.cons` ∅,
+  `pl.cons`, `du.cons` -ay (`rule:hbo-ay`). The stems name the values they hold of (wayy Tense=Past, impv Mood=Imp). The perfect's
   shape is named apart from the wayyiqtol's: its endings and dagesh lene onto Aspect=Perf with no tense or Tense=Fut
   (`lacks`, rewrites' `with`), the profile's contrasts by a form condition's `lacks`; the prefixes likewise onto the
   yiqtol or the wayyiqtol only (`has: {Aspect: Imp, Mood: Ind}`, no tense, or Tense=Past), whose vav states `outside:
@@ -131,7 +133,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   are its own (stored); demonstratives still choose values (REVIEW).
 - Phrases (issue #64, packages/katantra/languages/hbo/notes/phrases.md from Katantra's tools/notes/hbo-phrases.ts, REVIEW): language.yaml
   `phrase`. Noun subjects are not found (#249): state `n`, `head`, `rel` where two verbs could take one, and where a
-  name in a construct or after אֶת would be found as a verb's subject (`nmod`, `obj`). A construct noun lists `cons`
+  name in a construct or after אֶת would be found as a verb's subject (`nmod`, `obj`). A construct noun lists `sg.cons`
   even where its form is the absolute (קוֹל יְהוָה), or a swap puts an absolute in its place.
 - Composed sentences (issue #65): `composed: true`, nouns swapped. The rules make no tiberian reading, so only words the
   course writes stand in them (with its readings); a sentence needing another is not composed.
