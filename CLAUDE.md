@@ -98,8 +98,8 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   holds merged stacks, so a stack is open while any of its PRs is (`gh api repos/iwsfutcmd/nabu/pulls?state=open`).
   Append to the open one; finding two open, file an issue.
   A PR in a stack cannot change its base (`POST …/stacks/<stack>/unstack` first). When a lower branch moves, merge it
-  upward branch by branch, and push each by itself, lowest first (#732: a branch pushed together with its base can start two
-  CI runs, and the check posted later on the cancelled one does not count); never rebase or force-push a pushed branch.
+  upward branch by branch, and push each by itself, lowest first, never within seconds of a change of its base (#732: that can
+  start two CI runs, and the check later posted on the cancelled one does not count); never rebase or force-push a pushed branch.
   Parallel sessions all append to the one stack.
   Target main directly only for a good reason, said in the PR body: an urgent fix the owner wants alone, or work that
   must not wait on the stack. A stack merges into main whole, but `Closes #N` fires only for the lowest PR: close the
