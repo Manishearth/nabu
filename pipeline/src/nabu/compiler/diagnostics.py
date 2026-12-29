@@ -387,7 +387,8 @@ _LINTS = [
         "curriculum.never-introduced",
         "error",
         5,
-        "A sentence writes a lexeme or names a rule that no node introduces.",
+        "A sentence writes a lexeme or names a rule that no node introduces. A zero is given from "
+        "the start (ADR 0159): it needs none.",
     ),
     Lint(
         "curriculum.feature-value",
@@ -525,7 +526,8 @@ _LINTS = [
         5,
         "A closed lexeme of the language's lexicon that a closed-first track never introduces "
         "(ADR 0162): the track teaches every closed lexeme, but for one that stands inside a "
-        "composite the track introduces (ADR 0170), taught through it.",
+        "composite the track introduces (ADR 0170), taught through it, and a zero, given from the "
+        "start (ADR 0159).",
     ),
     Lint(
         "track.open-lexeme",

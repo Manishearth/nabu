@@ -2248,10 +2248,15 @@ class Taught:
     on: dict[str, dict[str, int]] = field(default_factory=lambda: {})
     #: Where each is introduced on each track, for a diagnostic.
     where_on: dict[str, dict[str, Loc]] = field(default_factory=lambda: {})
+    #: The language's zero lexemes: the unmarked default, so given from the start (ADR 0159).
+    zeros: set[str] = field(default_factory=lambda: set())
 
     def introduced_at(self, teachable: str, position: int) -> int | None:
-        """The place where the track of `position` introduces a teachable, or None."""
-        return self.on.get(self.track_of[position], {}).get(teachable)
+        """The place where the track of `position` introduces a teachable, or None. A zero no node
+        of the track names is given from its first place: what is taught is what marks a word
+        against it. A node may name one, to say where that contrast is taught."""
+        given = 0 if teachable in self.zeros else None
+        return self.on.get(self.track_of[position], {}).get(teachable, given)
 
     @property
     def introduced(self) -> set[str]:
@@ -2287,7 +2292,7 @@ def _taught(ctx: Ctx, units: list[Unit]) -> Taught:
         return None if teachable in letters else "is no letter a unit lists"
 
     merging = lang.declared.requires is not None
-    out = Taught()
+    out = Taught(zeros={str(e.id) for e in lang.lexicon.lexemes if is_zero(e)})
     position = 0
     for unit in units:
         introduced = out.on.setdefault(unit.track, {})
@@ -2484,8 +2489,8 @@ def _tracks(ctx: Ctx, course: CourseSource, doc: Doc, units: list[Unit], taught:
         }
         for entry in ctx.lang.lexicon.lexemes:
             # A derivational pattern (a function head) is no token's: nothing introduces it
-            # (ADR 0163).
-            if entry.head is not None or str(entry.id) in inside:
+            # (ADR 0163). A zero is given, never taught (ADR 0159).
+            if entry.head is not None or is_zero(entry) or str(entry.id) in inside:
                 continue
             if ctx.lang.is_closed(entry) and str(entry.id) not in introduced:
                 diags.report(

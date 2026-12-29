@@ -586,7 +586,8 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
 - What is learned is lexemes only, zeros included, never a feature value (values are names: labels, feedback). A rule
   branch is a memory under its lexeme. A card credits a lexeme only where the prompt decides it against its competitors;
   a zero only beside an audible one. A zero (`zero`: has `on`, writes nothing) is credited where shown, never asked or
-  due alone, no word-parts tile; a silent zero (`silent`) is never a part. A merged lexeme is a part from the node that
+  due alone, no word-parts tile; a silent zero (`silent`) is never a part. It is the unmarked
+  default, given from the start: no node need introduce it (`Taught.introduced_at`). A merged lexeme is a part from the node that
   introduces it. Credit reads a token's heard merged lexemes (`partIdsOf`). Feedback names swapped lexemes
   (`lexemeSwaps`); credit misses only them (`swappedValues`).
 - Merging across words is the same merge (`realisePhrase`): a word merges onto its head's phrase by language.yaml

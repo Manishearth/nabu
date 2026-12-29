@@ -94,12 +94,6 @@ EXPECTED_WARNINGS = {
         # ḥaqqgä (s.18.30): Schluessel reads the dative after qq voiced; the rules give ḥaqqkä.
         ("form.reading", "lexeme:dargah-haqq+lexeme:dat chg-Latn/schluessel"),
     },
-    "bar": {
-        # No sentence uses def, the zero that brings der's definiteness onto an adjective (#179).
-        # An ending no lesson writes (an adjective's after der, koan's feminine dative, #252) is no
-        # gate target (#359).
-        ("track.closed-untaught", "closed-first never introduces the closed lexeme lexeme:def"),
-    },
     "hbo": {
         # The -î of father and brother before an owner: both words are in the lessons and no other
         # has it, so no gate can ask it (#738, for the owner).

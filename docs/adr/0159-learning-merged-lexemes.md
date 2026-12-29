@@ -108,7 +108,12 @@ answer could have held one of them.**
      unit 10). Each was introduced by the first lesson, at or after the one that introduced the value that marks it
      out (the value the fewest lexemes bring: the jussive's Mood=Jus, not the Aspect=Imp it shares), whose sentences
      use it; one whose values no lesson taught (apc's persons), by its first use. A heard merged lexeme no node
-     introduces is `curriculum.never-introduced`.
+     introduces is `curriculum.never-introduced`, but for a zero.
+   - **A zero is the unmarked default** (amended 2026-12-29; the owner: "Nabu treats a zero morpheme as unmarked,
+     default"). It is given from the start: no node has to introduce it, whatever stands against it in the lexicon
+     (apc's singular against a dual no lesson has reached), and a closed-first track need not teach it. What is
+     taught is what marks a word against it. A node may still name a zero, to say where that contrast is taught: it
+     is a part from there, as before. Credit by contrast (above) stays.
    - **i+1 counts what writes something.** A zero comes in beside the lexemes that write in its place, which are
      counted; a zero is not. Four sentences were reordered within their lessons (sk), and bar's 3sg -t is taught with
      sein, after the greeting Wia geat's? met whole.
