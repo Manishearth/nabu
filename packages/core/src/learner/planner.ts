@@ -194,6 +194,13 @@ const SKILL_EASY = 0.65;
  * evidence. Tuned against the simulation (REVIEW on real logs).
  */
 const SKILL_START = 3;
+
+/**
+ * How far below its target a session may come out to take a card that shows a rule or tells one apart (ADR 0172 §6): held
+ * to the target alone, a session in five had room for one, and what the learner knew of the rules went unasked. REVIEW:
+ * tuned on the simulated learner who learns rules (test/rules-simulation.test.ts).
+ */
+const RULE_SLACK = 0.05;
 const NO_PULL: ReadonlySet<string> = new Set();
 /** The skills that are shown by typing: a lexeme produced, a feature value chosen (ADR 0146). */
 const PRODUCED: ReadonlySet<Skill> = new Set<Skill>(["produce", "choose"]);
@@ -686,7 +693,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   // gentlest card would never be asked it at all (hbo, with no listening slot: no typed sentence in a
   // month). One card a session, while one can be taken.
   const takeable = (facet: Facet, remaining: readonly Candidate[]): boolean => remaining.some((c) => allowed(c) && !selfRated(c) && shows(c, facet));
-  const affordableOf = (wanted: (c: Candidate) => boolean, remaining: readonly Candidate[]): boolean => {
+  const affordableOf = (wanted: (c: Candidate) => boolean, remaining: readonly Candidate[], slack = 0): boolean => {
     const open = remaining.filter((c) => allowed(c) && !selfRated(c));
     const gentlest = open.filter(wanted).sort((a, b) => b.p - a.p)[0];
     if (gentlest === undefined) return false;
@@ -697,7 +704,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
       .sort((a, b) => b - a)
       .slice(0, Math.max(0, size - chosen.length - 1));
     const sum = counted.reduce((a, x) => a + x.p, 0) + gentlest.p + rest.reduce((a, p) => a + p, 0);
-    return sum / (counted.length + 1 + rest.length) >= target;
+    return sum / (counted.length + 1 + rest.length) >= target - slack;
   };
   // Every new part is presented in its lesson (a hard constraint): while a new part an allowed exercise
   // can present is not yet in the plan, only such exercises qualify (new words first, as ordered
@@ -760,7 +767,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
       ? quotas.filter((q) => q.picked < q.quota && (affordable(q.facet, remaining) || (q.first && q.picked === 0 && takeable(q.facet, remaining)))).sort((a, b) => a.picked / a.quota - b.picked / b.quota)[0]
       : undefined;
     // The built words' own slots: once the sentences' slots are settled (filled, or none left to fill).
-    const building = !mustPresent && owed === undefined && !builtWordsWait ? buildSlots.find((x) => !x.built && affordableOf(x.wanted, remaining)) : undefined;
+    const building = !mustPresent && owed === undefined && !builtWordsWait ? buildSlots.find((x) => !x.built && affordableOf(x.wanted, remaining, x.wanted === builds ? 0 : RULE_SLACK)) : undefined;
     // The nearest gate's skills come first (`pull` lists them so): a gate waiting on one skill is not passed over for
     // the words of one waiting on many.
     const pullKey =

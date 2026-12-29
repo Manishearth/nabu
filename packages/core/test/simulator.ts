@@ -19,10 +19,13 @@ import {
   placementEvidence,
   placementOf,
   placementTest,
-  plan, replayAtoms,
+  plan,
   practiceFirst,
+  replayAtoms,
   type LearnerState,
 } from "../src/learner/index.ts";
+import { atomsOf } from "../src/learner/atoms.ts";
+import { supplies } from "../src/learner/state.ts";
 import { lessonNodes, onTrack, runTest, seededRng, skillOf, type Exercise, type Rng, type TemplateId } from "../src/lesson/index.ts";
 import type { CourseView } from "../src/lesson/index.ts";
 import { eventFactory, loadCourse, manifestOf } from "./learner-fixtures.ts";
@@ -38,7 +41,55 @@ interface Truth {
   readonly part: Map<string, number>;
   /** Memory per (part, skill): stability in days and last practice. */
   readonly memory: Map<string, { s: number; last: number }>;
+  /** What they know of the language's rules, where the run asks it (`SimulationOptions.rules`). */
+  readonly rules?: Rules | undefined;
 }
+
+/**
+ * A learner's rules (ADR 0172 §6): knowing an atom, they make it on any word; not knowing it, they recall the word's
+ * form as they met it, else write another ending or none. A rule is learned from the words it is met on, each new
+ * word saying more than one met again, and more by one they had to supply or tell apart than by one they read.
+ */
+interface Rules {
+  readonly course: CourseView;
+  readonly rng: Rng;
+  /** How readily they generalize: the chance that one new word, read, gives them the rule. */
+  readonly rate: number;
+  readonly known: Set<string>;
+  /** The words each atom was met on, `atom host`, with the memory of that form. */
+  readonly forms: Map<string, { s: number; last: number }>;
+}
+
+/** How likely a learner who neither knows the atom nor recalls the form is to write it: seldom, but for the elsewhere form. REVIEW */
+const GUESSED = 0.2;
+const GUESSED_ELSE = 0.6;
+/** What a word supplied right, or told apart, teaches beside one read; and one met before beside a new one. REVIEW */
+const SUPPLIED = 3;
+const AGAIN = 0.2;
+
+/** The chance that every ending the card has the learner supply comes out right. */
+const rulesP = (rules: Rules, ex: Exercise, now: number): number => {
+  if (!supplies(ex.template, "asks" in ex ? ex.asks : undefined) && ex.template !== "tell-apart") return 1;
+  return atomsOf(rules.course, ex).reduce((p, { atom, host }) => {
+    if (rules.known.has(atom)) return p;
+    const form = rules.forms.get(`${atom} ${host}`);
+    const recalled = form === undefined ? 0 : Math.pow(0.9, (now - form.last) / DAY / form.s);
+    const guessed = atom.endsWith("|else") ? GUESSED_ELSE : GUESSED;
+    return p * (recalled + (1 - recalled) * guessed);
+  }, 1);
+};
+
+const learnRules = (rules: Rules, ex: Exercise, correct: boolean, now: number): void => {
+  const works = correct && (supplies(ex.template, "asks" in ex ? ex.asks : undefined) || ex.template === "tell-apart");
+  // A gate missed shows nothing (ADR 0173 §2).
+  if (!correct && (ex.template === "gate-produce" || ex.template === "gate-understand")) return;
+  for (const { atom, host } of atomsOf(rules.course, ex)) {
+    const key = `${atom} ${host}`;
+    const form = rules.forms.get(key);
+    rules.forms.set(key, { s: form === undefined ? 1 : correct ? form.s * 1.5 : Math.max(0.3, form.s * 0.6), last: now });
+    if (rules.rng.next() < rules.rate * (works ? SUPPLIED : 1) * (form === undefined ? 1 : AGAIN)) rules.known.add(atom);
+  }
+};
 
 const TRUE_TEMPLATE: Readonly<Record<TemplateId, number>> = {
   "select-image": -1.2,
@@ -100,7 +151,8 @@ const trueP = (truth: Truth, ex: Exercise, now: number, rng: Rng): number => {
     return truth.part.get(part) as number;
   });
   const b = TRUE_TEMPLATE[ex.template] + (parts.length === 0 ? 0 : parts.reduce((a, c) => a + c, 0) / parts.length);
-  return 1 / (1 + Math.exp(-(truth.theta - b + 2.5 * (r - 0.5))));
+  const p = 1 / (1 + Math.exp(-(truth.theta - b + 2.5 * (r - 0.5))));
+  return truth.rules === undefined ? p : p * rulesP(truth.rules, ex, now);
 };
 
 /**
@@ -110,6 +162,7 @@ const trueP = (truth: Truth, ex: Exercise, now: number, rng: Rng): number => {
 const latencyOf = (ex: Exercise, p: number, rng: Rng): number => Math.round((2000 + 900 * ex.parts.length) * Math.exp(0.35 * gauss(rng)) * (1 + 0.8 * (1 - p)));
 
 const practise = (truth: Truth, ex: Exercise, correct: boolean, now: number): void => {
+  if (truth.rules !== undefined) learnRules(truth.rules, ex, correct, now);
   const grow = (gain: number): number => 1 + gain * truth.learning;
   for (const part of creditedParts(ex)) {
     const key = `${part}|${skillOf(ex.template, part)}`;
@@ -129,6 +182,8 @@ export interface Result {
   readonly byMode: Readonly<Record<string, { n: number; ok: number; p: number }>>;
   /** The days the learner kept at it: `days`, or fewer where `until` held first. */
   readonly days: number;
+  /** The atoms the learner truly knows at the end, where the run asks it (`rules`). */
+  readonly knows?: ReadonlySet<string> | undefined;
 }
 
 export interface SimulationOptions {
@@ -161,6 +216,11 @@ export interface SimulationOptions {
    * before the first day, answering a probe right where they know all its parts (ADR 0180 #282).
    */
   readonly placed?: number;
+  /**
+   * A learner who has to learn the rules too, by how readily they generalize (`Rules.rate`): without it, words and
+   * their endings alone, as the planner's calibration was tuned.
+   */
+  readonly rules?: number;
   /** Stops at the end of the first day after which this holds of the learner's state: a check that needs only a start. */
   readonly until?: (state: LearnerState) => boolean;
 }
@@ -211,7 +271,9 @@ export const simulate = (
   const events = eventFactory(course, manifestOf(courseId).id);
   const rng = seededRng(seed);
   const drawn = gauss(rng);
-  const truth: Truth = { theta: ability + ABILITY_SD * (options.spread ?? drawn), learning: options.learning ?? 1, template: TRUE_TEMPLATE, part: new Map(), memory: new Map() };
+  // Draws of their own, so that the rest of the run draws as it does without them.
+  const rules: Rules | undefined = options.rules === undefined ? undefined : { course, rng: seededRng(seed + 7919), rate: options.rules, known: new Set(), forms: new Map() };
+  const truth: Truth = { theta: ability + ABILITY_SD * (options.spread ?? drawn), learning: options.learning ?? 1, template: TRUE_TEMPLATE, part: new Map(), memory: new Map(), rules };
   let state: LearnerState = emptyLearnerState();
   const log: LearnerEvent[] = [];
   const apply = (e: LearnerEvent): void => {
@@ -286,5 +348,5 @@ export const simulate = (
       apply(events.completed(request.mode, request.mode === "lesson" ? request.node : undefined, { exercises: p.exercises.length, correctFirstTry: firstRight, retries }));
     }
   }
-  return { firstTries, correct, sessions, lessons, predicted, templates, byMode, days: day };
+  return { firstTries, correct, sessions, lessons, predicted, templates, byMode, days: day, knows: rules?.known };
 };

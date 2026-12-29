@@ -64,16 +64,20 @@ export const wordsToTell = (course: CourseView, state: LearnerState, atoms: Atom
 
 const toldApart = (memory: AtomMemory | undefined): boolean => memory !== undefined && Object.keys(memory.told).length > 0;
 
-/** What would be new evidence, the atoms with the fewest words shown first (§6), of those the ones told apart, then in the path's order. */
+/**
+ * What would be new evidence, the atoms with the fewest words shown first (§6), of those the ones met on the most words
+ * (likeliest to be known by now), then the ones told apart, then in the path's order.
+ */
 const ranked = <T>(of: readonly T[], pairsOf: (x: T) => readonly BundleAtom[], atoms: AtomMemories, today: string): readonly { readonly x: T; readonly wanted: readonly BundleAtom[] }[] =>
   of
     .flatMap((x) => {
       const wanted = newOf(pairsOf(x), atoms, today);
       const shown = Math.min(...wanted.map(({ atom }) => Object.keys(atoms.get(atom)?.shown ?? {}).length));
       const unseen = wanted.some(({ atom }) => toldApart(atoms.get(atom))) ? 0 : 1;
-      return wanted.length === 0 ? [] : [{ x, wanted, shown, unseen }];
+      const met = Math.min(...wanted.map(({ atom }) => Object.keys(atoms.get(atom)?.seen ?? {}).length));
+      return wanted.length === 0 ? [] : [{ x, wanted, shown, unseen, met }];
     })
-    .sort((a, b) => a.shown - b.shown || a.unseen - b.unseen);
+    .sort((a, b) => a.shown - b.shown || b.met - a.met || a.unseen - b.unseen);
 
 /** Up to `OFFERED` cards, each for an atom none before it is for. */
 const offered = <T, C>(of: ReturnType<typeof ranked<T>>, make: (x: T, wanted: readonly BundleAtom[]) => C | undefined): readonly C[] => {
