@@ -73,7 +73,7 @@ const grammarOf = (args: Args): Grammar => {
   const lang = languageOf(args);
   const had = grammars.get(lang);
   if (had !== undefined) return had;
-  const made = openGrammar({ format: FORMAT, id: String(args["lang"] ?? "given"), ...sources.get(lang), orthographies: {}, schemes: {}, glossLabels: loadGlossLabels() });
+  const made = openGrammar({ format: FORMAT, id: typeof args["lang"] === "string" ? args["lang"] : "given", ...sources.get(lang), orthographies: {}, schemes: {}, glossLabels: loadGlossLabels() });
   if (!made.ok) throw new Error(`language: ${made.error.join("; ")}`);
   grammars.set(lang, made.value);
   return made.value;
