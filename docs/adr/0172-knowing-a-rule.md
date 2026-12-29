@@ -443,4 +443,30 @@ atoms in a simulated month, not 5. In this order (six learners each) the card mo
 track, where the able learner established 11 atoms and not 8; elsewhere the difference is one atom at most either way, and
 success stays within a point. Phrase rules (agreement, government) are not asked yet: that is §8's last step.
 
+**The simulated learner of rules** (step 7, 2026-12-28; `rules` in core's test/simulator.ts): knowing an atom, they write it
+on any word; not knowing it, they recall the word's form as they met it, else guess. Each new word met with an atom may
+give them the rule, one they supplied or told apart three times as likely as one they read. The numbers are guesses
+(REVIEW). They answer two questions, over months of six learners each on uz and chg, both
+tracks, able (1.3) and weak (0.4):
+
+- *Is "established" true?* Mostly: about nine in ten of the atoms the app calls established were known to the learner. It
+  is late rather than wrong: uz's able learner knows about 16 atoms after a month, and had shown 1 to 3.
+- *What holds it back?* Room, and asking too soon. Words to build were there to ask from the second week, but a session took
+  one only where it could and still reach its target success, about one in five; and of those built only 25 to 40% came
+  out right. So the two slots that ask a rule may now bring a session's expected success 5 points under its target
+  (`RULE_SLACK`), and of the atoms shown on equally few words the one met on the most comes first.
+
+Atoms the able learner establishes in a month, and first tries right:
+
+| track | before | now |
+|---|---|---|
+| uz, main | 3.3 (77.5%) | 5.8 (76.5%) |
+| uz, closed-first | 1.2 (78.2%) | 4.3 (77.0%) |
+| chg, main | 7.2 (76.5%) | 8.5 (74.5%) |
+| chg, closed-first | 2.3 (79.3%) | 2.8 (78.4%) |
+
+The weak learner is asked a few more words (5 to 14 a month, not 3 to 11) and loses up to two points of success. Taking the
+slot whatever it costs would show more still on uz (7.2 and 6.0 before the new order), but it asks the weak learner as
+much as the able one: some 30 words a month, most of them wrong.
+
 What is left of §8 is [#600](https://github.com/iwsfutcmd/nabu/issues/600).

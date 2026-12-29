@@ -691,7 +691,8 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   take the atom and one that does not, `like`/`unlike`), one of each a session; a composed sentence that uses a rule on
   a new word (its `atoms`; `sentencesToUse`, once a word built has shown the rule) shares the built word's slot. `plan`
   asks them only where given `atoms` (`replayAtoms` of the course's log; the web's `atomsFor`, the e2e solver, the
-  simulator).
+  simulator). Tune them only against the simulated learner who learns rules (`rules` in test/simulator.ts,
+  test/rules-simulation.test.ts).
 
 ## Losses and labels (ADR 0148, 0153)
 - A profile states what its orthography writes of the sound (`sound`, `stress`, `correspondences`; Katantra's spec/sound.md):

@@ -20,7 +20,7 @@
  * rule's in the orthography answered in. Not a closed-class word or one word's own form (a lexeme's memories), nor a
  * reading's (a typed answer writes no reading). REVIEW: the grades are FSRS's Good and Again, as a first guess.
  */
-import type { AnswerSubmitted, BundleGateTest, BundleSentence, DisplayedLexeme, LearnerEvent, LexemeId, TaggedText, Token } from "@nabu/schema";
+import type { AnswerSubmitted, BundleAtom, BundleGateTest, BundleSentence, DisplayedLexeme, LearnerEvent, LexemeId, TaggedText, Token } from "@nabu/schema";
 import type { CourseView } from "../lesson/course.ts";
 import { targetLexeme } from "../lesson/gate.ts";
 import { baseIdOf, lexemesOf } from "../lesson/lexemes.ts";
@@ -50,20 +50,15 @@ export const atomEstablished = (memory: AtomMemory | undefined): boolean => memo
 export const atomKnown = (memory: AtomMemory | undefined, now: string): boolean =>
   atomEstablished(memory) && memory?.card !== undefined && recallOf(memory.card, now) >= DESIRED_RETENTION;
 
-interface Pair {
-  readonly atom: string;
-  readonly host: LexemeId;
-}
-
 interface AtomIndex {
   /** The atoms each sentence writes, by its id (a lesson's, a gate's, a composed one's; a word's to build), on which word. */
-  readonly bySentence: ReadonlyMap<string, readonly Pair[]>;
+  readonly bySentence: ReadonlyMap<string, readonly BundleAtom[]>;
   /** Every lexeme each sentence writes. */
   readonly lexemes: ReadonlyMap<string, ReadonlySet<LexemeId>>;
   /** Every atom the course writes on a word, whichever sentence does. */
   readonly byHost: ReadonlyMap<LexemeId, ReadonlySet<string>>;
   /** What each word to tell apart asks, by its id. */
-  readonly contrasts: ReadonlyMap<string, Pair>;
+  readonly contrasts: ReadonlyMap<string, BundleAtom>;
 }
 
 const RULES: ReadonlySet<BundleGateTest["kind"]> = new Set<BundleGateTest["kind"]>(["allomorph", "rule", "affix", "spell"]);
@@ -89,11 +84,11 @@ const atomIndex = (course: CourseView): AtomIndex => {
       .filter((t) => RULES.has(t.kind) && (t.kind !== "spell" || t.target.startsWith(spelling)))
       .map((t) => t.target),
   );
-  const bySentence = new Map<string, readonly Pair[]>();
+  const bySentence = new Map<string, readonly BundleAtom[]>();
   const lexemes = new Map<string, ReadonlySet<LexemeId>>();
   const lexemesIn = (tokens: readonly Token[]): ReadonlySet<LexemeId> => new Set(tokens.flatMap(lexemesOf).flatMap((l) => [l.lexeme, ...(l.merged ?? [])]));
   const byHost = new Map<LexemeId, Set<string>>();
-  const byWord = new Map<string, readonly Pair[]>();
+  const byWord = new Map<string, readonly BundleAtom[]>();
   for (const s of units.flatMap((u): readonly BundleSentence[] => [...u.sentences, ...(u.gates ?? [])])) {
     const pairs = (s.atoms ?? []).filter((p) => atoms.has(p.atom));
     bySentence.set(s.id, pairs);
@@ -124,7 +119,7 @@ const atomIndex = (course: CourseView): AtomIndex => {
     bySentence.set(b.id, form.atoms.flatMap((atom) => (atoms.has(atom) ? [{ atom, host: b.host }] : [])));
   }
   // A word to tell apart is one the lessons write, with the atoms it has there.
-  const contrasts = new Map<string, Pair>();
+  const contrasts = new Map<string, BundleAtom>();
   for (const c of units.flatMap((u) => u.contrasts ?? [])) {
     const form = c.forms[orthography];
     if (form === undefined || !atoms.has(c.atom)) continue;
@@ -139,6 +134,10 @@ const atomIndex = (course: CourseView): AtomIndex => {
   return index;
 };
 
+/** The atoms an exercise's sentence writes (or its word, of one to build or tell apart), each on its word. */
+export const atomsOf = (course: CourseView, ex: { readonly item: string; readonly composed?: string | undefined }): readonly BundleAtom[] =>
+  atomIndex(course).bySentence.get(ex.composed ?? ex.item) ?? [];
+
 interface Draft {
   readonly seen: Record<LexemeId, string>;
   readonly shown: Record<LexemeId, string>;
@@ -147,7 +146,7 @@ interface Draft {
 }
 
 /** What an answer says of an atom: supplied right, missed, or nothing. */
-const saysOf = (e: AnswerSubmitted, pair: Pair, pairs: readonly Pair[]): "right" | "missed" | undefined => {
+const saysOf = (e: AnswerSubmitted, pair: BundleAtom, pairs: readonly BundleAtom[]): "right" | "missed" | undefined => {
   const statusOf = (part: string | undefined) => (part === undefined ? undefined : e.outcome.parts.find((c) => c.part === part)?.status);
   const lexeme = targetLexeme(pair.atom);
   const own = statusOf(lexeme);
@@ -239,7 +238,7 @@ export const replayAtoms = (course: CourseView, events: readonly LearnerEvent[])
 };
 
 /** A first try's part in the atoms' memories: each atom once a session, as the lexemes' cards are rated. */
-const answer = (e: AnswerSubmitted, pairs: readonly Pair[], of: (atom: string) => Draft, rated: Set<string>): void => {
+const answer = (e: AnswerSubmitted, pairs: readonly BundleAtom[], of: (atom: string) => Draft, rated: Set<string>): void => {
   if (e.attempt !== 1 || e.input.selfRating !== undefined || e.input.hinted === true || !supplies(e.exercise.template, e.exercise.asks)) return;
   for (const pair of pairs) {
     const says = saysOf(e, pair, pairs);
