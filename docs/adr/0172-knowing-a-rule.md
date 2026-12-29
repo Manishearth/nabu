@@ -440,7 +440,7 @@ rule), and the planner takes the one whose atom has the fewest words shown, as a
 built. It comes only once the rule was shown on a word built, where the course has one to build: a whole sentence is missed
 more easily, and a word missed is new no more. Asked before that, the able learner on uz's closed-first track established 2
 atoms in a simulated month, not 5. In this order (six learners each) the card moves little but on chg's closed-first
-track, where the able learner established 11 atoms and not 8; elsewhere the difference is under one atom either way, and
+track, where the able learner established 11 atoms and not 8; elsewhere the difference is one atom at most either way, and
 success stays within a point. Phrase rules (agreement, government) are not asked yet: that is §8's last step.
 
 **The simulated learner of rules** (step 7, 2026-12-28; `rules` in core's test/simulator.ts): knowing an atom, they write it
