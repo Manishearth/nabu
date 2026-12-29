@@ -253,9 +253,9 @@ def test_a_cell_says_what_it_is_made_of(core_cli: CoreCli, tmp_path: Path) -> No
 
 
 def test_a_number_no_other_is_heard_against_is_silent(core_cli: CoreCli) -> None:
-    """A noun's singular is a zero, learned against its plural (ADR 0159): silent on a noun whose
-    plural the lexicon does not give (apc bet), heard on one with a plural of its own (marra,
-    marrat). Else the first noun of the course would ask for a zero nothing teaches yet. So is the
+    """A noun's singular is a zero, learned against its other numbers (ADR 0159): silent on a noun
+    that has none (apc kahraba, electricity), heard on one with a dual (bet, beten) or a plural of
+    its own (marra, marrat). Else the first noun of the course would ask for a zero nothing teaches yet. So is the
     plural of a noun only ever plural (wlad, katantra#24), which never takes the singular."""
     _diags, compiled = compiled_course(core_cli, "apc")
     assert compiled is not None
@@ -270,7 +270,8 @@ def test_a_number_no_other_is_heard_against_is_silent(core_cli: CoreCli) -> None
                         }:
                             told = zero in {str(m) for m in lx.silent or []}
                             silent.setdefault((str(lx.lexeme), zero), set()).add(told)
-    assert silent[("lexeme:bet", "lexeme:sg")] == {True}
+    assert silent[("lexeme:kahraba", "lexeme:sg")] == {True}
+    assert silent[("lexeme:bet", "lexeme:sg")] == {False}
     assert silent[("lexeme:marra", "lexeme:sg")] == {False}
     assert silent[("lexeme:wlad", "lexeme:pl.noun")] == {True}
     assert ("lexeme:wlad", "lexeme:sg") not in silent

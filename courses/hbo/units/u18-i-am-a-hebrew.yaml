@@ -887,6 +887,20 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v12
     status: draft
+- id: s.18.69
+  node: hbo.u18.i-am-a-hebrew
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵם עִבְרִים׃
+      tokens: [{surface: הֵם, lexeme: hem, readings: {tiberian: hēm}}, {surface: עִבְרִים, lexemes: [{lexeme: ivri, surface: עִבְרִי, base: true}, {lexeme: mp, surface: ם}], readings: {tiberian: ʿiḇrîm}}]
+      reverse: |-
+        הם (עברים|עבריים)
+        (עברים|עבריים) הם
+  translations:
+    en: They are Hebrews.
+  provenance:
+    author: llm:claude@hbo-gentilics-v1
+    status: draft
 stories:
 - id: hbo.story.i-am-a-hebrew
   node: hbo.u18.story

@@ -30,7 +30,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 
 ## Closed-first track
 - apc's closed-first track: units/cf01-cf13 and cv01-cv08, both orthographies from one line of lexemes, Arabizi's
-  proclitics apart; docs/rules/apc-closed.md lists every closed lexeme with Kline's page. Its tokens pin their own
+  proclitics apart; docs/rules/apc-closed.md lists every closed lexeme with Kline's page.
+  The dual of a noun in -iyye (`llm:claude@apc-dual-v1`): lessons write shamsiyyten, the gates ask sayfiyyten. Never put sayfiyyten in a lesson. Its tokens pin their own
   vowel marks for a word the main track writes, so no main-track clip goes stale.
 
 ## Rules and spelling

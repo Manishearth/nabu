@@ -1070,6 +1070,58 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v4
     status: draft
+- id: s.cv07.145
+  node: apc.cv07.rain
+  forms:
+    apc-Arab/standard:
+      text: عندي شمسيتين.
+      tokens: [{surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: شمسيتين, lexemes: [{lexeme: shamsiyye, surface: شمسيت, base: true}, {lexeme: dual,
+              surface: ين}], vocalized: شَمْسِيّْتين}]
+      reverse: عندي شمسيتين
+    apc-Latn/arabizi:
+      text: 3endi shamseyyten.
+      tokens: [{surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: shamseyyten, lexemes: [{lexeme: shamsiyye, surface: shamseyyte, base: true},
+            {lexeme: dual, surface: n}]}]
+      reverse: 3endi shamseyyten
+  translations:
+    en: (I have|I've got) two umbrellas.
+  provenance:
+    author: llm:claude@apc-dual-v1
+    status: draft
+- id: s.cv07.146
+  node: apc.cv07.seasons
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بسّ صيفيتين.
+      tokens: [{surface: بسّ, lexeme: bas}, {surface: صيفيتين, lexemes: [{lexeme: sayfiyye, surface: صيفيت, base: true}, {lexeme: dual, surface: ين}], vocalized: صَيْفِيّْتين}]
+      reverse: بسّ صيفيتين
+    apc-Latn/arabizi:
+      text: bas sayfiyyten.
+      tokens: [{surface: bas, lexeme: bas}, {surface: sayfiyyten, lexemes: [{lexeme: sayfiyye, surface: sayfiyyte, base: true}, {lexeme: dual, surface: n}]}]
+      reverse: bas sayfiyyten
+  translations:
+    en: (Just|Only) two summers.
+  provenance:
+    author: llm:claude@apc-dual-v1
+    status: draft
+- id: s.cv07.147
+  node: apc.cv07.seasons
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بعد صيفيتين.
+      tokens: [{surface: بعد, lexeme: ba3d}, {surface: صيفيتين, lexemes: [{lexeme: sayfiyye, surface: صيفيت, base: true}, {lexeme: dual, surface: ين}], vocalized: صَيْفِيّْتين}]
+      reverse: بعد صيفيتين
+    apc-Latn/arabizi:
+      text: ba3d sayfiyyten.
+      tokens: [{surface: ba3d, lexeme: ba3d}, {surface: sayfiyyten, lexemes: [{lexeme: sayfiyye, surface: sayfiyyte, base: true}, {lexeme: dual, surface: n}]}]
+      reverse: ba3d sayfiyyten
+  translations:
+    en: After two summers.
+  provenance:
+    author: llm:claude@apc-dual-v1
+    status: draft
 stories:
 - id: apc.story.cv07
   node: apc.cv07.story
