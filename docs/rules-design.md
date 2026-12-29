@@ -317,7 +317,7 @@ type RealiseError = { kind: "no-rule"; cell } | { kind: "tie"; forms } | { kind:
   compiler through core-cli. `prepareGrading` adds the paradigm's spellings to its maps (apc about 1,200
   verb cells in each of two orthographies, es about 8,900); stage 4 times it on the perf harness, and fills
   the maps lazily per lexeme if it is too slow.
-- **core-cli ops:** `realise`, `realise-token`, `spell`, `paradigm`, each also in `batch`. As `statement`
+- **core-cli ops:** `realise`, `realise-token`, `spell`, `paradigm`, `words`, each also in `batch`. As `statement`
   does for projection vectors, a vector may pass a `language` object, so blocking is tested on a fixture.
 - **Vectors**, in both harnesses: `packages/katantra/vectors/realise.json` (`realise/blocking/*` on a fixture: a full
   form wins, a stem continues, a tie errs, a free tie does not, blocking off skips listed and keeps pinned,
