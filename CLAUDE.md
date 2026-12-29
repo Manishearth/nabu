@@ -23,10 +23,11 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   orthographies in packages/katantra/languages/ (**languages/** below), with how its rules were settled
   (languages/<lang>/notes/rules.md) and their tables (phrases.md, ...); reading schemes, keyboards and character tables beside
   it; the grammar's vectors in packages/katantra/vectors/ (ADR 0194), run by `pnpm conformance` beside conformance/, the app's own.
-- Edit it in place: `git -C packages/katantra switch main && git -C packages/katantra pull` first (a fresh checkout is on no
-  branch); after a rule changed `npm run notes <lang>` there, then `npm test`, commit and push there, straight to its main. Then
-  `git add packages/katantra` here names the new commit. `pnpm precheck` and CI fail (.github/scripts/katantra-on-main.sh) while
-  it has uncommitted edits or a commit not on Katantra's main. In a cloud session `add_repo` iwsfutcmd/katantra to push. Its data
+- Edit it in place, on a branch off the top of Katantra's open stack, or of its main where none is open (a fresh checkout is on no
+  branch); after a rule changed `npm run notes <lang>` there, then `npm test`, commit, push the branch and open a pull request
+  there, stacked as here (its CLAUDE.md, "Pull requests"; the owner, 2026-12-29). Then `git add packages/katantra` here names the
+  new commit. `pnpm precheck` and CI fail (.github/scripts/katantra-on-main.sh) while it has uncommitted edits or a commit not on
+  Katantra's main: a pull request here that needs one there is a draft, linked to it, until that one is merged. In a cloud session `add_repo` iwsfutcmd/katantra to push. Its data
   is CC BY 4.0. Nabu's own choices never go there: a lexeme's picture is in courses/images/lexemes/<lang>.yaml.
 - After a pull or a switch of branch: `git submodule update` (or once, `git config submodule.recurse true`). A new worktree or a
   plain clone has an empty packages/katantra until `pnpm i` or `git submodule update --init`.

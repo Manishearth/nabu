@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)/packages/katantra"
 if [ -n "$(git status --porcelain)" ]; then
   git status --short
-  echo "packages/katantra has edits that are not committed: commit and push them there, then git add packages/katantra here." >&2
+  echo "packages/katantra has edits that are not committed: commit them on a branch there and open a pull request, then git add packages/katantra here." >&2
   exit 1
 fi
 head=$(git rev-parse HEAD)
@@ -17,7 +17,7 @@ fi
 # A shallow checkout (CI's) has no history to ask.
 if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch --quiet --unshallow --filter=blob:none origin main; else git fetch --quiet origin main; fi
 git merge-base --is-ancestor "$head" FETCH_HEAD || {
-  echo "$head is not on Katantra's main: push it there first (its own tests run on it)." >&2
+  echo "$head is not on Katantra's main: its pull request there is merged first (its own tests run on it)." >&2
   exit 1
 }
 echo "packages/katantra is at $head, on Katantra's main."

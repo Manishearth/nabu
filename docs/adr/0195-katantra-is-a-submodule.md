@@ -15,8 +15,9 @@
 
 1. **`packages/katantra` is a Git submodule** of `iwsfutcmd/katantra`, at the path the copy had, so nothing that reads it changes.
    It is no pnpm workspace package: core links to it (`link:../katantra`), and none of its own tools are installed here.
-2. **A language is edited in place and committed there**, straight to Katantra's main, whose CI runs its tests (the owner). A
-   pull request here names the commit.
+2. **A language is edited in place and committed there**, by pull request, stacked as Nabu's are (amended 2026-12-29, the owner:
+   "Katantra should go to a PR approach, with the same stack system that Nabu uses"; until then straight to its main). A pull
+   request here names the commit, and is a draft until that one is merged.
 3. **What lands here names a commit of Katantra's main.** `.github/scripts/katantra-on-main.sh` says so in CI and in
    `pnpm precheck`, and that no edit is left uncommitted. The lock and its test are gone.
 4. **What changed there counts as changed here.** `git diff` names only the submodule, so `ci-changes.sh` and
@@ -33,5 +34,5 @@
 - `git pull` and `git switch` leave the submodule where it was, unless `submodule.recurse` is set.
 - The notes a language's folder brought in (`CLAUDE.md`, an import of its course's) are gone from there: the root CLAUDE.md says
   to read the course's.
-- A push to Katantra can precede the pull request that needs it. Nothing here moves until a commit here names it.
+- A merge in Katantra can precede the pull request that needs it. Nothing here moves until a commit here names it.
 - The bundles do not change.

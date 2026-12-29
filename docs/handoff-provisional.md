@@ -145,7 +145,7 @@ spellings by Moser.
 
 ## Working rules agreed in this chat
 
-- Changes land by pull request (CLAUDE.md, "Working in this repo"); a language's own files go to Katantra's main.
+- Changes land by pull request (CLAUDE.md, "Working in this repo"); a language's own files go to Katantra, by pull request there.
 - On a rejected push: fetch and merge (never rebase, never force), push, then tell the owner. Stop and ask if the
   merge conflicts, if the incoming commits touch the same files, or if history looks rewritten.
 - Read test output before pushing. A conformance vector once went red because of that.
