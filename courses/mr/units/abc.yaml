@@ -41,15 +41,15 @@ graphemes:
 - {id: 'grapheme:pa', gloss: {en: pa}, forms: {mr-Deva/standard: [प], mr-Latn/transcription: [pa]}, notes: {en: p with its a.}}
 - {id: 'grapheme:ba', gloss: {en: ba}, forms: {mr-Deva/standard: [ब], mr-Latn/transcription: [ba]}, notes: {en: b with its a.}}
 - {id: 'grapheme:ga', gloss: {en: ga (g as in go)}, forms: {mr-Deva/standard: [ग], mr-Latn/transcription: [ga]}, notes: {en: An upright stroke with a curl before it.}}
-- {id: 'grapheme:ja', gloss: {en: 'ja (j as in jam; dz before a, o, u in many words)'}, forms: {mr-Deva/standard: [ज], mr-Latn/transcription: [ja]}, notes: {en: 'As च: dz in many native words before a,
-      ā, o, u (जर dzar), j before i, ī, e.'}}
+- {id: 'grapheme:ja', gloss: {en: 'ja (dz as in adze, or ǰ, the j of jam)'}, forms: {mr-Deva/standard: [ज], mr-Latn/transcription: [ja]}, notes: {en: 'As च, two sounds: dz, written j here
+      (जर jar), and the j of jam, written ǰ (जेवण ǰevaṇ). Before i and ī always ǰ.'}}
 - {id: 'grapheme:e', gloss: {en: e (as in café)}, forms: {mr-Deva/standard: [ए], mr-Latn/transcription: [e]}, notes: {en: The vowel e where it begins a word (एक ek); after a consonant it is the sign े (के
       ke).}}
 - {id: 'grapheme:sign-e', gloss: {en: e after a consonant (े)}, forms: {mr-Deva/standard: [के], mr-Latn/transcription: [ke]}, notes: {en: 'A slanting stroke on the headline: के ke, ने ne.'}}
 - {id: 'grapheme:nna', gloss: {en: ṇa (n with the tongue curled back)}, forms: {mr-Deva/standard: [ण], mr-Latn/transcription: [ṇa]}, notes: {en: 'The retroflex n, common in Marathi (पाणी pāṇī, आणि āṇi,
       कोण koṇ).'}}
-- {id: 'grapheme:ca', gloss: {en: 'ca (ch as in church; ts before a, o, u in many words)'}, forms: {mr-Deva/standard: [च], mr-Latn/transcription: [ca]}, notes: {en: 'Marathi says it ts in most native words
-      before a, ā, o, u (चहा tsahā) and ch before i, ī, e: the spelling does not tell them apart.'}}
+- {id: 'grapheme:ca', gloss: {en: 'ca (ts as in cats, or č, the ch of church)'}, forms: {mr-Deva/standard: [च], mr-Latn/transcription: [ca]}, notes: {en: 'Two sounds, which the spelling does not tell apart:
+      ts, written c here (पाच pāc, चालणे cālṇe), and the ch of church, written č (चार čār, चहा čahā). Before i and ī always č.'}}
 - {id: 'grapheme:ya', gloss: {en: ya (y as in yes)}, forms: {mr-Deva/standard: [य], mr-Latn/transcription: [ya]}, notes: {en: y with its a.}}
 - {id: 'grapheme:sha', gloss: {en: śa (sh as in shall)}, forms: {mr-Deva/standard: [श], mr-Latn/transcription: [śa]}, notes: {en: sh. ष says the same in Marathi; the words decide which is written.}}
 - {id: 'grapheme:o', gloss: {en: o (as in go)}, forms: {mr-Deva/standard: [ओ], mr-Latn/transcription: [o]}, notes: {en: आ with the stroke of ए over it; after a consonant it is the sign ो (को ko).}}
@@ -82,8 +82,8 @@ graphemes:
 - {id: 'grapheme:sign-candra-o', gloss: {en: 'ô after a consonant (ॉ), the o of coffee'}, forms: {mr-Deva/standard: [कॉ], mr-Latn/transcription: [kô]}, notes: {en: 'The stroke ा with a moon over it, for
       the open o of English words: कॉफी kôphī. Where it begins a word it is ऑ (ऑफिस).'}}
 - {id: 'grapheme:ssa', gloss: {en: 'ṣa (sh, as श)'}, forms: {mr-Deva/standard: [ष], mr-Latn/transcription: [ṣa]}, notes: {en: 'Said as श in Marathi, mostly in words from Sanskrit (भाषा bhāṣā; क्ष in शिक्षक).'}}
-- {id: 'grapheme:jha', gloss: {en: jha (j with a breath; dzh in माझा)}, forms: {mr-Deva/standard: [झ], mr-Latn/transcription: [jha]}, notes: {en: 'Rare but for the possessives माझा, तुझा, where it says
-      dzh.'}}
+- {id: 'grapheme:jha', gloss: {en: 'jha (dz with a breath, or ǰh, the j of jam with a breath)'}, forms: {mr-Deva/standard: [झ], mr-Latn/transcription: [jha]}, notes: {en: 'Rare but for the possessives: माझा mājhā with dz, but माझी
+      māǰhī with the j of jam, as always before i and ī.'}}
 nodes:
 - {id: mr.abc.letters-1, kind: script, introduces: ['grapheme:aa', 'grapheme:sign-aa', 'grapheme:ka', 'grapheme:ma', 'grapheme:na', 'grapheme:ra', 'grapheme:la', 'grapheme:va', 'grapheme:ta'], alphabet: {
     orthography: mr-Deva/standard, lexemes: ['lexeme:ata', 'lexeme:lavkar', 'lexeme:kam', 'lexeme:nav', 'lexeme:kal', 'lexeme:ka.q']}}

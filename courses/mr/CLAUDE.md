@@ -14,7 +14,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   (the owner, 2026-12-13): ि/ी and ु/ू are fixed correspondences, free in proper nouns (`freeIn`, 2026-12-19: अमित or
   अमीत, never a spelling card), the vowel signs read as units of their own
   (`sound.splits`); श/ष are not stated. A transcription (scheme
-  `marathi-transcription`, ISO 15919 as said: mulgā, karto) is ruby, never typed or graded; `cd pipeline && uv run nabu
+  `marathi-transcription`, ISO 15919 as said, but c j for ts dz and č ǰ for ch j: mulgā, cālto, čār) is ruby, never typed or graded; `cd pipeline && uv run nabu
   readings ../courses/mr --scheme marathi-transcription` pins it from each token's form, never by hand.
 - A lexeme's form is that Latin (`_` a conjunct, `ṁ` the anusvara); the profiles' `spell` writes it. Merges from the
   start: a noun takes one lexeme for its case and number (`dir.sg`, `dir.pl`, `obl.sg`, `obl.pl`), an agreeing word a

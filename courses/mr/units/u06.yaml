@@ -88,7 +88,7 @@ sentences:
     mr-Deva/standard:
       text: मला चार आंबे हवे आहेत.
       tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: चार, lexeme: car, readings: {
-            marathi-transcription: cār}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}}, {surface: हवे, lexemes: [{lexeme: hava, base: true},
+            marathi-transcription: čār}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}}, {surface: हवे, lexemes: [{lexeme: hava, base: true},
             {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: have}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: मला चार आंबे हवे आहेत.
   translations:
@@ -99,7 +99,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आमच्या घरात सहा खोल्या आहेत.
-      tokens: [{surface: आमच्या, lexemes: [{lexeme: amca, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: āmcyā}}, {surface: घरात, lexemes: [{lexeme: ghar, surface: घरा, base: true},
+      tokens: [{surface: आमच्या, lexemes: [{lexeme: amca, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: āmčyā}}, {surface: घरात, lexemes: [{lexeme: ghar, surface: घरा, base: true},
             {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: gharāt}}, {surface: सहा, lexeme: saha, readings: {marathi-transcription: sahā}}, {surface: खोल्या, lexemes: [{
               lexeme: kholi, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: kholyā}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: |-
@@ -170,7 +170,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तुमच्या घरात किती लोक आहेत?
-      tokens: [{surface: तुमच्या, lexemes: [{lexeme: tumca, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: tumcyā}}, {surface: घरात, lexemes: [{lexeme: ghar, surface: घरा,
+      tokens: [{surface: तुमच्या, lexemes: [{lexeme: tumca, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: tumčyā}}, {surface: घरात, lexemes: [{lexeme: ghar, surface: घरा,
               base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: gharāt}}, {surface: किती, lexeme: kiti, readings: {marathi-transcription: kitī}}, {surface: लोक,
           lexemes: [{lexeme: lok, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: lok}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {
             marathi-transcription: āhet}}]
@@ -183,7 +183,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आमच्या घरात आठ लोक आहेत.
-      tokens: [{surface: आमच्या, lexemes: [{lexeme: amca, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: āmcyā}}, {surface: घरात, lexemes: [{lexeme: ghar, surface: घरा, base: true},
+      tokens: [{surface: आमच्या, lexemes: [{lexeme: amca, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: āmčyā}}, {surface: घरात, lexemes: [{lexeme: ghar, surface: घरा, base: true},
             {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: gharāt}}, {surface: आठ, lexeme: ath, readings: {marathi-transcription: āṭh}}, {surface: लोक, lexemes: [{lexeme: lok,
               base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: lok}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: |-
@@ -240,7 +240,7 @@ sentences:
     mr-Deva/standard:
       text: मी बाजारातून भाजी विकत घेते.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: बाजारातून, lexemes: [{lexeme: bajar, surface: बाजारा, base: true}, {lexeme: obl.sg}, {lexeme: tun,
-              surface: तून}], readings: {marathi-transcription: bājārātūn}}, {surface: भाजी, lexemes: [{lexeme: bhaji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhājī}}, {surface: विकत,
+              surface: तून}], readings: {marathi-transcription: bājārātūn}}, {surface: भाजी, lexemes: [{lexeme: bhaji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāǰī}}, {surface: विकत,
           lexeme: vikat, readings: {marathi-transcription: vikat}}, {surface: घेते, lexemes: [{lexeme: ghe, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: ghete}}]
       reverse: |-
         मी बाजारातून भाजी विकत घेते.
@@ -352,9 +352,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझी आई रोज भाजी आणते.
-      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhī}}, {surface: आई, lexemes: [{lexeme: ai, base: true, n: 2, head: 5, rel: nsubj}, {lexeme: dir.sg}],
+      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: māǰhī}}, {surface: आई, lexemes: [{lexeme: ai, base: true, n: 2, head: 5, rel: nsubj}, {lexeme: dir.sg}],
           readings: {marathi-transcription: āī}}, {surface: रोज, lexeme: roj, readings: {marathi-transcription: roj}}, {surface: भाजी, lexemes: [{lexeme: bhaji, base: true}, {lexeme: dir.sg}], readings: {
-            marathi-transcription: bhājī}}, {surface: आणते, lexemes: [{lexeme: an, base: true, n: 5}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: āṇte}}]
+            marathi-transcription: bhāǰī}}, {surface: आणते, lexemes: [{lexeme: an, base: true, n: 5}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: āṇte}}]
       reverse: माझी आई रोज भाजी आणते.
   translations:
     en: My (mother|mom|mum) brings vegetables every day.
@@ -395,7 +395,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: चहा आणा.
-      tokens: [{surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: आणा, lexemes: [{lexeme: an, base: true}, {lexeme: imp.pl}], readings: {
+      tokens: [{surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: आणा, lexemes: [{lexeme: an, base: true}, {lexeme: imp.pl}], readings: {
             marathi-transcription: āṇā}}]
       reverse: चहा आणा.
   translations:
@@ -431,7 +431,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझ्याकडे पैसे आहेत.
-      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {
+      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: māǰhyākaḍe}}, {
           surface: पैसे, lexemes: [{lexeme: paisa, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: paise}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: āhet}}]
       reverse: माझ्याकडे पैसे आहेत.
@@ -443,7 +443,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझ्याकडे पैसे नाहीत.
-      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {
+      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: māǰhyākaḍe}}, {
           surface: पैसे, lexemes: [{lexeme: paisa, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: paise}}, {surface: नाहीत, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: nāhīt}}]
       reverse: माझ्याकडे पैसे नाहीत.
@@ -457,7 +457,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तुमच्याकडे पैसे आहेत का?
-      tokens: [{surface: तुमच्याकडे, lexemes: [{lexeme: tumca, surface: तुमच्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: tumcyākaḍe}},
+      tokens: [{surface: तुमच्याकडे, lexemes: [{lexeme: tumca, surface: तुमच्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: tumčyākaḍe}},
         {surface: पैसे, lexemes: [{lexeme: paisa, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: paise}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: āhet}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
       reverse: तुमच्याकडे पैसे आहेत का?
@@ -469,7 +469,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: त्याच्याकडे गाडी आहे.
-      tokens: [{surface: त्याच्याकडे, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ca, surface: च्या}, {lexeme: obl}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: tyācyākaḍe}}, {surface: गाडी, lexemes: [{lexeme: gadi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāḍī}}, {surface: आहे, lexemes: [{lexeme: as,
+      tokens: [{surface: त्याच्याकडे, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ca, surface: च्या}, {lexeme: obl}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: tyāčyākaḍe}}, {surface: गाडी, lexemes: [{lexeme: gadi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāḍī}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: |-
         त्याच्याकडे गाडी आहे.
@@ -482,7 +482,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तिच्याकडे दहा पुस्तके आहेत.
-      tokens: [{surface: तिच्याकडे, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ca, surface: च्या}, {lexeme: obl}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: ticyākaḍe}}, {surface: दहा, lexeme: daha, readings: {marathi-transcription: dahā}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}],
+      tokens: [{surface: तिच्याकडे, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ca, surface: च्या}, {lexeme: obl}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: tičyākaḍe}}, {surface: दहा, lexeme: daha, readings: {marathi-transcription: dahā}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}],
           readings: {marathi-transcription: pustake}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: |-
         तिच्याकडे दहा पुस्तके आहेत.
@@ -495,7 +495,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आमच्याकडे दोन गाड्या आहेत.
-      tokens: [{surface: आमच्याकडे, lexemes: [{lexeme: amca, surface: आमच्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: āmcyākaḍe}}, {
+      tokens: [{surface: आमच्याकडे, lexemes: [{lexeme: amca, surface: आमच्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: āmčyākaḍe}}, {
           surface: दोन, lexeme: don, readings: {marathi-transcription: don}}, {surface: गाड्या, lexemes: [{lexeme: gadi, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: gāḍyā}}, {surface: आहेत,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: |-
@@ -568,7 +568,7 @@ sentences:
     mr-Deva/standard:
       text: बाजारात भाजी स्वस्त आहे.
       tokens: [{surface: बाजारात, lexemes: [{lexeme: bajar, surface: बाजारा, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: bājārāt}}, {surface: भाजी, lexemes: [
-            {lexeme: bhaji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhājī}}, {surface: स्वस्त, lexeme: svasta, readings: {marathi-transcription: svasta}}, {surface: आहे, lexemes: [
+            {lexeme: bhaji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāǰī}}, {surface: स्वस्त, lexeme: svasta, readings: {marathi-transcription: svasta}}, {surface: आहे, lexemes: [
             {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: बाजारात भाजी स्वस्त आहे.
   translations:
@@ -580,7 +580,7 @@ sentences:
     mr-Deva/standard:
       text: शिक्षिकांना चहा पाहिजे.
       tokens: [{surface: शिक्षिकांना, lexemes: [{lexeme: shikshika, base: true}, {lexeme: obl.pl}, {lexeme: la}], readings: {marathi-transcription: śikṣikāṁnā}}, {surface: चहा, lexemes: [{lexeme: caha,
-              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhije}}]
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhiǰe}}]
       reverse: शिक्षिकांना चहा पाहिजे.
   translations:
     en: The (teachers|women teachers) want tea.
@@ -626,7 +626,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझ्याकडे ऐंशी रुपये आहेत.
-      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {
+      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: māǰhyākaḍe}}, {
           surface: ऐंशी, lexeme: ainshi, readings: {marathi-transcription: aiṁśī}}, {surface: रुपये, lexemes: [{lexeme: rupaya, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: rupaye}},
         {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: माझ्याकडे ऐंशी रुपये आहेत.
@@ -754,7 +754,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आजी लोणी आणते.
-      tokens: [{surface: आजी, lexemes: [{lexeme: aji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ājī}}, {surface: लोणी, lexemes: [{lexeme: loni, surface: लोण, base: true}, {lexeme: dir.sg,
+      tokens: [{surface: आजी, lexemes: [{lexeme: aji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āǰī}}, {surface: लोणी, lexemes: [{lexeme: loni, surface: लोण, base: true}, {lexeme: dir.sg,
               surface: ी}], readings: {marathi-transcription: loṇī}}, {surface: आणते, lexemes: [{lexeme: an, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: āṇte}}]
       reverse: आजी लोणी आणते.
   translations:
@@ -990,8 +990,8 @@ sentences:
     mr-Deva/standard:
       text: सीमा माझ्या आजीकडे जाते.
       tokens: [{surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: माझ्या, lexemes: [{lexeme: maza, surface: माझ, base: true}, {
-              lexeme: obl.sg, surface: ्या}, {lexeme: f}], readings: {marathi-transcription: mājhyā}}, {surface: आजीकडे, lexemes: [{lexeme: aji, base: true}, {lexeme: obl.sg}, {lexeme: kade}], readings: {
-            marathi-transcription: ājīkaḍe}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: jāte}}]
+              lexeme: obl.sg, surface: ्या}, {lexeme: f}], readings: {marathi-transcription: māǰhyā}}, {surface: आजीकडे, lexemes: [{lexeme: aji, base: true}, {lexeme: obl.sg}, {lexeme: kade}], readings: {
+            marathi-transcription: āǰīkaḍe}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: jāte}}]
       reverse: सीमा माझ्या आजीकडे जाते.
   translations:
     en: (Seema goes to my grandmother's place|Seema goes to my grandmother's house|Seema is going to my grandmother's place).
@@ -1046,7 +1046,7 @@ sentences:
     mr-Deva/standard:
       text: तीन खुर्च्या तिथे आहेत.
       tokens: [{surface: तीन, lexeme: tin, readings: {marathi-transcription: tīn}}, {surface: खुर्च्या, lexemes: [{lexeme: khurci, surface: खुर्च, base: true}, {lexeme: dir.pl, surface: ्या}], readings: {
-            marathi-transcription: khurcyā}}, {surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
+            marathi-transcription: khurčyā}}, {surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}],
           readings: {marathi-transcription: āhet}}]
       reverse: तीन खुर्च्या तिथे आहेत.
   translations:
@@ -1073,7 +1073,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: विद्यार्थ्यांची गाडी तिथे आहे.
-      tokens: [{surface: विद्यार्थ्यांची, lexemes: [{lexeme: vidyarthi, base: true}, {lexeme: obl.pl}, {lexeme: ca}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: vidyārthyāṁcī}}, {
+      tokens: [{surface: विद्यार्थ्यांची, lexemes: [{lexeme: vidyarthi, base: true}, {lexeme: obl.pl}, {lexeme: ca}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: vidyārthyāṁčī}}, {
           surface: गाडी, lexemes: [{lexeme: gadi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāḍī}}, {surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: आहे,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: विद्यार्थ्यांची गाडी तिथे आहे.
@@ -1099,7 +1099,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तिथे चार डॉक्टर आहेत.
-      tokens: [{surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: चार, lexeme: car, readings: {marathi-transcription: cār}}, {surface: डॉक्टर, lexemes: [{lexeme: daktar,
+      tokens: [{surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: चार, lexeme: car, readings: {marathi-transcription: čār}}, {surface: डॉक्टर, lexemes: [{lexeme: daktar,
               base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: ḍôkṭar}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: तिथे चार डॉक्टर आहेत.
   translations:
@@ -1111,7 +1111,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: खुर्च्या पांढऱ्या आहेत.
-      tokens: [{surface: खुर्च्या, lexemes: [{lexeme: khurci, surface: खुर्च, base: true}, {lexeme: dir.pl, surface: ्या}], readings: {marathi-transcription: khurcyā}}, {surface: पांढऱ्या, lexemes: [{lexeme: pandhra,
+      tokens: [{surface: खुर्च्या, lexemes: [{lexeme: khurci, surface: खुर्च, base: true}, {lexeme: dir.pl, surface: ्या}], readings: {marathi-transcription: khurčyā}}, {surface: पांढऱ्या, lexemes: [{lexeme: pandhra,
               surface: पांढऱ, base: true}, {lexeme: dir.pl, surface: ्या}, {lexeme: f}], readings: {marathi-transcription: pāṁḍhryā}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
             {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: खुर्च्या पांढऱ्या आहेत.
@@ -1125,7 +1125,7 @@ sentences:
     mr-Deva/standard:
       text: आई भाज्या विकते.
       tokens: [{surface: आई, lexemes: [{lexeme: ai, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āī}}, {surface: भाज्या, lexemes: [{lexeme: bhaji, surface: भाज, base: true}, {lexeme: dir.pl,
-              surface: ्या}], readings: {marathi-transcription: bhājyā}}, {surface: विकते, lexemes: [{lexeme: vik, surface: विक, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: े}, {lexeme: f}],
+              surface: ्या}], readings: {marathi-transcription: bhāǰyā}}, {surface: विकते, lexemes: [{lexeme: vik, surface: विक, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: े}, {lexeme: f}],
           readings: {marathi-transcription: vikte}}]
       reverse: आई भाज्या विकते.
   translations:
@@ -1207,7 +1207,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तिथे चार शिक्षिका आहेत.
-      tokens: [{surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: चार, lexeme: car, readings: {marathi-transcription: cār}}, {surface: शिक्षिका, lexemes: [{lexeme: shikshika,
+      tokens: [{surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: चार, lexeme: car, readings: {marathi-transcription: čār}}, {surface: शिक्षिका, lexemes: [{lexeme: shikshika,
               base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: śikṣikā}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: तिथे चार शिक्षिका आहेत.
   translations:
@@ -1231,7 +1231,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मुलींची खोली तिथे आहे.
-      tokens: [{surface: मुलींची, lexemes: [{lexeme: mulgi, surface: मुलीं, base: true}, {lexeme: obl.pl}, {lexeme: ca, surface: ची}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mulīṁcī}},
+      tokens: [{surface: मुलींची, lexemes: [{lexeme: mulgi, surface: मुलीं, base: true}, {lexeme: obl.pl}, {lexeme: ca, surface: ची}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mulīṁčī}},
         {surface: खोली, lexemes: [{lexeme: kholi, surface: खोल, base: true}, {lexeme: dir.sg, surface: ी}], readings: {marathi-transcription: kholī}}, {surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: मुलींची खोली तिथे आहे.
@@ -1259,7 +1259,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: घरी जेवा.
-      tokens: [{surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: जेवा, lexemes: [{lexeme: jev, surface: जेव, base: true}, {lexeme: imp.pl, surface: ा}], readings: {marathi-transcription: jevā}}]
+      tokens: [{surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: जेवा, lexemes: [{lexeme: jev, surface: जेव, base: true}, {lexeme: imp.pl, surface: ा}], readings: {marathi-transcription: ǰevā}}]
       reverse: घरी जेवा.
   translations:
     en: (Eat at home|Please eat at home|Eat at home, please).
@@ -1284,7 +1284,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: डॉक्टरांची खोली तिथे आहे.
-      tokens: [{surface: डॉक्टरांची, lexemes: [{lexeme: daktar, base: true}, {lexeme: obl.pl}, {lexeme: ca}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: ḍôkṭarāṁcī}}, {surface: खोली,
+      tokens: [{surface: डॉक्टरांची, lexemes: [{lexeme: daktar, base: true}, {lexeme: obl.pl}, {lexeme: ca}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: ḍôkṭarāṁčī}}, {surface: खोली,
           lexemes: [{lexeme: kholi, surface: खोल, base: true}, {lexeme: dir.sg, surface: ी}], readings: {marathi-transcription: kholī}}, {surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: डॉक्टरांची खोली तिथे आहे.
@@ -1376,7 +1376,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तिथे चार मुलगे आहेत.
-      tokens: [{surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: चार, lexeme: car, readings: {marathi-transcription: cār}}, {surface: मुलगे, lexemes: [{lexeme: mulga, base: true},
+      tokens: [{surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: चार, lexeme: car, readings: {marathi-transcription: čār}}, {surface: मुलगे, lexemes: [{lexeme: mulga, base: true},
             {lexeme: dir.pl}], readings: {marathi-transcription: mulge}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: तिथे चार मुलगे आहेत.
   translations:
@@ -1786,7 +1786,7 @@ sentences:
     mr-Deva/standard:
       text: तिला चार अंडी हवी आहेत.
       tokens: [{surface: तिला, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tilā}}, {
-          surface: चार, lexeme: car, readings: {marathi-transcription: cār}}, {surface: अंडी, lexemes: [{lexeme: ande, surface: अंड, base: true}, {lexeme: dir.pl, surface: ी}], readings: {marathi-transcription: aṁḍī}},
+          surface: चार, lexeme: car, readings: {marathi-transcription: čār}}, {surface: अंडी, lexemes: [{lexeme: ande, surface: अंड, base: true}, {lexeme: dir.pl, surface: ी}], readings: {marathi-transcription: aṁḍī}},
         {surface: हवी, lexemes: [{lexeme: hava, base: true}, {lexeme: n}, {lexeme: dir.pl}], readings: {marathi-transcription: havī}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
             {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: |-
@@ -1819,7 +1819,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तुमची गाडी कुठे आहे?
-      tokens: [{surface: तुमची, lexemes: [{lexeme: tumca, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: tumcī}}, {surface: गाडी, lexemes: [{lexeme: gadi, base: true}, {
+      tokens: [{surface: तुमची, lexemes: [{lexeme: tumca, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: tumčī}}, {surface: गाडी, lexemes: [{lexeme: gadi, base: true}, {
               lexeme: dir.sg}], readings: {marathi-transcription: gāḍī}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
             {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: तुमची गाडी कुठे आहे?
@@ -1873,7 +1873,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझ्या मैत्रिणी बागेत आहेत.
-      tokens: [{surface: माझ्या, lexemes: [{lexeme: maza, surface: माझ, base: true}, {lexeme: dir.pl, surface: ्या}, {lexeme: f}], readings: {marathi-transcription: mājhyā}}, {surface: मैत्रिणी, lexemes: [
+      tokens: [{surface: माझ्या, lexemes: [{lexeme: maza, surface: माझ, base: true}, {lexeme: dir.pl, surface: ्या}, {lexeme: f}], readings: {marathi-transcription: māǰhyā}}, {surface: मैत्रिणी, lexemes: [
             {lexeme: maitrin, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: maitriṇī}}, {surface: बागेत, lexemes: [{lexeme: bag, surface: बागे, base: true}, {lexeme: obl.sg}, {lexeme: ta,
               surface: त}], readings: {marathi-transcription: bāget}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: माझ्या मैत्रिणी बागेत आहेत.
@@ -1899,7 +1899,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: भाषांची पुस्तके इथे आहेत.
-      tokens: [{surface: भाषांची, lexemes: [{lexeme: bhasha, base: true}, {lexeme: obl.pl}, {lexeme: ca}, {lexeme: n}, {lexeme: dir.pl}], readings: {marathi-transcription: bhāṣāṁcī}}, {surface: पुस्तके,
+      tokens: [{surface: भाषांची, lexemes: [{lexeme: bhasha, base: true}, {lexeme: obl.pl}, {lexeme: ca}, {lexeme: n}, {lexeme: dir.pl}], readings: {marathi-transcription: bhāṣāṁčī}}, {surface: पुस्तके,
           lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: आहेत, lexemes: [
             {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: भाषांची पुस्तके इथे आहेत.
@@ -1952,7 +1952,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: चहा घ्या.
-      tokens: [{surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: घ्या, lexemes: [{lexeme: ghe, surface: घ, base: true}, {lexeme: imp.pl,
+      tokens: [{surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: घ्या, lexemes: [{lexeme: ghe, surface: घ, base: true}, {lexeme: imp.pl,
               surface: ्या}], readings: {marathi-transcription: ghyā}}]
       reverse: चहा घ्या.
   translations:
@@ -1981,7 +1981,7 @@ sentences:
     mr-Deva/standard:
       text: थोडा चहा घ्या.
       tokens: [{surface: थोडा, lexemes: [{lexeme: thoda, surface: थोड, base: true}, {lexeme: dir.sg, surface: ा}, {lexeme: m}], readings: {marathi-transcription: thoḍā}}, {surface: चहा, lexemes: [{lexeme: caha,
-              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: घ्या, lexemes: [{lexeme: ghe, surface: घ, base: true}, {lexeme: imp.pl, surface: ्या}], readings: {marathi-transcription: ghyā}}]
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: घ्या, lexemes: [{lexeme: ghe, surface: घ, base: true}, {lexeme: imp.pl, surface: ्या}], readings: {marathi-transcription: ghyā}}]
       reverse: थोडा चहा घ्या.
   translations:
     en: (|Please )(Have|have) a little tea(|, please)
@@ -2105,7 +2105,7 @@ stories:
         mr-Deva/standard:
           text: नाही, माझ्याकडे आता पैसे नाहीत. धन्यवाद!
           tokens: [{surface: नाही, lexeme: nahi.no, readings: {marathi-transcription: nāhī}}, {surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {
-                  lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: पैसे, lexemes: [{lexeme: paisa,
+                  lexeme: kade, surface: कडे}], readings: {marathi-transcription: māǰhyākaḍe}}, {surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: पैसे, lexemes: [{lexeme: paisa,
                   base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: paise}}, {surface: नाहीत, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: nāhīt}},
             {surface: धन्यवाद, lexeme: dhanyavad, readings: {marathi-transcription: dhanyavād}}]
       translations:
