@@ -273,7 +273,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me alegra que podamos hablar todos juntos por videollamada.
-      tokens: [{surface: Me, lexeme: me}, {surface: alegra, lexemes: [{lexeme: alegrar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: podamos, lexemes: [{lexeme: poder, base: true}, {lexeme: subj}, {lexeme: 1pl}]}, {surface: hablar, lexemes: [{lexeme: hablar, base: true, n: 5}, {lexeme: inf}]}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: juntos, lexemes: [{lexeme: junto, base: true, n: 7, head: 5, rel: advcl}, {lexeme: masc}, {lexeme: pl}]}, {surface: por, lexeme: por, n: 8, head: 9, rel: case}, {surface: videollamada, lexemes: [{lexeme: videollamada, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: Me, lexeme: me}, {surface: alegra, lexemes: [{lexeme: alegrar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: podamos, lexemes: [{lexeme: poder, base: true, n: 4}, {lexeme: subj}, {lexeme: 1pl}]}, {surface: hablar, lexemes: [{lexeme: hablar, base: true, n: 5, head: 4, rel: xcomp}, {lexeme: inf}]}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: juntos, lexemes: [{lexeme: junto, base: true, n: 7, head: 5, rel: advcl}, {lexeme: masc}, {lexeme: pl}]}, {surface: por, lexeme: por, n: 8, head: 9, rel: case}, {surface: videollamada, lexemes: [{lexeme: videollamada, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         (Me alegra|Me alegro de|Me alegro) que podamos hablar todos juntos por videollamada
         Me alegra que todos podamos hablar juntos por videollamada
