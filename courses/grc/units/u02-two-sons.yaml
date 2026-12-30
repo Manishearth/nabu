@@ -9,7 +9,7 @@ cefr: A1
 nodes:
 - {id: grc.u02.the-family, kind: lesson, introduces: ['lexeme:ho', 'lexeme:pater', 'lexeme:meter', 'lexeme:pais', 'lexeme:hyios', 'lexeme:thygater', 'lexeme:teknon', 'lexeme:dir.sg', 'lexeme:fs.nom']}
 - {id: grc.u02.brothers-and-sisters, kind: lesson, introduces: ['lexeme:adelphos', 'lexeme:adelphe', 'lexeme:echo', 'lexeme:acc.sg']}
-- {id: grc.u02.two-children, kind: lesson, introduces: ['lexeme:dyo', 'lexeme:treis', 'lexeme:gignomai', 'lexeme:3pl', 'lexeme:acc.pl', 'lexeme:nom.pl']}
+- {id: grc.u02.two-children, kind: lesson, introduces: ['lexeme:dyo', 'lexeme:treis', 'lexeme:gignomai', 'lexeme:3pl', 'lexeme:acc.pl', 'lexeme:nom.pl', 'lexeme:3pl.mid']}
 - {id: grc.u02.son-of-darius, kind: lesson, introduces: ['lexeme:dareios', 'lexeme:kyros', 'lexeme:parysatis', 'lexeme:artaxerxes', 'lexeme:gen.sg', 'lexeme:mn.gen']}
 - {id: grc.u02.older-and-younger, kind: lesson, introduces: ['lexeme:presbyteros', 'lexeme:neoteros', 'lexeme:de']}
 - {id: grc.u02.story, kind: story}
@@ -296,7 +296,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: παῖδες γίγνονται.
-      tokens: [{surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: γῐ́γνονται}}]
+      tokens: [{surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl.mid}], readings: {attic: γῐ́γνονται}}]
       reverse: |-
         παῖδες γίγνονται
         γίγνονται παῖδες
@@ -307,7 +307,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: δύο παῖδες γίγνονται.
-      tokens: [{surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: γῐ́γνονται}}]
+      tokens: [{surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl.mid}], readings: {attic: γῐ́γνονται}}]
       reverse: |-
         δύο παῖδες γίγνονται
         γίγνονται παῖδες δύο
@@ -665,7 +665,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: Δαρείου καὶ Παρυσάτιδος γίγνονται παῖδες δύο,
-          tokens: [{surface: Δαρείου, lexemes: [{lexeme: dareios, base: true}, {lexeme: gen.sg}], readings: {attic: Δᾱρείου}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Παρυσάτιδος, lexemes: [{lexeme: parysatis, base: true}, {lexeme: gen.sg}], readings: {attic: Πᾰρῠσᾰ́τῐδος}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: γῐ́γνονται}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}]
+          tokens: [{surface: Δαρείου, lexemes: [{lexeme: dareios, base: true}, {lexeme: gen.sg}], readings: {attic: Δᾱρείου}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Παρυσάτιδος, lexemes: [{lexeme: parysatis, base: true}, {lexeme: gen.sg}], readings: {attic: Πᾰρῠσᾰ́τῐδος}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl.mid}], readings: {attic: γῐ́γνονται}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}]
       translations:
         en: Darius and Parysatis had two sons,
   - line:

@@ -385,9 +385,9 @@ aliases:
     seeds: ['lexeme:pres']
     byItem:
       grc.story.the-sea#3: ['lexeme:3pl', 'lexeme:gen.pl', 'lexeme:mnp.gen', 'lexeme:pres']
-      grc.story.two-sons#0: ['lexeme:3pl', 'lexeme:nom.pl', 'lexeme:pres']
-      s.02.27: ['lexeme:3pl', 'lexeme:nom.pl', 'lexeme:pres']
-      s.02.28: ['lexeme:3pl', 'lexeme:nom.pl', 'lexeme:pres']
+      grc.story.two-sons#0: ['lexeme:3pl.mid', 'lexeme:nom.pl', 'lexeme:pres']
+      s.02.27: ['lexeme:3pl.mid', 'lexeme:nom.pl', 'lexeme:pres']
+      s.02.28: ['lexeme:3pl.mid', 'lexeme:nom.pl', 'lexeme:pres']
       s.02.29: ['lexeme:3pl', 'lexeme:nom.pl', 'lexeme:pres']
       s.02.34: ['lexeme:3pl', 'lexeme:nom.pl', 'lexeme:pres']
       s.04.24: ['lexeme:3pl', 'lexeme:mp.nom', 'lexeme:pres']
@@ -514,12 +514,12 @@ aliases:
   form:pl:
     seeds: ['lexeme:1pl', 'lexeme:2pl', 'lexeme:3pl', 'lexeme:imp.2pl', 'lexeme:nom.pl']
     byItem:
-      grc.story.the-sea#4: ['lexeme:3pl', 'lexeme:nom.pl', 'lexeme:mp.nom']
-      grc.story.two-sons#0: ['lexeme:3pl', 'lexeme:nom.pl']
+      grc.story.the-sea#4: ['lexeme:3pl.past', 'lexeme:nom.pl', 'lexeme:mp.nom']
+      grc.story.two-sons#0: ['lexeme:3pl.mid', 'lexeme:nom.pl']
       s.02.22: ['lexeme:nom.pl']
       s.02.23: ['lexeme:nom.pl']
-      s.02.27: ['lexeme:3pl', 'lexeme:nom.pl']
-      s.02.28: ['lexeme:3pl', 'lexeme:nom.pl']
+      s.02.27: ['lexeme:3pl.mid', 'lexeme:nom.pl']
+      s.02.28: ['lexeme:3pl.mid', 'lexeme:nom.pl']
       s.02.29: ['lexeme:3pl', 'lexeme:nom.pl']
       s.02.34: ['lexeme:3pl', 'lexeme:nom.pl']
       s.02.35: ['lexeme:nom.pl']
@@ -534,10 +534,10 @@ aliases:
       s.07.18: ['lexeme:nom.pl', 'lexeme:mp.nom']
       s.07.21: ['lexeme:3pl', 'lexeme:nom.pl', 'lexeme:mp.nom']
       s.07.27: ['lexeme:mp.nom']
-      s.07.28: ['lexeme:3pl', 'lexeme:mp.nom']
-      s.07.29: ['lexeme:3pl', 'lexeme:nom.pl', 'lexeme:mp.nom']
+      s.07.28: ['lexeme:3pl.past', 'lexeme:mp.nom']
+      s.07.29: ['lexeme:3pl.past', 'lexeme:nom.pl', 'lexeme:mp.nom']
       s.07.30: ['lexeme:nom.pl', 'lexeme:mp.nom']
-      s.07.31: ['lexeme:3pl', 'lexeme:nom.pl', 'lexeme:mp.nom']
+      s.07.31: ['lexeme:3pl.past', 'lexeme:nom.pl', 'lexeme:mp.nom']
       s.07.35: ['lexeme:nom.pl']
       s.08.14: ['lexeme:2pl', 'lexeme:nom.pl']
       s.09.20: ['lexeme:3pl', 'lexeme:nom.pl']
@@ -721,12 +721,12 @@ aliases:
   sense:oros: {part: 'lexeme:oros'}
   sense:epi: {part: 'lexeme:epi'}
   form:pres-3p-mid:
-    seeds: ['lexeme:mid']
+    seeds: ['lexeme:3pl.mid']
     byItem:
-      grc.story.the-sea#0: ['lexeme:3pl', 'lexeme:pres', 'lexeme:mid']
-      s.07.3: ['lexeme:3pl', 'lexeme:pres', 'lexeme:mid']
-      s.07.4: ['lexeme:3pl', 'lexeme:pres', 'lexeme:mid']
-      s.07.8: ['lexeme:3pl', 'lexeme:pres', 'lexeme:mid']
+      grc.story.the-sea#0: ['lexeme:3pl.mid', 'lexeme:pres']
+      s.07.3: ['lexeme:3pl.mid', 'lexeme:pres']
+      s.07.4: ['lexeme:3pl.mid', 'lexeme:pres']
+      s.07.8: ['lexeme:3pl.mid', 'lexeme:pres']
   sense:pemptos: {part: 'lexeme:pemptos'}
   sense:protos: {part: 'lexeme:protos'}
   sense:onoma: {part: 'lexeme:onoma'}
@@ -749,11 +749,11 @@ aliases:
   form:impf-3p:
     seeds: ['lexeme:impf']
     byItem:
-      grc.story.the-sea#4: ['lexeme:impf', 'lexeme:3pl', 'lexeme:nom.pl', 'lexeme:mp.nom']
-      s.07.26: ['lexeme:impf', 'lexeme:3pl']
-      s.07.28: ['lexeme:impf', 'lexeme:3pl', 'lexeme:mp.nom']
-      s.07.29: ['lexeme:impf', 'lexeme:3pl', 'lexeme:nom.pl', 'lexeme:mp.nom']
-      s.07.31: ['lexeme:impf', 'lexeme:3pl', 'lexeme:nom.pl', 'lexeme:mp.nom']
+      grc.story.the-sea#4: ['lexeme:impf', 'lexeme:3pl.past', 'lexeme:nom.pl', 'lexeme:mp.nom']
+      s.07.26: ['lexeme:impf', 'lexeme:3pl.past']
+      s.07.28: ['lexeme:impf', 'lexeme:3pl.past', 'lexeme:mp.nom']
+      s.07.29: ['lexeme:impf', 'lexeme:3pl.past', 'lexeme:nom.pl', 'lexeme:mp.nom']
+      s.07.31: ['lexeme:impf', 'lexeme:3pl.past', 'lexeme:nom.pl', 'lexeme:mp.nom']
   sense:pas: {part: 'lexeme:pas'}
   sense:opisthophylax: {part: 'lexeme:opisthophylax'}
   sense:heis: {part: 'lexeme:heis'}
@@ -860,7 +860,8 @@ aliases:
   form:comp-f:
     byItem:
       s.10.7: ['lexeme:cmp', 'lexeme:fs.nom']
-# Lexemes cut otherwise since (ADR 0167, katantra#9): an agreeing word's ending says the gender, the number and the case.
+# Lexemes cut otherwise since (ADR 0167, katantra#9): an agreeing word's ending says the gender, the number and the case,
+# a verb's the person, the number, the voice and whether the tense is a past one.
 moved:
   lexeme:acc.pl: {becomes: ['lexeme:mp.acc', 'lexeme:np.dir', 'lexeme:fp.acc']}
   lexeme:acc.sg: {becomes: ['lexeme:ms.acc', 'lexeme:ns.dir', 'lexeme:fs.acc']}
@@ -876,3 +877,13 @@ moved:
   lexeme:nom.pl: {becomes: ['lexeme:mp.nom', 'lexeme:np.dir', 'lexeme:fp.nom']}
   lexeme:nom.sg: {becomes: ['lexeme:ms.nom', 'lexeme:ns.dir', 'lexeme:fs.nom']}
   lexeme:voc.sg: {becomes: ['lexeme:ms.voc', 'lexeme:ns.dir', 'lexeme:fs.voc']}
+  lexeme:1sg: {becomes: ['lexeme:1sg.past', 'lexeme:1sg.mid', 'lexeme:1sg.mid.past']}
+  lexeme:2sg: {becomes: ['lexeme:2sg.past', 'lexeme:2sg.mid', 'lexeme:2sg.mid.past']}
+  lexeme:3sg: {becomes: ['lexeme:3sg.past', 'lexeme:3sg.mid', 'lexeme:3sg.mid.past']}
+  lexeme:1pl: {becomes: ['lexeme:1pl.mid']}
+  lexeme:2pl: {becomes: ['lexeme:2pl.mid']}
+  lexeme:3pl: {becomes: ['lexeme:3pl.past', 'lexeme:3pl.mid', 'lexeme:3pl.mid.past']}
+  lexeme:imp.2sg: {becomes: ['lexeme:imp.2sg.mid']}
+  lexeme:imp.2pl: {becomes: ['lexeme:imp.2pl.mid']}
+  lexeme:inf: {becomes: ['lexeme:inf.mid']}
+  lexeme:mid: {becomes: ['lexeme:1sg.mid', 'lexeme:1sg.mid.past', 'lexeme:2sg.mid', 'lexeme:2sg.mid.past', 'lexeme:3sg.mid', 'lexeme:3sg.mid.past', 'lexeme:1pl.mid', 'lexeme:2pl.mid', 'lexeme:3pl.mid', 'lexeme:3pl.mid.past', 'lexeme:inf.mid', 'lexeme:imp.2sg.mid', 'lexeme:imp.2pl.mid'], seeds: ['lexeme:3pl.mid']}

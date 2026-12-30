@@ -624,7 +624,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἔγραφον.
-      tokens: [{surface: ἔγραφον, lexemes: [{lexeme: grapho, surface: ἔγραφ, base: true}, {lexeme: impf}, {lexeme: 1sg, surface: ον}], readings: {attic: ἔγρᾰφον}}]
+      tokens: [{surface: ἔγραφον, lexemes: [{lexeme: grapho, surface: ἔγραφ, base: true}, {lexeme: impf}, {lexeme: 1sg.past, surface: ον}], readings: {attic: ἔγρᾰφον}}]
       reverse: ἔγραφον
   translations:
     en: I (was writing|used to write).
@@ -637,7 +637,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡλλήνιζον.
-      tokens: [{surface: ἡλλήνιζον, lexemes: [{lexeme: hellenizo, surface: ἡλλήνιζ, base: true}, {lexeme: impf}, {lexeme: 1sg, surface: ον}], readings: {attic: ἡλλήνῐζον}}]
+      tokens: [{surface: ἡλλήνιζον, lexemes: [{lexeme: hellenizo, surface: ἡλλήνιζ, base: true}, {lexeme: impf}, {lexeme: 1sg.past, surface: ον}], readings: {attic: ἡλλήνῐζον}}]
       reverse: ἡλλήνιζον
   translations:
     en: I (was speaking Greek|used to speak Greek).
@@ -650,7 +650,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: μαθήσομαι.
-      tokens: [{surface: μαθήσομαι, lexemes: [{lexeme: manthano, surface: μαθή, base: true}, {lexeme: fut, surface: σ}, {lexeme: 1sg, surface: ομαι}], readings: {attic: μᾰθήσομαι}}]
+      tokens: [{surface: μαθήσομαι, lexemes: [{lexeme: manthano, surface: μαθή, base: true}, {lexeme: fut, surface: σ}, {lexeme: 1sg.mid, surface: ομαι}], readings: {attic: μᾰθήσομαι}}]
       reverse: μαθήσομαι
   translations:
     en: I will learn.
@@ -749,7 +749,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἔμαθον.
-      tokens: [{surface: ἔμαθον, lexemes: [{lexeme: manthano, surface: ἔμαθ, base: true}, {lexeme: aor}, {lexeme: 1sg, surface: ον}], readings: {attic: ἔμᾰθον}}]
+      tokens: [{surface: ἔμαθον, lexemes: [{lexeme: manthano, surface: ἔμαθ, base: true}, {lexeme: aor}, {lexeme: 1sg.past, surface: ον}], readings: {attic: ἔμᾰθον}}]
       reverse: ἔμαθον
   translations:
     en: I learned.
@@ -765,7 +765,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἔμαθες.
-      tokens: [{surface: ἔμαθες, lexemes: [{lexeme: manthano, surface: ἔμαθ, base: true}, {lexeme: aor}, {lexeme: 2sg, surface: ες}], readings: {attic: ἔμᾰθες}}]
+      tokens: [{surface: ἔμαθες, lexemes: [{lexeme: manthano, surface: ἔμαθ, base: true}, {lexeme: aor}, {lexeme: 2sg.past, surface: ες}], readings: {attic: ἔμᾰθες}}]
       reverse: ἔμαθες
   translations:
     en: You learned.
@@ -778,7 +778,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: μαθησόμεθα.
-      tokens: [{surface: μαθησόμεθα, lexemes: [{lexeme: manthano, surface: μαθη, base: true}, {lexeme: fut, surface: σ}, {lexeme: 1pl, surface: όμεθα}], readings: {attic: μᾰθησόμεθᾰ}}]
+      tokens: [{surface: μαθησόμεθα, lexemes: [{lexeme: manthano, surface: μαθη, base: true}, {lexeme: fut, surface: σ}, {lexeme: 1pl.mid, surface: όμεθα}], readings: {attic: μᾰθησόμεθᾰ}}]
       reverse: μαθησόμεθα
   translations:
     en: We will learn.
@@ -813,23 +813,6 @@ sentences:
       reverse: ἑλληνίζετε
   translations:
     en: Speak Greek!
-  provenance:
-    author: llm:claude@grc-gates-v1
-    status: draft
-- id: s.cv04.63
-  node: grc.cv04.born-in-the-house
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-  forms:
-    grc-Grek/polytonic:
-      text: προσέρχου νῦν!
-      tokens: [{surface: προσέρχου, lexemes: [{lexeme: proserchomai, surface: προσέρχ, base: true}, {lexeme: imp.2sg, surface: ου}], readings: {attic: προσέρχου}}, {surface: νῦν, lexeme: nyn, readings: {
-            attic: νῦν}}]
-      reverse: προσέρχου νῦν
-  translations:
-    en: Come near now!
   provenance:
     author: llm:claude@grc-gates-v1
     status: draft
@@ -931,7 +914,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐκέλευσεν ὑμᾶς προσελθεῖν.
-      tokens: [{surface: ἐκέλευσεν, lexemes: [{lexeme: keleuo, surface: ἐκέλευ, base: true}, {lexeme: aor, surface: σ}, {lexeme: 3sg, surface: εν}], readings: {attic: ἐκέλευσεν}}, {surface: ὑμᾶς, lexemes: [
+      tokens: [{surface: ἐκέλευσεν, lexemes: [{lexeme: keleuo, surface: ἐκέλευ, base: true}, {lexeme: aor, surface: σ}, {lexeme: 3sg.past, surface: εν}], readings: {attic: ἐκέλευσεν}}, {surface: ὑμᾶς, lexemes: [
             {lexeme: hymeis, base: true}, {lexeme: acc}], readings: {attic: ῡ̔μᾶς}}, {surface: προσελθεῖν, lexemes: [{lexeme: proserchomai, surface: προσελθ, base: true}, {lexeme: aor.stem}, {lexeme: inf,
               surface: εῖν}], readings: {attic: προσελθεῖν}}]
       reverse: ἐκέλευσεν ὑμᾶς προσελθεῖν
@@ -949,7 +932,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐμάνθανες.
-      tokens: [{surface: ἐμάνθανες, lexemes: [{lexeme: manthano, surface: ἐμάνθαν, base: true}, {lexeme: impf}, {lexeme: 2sg, surface: ες}], readings: {attic: ἐμᾰ́νθᾰνες}}]
+      tokens: [{surface: ἐμάνθανες, lexemes: [{lexeme: manthano, surface: ἐμάνθαν, base: true}, {lexeme: impf}, {lexeme: 2sg.past, surface: ες}], readings: {attic: ἐμᾰ́νθᾰνες}}]
       reverse: ἐμάνθανες
   translations:
     en: You (were learning|used to learn).
@@ -962,7 +945,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐμάνθανεν.
-      tokens: [{surface: ἐμάνθανεν, lexemes: [{lexeme: manthano, surface: ἐμάνθαν, base: true}, {lexeme: impf}, {lexeme: 3sg, surface: εν}], readings: {attic: ἐμᾰ́νθᾰνεν}}]
+      tokens: [{surface: ἐμάνθανεν, lexemes: [{lexeme: manthano, surface: ἐμάνθαν, base: true}, {lexeme: impf}, {lexeme: 3sg.past, surface: εν}], readings: {attic: ἐμᾰ́νθᾰνεν}}]
       reverse: ἐμάνθανεν
   translations:
     en: (he|she) (was learning|used to learn).
@@ -991,7 +974,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: προσῆλθες.
-      tokens: [{surface: προσῆλθες, lexemes: [{lexeme: proserchomai, surface: προ, base: true}, {lexeme: aor, surface: σῆλθ}, {lexeme: 2sg, surface: ες}], readings: {attic: προσῆλθες}}]
+      tokens: [{surface: προσῆλθες, lexemes: [{lexeme: proserchomai, surface: προ, base: true}, {lexeme: aor, surface: σῆλθ}, {lexeme: 2sg.past, surface: ες}], readings: {attic: προσῆλθες}}]
       reverse: προσῆλθες
   translations:
     en: You came near.
@@ -1004,7 +987,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: προσῆλθεν.
-      tokens: [{surface: προσῆλθεν, lexemes: [{lexeme: proserchomai, surface: προ, base: true}, {lexeme: aor, surface: σῆλθ}, {lexeme: 3sg, surface: εν}], readings: {attic: προσῆλθεν}}]
+      tokens: [{surface: προσῆλθεν, lexemes: [{lexeme: proserchomai, surface: προ, base: true}, {lexeme: aor, surface: σῆλθ}, {lexeme: 3sg.past, surface: εν}], readings: {attic: προσῆλθεν}}]
       reverse: προσῆλθεν
   translations:
     en: (he|she) came near.

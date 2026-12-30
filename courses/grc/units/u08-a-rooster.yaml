@@ -197,7 +197,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἔσται.
-      tokens: [{surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}]
+      tokens: [{surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg.mid}], readings: {attic: ἔσται}}]
       reverse: ἔσται
   translations:
     en: (It will be|It shall be|It will be done|It shall be done).
@@ -206,7 +206,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ταῦτα ἔσται.
-      tokens: [{surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: np.dir}], readings: {attic: ταῦτᾰ}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}]
+      tokens: [{surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: np.dir}], readings: {attic: ταῦτᾰ}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg.mid}], readings: {attic: ἔσται}}]
       reverse: |-
         ταῦτα ἔσται
         ἔσται ταῦτα
@@ -217,7 +217,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἀλλὰ ταῦτα ἔσται.
-      tokens: [{surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: np.dir}], readings: {attic: ταῦτᾰ}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}]
+      tokens: [{surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: np.dir}], readings: {attic: ταῦτᾰ}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg.mid}], readings: {attic: ἔσται}}]
       reverse: ἀλλὰ ταῦτα ἔσται
   translations:
     en: (Well|Yes|All right), (it shall be done|it will be done|so it shall be).
@@ -237,7 +237,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἔσται ἡμέρα.
-      tokens: [{surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}, {surface: ἡμέρα, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.sg}], readings: {attic: ἡμέρᾱ}}]
+      tokens: [{surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg.mid}], readings: {attic: ἔσται}}, {surface: ἡμέρα, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.sg}], readings: {attic: ἡμέρᾱ}}]
       reverse: |-
         ἔσται ἡμέρα
         ἡμέρα ἔσται
@@ -669,7 +669,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: βοᾶται.
-      tokens: [{surface: βοᾶται, lexemes: [{lexeme: boao, surface: βο, base: true}, {lexeme: pres}, {lexeme: mid}, {lexeme: 3sg, surface: ᾶται}], readings: {attic: βοᾶται}}]
+      tokens: [{surface: βοᾶται, lexemes: [{lexeme: boao, surface: βο, base: true}, {lexeme: pres}, {lexeme: 3sg.mid, surface: ᾶται}], readings: {attic: βοᾶται}}]
       reverse: βοᾶται
   translations:
     en: (he|she) (shouts|is shouting).
@@ -894,7 +894,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: νῦν ἀμελοῦνται.
-      tokens: [{surface: νῦν, lexeme: nyn, readings: {attic: νῦν}}, {surface: ἀμελοῦνται, lexemes: [{lexeme: ameleo, surface: ἀμελ, base: true}, {lexeme: pres}, {lexeme: mid}, {lexeme: 3pl, surface: οῦνται}],
+      tokens: [{surface: νῦν, lexeme: nyn, readings: {attic: νῦν}}, {surface: ἀμελοῦνται, lexemes: [{lexeme: ameleo, surface: ἀμελ, base: true}, {lexeme: pres}, {lexeme: 3pl.mid, surface: οῦνται}],
           readings: {attic: ᾰ̓μελοῦνται}}]
       reverse: νῦν ἀμελοῦνται
   translations:
@@ -949,8 +949,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: εἰ πορεύεται, πορεύομαι.
-      tokens: [{surface: εἰ, lexeme: ei, readings: {attic: εἰ}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πορεύεται}}, {surface: πορεύομαι,
-          lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}]
+      tokens: [{surface: εἰ, lexeme: ei, readings: {attic: εἰ}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg.mid}], readings: {attic: πορεύεται}}, {surface: πορεύομαι,
+          lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}]
       reverse: εἰ πορεύεται, πορεύομαι
   translations:
     en: If (he|she) goes, I go.
@@ -1073,7 +1073,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: εἶδον τὸν πατέρα.
-      tokens: [{surface: εἶδον, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 3pl, surface: ον}], readings: {attic: εἶδον}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.acc}], readings: {attic: τὸν}}, {surface: πατέρα, lexemes: [{lexeme: pater, surface: πατέρ, base: true}, {lexeme: acc.sg, surface: α}], readings: {attic: πᾰτέρᾰ}}]
+      tokens: [{surface: εἶδον, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 3pl.past, surface: ον}], readings: {attic: εἶδον}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.acc}], readings: {attic: τὸν}}, {surface: πατέρα, lexemes: [{lexeme: pater, surface: πατέρ, base: true}, {lexeme: acc.sg, surface: α}], readings: {attic: πᾰτέρᾰ}}]
       reverse: εἶδον τὸν πατέρα
   translations:
     en: They saw (the|my|their) father.
@@ -1214,7 +1214,7 @@ sentences:
       text: πρὸς τὰς ἐμὰς ἀδελφὰς πορεύομαι.
       tokens: [{surface: πρὸς, lexeme: pros, readings: {attic: πρὸς}}, {surface: τὰς, lexemes: [{lexeme: ho, base: true}, {lexeme: fp.acc}], readings: {attic: τᾱ̀ς}}, {surface: ἐμὰς, lexemes: [{lexeme: emos,
               surface: ἐμ, base: true}, {lexeme: fp.acc, surface: ὰς}], readings: {attic: ἐμᾱ̀ς}}, {surface: ἀδελφὰς, lexemes: [{lexeme: adelphe, base: true}, {lexeme: acc.pl}], readings: {attic: ᾰ̓δελφᾱ̀ς}},
-        {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}]
+        {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}]
       reverse: πρὸς τὰς ἐμὰς ἀδελφὰς πορεύομαι
   translations:
     en: (I am|I'm) going to my sisters.
@@ -1253,7 +1253,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ὦ Κρίτων, ἔφη, τῷ Ἀσκληπιῷ ὀφείλομεν ἀλεκτρυόνα·
-          tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: voc.sg}], readings: {attic: Κρῐ́των}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔφη}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: mn.dat}], readings: {attic: τῷ}}, {surface: Ἀσκληπιῷ, lexemes: [{lexeme: asklepios, base: true, n: 5}, {lexeme: dat.sg}], readings: {attic: Ᾰ̓σκληπῐῷ}}, {surface: ὀφείλομεν, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ὀφείλομεν}}, {surface: ἀλεκτρυόνα, lexemes: [{lexeme: alektryon, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓λεκτρῠόνᾰ}}]
+          tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: voc.sg}], readings: {attic: Κρῐ́των}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true}, {lexeme: impf}, {lexeme: 3sg.past}], readings: {attic: ἔφη}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: mn.dat}], readings: {attic: τῷ}}, {surface: Ἀσκληπιῷ, lexemes: [{lexeme: asklepios, base: true, n: 5}, {lexeme: dat.sg}], readings: {attic: Ᾰ̓σκληπῐῷ}}, {surface: ὀφείλομεν, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ὀφείλομεν}}, {surface: ἀλεκτρυόνα, lexemes: [{lexeme: alektryon, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓λεκτρῠόνᾰ}}]
       translations:
         en: “Crito,” he said, “we owe a rooster to Asclepius.
   - line:
@@ -1278,7 +1278,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ἀλλὰ ταῦτα, ἔφη, ἔσται, ὁ Κρίτων·
-          tokens: [{surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: np.dir}], readings: {attic: ταῦτᾰ}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true, n: 3}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔφη}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 5, head: 6, rel: det}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true, n: 6, head: 3, rel: nsubj}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}]
+          tokens: [{surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: np.dir}], readings: {attic: ταῦτᾰ}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true, n: 3}, {lexeme: impf}, {lexeme: 3sg.past}], readings: {attic: ἔφη}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg.mid}], readings: {attic: ἔσται}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 5, head: 6, rel: det}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true, n: 6, head: 3, rel: nsubj}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}]
       translations:
         en: “It shall be done,” said Crito,
   - line:

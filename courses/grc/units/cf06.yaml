@@ -11,7 +11,7 @@ cefr: A1
 nodes:
 - {id: grc.cf06.do, kind: lesson, introduces: ['lexeme:meno', 'lexeme:me']}
 - {id: grc.cf06.dont, kind: lesson, introduces: ['lexeme:aor.sub', 'lexeme:aor.stem']}
-- {id: grc.cf06.to-do, kind: lesson, introduces: ['lexeme:keleuo', 'lexeme:inf']}
+- {id: grc.cf06.to-do, kind: lesson, introduces: ['lexeme:keleuo', 'lexeme:inf', 'lexeme:inf.mid']}
 - {id: grc.cf06.if-when, kind: lesson, introduces: ['lexeme:ei', 'lexeme:epeide', 'lexeme:hosper']}
 sentences:
 - id: s.cf06.1
@@ -242,6 +242,22 @@ sentences:
       I tell you to say (this|that).
   provenance:
     author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.59
+  node: grc.cf06.to-do
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: κελεύω σε πορεύεσθαι.
+      tokens: [{surface: κελεύω, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: κελεύω}}, {surface: σε, lexemes: [{lexeme: sy, base: true}, {lexeme: acc}], readings: {attic: σε}}, {surface: πορεύεσθαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: inf.mid}], readings: {attic: πορεύεσθαι}}]
+      reverse: κελεύω σε πορεύεσθαι
+  translations:
+    en: |-
+      I('m| am) telling you to go.
+      I (tell|order) you to go.
+  provenance:
+    author: llm:claude@grc-persons-katantra-9
     status: draft
 - id: s.cf06.14
   node: grc.cf06.if-when
@@ -593,7 +609,7 @@ sentences:
     grc-Grek/polytonic:
       text: οὐ μένομεν, ἀλλὰ πορευόμεθα.
       tokens: [{surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: μένομεν, lexemes: [{lexeme: meno, surface: μέν, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: ομεν}], readings: {attic: μένομεν}},
-        {surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: πορευόμεθα, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: πορευόμεθᾰ}}]
+        {surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: πορευόμεθα, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1pl.mid}], readings: {attic: πορευόμεθᾰ}}]
       reverse: οὐ μένομεν, ἀλλὰ πορευόμεθα
   translations:
     en: We are not staying, but (going|we are going).
@@ -689,8 +705,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐπειδὴ πορεύονται, πορεύομαι.
-      tokens: [{surface: ἐπειδὴ, lexeme: epeide, readings: {attic: ἐπειδὴ}}, {surface: πορεύονται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: πορεύονται}},
-        {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}]
+      tokens: [{surface: ἐπειδὴ, lexeme: epeide, readings: {attic: ἐπειδὴ}}, {surface: πορεύονται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3pl.mid}], readings: {attic: πορεύονται}},
+        {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}]
       reverse: ἐπειδὴ πορεύονται, πορεύομαι
   translations:
     en: Since they are going, I (go|am going).
@@ -799,7 +815,7 @@ sentences:
       text: ἐγὼ μὲν μένω, σὺ δὲ πορεύῃ.
       tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: μένω, lexemes: [{lexeme: meno,
               surface: μέν, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ω}], readings: {attic: μένω}}, {surface: σὺ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ̀}},
-        {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: πορεύῃ, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: πορεύῃ}}]
+        {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: πορεύῃ, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 2sg.mid}], readings: {attic: πορεύῃ}}]
       reverse: ἐγὼ μὲν μένω, σὺ δὲ πορεύῃ
   translations:
     en: I am staying, and you are going.
@@ -841,7 +857,7 @@ sentences:
     grc-Grek/polytonic:
       text: οὐ μένει, οὐδὲ πορεύεται.
       tokens: [{surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: μένει, lexemes: [{lexeme: meno, surface: μέν, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ει}], readings: {attic: μένει}},
-        {surface: οὐδὲ, lexeme: oude, readings: {attic: οὐδὲ}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πορεύεται}}]
+        {surface: οὐδὲ, lexeme: oude, readings: {attic: οὐδὲ}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg.mid}], readings: {attic: πορεύεται}}]
       reverse: οὐ μένει, οὐδὲ πορεύεται
   translations:
     en: (He|She) is not staying, nor going.

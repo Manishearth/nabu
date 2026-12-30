@@ -73,15 +73,16 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 
 ## An agreeing word's endings (katantra#9)
 - The lines that teach what no lesson had (`llm:claude@grc-endings-katantra-9`) and their gates (`llm:claude@grc-gates-katantra-9`)
-  are edited in the units; no spec in the library gives them, nor the new endings: convert the specs before they are run again.
+  are edited in the units, as are a verb's (`llm:claude@grc-persons-katantra-9`); no spec in the library gives them, nor the new endings: convert the specs before they are run again.
 
 ## Merging
 - grc merges (2026-11-29, packages/katantra/languages/grc/notes/rules.md): its 35 realisation rules are affixes' allomorphs, written from them in
   the rules' order; the rules left only take a lemma's cited ending off (`strip`). An allomorph's `base` reads its
   token's base lexeme's own form, the lemma (`ends`, `endsIn`), with blocking off too (it is no class): the middle
   endings after a verb cited in -ομαι, a declension by -ος, -η/-ᾱ, -ᾰ, -ης, -ον. A verb takes `pres`, `impf`, `aor`,
-  `aor.sub` (-σ-, or nothing by class), `fut` or `perf`, then `1sg` … `3pl`; or `imp.2sg`/`imp.2pl`, `inf`, `ptcp`;
-  `mid` for Voice=Mid. A noun takes a case and number (`nom.sg` … `dat.pl`; a neuter's `dir.sg`, `dir.pl`; παῖς its gender
+  `aor.sub` (-σ-, or nothing by class), `fut` or `perf`, then one of 20 personal endings (katantra#9): `1sg` … `3pl`, `.mid` with
+  the middle's, `.past` with a past tense's (`3sg.mid.past`; we and you, several, have one for both tenses: `1pl`, `2pl.mid`); or
+  `imp.2sg`/`imp.2pl`, `inf` (each with `.mid`), `ptcp`. The endings say the form, never the sense: ἐπορεύθην is `1sg.past`. A noun takes a case and number (`nom.sg` … `dat.pl`; a neuter's `dir.sg`, `dir.pl`; παῖς its gender
   first, `masc` or `fem`), an agreeing word one of 20 endings (`ms.nom`, `mn.gen`, `fp.dat` …), a comparable adjective `cmp` before it; the second
   declension is a word's with a gender of its own, before the adjective's (else ὁδός declines as ὁδή). The personal
   pronouns ἐγώ, σύ, ἡμεῖς, ὑμεῖς merge their case (`nom`, `dat`, `acc`: case alone), their number their own (the owner,

@@ -133,7 +133,9 @@ export const paradigmForms = (lexicon: Pick<BundleLexicon, "cells" | "lexemes" |
  * Each a text of its own whose one token names the lexeme and the cell, so `<T>` renders it as the
  * lemma (`like`: its language, marks and direction) and what it shows is logged as that form (ADR
  * 0146). The marked text where the paradigm has one, as the lemma's own text carries its marks.
- * None where its category has none, or the rules give none of them.
+ * A word with no form in such a cell itself shows the one that says what the cell says and least
+ * besides: a verb with middle endings alone (grc πορεύομαι) has its future in the middle. None where
+ * its category has none, or the rules give none of them.
  */
 export const principalParts = (lexicon: Pick<BundleLexicon, "cells" | "principalParts" | "merges">, lexeme: BundleLexeme | undefined, orthography: string): readonly TaggedText[] => {
   const pos = lexeme?.pos;
@@ -141,9 +143,13 @@ export const principalParts = (lexicon: Pick<BundleLexicon, "cells" | "principal
   const parts = lexicon.principalParts?.[pos];
   const like = lexeme.forms?.[orthography]?.[0];
   if (parts === undefined || like === undefined) return [];
-  const forms = new Map(formsOfLexeme(lexicon, lexeme, orthography).map((f) => [f.cell, f]));
+  const forms = formsOfLexeme(lexicon, lexeme, orthography);
+  const size = (f: ParadigmForm): number => Object.keys(f.feats).length;
   return parts.flatMap((cell) => {
-    const form = forms.get(cell);
+    const says = Object.entries(cellFeats(cell));
+    const form =
+      forms.find((f) => f.cell === cell) ??
+      forms.filter((f) => says.every(([k, v]) => f.feats[k] === v)).reduce<ParadigmForm | undefined>((least, f) => (least === undefined || size(f) < size(least) ? f : least), undefined);
     if (form === undefined) return [];
     const surface = (form.marked ?? form.spelling).normalize("NFC");
     const text: TaggedText = {

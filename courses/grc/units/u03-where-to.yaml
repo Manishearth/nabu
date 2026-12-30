@@ -9,7 +9,7 @@ title:
 cefr: A1
 nodes:
 - {id: grc.u03.my-friend, kind: lesson, introduces: ['lexeme:philos', 'lexeme:phaidros', 'lexeme:poi', 'lexeme:pothen', 'lexeme:de-indeed']}
-- {id: grc.u03.i-am-going, kind: lesson, introduces: ['lexeme:poreuomai', 'lexeme:pros', 'lexeme:peripatos', 'lexeme:exo', 'lexeme:teichos']}
+- {id: grc.u03.i-am-going, kind: lesson, introduces: ['lexeme:poreuomai', 'lexeme:pros', 'lexeme:peripatos', 'lexeme:exo', 'lexeme:teichos', 'lexeme:1sg.mid', 'lexeme:3sg.mid']}
 - {id: grc.u03.to-the-agora, kind: lesson, introduces: ['lexeme:eis', 'lexeme:agora', 'lexeme:oikia', 'lexeme:badizo', 'lexeme:ek', 'lexeme:fs.acc', 'lexeme:fs.gen']}
 - {id: grc.u03.at-home, kind: lesson, introduces: ['lexeme:pou', 'lexeme:en', 'lexeme:oikoi', 'lexeme:oikade', 'lexeme:hodos', 'lexeme:fs.dat']}
 - {id: grc.u03.from-lysias, kind: lesson, introduces: ['lexeme:para', 'lexeme:lysias', 'lexeme:kephalos', 'lexeme:astu', 'lexeme:mn.dat', 'lexeme:ms.acc']}
@@ -71,7 +71,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πόθεν ἀφῖξαι;
-      tokens: [{surface: πόθεν, lexeme: pothen, readings: {attic: πόθεν}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}]
+      tokens: [{surface: πόθεν, lexeme: pothen, readings: {attic: πόθεν}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg.mid}], readings: {attic: ᾰ̓φῖξαι}}]
       reverse: πόθεν ἀφῖξαι
   translations:
     en: Where have you come from?
@@ -94,7 +94,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πορεύομαι.
-      tokens: [{surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}]
+      tokens: [{surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}]
       reverse: πορεύομαι
   translations:
     en: (I am|I'm) (going|walking|on my way).
@@ -105,7 +105,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ποῖ πορεύῃ;
-      tokens: [{surface: ποῖ, lexeme: poi, readings: {attic: ποῖ}}, {surface: πορεύῃ, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: πορεύῃ}}]
+      tokens: [{surface: ποῖ, lexeme: poi, readings: {attic: ποῖ}}, {surface: πορεύῃ, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 2sg.mid}], readings: {attic: πορεύῃ}}]
       reverse: |-
         ποῖ πορεύῃ
         ποῖ πορεύει
@@ -117,7 +117,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πρὸς περίπατον πορεύομαι.
-      tokens: [{surface: πρὸς, lexeme: pros, n: 1, head: 2, rel: case, readings: {attic: πρὸς}}, {surface: περίπατον, lexemes: [{lexeme: peripatos, base: true, n: 2}, {lexeme: acc.sg}], readings: {attic: περῐ́πᾰτον}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}]
+      tokens: [{surface: πρὸς, lexeme: pros, n: 1, head: 2, rel: case, readings: {attic: πρὸς}}, {surface: περίπατον, lexemes: [{lexeme: peripatos, base: true, n: 2}, {lexeme: acc.sg}], readings: {attic: περῐ́πᾰτον}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}]
       reverse: |-
         πρὸς περίπατον πορεύομαι
         πορεύομαι πρὸς περίπατον
@@ -137,7 +137,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πορεύομαι ἔξω τείχους.
-      tokens: [{surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}, {surface: ἔξω, lexeme: exo, n: 2, head: 3, rel: case, readings: {attic: ἔξω}}, {surface: τείχους, lexemes: [{lexeme: teichos, base: true, n: 3}, {lexeme: gen.sg}], readings: {attic: τείχους}}]
+      tokens: [{surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}, {surface: ἔξω, lexeme: exo, n: 2, head: 3, rel: case, readings: {attic: ἔξω}}, {surface: τείχους, lexemes: [{lexeme: teichos, base: true, n: 3}, {lexeme: gen.sg}], readings: {attic: τείχους}}]
       reverse: |-
         πορεύομαι ἔξω τείχους
         ἔξω τείχους πορεύομαι
@@ -148,7 +148,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ Φαῖδρος πορεύεται.
-      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: Φαῖδρος, lexemes: [{lexeme: phaidros, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: Φαῖδρος}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πορεύεται}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: Φαῖδρος, lexemes: [{lexeme: phaidros, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: Φαῖδρος}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg.mid}], readings: {attic: πορεύεται}}]
       reverse: |-
         ὁ Φαῖδρος πορεύεται
         πορεύεται [ὁ] Φαῖδρος
@@ -160,7 +160,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πρὸς περίπατον ἔξω τείχους πορεύομαι.
-      tokens: [{surface: πρὸς, lexeme: pros, n: 1, head: 2, rel: case, readings: {attic: πρὸς}}, {surface: περίπατον, lexemes: [{lexeme: peripatos, base: true, n: 2}, {lexeme: acc.sg}], readings: {attic: περῐ́πᾰτον}}, {surface: ἔξω, lexeme: exo, n: 3, head: 4, rel: case, readings: {attic: ἔξω}}, {surface: τείχους, lexemes: [{lexeme: teichos, base: true, n: 4}, {lexeme: gen.sg}], readings: {attic: τείχους}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}]
+      tokens: [{surface: πρὸς, lexeme: pros, n: 1, head: 2, rel: case, readings: {attic: πρὸς}}, {surface: περίπατον, lexemes: [{lexeme: peripatos, base: true, n: 2}, {lexeme: acc.sg}], readings: {attic: περῐ́πᾰτον}}, {surface: ἔξω, lexeme: exo, n: 3, head: 4, rel: case, readings: {attic: ἔξω}}, {surface: τείχους, lexemes: [{lexeme: teichos, base: true, n: 4}, {lexeme: gen.sg}], readings: {attic: τείχους}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}]
       reverse: |-
         πρὸς περίπατον ἔξω τείχους πορεύομαι
         πορεύομαι πρὸς περίπατον ἔξω τείχους
@@ -171,7 +171,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πρὸς τὴν ἀγορὰν πορεύομαι.
-      tokens: [{surface: πρὸς, lexeme: pros, readings: {attic: πρὸς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ἀγορὰν, lexemes: [{lexeme: agora, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓γορᾱ̀ν}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}]
+      tokens: [{surface: πρὸς, lexeme: pros, readings: {attic: πρὸς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ἀγορὰν, lexemes: [{lexeme: agora, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓γορᾱ̀ν}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}]
       reverse: |-
         πρὸς τὴν ἀγορὰν πορεύομαι
         πορεύομαι πρὸς τὴν ἀγοράν
@@ -186,7 +186,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: εἰς τὴν ἀγορὰν πορεύομαι.
-      tokens: [{surface: εἰς, lexeme: eis, n: 1, head: 3, rel: case, readings: {attic: εἰς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ἀγορὰν, lexemes: [{lexeme: agora, base: true, n: 3}, {lexeme: acc.sg}], readings: {attic: ᾰ̓γορᾱ̀ν}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}]
+      tokens: [{surface: εἰς, lexeme: eis, n: 1, head: 3, rel: case, readings: {attic: εἰς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ἀγορὰν, lexemes: [{lexeme: agora, base: true, n: 3}, {lexeme: acc.sg}], readings: {attic: ᾰ̓γορᾱ̀ν}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}]
       reverse: |-
         εἰς τὴν ἀγορὰν πορεύομαι
         πορεύομαι εἰς τὴν ἀγοράν
@@ -219,7 +219,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐκ τῆς ἀγορᾶς πορεύομαι.
-      tokens: [{surface: ἐκ, lexeme: ek, n: 1, head: 3, rel: case, readings: {attic: ἐκ}}, {surface: τῆς, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: fs.gen}], readings: {attic: τῆς}}, {surface: ἀγορᾶς, lexemes: [{lexeme: agora, base: true, n: 3}, {lexeme: gen.sg}], readings: {attic: ᾰ̓γορᾶς}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}]
+      tokens: [{surface: ἐκ, lexeme: ek, n: 1, head: 3, rel: case, readings: {attic: ἐκ}}, {surface: τῆς, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: fs.gen}], readings: {attic: τῆς}}, {surface: ἀγορᾶς, lexemes: [{lexeme: agora, base: true, n: 3}, {lexeme: gen.sg}], readings: {attic: ᾰ̓γορᾶς}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}]
       reverse: |-
         ἐκ τῆς ἀγορᾶς πορεύομαι
         πορεύομαι ἐκ τῆς ἀγορᾶς
@@ -259,7 +259,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ποῖ πορεύῃ, ὦ Ξανθίππη;
-      tokens: [{surface: ποῖ, lexeme: poi, readings: {attic: ποῖ}}, {surface: πορεύῃ, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: πορεύῃ}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: voc.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
+      tokens: [{surface: ποῖ, lexeme: poi, readings: {attic: ποῖ}}, {surface: πορεύῃ, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 2sg.mid}], readings: {attic: πορεύῃ}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: voc.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
       reverse: |-
         ποῖ πορεύῃ ὦ Ξανθίππη
         ποῖ πορεύει ὦ Ξανθίππη
@@ -375,7 +375,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: παρὰ Λυσίου πορεύομαι.
-      tokens: [{surface: παρὰ, lexeme: para, n: 1, head: 2, rel: case, readings: {attic: πᾰρᾰ̀}}, {surface: Λυσίου, lexemes: [{lexeme: lysias, base: true, n: 2}, {lexeme: gen.sg}], readings: {attic: Λῡσῐ́ου}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}]
+      tokens: [{surface: παρὰ, lexeme: para, n: 1, head: 2, rel: case, readings: {attic: πᾰρᾰ̀}}, {surface: Λυσίου, lexemes: [{lexeme: lysias, base: true, n: 2}, {lexeme: gen.sg}], readings: {attic: Λῡσῐ́ου}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}]
       reverse: |-
         παρὰ Λυσίου πορεύομαι
         πορεύομαι παρὰ Λυσίου
@@ -632,7 +632,7 @@ sentences:
     grc-Grek/polytonic:
       text: εἰς τὴν οἰκίαν πορεύεται.
       tokens: [{surface: εἰς, lexeme: eis, readings: {attic: εἰς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: οἰκίαν, lexemes: [
-            {lexeme: oikia, base: true}, {lexeme: acc.sg}], readings: {attic: οἰκῐ́ᾱν}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πορεύεται}}]
+            {lexeme: oikia, base: true}, {lexeme: acc.sg}], readings: {attic: οἰκῐ́ᾱν}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg.mid}], readings: {attic: πορεύεται}}]
       reverse: εἰς τὴν οἰκίαν πορεύεται
   translations:
     en: (He|She) is going (in|)to the house.
@@ -646,7 +646,7 @@ sentences:
     grc-Grek/polytonic:
       text: εἰς τὴν ἀγορὰν πορεύονται.
       tokens: [{surface: εἰς, lexeme: eis, readings: {attic: εἰς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ἀγορὰν, lexemes: [
-            {lexeme: agora, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓γορᾱ̀ν}}, {surface: πορεύονται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: πορεύονται}}]
+            {lexeme: agora, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓γορᾱ̀ν}}, {surface: πορεύονται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3pl.mid}], readings: {attic: πορεύονται}}]
       reverse: εἰς τὴν ἀγορὰν πορεύονται
   translations:
     en: They are going to the (agora|market|marketplace).
@@ -660,7 +660,7 @@ sentences:
     grc-Grek/polytonic:
       text: παρὰ τὴν μητέρα πορεύομαι.
       tokens: [{surface: παρὰ, lexeme: para, readings: {attic: πᾰρᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: μητέρα, lexemes: [
-            {lexeme: meter, surface: μητέρ, base: true}, {lexeme: acc.sg, surface: α}], readings: {attic: μητέρᾰ}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}],
+            {lexeme: meter, surface: μητέρ, base: true}, {lexeme: acc.sg, surface: α}], readings: {attic: μητέρᾰ}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}],
           readings: {attic: πορεύομαι}}]
       reverse: παρὰ τὴν μητέρα πορεύομαι
   translations:
@@ -675,7 +675,7 @@ sentences:
     grc-Grek/polytonic:
       text: παρὰ τὸν ἀδελφὸν πορεύεται.
       tokens: [{surface: παρὰ, lexeme: para, readings: {attic: πᾰρᾰ̀}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.acc}], readings: {attic: τὸν}}, {surface: ἀδελφὸν,
-          lexemes: [{lexeme: adelphos, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφὸν}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {
+          lexemes: [{lexeme: adelphos, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφὸν}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg.mid}], readings: {
             attic: πορεύεται}}]
       reverse: παρὰ τὸν ἀδελφὸν πορεύεται
   translations:
@@ -689,7 +689,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πηνίκα πορεύῃ;
-      tokens: [{surface: πηνίκα, lexeme: penika, readings: {attic: πηνῐ́κᾰ}}, {surface: πορεύῃ, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: πορεύῃ}}]
+      tokens: [{surface: πηνίκα, lexeme: penika, readings: {attic: πηνῐ́κᾰ}}, {surface: πορεύῃ, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 2sg.mid}], readings: {attic: πορεύῃ}}]
       reverse: πηνίκα πορεύῃ
   translations:
     en: (At|) what time are you going?
@@ -730,7 +730,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πόθεν πορεύονται;
-      tokens: [{surface: πόθεν, lexeme: pothen, readings: {attic: πόθεν}}, {surface: πορεύονται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: πορεύονται}}]
+      tokens: [{surface: πόθεν, lexeme: pothen, readings: {attic: πόθεν}}, {surface: πορεύονται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3pl.mid}], readings: {attic: πορεύονται}}]
       reverse: πόθεν πορεύονται
   translations:
     en: Where are they coming from?
@@ -798,7 +798,7 @@ sentences:
     grc-Grek/polytonic:
       text: πρὸς τὴν ἀγορὰν πορεύονται.
       tokens: [{surface: πρὸς, lexeme: pros, readings: {attic: πρὸς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ἀγορὰν, lexemes: [
-            {lexeme: agora, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓γορᾱ̀ν}}, {surface: πορεύονται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: πορεύονται}}]
+            {lexeme: agora, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓γορᾱ̀ν}}, {surface: πορεύονται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3pl.mid}], readings: {attic: πορεύονται}}]
       reverse: πρὸς τὴν ἀγορὰν πορεύονται
   translations:
     en: They are going (to|towards) the (agora|market|marketplace).
@@ -812,7 +812,7 @@ sentences:
     grc-Grek/polytonic:
       text: πρὸς τὴν ἀγορὰν πορεύῃ;
       tokens: [{surface: πρὸς, lexeme: pros, readings: {attic: πρὸς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ἀγορὰν, lexemes: [
-            {lexeme: agora, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓γορᾱ̀ν}}, {surface: πορεύῃ, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: πορεύῃ}}]
+            {lexeme: agora, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓γορᾱ̀ν}}, {surface: πορεύῃ, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 2sg.mid}], readings: {attic: πορεύῃ}}]
       reverse: πρὸς τὴν ἀγορὰν πορεύῃ
   translations:
     en: Are you going (to|towards) the (agora|market|marketplace)?
@@ -826,7 +826,7 @@ sentences:
     grc-Grek/polytonic:
       text: τί τηνικάδε πορεύῃ;
       tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}, {surface: τηνικάδε, lexeme: tenikade, readings: {attic: τηνῐκᾰ́δε}}, {surface: πορεύῃ,
-          lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: πορεύῃ}}]
+          lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 2sg.mid}], readings: {attic: πορεύῃ}}]
       reverse: τί τηνικάδε πορεύῃ
   translations:
     en: Why are you going at this hour?
@@ -896,7 +896,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: πορεύομαι δὲ πρὸς περίπατον ἔξω τείχους.
-          tokens: [{surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: πρὸς, lexeme: pros, n: 3, head: 4, rel: case, readings: {attic: πρὸς}}, {surface: περίπατον, lexemes: [{lexeme: peripatos, base: true, n: 4}, {lexeme: acc.sg}], readings: {attic: περῐ́πᾰτον}}, {surface: ἔξω, lexeme: exo, n: 5, head: 6, rel: case, readings: {attic: ἔξω}}, {surface: τείχους, lexemes: [{lexeme: teichos, base: true, n: 6}, {lexeme: gen.sg}], readings: {attic: τείχους}}]
+          tokens: [{surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: πρὸς, lexeme: pros, n: 3, head: 4, rel: case, readings: {attic: πρὸς}}, {surface: περίπατον, lexemes: [{lexeme: peripatos, base: true, n: 4}, {lexeme: acc.sg}], readings: {attic: περῐ́πᾰτον}}, {surface: ἔξω, lexeme: exo, n: 5, head: 6, rel: case, readings: {attic: ἔξω}}, {surface: τείχους, lexemes: [{lexeme: teichos, base: true, n: 6}, {lexeme: gen.sg}], readings: {attic: τείχους}}]
       translations:
         en: and I am going for a walk outside the walls.”
   - choose:
