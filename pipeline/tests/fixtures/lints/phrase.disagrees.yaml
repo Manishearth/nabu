@@ -527,6 +527,7 @@ own:
           - rel: xcomp
             pos:
             - AUX
+            controller: nsubj
             notSemantic: group
             agrees:
             - Number
@@ -534,6 +535,25 @@ own:
             pos:
             - AUX
             semantic: group
+          - rel: advcl
+            pos:
+            - VERB
+            - AUX
+            controller: nsubj
+            semantic: sexed
+            has:
+              Gender: Fem,Masc
+            agrees:
+            - Gender
+            - Number
+          - rel: advcl
+            pos:
+            - VERB
+            - AUX
+            controller: nsubj
+            semantic: sexed
+            agrees:
+            - Number
           - rel: obj
             pos:
             - VERB
@@ -673,25 +693,52 @@ own:
           - NUM
         notes:
           en: 'A subordinator ends the clause it stands in: in él sabe que ella está aquí each verb has its own subject.'
+      VERB: &id001
+        'on':
+          rel: xcomp
+          pos:
+          - VERB
+          - AUX
+          or:
+          - rel: advcl
+            pos:
+            - VERB
+            - AUX
+            - ADJ
+        notes:
+          en: 'An infinitive under the word it completes (podemos hablar; orgullosa de ser tu abuela), stated on its token: it marks nothing, and its subject, left out, is that word''s.'
+      AUX: *id001
       ADP:
         'on':
           rel: case
           at: before
+          among:
+          - lexeme:al
+          - lexeme:del
+          before:
+            pos: NOUN
+            class: stressed-a
           pos:
           - NOUN
-          - PROPN
-          - PRON
-          - ADJ
-          - DET
-          - NUM
           fits:
-          - Gender
           - Number
+          or:
+          - rel: case
+            pos:
+            - NOUN
+            - PROPN
+            - PRON
+            - ADJ
+            - DET
+            - NUM
+            fits:
+            - Gender
+            - Number
         notes:
           en: 'A preposition stands before the noun, name, pronoun or numeral it is said of, or a word standing as one (de la vieja, a las dos), and any determiner of it: en la cocina, de Cuba, con él.
             It takes and gives nothing: a noun shows no case. Yo and tú have a form of their own after it (para mí, contigo), chosen on their tokens. Al and del are words of their own that hold the article
-            el, so they store its gender and number, which their noun must have (`fits`: al parque, never al casa). Al alma, a feminine noun that takes el, is not made by the rules (#560). No grammar of
-            Spanish is in the reference library. REVIEW.'
+            el, so they store its gender and number, which their noun must have (`fits`: al parque, never al casa), but its number alone right before a feminine noun that takes el (al alma, del agua; never
+            del bella alma). No grammar of Spanish is in the reference library. REVIEW.'
       ADJ:
         'on':
           rel: amod
@@ -714,6 +761,48 @@ own:
           - rel: xcomp
             pos:
             - AUX
+            controller: nsubj
+            agrees:
+            - Number
+          - rel: advcl
+            pos:
+            - VERB
+            - AUX
+            controller: nsubj
+            semantic: mutual
+            has:
+              Gender: Fem,Masc
+              Number: Plur
+            agrees:
+            - Gender
+            - Number
+          - rel: advcl
+            pos:
+            - VERB
+            - AUX
+            controller: nsubj
+            semantic: mutual
+            has:
+              Number: Plur
+            agrees:
+            - Number
+          - rel: advcl
+            pos:
+            - VERB
+            - AUX
+            controller: nsubj
+            notSemantic: mutual
+            has:
+              Gender: Fem,Masc
+            agrees:
+            - Gender
+            - Number
+          - rel: advcl
+            pos:
+            - VERB
+            - AUX
+            controller: nsubj
+            notSemantic: mutual
             agrees:
             - Number
         notes:
@@ -888,7 +977,6 @@ own:
         en: 'present tense: I (yo)'
       notes:
         en: 'Estoy, soy, me llamo: I am, I''m called.'
-      was: form:pres-1s
     - feats:
         Mood: Ind
         Number: Sing
@@ -899,7 +987,6 @@ own:
         en: 'present tense: you (tú)'
       notes:
         en: ¿Cómo estás? ¿Tú eres de Cuba?
-      was: form:pres-2s
     - feats:
         Mood: Ind
         Number: Sing
@@ -910,7 +997,6 @@ own:
         en: 'present tense: he, she, it, you (usted)'
       notes:
         en: Está, es, se llama.
-      was: form:pres-3s
     - feats:
         Gender: Fem
         Number: Sing
@@ -919,7 +1005,6 @@ own:
       notes:
         en: 'A noun is masculine or feminine (la casa, el carro), and the words that go with it take its gender: la casa blanca, una amiga cubana. Words that look the same in both (grande, feliz, mi) go
           with it too: in mi casa, mi is feminine.'
-      was: form:fem
     - feats:
         Gender: Fem
       pos: PROPN
@@ -928,7 +1013,6 @@ own:
       notes:
         en: 'A noun is masculine or feminine (la casa, el carro), and the words that go with it take its gender: la casa blanca, una amiga cubana. Words that look the same in both (grande, feliz, mi) go
           with it too: in mi casa, mi is feminine.'
-      was: form:fem
     - feats:
         Mood: Ind
         Number: Plur
@@ -939,7 +1023,6 @@ own:
         en: 'present tense: we (nosotros)'
       notes:
         en: 'Somos, tenemos, vivimos: we are, we have, we live. Always ends in -mos.'
-      was: form:pres-1p
     - feats:
         Mood: Ind
         Number: Plur
@@ -950,7 +1033,6 @@ own:
         en: 'present tense: they, you all (ellos, ustedes)'
       notes:
         en: 'Son, tienen, están: they are, they have. Always ends in -n.'
-      was: form:pres-3p
     - feats:
         Gender: Masc
         Number: Plur
@@ -959,7 +1041,6 @@ own:
       notes:
         en: '-s after a vowel (casas), -es after a consonant (mujeres; luz, luces). The words that go with a plural noun are plural too. A masculine plural also covers men and women together: mis padres,
           los cubanos.'
-      was: form:pl
     - feats:
         Number: Plur
       pos: PRON
@@ -968,7 +1049,6 @@ own:
       notes:
         en: '-s after a vowel (casas), -es after a consonant (mujeres; luz, luces). The words that go with a plural noun are plural too. A masculine plural also covers men and women together: mis padres,
           los cubanos.'
-      was: form:pl
     - feats:
         Gender: Fem
         Number: Plur
@@ -976,14 +1056,12 @@ own:
         en: 'feminine plural: las, unas, cubanas'
       notes:
         en: 'Feminine and plural: las casas blancas; Lili y yo somos cubanas (two women).'
-      was: form:fem-pl
     - feats:
         VerbForm: Ger
       gloss:
         en: 'gerund, -ando, -iendo (estoy trabajando: I''m working)'
       notes:
         en: 'Estar + gerund is for what is going on right now. Not for plans as in English: I''m working tomorrow is trabajo mañana. With me, te or se on the end it takes an accent: bañándose.'
-      was: form:ger
     - feats:
         Mood: Ind
         Number: Sing
@@ -994,7 +1072,6 @@ own:
         en: 'past tense (preterite): I (yo)'
       notes:
         en: '-é, -í: compré, comí. The accent matters: compré is I bought, compre is buy! Irregular: fui, hice, tuve, vi.'
-      was: form:pret-1s
     - feats:
         Mood: Ind
         Number: Sing
@@ -1005,7 +1082,6 @@ own:
         en: 'past tense (preterite): he, she, it, you (usted)'
       notes:
         en: '-ó, -ió: compró, comió. Without its accent compró is compro, I buy. Irregular, and with no accent: fue, hizo, tuvo, vio.'
-      was: form:pret-3s
     - feats:
         Mood: Ind
         Number: Sing
@@ -1016,7 +1092,6 @@ own:
         en: 'past tense (preterite): you (tú)'
       notes:
         en: '-aste, -iste: compraste, comiste, fuiste. Many Cubans say comprastes, fuistes, with an s; it is written without one.'
-      was: form:pret-2s
     - feats:
         Mood: Ind
         Number: Plur
@@ -1027,7 +1102,6 @@ own:
         en: 'past tense (preterite): we (nosotros)'
       notes:
         en: 'For -ar and -ir verbs it is the same as the present (compramos), and ayer or anoche tells them apart; -er verbs differ: comemos, comimos. Irregular: fuimos, hicimos, tuvimos, vimos.'
-      was: form:pret-1p
     - feats:
         Mood: Ind
         Number: Plur
@@ -1038,7 +1112,6 @@ own:
         en: 'past tense (preterite): they, you all (ellos, ustedes)'
       notes:
         en: '-aron, -ieron: compraron, comieron. Irregular: fueron, hicieron, tuvieron, vieron.'
-      was: form:pret-3p
     - feats:
         Mood: Ind
         Tense: Imp
@@ -1049,7 +1122,6 @@ own:
         en: 'For what used to happen or was going on, and to describe the past: cuando era niño, vivía en Hialeah. -aba for -ar verbs (jugaba; the we form writes an accent: jugábamos), -ía for -er and -ir
           verbs (tenía, vivía: always an accent on the í). Only three are irregular: era (ser), iba (ir), veía (ver). Hay becomes había, there was or there were. Many say habían muchos niños; it is written
           había, singular.'
-      was: form:impf
     - feats:
         Mood: Imp
         Number: Sing
@@ -1060,7 +1132,6 @@ own:
       notes:
         en: 'Like the él form of the present: pica, echa, revuelve, fríe. Irregular: ven, pon, haz, di, sal, ten, ve. With a pronoun on the end it takes a written accent: échale, cómelos. Haz (do!) is not
           has (you have).'
-      was: form:imp-tu
     - feats:
         Tense: Past
         VerbForm: Part
@@ -1069,7 +1140,6 @@ own:
       notes:
         en: '-ado for -ar verbs, -ido for -er and -ir verbs: jugado, comido, vivido. Cubans often drop the d (jugao, comío, ponchao); it is always written. Irregular: visto, hecho, dicho, vuelto, puesto,
           escrito. Hecho (done) has an h; echo (I throw) has none. After haber it never changes: Lili ha jugado, ellas han jugado.'
-      was: form:part
     - feats:
         Mood: Cnd
         VerbForm: Fin
@@ -1078,7 +1148,6 @@ own:
       notes:
         en: 'The infinitive plus -ía, always with its accent: hablaría, comería, iría. Some stems shorten as in the future: podría, tendría, haría, vendría. Me gustaría, ¿podría…? and ¿sería posible…? are
           the polite way to ask.'
-      was: form:cond
     - feats:
         Mood: Sub
         Tense: Imp
@@ -1087,7 +1156,6 @@ own:
         en: imperfect subjunctive (si hablara, si tuviera)
       notes:
         en: 'Here only quisiera, I would like: the politest way to ask (quisiera una cita). Units 27 and 28 teach the rest.'
-      was: form:subj-past
     - feats:
         Mood: Ind
         Tense: Fut
@@ -1097,7 +1165,6 @@ own:
       notes:
         en: 'Endings on the whole infinitive: hablaré, hablarás, hablará, hablaremos, hablarán. All but -emos carry an accent, and hablara without it is another tense. Some stems shorten: tendré, vendré,
           haré, podré; hay becomes habrá. In everyday Cuban speech voy a + infinitive is more common, and the future also guesses: ¿Qué hora será? I wonder what time it is.'
-      was: form:fut
     - feats:
         Mood: Sub
         Tense: Pres
@@ -1108,7 +1175,6 @@ own:
         en: 'After a wish, a hope, advice or a purpose aimed at someone else (quiero que, espero que, ojalá, te aconsejo que, es importante que, para que), the verb swaps its vowel: -ar verbs take e (hable,
           hables, hablen), -er and -ir verbs take a (coma, viva). The stem is the yo form''s: tengo, tenga; hago, haga; digo, diga; vengo, venga. Sea, esté, vaya and sepa are irregular. Spelling keeps the
           sound: llegue, saque. Heritage speakers often keep the present (quiero que tú vienes); written Spanish needs quiero que vengas. With one subject there is no que: quiero ir.'
-      was: form:subj
     - feats:
         Gender: Fem
         Number: Plur
@@ -1119,7 +1185,6 @@ own:
       notes:
         en: '-ado for -ar verbs, -ido for -er and -ir verbs: jugado, comido, vivido. Cubans often drop the d (jugao, comío, ponchao); it is always written. Irregular: visto, hecho, dicho, vuelto, puesto,
           escrito. Hecho (done) has an h; echo (I throw) has none. After haber it never changes: Lili ha jugado, ellas han jugado.'
-      was: form:part
     - feats:
         Gender: Masc
         Number: Plur
@@ -1130,7 +1195,6 @@ own:
       notes:
         en: '-ado for -ar verbs, -ido for -er and -ir verbs: jugado, comido, vivido. Cubans often drop the d (jugao, comío, ponchao); it is always written. Irregular: visto, hecho, dicho, vuelto, puesto,
           escrito. Hecho (done) has an h; echo (I throw) has none. After haber it never changes: Lili ha jugado, ellas han jugado.'
-      was: form:part
     - feats:
         Gender: Fem
         Number: Sing
@@ -1141,7 +1205,6 @@ own:
       notes:
         en: '-ado for -ar verbs, -ido for -er and -ir verbs: jugado, comido, vivido. Cubans often drop the d (jugao, comío, ponchao); it is always written. Irregular: visto, hecho, dicho, vuelto, puesto,
           escrito. Hecho (done) has an h; echo (I throw) has none. After haber it never changes: Lili ha jugado, ellas han jugado.'
-      was: form:part
     - feats:
         PrepCase: Pre
       pos: PRON
@@ -1186,7 +1249,7 @@ own:
           en: 'a group noun: said of several, it keeps its own number (somos familia, never somos familias)'
       mutual:
         gloss:
-          en: 'a relation each has to the other: bare only of several (somos hermanos; soy su hermano, never soy hermano)'
+          en: 'a relation each has to the other: bare only of several (somos hermanos; soy su hermano, never soy hermano), or what several are together (comen juntos)'
       name:
         gloss:
           en: 'refers by itself, as a person''s name does: no article as a subject, or after a preposition (Abuela tiene calor, visita a Daniel)'
