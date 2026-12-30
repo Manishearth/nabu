@@ -18,7 +18,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Heint isch a schianer Tog.
-      tokens: [{surface: Heint, lexeme: heint}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: schianer, lexemes: [{lexeme: schian, base: true}, {lexeme: ms}, {lexeme: nom}, {lexeme: ind}]}, {surface: Tog, lexemes: [{lexeme: tog, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Heint, lexeme: heint}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ms.nom}]}, {surface: schianer, lexemes: [{lexeme: schian, base: true}, {lexeme: ms.nom}]}, {surface: Tog, lexemes: [{lexeme: tog, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Heint isch a schianer Tog
   translations:
     en: |-
@@ -51,7 +51,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: In der Friah trink i an Kaffee.
-      tokens: [{surface: In, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Friah, lexemes: [{lexeme: friah, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: trink, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: In, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: Friah, lexemes: [{lexeme: friah, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: trink, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms.obl}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: (In der Friah trink i|I trink in der Friah) an Kaffee
   translations:
     en: |-
@@ -84,7 +84,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I orbat in an Spitol.
-      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: orbat, lexemes: [{lexeme: orbatn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexeme: in}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: dat}]}, {surface: Spitol, lexemes: [{lexeme: spitol, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: orbat, lexemes: [{lexeme: orbatn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexeme: in}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ns.dat}]}, {surface: Spitol, lexemes: [{lexeme: spitol, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: I orbat in an Spitol
   translations:
     en: I work in a hospital.
@@ -113,7 +113,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Flori geat in di Schual.
-      tokens: [{surface: Flori, lexemes: [{lexeme: flori, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: geat, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Schual, lexemes: [{lexeme: schual, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Flori, lexemes: [{lexeme: flori, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: geat, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Schual, lexemes: [{lexeme: schual, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: (Flori|Der Flori) geat in di Schual
   translations:
     en: |-
@@ -124,7 +124,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I gea iatz in di Orbet.
-      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: gea, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: iatz, lexeme: iatz}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Orbet, lexemes: [{lexeme: orbet, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: gea, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: iatz, lexeme: iatz}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Orbet, lexemes: [{lexeme: orbet, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: (I gea iatz|Iatz gea i) in di Orbet
   translations:
     en: (I'm going|I go) to work now.
@@ -146,7 +146,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Geats es in di Schual?
-      tokens: [{surface: Geats, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Schual, lexemes: [{lexeme: schual, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Geats, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Schual, lexemes: [{lexeme: schual, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: |-
         (Geats es|Es geats) in di Schual
         Geats in di Schual
@@ -159,7 +159,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Kinder gian in di Schual.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: gian, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Schual, lexemes: [{lexeme: schual, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: gian, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Schual, lexemes: [{lexeme: schual, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Di Kinder gian in di Schual
   translations:
     en: |-
@@ -201,7 +201,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Um ocht gea i in di Orbet.
-      tokens: [{surface: Um, lexeme: um}, {surface: ocht, lexeme: ocht}, {surface: gea, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Orbet, lexemes: [{lexeme: orbet, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Um, lexeme: um}, {surface: ocht, lexeme: ocht}, {surface: gea, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Orbet, lexemes: [{lexeme: orbet, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: (Um ocht gea i|I gea um ocht) in di Orbet
   translations:
     en: |-
@@ -212,7 +212,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Um sechs kimp der Tatte.
-      tokens: [{surface: Um, lexeme: um}, {surface: sechs, lexeme: sechs}, {surface: kimp, lexemes: [{lexeme: kemmen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Um, lexeme: um}, {surface: sechs, lexeme: sechs}, {surface: kimp, lexemes: [{lexeme: kemmen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: (Um sechs kimp der Tatte|Der Tatte kimp um sechs)
   translations:
     en: |-
@@ -310,7 +310,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Wochn hot siebm Teg.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Wochn, lexemes: [{lexeme: wochn, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: siebm, lexeme: siebm}, {surface: Teg, lexemes: [{lexeme: tog, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Wochn, lexemes: [{lexeme: wochn, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: siebm, lexeme: siebm}, {surface: Teg, lexemes: [{lexeme: tog, base: true}, {lexeme: pl}, {lexeme: acc}]}]
       reverse: Di Wochn hot siebm Teg
   translations:
     en: |-
@@ -321,7 +321,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Sunntig isch a schianer Tog.
-      tokens: [{surface: Sunntig, lexemes: [{lexeme: sunntig, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: schianer, lexemes: [{lexeme: schian, base: true}, {lexeme: ms}, {lexeme: nom}, {lexeme: ind}]}, {surface: Tog, lexemes: [{lexeme: tog, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Sunntig, lexemes: [{lexeme: sunntig, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ms.nom}]}, {surface: schianer, lexemes: [{lexeme: schian, base: true}, {lexeme: ms.nom}]}, {surface: Tog, lexemes: [{lexeme: tog, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Sunntig isch a schianer Tog
   translations:
     en: Sunday is a (beautiful|nice|lovely) day.
@@ -363,7 +363,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Af der Nocht bin i dahoam.
-      tokens: [{surface: Af, lexeme: af}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Nocht, lexemes: [{lexeme: nocht, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: dahoam, lexeme: dahoam}]
+      tokens: [{surface: Af, lexeme: af}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: Nocht, lexemes: [{lexeme: nocht, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: dahoam, lexeme: dahoam}]
       reverse: (Af der Nocht bin i|I bin af der Nocht) dahoam
   translations:
     en: |-
@@ -656,7 +656,7 @@ sentences:
     bar-Latn/moser:
       text: Du mochsch in Kaffee.
       tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: mochsch, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: in, lexemes: [{lexeme: der,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ms.obl}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Du mochsch in Kaffee
   translations:
     en: You make the coffee.
@@ -670,7 +670,7 @@ sentences:
     bar-Latn/moser:
       text: Er mocht in Kaffee.
       tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: mocht, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexemes: [{lexeme: der,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ms.obl}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Er mocht in Kaffee
   translations:
     en: He makes the coffee.
@@ -781,7 +781,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Guatn Morgn, Lena! Wia geat's?
-          tokens: [{surface: Guatn, lexemes: [{lexeme: guatn-morgn, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Morgn, lexeme: guatn-morgn}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Wia, lexeme: wia}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s'}, {lexeme: nom}]}]
+          tokens: [{surface: Guatn, lexemes: [{lexeme: guatn-morgn, base: true}, {lexeme: ms.obl}]}, {surface: Morgn, lexeme: guatn-morgn}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Wia, lexeme: wia}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s'}, {lexeme: nom}]}]
       translations:
         en: Good morning, Lena! How are you?
   - line:
@@ -838,7 +838,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Wos mochsch du heint af der Nocht?
-          tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: mochsch, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: heint, lexeme: heint}, {surface: af, lexeme: af}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Nocht, lexemes: [{lexeme: nocht, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+          tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: mochsch, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: heint, lexeme: heint}, {surface: af, lexeme: af}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: Nocht, lexemes: [{lexeme: nocht, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       translations:
         en: What are you doing this evening?
   - line:

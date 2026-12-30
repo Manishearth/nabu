@@ -262,9 +262,12 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   so each person has one ending in all of them; it was the person's before, chosen by `Tense=Pres` (84 allomorphs). They's
   *-ú* and *-ia* drop the vowel and *-jú* shortens it, by sound (`rule:sk-theme`). fa's copula is *hast-* before an ending
   that is heard and *ast* where none is, no longer by the person.
-- **Proposed, for the owner (katantra#9)**: sk's, grc's and bar's agreeing words, and grc's persons. An agreeing word's
-  ending is chosen by its own gender lexeme, which would fuse with it into gender.case.number; grc's persons would be
-  four sets, active or middle by primary or secondary.
+- **bar built** (2026-12-30, katantra#9; the owner left bar's, sk's and grc's cuts to the session, not knowing the languages): an
+  agreeing word has one ending for gender, number and case, six strong and four weak and the plural's weak -n, cut where
+  Bavarian tells no cases apart (Weiß 1998, pp. 46-47). `ms`, `fs`, `ns` and the silent `def` and `ind` are gone; the old
+  preterites' third person is `3sg.past`. 1,591 cells and every sentence are written as before.
+- **To build (katantra#9)**: sk's and grc's agreeing words the same way, and grc's persons as four sets, active or middle by
+  primary or secondary.
 
 ## Consequences
 

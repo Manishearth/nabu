@@ -123,7 +123,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Wochn hot siebm Teg.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Wochn, lexemes: [{lexeme: wochn, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Wochn, lexemes: [{lexeme: wochn, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [
             {lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: siebm, lexeme: siebm}, {surface: Teg, lexemes: [{lexeme: tog, base: true}, {lexeme: pl}, {lexeme: acc}]}]
       reverse: Di Wochn hot siebm Teg
   translations:
@@ -138,7 +138,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Tog isch schian.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Tog, lexemes: [{lexeme: tog, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Tog, lexemes: [{lexeme: tog, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
             {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: schian, lexeme: schian}]
       reverse: Der Tog isch schian
   translations:
@@ -178,7 +178,7 @@ sentences:
     bar-Latn/moser:
       text: Sie geat in di Orbet.
       tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: geat, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexeme: in}, {surface: di,
-          lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Orbet, lexemes: [{lexeme: orbet, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Orbet, lexemes: [{lexeme: orbet, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Sie geat in di Orbet
   translations:
     en: |-
@@ -192,8 +192,8 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mei Mamme orbatet in an Spitol.
-      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: orbatet,
-          lexemes: [{lexeme: orbatn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexeme: in}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: dat}]}, {surface: Spitol,
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs.dir}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: orbatet,
+          lexemes: [{lexeme: orbatn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexeme: in}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ns.dat}]}, {surface: Spitol,
           lexemes: [{lexeme: spitol, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: Mei Mamme orbatet in an Spitol
   translations:
@@ -207,7 +207,7 @@ sentences:
     bar-Latn/moser:
       text: Flori geat heint nit in di Schual.
       tokens: [{surface: Flori, lexemes: [{lexeme: flori, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: geat, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: heint,
-          lexeme: heint}, {surface: nit, lexeme: nit}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Schual, lexemes: [{lexeme: schual,
+          lexeme: heint}, {surface: nit, lexeme: nit}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Schual, lexemes: [{lexeme: schual,
               base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Flori geat heint nit in di Schual
   translations:
@@ -279,7 +279,7 @@ sentences:
     bar-Latn/moser:
       text: I orbat in der Friah.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: orbat, lexemes: [{lexeme: orbatn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexeme: in}, {surface: der,
-          lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Friah, lexemes: [{lexeme: friah, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: Friah, lexemes: [{lexeme: friah, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: I orbat in der Friah
   translations:
     en: I work in the morning.
@@ -291,7 +291,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: In der Nocht schlofn mir.
-      tokens: [{surface: In, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Nocht, lexemes: [{lexeme: nocht, base: true}, {lexeme: sg}, {lexeme: dat}]},
+      tokens: [{surface: In, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: Nocht, lexemes: [{lexeme: nocht, base: true}, {lexeme: sg}, {lexeme: dat}]},
         {surface: schlofn, lexemes: [{lexeme: schlofn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}]
       reverse: In der Nocht schlofn mir
   translations:
@@ -324,7 +324,7 @@ sentences:
     bar-Latn/moser:
       text: Du hosch di Suppe gmocht.
       tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: di, lexemes: [{lexeme: der,
-              base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true},
+              base: true}, {lexeme: fs.dir}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true},
             {lexeme: ptcp}]}]
       reverse: Du hosch di Suppe gmocht
   translations:
@@ -339,7 +339,7 @@ sentences:
     bar-Latn/moser:
       text: Mir hobm di Suppe gmocht.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: di, lexemes: [{lexeme: der,
-              base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true},
+              base: true}, {lexeme: fs.dir}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true},
             {lexeme: ptcp}]}]
       reverse: Mir hobm di Suppe gmocht
   translations:
@@ -354,7 +354,7 @@ sentences:
     bar-Latn/moser:
       text: I hon in Kaffee gmocht.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true},
+              base: true}, {lexeme: ms.obl}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true},
             {lexeme: ptcp}]}]
       reverse: I hon in Kaffee gmocht
   translations:
@@ -369,7 +369,7 @@ sentences:
     bar-Latn/moser:
       text: Er mocht di Suppe.
       tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: mocht, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: di, lexemes: [{lexeme: der,
-              base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: fs.dir}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Er mocht di Suppe
   translations:
     en: He makes the soup.
@@ -383,7 +383,7 @@ sentences:
     bar-Latn/moser:
       text: Sie mocht di Suppe.
       tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: mocht, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: di, lexemes: [{lexeme: der,
-              base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: fs.dir}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Sie mocht di Suppe
   translations:
     en: She makes the soup.

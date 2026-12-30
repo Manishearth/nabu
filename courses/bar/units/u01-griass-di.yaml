@@ -11,7 +11,7 @@ nodes:
 - {id: bar.u01.hoassn, kind: lesson, introduces: ['lexeme:hoaßn', 'lexeme:i', 'lexeme:du', 'lexeme:wia', 'lexeme:und', 'lexeme:hannes', 'lexeme:giulia', 'lexeme:1sg', 'lexeme:2sg', 'lexeme:nom', 'lexeme:pres']}
 - {id: bar.u01.geats, kind: lesson, introduces: ['lexeme:gian', 'lexeme:es.it', 'lexeme:guat', 'lexeme:a.auch', 'lexeme:sehr', 'lexeme:dat']}
 - {id: bar.u01.sein, kind: lesson, introduces: ['lexeme:sein', 'lexeme:er', 'lexeme:sie', 'lexeme:wer', 'lexeme:des', 'lexeme:luis', 'lexeme:3sg']}
-- {id: bar.u01.formal, kind: lesson, introduces: ['lexeme:sie.formal', 'lexeme:griaß-gott', 'lexeme:frau', 'lexeme:pichler', 'lexeme:der', 'lexeme:herr', 'lexeme:gruber', 'lexeme:3pl', 'lexeme:fs', 'lexeme:ms']}
+- {id: bar.u01.formal, kind: lesson, introduces: ['lexeme:sie.formal', 'lexeme:griaß-gott', 'lexeme:frau', 'lexeme:pichler', 'lexeme:der', 'lexeme:herr', 'lexeme:gruber', 'lexeme:3pl', 'lexeme:fs.dir', 'lexeme:ms.nom']}
 - {id: bar.u01.story, kind: story}
 sentences:
 - id: s.u01.1
@@ -150,7 +150,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Guatn Morgn!
-      tokens: [{surface: Guatn, lexemes: [{lexeme: guatn-morgn, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Morgn, lexeme: guatn-morgn}]
+      tokens: [{surface: Guatn, lexemes: [{lexeme: guatn-morgn, base: true}, {lexeme: ms.obl}]}, {surface: Morgn, lexeme: guatn-morgn}]
       reverse: Guatn Morgn
   translations:
     en: |-
@@ -161,7 +161,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Guate Nocht!
-      tokens: [{surface: Guate, lexemes: [{lexeme: guate-nocht, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Nocht, lexeme: guate-nocht}]
+      tokens: [{surface: Guate, lexemes: [{lexeme: guate-nocht, base: true}, {lexeme: fs.dir}]}, {surface: Nocht, lexeme: guate-nocht}]
       reverse: Guate Nocht
   translations:
     en: |-
@@ -491,7 +491,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Sein Sie di Frau Pichler?
-      tokens: [{surface: Sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: Sie, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: nom}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: Sie, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: nom}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Sein Sie di Frau Pichler
   translations:
     en: Are you Mrs Pichler?
@@ -502,7 +502,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Jo, i bin di Frau Pichler.
-      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Jo i bin di Frau Pichler
   translations:
     en: Yes, (I'm|I am) Mrs Pichler.
@@ -548,7 +548,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Jo, i bin der Herr Gruber.
-      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Herr, lexemes: [{lexeme: herr, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Gruber, lexemes: [{lexeme: gruber, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Herr, lexemes: [{lexeme: herr, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Gruber, lexemes: [{lexeme: gruber, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Jo i bin der Herr Gruber
   translations:
     en: Yes, (I'm|I am) Mr Gruber.
@@ -674,7 +674,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Griaß di, Giulia! I bin di Frau Pichler.
-          tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexemes: [{lexeme: griaß-di, base: true}, {lexeme: acc}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexemes: [{lexeme: griaß-di, base: true}, {lexeme: acc}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Hello, Giulia! I'm Mrs Pichler.
   - line:

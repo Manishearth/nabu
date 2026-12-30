@@ -14,11 +14,11 @@ nodes:
   introduces:
   - lexeme:tatte
   - lexeme:der
-  - lexeme:ms
   - lexeme:mamme
-  - lexeme:fs
-  - lexeme:ns
   - lexeme:kind
+  - lexeme:fs.dir
+  - lexeme:ms.nom
+  - lexeme:ns.dir
 - id: bar.cf03.a
   kind: lesson
   introduces:
@@ -41,7 +41,6 @@ nodes:
   - lexeme:dei
   - lexeme:sei
   - lexeme:ihr.poss
-  - lexeme:ind
 sentences:
 - id: s.cf03.1
   node: bar.cf03.der
@@ -60,7 +59,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Tatte isch do.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
             {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
       reverse: Der Tatte isch do
   translations:
@@ -87,7 +86,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Mamme isch miad.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
             {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: miad, lexeme: miad}]
       reverse: Di Mamme isch miad
   translations:
@@ -102,7 +101,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: '''s Kind isch do.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
             {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
       reverse: '''s Kind isch do'
   translations:
@@ -115,7 +114,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wo isch der Tatte?
-      tokens: [{surface: Wo, lexeme: wo}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]},
+      tokens: [{surface: Wo, lexeme: wo}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]},
         {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Wo isch der Tatte
   translations:
@@ -130,8 +129,8 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Mamme isch do, ober der Tatte isch dert.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
-            {lexeme: sein, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}, {surface: ober, lexeme: ober}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]},
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}, {surface: ober, lexeme: ober}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]},
         {surface: Tatte, lexemes: [{lexeme: tatte, base: true, n: 7, head: 8, rel: nsubj}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 8}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
       reverse: Di Mamme isch do ober der Tatte isch dert
   translations:
@@ -145,7 +144,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch a Kind.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+              base: true}, {lexeme: ns.dir}]}, {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch a Kind
   translations:
     en: (That's|That is|This is) a child.
@@ -158,7 +157,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch a Hund.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+              base: true}, {lexeme: ms.nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch a Hund
   translations:
     en: (That's|That is|This is) a dog.
@@ -171,7 +170,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch a Kotz.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+              base: true}, {lexeme: fs.dir}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch a Kotz
   translations:
     en: (That's|That is|This is) a cat.
@@ -184,7 +183,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch koan Hund.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: koan, lexemes: [{lexeme: koan,
-              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+              base: true}, {lexeme: ms.nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch koan Hund
   translations:
     en: (That's not|That isn't|That is not|This isn't|This is not) a dog.
@@ -197,7 +196,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch koane Kotz.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: koane, lexemes: [{lexeme: koan,
-              base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+              base: true}, {lexeme: fs.dir}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch koane Kotz
   translations:
     en: (That's not|That isn't|That is not|This isn't|This is not) a cat.
@@ -210,7 +209,7 @@ sentences:
     bar-Latn/moser:
       text: Isch des a Haus?
       tokens: [{surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+              base: true}, {lexeme: ns.dir}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Isch des a Haus
   translations:
     en: Is (that|this) a house?
@@ -223,7 +222,7 @@ sentences:
     bar-Latn/moser:
       text: Na, des isch koan Haus.
       tokens: [{surface: Na, lexeme: na}, {surface: des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: koan,
-          lexemes: [{lexeme: koan, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          lexemes: [{lexeme: koan, base: true}, {lexeme: ns.dir}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Na des isch koan Haus
   translations:
     en: No, (that's not|that isn't|that is not|this isn't|this is not) a house.
@@ -274,7 +273,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: '''s Haus isch groaß.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
             {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: groaß, lexeme: groaß}]
       reverse: '''s Haus isch groaß'
   translations:
@@ -327,7 +326,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch mei Hund.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei,
-              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+              base: true}, {lexeme: ms.nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch mei Hund
   translations:
     en: (That's|That is|This is) my dog.
@@ -340,7 +339,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch mei Mamme.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei,
-              base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+              base: true}, {lexeme: fs.dir}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch mei Mamme
   translations:
     en: (That's|That is|This is) my (mum|mom|mother).
@@ -355,7 +354,7 @@ sentences:
     bar-Latn/moser:
       text: Isch des dei Kotz?
       tokens: [{surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: dei, lexemes: [{lexeme: dei,
-              base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+              base: true}, {lexeme: fs.dir}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Isch des dei Kotz
   translations:
     en: Is (that|this) your cat?
@@ -368,7 +367,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch sei Haus.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sei, lexemes: [{lexeme: sei,
-              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+              base: true}, {lexeme: ns.dir}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch sei Haus
   translations:
     en: (That's|That is|This is) his house.
@@ -381,7 +380,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch ihr Hund.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ihr, lexemes: [{lexeme: ihr.poss,
-              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+              base: true}, {lexeme: ms.nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch ihr Hund
   translations:
     en: (That's|That is|This is) (her|their) dog.
@@ -393,7 +392,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wo isch mei Kind?
-      tokens: [{surface: Wo, lexeme: wo}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ns}, {lexeme: nom}]},
+      tokens: [{surface: Wo, lexeme: wo}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ns.dir}]},
         {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Wo isch mei Kind
   translations:
@@ -407,7 +406,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch a groaßer Hund.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: groaßer, lexemes: [{lexeme: groaß, base: true}, {lexeme: ms}, {lexeme: nom}, {lexeme: ind}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {
+              base: true}, {lexeme: ms.nom}]}, {surface: groaßer, lexemes: [{lexeme: groaß, base: true}, {lexeme: ms.nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {
               lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch a groaßer Hund
   translations:
@@ -421,7 +420,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch a kloane Kotz.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: kloane, lexemes: [{lexeme: kloan, base: true}, {lexeme: fs}, {lexeme: nom}, {lexeme: ind}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {
+              base: true}, {lexeme: fs.dir}]}, {surface: kloane, lexemes: [{lexeme: kloan, base: true}, {lexeme: fs.dir}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {
               lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch a kloane Kotz
   translations:
@@ -435,7 +434,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch a kloans Haus.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: kloans, lexemes: [{lexeme: kloan, base: true}, {lexeme: ns}, {lexeme: nom}, {lexeme: ind}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {
+              base: true}, {lexeme: ns.dir}]}, {surface: kloans, lexemes: [{lexeme: kloan, base: true}, {lexeme: ns.dir}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {
               lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch a kloans Haus
   translations:
@@ -452,7 +451,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Dei Mamme isch do.
-      tokens: [{surface: Dei, lexemes: [{lexeme: dei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+      tokens: [{surface: Dei, lexemes: [{lexeme: dei, base: true}, {lexeme: fs.dir}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
             {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
       reverse: Dei Mamme isch do
   translations:
@@ -466,7 +465,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Ihr Mamme isch do.
-      tokens: [{surface: Ihr, lexemes: [{lexeme: ihr.poss, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
+      tokens: [{surface: Ihr, lexemes: [{lexeme: ihr.poss, base: true}, {lexeme: fs.dir}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
           lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
       reverse: Ihr Mamme isch do
   translations:
@@ -480,7 +479,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mei Mamme isch do.
-      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs.dir}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
             {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
       reverse: Mei Mamme isch do
   translations:
@@ -508,7 +507,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Sei Mamme isch do.
-      tokens: [{surface: Sei, lexemes: [{lexeme: sei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+      tokens: [{surface: Sei, lexemes: [{lexeme: sei, base: true}, {lexeme: fs.dir}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
             {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
       reverse: Sei Mamme isch do
   translations:
@@ -523,7 +522,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch koan kloaner Hund.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: koan, lexemes: [{lexeme: koan,
-              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: kloaner, lexemes: [{lexeme: kloan, base: true}, {lexeme: ms}, {lexeme: nom}, {lexeme: ind}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {
+              base: true}, {lexeme: ms.nom}]}, {surface: kloaner, lexemes: [{lexeme: kloan, base: true}, {lexeme: ms.nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {
               lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch koan kloaner Hund
   translations:
@@ -537,7 +536,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der kloaner Hund isch dert.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: kloaner, lexemes: [{lexeme: kloan, base: true}, {lexeme: ms}, {lexeme: nom}, {lexeme: ind}]}, {surface: Hund,
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: kloaner, lexemes: [{lexeme: kloan, base: true}, {lexeme: ms.nom}]}, {surface: Hund,
           lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
       reverse: Der kloaner Hund isch dert
   translations:
@@ -552,7 +551,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch koan kloans Haus.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: koan, lexemes: [{lexeme: koan,
-              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: kloans, lexemes: [{lexeme: kloan, base: true}, {lexeme: ns}, {lexeme: nom}, {lexeme: ind}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {
+              base: true}, {lexeme: ns.dir}]}, {surface: kloans, lexemes: [{lexeme: kloan, base: true}, {lexeme: ns.dir}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {
               lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch koan kloans Haus
   translations:
