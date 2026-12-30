@@ -10,7 +10,7 @@ import { restrictMedia } from "@nabu/core/offline";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
-import { askedParts, exerciseRefOf, paceOf, pathNodes, plan, replay, type SessionRequest } from "@nabu/core/learner";
+import { askedParts, exerciseRefOf, paceOf, pathNodes, plan, replayAtoms, replay, type SessionRequest } from "@nabu/core/learner";
 import { asksOf, lessonNodes, onTrack, readCourse, retryOf, skillOf, speechSupportOf, type CourseView, type Exercise } from "@nabu/core/lesson";
 import { graphemes, surfaceOf } from "@nabu/core/text";
 import type { BundleManifest, LearnerEvent, OrthographyId, PartCredit, PartId, SchemeId } from "@nabu/schema";
@@ -101,7 +101,7 @@ export const planned = (
   const facetsOff = facetsOffOf(off);
   // At the pace the app reads from the same log (ADR 0105); the tests never choose one.
   const pace = paceOf(on, state, now.toISOString(), "auto", facetsOff).band;
-  return plan(on, state, request, { now: now.toISOString(), today: localDateIn(now, timeZone), seed, speech: speechSupportOf(course, 0), pace, facetsOff, reading, gates: true, ...(exclude.size === 0 ? {} : { exclude }) }).exercises;
+  return plan(on, state, request, { now: now.toISOString(), today: localDateIn(now, timeZone), seed, speech: speechSupportOf(course, 0), pace, facetsOff, reading, gates: true, atoms: on.builds === true ? replayAtoms(on, log) : undefined, ...(exclude.size === 0 ? {} : { exclude }) }).exercises;
 };
 
 /**
@@ -217,6 +217,7 @@ export const answer = async (page: Page, ex: Exercise, mode: Mode): Promise<void
     case "choose-translation":
     case "gap-fill":
     case "spelling-choice":
+    case "tell-apart":
     case "char-read":
     case "reading-feature":
     case "reading-disambiguation":
@@ -253,12 +254,13 @@ export const answer = async (page: Page, ex: Exercise, mode: Mode): Promise<void
     case "complete-translation":
     case "listen-type":
     case "parts-whole":
+    case "word-build":
     case "transform":
     case "compose-gloss":
     case "level-change":
     case "gate-produce":
     case "gate-understand": {
-      const text = surfaceOf(ex.template === "complete-translation" ? ex.blank : ex.template === "parts-whole" ? ex.whole : ex.canonical);
+      const text = surfaceOf(ex.template === "complete-translation" ? ex.blank : ex.template === "parts-whole" || ex.template === "word-build" ? ex.whole : ex.canonical);
       if (mode === "keyboard") {
         await page.keyboard.type(text);
         await page.keyboard.press("Enter");
@@ -331,13 +333,28 @@ export const canMiss = (ex: Exercise): boolean =>
   ex.template === "select-image" ||
   ex.template === "gap-fill" ||
   ex.template === "spelling-choice" ||
+  ex.template === "tell-apart" ||
   ex.template === "char-read" ||
   ex.template === "reading-feature" ||
   ex.template === "reading-disambiguation" ||
   ex.template === "listen-select" ||
   ex.template === "minimal-pair";
 
+/** A gate card is typed (ADR 0173): it is missed by typing what no sentence of the course says. */
+export const canMissGate = (ex: Exercise): boolean => ex.template === "gate-produce" || ex.template === "gate-understand";
+
 const miss = async (page: Page, ex: Exercise, mode: Mode): Promise<void> => {
+  if (canMissGate(ex)) {
+    if (mode === "keyboard") {
+      await page.keyboard.type("qqqq");
+      await page.keyboard.press("Enter");
+    } else {
+      await page.locator("[data-answer-input]").tap();
+      await page.keyboard.insertText("qqqq");
+      await page.locator("[data-action=check]").tap();
+    }
+    return;
+  }
   if (!canMiss(ex) || !("answer" in ex) || !("options" in ex)) throw new Error(`cannot miss ${ex.template}`);
   await choose(page, mode, (ex.answer + 1) % ex.options.length);
 };
@@ -346,7 +363,15 @@ const miss = async (page: Page, ex: Exercise, mode: Mode): Promise<void> => {
 export const graded = (exercises: readonly Exercise[]): number => exercises.filter((e) => e.template !== "speak.tier-0").length;
 
 /** Feedback must say "right" (or, for a self-rating, nothing either way); then move on the same way the learner answered. */
+/** A gate card's feedback is its own (`GateFeedback`, ADR 0173): it never shows the answer, so it has no verdict. */
+const isGate = canMissGate;
+
 export const expectRightAndContinue = async (page: Page, mode: Mode, ex: Exercise): Promise<void> => {
+  if (isGate(ex)) {
+    await expect(page.locator("[data-gate-feedback]"), ex.id).toHaveAttribute("data-gate-feedback", /^(passed|right)$/u);
+    await next(page, mode);
+    return;
+  }
   const feedback = page.locator("[data-feedback]");
   await expect(feedback, ex.id).toBeVisible();
   expect(await feedback.getAttribute("data-verdict"), `${ex.id}: ${await feedback.innerText()}`).toMatch(/^(CORRECT|SELF_RATED$)/u);
@@ -403,14 +428,17 @@ export const playSession = async (page: Page, exercises: readonly Exercise[], mo
     if (options.axe === true) violations.push(...(await seriousAxeViolations(page)).map((v) => `${id}: ${v}`));
     if (options.miss?.has(id) === true) {
       await miss(page, ex, mode);
-      const feedback = page.locator("[data-feedback]");
-      await expect(feedback).toBeVisible();
-      expect(await feedback.getAttribute("data-verdict"), id).toBe("WRONG");
+      if (isGate(ex)) await expect(page.locator("[data-gate-feedback]"), id).toHaveAttribute("data-gate-feedback", /^missed/u);
+      else {
+        const feedback = page.locator("[data-feedback]");
+        await expect(feedback).toBeVisible();
+        expect(await feedback.getAttribute("data-verdict"), id).toBe("WRONG");
+      }
       await next(page, mode);
       continue;
     }
     await answer(page, ex, mode);
-    await expect(page.locator("[data-feedback]")).toBeVisible();
+    await expect(page.locator(isGate(ex) ? "[data-gate-feedback]" : "[data-feedback]")).toBeVisible();
     if (options.axe === true) violations.push(...(await seriousAxeViolations(page)).map((v) => `${id} feedback: ${v}`));
     await expectRightAndContinue(page, mode, ex);
   }

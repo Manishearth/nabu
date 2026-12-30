@@ -61,6 +61,7 @@ sentences:
       reverse: |-
         بو (یرده|یردا|یارده|یاردا) قوش (کوب|کوپ) بولور
         بو (یرده|یردا|یارده|یاردا) (کوب|کوپ) قوش بولور
+        شو (یرده|یردا|یارده|یاردا) قوش (کوب|کوپ) بولور
   translations:
     en: (Here|In this place) there are many birds.
 - id: s.07.6
@@ -225,7 +226,9 @@ sentences:
     chg-Arab/standard:
       text: من بو کتابنی اوقوی الماسمن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: اوقوی, lexemes: [{lexeme: oqu, surface: اوقو, base: true}, {lexeme: cv-a, surface: ی}], readings: {schluessel: oquy}}, {surface: الماسمن, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: aor, surface: س}, {lexeme: p1s, surface: من}], readings: {schluessel: almasmän}}]
-      reverse: '[من] بو کتابنی اوقوی (الماسمن|آلماسمن)'
+      reverse: |-
+        [من] بو کتابنی اوقوی (الماسمن|آلماسمن)
+        [من] شو کتابنی اوقوی (الماسمن|آلماسمن)
   translations:
     en: I (cannot|can't) read this book.
 - id: s.07.22
@@ -277,8 +280,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: تورت کشی ییب توکاتا المایدور.
-      tokens: [{surface: تورت, lexeme: tort, readings: {schluessel: tört}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: ییب, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: yep}}, {surface: توکاتا, lexemes: [{lexeme: tugat, surface: توکات, base: true}, {lexeme: cv-a, surface: ا}], readings: {schluessel: tügätä}}, {surface: المایدور, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: almaydur}}]
-      reverse: تورت (کشی|کیشی) ییب توکاتا (المایدور|آلمایدور)
+      tokens: [{surface: تورت, lexeme: tort, n: 1, head: 2, rel: nummod, readings: {schluessel: tört}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: ییب, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: yep}}, {surface: توکاتا, lexemes: [{lexeme: tugat, surface: توکات, base: true}, {lexeme: cv-a, surface: ا}], readings: {schluessel: tügätä}}, {surface: المایدور, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: almaydur}}]
+      reverse: |-
+        تورت (کشی|کیشی) ییب توکاتا (المایدور|آلمایدور)
+        تورت کشیلار ییب توکاتا (المایدور|آلمایدور)
   translations:
     en: Four (people|men) (cannot|can't) finish (eating it|it).
 - id: s.07.27
@@ -345,7 +350,7 @@ sentences:
     chg-Arab/standard:
       text: "بو لفظ راست\u200cتور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: لفظ, lexemes: [{lexeme: lafaz, base: true}, {lexeme: nom}], readings: {schluessel: lafaẓ}}, {surface: "راست\u200cتور", lexemes: [{lexeme: rast, surface: "راست\u200c", base: true}, {lexeme: dur, surface: تور}], readings: {schluessel: rāst·tur}}]
-      reverse: "بو لفظ راست\u200cتور\nبو لفظ راست"
+      reverse: "بو لفظ راست\u200cتور\nبو لفظ راست\nشو لفظ راست\u200cتور"
   translations:
     en: This (word|speech) is (true|right).
 - id: s.07.34
@@ -398,7 +403,9 @@ sentences:
       text: بو قوش سیمیزدور.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: قوش, lexemes: [{lexeme: qush, base: true}, {lexeme: nom}], readings: {schluessel: quš}}, {surface: سیمیزدور, lexemes: [{lexeme: semiz,
               surface: سیمیز, base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: semizdur}}]
-      reverse: بو قوش سیمیزدور
+      reverse: |-
+        بو قوش سیمیزدور
+        شو قوش سیمیزدور
   translations:
     en: This bird is fat.
   provenance:
@@ -433,6 +440,9 @@ sentences:
         بیز بو یرده اولتورامیز
         بیزلار بو یرده اولتورامیز
         بو یرده اولتورامیز
+        بیز شو یرده اولتورامیز
+        بیزلار شو یرده اولتورامیز
+        شو یرده اولتورامیز
   translations:
     en: We (sit|are sitting|stay|are staying|live) (here|in this place).
   provenance:
@@ -517,6 +527,8 @@ sentences:
       reverse: |-
         من بو یرده اولتوردوم
         بو یرده اولتوردوم
+        من شو یرده اولتوردوم
+        شو یرده اولتوردوم
   translations:
     en: I (sat|stayed|lived) (here|in this place).
   provenance:
@@ -586,6 +598,9 @@ sentences:
         بیز مونی قیلا الامیز
         بیزلار مونی قیلا الامیز
         مونی قیلا الامیز
+        بیز شونی قیلا الامیز
+        بیزلار شونی قیلا الامیز
+        شونی قیلا الامیز
   translations:
     en: We can do this.
   provenance:
@@ -611,10 +626,12 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اندجانده ایکی کون اولتوردوق.
-      tokens: [{surface: اندجانده, lexemes: [{lexeme: andijan, surface: اندجان, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: Andijānda}}, {surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}},
-        {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوق, lexemes: [{lexeme: oltur, surface: اولتور, base: true}, {lexeme: past, surface: دو},
+      tokens: [{surface: اندجانده, lexemes: [{lexeme: andijan, surface: اندجان, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: Andijānda}}, {surface: ایکی, lexeme: ikki, n: 3, head: 4, rel: nummod, readings: {schluessel: ikki}},
+        {surface: کون, lexemes: [{lexeme: kun, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوق, lexemes: [{lexeme: oltur, surface: اولتور, base: true}, {lexeme: past, surface: دو},
             {lexeme: pp1p, surface: ق}], readings: {schluessel: olturduq}}]
-      reverse: اندجانده ایکی کون اولتوردوق
+      reverse: |-
+        اندجانده ایکی کون اولتوردوق
+        اندجانده ایکی کونلار اولتوردوق
   translations:
     en: We stayed in Andijan (for|) two days.
   provenance:
@@ -692,9 +709,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: الته کون اولتوردوق.
-      tokens: [{surface: الته, lexeme: alta, readings: {schluessel: altä}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوق, lexemes: [
+      tokens: [{surface: الته, lexeme: alta, n: 1, head: 2, rel: nummod, readings: {schluessel: altä}}, {surface: کون, lexemes: [{lexeme: kun, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوق, lexemes: [
             {lexeme: oltur, surface: اولتور, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: olturduq}}]
-      reverse: الته کون اولتوردوق
+      reverse: |-
+        الته کون اولتوردوق
+        الته کونلار اولتوردوق
   translations:
     en: We stayed (for|) six days.
   provenance:
@@ -781,7 +800,9 @@ sentences:
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: ایتتی, lexemes: [{lexeme: eyt, surface: ایت, base: true}, {lexeme: past, surface: تی},
             {lexeme: p3}], readings: {schluessel: eytti}}, {surface: کیم, lexeme: kim.that, readings: {schluessel: kim}}, {surface: پادشاه, lexemes: [{lexeme: padishah, base: true}, {lexeme: nom}], readings: {
             schluessel: pādišāh}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: اول ایتتی کیم پادشاه کلدی
+      reverse: |-
+        اول ایتتی کیم پادشاه کلدی
+        ایتتی کیم پادشاه کلدی
   translations:
     en: (He|She) said that the king (came|had come).
   provenance:
@@ -796,7 +817,9 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}},
         {surface: کوب, lexeme: kop, readings: {schluessel: köp}}, {surface: باغ, lexemes: [{lexeme: bagh, base: true}, {lexeme: nom}], readings: {schluessel: bāǧ}}, {surface: بار, lexeme: bar, readings: {
             schluessel: bar}}]
-      reverse: بو شهرده کوب باغ بار
+      reverse: |-
+        بو شهرده کوب باغ بار
+        شو شهرده کوب باغ بار
   translations:
     en: There are many (gardens|orchards) in this (city|town).
   provenance:
@@ -841,9 +864,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اون کون اولتوردوم.
-      tokens: [{surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوم, lexemes: [
+      tokens: [{surface: اون, lexeme: 'on', n: 1, head: 2, rel: nummod, readings: {schluessel: 'on'}}, {surface: کون, lexemes: [{lexeme: kun, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوم, lexemes: [
             {lexeme: oltur, surface: اولتور, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: olturdum}}]
-      reverse: اون کون اولتوردوم
+      reverse: |-
+        اون کون اولتوردوم
+        اون کونلار اولتوردوم
   translations:
     en: I stayed (for|) ten days.
   provenance:
@@ -855,9 +880,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: توقوز کون اولتوردوم.
-      tokens: [{surface: توقوز, lexeme: toqquz, readings: {schluessel: toqquz}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوم, lexemes: [
+      tokens: [{surface: توقوز, lexeme: toqquz, n: 1, head: 2, rel: nummod, readings: {schluessel: toqquz}}, {surface: کون, lexemes: [{lexeme: kun, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوم, lexemes: [
             {lexeme: oltur, surface: اولتور, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: olturdum}}]
-      reverse: توقوز کون اولتوردوم
+      reverse: |-
+        توقوز کون اولتوردوم
+        توقوز کونلار اولتوردوم
   translations:
     en: I stayed (for|) nine days.
   provenance:
@@ -933,7 +960,9 @@ sentences:
       tokens: [{surface: کشیلار, lexemes: [{lexeme: kishi, surface: کشی, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: kišilär}}, {surface: باغده, lexemes: [{lexeme: bagh,
               surface: باغ, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: bāǧda}}, {surface: اولتورادورلار, lexemes: [{lexeme: oltur, surface: اولتور, base: true}, {lexeme: pres, surface: ا},
             {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}], readings: {schluessel: olturadurlar}}]
-      reverse: کشیلار باغده اولتورادورلار
+      reverse: |-
+        کشیلار باغده اولتورادورلار
+        کشیلار باغده اولتورادور
   translations:
     en: The people (are sitting|sit) in the (garden|orchard).
   provenance:
@@ -1025,7 +1054,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: "انداق روایت قیلدیلار کیم، بیر قیرغاولنی اشکنه\u200cسی بیله تورت کیشی ییب توکاتا المایدور."
-          tokens: [{surface: انداق, lexeme: andaq, readings: {schluessel: andaq}}, {surface: روایت, lexemes: [{lexeme: riwayat-qil, base: true}, {lexeme: nom}], readings: {schluessel: riwāyat}}, {surface: قیلدیلار, lexemes: [{lexeme: riwayat-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildilar}}, {surface: کیم, lexeme: kim.that, readings: {schluessel: kim}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: قیرغاولنی, lexemes: [{lexeme: qirghawul, surface: قیرغاول, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: qirǧawulni}}, {surface: "اشکنه\u200cسی", lexemes: [{lexeme: ishkina, surface: "اشکنه\u200c", base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: iškina·si}}, {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: تورت, lexeme: tort, readings: {schluessel: tört}}, {surface: کیشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: ییب, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: yep}}, {surface: توکاتا, lexemes: [{lexeme: tugat, surface: توکات, base: true}, {lexeme: cv-a, surface: ا}], readings: {schluessel: tügätä}}, {surface: المایدور, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: almaydur}}]
+          tokens: [{surface: انداق, lexeme: andaq, readings: {schluessel: andaq}}, {surface: روایت, lexemes: [{lexeme: riwayat-qil, base: true}, {lexeme: nom}], readings: {schluessel: riwāyat}}, {surface: قیلدیلار, lexemes: [{lexeme: riwayat-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildilar}}, {surface: کیم, lexeme: kim.that, readings: {schluessel: kim}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: قیرغاولنی, lexemes: [{lexeme: qirghawul, surface: قیرغاول, base: true, n: 8, head: 15, rel: obj}, {lexeme: acc, surface: نی}], readings: {schluessel: qirǧawulni}}, {surface: "اشکنه\u200cسی", lexemes: [{lexeme: ishkina, surface: "اشکنه\u200c", base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: iškina·si}}, {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: تورت, lexeme: tort, n: 13, head: 14, rel: nummod, readings: {schluessel: tört}}, {surface: کیشی, lexemes: [{lexeme: kishi, base: true, n: 14, head: 19, rel: nsubj}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: ییب, lexemes: [{lexeme: ye, surface: یی, base: true, n: 15}, {lexeme: cv-p, surface: ب}], readings: {schluessel: yep}}, {surface: توکاتا, lexemes: [{lexeme: tugat, surface: توکات, base: true}, {lexeme: cv-a, surface: ا}], readings: {schluessel: tügätä}}, {surface: المایدور, lexemes: [{lexeme: al, surface: ال, base: true, n: 19}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: almaydur}}]
       translations:
         en: They tell that four men cannot finish one pheasant with its stew.
   - choose:

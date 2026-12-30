@@ -43,7 +43,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: '''s Wetter isch schian.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Wetter, lexemes: [{lexeme: wetter, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Wetter, lexemes: [{lexeme: wetter, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
           lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: schian, lexeme: schian}]
       reverse: '''s Wetter isch schian'
   translations:
@@ -56,7 +56,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Sunn isch do.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Sunn, lexemes: [{lexeme: sunn, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Sunn, lexemes: [{lexeme: sunn, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
             {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
       reverse: Di Sunn isch do
   translations:
@@ -94,7 +94,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Schnee isch kolt.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Schnee, lexemes: [{lexeme: schnee, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Schnee, lexemes: [{lexeme: schnee, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
           lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kolt, lexeme: kolt}]
       reverse: Der Schnee isch kolt
   translations:
@@ -108,7 +108,7 @@ sentences:
     bar-Latn/moser:
       text: I mog in Regn nit.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: mog, lexemes: [{lexeme: megn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Regn, lexemes: [{lexeme: regn, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: nit, lexeme: nit}]
+              base: true}, {lexeme: ms.obl}]}, {surface: Regn, lexemes: [{lexeme: regn, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: nit, lexeme: nit}]
       reverse: I mog in Regn nit
   translations:
     en: I (don't|do not) like the rain.
@@ -121,7 +121,7 @@ sentences:
     bar-Latn/moser:
       text: Mir gian af di Olm.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: gian, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: af, lexeme: af}, {surface: di,
-          lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Olm, lexemes: [{lexeme: olm, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Olm, lexemes: [{lexeme: olm, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir gian af di Olm
   translations:
     en: (We're going|We go) up to the (Alm|mountain pasture).
@@ -133,7 +133,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Berg isch hoach.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Berg, lexemes: [{lexeme: berg, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Berg, lexemes: [{lexeme: berg, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
             {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hoach, lexeme: hoach}]
       reverse: Der Berg isch hoach
   translations:
@@ -159,7 +159,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Weg isch gach.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Weg, lexemes: [{lexeme: weg, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Weg, lexemes: [{lexeme: weg, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
             {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: gach, lexeme: gach}]
       reverse: Der Weg isch gach
   translations:
@@ -172,7 +172,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Wold isch nohent.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Wold, lexemes: [{lexeme: wold, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Wold, lexemes: [{lexeme: wold, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
             {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nohent, lexeme: nohent}]
       reverse: Der Wold isch nohent
   translations:
@@ -185,7 +185,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der See isch kolt.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: See, lexemes: [{lexeme: see, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: See, lexemes: [{lexeme: see, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
             {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kolt, lexeme: kolt}]
       reverse: Der See isch kolt
   translations:
@@ -198,7 +198,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Hittn isch obm.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Hittn, lexemes: [{lexeme: hittn, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Hittn, lexemes: [{lexeme: hittn, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
             {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: obm, lexeme: obm}]
       reverse: Di Hittn isch obm
   translations:
@@ -225,7 +225,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wosch dir di Fiaß!
-      tokens: [{surface: Wosch, lexemes: [{lexeme: woschn, base: true}, {lexeme: imp.sg}]}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}, {surface: di, lexemes: [{lexeme: der, base: true},
+      tokens: [{surface: Wosch, lexemes: [{lexeme: woschn, base: true, n: 1}, {lexeme: imp.sg}]}, {surface: dir, lexemes: [{lexeme: di, base: true, n: 2, head: 1, rel: 'expl:pv'}, {lexeme: dat}]}, {surface: di, lexemes: [{lexeme: der, base: true},
             {lexeme: pl}, {lexeme: acc}]}, {surface: Fiaß, lexemes: [{lexeme: fuass, base: true}, {lexeme: pl}, {lexeme: acc}]}]
       reverse: Wosch dir di Fiaß
   translations:
@@ -238,7 +238,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Schelle isch groaß.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Schelle, lexemes: [{lexeme: schelle, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Schelle, lexemes: [{lexeme: schelle, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
           lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: groaß, lexeme: groaß}]
       reverse: Di Schelle isch groaß
   translations:
@@ -265,7 +265,7 @@ sentences:
     bar-Latn/moser:
       text: Er steat afn Weg.
       tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: steat, lexemes: [{lexeme: stian, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: afn, lexemes: [{lexeme: af,
-              surface: af, base: true}, {lexeme: der, surface: n}, {lexeme: ms}, {lexeme: dat}]}, {surface: Weg, lexemes: [{lexeme: weg, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+              surface: af, base: true}, {lexeme: der, surface: n}, {lexeme: ms.obl}]}, {surface: Weg, lexemes: [{lexeme: weg, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: Er steat afn Weg
   translations:
     en: |-
@@ -281,7 +281,7 @@ sentences:
     bar-Latn/moser:
       text: Sie hobm an Fuaß.
       tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: an, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Fuaß, lexemes: [{lexeme: fuass, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ms.obl}]}, {surface: Fuaß, lexemes: [{lexeme: fuass, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Sie hobm an Fuaß
   translations:
     en: They have a foot.
@@ -353,7 +353,7 @@ sentences:
     bar-Latn/moser:
       text: I bin iatz afn Berg.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: iatz, lexeme: iatz}, {surface: afn,
-          lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n}, {lexeme: ms}, {lexeme: dat}]}, {surface: Berg, lexemes: [{lexeme: berg, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+          lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n}, {lexeme: ms.obl}]}, {surface: Berg, lexemes: [{lexeme: berg, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: I bin iatz afn Berg
   translations:
     en: I am on the mountain now.
@@ -440,8 +440,8 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Oma segnet 's Essn.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: segnet, lexemes: [
-            {lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Essn, lexemes: [{lexeme: essn.noun,
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: segnet, lexemes: [
+            {lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Essn, lexemes: [{lexeme: essn.noun,
               base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Di Oma segnet 's Essn
   translations:
@@ -455,8 +455,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Er segnet 's Brot.
-      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: segnet, lexemes: [{lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [{
-              lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: segnet, lexemes: [{lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Er segnet 's Brot
   translations:
     en: He (blesses|is blessing) the bread.
@@ -472,8 +471,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Segnets es 's Essn?
-      tokens: [{surface: Segnets, lexemes: [{lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: '''s', lexemes: [
-            {lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Essn, lexemes: [{lexeme: essn.noun, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Segnets, lexemes: [{lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Essn, lexemes: [{lexeme: essn.noun, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: |-
         Segnets es 's Essn
         Segnets 's Essn

@@ -122,7 +122,7 @@ thought weakest.
 - Gender and number (ADR 0132 amendment): every agreeing adjective, determiner and pronoun chooses its
   gender and number in its token's `feats` (`{Gender: Fem, Number: Sing}`, `{Gender: Masc, Number: Plur}`,
   `{Gender: Fem, Number: Plur}` …) by its agreement in the line, and a noun's token its number; a noun's
-  gender is its lexeme's, stored in `lexicons/es/lexemes.yaml` where `language.yaml`'s `defaults` do not
+  gender is its lexeme's, stored in `packages/katantra/languages/es/lexemes.yaml` where `language.yaml`'s `defaults` do not
   give it. Drafted from the spelling and a parse. Check first the choices made by hand:
   - a noun's own gender where its articles misled: ave feminine (el ave: `lexeme:ave` `{Gender: Fem}`), alma
     feminine by its -a (el alma); azúcar feminine in "el azúcar alta", masculine elsewhere, and yuma
@@ -146,7 +146,8 @@ thought weakest.
 
 ## Agreement in apc, hbo and grc
 
-The same model as es (ADR 0132's second amendment). Genders were chosen by hand; check these first.
+The same model as es (ADR 0132's second amendment). Since every language merges (ADR 0158) the values named here are
+lexemes in the token (`pl` for `{Number: Plur}`, `masc`, `sg`), not `feats`. Genders were chosen by hand; check these first.
 
 ### apc
 - Feminine without ة: *emm*, *ekht*, *bent*, *shams*, *teta*; masculine with -e/-a: *zalame*, *masa*, *ghada*,

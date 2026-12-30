@@ -1,9 +1,9 @@
 /**
- * TypeScript conformance harness (gameplan §15): every vector in /conformance,
- * through the core-cli protocol in-process. pipeline/tests/test_conformance.py
+ * TypeScript conformance harness (gameplan §15): every vector in /conformance and
+ * packages/katantra/vectors, through the core-cli protocol in-process. pipeline/tests/test_conformance.py
  * runs the same files through the core-cli subprocess. Matching rules (both
  * harnesses): objects match on the keys the vector lists, arrays element by
- * element, everything else by equality; `error` expects a failure containing it.
+ * element, everything else by equality, a field left out as null; `error` expects a failure containing it.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -18,12 +18,19 @@ interface Vector {
   readonly error?: string;
 }
 
-const DIR = resolve(import.meta.dirname, "../../../conformance");
-const files = readdirSync(DIR).filter((f) => f.endsWith(".json")).sort();
-const suites = files.map((f) => ({ file: f, vectors: (JSON.parse(readFileSync(join(DIR, f), "utf8")) as { vectors: Vector[] }).vectors }));
+/** Nabu's own vectors, and the grammar's, which are Katantra's (ADR 0194): the engine they pin is reached through core here. */
+const DIRS = ["conformance", "packages/katantra/vectors"].map((d) => resolve(import.meta.dirname, "../../..", d));
+const suites = DIRS.flatMap((dir) =>
+  readdirSync(dir)
+    .filter((f) => f.endsWith(".json"))
+    .sort()
+    .map((f) => ({ file: f, vectors: (JSON.parse(readFileSync(join(dir, f), "utf8")) as { vectors: Vector[] }).vectors })),
+);
 
 /** Projects `actual` onto the shape of `expected`, so a failing diff shows only what the vector pins. */
 const project = (actual: unknown, expected: unknown): unknown => {
+  // Python reads a field that is not there as null: what a vector pins is what JSON would carry.
+  if (expected === null && actual === undefined) return null;
   if (expected !== null && typeof expected === "object" && !Array.isArray(expected)) {
     if (actual === null || typeof actual !== "object" || Array.isArray(actual)) return actual;
     return Object.fromEntries(Object.keys(expected).map((k) => [k, project((actual as Record<string, unknown>)[k], (expected as Record<string, unknown>)[k])]));

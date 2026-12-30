@@ -22,21 +22,36 @@ core-cli does, and this reads its answers.
 
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
+from functools import cache
 from typing import Any, cast
 
 from nabu.corecli import CoreCli
 from nabu.forms import LAYER, TokenReport, language_args
 from nabu.lexicon import Language
+from nabu.profiles import read_profile
 from nabu.schema.models import BundleLexicon, BundleUnit
+from nabu.schemes import schemes
 
 MAIN = "main"
 #: The statuses that leave an atom on fewer than two lesson words of a track.
 SHORT = frozenset({"sentences", "one-word", "no-word", "story-only"})
 #: An atom's statuses on a track, the worst last (`Report.status`).
-STATUSES = ("ok", "paired", "closed", "gap", "sentences", "one-word", "story-only", "no-word", "-")
+STATUSES = (
+    "ok",
+    "paired",
+    "closed",
+    "quirk",
+    "gap",
+    "sentences",
+    "one-word",
+    "story-only",
+    "no-word",
+    "-",
+)
 
 
 @dataclass
@@ -62,6 +77,29 @@ class Alternation:
 
     conditions: tuple[str, ...]
     lexemes: list[str]
+
+
+#: What a condition on an allomorph reads where it reads sound (core's `statedConditions`).
+_SOUND = re.compile(r"(after|before|base)\.(endsIn|startsWith)=")
+
+
+def by_sound(a: Alternation) -> bool:
+    """Whether every condition of an alternation is a sound beside the lexeme (or none, `else`): a
+    declension's classes, shared by its case endings, are a table and no rule stated again."""
+    return all(c == "else" or _SOUND.match(c) is not None for c in a.conditions)
+
+
+@dataclass(frozen=True)
+class Cell:
+    """A form of a lexeme's paradigm as core merges it: the bound lexemes written before and after
+    the lexeme, and the atoms it takes (allomorphs, rules' branches)."""
+
+    form: str
+    before: tuple[str, ...]
+    after: tuple[str, ...]
+    atoms: tuple[str, ...]
+    #: Whether rules alone give it (never a pinned or listed form: ADR 0172 §4, 3).
+    given: bool
 
 
 @dataclass
@@ -93,12 +131,23 @@ class Report:
     seen_counts: dict[tuple[str, str, str], int] = field(default_factory=lambda: {})
     #: (scheme, letter) → what the letter says across the course's texts (open where several).
     open_says: dict[tuple[str, str], set[str]] = field(default_factory=lambda: {})
+    #: Scheme → its orthography's `shapes`: letters that are another shape of a letter.
+    shapes: dict[str, dict[str, str]] = field(default_factory=lambda: {})
+    #: Atom → the lexemes whose entries state it as their own (`quirks`).
+    quirks: dict[str, set[str]] = field(default_factory=lambda: {})
     #: Lesson sentence → the (atom, host) pairs its words take: every kind's atoms and the bound
     #: lexemes merged onto a word (ADR 0173: what the bundle ships as a sentence's `atoms`).
     by_item: dict[str, set[tuple[str, str]]] = field(default_factory=lambda: {})
     #: Allomorph atoms that are gaps (`none`: the lexeme does not merge there, jv's voices before
     #: lunga): no word writes one, so none needs words or a gate.
     gaps: set[str] = field(default_factory=lambda: set())
+    #: Lexeme → its paradigm's forms, in its category's order of cells.
+    paradigm: dict[str, list[Cell]] = field(default_factory=lambda: {})
+    #: Allomorph atoms that write nothing (core's `silent`), and host → the bound lexemes every
+    #: complete form of it has, or has the values of (hbo's mayim, which has only plurals, free
+    #: and bound): see `choosers`.
+    silent: set[str] = field(default_factory=lambda: set())
+    always: dict[str, set[str]] = field(default_factory=lambda: {})
     #: Allomorph atoms chosen by the word's class (core's `patterns`): covered per pattern.
     class_chosen: set[str] = field(default_factory=lambda: set())
     #: (track, atom) → the patterns its lesson words took it in; (track, pattern) → the lesson
@@ -140,13 +189,34 @@ class Report:
         every = self.hosts_of(kind, atom)
         return bool(every) and every <= self.closed
 
+    def quirk(self, kind: str, atom: str) -> bool:
+        """Whether the atom is its words' own by their entries (`quirks`: the reading of hbo's
+        divine name; the lost vowel of ben and shem, the two nouns that have it) and every word
+        that takes it says so: no other word is asked for it, as for closed words' own
+        (`closed_own`)."""
+        hosts = self.hosts_of(kind, atom)
+        return bool(hosts) and hosts <= self.quirks.get(atom, set())
+
     def status(self, kind: str, atom: str, track: str) -> str:
-        """What the track lacks for the atom (`_status`), or `closed` where it would be short
-        and is closed words' own (`closed_own`), which is not short."""
+        """What the track lacks for the atom (`_status`), or, where it would be short, `quirk`
+        for its words' own (`quirk`) and `closed` for closed words' own (`closed_own`): neither
+        is short."""
         got = self._status(kind, atom, track)
+        if got in SHORT and self.quirk(kind, atom):
+            return "quirk"
         if got in SHORT and self.closed_own(kind, atom):
             return "closed"
         return got
+
+    def choosers(self, atom: str) -> set[str]:
+        """The words of an allomorph atom that ask anything of a learner: for an ending that writes
+        nothing, those that have a form without it. On a word that never stands without it, nothing
+        shows the ending and nothing is chosen (ADR 0172, amended 2026-12-25)."""
+        hosts = self.hosts_of("allomorph", atom)
+        if atom not in self.silent:
+            return hosts
+        bound = atom.split("|", 1)[0]
+        return {h for h in hosts if bound not in self.always.get(h, set())}
 
     def _status(self, kind: str, atom: str, track: str) -> str:
         """What the track lacks for the atom (ADR 0172 §1a: two words a track): `-` not the
@@ -232,8 +302,8 @@ def _texts(
     node: Any, kind: str | None = None, item: str = ""
 ) -> Iterable[tuple[str, str, dict[str, Any]]]:
     """Every tagged text of a unit (dumped), with whether it is a lesson's or a story's and the
-    id of the sentence or story it is in; a composed sentence's and a gate sentence's are left
-    out (the rules made the one, and no lesson shows the other)."""
+    id of the sentence or story it is in; a composed sentence's, a word's to build and a gate
+    sentence's are left out (the rules made the first two, and no lesson shows the last)."""
     if isinstance(node, dict):
         d = cast(dict[str, Any], node)
         if "tokens" in d and "orthography" in d and kind is not None:
@@ -242,7 +312,7 @@ def _texts(
         if "forms" in d and isinstance(d.get("id"), str):
             item = str(d["id"])
         for k, v in d.items():
-            if k in ("composed", "gates"):
+            if k in ("composed", "builds", "contrasts", "gates"):
                 continue
             here = {"sentences": "lesson", "stories": "story"}.get(k, kind)
             yield from _texts(v, here, item)
@@ -257,6 +327,19 @@ def token_base(token: Mapping[str, Any]) -> str | None:
     return None if base is None else str(base["lexeme"])
 
 
+def letter_of(written: str, shapes: Mapping[str, str]) -> str:
+    """The letter an atom is named by: a letter that is another shape of one (a profile's
+    `shapes`: hbo's final ones) as its ordinary one. A word stated whole keeps its letters."""
+    return shapes.get(written, written)
+
+
+def reading_atom(scheme: str, letter: str, site: Mapping[str, Any]) -> str:
+    """A reading's atom at one site: what its letter says there, `~free` where the scheme relates
+    them freely."""
+    free = "~free" if site.get("kind") == "free" else ""
+    return f"reading:{scheme}|{letter}={site['says']}{free}"
+
+
 def readings(
     units: list[BundleUnit],
     schemes: Mapping[str, str],
@@ -264,13 +347,15 @@ def readings(
     atoms: dict[str, dict[str, dict[str, Hosts]]],
     seen_counts: dict[tuple[str, str, str], int] | None = None,
     by_item: dict[str, set[tuple[str, str]]] | None = None,
+    shapes: Mapping[str, Mapping[str, str]] | None = None,
 ) -> tuple[dict[str, dict[str, set[str]]], dict[tuple[str, str], set[str]]]:
     """The reading side (ADR 0172 §5). Where a scheme states the reading's relation to an
     orthography (`of`: schluessel, tiberian), each token's pinned reading is related to its
     spelling by core (core-cli `reading-spells`: the sites of the path, each what the letter
     written there says); a letter that says several things across the course is open, and each
-    thing it says is an atom (`reading:<scheme>|<written>=<says>`; `~free` where the statement
-    relates them freely: a scribe's spelling, a writer's choice). Elsewhere a piece's reading
+    thing it says is an atom (`reading:<scheme>|<letter>=<says>`, the letter's shapes one letter:
+    `shapes`; `~free` where the statement relates them freely: a scribe's spelling, a writer's
+    choice). Elsewhere a piece's reading
     is its lexeme's: returned, per scheme, each ruby base read more than one way, with its
     readings (the polyphones, counted, not atoms)."""
     asks: list[tuple[str, str, str, dict[str, Any]]] = []
@@ -306,18 +391,19 @@ def readings(
                         poly[scheme][str(piece["base"])].add(str(piece["text"]))
     answers = cli.batch([a for *_, a in asks]) if asks else []
     says: dict[tuple[str, str], set[str]] = defaultdict(set)
-    taken: list[tuple[int, str, str, str, str, str, str]] = []
+    taken: list[tuple[int, str, str, str, tuple[str, str], str]] = []
     for i, ((track, kind, host, ask), sites) in enumerate(zip(asks, answers, strict=True)):
         for site in cast(list[dict[str, Any]], sites or []):
-            key = (str(ask["scheme"]), str(site["written"]))
-            says[key].add(str(site["says"]))
-            free = "~free" if site.get("kind") == "free" else ""
-            taken.append((i, track, kind, host, key[0], key[1], str(site["says"]) + free))
+            scheme = str(ask["scheme"])
+            letter = letter_of(str(site["written"]), (shapes or {}).get(scheme, {}))
+            says[(scheme, letter)].add(str(site["says"]))
+            taken.append(
+                (i, track, kind, host, (scheme, letter), reading_atom(scheme, letter, site))
+            )
     per_token: dict[int, Counter[str]] = defaultdict(Counter)
-    for i, track, kind, host, scheme, written, said in taken:
-        if len(says[(scheme, written)]) < 2:
+    for i, track, kind, host, key, atom in taken:
+        if len(says[key]) < 2:
             continue
-        atom = f"reading:{scheme}|{written}={said}"
         hosts = atoms["reading"][atom][track]
         (hosts.written if kind == "lesson" else hosts.stories)[host].add(kind)
         per_token[i][atom] += 1
@@ -417,7 +503,8 @@ def report(
                 if kind == "lesson":
                     by_item.setdefault(item, set()).add((m, host))
 
-    polyphones, open_says = readings(units, schemes or {}, cli, atoms, seen_counts, by_item)
+    shapes = {scheme: letter_shapes(orth) for scheme, orth in (schemes or {}).items()}
+    polyphones, open_says = readings(units, schemes or {}, cli, atoms, seen_counts, by_item, shapes)
     inventory = cast(dict[str, Any], cli.result("atoms", **source))
     stated: dict[str, set[str]] = {
         "allomorph": {str(a) for e in cast(list[Any], inventory["allomorphs"]) for a in e["atoms"]},
@@ -437,22 +524,52 @@ def report(
     asked = [
         x for x in every_introduced if cells.get(pos_of.get(x, "")) and not _invariable(lang, x)
     ]
+    # A cell of several values at once (`Case=Acc,Nom`: a neuter's one form for both) is a word's
+    # only where an exponent makes it, so it is asked strictly: a masculine has no such form
+    # (grc's pater). Any other cell may be made of zeros alone, and is still a form.
+    halves = [
+        (x, strict, half)
+        for x in asked
+        for strict in (False, True)
+        if (
+            half := [
+                c
+                for c in _cells_of(lang, x, cells[pos_of[x]])
+                if any("," in v for v in c.values()) == strict
+            ]
+        )
+    ]
     requests = [
         {
             "op": "paradigm",
             **source,
             "lexeme": x,
-            "cells": _cells_of(lang, x, cells[pos_of[x]]),
+            "cells": half,
             "spellings": False,
-            "strict": False,
+            "strict": strict,
         }
-        for x in asked
+        for x, strict, half in halves
     ]
     answers = cli.batch(requests) if requests else []
     forms: dict[str, set[str]] = {}
     #: lexeme → form → the lexemes merged to make it (a track can ask it where it has them all).
     form_needs: dict[str, dict[str, list[str]]] = defaultdict(dict)
-    for x, answer in zip(asked, answers, strict=True):
+    always: dict[str, set[str]] = {}
+    paradigm: dict[str, list[Cell]] = defaultdict(list)
+    brings = {
+        str(e.id): {(k, v) for k, v in (e.realises or {}).items()}
+        for e in lang.lexicon.lexemes
+        if e.realises
+    }
+
+    @cache
+    def had(merged: frozenset[str]) -> frozenset[str]:
+        """The bound lexemes a form has, or has every value of by others: a plural bound to its
+        owner (hbo's pl.cons) is plural as pl makes it."""
+        values = set[tuple[str, Any]]().union(*(brings.get(m, set()) for m in merged))
+        return merged | {b for b, own in brings.items() if own <= values}
+
+    for (x, _, _), answer in zip(halves, answers, strict=True):
         for r in cast(list[Any], answer):
             result = cast(dict[str, Any], r.get("result") or {})
             if not result.get("ok"):
@@ -462,9 +579,20 @@ def report(
             sides = cast(list[Any], [*(merged.get("before") or []), *(merged.get("after") or [])])
             needs = [str(m) for m in sides]
             forms.setdefault(x, set()).add(str(value["form"]))
+            has = had(frozenset(needs))
+            always[x] = always.get(x, set(has)) & has
             form_needs[x].setdefault(str(value["form"]), needs)
             taken = [("allomorph", str(a)) for a in cast(list[Any], value.get("allomorphs") or [])]
             taken += [("rule", step_id(s)) for s in cast(list[Any], value.get("steps") or [])]
+            paradigm[x].append(
+                Cell(
+                    str(value["form"]),
+                    tuple(str(m) for m in cast(list[Any], merged.get("before") or [])),
+                    tuple(str(m) for m in cast(list[Any], merged.get("after") or [])),
+                    tuple(dict.fromkeys(a for _, a in taken)),
+                    value.get("status") == "given",
+                )
+            )
             for track in tracks:
                 have = introduced.get(track, set())
                 if x in have and all(m in have for m in needs):
@@ -636,11 +764,10 @@ def report(
         for (x, form, _), sites in zip(reads, sites_of, strict=True):
             counts = Counter[str]()
             for site in cast(list[dict[str, Any]], sites or []):
-                written = str(site["written"])
-                if len(open_says.get((scheme, written), set())) < 2:
+                letter = letter_of(str(site["written"]), shapes[scheme])
+                if len(open_says.get((scheme, letter), set())) < 2:
                     continue
-                free = "~free" if site.get("kind") == "free" else ""
-                counts[f"reading:{scheme}|{written}={site['says']}{free}"] += 1
+                counts[reading_atom(scheme, letter, site)] += 1
             for atom, n in counts.items():
                 for track in tracks:
                     have = introduced.get(track, set())
@@ -665,7 +792,11 @@ def report(
     plain = sorted(
         {s.where for c in tokens.checks for s in c.spellings} - {p[6:] for p in seen_spell}
     )
-    return Report(
+    quirks: dict[str, set[str]] = defaultdict(set)
+    for e in lang.lexicon.lexemes:
+        for q in e.quirks or []:
+            quirks[str(q)].add(str(e.id))
+    out = Report(
         course,
         tracks,
         {k: dict(v) for k, v in atoms.items()},
@@ -681,12 +812,20 @@ def report(
         dict(seen_forms),
         seen_counts,
         dict(open_says),
+        shapes,
+        dict(quirks),
         by_item,
         gaps={
             str(a)
             for e in cast(list[dict[str, Any]], inventory["allomorphs"])
             for a in cast(list[Any], e.get("gaps") or [])
         },
+        silent={
+            str(a)
+            for e in cast(list[dict[str, Any]], inventory["allomorphs"])
+            for a in cast(list[Any], e.get("silent") or [])
+        },
+        always=always,
         class_chosen={
             str(a)
             for e in cast(list[dict[str, Any]], inventory["allomorphs"])
@@ -694,24 +833,37 @@ def report(
         },
         atom_patterns=dict(atom_patterns),
         pattern_words=dict(pattern_words),
+        paradigm=dict(paradigm),
     )
+    # A quirk of an atom that a word not stating it takes too, or none does, is not one: said, not
+    # hidden.
+    for atom, stating in quirks.items():
+        hosts = {h for kind in out.atoms for h in out.hosts_of(kind, atom)}
+        taught = {x for x in stating if any(x in xs for xs in introduced.values())}
+        if taught and (hosts - stating or not hosts):
+            others = ", ".join(sorted(hosts - stating)[:4]) or "no word"
+            names = ", ".join(sorted(taught))
+            out.notes.append(f"{atom} is stated as their own by {names}, but is taken by {others}")
+    return out
+
+
+def letter_shapes(orthography: str) -> dict[str, str]:
+    """An orthography's `shapes` (its profile's): each letter that is another shape of one, with
+    its ordinary one."""
+    d = read_profile(orthography)
+    return {str(k): str(v) for k, v in cast(dict[str, Any], d.get("shapes") or {}).items()}
 
 
 def scheme_relations() -> tuple[dict[str, str], dict[str, str]]:
     """Each reading scheme stating `of`: the orthography it reads, and the profile its answers
     are graded by (`answer`)."""
-    import yaml
-
-    from nabu.paths import REPO
-
     of: dict[str, str] = {}
     answer: dict[str, str] = {}
-    for f in sorted((REPO / "profiles" / "schemes").glob("*.yaml")):
-        d = yaml.safe_load(f.read_text(encoding="utf-8"))
-        if d.get("of"):
-            of[str(d["id"])] = str(d["of"])
-            if d.get("answer"):
-                answer[str(d["id"])] = str(d["answer"])
+    for name, scheme in schemes().items():
+        if scheme.of:
+            of[name] = str(scheme.of)
+            if scheme.answer:
+                answer[name] = str(scheme.answer)
     return of, answer
 
 
@@ -768,7 +920,7 @@ def format_report(r: Report) -> list[str]:
                     cols.append(f"{track} -")
                     continue
                 cols.append(f"{track} {len(h.written)}/{len(h.stories)}s/{len(h.askable)}a")
-            covered = {"-", "ok", "paired", "closed", "gap"}
+            covered = {"-", "ok", "paired", "closed", "quirk", "gap"}
             short = sorted({r.status(kind, atom, t) for t in r.tracks} - covered)
             flag = f" ! {','.join(short)}" if short else ""
             lines.append(f"  {atom}: {', '.join(cols)}{flag}")

@@ -1,5 +1,5 @@
 /**
- * The phrase explorer (debug mode; ADR 0158 carried to phrases, docs/rules/arb-phrases.md): words joined by their
+ * The phrase explorer (debug mode; ADR 0158 carried to phrases, packages/katantra/languages/arb/notes/phrases.md): words joined by their
  * relations, each its base and the lexemes it is given, put through the language's one merge across words
  * (`realisePhrase`: a word merges onto its head's phrase by its part of speech's `on` in language.yaml's `phrase`), each
  * word then realised and spelled as the rules explorer realises a token (`explore`), and the phrase spelled whole.
@@ -54,7 +54,7 @@ export interface ExploredPhraseWord {
 
 /** What went wrong: a word's merge or realisation (its kind as the rules explorer's), or the phrase's own. */
 export interface ExploredPhraseError {
-  readonly kind: ExploredError["kind"] | "head" | "cycle" | "incomplete" | "no-merge";
+  readonly kind: ExploredError["kind"] | "head" | "cycle" | "incomplete" | "required" | "no-merge";
   /** The word it is about. */
   readonly n?: number | undefined;
   readonly details: ExploredError["details"];
@@ -100,6 +100,8 @@ const errorOf = (error: PhraseError): ExploredPhraseError => {
       return { kind: "cycle", n: error.n, details: [] };
     case "incomplete":
       return { kind: "incomplete", n: error.n, details: [{ key: "missing", value: error.missing.join(" | ") || "-" }] };
+    case "required":
+      return { kind: "required", n: error.n, details: [{ key: "rel", value: error.rel }] };
     case "no-merge":
       return {
         kind: "no-merge",
@@ -177,7 +179,7 @@ const long = (id: string): string => (id.includes(":") ? id : `lexeme:${id}`);
  * A phrase as the page's address keeps it, and back: URL search parameters, w the words in shorthand (apart by
  * spaces, each its lexemes apart by commas in the order written, the base marked * where there are several, then
  * `>head:rel` where it depends on another: `al,*kitab,sing,nom,def jadid>1:amod`; ids without their `lexeme:`), o the
- * options turned off. The shorthand is docs/rules/arb-phrases.md's script's.
+ * options turned off. The shorthand is packages/katantra/languages/arb/notes/phrases.md's script's.
  */
 export const encodePhrase = (request: PhraseRequest): string => {
   const params = new URLSearchParams();

@@ -2,6 +2,8 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-06
+- Amended by: [0076](0076-cuban-spanish.md) (Cuban Spanish for heritage speakers, and accent marks that make another word),
+  [0081](0081-affixes-on-inflected-words.md) (Affixes that carry meaning, on the words a course inflects)
 - Amends: [0023](0023-grading-engine.md)
 - Resolves: gameplan errata 46
 - Amended by ADRs 0145–0151 (accepted 2026-11-20): [0145](0145-lexical-model.md) (contrast sets),

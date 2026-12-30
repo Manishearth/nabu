@@ -59,7 +59,10 @@ sentences:
       text: 毋食此魚。
       tokens: [{surface: 毋, lexeme: 毋, readings: {pinyin: wú, jyutping: mou4, baxter: mju}}, {surface: 食, lexeme: 食, readings: {pinyin: shí, jyutping: sik6, baxter: zyik}}, {surface: 此, lexeme: 此, readings: {
             pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 魚, lexeme: 魚, readings: {pinyin: yú, jyutping: jyu4, baxter: ngjo}}]
-      reverse: (毋|無)食(此|是)魚
+      reverse: |-
+        (毋|無)食(此|是)魚
+        毋食斯魚
+        毋食茲魚
   translations:
     en: |-
       Do not eat this fish.
@@ -160,10 +163,13 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 王使人毋食此魚。
-      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 使, lexeme: 使, readings: {pinyin: shǐ, jyutping: si2, baxter: sriX}}, {surface: 人, lexeme: 人,
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 使, lexeme: 使, n: 2, readings: {pinyin: shǐ, jyutping: si2, baxter: sriX}}, {surface: 人, lexeme: 人, n: 3, head: 2, rel: obj,
           readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 毋, lexeme: 毋, readings: {pinyin: wú, jyutping: mou4, baxter: mju}}, {surface: 食, lexeme: 食, readings: {pinyin: shí, jyutping: sik6,
             baxter: zyik}}, {surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 魚, lexeme: 魚, readings: {pinyin: yú, jyutping: jyu4, baxter: ngjo}}]
-      reverse: 王使人(毋|無)食(此|是)魚
+      reverse: |-
+        王使人(毋|無)食(此|是)魚
+        王使人毋食斯魚
+        王使人毋食茲魚
   translations:
     en: |-
       The king told people not to eat this fish.
@@ -356,7 +362,10 @@ sentences:
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 小人, lexeme: 小人, readings: {pinyin: xiǎo rén, jyutping: siu2 jan4, baxter: sjewX nyin}}, {surface: 之,
           lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}, {surface: 耳, lexeme: 耳.er, readings: {pinyin: ěr,
             jyutping: ji5, baxter: nyiX}}]
-      reverse: (此|是)小人之言(耳|而已)
+      reverse: |-
+        (此|是)小人之言(耳|而已)
+        斯小人之言耳
+        茲小人之言耳
   translations:
     en: |-
       These are only the words of a petty man.
@@ -595,7 +604,11 @@ sentences:
       text: 此可食。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 可, lexeme: 可, readings: {pinyin: kě, jyutping: ho2, baxter: khaX}}, {surface: 食, lexeme: 食, readings: {
             pinyin: shí, jyutping: sik6, baxter: zyik}}]
-      reverse: 此可食
+      reverse: |-
+        此可食
+        斯可食
+        是可食
+        茲可食
   translations:
     en: This can be eaten.
   provenance:

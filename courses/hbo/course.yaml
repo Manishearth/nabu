@@ -59,7 +59,7 @@ license: CC-BY-SA-4.0
 provenance:
   author: llm:claude@hbo-draft-v1
   status: draft
-# A Hebrew verb is a root and a form: a new verb in a new form is two KCs on one word (sense + form).
+# A Hebrew verb is a root and a form: a new verb in a new form is two lexemes on one word.
 iPlusOne: 2
 # Every reading is fixed by its word's spelling, sense, form, morphs and context (pause, nesiga) and whether a
 # maqaf binds it (ADR 0135): one read otherwise is an error.
@@ -73,7 +73,7 @@ facets:
 - read-script
 - write-script
 # Audio (ADR 0082, 0089): never Modern Hebrew. Each word's pinned Tiberian reading is given as IPA phonemes
-# (nabu.audio.tiberian.piper) to Piper's Arabic voice, ar_JO-kareem: the vowels and the stress as Khan describes
+# (nabu/audio/phonemes.yaml) to Piper's Arabic voice, ar_JO-kareem: the vowels and the stress as Khan describes
 # the Masoretes' reading, the consonants Arabic-bent (vav [w], alveolar [r], the Arabic emphatics, all six
 # begadkefat spirants). A word card ends with a full stop, as a sentence does (finalStop). One voice, a man's,
 # reads everything (ADR 0078). The clips are MIT, the model's license.

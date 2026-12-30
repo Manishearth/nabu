@@ -306,8 +306,8 @@ sentences:
     lzh-Hant/standard:
       text: 弟子又問，子又不言。
       tokens: [{surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 又, lexeme: 又, readings: {pinyin: yòu, jyutping: jau6, baxter: hjuwH}}, {surface: 問,
-          lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}, {surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 又, lexeme: 又, readings: {pinyin: yòu,
-            jyutping: jau6, baxter: hjuwH}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}]
+          lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}, {surface: 子, lexeme: 子, n: 4, head: 7, rel: nsubj, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 又, lexeme: 又, readings: {pinyin: yòu,
+            jyutping: jau6, baxter: hjuwH}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 言, lexeme: 言, n: 7, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}]
       reverse: 弟子又問子又不言
   translations:
     en: |-
@@ -325,7 +325,10 @@ sentences:
       text: 此馬也。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 馬, lexeme: 馬, readings: {pinyin: mǎ, jyutping: maa5, baxter: maeX}}, {surface: 也, lexeme: 也, readings: {
             pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (此|是)馬[也]
+      reverse: |-
+        (此|是)馬[也]
+        斯馬也
+        茲馬也
   translations:
     en: |-
       This is a horse.
@@ -461,7 +464,10 @@ sentences:
       text: 此吾父也。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 父, lexeme: 父, readings: {
             pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (此|是)(吾|我)父[也]
+      reverse: |-
+        (此|是)(吾|我)父[也]
+        斯吾父也
+        茲吾父也
   translations:
     en: |-
       This is my father.
@@ -619,8 +625,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 父不吾知。
-      tokens: [{surface: 父, lexeme: 父, readings: {pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 吾, lexeme: 吾, readings: {
-            pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}]
+      tokens: [{surface: 父, lexeme: 父, n: 1, head: 4, rel: nsubj, readings: {pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 吾, lexeme: 吾, n: 3, head: 4, rel: obj, readings: {
+            pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 知, lexeme: 知, n: 4, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}]
       reverse: |-
         父不吾知
         父不我知
@@ -656,6 +662,8 @@ sentences:
       reverse: |-
         是馬也
         此馬也
+        斯馬也
+        茲馬也
   translations:
     en: This is a horse.
   provenance:
@@ -672,6 +680,8 @@ sentences:
       reverse: |-
         斯馬大
         此馬大
+        是馬大
+        茲馬大
   translations:
     en: This horse is big.
   provenance:
@@ -828,6 +838,9 @@ sentences:
       reverse: |-
         此馬邪
         此馬與
+        斯馬邪
+        是馬邪
+        茲馬邪
   translations:
     en: Is this a horse?
   provenance:
@@ -855,7 +868,11 @@ sentences:
       text: 此馬何如？
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 馬, lexeme: 馬, readings: {pinyin: mǎ, jyutping: maa5, baxter: maeX}}, {surface: 何如, lexeme: 何如, readings: {
             pinyin: hé rú, jyutping: ho4 jyu4, baxter: ha nyo}}]
-      reverse: 此馬何如
+      reverse: |-
+        此馬何如
+        斯馬何如
+        是馬何如
+        茲馬何如
   translations:
     en: What about this horse?
   provenance:
@@ -951,7 +968,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 父使子學。
-      tokens: [{surface: 父, lexeme: 父, readings: {pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 使, lexeme: 使, readings: {pinyin: shǐ, jyutping: si2, baxter: sriX}}, {surface: 子, lexeme: 子, readings: {
+      tokens: [{surface: 父, lexeme: 父, readings: {pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 使, lexeme: 使, n: 2, readings: {pinyin: shǐ, jyutping: si2, baxter: sriX}}, {surface: 子, lexeme: 子, n: 3, head: 2, rel: obj, readings: {
             pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 學, lexeme: 學, readings: {pinyin: xué, jyutping: hok6, baxter: haewk}}]
       reverse: 父使子學
   translations:

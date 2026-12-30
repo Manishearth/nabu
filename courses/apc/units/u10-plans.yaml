@@ -554,7 +554,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الليلة أنا فاضية.
-      tokens: [{surface: الليلة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: lele, surface: ليلة, base: true, n: 2}, {lexeme: sg}]}, {surface: أنا, lexeme: ana}, {surface: فاضية, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: الليلة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: lele, surface: ليلة, base: true, n: 2, head: 4, rel: obl}, {lexeme: sg}]}, {surface: أنا, lexeme: ana, n: 3, head: 4, rel: nsubj}, {surface: فاضية, lexemes: [{lexeme: fadi, base: true, n: 4}, {lexeme: fs}]}]
       reverse: |-
         الليلة [أنا] فاضية
         أنا فاضية الليلة
@@ -616,7 +616,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتي رايحة عالسهرة؟
-      tokens: [{surface: إنتي, lexeme: enti}, {surface: رايحة, lexemes: [{lexeme: ra7, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: عالسهرة, lexemes: [{lexeme: 3a, surface: ع, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: sahra, surface: سهرة, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: إنتي, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: رايحة, lexemes: [{lexeme: ra7, base: true, n: 2}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: عالسهرة, lexemes: [{lexeme: 3a, surface: ع, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: sahra, surface: سهرة, base: true, n: 5, head: 2, rel: obl}, {lexeme: sg}]}]
       reverse: '[إنتي] رايحة (عالسهرة|ع السهرة|على السهرة)'
     apc-Latn/arabizi:
       text: enti ray7a 3al sahra?
@@ -639,6 +639,74 @@ sentences:
       reverse: (mar7aba|marhaba|mar7ba) (7abibti|habibti|7abibte|7bibti)
   translations:
     en: (Hi|Hello), (my dear|dear|habibti)!
+- id: s.plans.63
+  node: apc.plans.expressions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: ممكن السبت.
+      tokens: [{surface: ممكن, lexeme: mumken}, {surface: السبت, lexemes: [{lexeme: el, surface: ال}, {lexeme: sabt, surface: سبت, base: true}, {lexeme: sg}]}]
+      reverse: ممكن السبت
+    apc-Latn/arabizi:
+      text: mumken el sabt.
+      tokens: [{surface: mumken, lexeme: mumken}, {surface: el, lexeme: el}, {surface: sabt, lexemes: [{lexeme: sabt, base: true}, {lexeme: sg}]}]
+      reverse: mumken el sabt
+  translations:
+    en: Maybe (on|) Saturday.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.plans.64
+  node: apc.plans.expressions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: ممكن الجمعة.
+      tokens: [{surface: ممكن, lexeme: mumken}, {surface: الجمعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: jem3a, surface: جمعة, base: true}, {lexeme: sg}]}]
+      reverse: ممكن الجمعة
+    apc-Latn/arabizi:
+      text: mumken el jem3a.
+      tokens: [{surface: mumken, lexeme: mumken}, {surface: el, lexeme: el}, {surface: jem3a, lexemes: [{lexeme: jem3a, base: true}, {lexeme: sg}]}]
+      reverse: mumken el jem3a
+  translations:
+    en: Maybe (on|) Friday.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.plans.65
+  node: apc.plans.expressions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: يلّا تا ناكل!
+      tokens: [{surface: يلّا, lexeme: yalla}, {surface: تا, lexeme: ta}, {surface: ناكل, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: akal, base: true}]}]
+      reverse: يلّا تا ناكل
+    apc-Latn/arabizi:
+      text: yalla ta nekol!
+      tokens: [{surface: yalla, lexeme: yalla}, {surface: ta, lexeme: ta}, {surface: nekol, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: akal, base: true}]}]
+      reverse: yalla ta nekol
+  translations:
+    en: Come on, let's eat!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.plans.66
+  node: apc.plans.expressions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: يلّا تا نطلع!
+      tokens: [{surface: يلّا, lexeme: yalla}, {surface: تا, lexeme: ta}, {surface: نطلع, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: tele3, base: true}]}]
+      reverse: يلّا تا نطلع
+    apc-Latn/arabizi:
+      text: yalla ta netla3!
+      tokens: [{surface: yalla, lexeme: yalla}, {surface: ta, lexeme: ta}, {surface: netla3, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: tele3, base: true}]}]
+      reverse: yalla ta netla3
+  translations:
+    en: Come on, let's go out!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.saturday-night
   node: apc.plans.story
@@ -739,7 +807,7 @@ stories:
       forms:
         apc-Arab/standard:
           text: مَعْليش! البيت قَريب.
-          tokens: [{surface: مَعْليش, lexeme: ma3lesh}, {surface: البيت, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: bet, surface: بيت, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: قَريب, lexemes: [{lexeme: 2arib, base: true, n: 4}, {lexeme: ms}]}]
+          tokens: [{surface: مَعْليش, lexeme: ma3lesh}, {surface: البيت, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: bet, surface: بيت, base: true, n: 3}, {lexeme: sg}]}, {surface: قَريب, lexemes: [{lexeme: 2arib, base: true, n: 4}, {lexeme: ms}]}]
         apc-Latn/arabizi:
           text: ma3lesh! el bet 2arib.
           tokens: [{surface: ma3lesh, lexeme: ma3lesh}, {surface: el, lexeme: el, n: 2, head: 3, rel: det}, {surface: bet, lexemes: [{lexeme: bet, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: 2arib, lexemes: [{lexeme: 2arib, base: true, n: 4}, {lexeme: ms}]}]

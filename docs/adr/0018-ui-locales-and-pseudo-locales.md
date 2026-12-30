@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
+- Amended by: [0070](0070-ui-catalogs.md) (UI catalogs: provenance, fingerprints and the catalog check)
 
 ## Decision
 

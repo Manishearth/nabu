@@ -40,6 +40,7 @@ from nabu.audio.providers import (
 )
 from nabu.audio.punctuation import closed
 from nabu.items import Content, iter_items
+from nabu.rewriting import IPA, rewrite
 from nabu.schema.models import AudioVoice, TokenModel
 
 from .conftest import REQUIRE_TOOLS, ROOT, CoreCli, compiled_course
@@ -97,20 +98,6 @@ def sse(*events: dict[str, Any]) -> bytes:
     return "".join(f"data: {json.dumps(e, ensure_ascii=False)}\n\n" for e in events).encode()
 
 
-# --- Jyutping in IPA -------------------------------------------------------------------------
-
-
-def test_jyutping_ipa_carries_tones() -> None:
-    assert jyutping.ipa("ngan4 hong4") == "ŋɐn˨˩.hɔːŋ˨˩"
-    assert jyutping.ipa("haang4 lou6") == "haːŋ˨˩.lou˨˨"
-    assert jyutping.ipa("hok6 saang1") == "hɔːk˨.saːŋ˥˥"  # checked syllables are short
-    assert jyutping.ipa("gwong2 zau1") == "kʷɔːŋ˧˥.tsɐu˥˥"
-    assert jyutping.ipa("m4 goi1") == "m\u0329˨˩.kɔːi˥˥"
-    assert jyutping.ipa("ng5") == "ŋ\u030d˨˧"
-    with pytest.raises(ValueError):
-        jyutping.ipa("hong")
-
-
 def test_settled_means_the_spelling_alone_gives_the_pinned_reading() -> None:
     assert jyutping.settled("我", "ngo5")
     assert jyutping.settled("早晨", "zou2 san4")
@@ -158,9 +145,9 @@ def test_a_pronouncing_voice_reads_text_with_ipa_where_the_spelling_is_not_enoug
         token = tokens[span.token]
         piece = item.input[span.start : span.end]
         reading = (token.readings or {})["jyutping"]
-        assert piece in (token.surface, f"/{jyutping.ipa(reading)}/")
+        assert piece in (token.surface, f"/{rewrite('jyutping', IPA, reading)}/")
         assert (piece == token.surface) == jyutping.settled(token.surface, reading)
-    assert by_id["lexeme:學生"].input == f"/{jyutping.ipa('hok6 saang1')}/"
+    assert by_id["lexeme:學生"].input == f"/{rewrite('jyutping', IPA, 'hok6 saang1')}/"
 
 
 def test_each_item_says_what_it_is_and_how_many_words_it_has(
@@ -380,7 +367,7 @@ HOSTED = os.environ.get("NABU_HOSTED") == "1"
 def test_live_elevenlabs_speaks_with_timestamps() -> None:
     v = os.environ["NABU_ELEVENLABS_VOICE"]
     [clip] = ElevenLabsProvider(voice("elevenlabs")).synthesize(
-        [Request(f"我去/{jyutping.ipa('ngan4 hong4')}/。", v)]
+        [Request(f"我去/{rewrite('jyutping', IPA, 'ngan4 hong4')}/。", v)]
     )
     assert len(clip.pcm) > 22050  # more than half a second
     assert clip.words is not None and clip.words[0][0] == 0

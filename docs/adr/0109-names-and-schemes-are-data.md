@@ -5,7 +5,12 @@
 - Amends: gameplan §1 decision 8 (course and orthography names were MF2 messages of the app);
   [0054](0054-pronunciation-exercises.md) and [0071](0071-classical-chinese.md) (what a new reading
   scheme needs: a syllable shape and a `READING_TAGS` entry in code)
-- Amended by: [0129](0129-chaghatay-arabic-with-word-ruby.md) (a scheme's ruby may stand over the whole word)
+- Amended by: [0129](0129-chaghatay-arabic-with-word-ruby.md) (a scheme's ruby may stand over the whole word),
+  [0196](0196-pronunciation-in-katantra.md) (most plug-ins become the scheme's `rewrites`; Proposed),
+  [0116](0116-speech-setup-is-course-data.md) (Speech setup is course data: each profile says how its orthography is heard),
+  [0117](0117-pinned-readings-on-kc-forms.md) (One pinned reading per word, pinned by the compiler on KC forms),
+  [0126](0126-yue-jyutping-orthography.md) (Cantonese in Jyutping: a second orthography, written from the characters),
+  [0193](0193-profiles-in-two-halves.md) (the schemes are Katantra's)
 
 ## Context
 

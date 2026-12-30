@@ -38,6 +38,8 @@ sentences:
       reverse: |-
         此是(吾|我)父
         此(吾|我)父[也]
+        斯是吾父
+        茲是吾父
   translations:
     en: |-
       This is my father.
@@ -95,6 +97,8 @@ sentences:
       reverse: |-
         此是君子之道
         此君子之道[也]
+        斯是君子之道
+        茲是君子之道
   translations:
     en: |-
       This is the way of the gentleman.
@@ -115,6 +119,8 @@ sentences:
       reverse: |-
         彼是小人此是君子
         彼小人也此君子也
+        彼是小人，斯是君子
+        彼是小人，茲是君子
   translations:
     en: |-
       That one is a petty man; this one is a gentleman.
@@ -298,7 +304,11 @@ sentences:
       text: 此最善。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 最, lexeme: 最, readings: {pinyin: zuì, jyutping: zeoi3, baxter: tswajH}}, {surface: 善, lexeme: 善,
           readings: {pinyin: shàn, jyutping: sin6, baxter: dzyenX}}]
-      reverse: 此最善
+      reverse: |-
+        此最善
+        斯最善
+        是最善
+        茲最善
   translations:
     en: |-
       This is the best.
@@ -332,7 +342,11 @@ sentences:
       text: 此山最遠。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 山, lexeme: 山, readings: {pinyin: shān, jyutping: saan1, baxter: srean}}, {surface: 最, lexeme: 最,
           readings: {pinyin: zuì, jyutping: zeoi3, baxter: tswajH}}, {surface: 遠, lexeme: 遠, readings: {pinyin: yuǎn, jyutping: jyun5, baxter: hjwonX}}]
-      reverse: 此山最遠
+      reverse: |-
+        此山最遠
+        斯山最遠
+        是山最遠
+        茲山最遠
   translations:
     en: |-
       This mountain is the farthest.
@@ -367,7 +381,10 @@ sentences:
       text: 此殆君子也。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 殆, lexeme: 殆.prob, readings: {pinyin: dài, jyutping: toi5, baxter: dojX}}, {surface: 君子, lexeme: 君子,
           readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (此|是)殆君子[也]
+      reverse: |-
+        (此|是)殆君子[也]
+        斯殆君子也
+        茲殆君子也
   translations:
     en: |-
       This is probably a gentleman.
@@ -417,8 +434,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 汝殆未之知也。
-      tokens: [{surface: 汝, lexeme: 汝, readings: {pinyin: rǔ, jyutping: jyu5, baxter: nyoX}}, {surface: 殆, lexeme: 殆.prob, readings: {pinyin: dài, jyutping: toi5, baxter: dojX}}, {surface: 未, lexeme: 未,
-          readings: {pinyin: wèi, jyutping: mei6, baxter: mj+jH}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1,
+      tokens: [{surface: 汝, lexeme: 汝, n: 1, head: 5, rel: nsubj, readings: {pinyin: rǔ, jyutping: jyu5, baxter: nyoX}}, {surface: 殆, lexeme: 殆.prob, readings: {pinyin: dài, jyutping: toi5, baxter: dojX}}, {surface: 未, lexeme: 未,
+          readings: {pinyin: wèi, jyutping: mei6, baxter: mj+jH}}, {surface: 之, lexeme: 之, n: 4, head: 5, rel: obj, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 知, lexeme: 知, n: 5, readings: {pinyin: zhī, jyutping: zi1,
             baxter: trje}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
       reverse: (汝|爾)殆未之知[也]
   translations:
@@ -437,7 +454,10 @@ sentences:
       text: 此殆天也。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 殆, lexeme: 殆.prob, readings: {pinyin: dài, jyutping: toi5, baxter: dojX}}, {surface: 天, lexeme: 天,
           readings: {pinyin: tiān, jyutping: tin1, baxter: then}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (此|是)殆天[也]
+      reverse: |-
+        (此|是)殆天[也]
+        斯殆天也
+        茲殆天也
   translations:
     en: |-
       This is probably Heaven.
@@ -501,7 +521,11 @@ sentences:
       text: 此馬最大。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 馬, lexeme: 馬, readings: {pinyin: mǎ, jyutping: maa5, baxter: maeX}}, {surface: 最, lexeme: 最, readings: {
             pinyin: zuì, jyutping: zeoi3, baxter: tswajH}}, {surface: 大, lexeme: 大, readings: {pinyin: dà, jyutping: daai6, baxter: daH}}]
-      reverse: 此馬最大
+      reverse: |-
+        此馬最大
+        斯馬最大
+        是馬最大
+        茲馬最大
   translations:
     en: This horse is the biggest.
   provenance:

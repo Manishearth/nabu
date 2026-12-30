@@ -374,7 +374,7 @@ sentences:
       text: "اول المه\u200cنی یودی تقی ییدی."
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
               surface: نی}], readings: {schluessel: alma·ni}}, {surface: یودی, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yudi}},
-        {surface: تقی, lexeme: taqi, readings: {schluessel: taqi}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yedi}}]
+        {surface: تقی, lexeme: taqi, n: 6, head: 7, rel: cc, readings: {schluessel: taqi}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true, n: 7}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yedi}}]
       reverse: "اول المه\u200cنی یودی تقی ییدی\nالمه\u200cنی یودی تقی ییدی"
   translations:
     en: |-
@@ -702,8 +702,8 @@ sentences:
     chg-Arab/standard:
       text: سنکل اویغه کلدی تقی کولدی.
       tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: اویغه, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: dat, surface: غه}],
-          readings: {schluessel: öygä}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}, {surface: تقی, lexeme: taqi,
-          readings: {schluessel: taqi}}, {surface: کولدی, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: küldi}}]
+          readings: {schluessel: öygä}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}, {surface: تقی, lexeme: taqi, n: 6, head: 7, rel: cc,
+          readings: {schluessel: taqi}}, {surface: کولدی, lexemes: [{lexeme: kul, surface: کول, base: true, n: 7}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: küldi}}]
       reverse: سنکل اویغه کلدی تقی کولدی
   translations:
     en: The younger sister came home and (then|) laughed.
@@ -748,10 +748,13 @@ sentences:
   forms:
     chg-Arab/standard:
       text: بیز انی کورساک کولامیز.
-      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}],
-          readings: {schluessel: ani}}, {surface: کورساک, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: cond, surface: سا}, {lexeme: pp1p, surface: ک}], readings: {schluessel: körsäk}}, {
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: ani}}, {surface: کورساک, lexemes: [{lexeme: kor, surface: کور, base: true, n: 4}, {lexeme: cond, surface: سا}, {lexeme: pp1p, surface: ک}], readings: {schluessel: körsäk}}, {
           surface: کولامیز, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: külämiz}}]
-      reverse: بیز انی کورساک کولامیز
+      reverse: |-
+        بیز انی کورساک کولامیز
+        بیزلار انی کورساک کولامیز
+        انی کورساک کولامیز
   translations:
     en: If we see (him|her), we (will laugh|laugh).
   provenance:

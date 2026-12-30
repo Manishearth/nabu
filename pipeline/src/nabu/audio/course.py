@@ -41,7 +41,6 @@ from pathlib import Path
 from typing import Any, cast
 
 import regex
-import yaml
 
 from nabu import yamlio
 from nabu.audio import espeak
@@ -152,7 +151,7 @@ def read_index(adir: Path) -> AudioIndex:
     path = adir / INDEX
     if not path.exists():
         return AudioIndex(version=1, clips=[])
-    return AudioIndex.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    return AudioIndex.model_validate(yamlio.load(path.read_text(encoding="utf-8")))
 
 
 def write_index(adir: Path, index: AudioIndex) -> None:
@@ -186,17 +185,22 @@ def phoneme_scheme(scheme: str) -> bool:
     time, never as text: the Tiberian reading of Biblical Hebrew (ADR 0082), which no voice may
     read as Modern Hebrew text, Toki Pona's words in sitelen Lasina (ADR 0086), which no
     synthesizer has a voice for, and Attic with its vowel lengths (ADR 0087), said as
-    reconstructed, never as Modern Greek. A scheme with an `espeak` plug-in (nabu.schemes)."""
-    return plugins(scheme).espeak is not None
+    reconstructed, never as Modern Greek. A scheme phonemes.yaml has a voice's signs for."""
+    found = plugins(scheme)
+    return found.espeak is not None or found.piper is not None
 
 
 def said(reading: str, scheme: str, provider: str = "espeak-ng") -> str:
-    """A pinned reading as the voice takes it: phonemes for a phoneme scheme (the IPA a Piper
-    voice takes where the scheme gives it: ADR 0087, 0089; eSpeak NG's mnemonics otherwise),
-    else as written."""
+    """A pinned reading as the voice takes it: phonemes for a phoneme scheme (IPA for a Piper voice:
+    ADR 0087, 0089; eSpeak NG's mnemonics for another), else as written. ValueError where the
+    scheme is said as phonemes and phonemes.yaml has none of this voice's signs for it."""
     found = plugins(scheme)
     convert = found.piper if provider == "piper" else found.espeak
-    return reading if convert is None else convert(reading)
+    if convert is not None:
+        return convert(reading)
+    if phoneme_scheme(scheme):
+        raise ValueError(f"no {provider} phonemes for the reading scheme {scheme!r}")
+    return reading
 
 
 def _final_mark(tokens: Sequence[TokenModel]) -> str:
@@ -363,7 +367,7 @@ def pinned_voices(adir: Path, voices: Sequence[AudioVoice]) -> dict[str, str]:
     path = adir / ASSIGNMENT
     if not path.is_file():
         return {}
-    data = cast("dict[str, Any]", yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    data = cast("dict[str, Any]", yamlio.load(path.read_text(encoding="utf-8")) or {})
     cast_ids = {v.id for v in voices}
     pinned = cast("dict[str, Any]", data.get("voices") or {})
     return {str(item): str(voice) for item, voice in pinned.items() if str(voice) in cast_ids}

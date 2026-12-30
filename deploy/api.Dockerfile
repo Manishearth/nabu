@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1.7
 # The API (apps/api). Node runs its TypeScript, and the workspace packages' (ADR 0013), as source,
 # and refuses TypeScript inside node_modules: so the image keeps the workspace's layout, where
 # pnpm links the packages from outside node_modules.
@@ -7,7 +6,7 @@
 #
 # Behind a TLS-inspecting proxy, pass its CA as a build secret: --secret id=ca,src=<pem>.
 # The course bundles (ADR 0178): the build context's, else compiled here (deploy/bundles.sh).
-FROM node:22.23-slim AS bundles
+FROM node:22.24.0-slim AS bundles
 ENV CI=1
 WORKDIR /srv/nabu
 RUN corepack enable
@@ -17,12 +16,12 @@ COPY . .
 RUN --mount=type=secret,id=ca,required=false sh deploy/bundles.sh
 
 # The workspace without the course audio, which only the bundles stage compiles from.
-FROM node:22.23-slim AS source
+FROM node:22.24.0-slim AS source
 WORKDIR /srv/nabu
 COPY . .
 RUN rm -rf courses/*/audio
 
-FROM node:22.23-slim
+FROM node:22.24.0-slim
 ENV CI=1 NODE_ENV=production
 WORKDIR /srv/nabu
 RUN corepack enable

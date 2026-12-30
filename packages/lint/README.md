@@ -18,8 +18,8 @@ It flags strings that contain a letter in:
 ## nabu/no-manual-tagged-text
 
 UI code only, type-aware. Language data reaches the DOM only through `<T>`. It reports reading
-`TaggedText.tokens`, or a token's `surface`/`ruby`/`readings`/`variants`/`ipa`/`morphs`, outside
-`packages/ui/src/T.tsx`. Use `<T>`. Word-bank and story-arrange tiles come from `tilesOf()` in
+`TaggedText.tokens`, or a token's `surface`/`base`/`text`/`ruby`/`readings`/`variants`/`ipa`/`morphs`,
+outside `packages/ui/src/T.tsx`. Use `<T>`. Word-bank and story-arrange tiles come from `tilesOf()` in
 `@nabu/core/lesson` (never `tileGroups()`, which keeps a capital that gives the answer away);
 `tileGroups()` from `@nabu/core/text` groups a text by its words for display.
 
@@ -33,6 +33,13 @@ including `const` aliases and `surfaceOf()`), it reports:
 - `.split("")`, `[...s]` and `Array.from(s)`
 
 Use `graphemes()`/`graphemeCount()` from `@nabu/core/text`.
+
+## nabu/no-literal-invisibles
+
+Everywhere, the whole file (strings, templates, regular expressions, comments). A literal invisible
+character (ZWNJ, ZWJ, bidi controls and isolates, ALM, soft hyphen, zero-width space, BOM, word
+joiner and the other format characters) is reported: write it as an escape, `\u200c`. Variation
+selectors are left alone.
 
 ## nabu/locale-case
 
@@ -58,4 +65,6 @@ check reads `pnpm licenses list --prod --json` for those three and fails on any 
 expression cannot be satisfied with the permissive licenses in `src/licenses.ts` (one side of an
 OR, both sides of an AND). Unknown and missing licenses fail too, so a new license is a decision:
 add it to `ALLOWED`, with why, or drop the dependency. `test/licenses.test.ts` is the fixture that
-proves it fires.
+proves it fires. The check also covers the speech image's Python packages (as the uv lock resolves
+them, licences from PyPI) and the fonts that ship (the font manifest, and every font file by the
+licence beside it).

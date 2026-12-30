@@ -1,5 +1,7 @@
 # The migration to the lexical model: formats
 
+Since [ADR 0192](adr/0192-languages-in-katantra.md) `lexicons/` is `packages/katantra/languages/`, Katantra's (a submodule).
+
 - Status: **approved by the owner on 2026-11-20, with three changes** (Task C of
   [the handoff](handoff-lexical-model.md)). The lexicon is flat, not arranged by unit; old events may be
   rewritten, and keeping old apps working is no goal; and no unit of the new formats is a "word". The eight
@@ -8,7 +10,8 @@
   [0149](adr/0149-script-first.md)); this note gives the file shapes, the ids, the event change and the order
   of work. Deliverables 1 (the schemas) and 2 (the converter) are built ("Deliverable 1, as built" and
   "Deliverable 2, as built", below). The owner read what the converter found and said "go" on the switch
-  on 2026-11-21 ("For the owner", below).
+  on 2026-11-21 ("For the owner", below). The switch landed, and the converter (`nabu migrate`) and the `*.next`
+  schemas are gone since.
 - Its numbers are counted from the repo by
   [prototypes/migration-inventory](prototypes/migration-inventory/) and, for apc, by
   [Task B's prototype](prototypes/apc-lexical-forms/).
@@ -1064,7 +1067,7 @@ accept or overrule.
 - **Core runs it** (`packages/core/src/project/`): a spelling read forwards into what it says, two spellings
   compared by sound, a word's other spellings of its sound; a reading related to a spelling, and the places
   the script leaves open. core-cli: `sound-read`, `sound-compare`, `sound-spellings`, `reading-spells`,
-  `reading-variants`, `reading-open`, `batch`. Vectors: conformance/projection.json, both harnesses.
+  `reading-variants`, `reading-open`, `batch`. Vectors: packages/katantra/vectors/projection.json, both harnesses.
 - **A miss is labelled** (`packages/core/src/match/grade.ts`), in the order of the design above. The grade
   and the answer event carry `labels` and `correspondences`; each pair of the alignment carries its own.
   ADR 0148's examples as the vectors pin them (conformance/grade.json, `grade/labels/*`):

@@ -21,8 +21,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, cast
 
-import yaml
-
 from nabu import yamlio
 from nabu.ai.llm import Model, load_prompt, render
 from nabu.notation import literal
@@ -66,7 +64,7 @@ class Course:
     #: Its language's lexicon (lexemes.yaml) and declaration (language.yaml), as written.
     lexicon: dict[str, Any] = field(default_factory=lambda: {})
     language: dict[str, Any] = field(default_factory=lambda: {})
-    #: Where the lexicon is kept (lexicons/<lang>/), or None for a course that keeps its own.
+    #: Where the lexicon is kept (languages/<lang>/), or None for a course that keeps its own.
     lexicon_dir: Path | None = None
     #: What each id the course had before the lexical model became (aliases.yaml).
     aliases: dict[str, Any] = field(default_factory=lambda: {})
@@ -90,7 +88,7 @@ class Course:
 def _read(path: Path) -> dict[str, Any]:
     if not path.is_file():
         return {}
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = yamlio.load(path.read_text(encoding="utf-8"))
     return cast(dict[str, Any], data) if isinstance(data, dict) else {}
 
 
@@ -322,13 +320,9 @@ def lint(course: Course, node: str, drafted: Drafted) -> list[str]:
     with tempfile.TemporaryDirectory() as tmp, CoreCli() as cli:
         before = diagnostics(course.dir, cli)
         # The repo's layout: courses/<id> beside courses/images (pictures courses share), and
-        # lexicons/<lang> (whose pictures are named from there).
+        # packages/katantra/languages/<lang> (whose pictures are named from there).
         scratch = Path(tmp) / "courses" / course.dir.name
         shutil.copytree(course.dir, scratch, ignore=shutil.ignore_patterns("audio", "drafts"))
-        if (course.dir.parent / "images").is_dir():
-            (scratch.parent / "images").symlink_to(
-                course.dir.parent / "images", target_is_directory=True
-            )
         lexemes = sorted(
             [*cast(list[dict[str, Any]], course.lexicon.get("lexemes") or []), *drafted.lexemes],
             key=lambda e: str(e["id"]),
@@ -393,7 +387,7 @@ def draft(course_dir: Path, node: str, count: int, model: Model) -> tuple[Path, 
     out = course_dir / "drafts" / f"{node}.yaml"
     out.parent.mkdir(exist_ok=True)
     where = (
-        f"lexicons/{course.lexicon_dir.name}/lexemes.yaml"
+        f"packages/katantra/languages/{course.lexicon_dir.name}/lexemes.yaml"
         if course.lexicon_dir is not None
         else "the course's own lexicon"
     )

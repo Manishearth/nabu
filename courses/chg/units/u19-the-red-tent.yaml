@@ -164,8 +164,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: یتمش یتی کشی.
-      tokens: [{surface: یتمش, lexeme: yatmish, readings: {schluessel: yätmiš}}, {surface: یتی, lexeme: yatti, readings: {schluessel: yätti}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}]
-      reverse: (یتمش|ییتمیش|یتمیش) (یتی|ییتی|یته) (کشی|کیشی)
+      tokens: [{surface: یتمش, lexeme: yatmish, readings: {schluessel: yätmiš}}, {surface: یتی, lexeme: yatti, n: 2, head: 3, rel: nummod, readings: {schluessel: yätti}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 3}, {lexeme: nom}], readings: {schluessel: kiši}}]
+      reverse: |-
+        (یتمش|ییتمیش|یتمیش) (یتی|ییتی|یته) (کشی|کیشی)
+        (یتمش|ییتمیش|یتمیش) (یتی|ییتی|یته) کشیلار
   translations:
     en: Seventy-seven (people|men).
 - id: s.19.18
@@ -328,8 +330,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: یتمش کشی.
-      tokens: [{surface: یتمش, lexeme: yatmish, readings: {schluessel: yätmiš}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}]
-      reverse: یتمش کشی
+      tokens: [{surface: یتمش, lexeme: yatmish, n: 1, head: 2, rel: nummod, readings: {schluessel: yätmiš}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}]
+      reverse: |-
+        یتمش کشی
+        یتمش کشیلار
   translations:
     en: Seventy (people|men).
   provenance:
@@ -341,8 +345,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: یتمش ییل.
-      tokens: [{surface: یتمش, lexeme: yatmish, readings: {schluessel: yätmiš}}, {surface: ییل, lexemes: [{lexeme: yil, base: true}, {lexeme: nom}], readings: {schluessel: yil}}]
-      reverse: یتمش ییل
+      tokens: [{surface: یتمش, lexeme: yatmish, n: 1, head: 2, rel: nummod, readings: {schluessel: yätmiš}}, {surface: ییل, lexemes: [{lexeme: yil, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: yil}}]
+      reverse: |-
+        یتمش ییل
+        یتمش ییللار
   translations:
     en: Seventy years.
   provenance:
@@ -430,7 +436,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: "بر التون غره غره\u200cلیق تایغان الدیدا یاتیب\u200cدور."
-          tokens: [{surface: بر, lexeme: bir, readings: {schluessel: bir}}, {surface: التون, lexemes: [{lexeme: altun, base: true}, {lexeme: nom}], readings: {schluessel: altun}}, {surface: غره, lexemes: [{lexeme: ghurra, base: true}, {lexeme: nom}], readings: {schluessel: ǧurra}}, {surface: "غره\u200cلیق", lexeme: ghurraliq, readings: {schluessel: ǧurra·liq}}, {surface: تایغان, lexemes: [{lexeme: taygan, base: true}, {lexeme: nom}], readings: {schluessel: tayǧan}}, {surface: الدیدا, lexemes: [{lexeme: ald, surface: الد, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: دا}], readings: {schluessel: aldida}}, {surface: "یاتیب\u200cدور", lexemes: [{lexeme: yat.lie, surface: یات, base: true}, {lexeme: narr, surface: "یب\u200c"}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: yatip·dur}}]
+          tokens: [{surface: بر, lexeme: bir, readings: {schluessel: bir}}, {surface: التون, lexemes: [{lexeme: altun, base: true, n: 2, head: 5, rel: nmod}, {lexeme: nom}], readings: {schluessel: altun}}, {surface: غره, lexemes: [{lexeme: ghurra, base: true, n: 3, head: 4, rel: nmod}, {lexeme: nom}], readings: {schluessel: ǧurra}}, {surface: "غره\u200cلیق", lexeme: ghurraliq, n: 4, readings: {schluessel: ǧurra·liq}}, {surface: تایغان, lexemes: [{lexeme: taygan, base: true, n: 5}, {lexeme: nom}], readings: {schluessel: tayǧan}}, {surface: الدیدا, lexemes: [{lexeme: ald, surface: الد, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: دا}], readings: {schluessel: aldida}}, {surface: "یاتیب\u200cدور", lexemes: [{lexeme: yat.lie, surface: یات, base: true}, {lexeme: narr, surface: "یب\u200c"}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: yatip·dur}}]
       translations:
         en: A golden hunting dog with white spots lay before him.
   - choose:
@@ -446,14 +452,14 @@ stories:
       forms:
         chg-Arab/standard:
           text: اول ایکی شر مرد کلیب، روبرولاریده اولتوردیلار.
-          tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: شر, lexeme: sharr, readings: {schluessel: šarr}}, {surface: مرد, lexemes: [{lexeme: mard, base: true}, {lexeme: nom}], readings: {schluessel: mard}}, {surface: کلیب, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: kelip}}, {surface: روبرولاریده, lexemes: [{lexeme: rubaru, surface: روبرو, base: true}, {lexeme: pl, surface: لار}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: ده}], readings: {schluessel: rū-ba-rūlarida}}, {surface: اولتوردیلار, lexemes: [{lexeme: oltur, surface: اولتور, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: olturdilar}}]
+          tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: ایکی, lexeme: ikki, n: 2, head: 4, rel: nummod, readings: {schluessel: ikki}}, {surface: شر, lexeme: sharr, readings: {schluessel: šarr}}, {surface: مرد, lexemes: [{lexeme: mard, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: mard}}, {surface: کلیب, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: kelip}}, {surface: روبرولاریده, lexemes: [{lexeme: rubaru, surface: روبرو, base: true}, {lexeme: pl, surface: لار}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: ده}], readings: {schluessel: rū-ba-rūlarida}}, {surface: اولتوردیلار, lexemes: [{lexeme: oltur, surface: اولتور, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: olturdilar}}]
       translations:
         en: Those two grim fellows came in and sat face to face with them.
   - line:
       forms:
         chg-Arab/standard:
           text: "رکابدار ایدی، «ای، تورام! منادی\u200cکرلار شبو کشی\u200cلار ایکان. کلدی،» دیدی."
-          tokens: [{surface: رکابدار, lexemes: [{lexeme: rikabdar, base: true}, {lexeme: nom}], readings: {schluessel: rikābdār}}, {surface: ایدی, lexemes: [{lexeme: eyt, surface: ای, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: aydi}}, {surface: ای, lexeme: ay.voc, readings: {schluessel: ay}}, {surface: تورام, lexemes: [{lexeme: tora, surface: تورا, base: true}, {lexeme: poss1s, surface: م}, {lexeme: nom}], readings: {schluessel: töräm}}, {surface: "منادی\u200cکرلار", lexemes: [{lexeme: munadagar, surface: "منادی\u200cکر", base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: munādà·garlär}}, {surface: شبو, lexeme: shubu, readings: {schluessel: šubu}}, {surface: "کشی\u200cلار", lexemes: [{lexeme: kishi, surface: "کشی\u200c", base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: kiši·lär}}, {surface: ایکان, lexeme: ikan, readings: {schluessel: ikän}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}, {surface: دیدی, lexemes: [{lexeme: de, surface: دی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: dedi}}]
+          tokens: [{surface: رکابدار, lexemes: [{lexeme: rikabdar, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}], readings: {schluessel: rikābdār}}, {surface: ایدی, lexemes: [{lexeme: eyt, surface: ای, base: true, n: 2}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: aydi}}, {surface: ای, lexeme: ay.voc, readings: {schluessel: ay}}, {surface: تورام, lexemes: [{lexeme: tora, surface: تورا, base: true, n: 5, head: 12, rel: vocative}, {lexeme: poss1s, surface: م}, {lexeme: nom}], readings: {schluessel: töräm}}, {surface: "منادی\u200cکرلار", lexemes: [{lexeme: munadagar, surface: "منادی\u200cکر", base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: munādà·garlär}}, {surface: شبو, lexeme: shubu, readings: {schluessel: šubu}}, {surface: "کشی\u200cلار", lexemes: [{lexeme: kishi, surface: "کشی\u200c", base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: kiši·lär}}, {surface: ایکان, lexeme: ikan, n: 12, readings: {schluessel: ikän}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}, {surface: دیدی, lexemes: [{lexeme: de, surface: دی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: dedi}}]
       translations:
         en: The stirrup-holder said, “Oh, my lord! The criers turn out to be these men. They have come.”
   - choose:

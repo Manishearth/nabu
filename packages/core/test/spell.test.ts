@@ -1,6 +1,6 @@
 /**
  * Spelling a lexical form (docs/rules-design.md, stage 1): an orthography's `spell` statement run over
- * a lexeme's form (`compileSpeller`, `spell`). conformance/spell.json pins each rule of apc's three
+ * a lexeme's form (`compileSpeller`, `spell`). packages/katantra/vectors/spell.json pins each rule of apc's three
  * statements on a word; these tests hold the statements against apc's whole lexicon, and tie the
  * Arabizi statement's free alternatives to the profile's sound statement: an alternative either
  * compares as the same word under the stated free correspondences (e/i, i/ee, o/u, e/ei, an initial
@@ -19,13 +19,14 @@ import { profileOf } from "../src/lesson/index.ts";
 import { compileSpeller, spell, spelledAs, spellingKey, type Speller } from "../src/lexicon/index.ts";
 import { compileAcceptSet, grade } from "../src/match/grade.ts";
 import { loadCourse } from "./learner-fixtures.ts";
+import { readProfile } from "../scripts/read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const read = <T>(path: string): T => parse(readFileSync(join(ROOT, path), "utf8")) as T;
-const notation = read<LanguageDeclaration>("lexicons/apc/language.yaml").notation;
-const arab = read<OrthographyProfile>("profiles/apc-Arab.standard.yaml");
-const latn = read<OrthographyProfile>("profiles/apc-Latn.arabizi.yaml");
-const forms = read<Lexicon>("lexicons/apc/lexemes.yaml").lexemes.flatMap((l) => (typeof l.form === "string" ? [{ id: l.id, form: l.form, spelled: l.spelled ?? {} }] : []));
+const notation = read<LanguageDeclaration>("packages/katantra/languages/apc/language.yaml").notation;
+const arab = readProfile("apc-Arab/standard");
+const latn = readProfile("apc-Latn/arabizi");
+const forms = read<Lexicon>("packages/katantra/languages/apc/lexemes.yaml").lexemes.flatMap((l) => (typeof l.form === "string" ? [{ id: l.id, form: l.form, spelled: l.spelled ?? {} }] : []));
 
 const speller = (profile: OrthographyProfile, layer?: string): Speller => {
   if (notation === undefined) throw new Error("apc declares no notation");
@@ -146,8 +147,9 @@ describe("apc's statements over its lexicon", () => {
  * Then 16 fewer (2026-12-04, f89a9774): the broken plurals are classes and kell sene a rule, so their
  * stored spellings, and those spellings' alternatives, are gone. Then 2 fewer (issue #123): the teens are their unit
  * and -3sh, so they store no form; -3sh and the units' stems before it are not among the stored forms counted here.
+ * Then 7 more (#39): the words apc's gate pools needed (souri, 2asir, m3attal, khalla, ejtime3, bayda).
  */
-const FREE = 347;
+const FREE = 354;
 /**
  * Alternatives that took the article's forms (stated 2026-11-23 as the profile's join, `joins`: the
  * owner's answer to question 6) and grade as the same word, word by word: a statement of sounds compares
@@ -168,7 +170,8 @@ const JOINED = 125;
  * article out or write it neither as the spelling nor as a join takes it (kanoun tteni): compiler-only
  * alternatives, never graded. apc's units 21 to 30 add 14 more: final clusters no line of the profile states yet (mel7,
  * forn, sokhn, nafs, dakhl: each waits until a line for it is proved to merge no two forms), ba3d.some's ba3ed, and
- * 2abelma's cluster inside the word.
+ * 2abelma's cluster inside the word. 2asir (#39) adds 2: its initial ق left out before the consonant that
+ * follows (sir, seer), which the statement's initial ق (before a vowel) does not take.
  */
 const WAITING: Readonly<Record<string, number>> = {
   "article": 4,
@@ -186,5 +189,6 @@ const WAITING: Readonly<Record<string, number>> = {
   "helping-vowel": 22,
   "helping-vowel+o-u": 5,
   "helping-vowel+q-initial": 2,
-  "q-initial": 1,
+  "i-ee+q-initial": 1,
+  "q-initial": 2,
 };

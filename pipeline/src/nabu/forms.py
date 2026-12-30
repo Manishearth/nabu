@@ -1,6 +1,6 @@
 """Each lexeme's lexical form against what the course writes (docs/rules-design.md, stage 1).
 
-A lexeme's `form` (lexicons/<lang>/lexemes.yaml) is spelled by each orthography's `spell` statement
+A lexeme's `form` (languages/<lang>/lexemes.yaml) is spelled by each orthography's `spell` statement
 (its profile's, and its vocalization layer's: the marked text the voices read), with the language's
 notation (language.yaml). The spelling, or one of the statement's free alternatives, must be what
 the lexicon spells the lexeme first in that orthography; the marked text must be the course's
@@ -24,11 +24,11 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, cast
 
-import yaml
-
+from nabu import yamlio
 from nabu.corecli import CoreCli
 from nabu.formkey import form_key
 from nabu.lexicon import Language
+from nabu.paths import COURSES, LANGUAGES
 from nabu.schema import OrthographyProfile
 from nabu.schema.models import Lexeme, LexemeForm, RadicalForm
 
@@ -134,15 +134,20 @@ def derive_spellings(
         lang.lexicon = lang.lexicon.model_copy(update={"lexemes": lexemes})
 
 
+def courses_beside(folder: Path) -> Path:
+    """Where the courses that draw on a lexicon are: the repo's courses/, or, of a copy of the
+    lexicon (a test's), the courses/ beside its lexicons/."""
+    return COURSES if folder.parent == LANGUAGES else folder.parent.parent / "courses"
+
+
 def pointed_in(folder: Path, profiles: Mapping[str, OrthographyProfile]) -> list[str]:
     """The orthographies a lexicon's courses write with their marks in their own text (the
     compiler's `_pointed`: a vocalization layer that states `spell`, and no course of the lexicon
-    keeps a vocalization file)."""
-    courses = folder.parent.parent / "courses"
+    names a vocalization)."""
     vocalized = False
-    for course in courses.glob("*/course.yaml"):
-        source = cast(dict[str, Any], yaml.safe_load(course.read_text(encoding="utf-8")) or {})
-        if source.get("lexicon") == folder.name and (course.parent / "vocalization.yaml").is_file():
+    for course in courses_beside(folder).glob("*/course.yaml"):
+        source = cast(dict[str, Any], yamlio.load(course.read_text(encoding="utf-8")) or {})
+        if source.get("lexicon") == folder.name and source.get("vocalization"):
             vocalized = True
     if vocalized:
         return []
@@ -491,7 +496,7 @@ class TokenReport:
 
 
 def language_args(lang: Language) -> dict[str, Any]:
-    """How core-cli is told a language: by its code and the folder its files are in (lexicons/,
+    """How core-cli is told a language: by its code and the folder its files are in (languages/,
     read once and kept), or, for a language kept elsewhere (a one-file course's own), whole."""
     folder = lang.folder
     if folder.name == lang.code and (folder / "language.yaml").is_file():
@@ -1083,7 +1088,7 @@ def _unneeded_stems(
 
     if not sites:
         return set()
-    loaded = cast(dict[str, Any], yaml.safe_load(text) or {})
+    loaded = cast(dict[str, Any], yamlio.load(text) or {})
     entries = cast(list[dict[str, Any]], loaded.get("lexemes") or [])
     candidates = {
         (str(e["id"]), i)
@@ -1118,16 +1123,16 @@ def _unneeded_stems(
 def course_sites(
     folder: Path, profiles: Mapping[str, OrthographyProfile], cli: CoreCli
 ) -> list[Site]:
-    """The tokens of every course beside the lexicons whose lexicon is this folder's (its
-    `courses/`, a sibling of `lexicons/`), as the compiler reads them: what a form the rules give
+    """The tokens of every course (`courses_beside`) whose lexicon is this folder's, as the
+    compiler reads them: what a form the rules give
     only in a context (hbo's pause) is checked against. A course that does not compile gives
     none."""
     from nabu.analyzers import analyzers_by_tool
     from nabu.compiler import compile_course
 
     sites: list[Site] = []
-    for course_file in sorted((folder.parent.parent / "courses").glob("*/course.yaml")):
-        data = yaml.safe_load(course_file.read_text(encoding="utf-8"))
+    for course_file in sorted(courses_beside(folder).glob("*/course.yaml")):
+        data = yamlio.load(course_file.read_text(encoding="utf-8"))
         if not isinstance(data, dict) or cast(dict[str, Any], data).get("lexicon") != folder.name:
             continue
         _, compiled = compile_course(
@@ -1141,7 +1146,7 @@ def course_sites(
 def prune(
     folder: Path, profiles: Mapping[str, OrthographyProfile], cli: CoreCli
 ) -> tuple[list[str], list[str]]:
-    """`nabu forms prune <lexicons/lang>` (docs/rules-design.md, section 5): removes from
+    """`nabu forms prune <languages/lang>` (docs/rules-design.md, section 5): removes from
     lexemes.yaml each pinned form that pins spellings only and whose cell the rules give, every
     pinned form passed over, in each spelling it pins (`check_pinned`'s `redundant`). Written with
     targeted edits (each form is one line of its entry's `forms`; an emptied `forms` goes too),
@@ -1155,7 +1160,7 @@ def prune(
         raise ValueError("; ".join(e.message for e in errors))
     path = folder / "lexemes.yaml"
     text = path.read_text(encoding="utf-8")
-    before = cast(dict[str, Any], yaml.safe_load(text))
+    before = cast(dict[str, Any], yamlio.load(text))
     sites = course_sites(folder, profiles, cli)
     pinned = check_pinned(lang, sites, profiles, cli)
     drop = {(p.lexeme, p.index) for p in pinned if p.redundant and p.spelled_only}
@@ -1188,7 +1193,7 @@ def prune(
     removed = [key(p) for p in pinned if (p.lexeme, p.index) in drop]
     kept = [key(p) for p in pinned if (p.lexeme, p.index) not in drop]
     result = _without(text, drop)
-    after = cast(dict[str, Any], yaml.safe_load(result))
+    after = cast(dict[str, Any], yamlio.load(result))
     expected: list[dict[str, Any]] = []
     for e in cast(list[dict[str, Any]], before["lexemes"]):
         forms = [
@@ -1233,7 +1238,7 @@ def prune_spellings(
                 drop.setdefault(str(entry.id), set()).add(str(path[1]))
     path = folder / "lexemes.yaml"
     text = path.read_text(encoding="utf-8")
-    before = cast(dict[str, Any], yaml.safe_load(text))
+    before = cast(dict[str, Any], yamlio.load(text))
     lines = text.split("\n")
     out: list[str] = []
     removed: list[str] = []
@@ -1277,7 +1282,7 @@ def prune_spellings(
         out.append(line)
     result = "\n".join(out)
     gone = {tuple(r.split(" ", 1)) for r in removed}
-    after = cast(dict[str, Any], yaml.safe_load(result))
+    after = cast(dict[str, Any], yamlio.load(result))
     expected: list[dict[str, Any]] = []
     for e in cast(list[dict[str, Any]], before["lexemes"]):
         spelled = {

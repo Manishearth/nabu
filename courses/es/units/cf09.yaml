@@ -10,7 +10,11 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:ayer
-  - lexeme:pret
+  - lexeme:pret.1sg
+  - lexeme:pret.2sg
+  - lexeme:pret.3sg
+  - lexeme:pret.1pl
+  - lexeme:pret.3pl
 - id: es.cf09.went
   kind: lesson
   introduces:
@@ -35,7 +39,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer hablé con ella.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: hablé, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: con, lexeme: con}, {surface: ella, lexeme: ella}]
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: hablé, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret.1sg}]}, {surface: con, lexeme: con}, {surface: ella, lexeme: ella}]
       reverse: |-
         Ayer hablé con ella
         [Yo] hablé con ella ayer
@@ -56,7 +60,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú comiste?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: comiste, lexemes: [{lexeme: comer, base: true}, {lexeme: pret}, {lexeme: 2sg}]}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: comiste, lexemes: [{lexeme: comer, base: true}, {lexeme: pret.2sg}]}]
       reverse: '[Tú] comiste'
   translations:
     en: |-
@@ -70,7 +74,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella vivió en Cuba.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: vivió, lexemes: [{lexeme: vivir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: Cuba, lexeme: cuba}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: vivió, lexemes: [{lexeme: vivir, base: true}, {lexeme: pret.3sg}]}, {surface: en, lexeme: en}, {surface: Cuba, lexeme: cuba}]
       reverse: |-
         Ella vivió en Cuba
         vivió en Cuba
@@ -84,8 +88,8 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros trabajamos mucho.
-      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: trabajamos, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: mucho, lexeme: mucho.adv}]
-      reverse: '[Nosotros] trabajamos mucho'
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: trabajamos, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pret.1pl}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: '[(Nosotros|Nosotras)] trabajamos mucho'
   translations:
     en: |-
       We worked a lot.
@@ -98,10 +102,10 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos estudiaron español.
-      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: estudiaron, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: español, lexemes: [{lexeme: español,
+      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: estudiaron, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pret.3pl}]}, {surface: español, lexemes: [{lexeme: español,
               base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos estudiaron español
+        (Ellos|Ellas) estudiaron español
         estudiaron español
   translations:
     en: They studied Spanish.
@@ -113,7 +117,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer fui a la playa.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: fui, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: fui, lexemes: [{lexeme: ir, base: true}, {lexeme: pret.1sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
       reverse: |-
         Ayer fui a la playa
@@ -134,7 +138,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿A dónde tú fuiste?
-      tokens: [{surface: A, lexeme: a}, {surface: dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: fuiste, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 2sg}]}]
+      tokens: [{surface: A, lexeme: a}, {surface: dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: fuiste, lexemes: [{lexeme: ir, base: true}, {lexeme: pret.2sg}]}]
       reverse: |-
         A dónde tú fuiste
         A dónde fuiste [tú]
@@ -150,11 +154,11 @@ sentences:
   forms:
     es-Latn/standard:
       text: Anoche fuimos al parque.
-      tokens: [{surface: Anoche, lexeme: anoche}, {surface: fuimos, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: al, lexeme: al}, {surface: parque, lexemes: [{lexeme: parque,
+      tokens: [{surface: Anoche, lexeme: anoche}, {surface: fuimos, lexemes: [{lexeme: ir, base: true}, {lexeme: pret.1pl}]}, {surface: al, lexeme: al}, {surface: parque, lexemes: [{lexeme: parque,
               base: true}, {lexeme: sg}]}]
       reverse: |-
         Anoche fuimos al parque
-        [Nosotros] fuimos al parque anoche
+        [(Nosotros|Nosotras)] fuimos al parque anoche
   translations:
     en: |-
       Last night we went to the park.
@@ -167,7 +171,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Fue un buen día.
-      tokens: [{surface: Fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: buen, lexemes: [
+      tokens: [{surface: Fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret.3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: buen, lexemes: [
             {lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: día, lexemes: [{lexeme: día, base: true}, {lexeme: sg}]}]
       reverse: Fue un buen día
   translations:
@@ -180,7 +184,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Quién fue?
-      tokens: [{surface: Quién, lexeme: quién}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
+      tokens: [{surface: Quién, lexeme: quién}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret.3sg}]}]
       reverse: Quién fue
   translations:
     en: Who was it?
@@ -192,7 +196,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer ella tuvo que trabajar.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: tuvo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: que, lexeme: tener-que},
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: tuvo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pret.3sg}]}, {surface: que, lexeme: tener-que},
         {surface: trabajar, lexemes: [{lexeme: trabajar, base: true}, {lexeme: inf}]}]
       reverse: |-
         Ayer ella tuvo que trabajar
@@ -214,7 +218,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué tú hiciste ayer?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: hiciste, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: ayer, lexeme: ayer}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: hiciste, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret.2sg}]}, {surface: ayer, lexeme: ayer}]
       reverse: |-
         Qué tú hiciste ayer
         Qué hiciste [tú] ayer
@@ -228,7 +232,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no hice nada.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: hice, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: nada, lexeme: nada}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: hice, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret.1sg}]}, {surface: nada, lexeme: nada}]
       reverse: '[Yo] no hice nada'
   translations:
     en: |-
@@ -243,7 +247,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella tuvo un hijo.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: tuvo, lexemes: [{lexeme: tener, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {
+      tokens: [{surface: Ella, lexeme: ella}, {surface: tuvo, lexemes: [{lexeme: tener, base: true}, {lexeme: pret.3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {
               lexeme: sg}]}, {surface: hijo, lexemes: [{lexeme: hijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Ella tuvo un hijo
@@ -260,7 +264,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hizo mucho calor.
-      tokens: [{surface: Hizo, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: calor,
+      tokens: [{surface: Hizo, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret.3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: calor,
           lexemes: [{lexeme: calor, base: true}, {lexeme: sg}]}]
       reverse: Hizo mucho calor
   translations:
@@ -275,7 +279,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo ya comí.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: ya, lexeme: ya}, {surface: comí, lexemes: [{lexeme: comer, base: true}, {lexeme: pret}, {lexeme: 1sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: ya, lexeme: ya}, {surface: comí, lexemes: [{lexeme: comer, base: true}, {lexeme: pret.1sg}]}]
       reverse: '[Yo] ya comí'
   translations:
     en: |-
@@ -290,7 +294,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Ya llegó ella?
-      tokens: [{surface: Ya, lexeme: ya}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: ella, lexeme: ella}]
+      tokens: [{surface: Ya, lexeme: ya}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret.3sg}]}, {surface: ella, lexeme: ella}]
       reverse: |-
         Ya llegó ella
         Ella ya llegó
@@ -321,7 +325,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo todavía vivo aquí.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: todavía, lexeme: todavía}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: todavía, lexeme: todavía}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres.1sg}]}, {surface: aquí, lexeme: aquí}]
       reverse: '[Yo] todavía vivo aquí'
   translations:
     en: |-
@@ -329,4 +333,190 @@ sentences:
       I'm still living here.
   provenance:
     author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.20
+  node: es.cf09.already
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer nosotros comimos arroz.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: comimos, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pret.1pl, surface: imos}]},
+        {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer (nosotros|nosotras) comimos arroz
+        Ayer comimos arroz
+  translations:
+    en: We ate rice yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf09.21
+  node: es.cf09.already
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer él estuvo en la playa.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: él, lexeme: él}, {surface: estuvo, lexemes: [{lexeme: estar, surface: estuv, base: true}, {lexeme: pret.3sg, surface: o}]}, {surface: en,
+          lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer él estuvo en la playa
+        Ayer estuvo en la playa
+  translations:
+    en: Yesterday he was at the beach.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf09.22
+  node: es.cf09.already
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella no pudo venir.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: 'no', lexeme: 'no'}, {surface: pudo, lexemes: [{lexeme: poder, base: true}, {lexeme: pret.3sg}]}, {surface: venir, lexemes: [{lexeme: venir,
+              base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Ella no pudo venir
+        no pudo venir
+  translations:
+    en: She (couldn't|could not|wasn't able to) come.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf09.23
+  node: es.cf09.already
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer ella comió arroz.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: comió, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pret.3sg, surface: ió}]}, {surface: arroz,
+          lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer ella comió arroz
+        Ayer comió arroz
+  translations:
+    en: She ate rice yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf09.24
+  node: es.cf09.already
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Anoche yo comí arroz.
+      tokens: [{surface: Anoche, lexeme: anoche}, {surface: yo, lexeme: yo}, {surface: comí, lexemes: [{lexeme: comer, base: true}, {lexeme: pret.1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Anoche yo comí arroz
+        Anoche comí arroz
+  translations:
+    en: Last night I ate rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf09.25
+  node: es.cf09.already
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer nosotros caminamos mucho.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: caminamos, lexemes: [{lexeme: caminar, base: true}, {lexeme: pret.1pl}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: |-
+        Ayer (nosotros|nosotras) caminamos mucho
+        Ayer caminamos mucho
+  translations:
+    en: Yesterday we walked a lot.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf09.26
+  node: es.cf09.already
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Este libro es muy bueno.
+      tokens: [{surface: Este, lexemes: [{lexeme: este, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Este libro es muy bueno
+  translations:
+    en: This book is very good.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf09.27
+  node: es.cf09.already
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él come mucho arroz.
+      tokens: [{surface: Él, lexeme: él}, {surface: come, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él come mucho arroz
+        come mucho arroz
+  translations:
+    en: He eats (a lot of|lots of|much) rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf09.28
+  node: es.cf09.already
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros no tenemos nada.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: 'no', lexeme: 'no'}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: nada, lexeme: nada}]
+      reverse: |-
+        (Nosotros|Nosotras) no tenemos nada
+        no tenemos nada
+  translations:
+    en: We (don't|do not) have anything.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf09.29
+  node: es.cf09.already
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella todavía estudia.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: todavía, lexeme: todavía}, {surface: estudia, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: |-
+        Ella todavía estudia
+        todavía estudia
+  translations:
+    en: She('s still studying| is still studying| still studies).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf09.30
+  node: es.cf09.already
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros todavía comemos.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: todavía, lexeme: todavía}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: |-
+        (Nosotros|Nosotras) todavía comemos
+        todavía comemos
+  translations:
+    en: We('re still eating| are still eating| still eat).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf09.31
+  node: es.cf09.already
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer nosotros estudiamos español.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: estudiamos, lexemes: [{lexeme: estudiar, surface: estudi, base: true}, {lexeme: pret.1pl, surface: amos}]},
+        {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer nosotros estudiamos español
+        Ayer estudiamos español
+  translations:
+    en: We studied Spanish yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
     status: draft

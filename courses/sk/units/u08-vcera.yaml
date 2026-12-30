@@ -7,7 +7,7 @@ title:
 cefr: A2
 nodes:
 - {id: sk.u08.vcera, kind: lesson, introduces: ['lexeme:pst.f', 'lexeme:pst.m', 'lexeme:pst.pl', 'lexeme:včera']}
-- {id: sk.u08.robit, kind: lesson, introduces: ['lexeme:robiť', 'lexeme:variť', 'lexeme:čítať', 'lexeme:pozerať', 'lexeme:film', 'lexeme:televízia', 'lexeme:ochorieť', 'lexeme:vešať']}
+- {id: sk.u08.robit, kind: lesson, introduces: ['lexeme:robiť', 'lexeme:variť', 'lexeme:čítať', 'lexeme:pozerať', 'lexeme:film', 'lexeme:televízia', 'lexeme:ochorieť', 'lexeme:vešať', 'lexeme:zmúdrieť']}
 - {id: sk.u08.nie, kind: lesson, introduces: ['lexeme:nič']}
 - {id: sk.u08.uz, kind: lesson, introduces: ['lexeme:už', 'lexeme:ešte', 'lexeme:cez', 'lexeme:víkend', 'lexeme:minulý', 'lexeme:týždeň']}
 - {id: sk.u08.minule, kind: lesson, introduces: ['lexeme:dostať', 'lexeme:povedať', 'lexeme:že', 'lexeme:unavený']}
@@ -20,7 +20,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Včera som bola doma.
-      tokens: [{surface: Včera, lexeme: včera}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Včera, lexeme: včera}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pst.f}]}, {surface: doma, lexeme: doma}]
       reverse: (Včera som bola doma|Bola som včera doma|Bola som doma včera)
   translations:
     en: |-
@@ -33,7 +33,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Včera som bol doma.
-      tokens: [{surface: Včera, lexeme: včera}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Včera, lexeme: včera}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bol, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pst.m}]}, {surface: doma, lexeme: doma}]
       reverse: (Včera som bol doma|Bol som včera doma|Bol som doma včera)
   translations:
     en: |-
@@ -46,7 +46,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kde si bola včera?
-      tokens: [{surface: Kde, lexeme: kde}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: včera, lexeme: včera}]
+      tokens: [{surface: Kde, lexeme: kde}, {surface: si, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pst.f}]}, {surface: včera, lexeme: včera}]
       reverse: (Kde si bola včera|Kde si včera bola|Kde ste boli včera|Kde ste včera boli)
   translations:
     en: Where were you yesterday?
@@ -73,7 +73,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Boli sme v kolibe.
-      tokens: [{surface: Boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: v, lexeme: v}, {surface: kolibe, lexemes: [{lexeme: koliba, base: true}, {lexeme: loc.sg}]}]
+      tokens: [{surface: Boli, lexemes: [{lexeme: byť, base: true, n: 1}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: v, lexeme: v}, {surface: kolibe, lexemes: [{lexeme: koliba, base: true}, {lexeme: loc.sg}]}]
       reverse: (Boli sme v kolibe|My sme boli v kolibe|V kolibe sme boli)
   translations:
     en: We were at the koliba.
@@ -84,7 +84,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo si robil?
-      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true, n: 3}, {lexeme: pst.m}]}]
       reverse: Čo (si robil|ste robili)
   translations:
     en: |-
@@ -97,7 +97,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Varila som.
-      tokens: [{surface: Varila, lexemes: [{lexeme: variť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Varila, lexemes: [{lexeme: variť, base: true, n: 1}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (Varila som|Ja som varila)
   translations:
     en: I (cooked|was cooking).
@@ -108,7 +108,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čítal som knihu.
-      tokens: [{surface: Čítal, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Čítal, lexemes: [{lexeme: čítať, base: true, n: 1}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: (Čítal som knihu|Ja som čítal knihu|Knihu som čítal)
   translations:
     en: I (read|was reading) a book.
@@ -155,7 +155,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nebola som v škole.
-      tokens: [{surface: Nebola, lexemes: [{lexeme: neg}, {lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: škole, lexemes: [{lexeme: škola, base: true}, {lexeme: loc.sg}]}]
+      tokens: [{surface: Nebola, lexemes: [{lexeme: neg}, {lexeme: byť, base: true, n: 1}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: škole, lexemes: [{lexeme: škola, base: true}, {lexeme: loc.sg}]}]
       reverse: (Nebola som v škole|Ja som nebola v škole|V škole som nebola)
   translations:
     en: I (wasn't|was not) at school.
@@ -166,7 +166,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nič som nerobil.
-      tokens: [{surface: Nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nerobil, lexemes: [{lexeme: neg}, {lexeme: robiť, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nerobil, lexemes: [{lexeme: neg}, {lexeme: robiť, base: true, n: 3}, {lexeme: pst.m}]}]
       reverse: (Nič som nerobil|Nerobil som nič|Ja som nič nerobil)
   translations:
     en: |-
@@ -188,7 +188,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nebola si doma?
-      tokens: [{surface: Nebola, lexemes: [{lexeme: neg}, {lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Nebola, lexemes: [{lexeme: neg}, {lexeme: byť, base: true, n: 1}, {lexeme: pst.f}]}, {surface: si, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: doma, lexeme: doma}]
       reverse: (Nebola si doma|Ty si nebola doma|Neboli ste doma|Vy ste neboli doma)
   translations:
     en: |-
@@ -210,7 +210,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Už si jedol?
-      tokens: [{surface: Už, lexeme: už}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: jedol, lexemes: [{lexeme: jesť, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Už, lexeme: už}, {surface: si, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: jedol, lexemes: [{lexeme: jesť, base: true, n: 3}, {lexeme: pst.m}]}]
       reverse: (Už si jedol|Jedol si už|Už ste jedli|Jedli ste už)
   translations:
     en: |-
@@ -232,7 +232,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Už som raňajkovala.
-      tokens: [{surface: Už, lexeme: už}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: raňajkovala, lexemes: [{lexeme: raňajkovať, base: true}, {lexeme: pst.f}]}]
+      tokens: [{surface: Už, lexeme: už}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: raňajkovala, lexemes: [{lexeme: raňajkovať, base: true, n: 3}, {lexeme: pst.f}]}]
       reverse: (Už som raňajkovala|Raňajkovala som už|Ja som už raňajkovala)
   translations:
     en: |-
@@ -243,7 +243,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Cez víkend sme boli v Bratislave.
-      tokens: [{surface: Cez, lexeme: cez}, {surface: víkend, lexemes: [{lexeme: víkend, base: true}, {lexeme: acc.sg}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: v, lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}]
+      tokens: [{surface: Cez, lexeme: cez}, {surface: víkend, lexemes: [{lexeme: víkend, base: true}, {lexeme: acc.sg}]}, {surface: sme, lexemes: [{lexeme: byť, base: true, n: 3, head: 4, rel: aux}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: boli, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pst.pl}]}, {surface: v, lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}]
       reverse: (Cez víkend sme boli v Bratislave|V Bratislave sme boli cez víkend)
   translations:
     en: |-
@@ -254,7 +254,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Minulý týždeň bol pekný.
-      tokens: [{surface: Minulý, lexemes: [{lexeme: minulý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: týždeň, lexemes: [{lexeme: týždeň, base: true}, {lexeme: nom.sg}]}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}, {surface: pekný, lexemes: [{lexeme: pekný, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Minulý, lexemes: [{lexeme: minulý, base: true}, {lexeme: ms.nom}]}, {surface: týždeň, lexemes: [{lexeme: týždeň, base: true}, {lexeme: nom.sg}]}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}, {surface: pekný, lexemes: [{lexeme: pekný, base: true}, {lexeme: ms.nom}]}]
       reverse: Minulý týždeň bol pekný
   translations:
     en: Last week was (nice|lovely|good).
@@ -274,7 +274,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Stretla som Martu.
-      tokens: [{surface: Stretla, lexemes: [{lexeme: stretnúť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Martu, lexemes: [{lexeme: marta, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Stretla, lexemes: [{lexeme: stretnúť, base: true, n: 1}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Martu, lexemes: [{lexeme: marta, base: true}, {lexeme: acc.sg}]}]
       reverse: (Stretla som Martu|Martu som stretla|Ja som stretla Martu)
   translations:
     en: I met Marta.
@@ -285,7 +285,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kúpil som darček pre mamu.
-      tokens: [{surface: Kúpil, lexemes: [{lexeme: kúpiť, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: pre, lexeme: pre}, {surface: mamu, lexemes: [{lexeme: mama, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Kúpil, lexemes: [{lexeme: kúpiť, base: true, n: 1}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: pre, lexeme: pre}, {surface: mamu, lexemes: [{lexeme: mama, base: true}, {lexeme: acc.sg}]}]
       reverse: (Kúpil som darček pre mamu|Ja som kúpil darček pre mamu)
   translations:
     en: I bought a (present|gift) for (Mum|Mom|my mum|my mom).
@@ -312,7 +312,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Povedala, že je unavená.
-      tokens: [{surface: Povedala, lexemes: [{lexeme: povedať, base: true}, {lexeme: pst.f}]}, {surface: že, lexeme: že}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Povedala, lexemes: [{lexeme: povedať, base: true}, {lexeme: pst.f}]}, {surface: že, lexeme: že}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fs.nom}]}]
       reverse: Povedala že je unavená
   translations:
     en: |-
@@ -373,13 +373,613 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Včera sme vešali lampu.
-      tokens: [{surface: Včera, lexeme: včera}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: vešali, lexemes: [{lexeme: vešať, base: true}, {lexeme: pst.pl}]},
+      tokens: [{surface: Včera, lexeme: včera}, {surface: sme, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: vešali, lexemes: [{lexeme: vešať, base: true, n: 3}, {lexeme: pst.pl}]},
         {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}]
       reverse: (Včera sme vešali lampu|Lampu sme vešali včera|Vešali sme lampu včera)
   translations:
     en: Yesterday we (were hanging|hung) (the|a) lamp.
   provenance:
     author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.u08.35
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Pozerám film.
+      tokens: [{surface: Pozerám, lexemes: [{lexeme: pozerať, surface: Pozer, base: true}, {lexeme: pres, surface: á}, {lexeme: 1sg, surface: m}]}, {surface: film, lexemes: [{lexeme: film, base: true}, {lexeme: acc.sg}]}]
+      reverse: Pozerám film
+  translations:
+    en: (I watch|(I'm|I am) watching) a film.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.36
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ochoriem.
+      tokens: [{surface: Ochoriem, lexemes: [{lexeme: ochorieť, surface: Ochor, base: true}, {lexeme: pres, surface: ie}, {lexeme: 1sg, surface: m}]}]
+      reverse: Ochoriem
+  translations:
+    en: I will get sick.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.37
+  node: sk.u08.minule
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Ochorieš.
+      tokens: [{surface: Ochorieš, lexemes: [{lexeme: ochorieť, surface: Ochor, base: true}, {lexeme: pres, surface: ie}, {lexeme: 2sg, surface: š}]}]
+      reverse: Ochorieš
+  translations:
+    en: You will get sick.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.38
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka a Dominik ochorejú.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: ochorejú,
+          lexemes: [{lexeme: ochorieť, surface: ochor, base: true}, {lexeme: pres, surface: e}, {lexeme: 3pl, surface: jú}]}]
+      reverse: Lucka a Dominik ochorejú
+  translations:
+    en: Lucka and Dominik will get sick.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.39
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka ochorie.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: ochorie, lexemes: [{lexeme: ochorieť, surface: ochor, base: true}, {lexeme: pres, surface: ie}, {lexeme: 3sg}]}]
+      reverse: Lucka ochorie
+  translations:
+    en: Lucka will get sick.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.40
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka sa bála.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: bála, lexemes: [{lexeme: báť-sa, surface: bá,
+              base: true}, {lexeme: pst.f, surface: la}]}]
+      reverse: Lucka sa bála
+  translations:
+    en: Lucka was afraid.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.41
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik sa bál.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: bál, lexemes: [{lexeme: báť-sa,
+              surface: bá, base: true}, {lexeme: pst.m, surface: l}]}]
+      reverse: Dominik sa bál
+  translations:
+    en: Dominik was afraid.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.42
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka a Dominik sa báli.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: sa,
+          lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: báli, lexemes: [{lexeme: báť-sa, surface: bá, base: true}, {lexeme: pst.pl, surface: li}]}]
+      reverse: Lucka a Dominik sa báli
+  translations:
+    en: Lucka and Dominik were afraid.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.43
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka a Dominik rozumeli.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: rozumeli,
+          lexemes: [{lexeme: rozumieť, surface: rozum, base: true}, {lexeme: pst.pl, surface: eli}]}]
+      reverse: Lucka a Dominik rozumeli
+  translations:
+    en: Lucka and Dominik understood.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.44
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik niesol knihu.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: niesol, lexemes: [{lexeme: niesť, surface: nieso, base: true}, {lexeme: pst.m, surface: l}]}, {surface: knihu,
+          lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik niesol knihu
+  translations:
+    en: Dominik (carried|was carrying) a book.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.45
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik stretol Lucku.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: stretol, lexemes: [{lexeme: stretnúť, surface: streto, base: true}, {lexeme: pst.m, surface: l}]},
+        {surface: Lucku, lexemes: [{lexeme: lucka, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik stretol Lucku
+  translations:
+    en: Dominik met Lucka.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.46
+  node: sk.u08.minule
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Vešiate lampu.
+      tokens: [{surface: Vešiate, lexemes: [{lexeme: vešať, surface: Veš, base: true}, {lexeme: pres, surface: ia}, {lexeme: 2pl, surface: te}]}, {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}]
+      reverse: Vešiate lampu
+  translations:
+    en: (You hang|You are hanging) the lamp.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.47
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka nič nekúpi.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: nekúpi, lexemes: [{lexeme: neg,
+              surface: ne}, {lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 3sg}]}]
+      reverse: Lucka nič nekúpi
+  translations:
+    en: Lucka (won't|will not) buy anything.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.48
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka je veľmi unavená.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi},
+        {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fs.nom}]}]
+      reverse: Lucka je veľmi unavená
+  translations:
+    en: Lucka is very tired.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.49
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka je trochu unavená.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: trochu, lexeme: trochu},
+        {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fs.nom}]}]
+      reverse: Lucka je trochu unavená
+  translations:
+    en: Lucka is a little tired.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.50
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka ide cez park.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cez, lexeme: cez},
+        {surface: park, lexemes: [{lexeme: park, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka ide cez park
+  translations:
+    en: Lucka is going through the park.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.51
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko ide cez park.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cez, lexeme: cez},
+        {surface: park, lexemes: [{lexeme: park, base: true}, {lexeme: acc.sg}]}]
+      reverse: Samko ide cez park
+  translations:
+    en: Samko is going through the park.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.52
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka ešte pije čaj.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: ešte, lexeme: ešte}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka ešte pije čaj
+  translations:
+    en: Lucka is still drinking tea.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.53
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka ešte pije mlieko.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: ešte, lexeme: ešte}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Lucka ešte pije mlieko
+  translations:
+    en: Lucka is still drinking milk.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.54
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka ešte pije kofolu.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: ešte, lexeme: ešte}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka ešte pije kofolu
+  translations:
+    en: Lucka is still drinking Kofola.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.55
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko ešte pije vodu.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: ešte, lexeme: ešte}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: vodu, lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}]
+      reverse: Samko ešte pije vodu
+  translations:
+    en: Samko is still drinking water.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.56
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka nič nevidí.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: nevidí, lexemes: [{lexeme: neg,
+              surface: ne}, {lexeme: vidieť, surface: vid, base: true}, {lexeme: pres, surface: í}, {lexeme: 3sg}]}]
+      reverse: Lucka nič nevidí
+  translations:
+    en: Lucka (doesn't|does not|can't|cannot) see anything.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.57
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko nič nekúpi.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: nekúpi, lexemes: [{lexeme: neg,
+              surface: ne}, {lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 3sg}]}]
+      reverse: Samko nič nekúpi
+  translations:
+    en: Samko (won't|will not) buy anything.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.58
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko nič nevidí.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: nevidí, lexemes: [{lexeme: neg,
+              surface: ne}, {lexeme: vidieť, surface: vid, base: true}, {lexeme: pres, surface: í}, {lexeme: 3sg}]}]
+      reverse: Samko nič nevidí
+  translations:
+    en: Samko (doesn't|does not|can't|cannot) see anything.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.59
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona nič nekúpi.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: nekúpi, lexemes: [{lexeme: neg,
+              surface: ne}, {lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 3sg}]}]
+      reverse: Simona nič nekúpi
+  translations:
+    en: Simona (won't|will not) buy anything.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.60
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko je trochu unavený.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: trochu, lexeme: trochu},
+        {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: ms.nom}]}]
+      reverse: Samko je trochu unavený
+  translations:
+    en: Samko is a little tired.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.61
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona je trochu unavená.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: trochu, lexeme: trochu},
+        {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fs.nom}]}]
+      reverse: Simona je trochu unavená
+  translations:
+    en: Simona is a little tired.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.62
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik je trochu unavený.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: trochu, lexeme: trochu},
+        {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: ms.nom}]}]
+      reverse: Dominik je trochu unavený
+  translations:
+    en: Dominik is a little tired.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.63
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Liam je trochu unavený.
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: trochu, lexeme: trochu},
+        {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: ms.nom}]}]
+      reverse: Liam je trochu unavený
+  translations:
+    en: Liam is a little tired.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.64
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka už pije čaj.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: už, lexeme: už}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka už pije čaj
+  translations:
+    en: Lucka is already drinking tea.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.65
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka už pije mlieko.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: už, lexeme: už}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Lucka už pije mlieko
+  translations:
+    en: Lucka is already drinking milk.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.66
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka už pije kofolu.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: už, lexeme: už}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka už pije kofolu
+  translations:
+    en: Lucka is already drinking Kofola.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.67
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko už pije vodu.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: už, lexeme: už}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: vodu, lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}]
+      reverse: Samko už pije vodu
+  translations:
+    en: Samko is already drinking water.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.68
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko je veľmi unavený.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi},
+        {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: ms.nom}]}]
+      reverse: Samko je veľmi unavený
+  translations:
+    en: Samko is very tired.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.69
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona je veľmi unavená.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi},
+        {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fs.nom}]}]
+      reverse: Simona je veľmi unavená
+  translations:
+    en: Simona is very tired.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.70
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik je veľmi unavený.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi},
+        {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: ms.nom}]}]
+      reverse: Dominik je veľmi unavený
+  translations:
+    en: Dominik is very tired.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.71
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Liam je veľmi unavený.
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi},
+        {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: ms.nom}]}]
+      reverse: Liam je veľmi unavený
+  translations:
+    en: Liam is very tired.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.72
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka pila vodu včera.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: pila, lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pst.f, surface: la}]}, {surface: vodu,
+          lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}, {surface: včera, lexeme: včera}]
+      reverse: Lucka pila vodu včera
+  translations:
+    en: Lucka (drank|was drinking) water yesterday.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.73
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka pila víno včera.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: pila, lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pst.f, surface: la}]}, {surface: víno,
+          lexemes: [{lexeme: víno, base: true}, {lexeme: acc.sg}]}, {surface: včera, lexeme: včera}]
+      reverse: Lucka pila víno včera
+  translations:
+    en: Lucka (drank|was drinking) wine yesterday.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.74
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko pil kávu včera.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: pil, lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pst.m, surface: l}]}, {surface: kávu,
+          lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}, {surface: včera, lexeme: včera}]
+      reverse: Samko pil kávu včera
+  translations:
+    en: Samko (drank|was drinking) coffee yesterday.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.75
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko pil pivo včera.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: pil, lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pst.m, surface: l}]}, {surface: pivo,
+          lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}, {surface: včera, lexeme: včera}]
+      reverse: Samko pil pivo včera
+  translations:
+    en: Samko (drank|was drinking) beer yesterday.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.76
+  node: sk.u08.robit
+  forms:
+    sk-Latn/standard:
+      text: Samko zmúdrel.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: zmúdrel, lexemes: [{lexeme: zmúdrieť, surface: zmúdr, base: true}, {lexeme: pst.m, surface: el}]}]
+      reverse: Samko zmúdrel
+  translations:
+    en: Samko has (grown wiser|come to his senses|wised up).
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u08.77
+  node: sk.u08.robit
+  forms:
+    sk-Latn/standard:
+      text: Lucka a Samko zmúdrejú.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: zmúdrejú,
+          lexemes: [{lexeme: zmúdrieť, surface: zmúdr, base: true}, {lexeme: pres, surface: e}, {lexeme: 3pl, surface: jú}]}]
+      reverse: Lucka a Samko zmúdrejú
+  translations:
+    en: Lucka and Samko (will get wiser|will grow wiser|will become wiser).
+  provenance:
+    author: llm:claude@sk-second-words-v3
     status: draft
 stories:
 - id: sk.story.u08
@@ -401,7 +1001,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj, Lucka! Kde si bola cez víkend?
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: Kde, lexeme: kde}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: cez, lexeme: cez}, {surface: víkend, lexemes: [{lexeme: víkend, base: true}, {lexeme: acc.sg}]}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true, n: 2, head: 5, rel: vocative}, {lexeme: nom.sg}]}, {surface: Kde, lexeme: kde}, {surface: si, lexemes: [{lexeme: byť, base: true, n: 4, head: 5, rel: aux}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true, n: 5}, {lexeme: pst.f}]}, {surface: cez, lexeme: cez}, {surface: víkend, lexemes: [{lexeme: víkend, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: Hi, Lucka! Where were you at the weekend?
   - line:
@@ -409,7 +1009,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Bola som v Bratislave. Tereza tam študuje.
-          tokens: [{surface: Bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: tam, lexeme: tam}, {surface: študuje, lexemes: [{lexeme: študovať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+          tokens: [{surface: Bola, lexemes: [{lexeme: byť, base: true, n: 1}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true, n: 5, head: 7, rel: nsubj}, {lexeme: nom.sg}]}, {surface: tam, lexeme: tam}, {surface: študuje, lexemes: [{lexeme: študovať, base: true, n: 7}, {lexeme: pres}, {lexeme: 3sg}]}]
       translations:
         en: I was in Bratislava. Tereza studies there.
   - line:
@@ -417,7 +1017,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: A čo ste robili?
-          tokens: [{surface: A, lexeme: a}, {surface: čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: robili, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.pl}]}]
+          tokens: [{surface: A, lexeme: a}, {surface: čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: ste, lexemes: [{lexeme: byť, base: true, n: 3, head: 4, rel: aux}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: robili, lexemes: [{lexeme: robiť, base: true, n: 4}, {lexeme: pst.pl}]}]
       translations:
         en: And what did you do?
   - line:
@@ -425,7 +1025,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Pozerali sme film a varili sme.
-          tokens: [{surface: Pozerali, lexemes: [{lexeme: pozerať, base: true}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: film, lexemes: [{lexeme: film, base: true}, {lexeme: acc.sg}]}, {surface: a, lexeme: a}, {surface: varili, lexemes: [{lexeme: variť, base: true}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+          tokens: [{surface: Pozerali, lexemes: [{lexeme: pozerať, base: true, n: 1}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: film, lexemes: [{lexeme: film, base: true}, {lexeme: acc.sg}]}, {surface: a, lexeme: a}, {surface: varili, lexemes: [{lexeme: variť, base: true, n: 5}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true, n: 6, head: 5, rel: aux}, {lexeme: pres}, {lexeme: 1pl}]}]
       translations:
         en: We watched a film and cooked.
   - choose:
@@ -441,7 +1041,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: A ty? Čo si robil?
-          tokens: [{surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true, n: 2, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true, n: 5}, {lexeme: pst.m}]}]
+          tokens: [{surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true, n: 2, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexemes: [{lexeme: byť, base: true, n: 4, head: 5, rel: aux}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true, n: 5}, {lexeme: pst.m}]}]
       translations:
         en: And you? What did you do?
   - line:
@@ -450,7 +1050,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Bol som doma a čítal som knihu.
-          tokens: [{surface: Bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}, {surface: a, lexeme: a}, {surface: čítal, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+          tokens: [{surface: Bol, lexemes: [{lexeme: byť, base: true, n: 1}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}, {surface: a, lexeme: a}, {surface: čítal, lexemes: [{lexeme: čítať, base: true, n: 5}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 6, head: 5, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: I was at home and read a book.
   - line:
@@ -458,7 +1058,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Akú knihu?
-          tokens: [{surface: Akú, lexemes: [{lexeme: aký, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+          tokens: [{surface: Akú, lexemes: [{lexeme: aký, base: true}, {lexeme: fs.acc}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: What book?
   - line:
@@ -466,7 +1066,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Starú knihu o Žiline.
-          tokens: [{surface: Starú, lexemes: [{lexeme: starý, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}, {surface: o, lexeme: o}, {surface: Žiline, lexemes: [{lexeme: žilina, base: true}, {lexeme: loc.sg}]}]
+          tokens: [{surface: Starú, lexemes: [{lexeme: starý, base: true}, {lexeme: fs.acc}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}, {surface: o, lexeme: o}, {surface: Žiline, lexemes: [{lexeme: žilina, base: true}, {lexeme: loc.sg}]}]
       translations:
         en: An old book about Žilina.
   - line:
@@ -479,7 +1079,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Tereza varila halušky. Boli výborné!
-          tokens: [{surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: varila, lexemes: [{lexeme: variť, base: true}, {lexeme: pst.f}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}, {surface: Boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: výborné, lexemes: [{lexeme: výborný, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}]
+          tokens: [{surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: varila, lexemes: [{lexeme: variť, base: true}, {lexeme: pst.f}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}, {surface: Boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: výborné, lexemes: [{lexeme: výborný, base: true}, {lexeme: fn.dir.pl}]}]
       translations:
         en: Tereza cooked halušky. They were delicious!
   - choose:
@@ -495,6 +1095,6 @@ stories:
       forms:
         sk-Latn/standard:
           text: Mám rád halušky!
-          tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}]
+          tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: ms.nom}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}]
       translations:
         en: I like halušky!

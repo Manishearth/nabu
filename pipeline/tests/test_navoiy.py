@@ -19,9 +19,10 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-import yaml
 
+from nabu import yamlio
 from nabu.audio import espeak, providers
+from nabu.audio.cli import voices_to_align
 from nabu.audio.course import (
     align_course,
     audio_dir,
@@ -39,6 +40,7 @@ from nabu.audio.providers import (
     seed_of,
 )
 from nabu.compiler import compile_course
+from nabu.paths import LANGUAGES
 from nabu.schema.models import AudioVoice, Provenance
 
 from .conftest import REQUIRE_TOOLS, ROOT, CoreCli
@@ -181,8 +183,7 @@ def test_clips_without_timings_get_them_by_forced_alignment(
 ) -> None:
     course = tmp_path / "uz"
     shutil.copytree(ROOT / "courses" / "uz", course, ignore=shutil.ignore_patterns("audio"))
-    (tmp_path / "images").symlink_to(ROOT / "courses" / "images")
-    (tmp_path / "lexicons").symlink_to(ROOT / "lexicons")
+    (tmp_path / "lexicons").symlink_to(LANGUAGES)
     source = tmp_path / "cosyvoice"
     (source / "asset").mkdir(parents=True)
     (source / "asset" / "zero_shot_prompt.wav").write_bytes(b"prompt")
@@ -283,7 +284,7 @@ def test_live_the_course_voice_speaks_uzbek() -> None:
     from nabu.audio.qa import cer, transcribe
     from nabu.speech.setup import profiles, recognizer_of
 
-    source = yaml.safe_load((ROOT / "courses" / "uz" / "course.yaml").read_text("utf-8"))
+    source = yamlio.load((ROOT / "courses" / "uz" / "course.yaml").read_text("utf-8"))
     v = AudioVoice.model_validate(source["audio"]["voices"][0])
     adir = audio_dir(ROOT / "courses" / "uz")
     tts = NavoiyProvider(v, reference_of(adir, read_index(adir), v.voice))
@@ -291,3 +292,11 @@ def test_live_the_course_voice_speaks_uzbek() -> None:
     assert 0.5 < len(clip.pcm) / 2 / clip.sample_rate < 6
     uzbek = recognizer_of(profiles()[v.orthography])
     assert cer(transcribe(clip, uzbek), "Men choy ichaman.") <= 0.2
+
+
+def test_align_takes_every_voice_of_the_cast_unless_one_is_named() -> None:
+    # #334: a second voice's clips went without timings when align took only the first.
+    cast = [voice(), voice(id="navoiy-m", voice="toshkent-m")]
+    assert [v.id for v in voices_to_align(cast, None)] == ["navoiy", "navoiy-m"]
+    assert [v.id for v in voices_to_align(cast, "navoiy-m")] == ["navoiy-m"]
+    assert voices_to_align(cast, "nobody") == []

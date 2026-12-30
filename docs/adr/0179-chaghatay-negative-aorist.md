@@ -1,6 +1,7 @@
 # 0179. Chaghatay: the aorist's negative is the negative and the aorist; the collective -äw; andaq, näččä and munčä; the narrative's -tur
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0179 …")
 - Date: 2026-12-18
 - Amends: [0128](0128-chaghatay.md) (its 2026-11-24 note: "The aorist's negative -mas stays one lexeme, `aor-neg`")
 - Builds on [0158](0158-morphology-is-merging-lexemes.md) (every value a word has is brought by one lexeme) and
@@ -74,7 +75,7 @@ Turkīčä (the Arabic, a final ه, is the same). qančä stays a lexeme of its 
 
 A composite that stores a form its parts do not give (näččä) is never unpacked into its parts where a token lists one
 of them beside it (issue #263): core merged the paradigm's equative of näččä as ne + -čä, losing its form, as it
-rightly unpacks an apc teen, which stores none (`realiseToken`; conformance/realise.json
+rightly unpacks an apc teen, which stores none (`realiseToken`; packages/katantra/vectors/realise.json
 realise/chg/composite/stored-form).
 
 Not broken down: `paytakht` (pāy "foot" + taḫt "throne", a Persian compound borrowed whole, neither part a word of the

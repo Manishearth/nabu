@@ -10,7 +10,7 @@ cefr: A1
 nodes:
 - {id: grc.u04.come-here, kind: lesson, introduces: ['lexeme:ge', 'lexeme:deuro', 'lexeme:proserchomai', 'lexeme:aor.stem', 'lexeme:menon']}
 - {id: grc.u04.a-greek, kind: lesson, introduces: ['lexeme:hellen', 'lexeme:hellenizo', 'lexeme:athenaios', 'lexeme:barbaros', 'lexeme:ara']}
-- {id: grc.u04.we-speak-greek, kind: lesson, introduces: ['lexeme:hemeis', 'lexeme:hymeis', 'lexeme:lego', 'lexeme:glotta', 'lexeme:1pl', 'lexeme:2pl']}
+- {id: grc.u04.we-speak-greek, kind: lesson, introduces: ['lexeme:hemeis', 'lexeme:hymeis', 'lexeme:lego', 'lexeme:glotta', 'lexeme:1pl', 'lexeme:2pl', 'lexeme:mp.nom']}
 - {id: grc.u04.hear-and-learn, kind: lesson, introduces: ['lexeme:akouo', 'lexeme:manthano', 'lexeme:grapho', 'lexeme:sphodra']}
 - {id: grc.u04.born-in-the-house, kind: lesson, introduces: ['lexeme:oikogenes']}
 - {id: grc.u04.story, kind: story}
@@ -102,7 +102,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἕλλην εἰμί.
-      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
+      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
       reverse: |-
         Ἕλλην εἰμί
         εἰμὶ Ἕλλην
@@ -117,7 +117,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἕλλην εἶ;
-      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         Ἕλλην εἶ
         σὺ Ἕλλην εἶ
@@ -154,9 +154,9 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἕλλην μέν ἐστι καὶ ἑλληνίζει;
-      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: μέν, lexeme: men, readings: {attic: μέν}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἑλληνίζει, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἑλληνῐ́ζει}}]
+      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true, n: 1, head: 3, rel: xcomp}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: μέν, lexeme: men, readings: {attic: μέν}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἑλληνίζει, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἑλληνῐ́ζει}}]
       reverse: |-
-        Ἕλλην μέν ἐστι καὶ ἑλληνίζει
+        Ἕλλην μέν ἐστι[ν] καὶ ἑλληνίζει
         Ἕλλην ἐστὶ[ν] καὶ ἑλληνίζει
         ἆρα Ἕλλην ἐστὶ[ν] καὶ ἑλληνίζει
   translations:
@@ -167,10 +167,10 @@ sentences:
   - {persons: {speaker: m}}
   forms:
     grc-Grek/polytonic:
-      text: Ἀθηναῖος εἰμί.
-      tokens: [{surface: Ἀθηναῖος, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναῖος}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
+      text: Ἀθηναῖός εἰμι.
+      tokens: [{surface: Ἀθηναῖός, lexemes: [{lexeme: athenaios, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: ms.nom}], readings: {attic: Ᾰ̓θηναῖός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
       reverse: |-
-        Ἀθηναῖος εἰμί
+        Ἀθηναῖός εἰμι
         εἰμὶ Ἀθηναῖος
         ἐγὼ Ἀθηναῖός εἰμι
         Ἀθηναῖος ἐγώ εἰμι
@@ -183,7 +183,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἀθηναία εἰμί.
-      tokens: [{surface: Ἀθηναία, lexemes: [{lexeme: athenaios, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναίᾱ}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
+      tokens: [{surface: Ἀθηναία, lexemes: [{lexeme: athenaios, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: fs.nom}], readings: {attic: Ᾰ̓θηναίᾱ}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
       reverse: |-
         Ἀθηναία εἰμί
         εἰμὶ Ἀθηναία
@@ -198,7 +198,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἆρα βάρβαρος εἶ;
-      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: βάρβαρος, lexemes: [{lexeme: barbaros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: βᾰ́ρβᾰρος}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: βάρβαρος, lexemes: [{lexeme: barbaros, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: ms.nom}], readings: {attic: βᾰ́ρβᾰρος}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         ἆρα βάρβαρος εἶ
         βάρβαρος εἶ
@@ -213,12 +213,12 @@ sentences:
   - {persons: {speaker: m}}
   forms:
     grc-Grek/polytonic:
-      text: οὐκ εἰμὶ βάρβαρος.
-      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰμὶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ̀}}, {surface: βάρβαρος, lexemes: [{lexeme: barbaros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: βᾰ́ρβᾰρος}}]
+      text: οὔκ εἰμι βάρβαρος.
+      tokens: [{surface: οὔκ, lexeme: ou, readings: {attic: οὔκ}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}, {surface: βάρβαρος, lexemes: [{lexeme: barbaros, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: ms.nom}], readings: {attic: βᾰ́ρβᾰρος}}]
       reverse: |-
-        οὐκ εἰμὶ βάρβαρος
-        βάρβαρος οὐκ εἰμί
-        ἐγὼ οὐκ εἰμὶ βάρβαρος
+        οὔκ εἰμι βάρβαρος
+        βάρβαρος οὔκ εἰμι
+        ἐγὼ οὔκ εἰμι βάρβαρος
   translations:
     en: (I am not|I'm not) (a foreigner|a barbarian|a non-Greek).
 - id: s.04.17
@@ -228,7 +228,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἆρα Ἀθηναῖος εἶ;
-      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: Ἀθηναῖος, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναῖος}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: Ἀθηναῖος, lexemes: [{lexeme: athenaios, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: ms.nom}], readings: {attic: Ᾰ̓θηναῖος}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         ἆρα Ἀθηναῖος εἶ
         Ἀθηναῖος εἶ
@@ -243,7 +243,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἆρα Ἀθηναία εἶ;
-      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: Ἀθηναία, lexemes: [{lexeme: athenaios, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναίᾱ}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: Ἀθηναία, lexemes: [{lexeme: athenaios, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: fs.nom}], readings: {attic: Ᾰ̓θηναίᾱ}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         ἆρα Ἀθηναία εἶ
         Ἀθηναία εἶ
@@ -256,7 +256,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Κρίτων Ἀθηναῖός ἐστιν.
-      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true, n: 1}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: Ἀθηναῖός, lexemes: [{lexeme: athenaios, base: true, n: 2, head: 1, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναῖός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true, n: 1}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: Ἀθηναῖός, lexemes: [{lexeme: athenaios, base: true, n: 2, head: 1, rel: amod}, {lexeme: ms.nom}], readings: {attic: Ᾰ̓θηναῖός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         Κρίτων Ἀθηναῖός ἐστιν
         ὁ Κρίτων Ἀθηναῖός ἐστι[ν]
@@ -299,7 +299,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί λέγεις;
-      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: λέγεις, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: λέγεις}}]
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}, {surface: λέγεις, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: λέγεις}}]
       reverse: |-
         τί λέγεις
         τί σὺ λέγεις
@@ -313,7 +313,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί λέγετε;
-      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: λέγετε, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: λέγετε}}]
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}, {surface: λέγετε, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: λέγετε}}]
       reverse: |-
         τί λέγετε
         τί ὑμεῖς λέγετε
@@ -325,7 +325,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οἱ Ἀθηναῖοι ἑλληνίζουσιν.
-      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: Ἀθηναῖοι, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: Ᾰ̓θηναῖοι}}, {surface: ἑλληνίζουσιν, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: ἑλληνῐ́ζουσῐν}}]
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: mp.nom}], readings: {attic: οἱ}}, {surface: Ἀθηναῖοι, lexemes: [{lexeme: athenaios, base: true}, {lexeme: mp.nom}], readings: {attic: Ᾰ̓θηναῖοι}}, {surface: ἑλληνίζουσιν, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: ἑλληνῐ́ζουσῐν}}]
       reverse: |-
         οἱ Ἀθηναῖοι ἑλληνίζουσιν
         ἑλληνίζουσι[ν] οἱ Ἀθηναῖοι
@@ -337,7 +337,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡμεῖς Ἀθηναῖοί ἐσμεν.
-      tokens: [{surface: ἡμεῖς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: nom}], readings: {attic: ἡμεῖς}}, {surface: Ἀθηναῖοί, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: Ᾰ̓θηναῖοί}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
+      tokens: [{surface: ἡμεῖς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: nom}], readings: {attic: ἡμεῖς}}, {surface: Ἀθηναῖοί, lexemes: [{lexeme: athenaios, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: mp.nom}], readings: {attic: Ᾰ̓θηναῖοί}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
       reverse: |-
         ἡμεῖς Ἀθηναῖοί ἐσμεν
         Ἀθηναῖοί ἐσμεν
@@ -352,7 +352,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὑμεῖς Ἕλληνές ἐστε.
-      tokens: [{surface: ὑμεῖς, lexemes: [{lexeme: hymeis, base: true}, {lexeme: nom}], readings: {attic: ῡ̔μεῖς}}, {surface: Ἕλληνές, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.pl}], readings: {attic: Ἕλληνές}}, {surface: ἐστε, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: ἐστε}}]
+      tokens: [{surface: ὑμεῖς, lexemes: [{lexeme: hymeis, base: true}, {lexeme: nom}], readings: {attic: ῡ̔μεῖς}}, {surface: Ἕλληνές, lexemes: [{lexeme: hellen, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: nom.pl}], readings: {attic: Ἕλληνές}}, {surface: ἐστε, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: ἐστε}}]
       reverse: |-
         ὑμεῖς Ἕλληνές ἐστε
         Ἕλληνές ἐστε
@@ -365,7 +365,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ γλῶττα.
-      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: γλῶττα, lexemes: [{lexeme: glotta, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: γλῶττᾰ}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: γλῶττα, lexemes: [{lexeme: glotta, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: γλῶττᾰ}}]
       reverse: ἡ γλῶττα
   translations:
     en: The (tongue|language).
@@ -374,7 +374,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί λέγει ὁ παῖς;
-      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: λέγει, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: λέγει}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 4}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}]
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}, {surface: λέγει, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: λέγει}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 4}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}]
       reverse: |-
         τί λέγει ὁ παῖς
         τί ὁ παῖς λέγει
@@ -446,7 +446,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὴν γλῶτταν μανθάνομεν.
-      tokens: [{surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: γλῶτταν, lexemes: [{lexeme: glotta, base: true, n: 2}, {lexeme: acc.sg}], readings: {attic: γλῶττᾰν}}, {surface: μανθάνομεν, lexemes: [{lexeme: manthano, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: μᾰνθᾰ́νομεν}}]
+      tokens: [{surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: γλῶτταν, lexemes: [{lexeme: glotta, base: true, n: 2}, {lexeme: acc.sg}], readings: {attic: γλῶττᾰν}}, {surface: μανθάνομεν, lexemes: [{lexeme: manthano, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: μᾰνθᾰ́νομεν}}]
       reverse: |-
         τὴν γλῶτταν μανθάνομεν
         μανθάνομεν τὴν γλῶτταν
@@ -466,7 +466,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ παῖς γράφει.
-      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}, {surface: γράφει, lexemes: [{lexeme: grapho, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: γρᾰ́φει}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}, {surface: γράφει, lexemes: [{lexeme: grapho, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: γρᾰ́φει}}]
       reverse: |-
         ὁ παῖς γράφει
         γράφει ὁ παῖς
@@ -486,7 +486,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οἰκογενής ἐστιν.
-      tokens: [{surface: οἰκογενής, lexemes: [{lexeme: oikogenes, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οἰκογενής}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      tokens: [{surface: οἰκογενής, lexemes: [{lexeme: oikogenes, base: true}, {lexeme: ms.nom}], readings: {attic: οἰκογενής}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         οἰκογενής ἐστιν
         οἰκογενής ἐστι
@@ -507,13 +507,474 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ παῖς Ἕλλην ἐστίν.
-      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}, {surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}, {surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: |-
         ὁ παῖς Ἕλλην ἐστίν
         Ἕλλην ἐστὶ[ν] ὁ παῖς
         ὁ παῖς Ἕλλην ἐστί
   translations:
     en: The (boy|child) is (a Greek|Greek).
+- id: s.04.43
+  node: grc.u04.born-in-the-house
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: βαδίζετε.
+      tokens: [{surface: βαδίζετε, lexemes: [{lexeme: badizo, surface: βαδίζ, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ετε}], readings: {attic: βᾰδῐ́ζετε}}]
+      reverse: βαδίζετε
+  translations:
+    en: You (walk|are walking).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.44
+  node: grc.u04.born-in-the-house
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: χαίρετε.
+      tokens: [{surface: χαίρετε, lexemes: [{lexeme: chairo, surface: χαίρ, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ετε}], readings: {attic: χαίρετε}}]
+      reverse: χαίρετε
+  translations:
+    en: You (rejoice|are rejoicing).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.45
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: βαδίζουσιν.
+      tokens: [{surface: βαδίζουσιν, lexemes: [{lexeme: badizo, surface: βαδίζ, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ουσιν}], readings: {attic: βᾰδῐ́ζουσῐν}}]
+      reverse: βαδίζουσιν
+  translations:
+    en: They (walk|are walking).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.46
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἔχουσιν.
+      tokens: [{surface: ἔχουσιν, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: ἔχουσῐν}}]
+      reverse: ἔχουσιν
+  translations:
+    en: They have it.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.48
+  node: grc.u04.born-in-the-house
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: ἄκουε!
+      tokens: [{surface: ἄκουε, lexemes: [{lexeme: akouo, surface: ἄκου, base: true}, {lexeme: imp.2sg, surface: ε}], readings: {attic: ᾰ̓́κουε}}]
+      reverse: ἄκουε
+  translations:
+    en: Hear!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.49
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: χαίρομεν.
+      tokens: [{surface: χαίρομεν, lexemes: [{lexeme: chairo, surface: χαίρ, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: ομεν}], readings: {attic: χαίρομεν}}]
+      reverse: χαίρομεν
+  translations:
+    en: We (rejoice|are rejoicing).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.50
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: προσέρχομαι.
+      tokens: [{surface: προσέρχομαι, lexemes: [{lexeme: proserchomai, surface: προσέρχ, base: true}, {lexeme: pres}, {lexeme: 1sg.mid, surface: ομαι}], readings: {attic: προσέρχομαι}}]
+      reverse: προσέρχομαι
+  translations:
+    en: I (come near|am coming near).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.51
+  node: grc.u04.born-in-the-house
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: γράφετε.
+      tokens: [{surface: γράφετε, lexemes: [{lexeme: grapho, surface: γράφ, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ετε}], readings: {attic: γρᾰ́φετε}}]
+      reverse: γράφετε
+  translations:
+    en: You (write|are writing).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.52
+  node: grc.u04.born-in-the-house
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: μανθάνετε.
+      tokens: [{surface: μανθάνετε, lexemes: [{lexeme: manthano, surface: μανθάν, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ετε}], readings: {attic: μᾰνθᾰ́νετε}}]
+      reverse: μανθάνετε
+  translations:
+    en: You (learn|are learning).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.53
+  node: grc.u04.born-in-the-house
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: προσέρχῃ.
+      tokens: [{surface: προσέρχῃ, lexemes: [{lexeme: proserchomai, surface: προσέρχ, base: true}, {lexeme: pres}, {lexeme: 2sg.mid, surface: ῃ}], readings: {attic: προσέρχῃ}}]
+      reverse: προσέρχῃ
+  translations:
+    en: You (come near|are coming near).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.54
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: μανθάνουσιν.
+      tokens: [{surface: μανθάνουσιν, lexemes: [{lexeme: manthano, surface: μανθάν, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ουσιν}], readings: {attic: μᾰνθᾰ́νουσῐν}}]
+      reverse: μανθάνουσιν
+  translations:
+    en: They (learn|are learning).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.55
+  node: grc.u04.born-in-the-house
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: σχέ!
+      tokens: [{surface: σχέ, lexemes: [{lexeme: echo, surface: σχ, base: true}, {lexeme: aor.stem}, {lexeme: imp.2sg, surface: έ}], readings: {attic: σχέ}}]
+      reverse: σχέ
+  translations:
+    en: Have it!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.56
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ οἰκία Μένωνος.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true}, {lexeme: nom.sg}], readings: {
+            attic: οἰκῐ́ᾱ}}, {surface: Μένωνος, lexemes: [{lexeme: menon, surface: Μένων, base: true}, {lexeme: gen.sg, surface: ος}], readings: {attic: Μένωνος}}]
+      reverse: ἡ οἰκία Μένωνος
+  translations:
+    en: Meno's house.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.57
+  node: grc.u04.born-in-the-house
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: γράφετε!
+      tokens: [{surface: γράφετε, lexemes: [{lexeme: grapho, surface: γράφ, base: true}, {lexeme: imp.2pl, surface: ετε}], readings: {attic: γρᾰ́φετε}}]
+      reverse: γράφετε
+  translations:
+    en: Write!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.58
+  node: grc.u04.born-in-the-house
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: γράφε!
+      tokens: [{surface: γράφε, lexemes: [{lexeme: grapho, surface: γράφ, base: true}, {lexeme: imp.2sg, surface: ε}], readings: {attic: γρᾰ́φε}}]
+      reverse: γράφε
+  translations:
+    en: Write!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.59
+  node: grc.u04.born-in-the-house
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: μάνθανε!
+      tokens: [{surface: μάνθανε, lexemes: [{lexeme: manthano, surface: μάνθαν, base: true}, {lexeme: imp.2sg, surface: ε}], readings: {attic: μᾰ́νθᾰνε}}]
+      reverse: μάνθανε
+  translations:
+    en: Learn!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.60
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὦ ἀγορά, ἄκουε!
+      tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: ἀγορά, lexemes: [{lexeme: agora, surface: ἀγορ, base: true}, {lexeme: voc.sg, surface: ά}], readings: {attic: ᾰ̓γορᾱ́}}, {surface: ἄκουε,
+          lexemes: [{lexeme: akouo, surface: ἄκου, base: true}, {lexeme: imp.2sg, surface: ε}], readings: {attic: ᾰ̓́κουε}}]
+      reverse: ὦ ἀγορά, ἄκουε
+  translations:
+    en: Listen, the market place!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.61
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὦ ἡμέρα, ἄκουε!
+      tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: ἡμέρα, lexemes: [{lexeme: hemera, surface: ἡμέρ, base: true}, {lexeme: voc.sg, surface: α}], readings: {attic: ἡμέρᾱ}}, {surface: ἄκουε,
+          lexemes: [{lexeme: akouo, surface: ἄκου, base: true}, {lexeme: imp.2sg, surface: ε}], readings: {attic: ᾰ̓́κουε}}]
+      reverse: ὦ ἡμέρα, ἄκουε
+  translations:
+    en: Listen, the day!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.62
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἆρα ἀκούεις;
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: ἀκούεις, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ᾰ̓κούεις}}]
+      reverse: ἆρα ἀκούεις
+  translations:
+    en: (Do you hear|Are you listening)?
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.63
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: δεῦρο, ὦ Σώκρατες!
+      tokens: [{surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Σώκρατες, lexemes: [{lexeme: sokrates, base: true}, {lexeme: voc.sg}],
+          readings: {attic: Σώκρᾰτες}}]
+      reverse: δεῦρο, ὦ Σώκρατες
+  translations:
+    en: (Over|Come) here, Socrates!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.64
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: δεῦρο, ὦ Ξανθίππη!
+      tokens: [{surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: voc.sg}],
+          readings: {attic: Ξᾰνθῐ́ππη}}]
+      reverse: δεῦρο, ὦ Ξανθίππη
+  translations:
+    en: (Over|Come) here, Xanthippe!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.65
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἐγώ γε οὐ πορεύομαι.
+      tokens: [{surface: ἐγώ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγώ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: οὐ, lexeme: ou, readings: {attic: οὐ}},
+        {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}]
+      reverse: ἐγώ γε οὐ πορεύομαι
+  translations:
+    en: I, at least, am not going.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.66
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: μάλιστά γε.
+      tokens: [{surface: μάλιστά, lexeme: malista, readings: {attic: μᾰ́λῐστᾰ́}}, {surface: γε, lexeme: ge, readings: {attic: γε}}]
+      reverse: μάλιστά γε
+  translations:
+    en: Certainly.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.67
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ναί, μάλιστά γε.
+      tokens: [{surface: ναί, lexeme: nai, readings: {attic: ναί}}, {surface: μάλιστά, lexeme: malista, readings: {attic: μᾰ́λῐστᾰ́}}, {surface: γε, lexeme: ge, readings: {attic: γε}}]
+      reverse: ναί, μάλιστά γε
+  translations:
+    en: Yes, certainly.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.68
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: Σωκράτης μὲν λέγει, Ξανθίππη δὲ ἀκούει.
+      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: λέγει, lexemes: [
+            {lexeme: lego, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: λέγει}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true, n: 4, head: 6, rel: nsubj}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}},
+        {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: ἀκούει, lexemes: [{lexeme: akouo, surface: ἀκού, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg, surface: ει}], readings: {attic: ᾰ̓κούει}}]
+      reverse: Σωκράτης μὲν λέγει, Ξανθίππη δὲ ἀκούει
+  translations:
+    en: Socrates speaks, and Xanthippe listens.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.69
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ναί, ἀκούω.
+      tokens: [{surface: ναί, lexeme: nai, readings: {attic: ναί}}, {surface: ἀκούω, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ᾰ̓κούω}}]
+      reverse: ναί, ἀκούω
+  translations:
+    en: Yes, I (hear|am listening).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.70
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: τί οὖν ἀκούεις;
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}, {surface: οὖν, lexeme: oun, readings: {attic: οὖν}}, {surface: ἀκούεις, lexemes: [
+            {lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ᾰ̓κούεις}}]
+      reverse: τί οὖν ἀκούεις
+  translations:
+    en: So what do you hear?
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.71
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: πάνυ γε, ὦ Σώκρατες.
+      tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Σώκρατες, lexemes: [{lexeme: sokrates,
+              base: true}, {lexeme: voc.sg}], readings: {attic: Σώκρᾰτες}}]
+      reverse: πάνυ γε, ὦ Σώκρατες
+  translations:
+    en: Certainly, Socrates.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.72
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: παρὰ τὸν πατέρα βαδίζομεν.
+      tokens: [{surface: παρὰ, lexeme: para, readings: {attic: πᾰρᾰ̀}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.acc}], readings: {attic: τὸν}}, {surface: πατέρα, lexemes: [
+            {lexeme: pater, surface: πατέρ, base: true}, {lexeme: acc.sg, surface: α}], readings: {attic: πᾰτέρᾰ}}, {surface: βαδίζομεν, lexemes: [{lexeme: badizo, surface: βαδίζ, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: ομεν}], readings: {attic: βᾰδῐ́ζομεν}}]
+      reverse: παρὰ τὸν πατέρα βαδίζομεν
+  translations:
+    en: We are walking to (the|our) father.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.73
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: σφόδρα γε, ὦ Σώκρατες.
+      tokens: [{surface: σφόδρα, lexeme: sphodra, readings: {attic: σφόδρᾰ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Σώκρατες, lexemes: [
+            {lexeme: sokrates, base: true}, {lexeme: voc.sg}], readings: {attic: Σώκρᾰτες}}]
+      reverse: σφόδρα γε, ὦ Σώκρατες
+  translations:
+    en: Very much so, Socrates.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.74
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: τί τηνικάδε λέγεις;
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}, {surface: τηνικάδε, lexeme: tenikade, readings: {attic: τηνῐκᾰ́δε}}, {surface: λέγεις,
+          lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: λέγεις}}]
+      reverse: τί τηνικάδε λέγεις
+  translations:
+    en: Why are you speaking at this hour?
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.04.75
+  node: grc.u04.born-in-the-house
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: τίς λέγει;
+      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: ms.nom}], readings: {attic: τῐ́ς}}, {surface: λέγει, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 3sg}],
+          readings: {attic: λέγει}}]
+      reverse: τίς λέγει
+  translations:
+    en: Who is speaking?
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
 stories:
 - id: grc.story.a-greek-boy
   node: grc.u04.story
@@ -555,7 +1016,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: Ἕλλην μέν ἐστι καὶ ἑλληνίζει;
-          tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: μέν, lexeme: men, readings: {attic: μέν}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἑλληνίζει, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἑλληνῐ́ζει}}]
+          tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true, n: 1, head: 3, rel: xcomp}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: μέν, lexeme: men, readings: {attic: μέν}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἑλληνίζει, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἑλληνῐ́ζει}}]
       translations:
         en: “He is Greek, and speaks Greek?”
   - line:
@@ -564,7 +1025,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: πάνυ γε σφόδρα, οἰκογενής γε.
-          tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: σφόδρα, lexeme: sphodra, readings: {attic: σφόδρᾰ}}, {surface: οἰκογενής, lexemes: [{lexeme: oikogenes, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οἰκογενής}}, {surface: γε, lexeme: ge, readings: {attic: γε}}]
+          tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: σφόδρα, lexeme: sphodra, readings: {attic: σφόδρᾰ}}, {surface: οἰκογενής, lexemes: [{lexeme: oikogenes, base: true}, {lexeme: ms.nom}], readings: {attic: οἰκογενής}}, {surface: γε, lexeme: ge, readings: {attic: γε}}]
       translations:
         en: '“Very much so: he was born in my house.”'
   - choose:

@@ -1,21 +1,22 @@
-"""A category whose lexical forms are stems (language.yaml `stemmed`; docs/rules/bar.md): the lemma
-check (`form.projection`, nabu.forms.check) realises a stem's citation cell through @nabu/core, as
-it does a radical form's, where a string form is otherwise spelled as it is. On bar's own lexicon:
-its verbs are stems."""
+"""A category whose lexical forms are stems (language.yaml `stemmed`;
+languages/bar/notes/rules.md): the lemma check (`form.projection`, nabu.forms.check) realises a
+stem's citation cell through @nabu/core, as it does a radical form's, where a string form is
+otherwise spelled as it is. On bar's own lexicon: its verbs are stems."""
 
 from __future__ import annotations
 
 from nabu.compiler import load_profiles
 from nabu.forms import check, derive_spellings
 from nabu.lexicon import load_language
+from nabu.paths import LANGUAGES
 
-from .conftest import ROOT, CoreCli
+from .conftest import CoreCli
 
 ORTH = "bar-Latn/moser"
 
 
 def test_a_stem_is_checked_through_its_citation_cell(core_cli: CoreCli) -> None:
-    lang, errors = load_language(ROOT / "lexicons", "bar")
+    lang, errors = load_language(LANGUAGES, "bar")
     assert lang is not None, errors
     # The lexicon stores no spelling its forms give: derived first, as the compiler does.
     derive_spellings(lang, [ORTH], load_profiles(), core_cli)

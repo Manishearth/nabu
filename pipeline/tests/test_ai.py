@@ -13,14 +13,14 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-import yaml
 
+from nabu import yamlio
 from nabu.ai.author import draft, load_course, prompt_values
 from nabu.ai.llm import PROMPTS, Model, NoModel, load_prompt, model_from_env, render
 from nabu.ai.reports import locate, pr_body, promote, read_export
 from nabu.compiler import compile_course
 from nabu.corecli import CoreCli
-from nabu.paths import REPO
+from nabu.paths import LANGUAGES, REPO
 from nabu.schema.models import AnswerReport
 
 ZWNJ = "\u200c"
@@ -126,11 +126,10 @@ def copy_courses(tmp_path: Path, *ids: str) -> Path:
     out = tmp_path / "courses"
     for c in ids:
         shutil.copytree(REPO / "courses" / c, out / c, ignore=shutil.ignore_patterns("audio"))
-        shutil.copytree(REPO / "lexicons" / c, tmp_path / "lexicons" / c)
+        shutil.copytree(LANGUAGES / c, tmp_path / "lexicons" / c)
         # Without the audio directory the audio settings would point nowhere.
         source = (out / c / "course.yaml").read_text(encoding="utf-8")
         (out / c / "course.yaml").write_text(source.split("\naudio:")[0] + "\n", encoding="utf-8")
-    shutil.copytree(REPO / "courses" / "images", out / "images")
     return out
 
 
@@ -213,10 +212,11 @@ def test_promote_adds_weighted_alternatives_and_the_course_still_compiles(
 def test_author_prompt_lists_what_was_taught_up_to_the_node() -> None:
     values = prompt_values(load_course(REPO / "courses" / "uz"), "uz.my", 3)
     # Each lexeme with its spellings and gloss, from the language's lexicon; an ending by its
-    # allomorphs.
+    # allomorphs, or by its gloss where rules write its one form (ADR 0167).
     assert "lexeme:kitob: kitob / китоб (book)" in values["parts"]
     assert "lexeme:salom" in values["parts"] and "lexeme:ism" in values["parts"]
-    assert "lexeme:poss-1sg: m, im / м, им (-(i)m: my)" in values["parts"]
+    assert "lexeme:cop-1sg: man / ман (-man: I am" in values["parts"]
+    assert "lexeme:poss-1sg: (not written alone) (-(i)m: my)" in values["parts"]
     assert "sense:" not in values["parts"]
     assert values["orthographies"] == "uz-Latn/standard, uz-Cyrl/standard"
     assert values["introduces"].startswith("lexeme:poss-1sg")
@@ -273,7 +273,7 @@ def test_draft_writes_reviewable_sources_with_provenance_and_lints(tmp_path: Pat
         course, "uz.my", 2, Model("ollama", "qwen 2.5@test", "http://h", None, transport)
     )
     hash_ = load_prompt("author").hash
-    data = yaml.safe_load(out.read_text(encoding="utf-8"))
+    data = yamlio.load(out.read_text(encoding="utf-8"))
     assert out == course / "drafts" / "uz.my.yaml"
     assert [s["id"] for s in data["sentences"]] == ["draft.uz.my.1", "draft.uz.my.2"]
     provenance = {"author": f"llm:qwen-2.5-test@{hash_}", "status": "draft"}

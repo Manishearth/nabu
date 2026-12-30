@@ -2,6 +2,9 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-04
+- Amended by: [0057](0057-word-corrections.md) (Learners correct words too, from any word exercise),
+  [0072](0072-sign-off.md) (Signing off content: in the app, applied to the source),
+  [0074](0074-review-workspace.md) (The review workspace: reviewer accounts, in the app)
 
 ## Context
 

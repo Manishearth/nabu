@@ -1,5 +1,8 @@
 # Slovak: the build plan
 
+Since [ADR 0192](adr/0192-languages-in-katantra.md) and [0193](adr/0193-profiles-in-two-halves.md) `lexicons/` is
+`packages/katantra/languages/`, and `profiles/keyboards/` is `packages/katantra/keyboards/`.
+
 - Date: 2026-11-23
 - Status: stages 0–6 built 2026-11-23 (the owner: "build the whole thing … push straight to main");
   stage 7's native-speaker pass and reviewer, and stage 8, wait. Where each stage stands is under

@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-12
+- Amended by: [0123](0123-accounts-signed-out-no-reset-whole-log.md) (A server's sign-out is said, a password cannot be reset, and a new account takes the whole log)
 - Amends: [0038](0038-server-sync-and-accounts.md) (the upload contract), [0039](0039-placement-and-calibration.md)
   and [0111](0111-placement-seeds-words.md) (what a placement test leaves behind)
 

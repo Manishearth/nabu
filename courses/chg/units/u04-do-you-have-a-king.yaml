@@ -157,7 +157,7 @@ sentences:
     chg-Arab/standard:
       text: بو نمه؟
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: نمه, lexemes: [{lexeme: nema, base: true}, {lexeme: nom}], readings: {schluessel: nemä}}]
-      reverse: "بو (نمه|نیمه)\nبو (نمه\u200cدور|نیمه\u200cدور)"
+      reverse: "بو (نمه|نیمه)\nبو (نمه\u200cدور|نیمه\u200cدور)\nشو (نمه|نیمه)"
   translations:
     en: What is this?
 - id: s.04.14
@@ -186,7 +186,9 @@ sentences:
     chg-Arab/standard:
       text: بو چای ایسیقمو؟
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: چای, lexemes: [{lexeme: chay, base: true}, {lexeme: nom}], readings: {schluessel: čay}}, {surface: ایسیقمو, lexemes: [{lexeme: issiq, surface: ایسیق, base: true}, {lexeme: q, surface: مو}], readings: {schluessel: issiqmu}}]
-      reverse: بو چای ایسیقمو
+      reverse: |-
+        بو چای ایسیقمو
+        شو چای ایسیقمو
   translations:
     en: Is this tea (hot|warm)?
 - id: s.04.17
@@ -270,7 +272,7 @@ sentences:
     chg-Arab/standard:
       text: بو اتام.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: اتام, lexemes: [{lexeme: ata, surface: اتا, base: true}, {lexeme: poss1s, surface: م}, {lexeme: nom}], readings: {schluessel: atam}}]
-      reverse: "بو (اتام|آتام)\nبو (اتام\u200cدور|آتام\u200cدور)"
+      reverse: "بو (اتام|آتام)\nبو (اتام\u200cدور|آتام\u200cدور)\nشو (اتام|آتام)"
   translations:
     en: This is my father.
 - id: s.04.24
@@ -279,7 +281,7 @@ sentences:
     chg-Arab/standard:
       text: بو انام.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: انام, lexemes: [{lexeme: ana, surface: انا, base: true}, {lexeme: poss1s, surface: م}, {lexeme: nom}], readings: {schluessel: anam}}]
-      reverse: "بو (انام|آنام)\nبو (انام\u200cدور|آنام\u200cدور)"
+      reverse: "بو (انام|آنام)\nبو (انام\u200cدور|آنام\u200cدور)\nشو (انام|آنام)"
   translations:
     en: This is my mother.
 - id: s.04.25
@@ -574,6 +576,8 @@ sentences:
       reverse: |-
         اول بو یرغه کلماس
         بو یرغه کلماس
+        اول شو یرغه کلماس
+        شو یرغه کلماس
   translations:
     en: (He|She) (does not|doesn't|will not|won't) come (here|to this place).
   provenance:
@@ -588,7 +592,9 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یرده, lexemes: [{lexeme: yar, surface: یر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: yärdä}}, {surface: تولا,
           lexeme: tola, readings: {schluessel: tola}}, {surface: مسلمانلار, lexemes: [{lexeme: musulman, surface: مسلمان, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: musulmānlär}},
         {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: بو یرده تولا مسلمانلار بار
+      reverse: |-
+        بو یرده تولا مسلمانلار بار
+        شو یرده تولا مسلمانلار بار
   translations:
     en: There are many Muslims (here|in this place).
   provenance:
@@ -938,7 +944,9 @@ sentences:
       text: بو آط کیمنینک؟
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: آط, lexemes: [{lexeme: at, base: true}, {lexeme: nom}], readings: {schluessel: aṭ}}, {surface: کیمنینک, lexemes: [{lexeme: kim,
               surface: کیم, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: kimniŋ}}]
-      reverse: بو آط کیمنینک
+      reverse: |-
+        بو آط کیمنینک
+        شو آط کیمنینک
   translations:
     en: Whose horse is this?
   provenance:
@@ -952,7 +960,9 @@ sentences:
       text: بو یرده نمه بار؟
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یرده, lexemes: [{lexeme: yar, surface: یر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: yärdä}}, {surface: نمه,
           lexemes: [{lexeme: nema, base: true}, {lexeme: nom}], readings: {schluessel: nemä}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: بو یرده نمه بار
+      reverse: |-
+        بو یرده نمه بار
+        شو یرده نمه بار
   translations:
     en: What is (here|in this place)?
   provenance:
@@ -980,8 +990,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: تورت قیز.
-      tokens: [{surface: تورت, lexeme: tort, readings: {schluessel: tört}}, {surface: قیز, lexemes: [{lexeme: qiz, base: true}, {lexeme: nom}], readings: {schluessel: qiz}}]
-      reverse: تورت قیز
+      tokens: [{surface: تورت, lexeme: tort, n: 1, head: 2, rel: nummod, readings: {schluessel: tört}}, {surface: قیز, lexemes: [{lexeme: qiz, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: qiz}}]
+      reverse: |-
+        تورت قیز
+        تورت قیزلار
   translations:
     en: Four girls.
   provenance:
@@ -993,9 +1005,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اوچ قیز بار.
-      tokens: [{surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: قیز, lexemes: [{lexeme: qiz, base: true}, {lexeme: nom}], readings: {schluessel: qiz}}, {surface: بار, lexeme: bar, readings: {
+      tokens: [{surface: اوچ, lexeme: uch, n: 1, head: 2, rel: nummod, readings: {schluessel: üč}}, {surface: قیز, lexemes: [{lexeme: qiz, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: qiz}}, {surface: بار, lexeme: bar, readings: {
             schluessel: bar}}]
-      reverse: اوچ قیز بار
+      reverse: |-
+        اوچ قیز بار
+        اوچ قیزلار بار
   translations:
     en: There are three girls.
   provenance:
@@ -1009,7 +1023,9 @@ sentences:
       text: اول کشی کیم؟
       tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کیم, lexemes: [
             {lexeme: kim, base: true}, {lexeme: nom}], readings: {schluessel: kim}}]
-      reverse: اول کشی کیم
+      reverse: |-
+        اول کشی کیم
+        شو کشی کیم
   translations:
     en: Who is that (person|man)?
   provenance:
@@ -1056,7 +1072,7 @@ sentences:
       text: "بلالاریم اویده\u200cدورلار."
       tokens: [{surface: بلالاریم, lexemes: [{lexeme: bala, surface: بلا, base: true}, {lexeme: pl, surface: لار}, {lexeme: poss1s, surface: یم}, {lexeme: nom}], readings: {schluessel: balalarim}}, {surface: "اویده\u200cدورلار",
           lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: loc, surface: "ده\u200c"}, {lexeme: dur, surface: دور}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: öydä·durlar}}]
-      reverse: "بلالاریم اویده\u200cدورلار"
+      reverse: "بلالاریم اویده\u200cدورلار\nبلالاریم اویده\u200cدور"
   translations:
     en: My children are (at home|in the house).
   provenance:

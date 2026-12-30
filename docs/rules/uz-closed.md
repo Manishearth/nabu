@@ -6,7 +6,7 @@
 
 ## What counts as closed
 
-`lexicons/uz/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/uz/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
 - every bound lexeme (the cases, the plural, the possessives, the tense, mood and person suffixes, the converbs, the
@@ -39,7 +39,7 @@ nominative's zero.
 | cf10 | the participle -gan before a noun; the comparative -roq with -dan; eng | HP 83-84; S 62, 72, 95, 99-101 |
 | cf11 | the numbers bir to million; -ta; the ordinals; yarim; hamma, barcha, har, hech, necha, qancha; juda, yana, qaysi; tur-; the infinitive -moq | HP 27-28, 32, 69-70; S 57, 73 |
 
-Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units, 24 lessons and 123 new sentences over
+Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units, 24 lessons of new sentences over
 the main track's vocabulary, theme by theme as its units (the family, the house, tea and plov, the town, the day and
 the week, the bazaar, yesterday, the weather and a journey), each with a short drafted story between Malika and Bobur
 (uz's own stories are drafted too, so these are no different in kind).
@@ -73,7 +73,6 @@ and the main track's kitob, kishi, bola, katta, kichik, yaxshi, soat, dushanba a
 
 ## Every closed lexeme
 
-warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 | Class | Lexeme | Written | Gloss | Unit | Lesson |
 |---|---|---|---|---|---|
 | PRON | biz | biz биз | we | cf01 | uz.cf01.he-we-they |

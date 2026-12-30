@@ -12,9 +12,36 @@
       "type": "object",
       "propertyNames": { "$ref": "common.schema.json#/$defs/KcId" },
       "additionalProperties": { "$ref": "#/$defs/Alias" }
+    },
+    "moved": {
+      "description": "Lexemes the course has cut otherwise since events of the present shape were logged (ADR 0167): what each became. Read each time a log is folded for a learner (core `asCutNow`), which rewrites nothing. A lexeme that is still in use is listed too where some sentences have another in its place (es 3sg, in compró now part of pret.3sg).",
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/LexemeId" },
+      "additionalProperties": { "$ref": "#/$defs/Moved" }
     }
   },
   "$defs": {
+    "Moved": {
+      "title": "Moved",
+      "description": "What a lexeme became. An old credit in a sentence goes to those of `becomes` the sentence has now; elsewhere to the lexeme itself while there is one, else to the one it became where that is one alone.",
+      "type": "object",
+      "required": ["becomes"],
+      "additionalProperties": false,
+      "properties": {
+        "becomes": {
+          "description": "The lexemes that stand in its place, over all sentences. Empty where nothing does.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/LexemeId" }
+        },
+        "seeds": {
+          "description": "What a placement that seeded the lexeme seeds now: what its node introduces in its place. Absent where that is as elsewhere.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/LexemeId" }
+        }
+      }
+    },
     "Alias": {
       "title": "Alias",
       "description": "One old id. Where the event names its sentence, `byItem` says exactly which parts the id stood for there (tuvo: the lexeme and its stem); elsewhere `part`, never more than the old id can vouch for.",

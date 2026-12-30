@@ -2,6 +2,8 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-04
+- Amended by: [0113](0113-session-end-and-claims-in-session.md) (The end of a session shows what was learned, and a claim counts at once in its session),
+  [0122](0122-gate-leagues-and-ai-help.md) (The gate spares placement and claims and says when it opens; leagues say how the week ended and can be declined; AI help says it is a model's and stays)
 
 ## Context
 

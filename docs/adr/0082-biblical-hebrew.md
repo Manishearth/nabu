@@ -3,9 +3,10 @@
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-08
 - Amended by: [0084](0084-hbo-references.md) (the phonology checked against Khan; typo contrasts by form),
-  [0089](0089-hbo-piper-voice.md) (the voice: Piper's Arabic voice, Arabic-bent consonants)
-- Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this: [0145](0145-lexical-model.md)
-  (hbo's pinned readings become projections)
+  [0089](0089-hbo-piper-voice.md) (the voice: Piper's Arabic voice, Arabic-bent consonants),
+  [0196](0196-pronunciation-in-katantra.md) (where the conversions are: Katantra's; Proposed)
+- Amended by ADRs 0145–0151 (accepted 2026-11-20; the lexical model is built): [0145](0145-lexical-model.md)
+  (hbo's pinned readings become projections; the course still pins them)
 
 ## Context
 

@@ -848,11 +848,15 @@ sentences:
     uz-Latn/standard:
       text: Bu kalit uzoq.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: kalit, lexemes: [{lexeme: kalit, base: true}, {lexeme: nom}]}, {surface: uzoq, lexeme: uzoq}]
-      reverse: Bu kalit uzoq
+      reverse: |-
+        Bu kalit uzoq
+        Shu kalit uzoq
     uz-Cyrl/standard:
       text: Бу калит узоқ.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: калит, lexemes: [{lexeme: kalit, base: true}, {lexeme: nom}]}, {surface: узоқ, lexeme: uzoq}]
-      reverse: Бу калит узоқ
+      reverse: |-
+        Бу калит узоқ
+        Шу калит узоқ
   translations:
     en: This key is far.
   provenance:
@@ -885,12 +889,16 @@ sentences:
       text: Bu mashina juda toza.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: mashina, lexemes: [{lexeme: mashina, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: toza,
           lexeme: toza}]
-      reverse: Bu mashina juda toza
+      reverse: |-
+        Bu mashina juda toza
+        Shu mashina juda toza
     uz-Cyrl/standard:
       text: Бу машина жуда тоза.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: машина, lexemes: [{lexeme: mashina, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: тоза,
           lexeme: toza}]
-      reverse: Бу машина жуда тоза
+      reverse: |-
+        Бу машина жуда тоза
+        Шу машина жуда тоза
   translations:
     en: This car is very clean.
   provenance:
@@ -1064,10 +1072,10 @@ stories:
       forms:
         uz-Latn/standard:
           text: Bozormi? U yer uzoq emas.
-          tokens: [{surface: Bozormi, lexemes: [{lexeme: bozor, surface: Bozor, base: true}, {lexeme: nom}, {lexeme: q, surface: mi}]}, {surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: yer, lexemes: [{lexeme: yer, base: true}, {lexeme: nom}]}, {surface: uzoq, lexeme: uzoq}, {surface: emas, lexeme: emas}]
+          tokens: [{surface: Bozormi, lexemes: [{lexeme: bozor, surface: Bozor, base: true}, {lexeme: nom}, {lexeme: q, surface: mi}]}, {surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: yer, lexemes: [{lexeme: yer, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: uzoq, lexeme: uzoq, n: 5}, {surface: emas, lexeme: emas}]
         uz-Cyrl/standard:
           text: Бозорми? У ер узоқ эмас.
-          tokens: [{surface: Бозорми, lexemes: [{lexeme: bozor, surface: Бозор, base: true}, {lexeme: nom}, {lexeme: q, surface: ми}]}, {surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: ер, lexemes: [{lexeme: yer, base: true}, {lexeme: nom}]}, {surface: узоқ, lexeme: uzoq}, {surface: эмас, lexeme: emas}]
+          tokens: [{surface: Бозорми, lexemes: [{lexeme: bozor, surface: Бозор, base: true}, {lexeme: nom}, {lexeme: q, surface: ми}]}, {surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: ер, lexemes: [{lexeme: yer, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: узоқ, lexeme: uzoq, n: 5}, {surface: эмас, lexeme: emas}]
       translations:
         en: The bazaar? It's not far.
   - line:

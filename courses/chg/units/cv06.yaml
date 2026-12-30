@@ -182,7 +182,9 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: ناشپاتی, lexemes: [{lexeme: nashpati, base: true}, {lexeme: nom}], readings: {schluessel: našpati}}, {surface: اندین, lexemes: [
             {lexeme: ul, surface: ان, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: andin}}, {surface: یخشیراق, lexemes: [{lexeme: yakhshi, surface: یخشی, base: true}, {lexeme: cmp,
               surface: راق}], readings: {schluessel: yaḫširaq}}]
-      reverse: بو ناشپاتی اندین یخشیراق
+      reverse: |-
+        بو ناشپاتی اندین یخشیراق
+        شو ناشپاتی اندین یخشیراق
   translations:
     en: |-
       This pear is better than that one.
@@ -225,7 +227,9 @@ sentences:
       text: بو قورغان اولوغراق.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: قورغان, lexemes: [{lexeme: qurghan, base: true}, {lexeme: nom}], readings: {schluessel: qurǧan}}, {surface: اولوغراق, lexemes: [
             {lexeme: ulugh, surface: اولوغ, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: uluǧraq}}]
-      reverse: بو قورغان اولوغراق
+      reverse: |-
+        بو قورغان اولوغراق
+        شو قورغان اولوغراق
   translations:
     en: |-
       This fortress is greater.
@@ -241,7 +245,9 @@ sentences:
       tokens: [{surface: موندین, lexemes: [{lexeme: bu, surface: مون, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: mundin}}, {surface: اولوغراق, lexemes: [{lexeme: ulugh, surface: اولوغ,
               base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: uluǧraq}}, {surface: قورغان, lexemes: [{lexeme: qurghan, base: true}, {lexeme: nom}], readings: {schluessel: qurǧan}}, {surface: یوق,
           lexeme: yoq, readings: {schluessel: yoq}}]
-      reverse: موندین اولوغراق قورغان یوق
+      reverse: |-
+        موندین اولوغراق قورغان یوق
+        شودین اولوغراق قورغان یوق
   translations:
     en: |-
       There is no greater fortress than this.
@@ -409,7 +415,9 @@ sentences:
       text: بو اوی اولوغ ایماس.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: اوی, lexemes: [{lexeme: oy, base: true}, {lexeme: nom}], readings: {schluessel: öy}}, {surface: اولوغ, lexeme: ulugh, readings: {
             schluessel: uluǧ}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
-      reverse: بو اوی اولوغ ایماس
+      reverse: |-
+        بو اوی اولوغ ایماس
+        شو اوی اولوغ ایماس
   translations:
     en: This house is not (big|large).
   provenance:
@@ -481,7 +489,9 @@ sentences:
       tokens: [{surface: ایللار, lexemes: [{lexeme: el, surface: ایل, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: ellär}}, {surface: پادشاهغه, lexemes: [{lexeme: padishah,
               surface: پادشاه, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: pādišāhqa}}, {surface: کلدیلار, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی},
             {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: käldilär}}]
-      reverse: ایللار پادشاهغه کلدیلار
+      reverse: |-
+        ایللار پادشاهغه کلدیلار
+        ایللار پادشاهغه کلدی
   translations:
     en: The peoples came to the king.
   provenance:
@@ -611,6 +621,9 @@ stories:
               schluessel: farāwān
           - surface: و
             lexeme: wa
+            n: 4
+            head: 8
+            rel: cc
             readings:
               schluessel: wä
           - surface: اوزومی
@@ -632,6 +645,7 @@ stories:
             - lexeme: bol
               surface: بول
               base: true
+              n: 8
             - lexeme: aor
               surface: ور
             - lexeme: p3

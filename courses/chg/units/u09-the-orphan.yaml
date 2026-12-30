@@ -197,7 +197,9 @@ sentences:
     chg-Arab/standard:
       text: اول سببدین اوزیمیز ایتدوق.
       tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: سببدین, lexemes: [{lexeme: sabab, surface: سبب, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: sababdin}}, {surface: اوزیمیز, lexemes: [{lexeme: oz, surface: اوز, base: true}, {lexeme: poss1p, surface: یمیز}, {lexeme: nom}], readings: {schluessel: özimiz}}, {surface: ایتدوق, lexemes: [{lexeme: eyt, surface: ایت, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: aytduq}}]
-      reverse: اول (سببدین|سببدن) اوزیمیز (ایتدوق|ایتدوک)
+      reverse: |-
+        اول (سببدین|سببدن) اوزیمیز (ایتدوق|ایتدوک)
+        شو (سببدین|سببدن) اوزیمیز (ایتدوق|ایتدوک)
   translations:
     en: For that reason we told (it|) ourselves.
 - id: s.09.20
@@ -206,7 +208,7 @@ sentences:
     chg-Arab/standard:
       text: بو بیر مثل.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: مثل, lexemes: [{lexeme: mithl, base: true}, {lexeme: nom}], readings: {schluessel: mis̱l}}]
-      reverse: "بو (بیر|بر) مثل\nبو (بیر|بر) مثل\u200cدور\nبو (بیر|بر) مثل تورور"
+      reverse: "بو (بیر|بر) مثل\nبو (بیر|بر) مثل\u200cدور\nبو (بیر|بر) مثل تورور\nشو (بیر|بر) مثل"
   translations:
     en: This is a (proverb|saying).
 - id: s.09.21
@@ -302,7 +304,7 @@ sentences:
     chg-Arab/standard:
       text: بو عجب ایماس.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: عجب, lexemes: [{lexeme: ajab, base: true}, {lexeme: nom}], readings: {schluessel: ʿajab}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
-      reverse: "بو عجب (ایماس|ایرماس)\nبو عجب (ایماس\u200cدور|ایرماس\u200cدور)"
+      reverse: "بو عجب (ایماس|ایرماس)\nبو عجب (ایماس\u200cدور|ایرماس\u200cدور)\nشو عجب (ایماس|ایرماس)"
   translations:
     en: This is no wonder.
 - id: s.09.31
@@ -311,7 +313,9 @@ sentences:
     chg-Arab/standard:
       text: اول شهرده بولسه، عجب ایماس.
       tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}}, {surface: بولسه, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: cond, surface: سه}, {lexeme: p3}], readings: {schluessel: bolsa}}, {surface: عجب, lexemes: [{lexeme: ajab, base: true}, {lexeme: nom}], readings: {schluessel: ʿajab}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
-      reverse: اول (شهرده|شهردا) (بولسه|بولسا) عجب (ایماس|ایرماس)
+      reverse: |-
+        اول (شهرده|شهردا) (بولسه|بولسا) عجب (ایماس|ایرماس)
+        شو (شهرده|شهردا) (بولسه|بولسا) عجب (ایماس|ایرماس)
   translations:
     en: If (he|she) is in that (city|town), it is no wonder.
 - id: s.09.32
@@ -329,7 +333,7 @@ sentences:
     chg-Arab/standard:
       text: "بو شهر کینک\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهر, lexemes: [{lexeme: shahar, base: true}, {lexeme: nom}], readings: {schluessel: šahar}}, {surface: "کینک\u200cدور", lexemes: [{lexeme: keng, surface: "کینک\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: keŋ·dur}}]
-      reverse: "بو شهر (کینک\u200cدور|کنک\u200cدور)\nبو شهر (کینک|کنک)\nبو شهر (کینک|کنک) تورور"
+      reverse: "بو شهر (کینک\u200cدور|کنک\u200cدور)\nبو شهر (کینک|کنک)\nبو شهر (کینک|کنک) تورور\nشو شهر (کینک\u200cدور|کنک\u200cدور)"
   translations:
     en: This (city|town) is (wide|broad|big).
 - id: s.09.34
@@ -373,7 +377,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: کتابنی «شجرهٔ تورک» تیب آت قویدوق.
-      tokens: [{surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: شجرهٔ, lexemes: [{lexeme: shajara-turk, surface: شجرهٔ, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: šajarah-i}}, {surface: تورک, lexemes: [{lexeme: shajara-turk, base: true}, {lexeme: nom}], readings: {schluessel: Türk}}, {surface: تیب, lexemes: [{lexeme: de, surface: تی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: tep}}, {surface: آت, lexemes: [{lexeme: at.name, base: true}, {lexeme: nom}], readings: {schluessel: at}}, {surface: قویدوق, lexemes: [{lexeme: qoy.put, surface: قوی, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: qoyduq}}]
+      tokens: [{surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true, n: 1, head: 9, rel: obj}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: شجرهٔ, lexemes: [{lexeme: shajara-turk, surface: شجرهٔ, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: šajarah-i}}, {surface: تورک, lexemes: [{lexeme: shajara-turk, base: true}, {lexeme: nom}], readings: {schluessel: Türk}}, {surface: تیب, lexemes: [{lexeme: de, surface: تی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: tep}}, {surface: آت, lexemes: [{lexeme: at.name, base: true, n: 8, head: 9, rel: 'compound:lvc'}, {lexeme: nom}], readings: {schluessel: at}}, {surface: قویدوق, lexemes: [{lexeme: qoy.put, surface: قوی, base: true, n: 9}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: qoyduq}}]
       reverse: کتابنی شجرهٔ (تورک|ترک) تیب (آت|ات) (قویدوق|قویدوک)
   translations:
     en: (We named|We called) the book “(The Genealogy of the Turks|Shajara-i Turk)”.
@@ -452,6 +456,8 @@ sentences:
       reverse: |-
         سن مونی ایشیتاسنمو
         مونی ایشیتاسنمو
+        سن شونی ایشیتاسنمو
+        شونی ایشیتاسنمو
   translations:
     en: (Do you hear|Can you hear|Are you hearing) this?
   provenance:
@@ -469,6 +475,8 @@ sentences:
       reverse: |-
         اول کتابنی بو یرغه قویادور
         کتابنی بو یرغه قویادور
+        اول کتابنی شو یرغه قویادور
+        کتابنی شو یرغه قویادور
   translations:
     en: (He|She) (puts|is putting|will put) the book (here|in this place).
   provenance:
@@ -514,10 +522,14 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اولار بیلسالار ایتادورلار.
-      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: بیلسالار, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: cond,
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: بیلسالار, lexemes: [{lexeme: bil, surface: بیل, base: true, n: 2}, {lexeme: cond,
               surface: سا}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: bilsälär}}, {surface: ایتادورلار, lexemes: [{lexeme: eyt, surface: ایت, base: true}, {lexeme: pres, surface: ا},
             {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}], readings: {schluessel: eytadurlar}}]
-      reverse: اولار بیلسالار ایتادورلار
+      reverse: |-
+        اولار بیلسالار ایتادورلار
+        اولار بیلسه ایتادورلار
+        بیلسالار ایتادورلار
+        بیلسه ایتادورلار
   translations:
     en: If they know, they (will tell|tell|will say).
   provenance:
@@ -629,8 +641,8 @@ sentences:
   forms:
     chg-Arab/standard:
       text: تانک هر کون اتار.
-      tokens: [{surface: تانک, lexemes: [{lexeme: tang, base: true}, {lexeme: nom}], readings: {schluessel: taŋ}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun,
-              base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اتار, lexemes: [{lexeme: at.shoot, surface: ات, base: true}, {lexeme: aor, surface: ار}, {lexeme: p3}], readings: {schluessel: atar}}]
+      tokens: [{surface: تانک, lexemes: [{lexeme: tang, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom}], readings: {schluessel: taŋ}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun,
+              base: true, n: 3, head: 4, rel: obl}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اتار, lexemes: [{lexeme: at.shoot, surface: ات, base: true, n: 4}, {lexeme: aor, surface: ار}, {lexeme: p3}], readings: {schluessel: atar}}]
       reverse: تانک هر کون اتار
   translations:
     en: (Dawn|The dawn) breaks every day.
@@ -844,7 +856,9 @@ sentences:
       text: بو یرده هیچ کشی یوق.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یرده, lexemes: [{lexeme: yar, surface: یر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: yärdä}}, {surface: هیچ,
           lexeme: hech, readings: {schluessel: heč}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
-      reverse: بو یرده هیچ کشی یوق
+      reverse: |-
+        بو یرده هیچ کشی یوق
+        شو یرده هیچ کشی یوق
   translations:
     en: There is no one (here|in this place).
   provenance:
@@ -936,7 +950,9 @@ sentences:
       text: بو کتاب یخشی تورور.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: یخشی, lexeme: yakhshi,
           readings: {schluessel: yaḫši}}, {surface: تورور, lexeme: turur, readings: {schluessel: turur}}]
-      reverse: بو کتاب یخشی تورور
+      reverse: |-
+        بو کتاب یخشی تورور
+        شو کتاب یخشی تورور
   translations:
     en: This book is good.
   provenance:
@@ -1011,7 +1027,9 @@ sentences:
             schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: باغغه, lexemes: [{lexeme: bagh, surface: باغ, base: true}, {lexeme: dat,
               surface: غه}], readings: {schluessel: bāǧǧa}}, {surface: کیرورلار, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: aor, surface: ور}, {lexeme: p3}, {lexeme: p3pl, surface: لار}],
           readings: {schluessel: kirürlär}}]
-      reverse: بلالار هر کون باغغه کیرورلار
+      reverse: |-
+        بلالار هر کون باغغه کیرورلار
+        بلالار هر کون باغغه کیرور
   translations:
     en: The children go into the (garden|orchard) every day.
   provenance:

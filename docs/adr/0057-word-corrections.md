@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-05
+- Amended by: [0061](0061-lemmas-and-morphs.md) (Lemmas on word cards, morphs on taps)
 - Extends: [ADR 0051](0051-corrections.md)
 
 ## Context

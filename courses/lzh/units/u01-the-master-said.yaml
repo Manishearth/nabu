@@ -429,7 +429,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 王不我知。
-      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 我, lexeme: 我, readings: {pinyin: wǒ, jyutping: ngo5, baxter: ngaX}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}]
+      tokens: [{surface: 王, lexeme: 王, n: 1, head: 4, rel: nsubj, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 我, lexeme: 我, n: 3, head: 4, rel: obj, readings: {pinyin: wǒ, jyutping: ngo5, baxter: ngaX}}, {surface: 知, lexeme: 知, n: 4, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}]
       reverse: |-
         王不(我|吾)知[也]
         王不知我
@@ -614,7 +614,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 有朋來。
-      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 朋, lexeme: 朋, readings: {pinyin: péng, jyutping: pang4, baxter: bong}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}]
+      tokens: [{surface: 有, lexeme: 有, n: 1, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 朋, lexeme: 朋, n: 2, head: 1, rel: obj, readings: {pinyin: péng, jyutping: pang4, baxter: bong}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}]
       reverse: 有朋來
   translations:
     en: |-
@@ -666,7 +666,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 有朋自遠方來。
-      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 朋, lexeme: 朋, readings: {pinyin: péng, jyutping: pang4, baxter: bong}}, {surface: 自, lexeme: 自, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 遠, lexeme: 遠, readings: {pinyin: yuǎn, jyutping: jyun5, baxter: hjwonX}}, {surface: 方, lexeme: 方, readings: {pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}]
+      tokens: [{surface: 有, lexeme: 有, n: 1, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 朋, lexeme: 朋, n: 2, head: 1, rel: obj, readings: {pinyin: péng, jyutping: pang4, baxter: bong}}, {surface: 自, lexeme: 自, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 遠, lexeme: 遠, readings: {pinyin: yuǎn, jyutping: jyun5, baxter: hjwonX}}, {surface: 方, lexeme: 方, readings: {pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}]
       reverse: 有朋自遠方來
   translations:
     en: |-
@@ -694,7 +694,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 有朋自遠方來，不亦樂乎？
-      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 朋, lexeme: 朋, readings: {pinyin: péng, jyutping: pang4, baxter: bong}}, {surface: 自, lexeme: 自, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 遠, lexeme: 遠, readings: {pinyin: yuǎn, jyutping: jyun5, baxter: hjwonX}}, {surface: 方, lexeme: 方, readings: {pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6, baxter: yek}}, {surface: 樂, lexeme: 樂, readings: {pinyin: lè, jyutping: lok6, baxter: lak}}, {surface: 乎, lexeme: 乎, readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
+      tokens: [{surface: 有, lexeme: 有, n: 1, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 朋, lexeme: 朋, n: 2, head: 1, rel: obj, readings: {pinyin: péng, jyutping: pang4, baxter: bong}}, {surface: 自, lexeme: 自, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 遠, lexeme: 遠, readings: {pinyin: yuǎn, jyutping: jyun5, baxter: hjwonX}}, {surface: 方, lexeme: 方, readings: {pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6, baxter: yek}}, {surface: 樂, lexeme: 樂, readings: {pinyin: lè, jyutping: lok6, baxter: lak}}, {surface: 乎, lexeme: 乎, readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
       reverse: 有朋自遠方來不亦樂乎
   translations:
     en: |-
@@ -938,7 +938,7 @@ stories:
       forms:
         lzh-Hant/standard:
           text: 有朋自遠方來，不亦樂乎？
-          tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 朋, lexeme: 朋, readings: {pinyin: péng, jyutping: pang4, baxter: bong}}, {surface: 自, lexeme: 自, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 遠, lexeme: 遠, readings: {pinyin: yuǎn, jyutping: jyun5, baxter: hjwonX}}, {surface: 方, lexeme: 方, readings: {pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6, baxter: yek}}, {surface: 樂, lexeme: 樂, readings: {pinyin: lè, jyutping: lok6, baxter: lak}}, {surface: 乎, lexeme: 乎, readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
+          tokens: [{surface: 有, lexeme: 有, n: 1, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 朋, lexeme: 朋, n: 2, head: 1, rel: obj, readings: {pinyin: péng, jyutping: pang4, baxter: bong}}, {surface: 自, lexeme: 自, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 遠, lexeme: 遠, readings: {pinyin: yuǎn, jyutping: jyun5, baxter: hjwonX}}, {surface: 方, lexeme: 方, readings: {pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6, baxter: yek}}, {surface: 樂, lexeme: 樂, readings: {pinyin: lè, jyutping: lok6, baxter: lak}}, {surface: 乎, lexeme: 乎, readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
       translations:
         en: Is it not a joy to have friends come from afar?
   - line:

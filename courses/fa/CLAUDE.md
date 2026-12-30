@@ -1,10 +1,10 @@
 # Persian (courses/fa)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/fa, its rules docs/rules/fa*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/fa, its rules in notes/ there (docs/rules/fa-closed.md: the closed-first track).
 
 ## The course (see docs/adr/0160)
 - fa shows a Latin transcription as ruby (scheme `persian-transcription`, off until chosen): spelled from the lexical
-  forms by profiles/fa-Latn.transcription.yaml, never typed or graded. Its readings are pinned on every token by
+  forms by packages/katantra/languages/fa/orthographies/fa-Latn.transcription.yaml, never typed or graded. Its readings are pinned on every token by
   `cd pipeline && uv run nabu readings ../courses/fa --scheme persian-transcription`: after changing a fa sentence, a
   lexeme's form or a rule, run it (the compiler's `enrich.missing-reading` and `form.reading` say when), never by hand.
 - A clitic is a lexeme marked `clitic` (fa: the ezafe, the indefinite -i, the possessives): the realiser joins it `=`
@@ -27,8 +27,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   the generator over every spec in order (introductions are counted across them).
 
 ## Merging
-- fa merges (2026-11-28, docs/rules/fa.md): a verb's tense is a zero (`pres`, `past`) that its stem rules read off the
+- fa merges (2026-11-28, packages/katantra/languages/fa/notes/rules.md): a verb's tense is a zero (`pres`, `past`) that its stem rules read off the
   merged word (`stemmed: [VERB, AUX]`); the third person singular where nothing is written is `3sg.zero` (raft, ast),
   the bare imperative `2sg.imp`, the infinitive `inf`; نیست is neg + budan (its listed form covers neg), هست budan +
   `long`; داشتن stores `Aspect: Imp` (no mi- or be-: Yousef p. 210). The ezafe, the possessives and the object clitics
   are clitics with a part of speech that merge (ADR 0166, below). A new fa verb token lists its tense's zero.
+- پروانه (#30) stands beside شلوار as the second word whose و says v after a consonant.

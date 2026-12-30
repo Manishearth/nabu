@@ -1,6 +1,8 @@
 # 0169. Marathi: the standard language in Devanagari, with a phonemic transcription as ruby
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0169 …"; "Seems fine. For
+  the open question: check the refs.")
 - Date: 2026-12-03
 - The owner asked for "a full Marathi course. Two tracks, as is now standard", making do with the library and
   Claude's own knowledge.
@@ -35,7 +37,7 @@ spellings are Claude's knowledge of the standard language, checked against the g
   token from the token's lexical form (`nabu readings`), off until the learner turns it on, then over every word or
   the words still new (ADR 0131). Shown, never asked or graded: no `answer`, no Latin orthography in the course.
   The alphabet track reads its letters and words in it (ADR 0133).
-- **The lexicon** (`lexicons/mr`, the merge model from the start, ADR 0158-0159; docs/rules/mr.md): a lexeme's form is
+- **The lexicon** (`lexicons/mr`, the merge model from the start, ADR 0158-0159; packages/katantra/languages/mr/notes/rules.md): a lexeme's form is
   the same phonemic Latin, `_` marking a conjunct, which the profile's `spell` writes in Devanagari. A noun is its
   stem and the lexeme that brings its case and number (dir.sg, dir.pl, obl.sg, obl.pl), by its gender and its cited
   ending; an agreeing word takes a gender zero first; a verb its form (-त-, -ल-, the future, -णे, -त, -ऊन, -आयला, the
@@ -101,5 +103,9 @@ spellings are Claude's knowledge of the standard language, checked against the g
    romanization (mulga). Its i/ī and u/ū follow the spelling (pāṇī, gurū), length
    specified though it is not contrastive (question 1; the owner, 2026-12-13: "with length specified").
 3. -ला on a person who is the object (मी राहुलला पाहिले) and the compound tenses (करत होतो, केले आहे) are not taught
-   yet: which first?
+   yet: which first? Answered from the references, as the owner asked (2026-12-22: "check the refs"): -ला first. It is
+   what an animate object takes in every tense and mood, an inanimate one taking nothing (Dhongade & Wali 2009 §5.3, p.
+   191, and note 7, p. 193, on where it is required; Deshpande & Salpekar 1991 p. 46), so every verb taught needs it.
+   Neither book ranks the two for a learner; the order is Claude's reading. Then the compound tenses. [#603](https://github.com/iwsfutcmd/nabu/issues/603).
+   Built 2026-12-27 in that order, in u08 and cv06: -ला on a person beside a bare thing, the past progressive, the perfects.
 4. A voice: answered (the owner, 2026-12-03): OmniVoice's designed voices, above.

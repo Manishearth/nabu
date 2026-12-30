@@ -16,12 +16,11 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from nabu import yamlio
+from nabu.paths import LANGUAGES
 
 HERE = Path(__file__).parent
-CLEAN: dict[str, Any] = yaml.safe_load((HERE / "clean.yaml").read_text(encoding="utf-8"))
+CLEAN: dict[str, Any] = yamlio.load((HERE / "clean.yaml").read_text(encoding="utf-8"))
 DRAFT = {"author": "human:fixture", "status": "draft"}
 
 
@@ -373,10 +372,10 @@ APC: dict[str, Any] = {
                 "form": BET,
             }
         ],
-        # The notation apc's profiles spell from (lexicons/apc/language.yaml).
-        notation=yaml.safe_load(
-            (HERE.parents[2] / "lexicons" / "apc" / "language.yaml").read_text(encoding="utf-8")
-        )["notation"],
+        # The notation apc's profiles spell from (packages/katantra/languages/apc/language.yaml).
+        notation=yamlio.load((LANGUAGES / "apc" / "language.yaml").read_text(encoding="utf-8"))[
+            "notation"
+        ],
     ),
     "units": [
         {
@@ -800,6 +799,12 @@ CHI: dict[str, Any] = {
 }
 
 
+def _redundant_role(c: Course) -> None:
+    """A slot stating the role the language's rules give it (ADR 0190)."""
+    language(c)["roles"] = [{"rel": "nsubj", "role": "agent"}]
+    entry(c, "lexeme:talaba")["frame"] = {"nsubj": {"role": "agent"}}
+
+
 def _composite(**fields: Any) -> Callable[[Course], None]:
     """A composite (ADR 0170: talaba + -chi, a tuple of lexemes merged) with `fields` beside its
     lexemes (None: left out)."""
@@ -887,9 +892,7 @@ def _chg_unaccounted(c: Course) -> None:
 def _chg_misread(c: Course) -> None:
     """qizil (its form, which spells قزل) read qizel: a reading Schluessel's statement
     relates to the letters, which the form does not spell in his Latin."""
-    chg = yaml.safe_load(
-        (HERE.parents[2] / "lexicons" / "chg" / "language.yaml").read_text("utf-8")
-    )
+    chg = yamlio.load((LANGUAGES / "chg" / "language.yaml").read_text("utf-8"))
     c["own"]["language"]["notation"] = chg["notation"]
     c["own"]["lexicon"]["lexemes"][0]["form"] = "qizil"
     unit(c)["sentences"][0]["forms"][CHG_ORTH]["tokens"][0]["readings"] = {"schluessel": "qizel"}
@@ -899,9 +902,9 @@ def _chg_variant_missing(c: Course) -> None:
     """من کتتیم (män kättim, I left) with chg's own language and the five lexemes it writes: its
     reverse set takes only the sentence, never کتتیم, its subject left out (chg is pro-drop:
     language.yaml's `drop`)."""
-    root = HERE.parents[2] / "lexicons" / "chg"
-    declared = yaml.safe_load((root / "language.yaml").read_text("utf-8"))
-    entries = yaml.safe_load((root / "lexemes.yaml").read_text("utf-8"))["lexemes"]
+    root = LANGUAGES / "chg"
+    declared = yamlio.load((root / "language.yaml").read_text("utf-8"))
+    entries = yamlio.load((root / "lexemes.yaml").read_text("utf-8"))["lexemes"]
     keep = {"lexeme:man", "lexeme:nom", "lexeme:kat", "lexeme:past", "lexeme:pp1s"}
     c["own"]["language"] = {**c["own"]["language"], **declared}
     c["own"]["lexicon"]["lexemes"] = [e for e in entries if e["id"] in keep]
@@ -935,6 +938,35 @@ def _chg_variant_missing(c: Course) -> None:
     }
 
 
+def _es_disagrees(c: Course) -> None:
+    """La bueno casa. (for La buena casa.) with es's own language and the six lexemes it writes: the
+    adjective stands between the article and the noun and has neither's gender."""
+    root = LANGUAGES / "es"
+    declared = yamlio.load((root / "language.yaml").read_text("utf-8"))
+    entries = yamlio.load((root / "lexemes.yaml").read_text("utf-8"))["lexemes"]
+    keep = {f"lexeme:{x}" for x in ("el", "bueno", "casa", "fem", "masc", "sg")}
+    c["own"]["language"] = {**c["own"]["language"], **declared}
+    c["own"]["lexicon"]["lexemes"] = [e for e in entries if e["id"] in keep]
+    c["iPlusOne"] = 6
+    unit(c)["nodes"] = [{"id": "basics.1", "kind": "lesson", "introduces": sorted(keep)}]
+    unit(c)["sentences"] = [
+        es_sentence(
+            "s.1",
+            "basics.1",
+            "La bueno casa.",
+            [
+                {"surface": surface, "lexemes": [{"lexeme": base, "base": True}, *bound]}
+                for surface, base, bound in (
+                    ("La", "el", [{"lexeme": "fem"}, {"lexeme": "sg"}]),
+                    ("bueno", "bueno", [{"lexeme": "masc"}, {"lexeme": "sg"}]),
+                    ("casa", "casa", [{"lexeme": "sg"}]),
+                )
+            ],
+            "The good house.",
+        )
+    ]
+
+
 def _apc_form_otherwise(c: Course) -> None:
     """bet's form written with a diphthong (\u0628\u064e\u064a\u0652\u062a), which Arabizi's
     statement spells bayt, not the lexicon's bet."""
@@ -944,19 +976,19 @@ def _apc_form_otherwise(c: Course) -> None:
     entry["spelled"] = {APC_ORTH: ["bet"]}
 
 
-APC_LANGUAGE: dict[str, Any] = yaml.safe_load(
-    (HERE.parents[2] / "lexicons" / "apc" / "language.yaml").read_text(encoding="utf-8")
+APC_LANGUAGE: dict[str, Any] = yamlio.load(
+    (LANGUAGES / "apc" / "language.yaml").read_text(encoding="utf-8")
 )
 APC_LEXEMES: dict[str, Any] = {
     str(e["id"]): e
-    for e in yaml.safe_load(
-        (HERE.parents[2] / "lexicons" / "apc" / "lexemes.yaml").read_text(encoding="utf-8")
-    )["lexemes"]
+    for e in yamlio.load((LANGUAGES / "apc" / "lexemes.yaml").read_text(encoding="utf-8"))[
+        "lexemes"
+    ]
 }
 
 
 def _apc_shereb(c: Course, writes: str, form: dict[str, Any] | None = None) -> None:
-    """apc's rules (lexicons/apc/language.yaml) and a verb, shereb (ش ر ب, past i, present a),
+    """apc's rules (languages/apc/language.yaml) and a verb, shereb (ش ر ب, past i, present a),
     whose past 1sg the rules give shrebt (shereb merged with perf-1sg, ADR 0158); a sentence
     writes it `writes`, and shereb keeps `form` (a pinned form of that cell), if given."""
     # apc's own limit: a verb and the ending it is first met with are two new things.
@@ -1081,6 +1113,28 @@ def _apc_gates(c: Course, words: list[str]) -> None:
             "translations": {"en": " and ".join(f"a {w}" for w in words)},
         }
     )
+
+
+def _apc_endings(c: Course) -> None:
+    """Three possessive endings chosen alike, one shape after a y and one elsewhere, the first
+    taught and written nowhere (ADR 0172)."""
+    _apc_gates(c, ["bet"])
+    language(c).setdefault("features", {})["Person[psor]"] = ["1", "2", "3"]
+    for person, form in (("1", "\u0646"), ("2", "\u0643"), ("3", "\u0647")):
+        add_lexeme(
+            c,
+            {
+                "id": f"lexeme:poss-{person}",
+                "realises": {"Person[psor]": person},
+                "on": {"at": "after", "pos": ["NOUN"]},
+                "gloss": {"en": f"possessive, person {person}"},
+                "allomorphs": [
+                    {"form": form, "after": {"endsIn": "\u064a"}},
+                    {"form": f"\u064e{form}"},
+                ],
+            },
+        )
+    unit(c)["nodes"][0]["introduces"].append("lexeme:poss-1")
 
 
 def _apc_feature_value(c: Course) -> None:
@@ -1215,23 +1269,19 @@ def _translit(c: Course) -> None:
     entry(c, "lexeme:salom")["spelled"] = {"uz-Latn/standard": ["oʻzbek"]}
 
 
+def picture(file: str) -> dict[str, Any]:
+    return {"file": file, "license": "CC0-1.0", "provenance": dict(DRAFT)}
+
+
 def _one_picture_two_meanings(c: Course) -> None:
     # The fixture's folder is pipeline/tests/fixtures/lints: the picture is the repo's own.
-    for ident in ("lexeme:salom", "lexeme:talaba"):
-        entry(c, ident)["image"] = {
-            "file": "../../../../courses/images/wave.svg",
-            "license": "CC0-1.0",
-            "provenance": dict(DRAFT),
-        }
+    wave = "../../../../courses/images/wave.svg"
+    c["own"]["pictures"] = {i: picture(wave) for i in ("lexeme:salom", "lexeme:talaba")}
 
 
 def _picture_of_another_course(c: Course) -> None:
     # The sun of every other course that uses the folder's sun.svg stands for a student here.
-    entry(c, "lexeme:talaba")["image"] = {
-        "file": "../../../../courses/images/sun.svg",
-        "license": "CC0-1.0",
-        "provenance": dict(DRAFT),
-    }
+    c["own"]["pictures"] = {"lexeme:talaba": picture("../../../../courses/images/sun.svg")}
 
 
 def _no_license(c: Course) -> None:
@@ -1427,12 +1477,8 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
         "A lexeme's picture whose file does not exist.",
         m(
             set_(
-                ["own", "lexicon", "lexemes", 0, "image"],
-                {
-                    "file": "images/no-such-picture.svg",
-                    "license": "CC0-1.0",
-                    "provenance": {"author": "human:fixture", "status": "draft"},
-                },
+                ["own", "pictures"],
+                {"lexeme:men": picture("images/no-such-picture.svg")},
             )
         ),
     ),
@@ -1485,6 +1531,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     "text.punctuation-audit": (
         "An Arabic question mark in Uzbek.",
         m(lambda c: uz_form(c).update(text="Salom؟")),
+    ),
+    "text.unopened": (
+        "A Spanish question with no opening mark.",
+        m(lambda c: unit(c)["sentences"][0]["forms"][ES_ORTH].update(text="La casa?"), ES),
     ),
     "text.mixed-script": (
         "A Cyrillic а inside a Latin word.",
@@ -1640,6 +1690,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
         "A composite stores a part of speech other than its head makes.",
         m(_composite(pos="ADJ")),
     ),
+    "frame.role-redundant": (
+        "A frame's subject stated an agent, which the language's roles make it.",
+        m(_redundant_role),
+    ),
     "lexeme.head-takes": (
         "A composite of a pronoun, which its head does not take.",
         m(_composite(lexemes=["lexeme:men", "lexeme:chi"])),
@@ -1682,6 +1736,18 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
         "The gate sentence Salom, talaba. says what the lesson sentence Salom, talaba! says: the "
         "same lexemes in the same order, its punctuation aside (ADR 0173).",
         m(_seen_gate),
+    ),
+    "rule.unexercised": (
+        "poss-1 is taught, with a shape after a y and one elsewhere, and no lesson writes either.",
+        m(_apc_endings, APC),
+    ),
+    "rule.single-host": (
+        "The lessons write one of the spelling's rules on bet only.",
+        m(lambda c: _apc_gates(c, ["bet"]), APC),
+    ),
+    "rule.repeated-alternation": (
+        "Three endings each have a shape after a y and one elsewhere.",
+        m(_apc_endings, APC),
     ),
     "curriculum.one-gender": (
         "The only sentence that names its speaker has a man speaking (ADR 0075).",
@@ -1733,6 +1799,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
         "\u0645\u0646 \u06a9\u062a\u062a\u06cc\u0645 (I left): its reverse set lacks"
         " \u06a9\u062a\u062a\u06cc\u0645, its subject left out (chg's `drop`).",
         m(_chg_variant_missing, CHG),
+    ),
+    "phrase.disagrees": (
+        "La bueno casa: a masculine adjective between a feminine article and its noun.",
+        m(_es_disagrees, ES),
     ),
     "grading.missing-reverse": (
         "A production sentence with no reverse set.",

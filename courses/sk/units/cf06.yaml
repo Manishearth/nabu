@@ -23,6 +23,7 @@ nodes:
   - lexeme:po
   - lexeme:práca
   - lexeme:pri
+  - lexeme:mn.loc
 - id: sk.cf06.to
   kind: lesson
   introduces:
@@ -30,6 +31,8 @@ nodes:
   - lexeme:gen.sg
   - lexeme:k
   - lexeme:dat.sg
+  - lexeme:fs.obl
+  - lexeme:mn.gen
 - id: sk.cf06.from
   kind: lesson
   introduces:
@@ -197,6 +200,36 @@ sentences:
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft
+- id: s.cf06.26
+  node: sk.cf06.about
+  forms:
+    sk-Latn/standard:
+      text: Kniha je v malom dome.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {surface: malom, lexemes: [{lexeme: malý, base: true}, {lexeme: mn.loc}]}, {surface: dome, lexemes: [{lexeme: dom, base: true}, {lexeme: loc.sg}]}]
+      reverse: Kniha je v malom dome
+  translations:
+    en: |-
+      The book is in the small house.
+      The book is in a small house.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.cf06.27
+  node: sk.cf06.about
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o tvojom bratovi.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: o, lexeme: o}, {surface: tvojom, lexemes: [{lexeme: tvoj, base: true}, {lexeme: mn.loc}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: loc.sg}]}]
+      reverse: Hovoríme o tvojom bratovi
+  translations:
+    en: |-
+      We are talking about your brother.
+      We're talking about your brother.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
 - id: s.cf06.11
   node: sk.cf06.to
   forms:
@@ -271,6 +304,35 @@ sentences:
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft
+- id: s.cf06.28
+  node: sk.cf06.to
+  forms:
+    sk-Latn/standard:
+      text: Idem do malej školy.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: malej, lexemes: [{lexeme: malý, base: true}, {lexeme: fs.obl}]}, {surface: školy, lexemes: [{lexeme: škola, base: true}, {lexeme: gen.sg}]}]
+      reverse: Idem do malej školy
+  translations:
+    en: |-
+      I'm going to the small school.
+      I'm going to a small school.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.cf06.29
+  node: sk.cf06.to
+  forms:
+    sk-Latn/standard:
+      text: Idem do veľkého mesta.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: veľkého, lexemes: [{lexeme: veľký, base: true}, {lexeme: mn.gen}]}, {surface: mesta, lexemes: [{lexeme: mesto, base: true}, {lexeme: gen.sg}]}]
+      reverse: Idem do veľkého mesta
+  translations:
+    en: |-
+      I'm going to the big city.
+      I'm going to a big city.
+      I'm going to the big town.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
 - id: s.cf06.16
   node: sk.cf06.from
   tags:
@@ -344,6 +406,34 @@ sentences:
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft
+- id: s.cf06.30
+  node: sk.cf06.from
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    sk-Latn/standard:
+      text: Idem z tvojej izby.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: z, lexeme: z}, {surface: tvojej, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fs.obl}]}, {surface: izby, lexemes: [{lexeme: izba, base: true}, {lexeme: gen.sg}]}]
+      reverse: Idem z tvojej izby
+  translations:
+    en: |-
+      I'm coming from your room.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.cf06.31
+  node: sk.cf06.from
+  forms:
+    sk-Latn/standard:
+      text: Kniha je od môjho brata.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: od, lexeme: od}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: mn.gen}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: gen.sg}]}]
+      reverse: Kniha je od môjho brata
+  translations:
+    en: |-
+      The book is from my brother.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
 - id: s.cf06.21
   node: sk.cf06.without
   forms:
@@ -367,7 +457,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Idem bez teba.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bez, lexeme: bez}, {surface: teba, lexemes: [{lexeme: ty, base: true}, {lexeme: gen}]}]
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bez, lexeme: bez}, {surface: teba, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: gen}]}]
       reverse: Idem bez teba
   translations:
     en: |-
@@ -433,4 +523,64 @@ sentences:
       The book is for the brother.
   provenance:
     author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.32
+  node: sk.cf06.without
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Idem do tvojho domu.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: tvojho, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: mn.gen,
+              surface: ho}]}, {surface: domu, lexemes: [{lexeme: dom, base: true}, {lexeme: gen.sg}]}]
+      reverse: Idem do tvojho domu
+  translations:
+    en: (I'm|I am) going to your house.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.cf06.33
+  node: sk.cf06.without
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kniha je od nášho brata.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: od, lexeme: od},
+        {surface: nášho, lexemes: [{lexeme: náš, surface: náš, base: true}, {lexeme: mn.gen, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: gen.sg}]}]
+      reverse: Kniha je od nášho brata
+  translations:
+    en: The book is from our brother.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.cf06.34
+  node: sk.cf06.without
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Idem do malého domu.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: malého, lexemes: [{lexeme: malý, surface: mal, base: true}, {lexeme: mn.gen,
+              surface: ého}]}, {surface: domu, lexemes: [{lexeme: dom, base: true}, {lexeme: gen.sg}]}]
+      reverse: Idem do malého domu
+  translations:
+    en: (I'm|I am) going into (the|a) small house.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.cf06.35
+  node: sk.cf06.without
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Sestra je z malého mesta.
+      tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: z, lexeme: z},
+        {surface: malého, lexemes: [{lexeme: malý, surface: mal, base: true}, {lexeme: mn.gen, surface: ého}]}, {surface: mesta, lexemes: [{lexeme: mesto, base: true}, {lexeme: gen.sg}]}]
+      reverse: Sestra je z malého mesta
+  translations:
+    en: The sister is from (the|a) small (town|city).
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
     status: draft

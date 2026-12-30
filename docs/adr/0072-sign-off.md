@@ -2,6 +2,8 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-06
+- Amended by: [0073](0073-release-builds.md) (Release builds: only what a reviewer signed off),
+  [0074](0074-review-workspace.md) (The review workspace: reviewer accounts, in the app)
 - Amends: [0051](0051-corrections.md), [0060](0060-audio-check.md)
 - Amended by [0147](0147-underspecification.md) (a sign-off covers a sentence's tags; built 2026-12-15, #8:
   `signoffText` and nabu/review hash a sentence's persons, register, situation and variety tags)

@@ -27,6 +27,8 @@ nodes:
   - lexeme:sogn
   - lexeme:frogn
   - lexeme:helfn
+  - lexeme:huastn
+  - lexeme:sterbm
   - lexeme:spieln
 - id: bar.cv07.ratsch
   kind: lesson
@@ -53,7 +55,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mei Freind isch do.
-      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Freind, lexemes: [{lexeme: freind, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ms.nom}]}, {surface: Freind, lexemes: [{lexeme: freind, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
           lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
       reverse: Mei Freind isch do
   translations:
@@ -66,7 +68,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mei Freindin hoaßt Giulia.
-      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Freindin, lexemes: [{lexeme: freindin, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hoaßt,
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs.dir}]}, {surface: Freindin, lexemes: [{lexeme: freindin, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hoaßt,
           lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Mei Freindin hoaßt Giulia
   translations:
@@ -81,8 +83,8 @@ sentences:
   forms:
     bar-Latn/moser:
       text: '''s Wochnend wor schian.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Wochnend, lexemes: [{lexeme: wochnend, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: wor,
-          lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3sg}]}, {surface: schian, lexeme: schian}]
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Wochnend, lexemes: [{lexeme: wochnend, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: wor,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3sg.past}]}, {surface: schian, lexeme: schian}]
       reverse: '''s Wochnend wor schian'
   translations:
     en: The weekend was (nice|lovely|beautiful).
@@ -94,8 +96,8 @@ sentences:
   forms:
     bar-Latn/moser:
       text: '''s Fescht wor sehr fein.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Fescht, lexemes: [{lexeme: fescht, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: wor,
-          lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3sg}]}, {surface: sehr, lexeme: sehr}, {surface: fein, lexeme: fein}]
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Fescht, lexemes: [{lexeme: fescht, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: wor,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3sg.past}]}, {surface: sehr, lexeme: sehr}, {surface: fein, lexeme: fein}]
       reverse: '''s Fescht wor sehr fein'
   translations:
     en: The party was (very good|great|really nice).
@@ -120,7 +122,7 @@ sentences:
     bar-Latn/moser:
       text: Mir hobm an Film gschaugt.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: an, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Film, lexemes: [{lexeme: film, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gschaugt, lexemes: [{lexeme: schaugn, base: true},
+              base: true}, {lexeme: ms.obl}]}, {surface: Film, lexemes: [{lexeme: film, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gschaugt, lexemes: [{lexeme: schaugn, base: true},
             {lexeme: ptcp}]}]
       reverse: Mir hobm an Film gschaugt
   translations:
@@ -134,7 +136,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch mei Buach.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei,
-              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Buach, lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+              base: true}, {lexeme: ns.dir}]}, {surface: Buach, lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch mei Buach
   translations:
     en: (That's|This is) my book.
@@ -180,7 +182,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Oma hot mir gholfn.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [
             {lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: gholfn, lexemes: [{lexeme: helfn, base: true}, {lexeme: ptcp}]}]
       reverse: Di Oma hot mir gholfn
   translations:
@@ -224,8 +226,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Bringsch du in Wein?
-      tokens: [{surface: Bringsch, lexemes: [{lexeme: bringen, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: in, lexemes: [{
-              lexeme: der, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Bringsch, lexemes: [{lexeme: bringen, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms.obl}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: |-
         Bringsch du in Wein
         Bringsch in Wein
@@ -242,7 +243,7 @@ sentences:
     bar-Latn/moser:
       text: I hon 's Buach vergessn.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: '''s', lexemes: [{lexeme: der,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Buach, lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: vergessn, lexemes: [{lexeme: vergessn, base: true},
+              base: true}, {lexeme: ns.dir}]}, {surface: Buach, lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: vergessn, lexemes: [{lexeme: vergessn, base: true},
             {lexeme: ptcp}]}]
       reverse: I hon 's Buach vergessn
   translations:
@@ -435,28 +436,28 @@ sentences:
   gate: true
   forms:
     bar-Latn/moser:
-      text: '''s billigs Buach isch dert.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: billigs, lexemes: [{lexeme: billig, base: true}, {lexeme: ns}, {lexeme: nom}, {lexeme: ind}]}, {surface: Buach,
+      text: '''s billige Buach isch dert.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: billige, lexemes: [{lexeme: billig, base: true}, {lexeme: fn.dir.def}]}, {surface: Buach,
           lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
-      reverse: '''s billigs Buach isch dert'
+      reverse: '''s billige Buach isch dert'
   translations:
     en: The cheap book is (there|over there).
   provenance:
-    author: llm:claude@bar-gates-v1
+    author: llm:claude@bar-weak-763
     status: draft
 - id: s.cv07.78
   node: bar.cv07.ratsch
   gate: true
   forms:
     bar-Latn/moser:
-      text: '''s deitsches Buach isch dert.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: deitsches, lexemes: [{lexeme: deitsch, base: true}, {lexeme: ns}, {lexeme: nom}, {lexeme: ind}]}, {surface: Buach,
+      text: '''s deitsche Buach isch dert.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: deitsche, lexemes: [{lexeme: deitsch, base: true}, {lexeme: fn.dir.def}]}, {surface: Buach,
           lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
-      reverse: '''s deitsches Buach isch dert'
+      reverse: '''s deitsche Buach isch dert'
   translations:
     en: The German book is (there|over there).
   provenance:
-    author: llm:claude@bar-gates-v1
+    author: llm:claude@bar-weak-763
     status: draft
 - id: s.cv07.86
   node: bar.cv07.ratsch
@@ -465,7 +466,7 @@ sentences:
     bar-Latn/moser:
       text: I hilf iatz in Tatte.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hilf, lexemes: [{lexeme: helfn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: iatz, lexeme: iatz}, {surface: in,
-          lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: dat}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+          lexemes: [{lexeme: der, base: true}, {lexeme: ms.obl}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: I hilf iatz in Tatte
   translations:
     en: I help (Dad|Daddy|the father) now.
@@ -482,7 +483,7 @@ sentences:
     bar-Latn/moser:
       text: Du hilfsch iatz in Tatte.
       tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: hilfsch, lexemes: [{lexeme: helfn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: iatz, lexeme: iatz},
-        {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: dat}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+        {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms.obl}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: Du hilfsch iatz in Tatte
   translations:
     en: You help (Dad|Daddy|the father) now.
@@ -498,7 +499,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Hilf iatz in Tatte!
-      tokens: [{surface: Hilf, lexemes: [{lexeme: helfn, base: true}, {lexeme: imp.sg}]}, {surface: iatz, lexeme: iatz}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: dat}]},
+      tokens: [{surface: Hilf, lexemes: [{lexeme: helfn, base: true}, {lexeme: imp.sg}]}, {surface: iatz, lexeme: iatz}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms.obl}]},
         {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: Hilf iatz in Tatte
   translations:
@@ -603,7 +604,7 @@ sentences:
     bar-Latn/moser:
       text: Du losch 's Buach dahoam.
       tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: losch, lexemes: [{lexeme: lossn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: '''s', lexemes: [{lexeme: der,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Buach, lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: dahoam, lexeme: dahoam}]
+              base: true}, {lexeme: ns.dir}]}, {surface: Buach, lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: dahoam, lexeme: dahoam}]
       reverse: Du losch 's Buach dahoam
   translations:
     en: (You leave|You're leaving|You are leaving) the book at home.
@@ -651,4 +652,128 @@ sentences:
     en: The books are at home.
   provenance:
     author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv07.120
+  node: bar.cv07.gschaug
+  forms:
+    bar-Latn/moser:
+      text: Der Opa muaß huastn.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Opa, lexemes: [{lexeme: opa, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: muaß, lexemes: [
+            {lexeme: miassn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: huastn, lexemes: [{lexeme: huastn, surface: huast, base: true}, {lexeme: inf, surface: n}]}]
+      reverse: Der Opa muaß huastn
+  translations:
+    en: (Grandpa|Granddad|The grandfather) has to cough.
+  provenance:
+    author: llm:claude@bar-second-words-30
+    status: draft
+- id: s.cv07.121
+  node: bar.cv07.gschaug
+  forms:
+    bar-Latn/moser:
+      text: I will nit sterbm.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: will, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nit, lexeme: nit}, {surface: sterbm,
+          lexemes: [{lexeme: sterbm, surface: sterb, base: true}, {lexeme: inf, surface: m}]}]
+      reverse: I will nit sterbm
+  translations:
+    en: I (don't|do not) want to die.
+  provenance:
+    author: llm:claude@bar-second-words-30
+    status: draft
+- id: s.cv07.122
+  node: bar.cv07.ratsch
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mei Hund stirp.
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ms.nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: stirp, lexemes: [
+            {lexeme: sterbm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Mei Hund stirp
+  translations:
+    en: My dog (is dying|dies).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.cv07.123
+  node: bar.cv07.ratsch
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Kotz stirp.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: stirp, lexemes: [
+            {lexeme: sterbm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Di Kotz stirp
+  translations:
+    en: The cat (is dying|dies).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.cv07.124
+  node: bar.cv07.ratsch
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der Hund isch gstorbm.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: gstorbm, lexemes: [{lexeme: sterbm, base: true}, {lexeme: ptcp}]}]
+      reverse: Der Hund isch gstorbm
+  translations:
+    en: The dog (died|has died).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.cv07.125
+  node: bar.cv07.ratsch
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mei Kotz isch gstorbm.
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs.dir}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: gstorbm, lexemes: [{lexeme: sterbm, base: true}, {lexeme: ptcp}]}]
+      reverse: Mei Kotz isch gstorbm
+  translations:
+    en: My cat (died|has died).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.cv07.126
+  node: bar.cv07.ratsch
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der Tatte huaschtet.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: huaschtet,
+          lexemes: [{lexeme: huastn, surface: huascht, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: et}]}]
+      reverse: Der Tatte huaschtet
+  translations:
+    en: (Dad|Daddy|The father) (is coughing|coughs).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.cv07.127
+  node: bar.cv07.ratsch
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mei Oma huaschtet.
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs.dir}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: huaschtet,
+          lexemes: [{lexeme: huastn, surface: huascht, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: et}]}]
+      reverse: Mei Oma huaschtet
+  translations:
+    en: My (grandma|granny|grandmother) (is coughing|coughs).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.cv07.128
+  node: bar.cv07.ratsch
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I hon a deitsches Buach.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexemes: [{lexeme: a, base: true},
+            {lexeme: ns.dir}]}, {surface: deitsches, lexemes: [{lexeme: deitsch, base: true}, {lexeme: ns.dir}]}, {surface: Buach, lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I hon a deitsches Buach
+  translations:
+    en: I have a German book.
+  provenance:
+    author: llm:claude@bar-weak-763
     status: draft

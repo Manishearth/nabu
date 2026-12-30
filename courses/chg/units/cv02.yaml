@@ -36,7 +36,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: یتی پاره قصبه بار.
-      tokens: [{surface: یتی, lexeme: yatti, readings: {schluessel: yätti}}, {surface: پاره, lexemes: [{lexeme: para, base: true}, {lexeme: nom}], readings: {schluessel: pāra}}, {surface: قصبه, lexemes: [
+      tokens: [{surface: یتی, lexeme: yatti, n: 1, head: 2, rel: nummod, readings: {schluessel: yätti}}, {surface: پاره, lexemes: [{lexeme: para, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: pāra}}, {surface: قصبه, lexemes: [
             {lexeme: qasaba, base: true}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
       reverse: یتی پاره قصبه بار
   translations:
@@ -62,9 +62,9 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اندجانده اوچ دروازه بار.
-      tokens: [{surface: اندجانده, lexemes: [{lexeme: andijan, surface: اندجان, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: Andijānda}}, {surface: اوچ, lexeme: uch, readings: {schluessel: üč}},
-        {surface: دروازه, lexemes: [{lexeme: darwaza, base: true}, {lexeme: nom}], readings: {schluessel: darwāza}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: اندجانده اوچ دروازه بار
+      tokens: [{surface: اندجانده, lexemes: [{lexeme: andijan, surface: اندجان, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: Andijānda}}, {surface: اوچ, lexeme: uch, n: 3, head: 4, rel: nummod, readings: {schluessel: üč}},
+        {surface: دروازه, lexemes: [{lexeme: darwaza, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: darwāza}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: "اندجانده اوچ دروازه بار\nاندجانده اوچ دروازه\u200cلار بار"
   translations:
     en: |-
       There are three gates in Andijan.
@@ -242,11 +242,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: ایکی قصبه جنوبده، بیر قصبه شمالده.
-      tokens: [{surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: قصبه, lexemes: [{lexeme: qasaba, base: true}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: جنوبده, lexemes: [
+      tokens: [{surface: ایکی, lexeme: ikki, n: 1, head: 2, rel: nummod, readings: {schluessel: ikki}}, {surface: قصبه, lexemes: [{lexeme: qasaba, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: جنوبده, lexemes: [
             {lexeme: janub, surface: جنوب, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: janūbda}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: قصبه, lexemes: [
             {lexeme: qasaba, base: true}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: شمالده, lexemes: [{lexeme: shimal, surface: شمال, base: true}, {lexeme: loc, surface: ده}], readings: {
             schluessel: šimālda}}]
-      reverse: ایکی قصبه جنوبده بیر قصبه شمالده
+      reverse: "ایکی قصبه جنوبده بیر قصبه شمالده\nایکی قصبه\u200cلار جنوبده بیر قصبه شمالده"
   translations:
     en: Two towns are in the south, one town is in the north.
   provenance:
@@ -425,7 +425,9 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: اندین, lexemes: [{lexeme: ul,
               surface: ان, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: andin}}, {surface: ساوقراق, lexemes: [{lexeme: sawuq, surface: ساوق, base: true}, {lexeme: cmp, surface: راق}],
           readings: {schluessel: sawuqraq}}]
-      reverse: بو سو اندین ساوقراق
+      reverse: |-
+        بو سو اندین ساوقراق
+        شو سو اندین ساوقراق
   translations:
     en: This water is colder than that (one|).
   provenance:
@@ -788,7 +790,7 @@ sentences:
       text: "بو سو بسیار ساوق\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: بسیار, lexeme: besyar, readings: {
             schluessel: besyār}}, {surface: "ساوق\u200cدور", lexemes: [{lexeme: sawuq, surface: "ساوق\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: sawuq·dur}}]
-      reverse: "بو سو بسیار ساوق\u200cدور"
+      reverse: "بو سو بسیار ساوق\u200cدور\nشو سو بسیار ساوق\u200cدور"
   translations:
     en: This water is very cold.
   provenance:
@@ -830,7 +832,7 @@ sentences:
       text: "بو سو ساوق\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: "ساوق\u200cدور", lexemes: [{lexeme: sawuq,
               surface: "ساوق\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: sawuq·dur}}]
-      reverse: "بو سو ساوق\u200cدور"
+      reverse: "بو سو ساوق\u200cدور\nشو سو ساوق\u200cدور"
   translations:
     en: This water is cold.
   provenance:
@@ -1004,7 +1006,7 @@ sentences:
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: بیلدیکه, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: past, surface: دی},
             {lexeme: p3}, {lexeme: ke, surface: که}], readings: {schluessel: bildike}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: "ساوق\u200cدور",
           lexemes: [{lexeme: sawuq, surface: "ساوق\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: sawuq·dur}}]
-      reverse: "اول بیلدیکه سو ساوق\u200cدور"
+      reverse: "اول بیلدیکه سو ساوق\u200cدور\nبیلدیکه سو ساوق\u200cدور"
   translations:
     en: (He|She) knew that the water (is|was) cold.
   provenance:
@@ -1079,7 +1081,9 @@ sentences:
       text: مونچه سونی ایچتینکمو؟
       tokens: [{surface: مونچه, lexemes: [{lexeme: bu, surface: مون, base: true}, {lexeme: ca, surface: چه}], readings: {schluessel: munčä}}, {surface: سونی, lexemes: [{lexeme: su, surface: سو, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: suni}},
         {surface: ایچتینکمو, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: past, surface: تی}, {lexeme: pp2s, surface: نک}, {lexeme: q, surface: مو}], readings: {schluessel: ičtiŋmu}}]
-      reverse: مونچه سونی ایچتینکمو
+      reverse: |-
+        مونچه سونی ایچتینکمو
+        شوچه سونی ایچتینکمو
   translations:
     en: Did you drink this much water?
   provenance:
@@ -1135,7 +1139,9 @@ sentences:
       text: بو قانداغ سودور؟
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: قانداغ, lexeme: qandagh, readings: {schluessel: qandaǧ}}, {surface: سودور, lexemes: [{lexeme: su, surface: سو, base: true},
             {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: sudur}}]
-      reverse: بو قانداغ سودور
+      reverse: |-
+        بو قانداغ سودور
+        شو قانداغ سودور
   translations:
     en: What kind of water is this?
   provenance:
@@ -1173,9 +1179,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: شو سودور.
-      tokens: [{surface: شو, lexemes: [{lexeme: shu, base: true}, {lexeme: nom}], readings: {schluessel: šu}}, {surface: سودور, lexemes: [{lexeme: su, surface: سو, base: true}, {lexeme: nom}, {lexeme: dur,
+      tokens: [{surface: شو, lexeme: shu, readings: {schluessel: šu}}, {surface: سودور, lexemes: [{lexeme: su, surface: سو, base: true}, {lexeme: nom}, {lexeme: dur,
               surface: دور}], readings: {schluessel: sudur}}]
-      reverse: شو سودور
+      reverse: |-
+        شو سودور
+        اول سودور
   translations:
     en: That is water.
   provenance:
@@ -1217,8 +1225,8 @@ sentences:
     chg-Arab/standard:
       text: اینی سو ایچتی تقی کتتی.
       tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}},
-        {surface: ایچتی, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: past, surface: تی}, {lexeme: p3}], readings: {schluessel: ičti}}, {surface: تقی, lexeme: taqi, readings: {schluessel: taqi}},
-        {surface: کتتی, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: past, surface: تی}, {lexeme: p3}], readings: {schluessel: kätti}}]
+        {surface: ایچتی, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: past, surface: تی}, {lexeme: p3}], readings: {schluessel: ičti}}, {surface: تقی, lexeme: taqi, n: 5, head: 6, rel: cc, readings: {schluessel: taqi}},
+        {surface: کتتی, lexemes: [{lexeme: kat, surface: کت, base: true, n: 6}, {lexeme: past, surface: تی}, {lexeme: p3}], readings: {schluessel: kätti}}]
       reverse: اینی سو ایچتی تقی کتتی
   translations:
     en: The younger brother drank water and (then|) left.
@@ -1233,7 +1241,7 @@ sentences:
       text: "بو سو تولا ساوق\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: تولا, lexeme: tola, readings: {
             schluessel: tola}}, {surface: "ساوق\u200cدور", lexemes: [{lexeme: sawuq, surface: "ساوق\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: sawuq·dur}}]
-      reverse: "بو سو تولا ساوق\u200cدور"
+      reverse: "بو سو تولا ساوق\u200cدور\nشو سو تولا ساوق\u200cدور"
   translations:
     en: This water is very cold.
   provenance:
@@ -1262,7 +1270,9 @@ sentences:
       text: بو سو تورور.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: تورور, lexeme: turur, readings: {
             schluessel: turur}}]
-      reverse: بو سو تورور
+      reverse: |-
+        بو سو تورور
+        شو سو تورور
   translations:
     en: This is water.
   provenance:
@@ -1276,7 +1286,9 @@ sentences:
       text: بو سو اینی اوچون.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: اینی, lexemes: [{lexeme: ini,
               base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: اوچون, lexeme: ucun, readings: {schluessel: učun}}]
-      reverse: بو سو اینی اوچون
+      reverse: |-
+        بو سو اینی اوچون
+        شو سو اینی اوچون
   translations:
     en: This water is for the younger brother.
   provenance:
@@ -1307,7 +1319,7 @@ sentences:
       text: "اول سو ساوق\u200cدور."
       tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: "ساوق\u200cدور", lexemes: [
             {lexeme: sawuq, surface: "ساوق\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: sawuq·dur}}]
-      reverse: "اول سو ساوق\u200cدور"
+      reverse: "اول سو ساوق\u200cدور\nشو سو ساوق\u200cدور"
   translations:
     en: That water is cold.
   provenance:
@@ -1473,7 +1485,7 @@ sentences:
       text: "دروازه\u200cلار اچیلدیلار."
       tokens: [{surface: "دروازه\u200cلار", lexemes: [{lexeme: darwaza, surface: "دروازه\u200c", base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: darwāza·lär}}, {surface: اچیلدیلار,
           lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: pass, surface: یل}, {lexeme: past, surface: دی}, {lexeme: p3pl, surface: لار}, {lexeme: p3}], readings: {schluessel: ačildilar}}]
-      reverse: "دروازه\u200cلار اچیلدیلار"
+      reverse: "دروازه\u200cلار اچیلدیلار\nدروازه\u200cلار اچیلدی"
   translations:
     en: The gates were opened.
   provenance:
@@ -1555,10 +1567,13 @@ sentences:
   forms:
     chg-Arab/standard:
       text: بیز سونی ایچساک کتامیز.
-      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: سونی, lexemes: [{lexeme: su, surface: سو, base: true}, {lexeme: acc, surface: نی}],
-          readings: {schluessel: suni}}, {surface: ایچساک, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: cond, surface: سا}, {lexeme: pp1p, surface: ک}], readings: {schluessel: ičsäk}}, {
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: سونی, lexemes: [{lexeme: su, surface: سو, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: suni}}, {surface: ایچساک, lexemes: [{lexeme: ich, surface: ایچ, base: true, n: 4}, {lexeme: cond, surface: سا}, {lexeme: pp1p, surface: ک}], readings: {schluessel: ičsäk}}, {
           surface: کتامیز, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: kätämiz}}]
-      reverse: بیز سونی ایچساک کتامیز
+      reverse: |-
+        بیز سونی ایچساک کتامیز
+        بیزلار سونی ایچساک کتامیز
+        سونی ایچساک کتامیز
   translations:
     en: If we drink the water, we (will leave|leave).
   provenance:

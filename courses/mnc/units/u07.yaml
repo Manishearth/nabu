@@ -269,14 +269,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠰᡳ ᡠᡩᡠ ᠰᡝ ᠣᡥᠣ᠉
-      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡠᡩᡠ, lexeme: udu, readings: {mollendorff: udu}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ, lexemes: [
-            {lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+      tokens: [{surface: ᠰᡳ, lexeme: si, n: 1, head: 4, rel: nsubj, readings: {mollendorff: si}}, {surface: ᡠᡩᡠ, lexeme: udu, readings: {mollendorff: udu}}, {surface: ᠰᡝ, lexeme: se, n: 3, head: 4, rel: 'compound:lvc', readings: {mollendorff: se}}, {surface: ᠣᡥᠣ, lexemes: [
+            {lexeme: ombi, surface: ᠣ, base: true, n: 4}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
       reverse: |-
         ᠰᡳ ᡠᡩᡠ ᠰᡝ ᠣᡥᠣ
         ᡠᡩᡠ ᠰᡝ ᠣᡥᠣ
     mnc-Latn/mollendorff:
       text: si udu se oho?
-      tokens: [{surface: si, lexeme: si}, {surface: udu, lexeme: udu}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+      tokens: [{surface: si, lexeme: si, n: 1, head: 4, rel: nsubj}, {surface: udu, lexeme: udu}, {surface: se, lexeme: se, n: 3, head: 4, rel: 'compound:lvc'}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true, n: 4}, {lexeme: prf, surface: ho}]}]
       reverse: |-
         si udu se oho
         udu se oho
@@ -288,14 +288,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᠣᡵᡳᠨ ᠰᡝ ᠣᡥᠣ᠉
-      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠣᡵᡳᠨ, lexeme: orin, readings: {mollendorff: orin}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
-          lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠣᡵᡳᠨ, lexeme: orin, readings: {mollendorff: orin}}, {surface: ᠰᡝ, lexeme: se, n: 3, head: 4, rel: 'compound:lvc', readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
+          lexemes: [{lexeme: ombi, surface: ᠣ, base: true, n: 4}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
       reverse: |-
         ᠪᡳ ᠣᡵᡳᠨ ᠰᡝ ᠣᡥᠣ
         ᠣᡵᡳᠨ ᠰᡝ ᠣᡥᠣ
     mnc-Latn/mollendorff:
       text: bi orin se oho.
-      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: orin, lexeme: orin}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom}]}, {surface: orin, lexeme: orin}, {surface: se, lexeme: se, n: 3, head: 4, rel: 'compound:lvc'}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true, n: 4}, {lexeme: prf, surface: ho}]}]
       reverse: |-
         bi orin se oho
         orin se oho
@@ -307,14 +307,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠮᡳᠨᡳ ᠮᠠᡶᠠ ᠰᡠᠰᠠᡳ ᠰᡝ ᠣᡥᠣ᠉
-      tokens: [{surface: ᠮᡳᠨᡳ, lexemes: [{lexeme: bi, surface: ᠮᡳᠨ, base: true}, {lexeme: i.gen, surface: ᡳ}], readings: {mollendorff: mini}}, {surface: ᠮᠠᡶᠠ, lexeme: mafa, readings: {mollendorff: mafa}},
-        {surface: ᠰᡠᠰᠠᡳ, lexeme: susai, readings: {mollendorff: susai}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf,
+      tokens: [{surface: ᠮᡳᠨᡳ, lexemes: [{lexeme: bi, surface: ᠮᡳᠨ, base: true}, {lexeme: i.gen, surface: ᡳ}], readings: {mollendorff: mini}}, {surface: ᠮᠠᡶᠠ, lexeme: mafa, n: 3, head: 6, rel: nsubj, readings: {mollendorff: mafa}},
+        {surface: ᠰᡠᠰᠠᡳ, lexeme: susai, readings: {mollendorff: susai}}, {surface: ᠰᡝ, lexeme: se, n: 5, head: 6, rel: 'compound:lvc', readings: {mollendorff: se}}, {surface: ᠣᡥᠣ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true, n: 6}, {lexeme: prf,
               surface: ᡥᠣ}], readings: {mollendorff: oho}}]
       reverse: ᠮᡳᠨᡳ ᠮᠠᡶᠠ ᠰᡠᠰᠠᡳ ᠰᡝ ᠣᡥᠣ
     mnc-Latn/mollendorff:
       text: mini mafa susai se oho.
-      tokens: [{surface: mini, lexemes: [{lexeme: bi, surface: min, base: true}, {lexeme: i.gen, surface: i}]}, {surface: mafa, lexeme: mafa}, {surface: susai, lexeme: susai}, {surface: se, lexeme: se},
-        {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+      tokens: [{surface: mini, lexemes: [{lexeme: bi, surface: min, base: true}, {lexeme: i.gen, surface: i}]}, {surface: mafa, lexeme: mafa, n: 3, head: 6, rel: nsubj}, {surface: susai, lexeme: susai}, {surface: se, lexeme: se, n: 5, head: 6, rel: 'compound:lvc'},
+        {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true, n: 6}, {lexeme: prf, surface: ho}]}]
       reverse: mini mafa susai se oho
   translations:
     en: My (grandfather|grandpa) is fifty [years old].
@@ -324,14 +324,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠮᡳᠨᡳ ᡩᡝᠣ ᠵᡠᠸᠠᠨ ᠰᡝ ᠣᡥᠣ᠉
-      tokens: [{surface: ᠮᡳᠨᡳ, lexemes: [{lexeme: bi, surface: ᠮᡳᠨ, base: true}, {lexeme: i.gen, surface: ᡳ}], readings: {mollendorff: mini}}, {surface: ᡩᡝᠣ, lexeme: deo, readings: {mollendorff: deo}},
-        {surface: ᠵᡠᠸᠠᠨ, lexeme: juwan, readings: {mollendorff: juwan}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf,
+      tokens: [{surface: ᠮᡳᠨᡳ, lexemes: [{lexeme: bi, surface: ᠮᡳᠨ, base: true}, {lexeme: i.gen, surface: ᡳ}], readings: {mollendorff: mini}}, {surface: ᡩᡝᠣ, lexeme: deo, n: 3, head: 6, rel: nsubj, readings: {mollendorff: deo}},
+        {surface: ᠵᡠᠸᠠᠨ, lexeme: juwan, readings: {mollendorff: juwan}}, {surface: ᠰᡝ, lexeme: se, n: 5, head: 6, rel: 'compound:lvc', readings: {mollendorff: se}}, {surface: ᠣᡥᠣ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true, n: 6}, {lexeme: prf,
               surface: ᡥᠣ}], readings: {mollendorff: oho}}]
       reverse: ᠮᡳᠨᡳ ᡩᡝᠣ ᠵᡠᠸᠠᠨ ᠰᡝ ᠣᡥᠣ
     mnc-Latn/mollendorff:
       text: mini deo juwan se oho.
-      tokens: [{surface: mini, lexemes: [{lexeme: bi, surface: min, base: true}, {lexeme: i.gen, surface: i}]}, {surface: deo, lexeme: deo}, {surface: juwan, lexeme: juwan}, {surface: se, lexeme: se}, {
-          surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+      tokens: [{surface: mini, lexemes: [{lexeme: bi, surface: min, base: true}, {lexeme: i.gen, surface: i}]}, {surface: deo, lexeme: deo, n: 3, head: 6, rel: nsubj}, {surface: juwan, lexeme: juwan}, {surface: se, lexeme: se, n: 5, head: 6, rel: 'compound:lvc'}, {
+          surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true, n: 6}, {lexeme: prf, surface: ho}]}]
       reverse: mini deo juwan se oho
   translations:
     en: My (younger|little) brother is ten [years old].
@@ -341,12 +341,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠠᠮᠠ ᡩᡝᡥᡳ ᠰᡝ ᠣᡥᠣ᠉
-      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡩᡝᡥᡳ, lexeme: dehi, readings: {mollendorff: dehi}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
-          lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, n: 1, head: 4, rel: nsubj, readings: {mollendorff: ama}}, {surface: ᡩᡝᡥᡳ, lexeme: dehi, readings: {mollendorff: dehi}}, {surface: ᠰᡝ, lexeme: se, n: 3, head: 4, rel: 'compound:lvc', readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
+          lexemes: [{lexeme: ombi, surface: ᠣ, base: true, n: 4}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
       reverse: ᠠᠮᠠ ᡩᡝᡥᡳ ᠰᡝ ᠣᡥᠣ
     mnc-Latn/mollendorff:
       text: ama dehi se oho.
-      tokens: [{surface: ama, lexeme: ama}, {surface: dehi, lexeme: dehi}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+      tokens: [{surface: ama, lexeme: ama, n: 1, head: 4, rel: nsubj}, {surface: dehi, lexeme: dehi}, {surface: se, lexeme: se, n: 3, head: 4, rel: 'compound:lvc'}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true, n: 4}, {lexeme: prf, surface: ho}]}]
       reverse: ama dehi se oho
   translations:
     en: (Father|Dad|My father) is forty [years old].
@@ -1017,13 +1017,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠠᠮᠠ ᡩᡝᠶᡝᠴᡳ ᠪᡳ ᡳᠨᡠ ᡤᡝᠨᡝᠮᠪᡳ᠉
-      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡩᡝᠶᡝᠴᡳ, lexemes: [{lexeme: deyembi, surface: ᡩᡝᠶᡝ, base: true}, {lexeme: cond, surface: ᠴᡳ}], readings: {mollendorff: deyeci}},
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, n: 1, head: 2, rel: nsubj, readings: {mollendorff: ama}}, {surface: ᡩᡝᠶᡝᠴᡳ, lexemes: [{lexeme: deyembi, surface: ᡩᡝᠶᡝ, base: true, n: 2}, {lexeme: cond, surface: ᠴᡳ}], readings: {mollendorff: deyeci}},
         {surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᡤᡝᠨᡝᠮᠪᡳ, lexemes: [{lexeme: genembi,
               surface: ᡤᡝᠨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: genembi}}]
       reverse: ᠠᠮᠠ ᡩᡝᠶᡝᠴᡳ ᠪᡳ ᡳᠨᡠ ᡤᡝᠨᡝᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: Ama deyeci bi inu genembi.
-      tokens: [{surface: Ama, lexeme: ama}, {surface: deyeci, lexemes: [{lexeme: deyembi, surface: deye, base: true}, {lexeme: cond, surface: ci}]}, {surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]},
+      tokens: [{surface: Ama, lexeme: ama, n: 1, head: 2, rel: nsubj}, {surface: deyeci, lexemes: [{lexeme: deyembi, surface: deye, base: true, n: 2}, {lexeme: cond, surface: ci}]}, {surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]},
         {surface: inu, lexeme: inu}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: impf, surface: mbi}]}]
       reverse: Ama deyeci bi inu genembi
   translations:
@@ -1298,12 +1298,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡤᡠᠴᡠ ᠰᡝᡶᡠ ᡨᠠᡴᠠᡶᡳ ᠮᠠᡵᡳᡥᠠ᠉
-      tokens: [{surface: ᡤᡠᠴᡠ, lexeme: gucu, readings: {mollendorff: gucu}}, {surface: ᠰᡝᡶᡠ, lexeme: sefu, readings: {mollendorff: sefu}}, {surface: ᡨᠠᡴᠠᡶᡳ, lexemes: [{lexeme: takambi, surface: ᡨᠠᡴᠠ, base: true},
+      tokens: [{surface: ᡤᡠᠴᡠ, lexeme: gucu, readings: {mollendorff: gucu}}, {surface: ᠰᡝᡶᡠ, lexeme: sefu, n: 2, head: 3, rel: obj, readings: {mollendorff: sefu}}, {surface: ᡨᠠᡴᠠᡶᡳ, lexemes: [{lexeme: takambi, surface: ᡨᠠᡴᠠ, base: true, n: 3},
             {lexeme: cvb.prf, surface: ᡶᡳ}], readings: {mollendorff: takafi}}, {surface: ᠮᠠᡵᡳᡥᠠ, lexemes: [{lexeme: marimbi, surface: ᠮᠠᡵᡳ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: mariha}}]
       reverse: ᡤᡠᠴᡠ ᠰᡝᡶᡠ ᡨᠠᡴᠠᡶᡳ ᠮᠠᡵᡳᡥᠠ
     mnc-Latn/mollendorff:
       text: Gucu sefu takafi mariha.
-      tokens: [{surface: Gucu, lexeme: gucu}, {surface: sefu, lexeme: sefu}, {surface: takafi, lexemes: [{lexeme: takambi, surface: taka, base: true}, {lexeme: cvb.prf, surface: fi}]}, {surface: mariha,
+      tokens: [{surface: Gucu, lexeme: gucu}, {surface: sefu, lexeme: sefu, n: 2, head: 3, rel: obj}, {surface: takafi, lexemes: [{lexeme: takambi, surface: taka, base: true, n: 3}, {lexeme: cvb.prf, surface: fi}]}, {surface: mariha,
           lexemes: [{lexeme: marimbi, surface: mari, base: true}, {lexeme: prf, surface: ha}]}]
       reverse: Gucu sefu takafi mariha
   translations:
@@ -2150,11 +2150,11 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠮᠠᡶᠠ᠈ ᠰᡳ ᡠᡩᡠ ᠰᡝ ᠣᡥᠣ᠉
-          tokens: [{surface: ᠮᠠᡶᠠ, lexeme: mafa, readings: {mollendorff: mafa}}, {surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡠᡩᡠ, lexeme: udu, readings: {mollendorff: udu}}, {surface: ᠰᡝ,
-              lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+          tokens: [{surface: ᠮᠠᡶᠠ, lexeme: mafa, n: 1, head: 5, rel: vocative, readings: {mollendorff: mafa}}, {surface: ᠰᡳ, lexeme: si, n: 2, head: 5, rel: nsubj, readings: {mollendorff: si}}, {surface: ᡠᡩᡠ, lexeme: udu, readings: {mollendorff: udu}}, {surface: ᠰᡝ,
+              lexeme: se, n: 4, head: 5, rel: 'compound:lvc', readings: {mollendorff: se}}, {surface: ᠣᡥᠣ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true, n: 5}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
         mnc-Latn/mollendorff:
           text: mafa, si udu se oho?
-          tokens: [{surface: mafa, lexeme: mafa}, {surface: si, lexeme: si}, {surface: udu, lexeme: udu}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf,
+          tokens: [{surface: mafa, lexeme: mafa, n: 1, head: 5, rel: vocative}, {surface: si, lexeme: si, n: 2, head: 5, rel: nsubj}, {surface: udu, lexeme: udu}, {surface: se, lexeme: se, n: 4, head: 5, rel: 'compound:lvc'}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true, n: 5}, {lexeme: prf,
                   surface: ho}]}]
       translations:
         en: Grandfather, how old are you?
@@ -2163,11 +2163,11 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠪᡳ ᠰᡠᠰᠠᡳ ᠰᡝ ᠣᡥᠣ᠉
-          tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠰᡠᠰᠠᡳ, lexeme: susai, readings: {mollendorff: susai}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
-              lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+          tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠰᡠᠰᠠᡳ, lexeme: susai, readings: {mollendorff: susai}}, {surface: ᠰᡝ, lexeme: se, n: 3, head: 4, rel: 'compound:lvc', readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
+              lexemes: [{lexeme: ombi, surface: ᠣ, base: true, n: 4}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
         mnc-Latn/mollendorff:
           text: bi susai se oho.
-          tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: susai, lexeme: susai}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+          tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom}]}, {surface: susai, lexeme: susai}, {surface: se, lexeme: se, n: 3, head: 4, rel: 'compound:lvc'}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true, n: 4}, {lexeme: prf, surface: ho}]}]
       translations:
         en: I'm fifty.
   - line:

@@ -20,6 +20,8 @@ sentences:
       reverse: |-
         此矛也
         是矛也
+        斯，矛也
+        茲，矛也
   translations:
     en: |-
       This is a spear.
@@ -34,6 +36,8 @@ sentences:
       reverse: |-
         此盾也
         是盾也
+        斯，盾也
+        茲，盾也
   translations:
     en: |-
       This is a shield.
@@ -58,7 +62,11 @@ sentences:
     lzh-Hant/standard:
       text: 此矛利。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 矛, lexeme: 矛, readings: {pinyin: máo, jyutping: maau4, baxter: mjuw}}, {surface: 利, lexeme: 利, readings: {pinyin: lì, jyutping: lei6, baxter: lijH}}]
-      reverse: 此矛利
+      reverse: |-
+        此矛利
+        斯矛利
+        是矛利
+        茲矛利
   translations:
     en: |-
       This spear is sharp.
@@ -111,7 +119,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 其矛利，其盾堅。
-      tokens: [{surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 矛, lexeme: 矛, readings: {pinyin: máo, jyutping: maau4, baxter: mjuw}}, {surface: 利, lexeme: 利, readings: {pinyin: lì, jyutping: lei6, baxter: lijH}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 盾, lexeme: 盾, readings: {pinyin: dùn, jyutping: teon5, baxter: dwonX}}, {surface: 堅, lexeme: 堅, readings: {pinyin: jiān, jyutping: gin1, baxter: ken}}]
+      tokens: [{surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 矛, lexeme: 矛, n: 2, head: 3, rel: nsubj, readings: {pinyin: máo, jyutping: maau4, baxter: mjuw}}, {surface: 利, lexeme: 利, n: 3, readings: {pinyin: lì, jyutping: lei6, baxter: lijH}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 盾, lexeme: 盾, readings: {pinyin: dùn, jyutping: teon5, baxter: dwonX}}, {surface: 堅, lexeme: 堅, readings: {pinyin: jiān, jyutping: gin1, baxter: ken}}]
       reverse: 其矛利其盾堅
   translations:
     en: |-
@@ -140,6 +148,8 @@ sentences:
       reverse: |-
         此何物[也]
         是何物也
+        斯何物也
+        茲何物也
   translations:
     en: |-
       What is this thing?
@@ -204,7 +214,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 無人知之。
-      tokens: [{surface: 無, lexeme: 無, readings: {pinyin: wú, jyutping: mou4, baxter: mju}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      tokens: [{surface: 無, lexeme: 無, n: 1, readings: {pinyin: wú, jyutping: mou4, baxter: mju}}, {surface: 人, lexeme: 人, n: 2, head: 1, rel: obj, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
       reverse: |-
         無人知之
         [人]莫之知[也]
@@ -343,7 +353,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 吾盾之堅，物莫能陷也。
-      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 盾, lexeme: 盾, readings: {pinyin: dùn, jyutping: teon5, baxter: dwonX}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 堅, lexeme: 堅, readings: {pinyin: jiān, jyutping: gin1, baxter: ken}}, {surface: 物, lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 莫, lexeme: 莫, readings: {pinyin: mò, jyutping: mok6, baxter: mak}}, {surface: 能, lexeme: 能, readings: {pinyin: néng, jyutping: nang4, baxter: nong}}, {surface: 陷, lexeme: 陷, readings: {pinyin: xiàn, jyutping: haam6, baxter: heamH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      tokens: [{surface: 吾, lexeme: 吾, n: 1, head: 2, rel: 'nmod:poss', readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 盾, lexeme: 盾, n: 2, readings: {pinyin: dùn, jyutping: teon5, baxter: dwonX}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 堅, lexeme: 堅, readings: {pinyin: jiān, jyutping: gin1, baxter: ken}}, {surface: 物, lexeme: 物, n: 5, head: 7, rel: nsubj, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 莫, lexeme: 莫, readings: {pinyin: mò, jyutping: mok6, baxter: mak}}, {surface: 能, lexeme: 能, n: 7, readings: {pinyin: néng, jyutping: nang4, baxter: nong}}, {surface: 陷, lexeme: 陷, readings: {pinyin: xiàn, jyutping: haam6, baxter: heamH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
       reverse: |-
         (吾|我)盾之堅物莫能陷也
         吾盾之堅物莫能陷
@@ -378,7 +388,11 @@ sentences:
     lzh-Hant/standard:
       text: 此矛何如？
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 矛, lexeme: 矛, readings: {pinyin: máo, jyutping: maau4, baxter: mjuw}}, {surface: 何如, lexeme: 何如, readings: {pinyin: hé rú, jyutping: ho4 jyu4, baxter: ha nyo}}]
-      reverse: 此矛何如
+      reverse: |-
+        此矛何如
+        斯矛何如
+        是矛何如
+        茲矛何如
   translations:
     en: |-
       How is this spear?
@@ -822,7 +836,11 @@ sentences:
       text: 此劍何如？
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 劍, lexeme: 劍, readings: {pinyin: jiàn, jyutping: gim3, baxter: kjaemH}}, {surface: 何如, lexeme: 何如,
           readings: {pinyin: hé rú, jyutping: ho4 jyu4, baxter: ha nyo}}]
-      reverse: 此劍何如
+      reverse: |-
+        此劍何如
+        斯劍何如
+        是劍何如
+        茲劍何如
   translations:
     en: What about this sword?
   provenance:
@@ -935,7 +953,7 @@ stories:
       forms:
         lzh-Hant/standard:
           text: 吾盾之堅，物莫能陷也。
-          tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 盾, lexeme: 盾, readings: {pinyin: dùn, jyutping: teon5, baxter: dwonX}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 堅, lexeme: 堅, readings: {pinyin: jiān, jyutping: gin1, baxter: ken}}, {surface: 物, lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 莫, lexeme: 莫, readings: {pinyin: mò, jyutping: mok6, baxter: mak}}, {surface: 能, lexeme: 能, readings: {pinyin: néng, jyutping: nang4, baxter: nong}}, {surface: 陷, lexeme: 陷, readings: {pinyin: xiàn, jyutping: haam6, baxter: heamH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+          tokens: [{surface: 吾, lexeme: 吾, n: 1, head: 2, rel: 'nmod:poss', readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 盾, lexeme: 盾, n: 2, readings: {pinyin: dùn, jyutping: teon5, baxter: dwonX}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 堅, lexeme: 堅, readings: {pinyin: jiān, jyutping: gin1, baxter: ken}}, {surface: 物, lexeme: 物, n: 5, head: 7, rel: nsubj, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 莫, lexeme: 莫, readings: {pinyin: mò, jyutping: mok6, baxter: mak}}, {surface: 能, lexeme: 能, n: 7, readings: {pinyin: néng, jyutping: nang4, baxter: nong}}, {surface: 陷, lexeme: 陷, readings: {pinyin: xiàn, jyutping: haam6, baxter: heamH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
       translations:
         en: My shields are so strong that nothing can pierce them.
   - line:

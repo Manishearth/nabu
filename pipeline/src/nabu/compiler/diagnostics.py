@@ -91,7 +91,7 @@ _LINTS = [
         "error",
         1,
         "A feature value, a class, a variety or a register is named that the language does not "
-        "declare (lexicons/<lang>/language.yaml).",
+        "declare (packages/katantra/languages/<lang>/language.yaml).",
     ),
     Lint(
         "course.situation",
@@ -129,6 +129,13 @@ _LINTS = [
         "A composite lexeme stores a field that differs from what its parts give (ADR 0170): the "
         "stored one stands, and a reviewer decides whether the word has drifted from its parts or "
         "the parts are wrong.",
+    ),
+    Lint(
+        "frame.role-redundant",
+        "warning",
+        1,
+        "A frame's slot states the role its language's `roles` give it anyway (ADR 0190): store "
+        "only an override.",
     ),
     Lint(
         "lexeme.head-takes",
@@ -182,6 +189,13 @@ _LINTS = [
         "warning",
         2,
         "Punctuation from another writing system (e.g. ? instead of ؟).",
+    ),
+    Lint(
+        "text.unopened",
+        "error",
+        2,
+        "A question or an exclamation that closes with its mark and does not open with one, in an "
+        "orthography that opens it (`writing.opens`: Spanish ¿ and ¡).",
     ),
     Lint(
         "text.mixed-script",
@@ -291,7 +305,7 @@ _LINTS = [
         "Schluessel: the lexical form is his reading with signs for what only the Arabic writes), "
         "is not what the token's form spells there, nor a free alternative of it, though the form "
         "spells the token's own text: the reading, the form or the Latin statement for a reviewer "
-        "to look at (docs/rules/chg.md); never a rule bent to fit one token.",
+        "to look at (languages/chg/notes/rules.md); never a rule bent to fit one token.",
     ),
     Lint(
         "form.incomplete",
@@ -373,7 +387,8 @@ _LINTS = [
         "curriculum.never-introduced",
         "error",
         5,
-        "A sentence writes a lexeme or names a rule that no node introduces.",
+        "A sentence writes a lexeme or names a rule that no node introduces. A zero is given from "
+        "the start (ADR 0159): it needs none.",
     ),
     Lint(
         "curriculum.feature-value",
@@ -449,6 +464,30 @@ _LINTS = [
         "sentence that breaks the cycle is better.",
     ),
     Lint(
+        "rule.unexercised",
+        "warning",
+        5,
+        "An atom a track teaches (an allomorph of a bound lexeme, a branch of a rule, a rule of "
+        "its spelling or reading) that none of its lesson sentences writes (ADR 0172 §1a). Atoms "
+        "every word of which is closed-class, or states as its own quirk, are let through.",
+    ),
+    Lint(
+        "rule.single-host",
+        "warning",
+        5,
+        "An atom a track's lesson sentences write on one word only, where it could be learned by "
+        "heart and never as a rule (ADR 0172 §1a: two words a lesson). Let through where the "
+        "track has just two words for it: one teaches and the other is its gate's.",
+    ),
+    Lint(
+        "rule.repeated-alternation",
+        "info",
+        5,
+        "Three or more bound lexemes choose among their allomorphs by the same sounds (ADR 0172 "
+        "§1): one alternation stated several times, which a learner must then prove apart. It "
+        "could be stated once, as phonology.",
+    ),
+    Lint(
         "curriculum.unused",
         "warning",
         5,
@@ -487,7 +526,8 @@ _LINTS = [
         5,
         "A closed lexeme of the language's lexicon that a closed-first track never introduces "
         "(ADR 0162): the track teaches every closed lexeme, but for one that stands inside a "
-        "composite the track introduces (ADR 0170), taught through it.",
+        "composite the track introduces (ADR 0170), taught through it, and a zero, given from the "
+        "start (ADR 0159).",
     ),
     Lint(
         "track.open-lexeme",
@@ -519,6 +559,13 @@ _LINTS = [
         6,
         "A sentence's reverse set does not take a variant its subject rules allow: the subject"
         " left out, an ending left unmarked (language.yaml `drop`, `unmarked`; ADR 0085).",
+    ),
+    Lint(
+        "phrase.disagrees",
+        "error",
+        6,
+        "An adjective between an article or a preposition and its noun is in a form the two refuse"
+        " (core `disagreements`, by language.yaml `phrase`): bar 's kloans Haus.",
     ),
     Lint(
         "grading.missing-reverse",

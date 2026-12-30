@@ -1,6 +1,6 @@
 /**
  * core-cli's realisation ops (docs/rules-design.md, section 4): `realise`, `realise-token`,
- * `paradigm` and `composites` (the lexicon with its composites derived, ADR 0170), and `realise-phrase` (words joined by their relations, each merged onto its head's phrase). The language is `lang` (lexicons/<lang>/language.yaml and lexemes.yaml, or under the
+ * `paradigm`, `words` (every complete word of a lexeme) and `composites` (the lexicon with its composites derived, ADR 0170), and `realise-phrase` (words joined by their relations, each merged onto its head's phrase). The language is `lang` (packages/katantra/languages/<lang>/{language,lexemes}.yaml, or under the
  * folder `lexicons` names: a course's own, as the compiler passes it) or, as a
  * projection vector passes a `statement`, a `language` and a `lexicon` given whole, so a vector can
  * test blocking and each rewrite on a fixture; or `lang` with a `lexicon` given whole, so a vector runs
@@ -9,34 +9,18 @@
  * Each op answers with the result as a value ({ ok, value } or { ok: false, error }): a realisation
  * that fails is an answer, not a protocol error.
  */
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { atomInventory, compileLanguage, findHeads, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, swapsAt, tokenHosts, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
+import { atomInventory, compileLanguage, disagreements, findHeads, FORMAT, openGrammar, frameRoles, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, registersOf, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type Grammar, type PhraseWord, type Said, type WrittenLexeme } from "@nabu/core/lexicon";
 import type { LanguageDeclaration, Lexicon, UdFeatures } from "@nabu/schema";
-import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse } from "yaml";
-import { REPO } from "./load.ts";
+import { checked, LANGUAGES, loadGlossLabels } from "./load.ts";
 
 type Args = Readonly<Record<string, unknown>>;
 
-let ajv: Ajv2020 | undefined;
-const validator = (name: string): ValidateFunction => {
-  if (ajv === undefined) {
-    ajv = new Ajv2020({ strict: true, allErrors: true });
-    ajv.addKeyword({ keyword: "tsType", schemaType: "string" });
-    const dir = join(REPO, "schemas");
-    for (const f of readdirSync(dir).filter((f) => f.endsWith(".schema.json"))) ajv.addSchema(JSON.parse(readFileSync(join(dir, f), "utf8")) as object);
-  }
-  return ajv.getSchema(`https://nabu.invalid/schemas/v0/${name}.schema.json`)!;
-};
-
-const checked = <T>(data: unknown, schema: string, what: string): T => {
-  const validate = validator(schema);
-  if (!validate(data)) throw new Error(`${what}: ${ajv?.errorsText(validate.errors) ?? "invalid"}`);
-  return data as T;
-};
-
 const compiled = new Map<string, CompiledLanguage>();
+/** What each language was compiled from, which a grammar is opened with (`words`). */
+const sources = new WeakMap<CompiledLanguage, { readonly language: LanguageDeclaration; readonly lexicon: Lexicon }>();
 const compile = (key: string, declared: LanguageDeclaration, lexicon: Lexicon): CompiledLanguage => {
   let lang = compiled.get(key);
   if (lang === undefined) {
@@ -44,21 +28,22 @@ const compile = (key: string, declared: LanguageDeclaration, lexicon: Lexicon): 
     if (!made.ok) throw new Error(`language: ${made.error.join("; ")}`);
     lang = made.value;
     compiled.set(key, lang);
+    sources.set(lang, { language: declared, lexicon });
   }
   return lang;
 };
 
 /** The language a request names (`lang`) or gives (`language` and `lexicon`). */
-const languageOf = (args: Args): CompiledLanguage => {
+export const languageOf = (args: Args): CompiledLanguage => {
   const declared = args["language"];
   const lexicon = args["lexicon"];
   const code = args["lang"];
   if (typeof code === "string" && declared === undefined && typeof lexicon === "object" && lexicon !== null) {
     // The language's own rules over a lexicon given whole (a lexeme form its lexicon does not hold yet).
     if (!/^[a-z]{2,3}$/u.test(code)) throw new Error('"lang" must be a language code');
-    const read = parse(readFileSync(join(REPO, "lexicons", code, "language.yaml"), "utf8")) as unknown;
+    const read = parse(readFileSync(join(LANGUAGES, code, "language.yaml"), "utf8")) as unknown;
     const key = `lang+lexicon\u0000${code}\u0000${JSON.stringify(lexicon)}`;
-    return compile(key, checked<LanguageDeclaration>(read, "language", `lexicons/${code}/language.yaml`), checked<Lexicon>(lexicon, "lexicon", "lexicon"));
+    return compile(key, checked<LanguageDeclaration>(read, "language", `packages/katantra/languages/${code}/language.yaml`), checked<Lexicon>(lexicon, "lexicon", "lexicon"));
   }
   if (declared !== undefined || lexicon !== undefined) {
     if (typeof declared !== "object" || declared === null || typeof lexicon !== "object" || lexicon === null) throw new Error('"language" and "lexicon" are given together, as objects');
@@ -66,10 +51,10 @@ const languageOf = (args: Args): CompiledLanguage => {
     return compile(key, checked<LanguageDeclaration>(declared, "language", "language"), checked<Lexicon>(lexicon, "lexicon", "lexicon"));
   }
   if (typeof code !== "string" || !/^[a-z]{2,3}$/u.test(code)) throw new Error('"lang" must be a language code, or "language" and "lexicon" given');
-  // `lexicons`: the folder a course keeps its lexicons in, where it is not the repo's (a test's course).
+  // `lexicons`: the folder a course keeps its lexicons in, where it is not Katantra's languages (a test's course).
   const folder = args["lexicons"];
   if (folder !== undefined && typeof folder !== "string") throw new Error('"lexicons" must be a folder');
-  const dir = folder ?? join(REPO, "lexicons");
+  const dir = folder ?? LANGUAGES;
   // Keyed by the files' times and sizes too: a long-lived process (a test session's) sees an edit.
   const stamp = (name: string): string => {
     const at = statSync(join(dir, code, name));
@@ -79,7 +64,19 @@ const languageOf = (args: Args): CompiledLanguage => {
   const cached = compiled.get(key);
   if (cached !== undefined) return cached;
   const read = (name: string): unknown => parse(readFileSync(join(dir, code, name), "utf8"));
-  return compile(key, checked<LanguageDeclaration>(read("language.yaml"), "language", `lexicons/${code}/language.yaml`), checked<Lexicon>(read("lexemes.yaml"), "lexicon", `lexicons/${code}/lexemes.yaml`));
+  return compile(key, checked<LanguageDeclaration>(read("language.yaml"), "language", `packages/katantra/languages/${code}/language.yaml`), checked<Lexicon>(read("lexemes.yaml"), "lexicon", `packages/katantra/languages/${code}/lexemes.yaml`));
+};
+
+const grammars = new WeakMap<CompiledLanguage, Grammar>();
+/** The language a request names, opened as the grammar Katantra builds, without its orthographies and schemes: what makes words needs none. */
+const grammarOf = (args: Args): Grammar => {
+  const lang = languageOf(args);
+  const had = grammars.get(lang);
+  if (had !== undefined) return had;
+  const made = openGrammar({ format: FORMAT, id: typeof args["lang"] === "string" ? args["lang"] : "given", ...sources.get(lang), orthographies: {}, schemes: {}, glossLabels: loadGlossLabels() });
+  if (!made.ok) throw new Error(`language: ${made.error.join("; ")}`);
+  grammars.set(lang, made.value);
+  return made.value;
 };
 
 const feats = (given: unknown, what: string): UdFeatures => {
@@ -87,7 +84,7 @@ const feats = (given: unknown, what: string): UdFeatures => {
   return Object.fromEntries(Object.entries(given).map(([k, v]) => [k, String(v)]));
 };
 
-const options = (args: Args): { blocking?: boolean; spellings?: boolean; pinned?: boolean; word?: number; next?: string; nextText?: string; strict?: boolean; unsaid?: boolean; context?: readonly string[]; variant?: number } => {
+const options = (args: Args): { blocking?: boolean; spellings?: boolean; pinned?: boolean; word?: number; next?: string; nextText?: string; strict?: boolean; unsaid?: boolean; rivals?: boolean; context?: readonly string[]; variant?: number } => {
   const word = args["word"];
   const next = args["next"];
   const nextText = args["nextText"];
@@ -106,6 +103,7 @@ const options = (args: Args): { blocking?: boolean; spellings?: boolean; pinned?
     ...(args["pinned"] === false && { pinned: false }),
     ...(args["strict"] === true && { strict: true }),
     ...(args["unsaid"] === true && { unsaid: true }),
+    ...(args["rivals"] === true && { rivals: true }),
     ...(typeof word === "number" && { word }),
     ...(typeof next === "string" && { next }),
     ...(typeof nextText === "string" && { nextText }),
@@ -117,6 +115,9 @@ const lexemeArg = (args: Args): string => {
   if (typeof id !== "string") throw new Error('"lexeme" must be a lexeme id');
   return id;
 };
+
+/** What a sentence was asked by: its language and text. */
+const isSaid = (x: unknown): x is Said => typeof x === "object" && x !== null && "lang" in x && typeof x.lang === "string" && "text" in x && typeof x.text === "string";
 
 /** A phrase's words as realise-phrase and find-heads take them: [{ n, lexemes: [{ lexeme, feats?, base? }], head?, rel? }]. */
 const phraseWords = (a: Args): PhraseWord[] => {
@@ -153,33 +154,64 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   realise: (a) => realise(languageOf(a), lexemeArg(a), feats(a["cell"] ?? {}, "cell"), options(a)),
   /** A token's lexemes (`lexemes`: [{ lexeme, feats?, base? }]) realised and joined (`word`: the word of a phrase lexeme's form the token writes; `next`: the base lexeme of the word after it; `nextText`: that word as written; `context`: the token's contexts, pause or bound; `variant`: which free variant of the base's cell). */
   "realise-token": (a) => realiseToken(languageOf(a), writtenOf(a), options(a)),
+  /** Where a realised form's (`form`, as realise-token gives it) stress falls, in syllables from its end, by the notation's `stress`: null where none is marked (#341). */
+  "stress-from-end": (a) => {
+    if (typeof a["form"] !== "string") throw new Error('"form" must be a realised form');
+    return stressFromEnd(languageOf(a), a["form"]) ?? null;
+  },
   /** Where each of a token's lexemes (`lexemes`, as realise-token's) merges: the place of the word of its own it merges onto (bar afn's ms and acc, onto the article), or null where it is the base's or a word itself. */
   "token-hosts": (a) => tokenHosts(languageOf(a), writtenOf(a), options(a)).map((w) => w ?? null),
   /** A phrase (`words`: [{ n, lexemes: [{ lexeme, feats?, base? }], head?, rel? }]): each word merged onto its head's phrase by its part of speech's `on` (the language's `phrase`), then its lexemes (`mergeFor`) and form (`blocking: false`: regularised). */
   "realise-phrase": (a) => realisePhrase(languageOf(a), phraseWords(a), a["blocking"] === false ? { blocking: false } : {}),
-  /** The heads of a phrase's words that state none (`words` as realise-phrase's), found by the merge: each word attached where the two merged are what is written and the head marks it; the rest unsettled. `spellings: false` as realise-token's. */
+  /** The registers each list of lexemes (`of`) is all said in (ADR 0175), as the language lists them: null where that is every one, [] where they share none. */
+  registers: (a) => {
+    const of = a["of"];
+    if (!Array.isArray(of) || !of.every((x) => Array.isArray(x) && x.every((i) => typeof i === "string"))) throw new Error('"of" must be a list of lists of lexeme ids');
+    const lang = languageOf(a);
+    return of.map((x) => registersOf(lang, x) ?? null);
+  },
+  /** The heads of a phrase's words that state none (`words` as realise-phrase's), found by the merge: each word attached where the two merged are what is written and the head marks it; the rest unsettled, and those two heads share (`shared`). `spellings: false` as realise-token's. */
   "find-heads": (a) => findHeads(languageOf(a), phraseWords(a), options(a)),
+  /** The adjectives of a phrase (`words` as realise-phrase's) that stand between an article or a preposition and its noun in a form those two refuse (#770). */
+  disagreements: (a) => disagreements(languageOf(a), phraseWords(a), options(a)),
+  /** The role each slot of a lexeme's frame plays (`lexeme`; ADR 0190), by the language's `roles` or the slot's own, in the frame's order. */
+  "frame-roles": (a) => {
+    const lang = languageOf(a);
+    const lexeme = lang.lexemes.get(lexemeArg(a));
+    if (lexeme === undefined) throw new Error(`no lexeme ${lexemeArg(a)}`);
+    return frameRoles(lang.declared, lexeme, a["written"] === undefined ? undefined : feats(a["written"], "written"));
+  },
   /** Each lexeme put in word `n`'s place that differs from its base only in what its head marks (`words` with their relations, as realise-phrase's), with the phrase the merge then makes. */
   "phrase-swaps": (a) => {
     if (typeof a["n"] !== "number") throw new Error('"n" must be a word\'s n');
     return swapsAt(languageOf(a), phraseWords(a), a["n"], options(a));
   },
-  /** Each of `lexemes` put in word `n`'s base's place where it has the base's part of speech and values of its own and another meaning (a lexical swap: `words` with their relations, as realise-phrase's), with the phrase the merge then makes. */
+  /** Each of `lexemes` put in word `n`'s base's place where it has the base's part of speech and values of its own and another meaning, or a bare word's class (a lexical swap: `words` with their relations, as realise-phrase's; at most the first `tries` that may stand there), with the phrase the merge then makes. */
   "phrase-puts": (a) => {
     if (typeof a["n"] !== "number") throw new Error('"n" must be a word\'s n');
     const lexemes = a["lexemes"];
     if (!Array.isArray(lexemes) || !lexemes.every((l): l is string => typeof l === "string")) throw new Error('"lexemes" must be an array of lexeme ids');
-    return putsAt(languageOf(a), phraseWords(a), a["n"], lexemes, options(a));
+    const tries = a["tries"];
+    if (tries !== undefined && typeof tries !== "number") throw new Error('"tries" must be a number');
+    return putsAt(languageOf(a), phraseWords(a), a["n"], lexemes, options(a), tries);
   },
-  /** Every other way the phrase may be said by its hosts' `drop` and `unmarked` (and a lexeme of the same grammar and meaning; with `open: true`, each value of one a word leaves open that its host marks: a composed sentence's), each as the merge makes it (`words` with their relations). */
+  /** Every other way the phrase may be said by its hosts' `drop` and `unmarked` (and a lexeme of the same grammar and meaning; with `open: true`, each value of one a word leaves open that its host marks: a composed sentence's; with `said`, the prompt it was asked by, each demonstrative of another distance that fits it), each as the merge makes it (`words` with their relations). */
   "phrase-variants": (a) => {
     if (a["open"] !== undefined && typeof a["open"] !== "boolean") throw new Error('"open" must be true or false');
-    return phraseVariants(languageOf(a), phraseWords(a), { ...options(a), ...(a["open"] === true && { open: true }) });
+    const said = a["said"];
+    if (said !== undefined && !isSaid(said)) throw new Error('"said" must be {lang, text}');
+    return phraseVariants(languageOf(a), phraseWords(a), { ...options(a), ...(a["open"] === true && { open: true }), ...(said !== undefined && { said }) });
   },
   /** The lexicon as the language reads it (ADR 0170): every lexeme in its order, a composite's derived fields filled in where its entry stores none, and each composite with what its parts give and the checks' findings. */
   composites: (a) => {
     const lang = languageOf(a);
     return { lexemes: [...lang.lexemes.values()], composites: [...lang.composites.values()] };
+  },
+  /** Every complete word the rules make of a lexeme, the lexeme by itself first, each with the lexemes it is made of; `truncated`: there are more than the `budget` looks for. */
+  words: (a) => {
+    const budget = a["budget"];
+    if (budget !== undefined && typeof budget !== "number") throw new Error('"budget" must be a number');
+    return grammarOf(a).words(lexemeArg(a), budget);
   },
   /** The language's atoms as its rules state them (ADR 0172): allomorphs by lexeme, and realisation and rewrite branches. */
   atoms: (a) => atomInventory(languageOf(a)),

@@ -12,7 +12,7 @@ nodes:
 - {id: hbo.u20.to-plant-and-to-uproot, kind: lesson, introduces: ['lexeme:nata', 'lexeme:aqar']}
 - {id: hbo.u20.to-heal-and-to-build, kind: lesson, introduces: ['lexeme:rafa', 'lexeme:parats', 'lexeme:banah']}
 - {id: hbo.u20.to-weep-and-to-laugh, kind: lesson, introduces: ['lexeme:bakhah', 'lexeme:sachaq', 'lexeme:safad', 'lexeme:raqad']}
-- {id: hbo.u20.the-blessing, kind: lesson, introduces: ['lexeme:barukh', 'lexeme:heir', 'lexeme:hanan', 'lexeme:nasa', 'lexeme:sim', 'lexeme:ayin.eye']}
+- {id: hbo.u20.the-blessing, kind: lesson, introduces: ['lexeme:barukh', 'lexeme:heir', 'lexeme:hanan', 'lexeme:nasa', 'lexeme:sim', 'lexeme:ayin.eye', 'lexeme:kaf']}
 - {id: hbo.u20.story, kind: story}
 sentences:
 - id: s.20.1
@@ -43,7 +43,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: עֵת לְכָל־חֵפֶץ
-      tokens: [{surface: עֵת, lexemes: [{lexeme: et.time, base: true}, {lexeme: sg}], readings: {tiberian: ʿēṯ}}, {surface: לְכָל, lexemes: [{lexeme: le, surface: לְ, n: 2, head: 3, rel: case}, {lexeme: kol, surface: כָל, base: true, n: 3}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ləḵol-}}, {surface: חֵפֶץ, lexemes: [{lexeme: hefets, base: true}, {lexeme: sg}], readings: {tiberian: ḥḗp̄eṣ}}]
+      tokens: [{surface: עֵת, lexemes: [{lexeme: et.time, base: true}, {lexeme: sg}], readings: {tiberian: ʿēṯ}}, {surface: לְכָל, lexemes: [{lexeme: le, surface: לְ, n: 2, head: 3, rel: case}, {lexeme: kol, surface: כָל, base: true, n: 3}, {lexeme: sg.cons}], readings: {tiberian: ləḵol-}}, {surface: חֵפֶץ, lexemes: [{lexeme: hefets, base: true}, {lexeme: sg}], readings: {tiberian: ḥḗp̄eṣ}}]
       reverse: עת לכל חפץ
   translations:
     en: |-
@@ -74,7 +74,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וְעֵת לְכָל־חֵפֶץ תַּחַת הַשָּׁמָיִם׃
-      tokens: [{surface: וְעֵת, lexemes: [{lexeme: we, surface: וְ}, {lexeme: et.time, surface: עֵת, base: true}, {lexeme: sg}], readings: {tiberian: wəʿēṯ}}, {surface: לְכָל, lexemes: [{lexeme: le, surface: לְ, n: 3, head: 4, rel: case}, {lexeme: kol, surface: כָל, base: true, n: 4}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ləḵol-}}, {surface: חֵפֶץ, lexemes: [{lexeme: hefets, base: true}, {lexeme: sg}], readings: {tiberian: ḥḗp̄eṣ}}, {surface: תַּחַת, lexeme: tahat, n: 6, head: 8, rel: case, readings: {tiberian: táḥaṯ}}, {surface: הַשָּׁמָיִם, lexemes: [{lexeme: ha, surface: הַ, n: 7, head: 8, rel: det}, {lexeme: shamayim, surface: שָּׁמָיִם, base: true, n: 8}, {lexeme: pl}], readings: {tiberian: haššāmā́yim}, context: pause}]
+      tokens: [{surface: וְעֵת, lexemes: [{lexeme: we, surface: וְ}, {lexeme: et.time, surface: עֵת, base: true}, {lexeme: sg}], readings: {tiberian: wəʿēṯ}}, {surface: לְכָל, lexemes: [{lexeme: le, surface: לְ, n: 3, head: 4, rel: case}, {lexeme: kol, surface: כָל, base: true, n: 4}, {lexeme: sg.cons}], readings: {tiberian: ləḵol-}}, {surface: חֵפֶץ, lexemes: [{lexeme: hefets, base: true}, {lexeme: sg}], readings: {tiberian: ḥḗp̄eṣ}}, {surface: תַּחַת, lexeme: tahat, n: 6, head: 8, rel: case, readings: {tiberian: táḥaṯ}}, {surface: הַשָּׁמָיִם, lexemes: [{lexeme: ha, surface: הַ, n: 7, head: 8, rel: det}, {lexeme: shamayim, surface: שָּׁמָיִם, base: true, n: 8}, {lexeme: pl}], readings: {tiberian: haššāmā́yim}, context: pause}]
       reverse: ועת לכל חפץ תחת השמים
   translations:
     en: |-
@@ -315,7 +315,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: יָאֵר יְהוָה פָּנָיו אֵלֶיךָ׃
-      tokens: [{surface: יָאֵר, lexemes: [{lexeme: impf-3}, {lexeme: heir, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: yāʾēr}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: פָּנָיו, lexemes: [{lexeme: panim, surface: פָּנָי, base: true}, {lexeme: pl}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: pānāyw}}, {surface: אֵלֶיךָ, lexemes: [{lexeme: el, surface: אֵלֶי, base: true, n: 5, head: 6, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 6}], readings: {tiberian: ʾēlếḵā}}]
+      tokens: [{surface: יָאֵר, lexemes: [{lexeme: impf-3}, {lexeme: heir, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: yāʾēr}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: פָּנָיו, lexemes: [{lexeme: panim, surface: פָּנָי, base: true}, {lexeme: pl.cons}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: pānāyw}}, {surface: אֵלֶיךָ, lexemes: [{lexeme: el, surface: אֵלֶי, base: true, n: 5, head: 6, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 6}], readings: {tiberian: ʾēlếḵā}}]
       reverse: |-
         יאר יהוה פניו אליך
         יהוה יאר פניו אליך
@@ -341,7 +341,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: עֵינַי
-      tokens: [{surface: עֵינַי, lexemes: [{lexeme: ayin.eye, surface: עֵינַ, base: true}, {lexeme: du}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʿênay}}]
+      tokens: [{surface: עֵינַי, lexemes: [{lexeme: ayin.eye, surface: עֵינַ, base: true}, {lexeme: du.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʿênay}}]
       reverse: עיני
   translations:
     en: my eyes
@@ -350,7 +350,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיִּשָּׂא אֶת־עֵינָיו׃
-      tokens: [{surface: וַיִּשָּׂא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: nasa, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyiśśāʾ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: עֵינָיו, lexemes: [{lexeme: ayin.eye, surface: עֵינָי, base: true}, {lexeme: du}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʿênāyw}}]
+      tokens: [{surface: וַיִּשָּׂא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: nasa, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyiśśāʾ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: עֵינָיו, lexemes: [{lexeme: ayin.eye, surface: עֵינָי, base: true}, {lexeme: du.cons}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʿênāyw}}]
       reverse: |-
         וישא את עיניו
         נשא את עיניו
@@ -373,6 +373,626 @@ sentences:
     en: |-
       And may he give you peace!
       And give you peace!
+- id: s.20.32
+  node: hbo.u20.the-blessing
+  forms:
+    hbo-Hebr/tiberian:
+      text: שַׂמְתִּיו לְאָדוֹן׃
+      tokens: [{surface: שַׂמְתִּיו, lexemes: [{lexeme: sim, surface: שַׂמְ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: śamtîw}},
+        {surface: לְאָדוֹן, lexemes: [{lexeme: le, surface: לְ}, {lexeme: adon, surface: אָדוֹן, base: true}, {lexeme: sg}], readings: {tiberian: ləʾāḏôn}}]
+      reverse: שמתיו לאדון
+  translations:
+    en: I have made him lord.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.20.33
+  node: hbo.u20.the-blessing
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׂמַנִי אֱלֹהִים לְאָדוֹן׃
+      tokens: [{surface: שָׂמַנִי, lexemes: [{lexeme: sim, surface: שָׂמַ, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: śāmánî}}, {surface: אֱלֹהִים,
+          lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: לְאָדוֹן, lexemes: [{lexeme: le, surface: לְ}, {lexeme: adon, surface: אָדוֹן, base: true}, {lexeme: sg}],
+          readings: {tiberian: ləʾāḏôn}}]
+      reverse: שמני אלהים לאדון
+  translations:
+    en: God has made me lord.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.20.34
+  node: hbo.u20.the-blessing
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: עֵינֵיכֶם רָאוּ׃
+      tokens: [{surface: עֵינֵיכֶם, lexemes: [{lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du.cons, surface: י}, {lexeme: sfx-2mp, surface: כֶם}], readings: {tiberian: ʿênêḵem}}, {surface: רָאוּ,
+          lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: rāʾû}}]
+      reverse: עיניכם ראו
+  translations:
+    en: Your eyes have seen.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.20.35
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: נִבְנֶה׃
+      tokens: [{surface: נִבְנֶה, lexemes: [{lexeme: impf-1cp, surface: נִ}, {lexeme: banah, surface: בְנֶה, base: true}, {lexeme: coh}], readings: {tiberian: niḇneh}}]
+      reverse: נבנה
+  translations:
+    en: Let us build.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.36
+  node: hbo.u20.the-blessing
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: בְּכִי׃
+      tokens: [{surface: בְּכִי, lexemes: [{lexeme: bakhah, surface: בְּכִ, base: true}, {lexeme: impv}, {lexeme: fs.verb, surface: י}], readings: {tiberian: bəḵî}}]
+      reverse: בכי
+  translations:
+    en: Weep!
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.37
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיָּשִׂימוּ׃
+      tokens: [{surface: וַיָּשִׂימוּ, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3, surface: יָּ}, {lexeme: sim, surface: שִׂימ, base: true}, {lexeme: mp.verb, surface: וּ}], readings: {
+            tiberian: wayyāśî́mû}}]
+      reverse: |-
+        וישימו
+        הם שמו
+        והם שמו
+  translations:
+    en: And they put.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.38
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וְשַׂמְתִּי׃
+      tokens: [{surface: וְשַׂמְתִּי, lexemes: [{lexeme: weqatal, surface: וְ}, {lexeme: sim, surface: שַׂמְ, base: true}, {lexeme: perf-1cs, surface: תִּי}], readings: {tiberian: wəśamtî}}]
+      reverse: ושמתי
+  translations:
+    en: And I will put.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.39
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה עֵין הַמֶּלֶךְ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵין, lexemes: [{lexeme: ayin.eye, base: true}, {lexeme: sg.cons}], readings: {tiberian: ʿên}}, {surface: הַמֶּלֶךְ,
+          lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: הנה עין המלך
+  translations:
+    en: Here is the eye of the king.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.40
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה עֵינֵי הַמֶּלֶךְ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵינֵי, lexemes: [{lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du.cons, surface: י}], readings: {
+            tiberian: ʿênê}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: הנה עיני המלך
+  translations:
+    en: Here are the eyes of the king.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.41
+  node: hbo.u20.the-blessing
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: שַׂמְתְּ׃
+      tokens: [{surface: שַׂמְתְּ, lexemes: [{lexeme: sim, surface: שַׂמְ, base: true}, {lexeme: qatal}, {lexeme: perf-2fs, surface: תְּ}], readings: {tiberian: śamt}}]
+      reverse: שמת
+  translations:
+    en: You put.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.42
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה עֵינֵינוּ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵינֵינוּ, lexemes: [{lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du.cons, surface: י}, {lexeme: sfx-1cp,
+              surface: נוּ}], readings: {tiberian: ʿênếnû}}]
+      reverse: הנה עינינו
+  translations:
+    en: Here are our eyes.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.43
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה עֵינַי׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵינַי, lexemes: [{lexeme: ayin.eye, surface: עֵינַ, base: true}, {lexeme: du.cons}, {lexeme: sfx-1cs, surface: י}],
+          readings: {tiberian: ʿênay}}]
+      reverse: הנה עיני
+  translations:
+    en: Here are my eyes.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.44
+  node: hbo.u20.the-blessing
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה עֵינַיִךְ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵינַיִךְ, lexemes: [{lexeme: ayin.eye, surface: עֵינַ, base: true}, {lexeme: du.cons, surface: יִ}, {lexeme: sfx-2fs,
+              surface: ךְ}], readings: {tiberian: ʿênáyiḵ}}]
+      reverse: הנה עיניך
+  translations:
+    en: Here are your eyes.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.45
+  node: hbo.u20.the-blessing
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה עֵינֶיךָ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֵינֶיךָ, lexemes: [{lexeme: ayin.eye, surface: עֵינֶ, base: true}, {lexeme: du.cons, surface: י}, {lexeme: sfx-2ms,
+              surface: ךָ}], readings: {tiberian: ʿênếḵā}}]
+      reverse: הנה עיניך
+  translations:
+    en: Here are your eyes.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.46
+  node: hbo.u20.the-blessing
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׂאֵהוּ׃
+      tokens: [{surface: שָׂאֵהוּ, lexemes: [{lexeme: nasa, surface: שָׂאֵ, base: true}, {lexeme: impv}, {lexeme: ms.verb}, {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: śāʾḗhû}}]
+      reverse: שאהו
+  translations:
+    en: Lift him!
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.47
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: שַׂמְתִּי יָדִי עָלָיו׃
+      tokens: [{surface: שַׂמְתִּי, lexemes: [{lexeme: sim, surface: שַׂמְ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}], readings: {tiberian: śámtî}}, {surface: יָדִי, lexemes: [{lexeme: yad,
+              surface: יָדִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: yāḏî}}, {surface: עָלָיו, lexemes: [{lexeme: al, surface: עָלָי, base: true}, {lexeme: sfx-3ms,
+              surface: ו}], readings: {tiberian: ʿālāyw}}]
+      reverse: שמתי ידי עליו
+  translations:
+    en: I put my hand on him.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.48
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׂם יָדוֹ עֲלֵיהֶם׃
+      tokens: [{surface: שָׂם, lexemes: [{lexeme: sim, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: śām}}, {surface: יָדוֹ, lexemes: [{lexeme: yad, surface: יָד, base: true},
+            {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: yāḏô}}, {surface: עֲלֵיהֶם, lexemes: [{lexeme: al, surface: עֲלֵ, base: true}, {lexeme: sfx-3mp, surface: יהֶם}], readings: {
+            tiberian: ʿălêhem}}]
+      reverse: שם ידו עליהם
+  translations:
+    en: He put his hand on them.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.49
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: שַׂמְתִּי יָדִי עָלֶיהָ׃
+      tokens: [{surface: שַׂמְתִּי, lexemes: [{lexeme: sim, surface: שַׂמְ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}], readings: {tiberian: śámtî}}, {surface: יָדִי, lexemes: [{lexeme: yad,
+              surface: יָדִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: yāḏî}}, {surface: עָלֶיהָ, lexemes: [{lexeme: al, surface: עָלֶ, base: true}, {lexeme: sfx-3fs,
+              surface: יהָ}], readings: {tiberian: ʿālếhā}}]
+      reverse: שמתי ידי עליה
+  translations:
+    en: I put my hand on her.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.50
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׂם יָדוֹ עָלַי׃
+      tokens: [{surface: שָׂם, lexemes: [{lexeme: sim, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: śām}}, {surface: יָדוֹ, lexemes: [{lexeme: yad, surface: יָד, base: true},
+            {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: yāḏô}}, {surface: עָלַי, lexemes: [{lexeme: al, surface: עָלַ, base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʿālay}}]
+      reverse: שם ידו עלי
+  translations:
+    en: He put his hand on me.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.51
+  node: hbo.u20.the-blessing
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: מַדּוּעַ תִּבְכֶּה׃
+      tokens: [{surface: מַדּוּעַ, lexeme: maddua, readings: {tiberian: maddûaʿ}}, {surface: תִּבְכֶּה, lexemes: [{lexeme: impf-2, surface: תִּ}, {lexeme: bakhah, surface: בְכֶּה, base: true}, {lexeme: yiqtol},
+            {lexeme: ms.verb}], readings: {tiberian: tiḇkeh}}]
+      reverse: מדוע תבכה
+  translations:
+    en: Why do you weep?
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.52
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יָשַׁב תַּחַת הָעֵץ׃
+      tokens: [{surface: יָשַׁב, lexemes: [{lexeme: yashav, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: yāšaḇ}}, {surface: תַּחַת, lexeme: tahat, readings: {tiberian: táḥaṯ}},
+        {surface: הָעֵץ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ets, surface: עֵץ, base: true}, {lexeme: sg}], readings: {tiberian: hāʿēṣ}}]
+      reverse: ישב תחת העץ
+  translations:
+    en: He sat under the tree.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.53
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁכַב תַּחַת עֵץ אֶחָד׃
+      tokens: [{surface: שָׁכַב, lexemes: [{lexeme: shakhav, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: šāḵaḇ}}, {surface: תַּחַת, lexeme: tahat, readings: {tiberian: táḥaṯ}},
+        {surface: עֵץ, lexemes: [{lexeme: ets, base: true}, {lexeme: sg}], readings: {tiberian: ʿēṣ}}, {surface: אֶחָד, lexeme: ehad, readings: {tiberian: ʾeḥāḏ}}]
+      reverse: שכב תחת עץ אחד
+  translations:
+    en: He lay down under a tree.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.54
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֲשָׂמוּ׃
+      tokens: [{surface: הֲשָׂמוּ, lexemes: [{lexeme: ha.q, surface: הֲ}, {lexeme: sim, surface: שָׂמ, base: true}, {lexeme: qatal}, {lexeme: perf-3cp, surface: וּ}], readings: {tiberian: hăśāmû}}]
+      reverse: השמו
+  translations:
+    en: Did they put?
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.55
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: כֹּה פָּרְצוּ׃
+      tokens: [{surface: כֹּה, lexeme: koh, readings: {tiberian: kōh}}, {surface: פָּרְצוּ, lexemes: [{lexeme: parats, surface: פָּרְצ, base: true}, {lexeme: qatal}, {lexeme: perf-3cp, surface: וּ}], readings: {
+            tiberian: pārəṣû}}]
+      reverse: כה פרצו
+  translations:
+    en: Thus they broke through.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.56
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: עָמַדְתִּי תַּחַת הָעֵץ׃
+      tokens: [{surface: עָמַדְתִּי, lexemes: [{lexeme: amad, surface: עָמַדְ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}], readings: {tiberian: ʿāmáḏtî}}, {surface: תַּחַת, lexeme: tahat,
+          readings: {tiberian: táḥaṯ}}, {surface: הָעֵץ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ets, surface: עֵץ, base: true}, {lexeme: sg}], readings: {tiberian: hāʿēṣ}}]
+      reverse: עמדתי תחת העץ
+  translations:
+    en: I stood under the tree.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.57
+  node: hbo.u20.the-blessing
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה כַּפַּי׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: כַּפַּי, lexemes: [{lexeme: kaf, surface: כַּפַּ, base: true}, {lexeme: du.cons}, {lexeme: sfx-1cs, surface: י}], readings: {
+            tiberian: kappay}}]
+      reverse: הנה כפי
+  translations:
+    en: Here are my palms.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.20.58
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה יָדַי׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: יָדַי, lexemes: [{lexeme: yad, surface: יָדַ, base: true}, {lexeme: du.cons}, {lexeme: sfx-1cs, surface: י}], readings: {
+            tiberian: yāḏay}}]
+      reverse: הנה ידי
+  translations:
+    en: Here are my hands.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.20.59
+  node: hbo.u20.the-blessing
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה רַגְלֵי הַנַּעַר׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: רַגְלֵי, lexemes: [{lexeme: regel, surface: רַגְלֵ, base: true}, {lexeme: du.cons, surface: י}], readings: {
+            tiberian: raḡlê}}, {surface: הַנַּעַר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: naar, surface: נַּעַר, base: true}, {lexeme: sg}], readings: {tiberian: hannáʿar}}]
+      reverse: הנה רגלי הנער
+  translations:
+    en: Here are the feet of the boy.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.20.60
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֱלֹהִים שָׂמַנִי לְמֶלֶךְ׃
+      tokens: [{surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: שָׂמַנִי, lexemes: [{lexeme: sim, surface: שָׂמַ, base: true}, {lexeme: qatal},
+            {lexeme: perf-3ms}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: śāmánî}}, {surface: לְמֶלֶךְ, lexemes: [{lexeme: le, surface: לְ}, {lexeme: melekh, surface: מֶלֶךְ, base: true}, {
+              lexeme: sg}], readings: {tiberian: ləméleḵ}}]
+      reverse: |-
+        אלהים שמני למלך
+        שמני אלהים למלך
+  translations:
+    en: God has made me king.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.20.61
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: טוֹב הַדָּבָר בְּעֵינֵי הַמֶּלֶךְ׃
+      tokens: [{surface: טוֹב, lexemes: [{lexeme: tov, base: true, n: 1}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: הַדָּבָר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: davar, surface: דָּבָר, base: true, n: 3, head: 1, rel: nsubj},
+            {lexeme: sg}], readings: {tiberian: haddāḇār}}, {surface: בְּעֵינֵי, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du.cons, surface: י}],
+          readings: {tiberian: bəʿênê}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: |-
+        טוב הדבר בעיני המלך
+        הדבר טוב בעיני המלך
+  translations:
+    en: The thing is good in the eyes of the king.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.20.62
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: עֵינֵי יְהוָה אֶל־יִשְׂרָאֵל׃
+      tokens: [{surface: עֵינֵי, lexemes: [{lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du.cons, surface: י}], readings: {tiberian: ʿênê}}, {surface: יְהוָה, lexeme: yhwh, readings: {
+            tiberian: ʾăḏōnāy}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: יִשְׂרָאֵל, lexeme: yisrael, readings: {tiberian: yiśrāʾēl}}]
+      reverse: |-
+        עיני יהוה אל ישראל
+        אל ישראל עיני יהוה
+  translations:
+    en: The eyes of the LORD are on Israel.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.20.63
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: דָּבָר בְּעִתּוֹ׃
+      tokens: [{surface: דָּבָר, lexemes: [{lexeme: davar, base: true}, {lexeme: sg}], readings: {tiberian: dāḇār}}, {surface: בְּעִתּוֹ, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: et.time, surface: עִתּ,
+              base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: bəʿittô}}]
+      reverse: דבר בעתו
+  translations:
+    en: a word in its season
+  provenance:
+    author: llm:claude@hbo-gates-v5
+    status: draft
+- id: s.20.64
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָתַן בְּעִתּוֹ׃
+      tokens: [{surface: נָתַן, lexemes: [{lexeme: natan, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: nāṯan}}, {surface: בְּעִתּוֹ, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: et.time,
+              surface: עִתּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: bəʿittô}}]
+      reverse: נתן בעתו
+  translations:
+    en: He gave [it] in its season.
+  provenance:
+    author: llm:claude@hbo-gates-v5
+    status: draft
+- id: s.20.65
+  node: hbo.u20.the-blessing
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה שַׂמְתִּיךְ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: שַׂמְתִּיךְ, lexemes: [{lexeme: sim, surface: שַׂמְ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי},
+            {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: śamtîḵ}}]
+      reverse: הנה שמתיך
+  translations:
+    en: (Behold|Look), I have made you.
+  provenance:
+    author: llm:claude@hbo-second-words-v4
+    status: draft
+- id: s.20.66
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וִיהִי מֶלֶךְ׃
+      tokens: [{surface: וִיהִי, lexemes: [{lexeme: we, surface: וִ}, {lexeme: impf-3, surface: י}, {lexeme: hayah, surface: הִי, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: wîhî}},
+        {surface: מֶלֶךְ, lexemes: [{lexeme: melekh, base: true}, {lexeme: sg}], readings: {tiberian: méleḵ}}]
+      reverse: ויהי מלך
+  translations:
+    en: And (let|may) him be king.
+  provenance:
+    author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.20.67
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וִיהִי שָׁלוֹם׃
+      tokens: [{surface: וִיהִי, lexemes: [{lexeme: we, surface: וִ}, {lexeme: impf-3, surface: י}, {lexeme: hayah, surface: הִי, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: wîhî}},
+        {surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}]
+      reverse: ויהי שלום
+  translations:
+    en: And (let there|may there) be peace.
+  provenance:
+    author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.20.68
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּנָה לוֹ עִיר׃
+      tokens: [{surface: בָּנָה, lexemes: [{lexeme: banah, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: bānâ}, context: nesiga}, {surface: לוֹ, lexemes: [{lexeme: le, surface: ל,
+              base: true}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: lô}}, {surface: עִיר, lexemes: [{lexeme: ir, base: true}, {lexeme: sg}], readings: {tiberian: ʿîr}}]
+      reverse: בנה לו עיר
+  translations:
+    en: He built (himself a city|a city for himself).
+  provenance:
+    author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.20.69
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה כַּפַּיִם׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: כַּפַּיִם, lexemes: [{lexeme: kaf, surface: כַּפַּ, base: true}, {lexeme: du, surface: יִם}], readings: {tiberian: kappáyim}}]
+      reverse: הנה כפים
+  translations:
+    en: Here are (two )?palms.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.20.70
+  node: hbo.u20.the-blessing
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה יָדֶיךָ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: יָדֶיךָ, lexemes: [{lexeme: yad, surface: יָדֶ, base: true}, {lexeme: du.cons}, {lexeme: sfx-2ms, surface: יךָ}], readings: {
+            tiberian: yāḏêḵā}}]
+      reverse: הנה ידיך
+  translations:
+    en: Here are your hands.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.20.71
+  node: hbo.u20.the-blessing
+  forms:
+    hbo-Hebr/tiberian:
+      text: יִשְׁמֹר אֶתְכֶם יְהוָה וִיבָרֵךְ אֶתְכֶם׃
+      tokens: [{surface: יִשְׁמֹר, lexemes: [{lexeme: impf-3, surface: יִ}, {lexeme: shamar, surface: שְׁמֹר, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: yišmōr}}, {surface: אֶתְכֶם,
+          lexemes: [{lexeme: et, surface: אֶתְ, base: true}, {lexeme: sfx-2mp, surface: כֶם}], readings: {tiberian: ʾeṯḵem}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: וִיבָרֵךְ,
+          lexemes: [{lexeme: we, surface: וִ}, {lexeme: impf-3, surface: י}, {lexeme: barakh, surface: בָרֵךְ, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: wîḇārēḵ}}, {surface: אֶתְכֶם,
+          lexemes: [{lexeme: et, surface: אֶתְ, base: true}, {lexeme: sfx-2mp, surface: כֶם}], readings: {tiberian: ʾeṯḵem}}]
+      reverse: ישמר אתכם יהוה ויברך אתכם
+  translations:
+    en: May the Lord (keep|guard|watch over) you and bless you.
+  provenance:
+    author: llm:claude@hbo-undoubled-v1
+    status: draft
+- id: s.20.72
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּשְׂאוּ אֶת־הָעֵץ׃
+      tokens: [{surface: וַיִּשְׂאוּ, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3, surface: יִּ}, {lexeme: nasa, surface: שְׂא, base: true}, {lexeme: mp.verb, surface: וּ}], readings: {
+            tiberian: wayyiśʾû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound}, {surface: הָעֵץ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ets, surface: עֵץ, base: true}, {
+              lexeme: sg}], readings: {tiberian: hāʿēṣ}}]
+      reverse: וישאו את־העץ
+  translations:
+    en: '[And] they (carried|lifted) the tree.'
+  provenance:
+    author: llm:claude@hbo-gates-v13
+    status: draft
+- id: s.20.73
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא יִשְׂאוּ אֶת־הָאַיִל׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: יִשְׂאוּ, lexemes: [{lexeme: impf-3, surface: יִ}, {lexeme: nasa, surface: שְׂא, base: true}, {lexeme: yiqtol}, {lexeme: mp.verb,
+              surface: וּ}], readings: {tiberian: yiśʾû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound}, {surface: הָאַיִל, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ayil,
+              surface: אַיִל, base: true}, {lexeme: sg}], readings: {tiberian: hāʾáyil}}]
+      reverse: לא ישאו את־האיל
+  translations:
+    en: They will not (carry|lift) the ram.
+  provenance:
+    author: llm:claude@hbo-gates-v13
+    status: draft
 stories:
 - id: hbo.story.a-time-for-everything
   node: hbo.u20.story
@@ -397,7 +1017,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: לַכֹּל זְמָן וְעֵת לְכָל־חֵפֶץ תַּחַת הַשָּׁמָיִם׃
-          tokens: [{surface: לַכֹּל, lexemes: [{lexeme: le, surface: לַ, n: 1, head: 3, rel: case}, {lexeme: ha, surface: ''}, {lexeme: kol, surface: כֹּל, base: true, n: 3}, {lexeme: sg}], readings: {tiberian: lakkōl}}, {surface: זְמָן, lexemes: [{lexeme: zeman, base: true}, {lexeme: sg}], readings: {tiberian: zəmān}}, {surface: וְעֵת, lexemes: [{lexeme: we, surface: וְ}, {lexeme: et.time, surface: עֵת, base: true}, {lexeme: sg}], readings: {tiberian: wəʿēṯ}}, {surface: לְכָל, lexemes: [{lexeme: le, surface: לְ, n: 7, head: 8, rel: case}, {lexeme: kol, surface: כָל, base: true, n: 8}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ləḵol-}}, {surface: חֵפֶץ, lexemes: [{lexeme: hefets, base: true}, {lexeme: sg}], readings: {tiberian: ḥḗp̄eṣ}}, {surface: תַּחַת, lexeme: tahat, n: 10, head: 12, rel: case, readings: {tiberian: táḥaṯ}}, {surface: הַשָּׁמָיִם, lexemes: [{lexeme: ha, surface: הַ, n: 11, head: 12, rel: det}, {lexeme: shamayim, surface: שָּׁמָיִם, base: true, n: 12}, {lexeme: pl}], readings: {tiberian: haššāmā́yim}, context: pause}]
+          tokens: [{surface: לַכֹּל, lexemes: [{lexeme: le, surface: לַ, n: 1, head: 3, rel: case}, {lexeme: ha, surface: ''}, {lexeme: kol, surface: כֹּל, base: true, n: 3}, {lexeme: sg}], readings: {tiberian: lakkōl}}, {surface: זְמָן, lexemes: [{lexeme: zeman, base: true}, {lexeme: sg}], readings: {tiberian: zəmān}}, {surface: וְעֵת, lexemes: [{lexeme: we, surface: וְ}, {lexeme: et.time, surface: עֵת, base: true}, {lexeme: sg}], readings: {tiberian: wəʿēṯ}}, {surface: לְכָל, lexemes: [{lexeme: le, surface: לְ, n: 7, head: 8, rel: case}, {lexeme: kol, surface: כָל, base: true, n: 8}, {lexeme: sg.cons}], readings: {tiberian: ləḵol-}}, {surface: חֵפֶץ, lexemes: [{lexeme: hefets, base: true}, {lexeme: sg}], readings: {tiberian: ḥḗp̄eṣ}}, {surface: תַּחַת, lexeme: tahat, n: 10, head: 12, rel: case, readings: {tiberian: táḥaṯ}}, {surface: הַשָּׁמָיִם, lexemes: [{lexeme: ha, surface: הַ, n: 11, head: 12, rel: det}, {lexeme: shamayim, surface: שָּׁמָיִם, base: true, n: 12}, {lexeme: pl}], readings: {tiberian: haššāmā́yim}, context: pause}]
       translations:
         en: 'For everything there is a season, and a time for every matter under heaven:'
   - line:
@@ -419,7 +1039,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: עֵת לִבְכּוֹת וְעֵת לִשְׂחוֹק עֵת סְפוֹד וְעֵת רְקוֹד׃
-          tokens: [{surface: עֵת, lexemes: [{lexeme: et.time, base: true}, {lexeme: sg}], readings: {tiberian: ʿēṯ}}, {surface: לִבְכּוֹת, lexemes: [{lexeme: le, surface: לִ}, {lexeme: bakhah, surface: בְכּוֹת, base: true}, {lexeme: inf}], readings: {tiberian: liḇkôṯ}}, {surface: וְעֵת, lexemes: [{lexeme: we, surface: וְ}, {lexeme: et.time, surface: עֵת, base: true}, {lexeme: sg}], readings: {tiberian: wəʿēṯ}}, {surface: לִשְׂחוֹק, lexemes: [{lexeme: le, surface: לִ}, {lexeme: sachaq, surface: שְׂחוֹק, base: true}, {lexeme: inf}], readings: {tiberian: liśḥôq}}, {surface: עֵת, lexemes: [{lexeme: et.time, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ʿēṯ}}, {surface: סְפוֹד, lexemes: [{lexeme: safad, base: true}, {lexeme: inf}], readings: {tiberian: səp̄ôḏ}}, {surface: וְעֵת, lexemes: [{lexeme: we, surface: וְ}, {lexeme: et.time, surface: עֵת, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: wəʿēṯ}}, {surface: רְקוֹד, lexemes: [{lexeme: raqad, base: true}, {lexeme: inf}], readings: {tiberian: rəqôḏ}}]
+          tokens: [{surface: עֵת, lexemes: [{lexeme: et.time, base: true}, {lexeme: sg}], readings: {tiberian: ʿēṯ}}, {surface: לִבְכּוֹת, lexemes: [{lexeme: le, surface: לִ}, {lexeme: bakhah, surface: בְכּוֹת, base: true}, {lexeme: inf}], readings: {tiberian: liḇkôṯ}}, {surface: וְעֵת, lexemes: [{lexeme: we, surface: וְ}, {lexeme: et.time, surface: עֵת, base: true}, {lexeme: sg}], readings: {tiberian: wəʿēṯ}}, {surface: לִשְׂחוֹק, lexemes: [{lexeme: le, surface: לִ}, {lexeme: sachaq, surface: שְׂחוֹק, base: true}, {lexeme: inf}], readings: {tiberian: liśḥôq}}, {surface: עֵת, lexemes: [{lexeme: et.time, base: true}, {lexeme: sg.cons}], readings: {tiberian: ʿēṯ}}, {surface: סְפוֹד, lexemes: [{lexeme: safad, base: true}, {lexeme: inf}], readings: {tiberian: səp̄ôḏ}}, {surface: וְעֵת, lexemes: [{lexeme: we, surface: וְ}, {lexeme: et.time, surface: עֵת, base: true}, {lexeme: sg.cons}], readings: {tiberian: wəʿēṯ}}, {surface: רְקוֹד, lexemes: [{lexeme: raqad, base: true}, {lexeme: inf}], readings: {tiberian: rəqôḏ}}]
       translations:
         en: a time to weep and a time to laugh, a time to mourn and a time to dance.
   - choose:
@@ -447,7 +1067,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: יָאֵר יְהוָה פָּנָיו אֵלֶיךָ וִיחֻנֶּךָּ׃
-          tokens: [{surface: יָאֵר, lexemes: [{lexeme: impf-3}, {lexeme: heir, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: yāʾēr}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: פָּנָיו, lexemes: [{lexeme: panim, surface: פָּנָי, base: true}, {lexeme: pl}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: pānāyw}}, {surface: אֵלֶיךָ, lexemes: [{lexeme: el, surface: אֵלֶי, base: true, n: 5, head: 6, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 6}], readings: {tiberian: ʾēlếḵā}}, {surface: וִיחֻנֶּךָּ, lexemes: [{lexeme: we, surface: וִ}, {lexeme: impf-3}, {lexeme: hanan, surface: יחֻנֶּ, base: true}, {lexeme: jus}, {lexeme: ms.verb}, {lexeme: energic}, {lexeme: sfx-2ms, surface: ךָּ}], readings: {tiberian: wîḥunnékkā}, context: pause}]
+          tokens: [{surface: יָאֵר, lexemes: [{lexeme: impf-3}, {lexeme: heir, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: yāʾēr}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: פָּנָיו, lexemes: [{lexeme: panim, surface: פָּנָי, base: true}, {lexeme: pl.cons}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: pānāyw}}, {surface: אֵלֶיךָ, lexemes: [{lexeme: el, surface: אֵלֶי, base: true, n: 5, head: 6, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 6}], readings: {tiberian: ʾēlếḵā}}, {surface: וִיחֻנֶּךָּ, lexemes: [{lexeme: we, surface: וִ}, {lexeme: impf-3}, {lexeme: hanan, surface: יחֻנֶּ, base: true}, {lexeme: jus}, {lexeme: ms.verb}, {lexeme: energic}, {lexeme: sfx-2ms, surface: ךָּ}], readings: {tiberian: wîḥunnékkā}, context: pause}]
       translations:
         en: may the LORD make his face shine upon you and be gracious to you;
   - line:
@@ -455,7 +1075,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: יִשָּׂא יְהוָה פָּנָיו אֵלֶיךָ וְיָשֵׂם לְךָ שָׁלוֹם׃
-          tokens: [{surface: יִשָּׂא, lexemes: [{lexeme: impf-3}, {lexeme: nasa, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: yiśśāʾ}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: פָּנָיו, lexemes: [{lexeme: panim, surface: פָּנָי, base: true}, {lexeme: pl}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: pānāyw}}, {surface: אֵלֶיךָ, lexemes: [{lexeme: el, surface: אֵלֶי, base: true, n: 5, head: 6, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 6}], readings: {tiberian: ʾēlếḵā}}, {surface: וְיָשֵׂם, lexemes: [{lexeme: we, surface: וְ}, {lexeme: impf-3}, {lexeme: sim, surface: יָשֵׂם, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: wəyāśēm}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true, n: 9, head: 10, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 10}], readings: {tiberian: ləḵā}}, {surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}]
+          tokens: [{surface: יִשָּׂא, lexemes: [{lexeme: impf-3}, {lexeme: nasa, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: yiśśāʾ}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: פָּנָיו, lexemes: [{lexeme: panim, surface: פָּנָי, base: true}, {lexeme: pl.cons}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: pānāyw}}, {surface: אֵלֶיךָ, lexemes: [{lexeme: el, surface: אֵלֶי, base: true, n: 5, head: 6, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 6}], readings: {tiberian: ʾēlếḵā}}, {surface: וְיָשֵׂם, lexemes: [{lexeme: we, surface: וְ}, {lexeme: impf-3}, {lexeme: sim, surface: יָשֵׂם, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: wəyāśēm}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true, n: 9, head: 10, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 10}], readings: {tiberian: ləḵā}}, {surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}]
       translations:
         en: may the LORD lift up his face upon you and give you peace.
   - choose:

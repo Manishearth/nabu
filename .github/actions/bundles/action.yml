@@ -24,13 +24,17 @@ runs:
       id: key
       shell: bash
       run: >-
-        echo "key=bundles-v1-${{ runner.os }}-${{ hashFiles('courses/**', 'lexicons/**', 'profiles/**',
+        echo "key=bundles-v1-${{ runner.os }}-${{ hashFiles('courses/**', 'profiles/**',
         'schemas/**', 'pipeline/src/**', 'pipeline/pyproject.toml', 'pipeline/uv.lock', 'pnpm-lock.yaml',
-        '.node-version', 'packages/schema/src/**', 'packages/core/src/**', 'packages/core-cli/src/**',
+        '.node-version', 'packages/schema/src/**', 'packages/core/src/**', 'packages/katantra/engine/**', 'packages/katantra/languages/**', 'packages/katantra/schemes/**',
+        'packages/katantra/keyboards/**', 'packages/katantra/characters/**', 'packages/katantra/schemas/**', 'packages/core-cli/src/**',
         'packages/i18n/src/**', 'packages/*/package.json') }}" >> "$GITHUB_OUTPUT"
+    # Only main's runs (pushes, the nightly run, runs by hand) save a build (#325): a pull request's
+    # cache would be its own alone, and 150 MiB a run filled the repository's 10 GB, evicting
+    # main's. A pull request restores main's newest and builds what differs from it.
     - name: Restore the last build (these inputs', else the newest)
       id: cache
-      uses: actions/cache@v4
+      uses: actions/cache/restore@v4
       with:
         # With each course's compile, kept for the pipeline's tests (compiler/saved.py).
         path: |
@@ -55,6 +59,8 @@ runs:
       shell: bash
       run: |
         mkdir -p ~/apt-archives/partial
+        # Only Ubuntu's archive: a runner image's other sources (packages.microsoft.com, #496) are not ours to wait on.
+        sudo find /etc/apt/sources.list.d -type f ! -name ubuntu.sources -delete
         sudo apt-get update
         sudo apt-get install -y --no-install-recommends -o Dir::Cache::Archives="$HOME/apt-archives" libicu-dev pkg-config
         sudo chown -R "$USER" ~/apt-archives
@@ -70,3 +76,11 @@ runs:
         fresh="$RUNNER_TEMP/bundles-fresh"
         (cd pipeline && uv run --frozen nabu build ../courses --out "$fresh" --force)
         diff -r --exclude=.built-from apps/web/public/bundles "$fresh"
+    - name: Save the build (main's runs only)
+      if: steps.cache.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
+      uses: actions/cache/save@v4
+      with:
+        path: |
+          apps/web/public/bundles
+          pipeline/.compiled
+        key: ${{ steps.key.outputs.key }}

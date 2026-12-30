@@ -35,7 +35,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Bol som doma.
-      tokens: [{surface: Bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Bol, lexemes: [{lexeme: byť, base: true, n: 1}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}]
       reverse: Bol som doma
   translations:
     en: |-
@@ -52,7 +52,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Bola som doma.
-      tokens: [{surface: Bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Bola, lexemes: [{lexeme: byť, base: true, n: 1}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}]
       reverse: Bola som doma
   translations:
     en: |-
@@ -69,7 +69,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kde si bol?
-      tokens: [{surface: Kde, lexeme: kde}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Kde, lexeme: kde}, {surface: si, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bol, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pst.m}]}]
       reverse: Kde si bol
   translations:
     en: |-
@@ -86,7 +86,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kde si bola?
-      tokens: [{surface: Kde, lexeme: kde}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}]
+      tokens: [{surface: Kde, lexeme: kde}, {surface: si, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pst.f}]}]
       reverse: Kde si bola
   translations:
     en: |-
@@ -100,7 +100,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Boli sme v meste.
-      tokens: [{surface: Boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: v, lexeme: v}, {surface: meste,
+      tokens: [{surface: Boli, lexemes: [{lexeme: byť, base: true, n: 1}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: v, lexeme: v}, {surface: meste,
           lexemes: [{lexeme: mesto, base: true}, {lexeme: loc.sg}]}]
       reverse: Boli sme v meste
   translations:
@@ -143,8 +143,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To bolo dobré.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: dobré, lexemes: [
-            {lexeme: dobrý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: dobré, lexemes: [{lexeme: dobrý, base: true}, {lexeme: ns.dir}]}]
       reverse: To bolo dobré
   translations:
     en: |-
@@ -191,7 +190,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čítal som knihu.
-      tokens: [{surface: Čítal, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [
+      tokens: [{surface: Čítal, lexemes: [{lexeme: čítať, base: true, n: 1}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [
             {lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Čítal som knihu
   translations:
@@ -209,7 +208,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čítala som knihu.
-      tokens: [{surface: Čítala, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [
+      tokens: [{surface: Čítala, lexemes: [{lexeme: čítať, base: true, n: 1}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [
             {lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Čítala som knihu
   translations:
@@ -227,7 +226,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo si robil včera?
-      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true},
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true, n: 3},
             {lexeme: pst.m}]}, {surface: včera, lexeme: včera}]
       reverse: Čo si robil včera
   translations:
@@ -245,7 +244,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Včera som písala.
-      tokens: [{surface: Včera, lexeme: včera}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: písala, lexemes: [{lexeme: písať, base: true}, {lexeme: pst.f}]}]
+      tokens: [{surface: Včera, lexeme: včera}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: písala, lexemes: [{lexeme: písať, base: true, n: 3}, {lexeme: pst.f}]}]
       reverse: Včera som písala
   translations:
     en: |-
@@ -279,7 +278,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nebol som tam.
-      tokens: [{surface: Nebol, lexemes: [{lexeme: neg}, {lexeme: byť, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tam,
+      tokens: [{surface: Nebol, lexemes: [{lexeme: neg}, {lexeme: byť, base: true, n: 1}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tam,
           lexeme: tam}]
       reverse: Nebol som tam
   translations:
@@ -297,7 +296,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nebola som doma.
-      tokens: [{surface: Nebola, lexemes: [{lexeme: neg}, {lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma,
+      tokens: [{surface: Nebola, lexemes: [{lexeme: neg}, {lexeme: byť, base: true, n: 1}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma,
           lexeme: doma}]
       reverse: Nebola som doma
   translations:
@@ -312,8 +311,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ona nečítala tú knihu.
-      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: nečítala, lexemes: [{lexeme: neg}, {lexeme: čítať, base: true}, {lexeme: pst.f}]}, {surface: tú, lexemes: [
-            {lexeme: ten, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: nečítala, lexemes: [{lexeme: neg}, {lexeme: čítať, base: true}, {lexeme: pst.f}]}, {surface: tú, lexemes: [{lexeme: ten, base: true}, {lexeme: fs.acc}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: |-
         Ona nečítala tú knihu
         Nečítala tú knihu
@@ -332,7 +330,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prečo si nepísal?
-      tokens: [{surface: Prečo, lexeme: prečo}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: nepísal, lexemes: [{lexeme: neg}, {lexeme: písať, base: true},
+      tokens: [{surface: Prečo, lexeme: prečo}, {surface: si, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: nepísal, lexemes: [{lexeme: neg}, {lexeme: písať, base: true, n: 3},
             {lexeme: pst.m}]}]
       reverse: Prečo si nepísal
   translations:
@@ -345,7 +343,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Včera sme neboli v práci.
-      tokens: [{surface: Včera, lexeme: včera}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: neboli, lexemes: [{lexeme: neg}, {lexeme: byť, base: true},
+      tokens: [{surface: Včera, lexeme: včera}, {surface: sme, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: neboli, lexemes: [{lexeme: neg}, {lexeme: byť, base: true, n: 3},
             {lexeme: pst.pl}]}, {surface: v, lexeme: v}, {surface: práci, lexemes: [{lexeme: práca, base: true}, {lexeme: loc.sg}]}]
       reverse: Včera sme neboli v práci
   translations:
@@ -354,4 +352,78 @@ sentences:
       We weren't at work yesterday.
   provenance:
     author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.21
+  node: sk.cf08.not
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím dobrú knihu.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dobrú, lexemes: [{lexeme: dobrý, surface: dobr, base: true}, {lexeme: fs.acc,
+              surface: ú}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Vidím dobrú knihu
+  translations:
+    en: I (see|can see) the good book.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf08.22
+  node: sk.cf08.not
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dobrý brat je tu.
+      tokens: [{surface: Dobrý, lexemes: [{lexeme: dobrý, surface: Dobr, base: true}, {lexeme: ms.nom, surface: ý}]}, {surface: brat, lexemes: [{lexeme: brat, base: true},
+            {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
+      reverse: Dobrý brat je tu
+  translations:
+    en: The good brother is here.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf08.23
+  node: sk.cf08.not
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím tú izbu.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tú, lexemes: [{lexeme: ten, base: true}, {lexeme: fs.acc}]}, {surface: izbu,
+          lexemes: [{lexeme: izba, base: true}, {lexeme: acc.sg}]}]
+      reverse: Vidím tú izbu
+  translations:
+    en: I (see|can see) that room.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf08.24
+  node: sk.cf08.not
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Sestra je doma s vami.
+      tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: s, lexeme: s}, {surface: vami, lexemes: [{lexeme: vy.formal, base: true}, {lexeme: ins}]}]
+      reverse: Sestra je doma s vami
+  translations:
+    en: The sister is (at home|home) with you.
+  provenance:
+    author: llm:claude@sk-gates-vy
+    status: draft
+- id: s.cf08.25
+  node: sk.cf08.not
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Sestra píše dobrému bratovi.
+      tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: píše, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dobrému, lexemes: [
+            {lexeme: dobrý, surface: dobr, base: true}, {lexeme: mn.dat, surface: ému}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
+      reverse: Sestra píše dobrému bratovi
+  translations:
+    en: The sister is writing to (the|a) good brother.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
     status: draft

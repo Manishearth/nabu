@@ -22,7 +22,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: المطعم مسكر اليوم.
-      tokens: [{surface: المطعم, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: mat3am, surface: مطعم, base: true, n: 2}, {lexeme: sg}]}, {surface: مسكر, lexemes: [{lexeme: sakkar, base: true}, {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}, {surface: اليوم, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: yom, surface: يوم, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: المطعم, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: mat3am, surface: مطعم, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: مسكر, lexemes: [{lexeme: sakkar, base: true, n: 3}, {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}, {surface: اليوم, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: yom, surface: يوم, base: true, n: 5, head: 3, rel: obl}, {lexeme: sg}]}]
       reverse: المطعم مسكر اليوم
     apc-Latn/arabizi:
       text: el mat3am msakkar el yom.
@@ -95,7 +95,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: المطعم مفتوح كلّ يوم.
-      tokens: [{surface: المطعم, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: mat3am, surface: مطعم, base: true, n: 2}, {lexeme: sg}]}, {surface: مفتوح, lexemes: [{lexeme: fata7, base: true}, {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}, {surface: كلّ, lexeme: kell}, {surface: يوم, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: المطعم, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: mat3am, surface: مطعم, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: مفتوح, lexemes: [{lexeme: fata7, base: true, n: 3}, {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}, {surface: كلّ, lexeme: kell}, {surface: يوم, lexemes: [{lexeme: yom, base: true, n: 5, head: 3, rel: obl}, {lexeme: sg}]}]
       reverse: المطعم مفتوح كلّ يوم
     apc-Latn/arabizi:
       text: el mat3am maftu7 kell yom.
@@ -197,7 +197,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: اسمه مكتوب عالباب.
-      tokens: [{surface: اسمه, lexemes: [{lexeme: esm, surface: اسم, base: true}, {lexeme: sg}, {lexeme: poss-3ms, surface: ه}]}, {surface: مكتوب, lexemes: [{lexeme: katab, base: true}, {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}, {surface: عالباب, lexemes: [{lexeme: 3a, surface: ع, n: 4, head: 6, rel: case}, {lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: beb, surface: باب, base: true, n: 6}, {lexeme: sg}]}]
+      tokens: [{surface: اسمه, lexemes: [{lexeme: esm, surface: اسم, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: sg}, {lexeme: poss-3ms, surface: ه}]}, {surface: مكتوب, lexemes: [{lexeme: katab, base: true, n: 3}, {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}, {surface: عالباب, lexemes: [{lexeme: 3a, surface: ع, n: 4, head: 6, rel: case}, {lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: beb, surface: باب, base: true, n: 6, head: 3, rel: obl}, {lexeme: sg}]}]
       reverse: اسمه مكتوب عالباب
     apc-Latn/arabizi:
       text: esmo maktub 3al beb.
@@ -307,7 +307,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتي معزومة عالحفلة.
-      tokens: [{surface: إنتي, lexeme: enti}, {surface: معزومة, lexemes: [{lexeme: 3azam, base: true}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}, {surface: عالحفلة, lexemes: [{lexeme: 3a, surface: ع, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: 7afle, surface: حفلة, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: إنتي, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: معزومة, lexemes: [{lexeme: 3azam, base: true, n: 2}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}, {surface: عالحفلة, lexemes: [{lexeme: 3a, surface: ع, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: 7afle, surface: حفلة, base: true, n: 5, head: 2, rel: obl}, {lexeme: sg}]}]
       reverse: '[إنتي] معزومة عالحفلة'
     apc-Latn/arabizi:
       text: enti ma3zume 3al 7afle.
@@ -387,6 +387,137 @@ sentences:
       reverse: el kahraba kenet ma2tu3a kell el nhar
   translations:
     en: The (power|electricity) was (out|off|cut off) all day.
+- id: s.closed.26
+  node: apc.closed.was
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: قبلما تنام، سكّر الباب.
+      tokens: [{surface: قبلما, lexeme: 2abelma}, {surface: تنام, lexemes: [{lexeme: sub}, {lexeme: impf-2, surface: ت}, {lexeme: nem, surface: نام, base: true}, {lexeme: ms.verb}], vocalized: تْنام}, {
+          surface: سكّر, lexemes: [{lexeme: sakkar, base: true}, {lexeme: imp}, {lexeme: ms.verb}], vocalized: سَكِّر}, {surface: الباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: beb, surface: باب,
+              base: true}, {lexeme: sg}]}]
+      reverse: قبلما تنام، سكّر الباب
+    apc-Latn/arabizi:
+      text: 2abelma tnem, sakker el beb.
+      tokens: [{surface: 2abelma, lexeme: 2abelma}, {surface: tnem, lexemes: [{lexeme: sub}, {lexeme: impf-2, surface: t}, {lexeme: nem, surface: nem, base: true}, {lexeme: ms.verb}]}, {surface: sakker,
+          lexemes: [{lexeme: sakkar, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: beb, lexemes: [{lexeme: beb, base: true}, {lexeme: sg}]}]
+      reverse: 2abelma tnem, sakker el beb
+  translations:
+    en: Before you (sleep|go to bed), (close|shut) the door.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.closed.27
+  node: apc.closed.was
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الكهربا معطلة.
+      tokens: [{surface: الكهربا, lexemes: [{lexeme: el, surface: ال}, {lexeme: kahraba, surface: كهربا, base: true}, {lexeme: sg}]}, {surface: معطلة, lexemes: [{lexeme: m3attal, surface: معطل, base: true},
+            {lexeme: fs, surface: ة}], vocalized: مْعَطّْلِة}]
+      reverse: الكهربا معطلة
+    apc-Latn/arabizi:
+      text: el kahraba m3attle.
+      tokens: [{surface: el, lexeme: el}, {surface: kahraba, lexemes: [{lexeme: kahraba, base: true}, {lexeme: sg}]}, {surface: m3attle, lexemes: [{lexeme: m3attal, surface: m3attle, base: true}, {lexeme: fs}]}]
+      reverse: el kahraba m3attle
+  translations:
+    en: The (power|electricity) is (out|off|out of order).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.closed.28
+  node: apc.closed.open
+  forms:
+    apc-Arab/standard:
+      text: الطاولة مأخودة؟
+      tokens: [{surface: الطاولة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: tawle, surface: طاولة, base: true, n: 2}, {lexeme: sg}]}, {surface: مأخودة, lexemes: [{lexeme: akhad, base: true}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}]
+      reverse: الطاولة مأخودة
+    apc-Latn/arabizi:
+      text: el tawle ma2khude?
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: tawle, lexemes: [{lexeme: tawle, base: true, n: 2}, {lexeme: sg}]}, {surface: ma2khude, lexemes: [{lexeme: akhad, base: true}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}]
+      reverse: el tawle ma2khude
+  translations:
+    en: Is the table taken?
+  provenance:
+    author: llm:claude@apc-345-hamza-v1
+    status: draft
+- id: s.closed.29
+  node: apc.closed.was
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الخبز مأكول.
+      tokens: [{surface: الخبز, lexemes: [{lexeme: el, surface: ال}, {lexeme: khebz, surface: خبز, base: true}, {lexeme: sg}]}, {surface: مأكول, lexemes: [{lexeme: akal, base: true}, {lexeme: ptcp}, {lexeme: ms},
+            {lexeme: pass}], vocalized: مَأْكول}]
+      reverse: الخبز مأكول
+    apc-Latn/arabizi:
+      text: el khebz ma2kul.
+      tokens: [{surface: el, lexeme: el}, {surface: khebz, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}, {surface: ma2kul, lexemes: [{lexeme: akal, base: true}, {lexeme: ptcp}, {lexeme: ms}, {
+              lexeme: pass}]}]
+      reverse: el khebz ma2kul
+  translations:
+    en: The bread (has been|is) eaten.
+  provenance:
+    author: llm:claude@apc-345-gates-v1
+    status: draft
+- id: s.closed.30
+  node: apc.closed.was
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الجبنة مأكولة؟
+      tokens: [{surface: الجبنة, lexemes: [{lexeme: el, surface: ال}, {lexeme: jebne, surface: جبنة, base: true}, {lexeme: sg}], vocalized: الجِّبْنِة}, {surface: مأكولة, lexemes: [{lexeme: akal, surface: مأكول,
+              base: true}, {lexeme: ptcp}, {lexeme: fs, surface: ة}, {lexeme: pass}], vocalized: مَأْكولِة}]
+      reverse: الجبنة مأكولة
+    apc-Latn/arabizi:
+      text: el jebne ma2kule?
+      tokens: [{surface: el, lexeme: el}, {surface: jebne, lexemes: [{lexeme: jebne, base: true}, {lexeme: sg}]}, {surface: ma2kule, lexemes: [{lexeme: akal, surface: ma2kule, base: true}, {lexeme: fs},
+            {lexeme: ptcp}, {lexeme: pass}]}]
+      reverse: el jebne ma2kule
+  translations:
+    en: (Has|Is) the cheese (been )?eaten?
+  provenance:
+    author: llm:claude@apc-345-gates-v1
+    status: draft
+- id: s.closed.31
+  node: apc.closed.was
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: كسرت الفنجان.
+      tokens: [{surface: كسرت, lexemes: [{lexeme: kasar, surface: كسر, base: true}, {lexeme: perf-3fs, surface: ت}], vocalized: كَسْرِت}, {surface: الفنجان, lexemes: [{lexeme: el, surface: ال}, {lexeme: fenjen,
+              surface: فنجان, base: true}, {lexeme: sg}]}]
+      reverse: كسرت الفنجان
+    apc-Latn/arabizi:
+      text: kasret el fenjen.
+      tokens: [{surface: kasret, lexemes: [{lexeme: kasar, surface: kasre, base: true}, {lexeme: perf-3fs, surface: t}]}, {surface: el, lexeme: el}, {surface: fenjen, lexemes: [{lexeme: fenjen, base: true},
+            {lexeme: sg}]}]
+      reverse: kasret el fenjen
+  translations:
+    en: She broke the cup.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
+- id: s.closed.32
+  node: apc.closed.was
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: منعتني.
+      tokens: [{surface: منعتني, lexemes: [{lexeme: mana3, surface: منع, base: true}, {lexeme: perf-3fs, surface: ت}, {lexeme: obj-1sg, surface: ني}], vocalized: مَنْعِتْني}]
+      reverse: منعتني
+    apc-Latn/arabizi:
+      text: man3etni.
+      tokens: [{surface: man3etni, lexemes: [{lexeme: mana3, surface: man3e, base: true}, {lexeme: perf-3fs, surface: t}, {lexeme: obj-1sg, surface: ni}]}]
+      reverse: man3etni
+  translations:
+    en: She stopped me.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
 stories:
 - id: apc.story.closed
   node: apc.closed.story
@@ -424,7 +555,7 @@ stories:
       forms:
         apc-Arab/standard:
           text: المَطْعَم مْسَكَّر اليوم.
-          tokens: [{surface: المَطْعَم, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: mat3am, surface: مَطْعَم, base: true, n: 2}, {lexeme: sg}]}, {surface: مْسَكَّر, lexemes: [{lexeme: sakkar, base: true}, {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}, {surface: اليوم, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: yom, surface: يوم, base: true, n: 5}, {lexeme: sg}]}]
+          tokens: [{surface: المَطْعَم, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: mat3am, surface: مَطْعَم, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: مْسَكَّر, lexemes: [{lexeme: sakkar, base: true, n: 3}, {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}, {surface: اليوم, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: yom, surface: يوم, base: true, n: 5, head: 3, rel: obl}, {lexeme: sg}]}]
         apc-Latn/arabizi:
           text: el mat3am msakkar el yom.
           tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: mat3am, lexemes: [{lexeme: mat3am, base: true, n: 2}, {lexeme: sg}]}, {surface: msakkar, lexemes: [{lexeme: sakkar, base: true}, {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}, {surface: el, lexeme: el, n: 4, head: 5, rel: det}, {surface: yom, lexemes: [{lexeme: yom, base: true, n: 5}, {lexeme: sg}]}]
@@ -446,7 +577,7 @@ stories:
       forms:
         apc-Arab/standard:
           text: الدِّكّانِة مَفْتوحَة، بَسّ الكَهْرَبا مَقْطوعَة.
-          tokens: [{surface: الدِّكّانِة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: dekkene, surface: دِّكّانِة, base: true, n: 2}, {lexeme: sg}]}, {surface: مَفْتوحَة, lexemes: [{lexeme: fata7, base: true}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}, {surface: بَسّ, lexeme: bas}, {surface: الكَهْرَبا, lexemes: [{lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: kahraba, surface: كَهْرَبا, base: true, n: 6}, {lexeme: sg}]}, {surface: مَقْطوعَة, lexemes: [{lexeme: 2ata3, base: true}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}]
+          tokens: [{surface: الدِّكّانِة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: dekkene, surface: دِّكّانِة, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: مَفْتوحَة, lexemes: [{lexeme: fata7, base: true, n: 3}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}, {surface: بَسّ, lexeme: bas}, {surface: الكَهْرَبا, lexemes: [{lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: kahraba, surface: كَهْرَبا, base: true, n: 6, head: 7, rel: nsubj}, {lexeme: sg}]}, {surface: مَقْطوعَة, lexemes: [{lexeme: 2ata3, base: true, n: 7}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}]
         apc-Latn/arabizi:
           text: el dekkene maftu7a, bas el kahraba ma2tu3a.
           tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: dekkene, lexemes: [{lexeme: dekkene, base: true, n: 2}, {lexeme: sg}]}, {surface: maftu7a, lexemes: [{lexeme: fata7, base: true}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}, {surface: bas, lexeme: bas}, {surface: el, lexeme: el, n: 5, head: 6, rel: det}, {surface: kahraba, lexemes: [{lexeme: kahraba, base: true, n: 6}, {lexeme: sg}]}, {surface: ma2tu3a, lexemes: [{lexeme: 2ata3, base: true}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}]

@@ -2,8 +2,10 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-16
-- Amended by: [0141](0141-minimal-ruby.md) (a third choice: what the script leaves unwritten over words read before)
+- Amended by: [0141](0141-minimal-ruby.md) (a third choice: what the script leaves unwritten over words read before),
+  [0134](0134-required-marks.md) (Marks an answer must write: a transliteration's vowels)
 - Amended by: [ADR 0132](0132-a-choice-asks-one-thing.md)'s amendment of 2026-11-21 (a choice's words keep or lose their readings together)
+- Amended 2026-12-27 (Accepted, the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)): Jyutping too is typed only once read right by choice (below)
 - Amended by ADRs 0145–0151 (accepted 2026-11-20): [0148](0148-projections-and-misses.md) (a scheme's `variants`
   become stated correspondences; built 2026-11-22, ADR 0153: `variants` are gone)
 
@@ -209,3 +211,18 @@ asked word's would not give the answer, and showed the sentence with readings of
   word does (`emphasis` joins `highlight` and `pressed` in <T>).
 - vocalize and vocalize-build still show their sentence bare: they take the marks off its letters, which the
   readings' bases spell.
+
+## Amendment: Jyutping too is typed only once read right by choice (2026-12-27, Accepted)
+
+"Typed once read right by choice" left Jyutping's typed cards as they were: a word's Jyutping could be asked typed in
+the lesson that introduced it. On yue's closed-first track simulated learners got 79.3% of all cards right, below the
+planner's 80–90% ([#641](https://github.com/iwsfutcmd/nabu/issues/641)). These cards were the cause: 7.7% of the cards
+there, 32% of them right. No other kind of card was both so common and so often missed.
+
+- **The rule holds for every scheme now:** a reading is typed only once it was read right by choice, on a later day than
+  the word was met.
+- **What it does to success** (four simulated learners, 30 days): the closed-first track 83.1% from 79.3%, the main track
+  84.5% from 82.2%. No other course has a scheme typed syllable by syllable, so none changes.
+- **What it costs:** in the first month typing Jyutping becomes rare (0.3% of the closed-first track's cards, 0.1% of the
+  main track's), as few words have been read right by choice by then. Choosing a reading stays as common as it was. A
+  learner who wants to write Jyutping has yue-Latn/jyutping (ADR 0126).

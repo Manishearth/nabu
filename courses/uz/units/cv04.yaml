@@ -1111,12 +1111,16 @@ sentences:
       text: Bu divan yaqin ekan.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: divan, lexemes: [{lexeme: divan, base: true}, {lexeme: nom}]}, {surface: yaqin, lexeme: yaqin}, {surface: ekan,
           lexeme: ekan}]
-      reverse: Bu divan yaqin ekan
+      reverse: |-
+        Bu divan yaqin ekan
+        Shu divan yaqin ekan
     uz-Cyrl/standard:
       text: Бу диван яқин экан.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: диван, lexemes: [{lexeme: divan, base: true}, {lexeme: nom}]}, {surface: яқин, lexeme: yaqin}, {surface: экан,
           lexeme: ekan}]
-      reverse: Бу диван яқин экан
+      reverse: |-
+        Бу диван яқин экан
+        Шу диван яқин экан
   translations:
     en: This (sofa|couch) (is|turns out to be) (near|close).
   provenance:

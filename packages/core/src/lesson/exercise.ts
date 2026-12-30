@@ -42,6 +42,8 @@ export type TemplateId =
   | "word-write"
   // A word and its parts (ADR 0152): built from them, and taken apart.
   | "parts-whole"
+  | "word-build"
+  | "tell-apart"
   | "whole-parts"
   // Sentences composed by the rules (ADR 0171): one changed, and one asked by its words' glosses.
   | "transform"
@@ -395,6 +397,45 @@ export interface PartsWhole extends Common {
 }
 
 /**
+ * A word built from its parts that the course never writes (ADR 0172 §4, 3): a word the learner knows, with
+ * endings met on other words. It stands alone: no sentence of the course has it (`item` is its id in its unit's `builds`).
+ */
+export interface WordBuild extends Common {
+  readonly template: "word-build";
+  /** The word's parts, in the word's order. */
+  readonly wordParts: readonly WordPart[];
+  /** The word itself: the answer. */
+  readonly whole: TaggedText;
+  /** The word, and the spellings of it the orthography takes, as an accept set. */
+  readonly accept: string;
+}
+
+/** A word with its endings, beside its own word: *park*, *parkka*. */
+export interface MetWord {
+  readonly base: TaggedText;
+  readonly whole: TaggedText;
+}
+
+/**
+ * A word told apart from what it would be with one of its rules come out otherwise (ADR 0172 §4, 2): its parts, and
+ * options that differ only there (*parkka*, *parkga*). It stands alone, as a word to build does (`item`: its id in its
+ * unit's `contrasts`).
+ */
+export interface TellApart extends Common {
+  readonly template: "tell-apart";
+  /**
+   * Words met before to meet the rule on (§4, 1): some that take it, and one that does not. Shown above, crediting
+   * nothing; absent where the course has written no other word that takes it by then.
+   */
+  readonly meet?: { readonly like: readonly MetWord[]; readonly unlike?: MetWord | undefined } | undefined;
+  /** The word's parts, in the word's order. */
+  readonly wordParts: readonly WordPart[];
+  /** The word, and spellings that are none of it: no reading shown on any, which only the word would have. */
+  readonly options: readonly TaggedText[];
+  readonly answer: number;
+}
+
+/**
  * Whole to parts (ADR 0152): a sentence with one word marked. The learner picks that word's parts
  * (its base lexeme, and the form and other lexemes it carries here) among others; every part, and no other.
  * What the sentence means is shown once the card is answered: before, it would name the parts.
@@ -468,6 +509,8 @@ export interface Transform extends Common {
   readonly canonical: TaggedText;
   /** The tokens of `canonical` that are not the sentence's: what the card asks (its other words are shown). */
   readonly changed: readonly number[];
+  /** Known to be absurd (ADR 0186: its swap's `absurd`): once answered, the card says it is deliberately silly. */
+  readonly absurd?: true | undefined;
 }
 
 /** A word of a sentence by its glosses (ADR 0171): each piece's, in the word's order, a bound lexeme by its label. */
@@ -491,6 +534,8 @@ export interface ComposeGloss extends Common {
   readonly situation?: string | undefined;
   readonly accept: string;
   readonly canonical: TaggedText;
+  /** Known to be absurd (ADR 0186: its swap's `absurd`): once answered, the card says it is deliberately silly. */
+  readonly absurd?: true | undefined;
 }
 
 /** What a gate card tests (ADR 0173): a target its sentence's tests name, in one direction. */
@@ -682,6 +727,8 @@ export type Exercise =
   | VocalizeBuild
   | Transcribe
   | PartsWhole
+  | WordBuild
+  | TellApart
   | WholeParts
   | Transform
   | ComposeGloss

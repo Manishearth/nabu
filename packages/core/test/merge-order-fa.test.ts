@@ -1,5 +1,5 @@
 /**
- * fa's order follows from what each of its affixes merges onto (ADR 0158 §2; docs/rules/fa.md): after the stem its
+ * fa's order follows from what each of its affixes merges onto (ADR 0158 §2; packages/katantra/languages/fa/notes/rules.md): after the stem its
  * tense (a zero that chooses the stem), then the person; before it mi- or be-, and na- outside them (ne-mi-ravam);
  * a noun's plural before the indefinite, a possessive or the ezafe (ADR 0166: they lack what those bring). Every fa
  * token that writes a base and two lexemes or more, the lexemes that merge picked in any order, is put back by
@@ -25,7 +25,7 @@ const ordersOf = (ids: readonly string[]): readonly (readonly string[])[] => {
 };
 
 it("puts every fa token's lexemes, picked in any order, back as the token writes them", () => {
-  const fa = compileLanguage(read("lexicons/fa/language.yaml") as never, read("lexicons/fa/lexemes.yaml") as never);
+  const fa = compileLanguage(read("packages/katantra/languages/fa/language.yaml") as never, read("packages/katantra/languages/fa/lexemes.yaml") as never);
   if (!fa.ok) throw new Error(String(fa.error));
   const tokens = new Map<string, readonly WrittenLexeme[]>();
   const visit = (node: unknown): void => {

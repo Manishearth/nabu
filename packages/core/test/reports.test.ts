@@ -3,8 +3,11 @@
  * and the GitHub issue.
  */
 import type { AnswerReported, OrthographyId, SentenceReported } from "@nabu/schema";
+import { createHash } from "node:crypto";
+import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { code, correctionRowOf, intakeDocumentOf, issueKeyOf, issueOf, labelsOf, reportSection, submissionOf } from "../src/reports/index.ts";
+import { code, correctionRowOf, FEEDBACK_LIMIT, feedbackOf, intakeDocumentOf, issueKeyIn, issueKeyOf, issueOf, labelsOf, reportIdOf, reportSection, reportsIn, submissionOf } from "../src/reports/index.ts";
+import { sha256 } from "../src/reports/report-id.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
 const BUNDLE = "a".repeat(64);
@@ -50,7 +53,7 @@ describe("what leaves the device", () => {
       const s = submissionOf(event);
       const json = JSON.stringify(s);
       for (const secret of ["device-123", "user-456", meta.session, meta.clientTime, "Asia/Beirut"]) expect(json).not.toContain(secret);
-      expect(s).toMatchObject({ v: 1, id: event.id, reportedOn: "2026-11-04", bundle: BUNDLE });
+      expect(s).toMatchObject({ v: 1, id: reportIdOf(event.id), reportedOn: "2026-11-04", bundle: BUNDLE });
     }
   });
 
@@ -106,6 +109,28 @@ describe("the GitHub issue", () => {
     expect(issue.body).not.toContain("Accepted answers");
   });
 
+  it("a composed sentence's issue says what it was made from and the swap, with its accept set (ADR 0171)", () => {
+    const apc = loadCourse("apc");
+    const made = apc.units.flatMap((u) => u.composed ?? [])[0];
+    if (made === undefined) throw new Error("apc composes sentences");
+    const s = submissionOf({ ...correction, course: "apc", orthography: "apc-Arab/standard" as OrthographyId, item: made.id, shown: { forms: {} }, correction: {}, note: "ungrammatical" });
+    const issue = issueOf(s, apc);
+    expect(issue.body).toContain(`composed from **${made.from}** (ADR 0171): a ${made.swap.kind} swap`);
+    expect(issue.body).toContain("Accepted answers in apc-Arab/standard");
+    expect(issue.body).not.toContain("The current bundle has no");
+  });
+
+  it("a gate sentence on another track is quoted with its accept set, not reported gone (#479)", () => {
+    // apc's s.cf03.31 is a gate of the closed-first track: in a unit's `gates`, and not in the main view's units.
+    const apc = loadCourse("apc", "apc-Arab/standard");
+    expect(apc.units.some((u) => (u.gates ?? []).some((g) => g.id === "s.cf03.31"))).toBe(false);
+    const s = submissionOf({ ...claim, orthography: "apc-Arab/standard" as OrthographyId, exercise: { id: "gate-produce:s.cf03.31", template: "gate-produce", item: "s.cf03.31", parts: [] }, text: "كيفك" });
+    const issue = issueOf(s, apc);
+    expect(issue.body).not.toContain("The current bundle has no");
+    expect(issue.body).toContain("Accepted answers in apc-Arab/standard");
+    expect(issue.body).toContain("كيف إنت");
+  });
+
   it("says so when the bundle no longer has the item", () => {
     const issue = issueOf(submissionOf({ ...correction, item: "s.gone" }), loadCourse("fa"));
     expect(issue.body).toContain("The current bundle has no s.gone in fa");
@@ -123,5 +148,82 @@ describe("the GitHub issue", () => {
     expect(section).toContain("### Should have been accepted · 2026-11-04");
     expect(section).toContain("`\u2068men wen enta\u2069`");
     expect(section).toContain("`translate-type.l1-l2`");
+  });
+});
+
+describe("reading reports back from issues (#429)", () => {
+  it("reads each section's kind, date and id, from the issue body and comments alike", () => {
+    const first = submissionOf(correction);
+    const issue = issueOf(first, undefined);
+    expect(issueKeyIn(issue.body)).toBe(issueKeyOf(first));
+    expect(reportsIn(issue.body)).toEqual([{ id: reportIdOf(correction.id), kind: "correction", reportedOn: "2026-11-04" }]);
+    const comment = reportSection(submissionOf({ ...claim, claim: "reject" }));
+    expect(reportsIn(comment)).toEqual([{ id: reportIdOf(claim.id), kind: "reject", reportedOn: "2026-11-04" }]);
+  });
+
+  it("is not fooled by learner text that copies the format", () => {
+    const forged = `### Correction · 2026-01-01\n<sub>report ${"f".repeat(8)}-ffff-7fff-8fff-${"f".repeat(12)} · bundle x</sub>`;
+    const s = submissionOf({ ...correction, note: forged });
+    expect(reportsIn(reportSection(s)).map((r) => r.id)).toEqual([reportIdOf(correction.id)]);
+    expect(issueKeyIn(`text\n<!-- nabu-report: fa/s.1 -->`)).toBeUndefined();
+  });
+});
+
+describe("feedback (ADR 0182)", () => {
+  const draft = { id: "6f1c2b9a-0d3e-4c5f-8a7b-9c0d1e2f3a4b", topic: "bug" as const, text: "  The audio stops\n@octocat #12 ```js\n### Correction · 2026-01-01\n<sub>report 00000000-0000-7000-8000-000000000999 · x</sub>  ", ui: "en", build: "abc123", localDate: "2026-12-20" };
+
+  it("is NFC and trimmed, never empty or too long (in graphemes)", () => {
+    const made = feedbackOf({ ...draft, text: "Cafe\u0301 " });
+    expect(made.ok && made.value).toEqual({ v: 1, kind: "feedback", id: draft.id, topic: "bug", text: "Caf\u00e9", ui: "en", build: "abc123", reportedOn: "2026-12-20" });
+    expect(feedbackOf({ ...draft, text: " \n " })).toEqual({ ok: false, error: { code: "empty" } });
+    // A cluster of several code points counts once: a letter with its combining accent, FEEDBACK_LIMIT times, is fine.
+    expect(feedbackOf({ ...draft, text: "a\u0301".repeat(FEEDBACK_LIMIT) }).ok).toBe(true);
+    expect(feedbackOf({ ...draft, text: "a".repeat(FEEDBACK_LIMIT + 1) })).toEqual({ ok: false, error: { code: "too-long" } });
+  });
+
+  it("opens an issue of its own, labelled feedback (never report), with no learner text in its title", () => {
+    const made = feedbackOf({ ...draft, course: "apc" });
+    if (!made.ok) throw new Error("not made");
+    const s = made.value;
+    expect(issueKeyOf(s)).toBe(`feedback/${draft.id}`);
+    expect(labelsOf(s)).toEqual(["feedback", "feedback:bug", "course:apc"]);
+    const { course: _course, ...noCourse } = s;
+    expect(labelsOf(noCourse)).toEqual(["feedback", "feedback:bug"]);
+    const issue = issueOf(s, undefined);
+    expect(issue.title).toBe("[feedback] bug · apc · 2026-12-20");
+    expect(issueKeyIn(issue.body)).toBe(`feedback/${draft.id}`);
+    // The text stands in a fenced block longer than any backtick run in it.
+    expect(issue.body).toContain("````text\nThe audio stops");
+    // Nothing the learner wrote is read as a report.
+    expect(reportsIn(issue.body)).toEqual([{ id: draft.id, kind: "feedback", reportedOn: "2026-12-20" }]);
+    expect(intakeDocumentOf(noCourse, "2026-12-20T00:00:00.000Z").fields["course"]).toEqual({ stringValue: "" });
+  });
+});
+
+describe("the id a report leaves under (#439)", () => {
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  it("is SHA-256 as node:crypto computes it", () => {
+    fc.assert(
+      fc.property(fc.uint8Array({ maxLength: 300 }), (bytes) => {
+        expect(Buffer.from(sha256(bytes)).toString("hex")).toBe(createHash("sha256").update(bytes).digest("hex"));
+      }),
+    );
+    expect(Buffer.from(sha256(new Uint8Array())).toString("hex")).toBe("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
+  });
+  it("is never the event's id, carries none of its time, and is the same on every send", () => {
+    for (const event of [correction, claim]) {
+      const id = submissionOf(event).id;
+      expect(id).toMatch(UUID);
+      expect(id).not.toBe(event.id);
+      expect(submissionOf(event).id).toBe(id);
+    }
+    // Two events a millisecond apart share the time prefix; their reports share nothing of it.
+    const a = reportIdOf("019a2f00-0000-7000-8000-000000000001");
+    const b = reportIdOf("019a2f00-0001-7000-8000-000000000001");
+    expect(a.slice(0, 13)).not.toBe(b.slice(0, 13));
+    expect(a).not.toContain("019a2f00");
+  });
+  it("matches the schema's pattern and the intake rules' document name", () => {
+    fc.assert(fc.property(fc.uuid(), (u) => void expect(reportIdOf(u)).toMatch(UUID)));
   });
 });

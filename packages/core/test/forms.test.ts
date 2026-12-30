@@ -71,8 +71,10 @@ describe("a lexeme with a paradigm (apc)", () => {
 
   it("lists every cell the course's tokens make (ra7's participle): no cell waits for a value to be taught (ADR 0159)", () => {
     const forms = lexemeForms(latn, "lexeme:ra7");
-    const cells = latn.lexicon.cells?.["VERB"] ?? [];
+    // ra7 is hollow: its passive participle is a gap (the hollow class's `passive` stem is none, #445), no cell of it.
+    const cells = (latn.lexicon.cells?.["VERB"] ?? []).filter((c) => !c.split(";").includes("Voice=Pass"));
     expect(forms?.rows.slice(0, cells.length).map((r) => r.cell)).toEqual(cells);
+    expect(forms?.rows.some((r) => r.feats["Voice"] === "Pass")).toBe(false);
     expect(forms?.rows.slice(0, cells.length).some((r) => r.feats["Aspect"] === "Part" && r.attested)).toBe(true);
   });
 
@@ -176,7 +178,7 @@ describe("a form written more than one way", () => {
 
   it("is one spelling where the profile reads both alike: chg's scribes' letters (ʿāliminizlar, written with and without ی)", () => {
     const chg = loadCourse("chg");
-    // -iŋizlar is the possessive "your, of several" (poss2 -iŋiz + poss.pl -lar), the word in the nominative (docs/rules/chg.md).
+    // -iŋizlar is the possessive "your, of several" (poss2 -iŋiz + poss.pl -lar), the word in the nominative (packages/katantra/languages/chg/notes/rules.md).
     const cell = "Case=Nom;Number[psor]=Plur;Person[psor]=2;Polite=Form";
     // The course writes it both ways, with one reading.
     const written = writing(chg, "lexeme:alim").filter(({ text, at }) => formCellAt(chg, text, at, "lexeme:alim") === cell);

@@ -10,8 +10,8 @@ cefr: A2
 nodes:
 - {id: grc.u08.we-owe, kind: lesson, introduces: ['lexeme:asklepios', 'lexeme:alektryon', 'lexeme:opheilo']}
 - {id: grc.u08.pay-it, kind: lesson, introduces: ['lexeme:apodidomi', 'lexeme:ameleo', 'lexeme:aor.sub']}
-- {id: grc.u08.it-shall-be-done, kind: lesson, introduces: ['lexeme:dir.pl']}
-- {id: grc.u08.see-whether, kind: lesson, introduces: ['lexeme:horao', 'lexeme:ei', 'lexeme:tis.indef', 'lexeme:allos', 'lexeme:theos']}
+- {id: grc.u08.it-shall-be-done, kind: lesson, introduces: ['lexeme:np.dir']}
+- {id: grc.u08.see-whether, kind: lesson, introduces: ['lexeme:horao', 'lexeme:ei', 'lexeme:tis.indef', 'lexeme:allos', 'lexeme:theos', 'lexeme:fp.acc']}
 - {id: grc.u08.story, kind: story}
 sentences:
 - id: s.08.1
@@ -19,7 +19,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ Ἀσκληπιός.
-      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: Ἀσκληπιός, lexemes: [{lexeme: asklepios, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓σκληπῐός}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: Ἀσκληπιός, lexemes: [{lexeme: asklepios, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓σκληπῐός}}]
       reverse: ὁ Ἀσκληπιός
   translations:
     en: Asclepius.
@@ -28,7 +28,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ ἀλεκτρυών.
-      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀλεκτρυών, lexemes: [{lexeme: alektryon, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓λεκτρῠών}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: ἀλεκτρυών, lexemes: [{lexeme: alektryon, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓λεκτρῠών}}]
       reverse: ὁ ἀλεκτρυών
   translations:
     en: The (rooster|cock).
@@ -68,7 +68,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τῷ Ἀσκληπιῷ ὀφείλομεν ἀλεκτρυόνα.
-      tokens: [{surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: Ἀσκληπιῷ, lexemes: [{lexeme: asklepios, base: true, n: 2}, {lexeme: dat.sg}], readings: {attic: Ᾰ̓σκληπῐῷ}}, {surface: ὀφείλομεν, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ὀφείλομεν}}, {surface: ἀλεκτρυόνα, lexemes: [{lexeme: alektryon, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓λεκτρῠόνᾰ}}]
+      tokens: [{surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: mn.dat}], readings: {attic: τῷ}}, {surface: Ἀσκληπιῷ, lexemes: [{lexeme: asklepios, base: true, n: 2}, {lexeme: dat.sg}], readings: {attic: Ᾰ̓σκληπῐῷ}}, {surface: ὀφείλομεν, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ὀφείλομεν}}, {surface: ἀλεκτρυόνα, lexemes: [{lexeme: alektryon, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓λεκτρῠόνᾰ}}]
       reverse: |-
         τῷ Ἀσκληπιῷ ὀφείλομεν ἀλεκτρυόνα
         ὀφείλομεν τῷ Ἀσκληπιῷ ἀλεκτρυόνα
@@ -87,7 +87,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί ὀφείλεις;
-      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: ὀφείλεις, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ὀφείλεις}}]
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}, {surface: ὀφείλεις, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ὀφείλεις}}]
       reverse: τί ὀφείλεις
   translations:
     en: What do you owe?
@@ -96,7 +96,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τῷ Κρίτωνι ὀφείλω.
-      tokens: [{surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: Κρίτωνι, lexemes: [{lexeme: kriton, base: true, n: 2}, {lexeme: dat.sg}], readings: {attic: Κρῐ́τωνῐ}}, {surface: ὀφείλω, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὀφείλω}}]
+      tokens: [{surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: mn.dat}], readings: {attic: τῷ}}, {surface: Κρίτωνι, lexemes: [{lexeme: kriton, base: true, n: 2}, {lexeme: dat.sg}], readings: {attic: Κρῐ́τωνῐ}}, {surface: ὀφείλω, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὀφείλω}}]
       reverse: |-
         τῷ Κρίτωνι ὀφείλω
         ὀφείλω τῷ Κρίτωνι
@@ -158,7 +158,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὸν ἀλεκτρυόνα ἀπόδοτε τῷ Ἀσκληπιῷ.
-      tokens: [{surface: τὸν, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: acc.sg}], readings: {attic: τὸν}}, {surface: ἀλεκτρυόνα, lexemes: [{lexeme: alektryon, base: true, n: 2}, {lexeme: acc.sg}], readings: {attic: ᾰ̓λεκτρῠόνᾰ}}, {surface: ἀπόδοτε, lexemes: [{lexeme: apodidomi, base: true}, {lexeme: aor.stem}, {lexeme: imp.2pl}], readings: {attic: ᾰ̓πόδοτε}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: Ἀσκληπιῷ, lexemes: [{lexeme: asklepios, base: true, n: 5}, {lexeme: dat.sg}], readings: {attic: Ᾰ̓σκληπῐῷ}}]
+      tokens: [{surface: τὸν, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: ms.acc}], readings: {attic: τὸν}}, {surface: ἀλεκτρυόνα, lexemes: [{lexeme: alektryon, base: true, n: 2}, {lexeme: acc.sg}], readings: {attic: ᾰ̓λεκτρῠόνᾰ}}, {surface: ἀπόδοτε, lexemes: [{lexeme: apodidomi, base: true}, {lexeme: aor.stem}, {lexeme: imp.2pl}], readings: {attic: ᾰ̓πόδοτε}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: mn.dat}], readings: {attic: τῷ}}, {surface: Ἀσκληπιῷ, lexemes: [{lexeme: asklepios, base: true, n: 5}, {lexeme: dat.sg}], readings: {attic: Ᾰ̓σκληπῐῷ}}]
       reverse: |-
         τὸν ἀλεκτρυόνα ἀπόδοτε τῷ Ἀσκληπιῷ
         ἀπόδοτε τῷ Ἀσκληπιῷ τὸν ἀλεκτρυόνα
@@ -188,7 +188,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ταῦτα.
-      tokens: [{surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ταῦτᾰ}}]
+      tokens: [{surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: np.dir}], readings: {attic: ταῦτᾰ}}]
       reverse: ταῦτα
   translations:
     en: (These things|This|That).
@@ -197,7 +197,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἔσται.
-      tokens: [{surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}]
+      tokens: [{surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg.mid}], readings: {attic: ἔσται}}]
       reverse: ἔσται
   translations:
     en: (It will be|It shall be|It will be done|It shall be done).
@@ -206,7 +206,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ταῦτα ἔσται.
-      tokens: [{surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ταῦτᾰ}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}]
+      tokens: [{surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: np.dir}], readings: {attic: ταῦτᾰ}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg.mid}], readings: {attic: ἔσται}}]
       reverse: |-
         ταῦτα ἔσται
         ἔσται ταῦτα
@@ -217,7 +217,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἀλλὰ ταῦτα ἔσται.
-      tokens: [{surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ταῦτᾰ}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}]
+      tokens: [{surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: np.dir}], readings: {attic: ταῦτᾰ}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg.mid}], readings: {attic: ἔσται}}]
       reverse: ἀλλὰ ταῦτα ἔσται
   translations:
     en: (Well|Yes|All right), (it shall be done|it will be done|so it shall be).
@@ -226,7 +226,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ταῦτα λέγει.
-      tokens: [{surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ταῦτᾰ}}, {surface: λέγει, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: λέγει}}]
+      tokens: [{surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: np.dir}], readings: {attic: ταῦτᾰ}}, {surface: λέγει, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: λέγει}}]
       reverse: |-
         ταῦτα λέγει
         λέγει ταῦτα
@@ -237,7 +237,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἔσται ἡμέρα.
-      tokens: [{surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}, {surface: ἡμέρα, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.sg}], readings: {attic: ἡμέρᾱ}}]
+      tokens: [{surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg.mid}], readings: {attic: ἔσται}}, {surface: ἡμέρα, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.sg}], readings: {attic: ἡμέρᾱ}}]
       reverse: |-
         ἔσται ἡμέρα
         ἡμέρα ἔσται
@@ -268,18 +268,32 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὴν θάλατταν ὁρῶ.
-      tokens: [{surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: θάλατταν, lexemes: [{lexeme: thalatta, base: true, n: 2}, {lexeme: acc.sg}], readings: {attic: θᾰ́λᾰττᾰν}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      tokens: [{surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: θάλατταν, lexemes: [{lexeme: thalatta, base: true, n: 2}, {lexeme: acc.sg}], readings: {attic: θᾰ́λᾰττᾰν}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
       reverse: |-
         τὴν θάλατταν ὁρῶ
         ὁρῶ τὴν θάλατταν
   translations:
     en: I (see|can see) the sea.
+- id: s.08.91
+  node: grc.u08.see-whether
+  forms:
+    grc-Grek/polytonic:
+      text: τὰς ἀδελφὰς ὁρῶ.
+      tokens: [{surface: τὰς, lexemes: [{lexeme: ho, base: true}, {lexeme: fp.acc}], readings: {attic: τᾱ̀ς}}, {surface: ἀδελφὰς, lexemes: [{lexeme: adelphe, base: true}, {lexeme: acc.pl}], readings: {attic: ᾰ̓δελφᾱ̀ς}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      reverse: |-
+        τὰς ἀδελφὰς ὁρῶ
+        ὁρῶ τὰς ἀδελφάς
+  translations:
+    en: I (see|can see) the sisters.
+  provenance:
+    author: llm:claude@grc-endings-katantra-9
+    status: draft
 - id: s.08.24
   node: grc.u08.see-whether
   forms:
     grc-Grek/polytonic:
       text: ἄλλο τι.
-      tokens: [{surface: ἄλλο, lexemes: [{lexeme: allos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: ᾰ̓́λλο}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}]
+      tokens: [{surface: ἄλλο, lexemes: [{lexeme: allos, base: true}, {lexeme: ns.dir}], readings: {attic: ᾰ̓́λλο}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ}}]
       reverse: ἄλλο τι
   translations:
     en: (Something|Anything) else.
@@ -290,7 +304,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὅρα εἴ τι ἄλλο λέγεις.
-      tokens: [{surface: ὅρα, lexemes: [{lexeme: horao, base: true}, {lexeme: imp.2sg}], readings: {attic: ὅρᾱ}}, {surface: εἴ, lexeme: ei, readings: {attic: εἴ}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: ἄλλο, lexemes: [{lexeme: allos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: ᾰ̓́λλο}}, {surface: λέγεις, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: λέγεις}}]
+      tokens: [{surface: ὅρα, lexemes: [{lexeme: horao, base: true}, {lexeme: imp.2sg}], readings: {attic: ὅρᾱ}}, {surface: εἴ, lexeme: ei, readings: {attic: εἴ}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ}}, {surface: ἄλλο, lexemes: [{lexeme: allos, base: true}, {lexeme: ns.dir}], readings: {attic: ᾰ̓́λλο}}, {surface: λέγεις, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: λέγεις}}]
       reverse: ὅρα εἴ τι ἄλλο λέγεις
   translations:
     en: (See|Look|Consider) (if|whether) you (say|are saying|have to say|want to say) anything else.
@@ -299,7 +313,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἄλλος στρατιώτης.
-      tokens: [{surface: ἄλλος, lexemes: [{lexeme: allos, base: true, n: 1, head: 2, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ᾰ̓́λλος}}, {surface: στρατιώτης, lexemes: [{lexeme: stratiotes, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: στρᾰτῐώτης}}]
+      tokens: [{surface: ἄλλος, lexemes: [{lexeme: allos, base: true, n: 1, head: 2, rel: amod}, {lexeme: ms.nom}], readings: {attic: ᾰ̓́λλος}}, {surface: στρατιώτης, lexemes: [{lexeme: stratiotes, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: στρᾰτῐώτης}}]
       reverse: ἄλλος στρατιώτης
   translations:
     en: Another soldier.
@@ -308,7 +322,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ θεός.
-      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: θεός, lexemes: [{lexeme: theos, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: θεός}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: θεός, lexemes: [{lexeme: theos, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: θεός}}]
       reverse: ὁ θεός
   translations:
     en: The god.
@@ -317,7 +331,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ Ἀσκληπιὸς θεός ἐστιν.
-      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: Ἀσκληπιὸς, lexemes: [{lexeme: asklepios, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓σκληπῐὸς}}, {surface: θεός, lexemes: [{lexeme: theos, base: true}, {lexeme: nom.sg}], readings: {attic: θεός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: Ἀσκληπιὸς, lexemes: [{lexeme: asklepios, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓σκληπῐὸς}}, {surface: θεός, lexemes: [{lexeme: theos, base: true}, {lexeme: nom.sg}], readings: {attic: θεός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         ὁ Ἀσκληπιὸς θεός ἐστιν
         θεός ἐστι[ν] [ὁ] Ἀσκληπιός
@@ -330,10 +344,883 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἔστιν ἄλλο τι;
-      tokens: [{surface: ἔστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐν}}, {surface: ἄλλο, lexemes: [{lexeme: allos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: ᾰ̓́λλο}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}]
+      tokens: [{surface: ἔστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐν}, context: existential}, {surface: ἄλλο, lexemes: [{lexeme: allos, base: true}, {lexeme: ns.dir}], readings: {attic: ᾰ̓́λλο}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ}}]
       reverse: ἔστιν ἄλλο τι
   translations:
     en: Is there anything else?
+- id: s.08.30
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἀμελοῦμεν.
+      tokens: [{surface: ἀμελοῦμεν, lexemes: [{lexeme: ameleo, surface: ἀμελ, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: οῦμεν}], readings: {attic: ᾰ̓μελοῦμεν}}]
+      reverse: ἀμελοῦμεν
+  translations:
+    en: We (neglect it|are neglecting it).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.31
+  node: grc.u08.see-whether
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ ἀκούσητε!
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: ἀκούσητε, lexemes: [{lexeme: akouo, surface: ἀκού, base: true}, {lexeme: aor.sub, surface: σ}, {lexeme: 2pl, surface: ητε}], readings: {
+            attic: ᾰ̓κούσητε}}]
+      reverse: μὴ ἀκούσητε
+  translations:
+    en: Don't hear!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.32
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἀμελοῦσιν.
+      tokens: [{surface: ἀμελοῦσιν, lexemes: [{lexeme: ameleo, surface: ἀμελ, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: οῦσιν}], readings: {attic: ᾰ̓μελοῦσῐν}}]
+      reverse: ἀμελοῦσιν
+  translations:
+    en: They (neglect it|are neglecting it).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.33
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ τὴν γυναῖκα.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}],
+          readings: {attic: τὴν}}, {surface: γυναῖκα, lexemes: [{lexeme: gyne, surface: γυναῖκ, base: true}, {lexeme: acc.sg, surface: α}], readings: {attic: γῠναῖκᾰ}}]
+      reverse: ὁρῶ τὴν γυναῖκα
+  translations:
+    en: I see the woman.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.34
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ τὸ ὄρος.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὸ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: ns.dir, surface: ὸ}], readings: {attic: τὸ}}, {surface: ὄρος, lexemes: [{lexeme: oros, base: true}, {lexeme: acc.sg}], readings: {attic: ὄρος}}]
+      reverse: ὁρῶ τὸ ὄρος
+  translations:
+    en: I see the mountain.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.35
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ τὸ τέκνον.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὸ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: ns.dir, surface: ὸ}], readings: {attic: τὸ}}, {surface: τέκνον, lexemes: [{lexeme: teknon, surface: τέκν, base: true}, {lexeme: acc.sg, surface: ον}], readings: {attic: τέκνον}}]
+      reverse: ὁρῶ τὸ τέκνον
+  translations:
+    en: I see the child.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.36
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ Ἀρταξέρξην.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: Ἀρταξέρξην, lexemes: [{lexeme: artaxerxes, surface: Ἀρταξέρξ, base: true},
+            {lexeme: acc.sg, surface: ην}], readings: {attic: Ᾰ̓ρτᾰξέρξην}}]
+      reverse: ὁρῶ Ἀρταξέρξην
+  translations:
+    en: I see Artaxerxes.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.37
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ Καλονίκην.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: Καλονίκην, lexemes: [{lexeme: kalonike, surface: Καλονίκ, base: true},
+            {lexeme: acc.sg, surface: ην}], readings: {attic: Κᾰλονῑ́κην}}]
+      reverse: ὁρῶ Καλονίκην
+  translations:
+    en: I see Calonice.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.38
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ Λυσιστράτην.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: Λυσιστράτην, lexemes: [{lexeme: lysistrate, surface: Λυσιστράτ, base: true},
+            {lexeme: acc.sg, surface: ην}], readings: {attic: Λῡσῐστρᾰ́την}}]
+      reverse: ὁρῶ Λυσιστράτην
+  translations:
+    en: I see Lysistrata.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.39
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ Δαρεῖον.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: Δαρεῖον, lexemes: [{lexeme: dareios, surface: Δαρεῖ, base: true},
+            {lexeme: acc.sg, surface: ον}], readings: {attic: Δᾱρεῖον}}]
+      reverse: ὁρῶ Δαρεῖον
+  translations:
+    en: I see Darius.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.40
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ τὴν ὁδόν.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}],
+          readings: {attic: τὴν}}, {surface: ὁδόν, lexemes: [{lexeme: hodos, surface: ὁδ, base: true}, {lexeme: acc.sg, surface: όν}], readings: {attic: ὁδόν}}]
+      reverse: ὁρῶ τὴν ὁδόν
+  translations:
+    en: I see the road.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.41
+  node: grc.u08.see-whether
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ κελεύσητε!
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: κελεύσητε, lexemes: [{lexeme: keleuo, surface: κελεύ, base: true}, {lexeme: aor.sub, surface: σ}, {lexeme: 2pl, surface: ητε}],
+          readings: {attic: κελεύσητε}}]
+      reverse: μὴ κελεύσητε
+  translations:
+    en: Don't give the order!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.42
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: λέγω τῷ ἀλεκτρυόνι.
+      tokens: [{surface: λέγω, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: λέγω}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true}, {lexeme: mn.dat}],
+          readings: {attic: τῷ}}, {surface: ἀλεκτρυόνι, lexemes: [{lexeme: alektryon, surface: ἀλεκτρυόν, base: true}, {lexeme: dat.sg, surface: ι}], readings: {attic: ᾰ̓λεκτρῠόνῐ}}]
+      reverse: λέγω τῷ ἀλεκτρυόνι
+  translations:
+    en: I (speak|am speaking) to the rooster.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.43
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ οἰκία τῶν ἀλεκτρυόνων.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true}, {lexeme: nom.sg}], readings: {
+            attic: οἰκῐ́ᾱ}}, {surface: τῶν, lexemes: [{lexeme: ho, base: true}, {lexeme: mnp.gen}], readings: {attic: τῶν}}, {surface: ἀλεκτρυόνων, lexemes: [{lexeme: alektryon, surface: ἀλεκτρυόν,
+              base: true}, {lexeme: gen.pl, surface: ων}], readings: {attic: ᾰ̓λεκτρῠόνων}}]
+      reverse: ἡ οἰκία τῶν ἀλεκτρυόνων
+  translations:
+    en: The roosters' house.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.44
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ οἰκία τοῦ ἀλεκτρυόνος.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true}, {lexeme: nom.sg}], readings: {
+            attic: οἰκῐ́ᾱ}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true}, {lexeme: mn.gen}], readings: {attic: τοῦ}}, {surface: ἀλεκτρυόνος, lexemes: [{lexeme: alektryon, surface: ἀλεκτρυόν,
+              base: true}, {lexeme: gen.sg, surface: ος}], readings: {attic: ᾰ̓λεκτρῠόνος}}]
+      reverse: ἡ οἰκία τοῦ ἀλεκτρυόνος
+  translations:
+    en: The rooster's house.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.45
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ οἰκία Ἀσκληπιοῦ.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true}, {lexeme: nom.sg}], readings: {
+            attic: οἰκῐ́ᾱ}}, {surface: Ἀσκληπιοῦ, lexemes: [{lexeme: asklepios, surface: Ἀσκληπι, base: true}, {lexeme: gen.sg, surface: οῦ}], readings: {attic: Ᾰ̓σκληπῐοῦ}}]
+      reverse: ἡ οἰκία Ἀσκληπιοῦ
+  translations:
+    en: Asclepius's house.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.46
+  node: grc.u08.see-whether
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: βοᾶτε!
+      tokens: [{surface: βοᾶτε, lexemes: [{lexeme: boao, surface: βο, base: true}, {lexeme: imp.2pl, surface: ᾶτε}], readings: {attic: βοᾶτε}}]
+      reverse: βοᾶτε
+  translations:
+    en: Shout!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.47
+  node: grc.u08.see-whether
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: βόα!
+      tokens: [{surface: βόα, lexemes: [{lexeme: boao, surface: βό, base: true}, {lexeme: imp.2sg, surface: α}], readings: {attic: βόᾱ}}]
+      reverse: βόα
+  translations:
+    en: Shout!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.48
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: οἱ ἀλεκτρυόνες πάρεισιν.
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: mp.nom}], readings: {attic: οἱ}}, {surface: ἀλεκτρυόνες, lexemes: [{lexeme: alektryon, surface: ἀλεκτρυόν, base: true},
+            {lexeme: nom.pl, surface: ες}], readings: {attic: ᾰ̓λεκτρῠόνες}}, {surface: πάρεισιν, lexemes: [{lexeme: pareimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: πᾰ́ρεισῐν}}]
+      reverse: οἱ ἀλεκτρυόνες πάρεισιν
+  translations:
+    en: The roosters are here.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.49
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: χαῖρε, ὦ ἀλεκτρυών!
+      tokens: [{surface: χαῖρε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2sg}], readings: {attic: χαῖρε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: ἀλεκτρυών, lexemes: [{lexeme: alektryon,
+              base: true}, {lexeme: voc.sg}], readings: {attic: ᾰ̓λεκτρῠών}}]
+      reverse: χαῖρε, ὦ ἀλεκτρυών
+  translations:
+    en: (Greetings|Hello), rooster!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.50
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: λέγω τῷ θεῷ.
+      tokens: [{surface: λέγω, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: λέγω}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true}, {lexeme: mn.dat}],
+          readings: {attic: τῷ}}, {surface: θεῷ, lexemes: [{lexeme: theos, surface: θε, base: true}, {lexeme: dat.sg, surface: ῷ}], readings: {attic: θεῷ}}]
+      reverse: λέγω τῷ θεῷ
+  translations:
+    en: I (speak|am speaking) to the god.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.51
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶσιν.
+      tokens: [{surface: ὁρῶσιν, lexemes: [{lexeme: horao, surface: ὁρ, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ῶσιν}], readings: {attic: ὁρῶσῐν}}]
+      reverse: ὁρῶσιν
+  translations:
+    en: They see.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.52
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: βοᾶται.
+      tokens: [{surface: βοᾶται, lexemes: [{lexeme: boao, surface: βο, base: true}, {lexeme: pres}, {lexeme: 3sg.mid, surface: ᾶται}], readings: {attic: βοᾶται}}]
+      reverse: βοᾶται
+  translations:
+    en: (he|she) (shouts|is shouting).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.53
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ τὰ τέκνα.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὰ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: np.dir, surface: ὰ}], readings: {attic: τᾰ̀}}, {surface: τέκνα, lexemes: [{lexeme: teknon, surface: τέκν, base: true}, {lexeme: acc.pl, surface: α}], readings: {attic: τέκνᾰ}}]
+      reverse: ὁρῶ τὰ τέκνα
+  translations:
+    en: I see the children.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.54
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ Κρίτωνα.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: Κρίτωνα, lexemes: [{lexeme: kriton, surface: Κρίτων, base: true},
+            {lexeme: acc.sg, surface: α}], readings: {attic: Κρῐ́τωνᾰ}}]
+      reverse: ὁρῶ Κρίτωνα
+  translations:
+    en: I see Crito.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.55
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ τὴν νύκτα.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}],
+          readings: {attic: τὴν}}, {surface: νύκτα, lexemes: [{lexeme: nyx, surface: νύκτ, base: true}, {lexeme: acc.sg, surface: α}], readings: {attic: νῠ́κτᾰ}}]
+      reverse: ὁρῶ τὴν νύκτα
+  translations:
+    en: I see the night.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.56
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: οὐχ ὁρῶ τὸ ὄρος.
+      tokens: [{surface: οὐχ, lexeme: ou, readings: {attic: οὐχ}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὸ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: ns.dir, surface: ὸ}], readings: {attic: τὸ}}, {surface: ὄρος, lexemes: [{lexeme: oros, base: true}, {lexeme: acc.sg}], readings: {
+            attic: ὄρος}}]
+      reverse: οὐχ ὁρῶ τὸ ὄρος
+  translations:
+    en: I do not see the mountain.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.57
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: εἴδομεν τὸ ὄρος.
+      tokens: [{surface: εἴδομεν, lexemes: [{lexeme: horao, surface: εἴδ, base: true}, {lexeme: aor}, {lexeme: 1pl, surface: ομεν}], readings: {attic: εἴδομεν}}, {surface: τὸ, lexemes: [{lexeme: ho, surface: τ,
+              base: true}, {lexeme: ns.dir, surface: ὸ}], readings: {attic: τὸ}}, {surface: ὄρος, lexemes: [{lexeme: oros, base: true}, {lexeme: acc.sg}], readings: {attic: ὄρος}}]
+      reverse: εἴδομεν τὸ ὄρος
+  translations:
+    en: We saw the mountain.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.58
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: εἴδομεν τὸ τέκνον.
+      tokens: [{surface: εἴδομεν, lexemes: [{lexeme: horao, surface: εἴδ, base: true}, {lexeme: aor}, {lexeme: 1pl, surface: ομεν}], readings: {attic: εἴδομεν}}, {surface: τὸ, lexemes: [{lexeme: ho, surface: τ,
+              base: true}, {lexeme: ns.dir, surface: ὸ}], readings: {attic: τὸ}}, {surface: τέκνον, lexemes: [{lexeme: teknon, surface: τέκν, base: true}, {lexeme: acc.sg, surface: ον}],
+          readings: {attic: τέκνον}}]
+      reverse: εἴδομεν τὸ τέκνον
+  translations:
+    en: We saw the child.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.59
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ τὸν στρατιώτην.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.acc}],
+          readings: {attic: τὸν}}, {surface: στρατιώτην, lexemes: [{lexeme: stratiotes, surface: στρατιώτ, base: true}, {lexeme: acc.sg, surface: ην}], readings: {attic: στρᾰτῐώτην}}]
+      reverse: ὁρῶ τὸν στρατιώτην
+  translations:
+    en: I see the soldier.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.60
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: οὐχ ὁρῶ Ἀρταξέρξην.
+      tokens: [{surface: οὐχ, lexeme: ou, readings: {attic: οὐχ}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: Ἀρταξέρξην, lexemes: [
+            {lexeme: artaxerxes, surface: Ἀρταξέρξ, base: true}, {lexeme: acc.sg, surface: ην}], readings: {attic: Ᾰ̓ρτᾰξέρξην}}]
+      reverse: οὐχ ὁρῶ Ἀρταξέρξην
+  translations:
+    en: I do not see Artaxerxes.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.61
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: οὐχ ὁρῶ Καλονίκην.
+      tokens: [{surface: οὐχ, lexeme: ou, readings: {attic: οὐχ}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: Καλονίκην, lexemes: [
+            {lexeme: kalonike, surface: Καλονίκ, base: true}, {lexeme: acc.sg, surface: ην}], readings: {attic: Κᾰλονῑ́κην}}]
+      reverse: οὐχ ὁρῶ Καλονίκην
+  translations:
+    en: I do not see Calonice.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.62
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ τὸν ὄρθρον.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.acc}],
+          readings: {attic: τὸν}}, {surface: ὄρθρον, lexemes: [{lexeme: orthros, surface: ὄρθρ, base: true}, {lexeme: acc.sg, surface: ον}], readings: {attic: ὄρθρον}}]
+      reverse: ὁρῶ τὸν ὄρθρον
+  translations:
+    en: I see the dawn.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.63
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ Πολέμαρχον.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: Πολέμαρχον, lexemes: [{lexeme: polemarchos, surface: Πολέμαρχ, base: true},
+            {lexeme: acc.sg, surface: ον}], readings: {attic: Πολέμᾰρχον}}]
+      reverse: ὁρῶ Πολέμαρχον
+  translations:
+    en: I see Polemarchus.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.64
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: εἴδομεν.
+      tokens: [{surface: εἴδομεν, lexemes: [{lexeme: horao, surface: εἴδ, base: true}, {lexeme: aor}, {lexeme: 1pl, surface: ομεν}], readings: {attic: εἴδομεν}}]
+      reverse: εἴδομεν
+  translations:
+    en: We saw.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.65
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ Ἀσκληπιοῦ οἰκία.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: Ἀσκληπιοῦ, lexemes: [{lexeme: asklepios, surface: Ἀσκληπι, base: true},
+            {lexeme: gen.sg, surface: οῦ}], readings: {attic: Ᾰ̓σκληπῐοῦ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true}, {lexeme: nom.sg}], readings: {attic: οἰκῐ́ᾱ}}]
+      reverse: ἡ Ἀσκληπιοῦ οἰκία
+  translations:
+    en: Asclepius's house.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.66
+  node: grc.u08.see-whether
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρᾶτε!
+      tokens: [{surface: ὁρᾶτε, lexemes: [{lexeme: horao, surface: ὁρ, base: true}, {lexeme: imp.2pl, surface: ᾶτε}], readings: {attic: ὁρᾶτε}}]
+      reverse: ὁρᾶτε
+  translations:
+    en: See!
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.67
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ τοῦ θεοῦ οἰκία.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true}, {lexeme: mn.gen}],
+          readings: {attic: τοῦ}}, {surface: θεοῦ, lexemes: [{lexeme: theos, surface: θε, base: true}, {lexeme: gen.sg, surface: οῦ}], readings: {attic: θεοῦ}}, {surface: οἰκία, lexemes: [{lexeme: oikia,
+              base: true}, {lexeme: nom.sg}], readings: {attic: οἰκῐ́ᾱ}}]
+      reverse: ἡ τοῦ θεοῦ οἰκία
+  translations:
+    en: The god's house.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.68
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: νῦν ἀμελοῦνται.
+      tokens: [{surface: νῦν, lexeme: nyn, readings: {attic: νῦν}}, {surface: ἀμελοῦνται, lexemes: [{lexeme: ameleo, surface: ἀμελ, base: true}, {lexeme: pres}, {lexeme: 3pl.mid, surface: οῦνται}],
+          readings: {attic: ᾰ̓μελοῦνται}}]
+      reverse: νῦν ἀμελοῦνται
+  translations:
+    en: They (neglect it|are neglecting it) now.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.69
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ ἄλλη ἀδελφὴ ἐνταῦθά ἐστιν.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: ἄλλη, lexemes: [{lexeme: allos, surface: ἄλλ, base: true}, {lexeme: fs.nom, surface: η}], readings: {attic: ᾰ̓́λλη}}, {surface: ἀδελφὴ, lexemes: [{lexeme: adelphe, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφὴ}}, {surface: ἐνταῦθά, lexeme: entautha,
+          readings: {attic: ἐνταῦθᾰ́}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: ἡ ἄλλη ἀδελφὴ ἐνταῦθά ἐστιν
+  translations:
+    en: The other sister is here.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.70
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἄλλο τι λέγει.
+      tokens: [{surface: ἄλλο, lexemes: [{lexeme: allos, base: true}, {lexeme: ns.dir}], readings: {attic: ᾰ̓́λλο}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ}}, {surface: λέγει, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: λέγει}}]
+      reverse: ἄλλο τι λέγει
+  translations:
+    en: (He|She) (says|is saying) something else.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.71
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: εἰ ἀκούεις, λέγε.
+      tokens: [{surface: εἰ, lexeme: ei, readings: {attic: εἰ}}, {surface: ἀκούεις, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ᾰ̓κούεις}}, {surface: λέγε, lexemes: [
+            {lexeme: lego, base: true}, {lexeme: imp.2sg}], readings: {attic: λέγε}}]
+      reverse: εἰ ἀκούεις, λέγε
+  translations:
+    en: If you hear, speak.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.72
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: εἰ πορεύεται, πορεύομαι.
+      tokens: [{surface: εἰ, lexeme: ei, readings: {attic: εἰ}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg.mid}], readings: {attic: πορεύεται}}, {surface: πορεύομαι,
+          lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}]
+      reverse: εἰ πορεύεται, πορεύομαι
+  translations:
+    en: If (he|she) goes, I go.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.73
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ναί, ὁρῶ.
+      tokens: [{surface: ναί, lexeme: nai, readings: {attic: ναί}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      reverse: ναί, ὁρῶ
+  translations:
+    en: Yes, I see.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.74
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: πάντες ὁρῶσιν.
+      tokens: [{surface: πάντες, lexemes: [{lexeme: pas, base: true}, {lexeme: mp.nom}], readings: {attic: πᾰ́ντες}}, {surface: ὁρῶσιν, lexemes: [{lexeme: horao, surface: ὁρ, base: true},
+            {lexeme: pres}, {lexeme: 3pl, surface: ῶσιν}], readings: {attic: ὁρῶσῐν}}]
+      reverse: πάντες ὁρῶσιν
+  translations:
+    en: (Everyone|Everybody|All of them) sees.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.75
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: πέντε οἰκίας ὁρῶμεν.
+      tokens: [{surface: πέντε, lexeme: pente, readings: {attic: πέντε}}, {surface: οἰκίας, lexemes: [{lexeme: oikia, surface: οἰκί, base: true}, {lexeme: acc.pl, surface: ας}], readings: {attic: οἰκῐ́ᾱς}},
+        {surface: ὁρῶμεν, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ὁρῶμεν}}]
+      reverse: πέντε οἰκίας ὁρῶμεν
+  translations:
+    en: We see five houses.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.76
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ τι.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: ns.dir}],
+          readings: {attic: τῐ}}]
+      reverse: ὁρῶ τι
+  translations:
+    en: I see something.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.77
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: λέγω τι.
+      tokens: [{surface: λέγω, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: λέγω}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ}}]
+      reverse: λέγω τι
+  translations:
+    en: I (am saying|say) something.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.78
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: τρεῖς οἰκίας ὁρῶ.
+      tokens: [{surface: τρεῖς, lexeme: treis, readings: {attic: τρεῖς}}, {surface: οἰκίας, lexemes: [{lexeme: oikia, surface: οἰκί, base: true}, {lexeme: acc.pl, surface: ας}], readings: {attic: οἰκῐ́ᾱς}},
+        {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      reverse: τρεῖς οἰκίας ὁρῶ
+  translations:
+    en: I see three houses.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.80
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἀκούει τις.
+      tokens: [{surface: ἀκούει, lexemes: [{lexeme: akouo, surface: ἀκού, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ει}], readings: {attic: ᾰ̓κούει}}, {surface: τις, lexemes: [{lexeme: tis.indef,
+              base: true}, {lexeme: ms.nom}], readings: {attic: τῐς}}]
+      reverse: ἀκούει τις
+  translations:
+    en: Someone (hears|is listening).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.81
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ τὸν πατέρα.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.acc}],
+          readings: {attic: τὸν}}, {surface: πατέρα, lexemes: [{lexeme: pater, surface: πατέρ, base: true}, {lexeme: acc.sg, surface: α}], readings: {attic: πᾰτέρᾰ}}]
+      reverse: ὁρῶ τὸν πατέρα
+  translations:
+    en: I see (the|my) father.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.82
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: εἶδον τὸν πατέρα.
+      tokens: [{surface: εἶδον, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 3pl.past, surface: ον}], readings: {attic: εἶδον}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.acc}], readings: {attic: τὸν}}, {surface: πατέρα, lexemes: [{lexeme: pater, surface: πατέρ, base: true}, {lexeme: acc.sg, surface: α}], readings: {attic: πᾰτέρᾰ}}]
+      reverse: εἶδον τὸν πατέρα
+  translations:
+    en: They saw (the|my|their) father.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.83
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ τὴν μητέρα.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}],
+          readings: {attic: τὴν}}, {surface: μητέρα, lexemes: [{lexeme: meter, surface: μητέρ, base: true}, {lexeme: acc.sg, surface: α}], readings: {attic: μητέρᾰ}}]
+      reverse: ὁρῶ τὴν μητέρα
+  translations:
+    en: I see (the|my) mother.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.84
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: εἴδομεν τὴν οἰκίαν.
+      tokens: [{surface: εἴδομεν, lexemes: [{lexeme: horao, surface: εἴδ, base: true}, {lexeme: aor}, {lexeme: 1pl, surface: ομεν}], readings: {attic: εἴδομεν}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: οἰκίαν, lexemes: [{lexeme: oikia, base: true}, {lexeme: acc.sg}], readings: {attic: οἰκῐ́ᾱν}}]
+      reverse: εἴδομεν τὴν οἰκίαν
+  translations:
+    en: We saw the house.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.85
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶσι τὴν ὁδόν.
+      tokens: [{surface: ὁρῶσι, lexemes: [{lexeme: horao, surface: ὁρ, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ῶσι}], readings: {attic: ὁρῶσῐ}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ὁδόν, lexemes: [{lexeme: hodos, surface: ὁδ, base: true}, {lexeme: acc.sg, surface: όν}], readings: {attic: ὁδόν}}]
+      reverse: ὁρῶσι[ν] τὴν ὁδόν
+  translations:
+    en: They see the road.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.86
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: εἴδομεν τὴν ἄλλην οἰκίαν.
+      tokens: [{surface: εἴδομεν, lexemes: [{lexeme: horao, surface: εἴδ, base: true}, {lexeme: aor}, {lexeme: 1pl, surface: ομεν}], readings: {attic: εἴδομεν}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ἄλλην, lexemes: [{lexeme: allos, surface: ἄλλ, base: true}, {lexeme: fs.acc, surface: ην}], readings: {attic: ᾰ̓́λλην}},
+        {surface: οἰκίαν, lexemes: [{lexeme: oikia, base: true}, {lexeme: acc.sg}], readings: {attic: οἰκῐ́ᾱν}}]
+      reverse: εἴδομεν τὴν ἄλλην οἰκίαν
+  translations:
+    en: We saw the other house.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.87
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: περιμένει τὴν ἄλλην ἀδελφήν.
+      tokens: [{surface: περιμένει, lexemes: [{lexeme: perimeno, surface: περιμέν, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ει}], readings: {attic: περῐμένει}}, {surface: τὴν, lexemes: [{lexeme: ho,
+              base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ἄλλην, lexemes: [{lexeme: allos, surface: ἄλλ, base: true}, {lexeme: fs.acc, surface: ην}],
+          readings: {attic: ᾰ̓́λλην}}, {surface: ἀδελφήν, lexemes: [{lexeme: adelphe, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφήν}}]
+      reverse: περιμένει τὴν ἄλλην ἀδελφήν
+  translations:
+    en: (He|She) is waiting for the other sister.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.88
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: εἴδομεν τὸν ἐμὸν πατέρα.
+      tokens: [{surface: εἴδομεν, lexemes: [{lexeme: horao, surface: εἴδ, base: true}, {lexeme: aor}, {lexeme: 1pl, surface: ομεν}], readings: {attic: εἴδομεν}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.acc}], readings: {attic: τὸν}}, {surface: ἐμὸν, lexemes: [{lexeme: emos, surface: ἐμ, base: true}, {lexeme: ms.acc, surface: ὸν}], readings: {attic: ἐμὸν}},
+        {surface: πατέρα, lexemes: [{lexeme: pater, surface: πατέρ, base: true}, {lexeme: acc.sg, surface: α}], readings: {attic: πᾰτέρᾰ}}]
+      reverse: εἴδομεν τὸν ἐμὸν πατέρα
+  translations:
+    en: We saw my father.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.08.89
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: τὸ τεῖχος ὁρῶ.
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true}, {lexeme: ns.dir}], readings: {attic: τὸ}}, {surface: τεῖχος, lexemes: [{lexeme: teichos, base: true}, {lexeme: dir.sg}],
+          readings: {attic: τεῖχος}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      reverse: τὸ τεῖχος ὁρῶ
+  translations:
+    en: I (see|can see) the (wall|city wall|city walls|walls).
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
+- id: s.08.90
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: τὴν μητέρα ὁρῶ.
+      tokens: [{surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: μητέρα, lexemes: [{lexeme: meter, surface: μητέρ, base: true}, {lexeme: acc.sg,
+              surface: α}], readings: {attic: μητέρᾰ}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      reverse: τὴν μητέρα ὁρῶ
+  translations:
+    en: I (see|can see) (the|my) mother.
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
+- id: s.08.92
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ τὰς ἐμὰς ἀδελφάς.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὰς, lexemes: [{lexeme: ho, base: true}, {lexeme: fp.acc}], readings: {
+            attic: τᾱ̀ς}}, {surface: ἐμὰς, lexemes: [{lexeme: emos, surface: ἐμ, base: true}, {lexeme: fp.acc, surface: ὰς}], readings: {attic: ἐμᾱ̀ς}}, {surface: ἀδελφάς, lexemes: [{lexeme: adelphe, base: true},
+            {lexeme: acc.pl}], readings: {attic: ᾰ̓δελφᾱ́ς}}]
+      reverse: ὁρῶ τὰς ἐμὰς ἀδελφάς
+  translations:
+    en: I (see|can see) my sisters.
+  provenance:
+    author: llm:claude@grc-gates-katantra-9
+    status: draft
+- id: s.08.93
+  node: grc.u08.see-whether
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: πρὸς τὰς ἐμὰς ἀδελφὰς πορεύομαι.
+      tokens: [{surface: πρὸς, lexeme: pros, readings: {attic: πρὸς}}, {surface: τὰς, lexemes: [{lexeme: ho, base: true}, {lexeme: fp.acc}], readings: {attic: τᾱ̀ς}}, {surface: ἐμὰς, lexemes: [{lexeme: emos,
+              surface: ἐμ, base: true}, {lexeme: fp.acc, surface: ὰς}], readings: {attic: ἐμᾱ̀ς}}, {surface: ἀδελφὰς, lexemes: [{lexeme: adelphe, base: true}, {lexeme: acc.pl}], readings: {attic: ᾰ̓δελφᾱ̀ς}},
+        {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg.mid}], readings: {attic: πορεύομαι}}]
+      reverse: πρὸς τὰς ἐμὰς ἀδελφὰς πορεύομαι
+  translations:
+    en: (I am|I'm) going to my sisters.
+  provenance:
+    author: llm:claude@grc-gates-katantra-9
+    status: draft
 stories:
 - id: grc.story.a-rooster
   node: grc.u08.story
@@ -366,7 +1253,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ὦ Κρίτων, ἔφη, τῷ Ἀσκληπιῷ ὀφείλομεν ἀλεκτρυόνα·
-          tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: voc.sg}], readings: {attic: Κρῐ́των}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔφη}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: Ἀσκληπιῷ, lexemes: [{lexeme: asklepios, base: true, n: 5}, {lexeme: dat.sg}], readings: {attic: Ᾰ̓σκληπῐῷ}}, {surface: ὀφείλομεν, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ὀφείλομεν}}, {surface: ἀλεκτρυόνα, lexemes: [{lexeme: alektryon, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓λεκτρῠόνᾰ}}]
+          tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: voc.sg}], readings: {attic: Κρῐ́των}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true}, {lexeme: impf}, {lexeme: 3sg.past}], readings: {attic: ἔφη}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: mn.dat}], readings: {attic: τῷ}}, {surface: Ἀσκληπιῷ, lexemes: [{lexeme: asklepios, base: true, n: 5}, {lexeme: dat.sg}], readings: {attic: Ᾰ̓σκληπῐῷ}}, {surface: ὀφείλομεν, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ὀφείλομεν}}, {surface: ἀλεκτρυόνα, lexemes: [{lexeme: alektryon, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓λεκτρῠόνᾰ}}]
       translations:
         en: “Crito,” he said, “we owe a rooster to Asclepius.
   - line:
@@ -391,7 +1278,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ἀλλὰ ταῦτα, ἔφη, ἔσται, ὁ Κρίτων·
-          tokens: [{surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ταῦτᾰ}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔφη}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true, n: 6}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}]
+          tokens: [{surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: np.dir}], readings: {attic: ταῦτᾰ}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true, n: 3}, {lexeme: impf}, {lexeme: 3sg.past}], readings: {attic: ἔφη}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg.mid}], readings: {attic: ἔσται}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 5, head: 6, rel: det}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true, n: 6, head: 3, rel: nsubj}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}]
       translations:
         en: “It shall be done,” said Crito,
   - line:
@@ -399,7 +1286,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ἀλλ’ ὅρα εἴ τι ἄλλο λέγεις.
-          tokens: [{surface: ἀλλ’, lexeme: alla, readings: {attic: ᾰ̓λλ’}}, {surface: ὅρα, lexemes: [{lexeme: horao, base: true}, {lexeme: imp.2sg}], readings: {attic: ὅρᾱ}}, {surface: εἴ, lexeme: ei, readings: {attic: εἴ}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: ἄλλο, lexemes: [{lexeme: allos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: ᾰ̓́λλο}}, {surface: λέγεις, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: λέγεις}}]
+          tokens: [{surface: ἀλλ’, lexeme: alla, readings: {attic: ᾰ̓λλ’}}, {surface: ὅρα, lexemes: [{lexeme: horao, base: true}, {lexeme: imp.2sg}], readings: {attic: ὅρᾱ}}, {surface: εἴ, lexeme: ei, readings: {attic: εἴ}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ}}, {surface: ἄλλο, lexemes: [{lexeme: allos, base: true}, {lexeme: ns.dir}], readings: {attic: ᾰ̓́λλο}}, {surface: λέγεις, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: λέγεις}}]
       translations:
         en: “but see whether there is anything else you want to say.”
   - choose:

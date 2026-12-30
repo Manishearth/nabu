@@ -2,6 +2,9 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-04
+- Amended by: [0058](0058-lahgtna-voice.md) (A Lebanese voice: Lahgtna on OmniVoice, run locally),
+  [0080](0080-apc-twenty-units.md) (apc grows to twenty units, checked against a reference grammar),
+  [0192](0192-languages-in-katantra.md) (the vowel marks are Katantra's)
 - Amended by ADRs 0145–0151 (accepted 2026-11-20): [0145](0145-lexical-model.md) (a word's marks are a
   projection of its lexical form): built as a check: a vocalized layer's `spell` writes each token's marks from its
   lexical form and the compiler checks them against the vocalization (`form.unaccounted`); the vocalization files
@@ -29,7 +32,8 @@ inline entry, is a `VocalizationSource` (`schemas/course-source.schema.json`):
 - `words`: each written word (the letters, and any marks the source writes) and its vocalized form;
 - `ambiguous`: words with several vocalizations (fa نه "no" and "nine"; apc كيفك *kifak* and
   *kifik*), with the candidates;
-- `uncertain`: words a reviewer should check first. These still have a best guess in `words`.
+- ~~`uncertain`: words a reviewer should check first.~~ Dropped 2026-12-30 (iwsfutcmd/katantra#22): nothing read it, and what is
+  only for a reviewer is in the language's notes/rules.md ("The vocalization: check first").
 
 **The compiler marks every word token (stage 2, `mark_vowels`).**
 - **Where the marks come from.** A token's own `vocalized` comes first; otherwise the

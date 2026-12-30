@@ -10,20 +10,34 @@ title:
   en: 'Ἦν, ἔσται: was, will be'
 cefr: A1
 nodes:
-- {id: grc.cf07.was, kind: lesson, introduces: ['lexeme:chthes', 'lexeme:impf']}
-- {id: grc.cf07.did, kind: lesson, introduces: ['lexeme:aor', 'lexeme:entha']}
+- {id: grc.cf07.was, kind: lesson, introduces: ['lexeme:chthes', 'lexeme:impf', 'lexeme:1sg.past', 'lexeme:3sg.past']}
+- {id: grc.cf07.was-going, kind: lesson, introduces: ['lexeme:1sg.mid.past', 'lexeme:2sg.mid.past', 'lexeme:3pl.mid.past', 'lexeme:3sg.mid.past']}
+- {id: grc.cf07.did, kind: lesson, introduces: ['lexeme:aor', 'lexeme:entha', 'lexeme:2sg.past', 'lexeme:3pl.past']}
 - {id: grc.cf07.will, kind: lesson, introduces: ['lexeme:tacha', 'lexeme:fut']}
 - {id: grc.cf07.know, kind: lesson, introduces: ['lexeme:oida', 'lexeme:perf', 'lexeme:emi', 'lexeme:hos']}
-- {id: grc.cf07.more, kind: lesson, introduces: ['lexeme:cmp', 'lexeme:ptcp', 'lexeme:mid', 'lexeme:voc']}
+- {id: grc.cf07.more, kind: lesson, introduces: ['lexeme:cmp', 'lexeme:ptcp', 'lexeme:voc']}
 sentences:
+- id: s.cf07.45
+  node: grc.cf07.was
+  forms:
+    grc-Grek/polytonic:
+      text: ἐν τῇ ἀγορᾷ ἦν.
+      tokens: [{surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.dat}], readings: {attic: τῇ}}, {surface: ἀγορᾷ, lexemes: [{lexeme: agora, base: true}, {lexeme: dat.sg}], readings: {attic: ᾰ̓γορᾷ}}, {surface: ἦν, lexemes: [{lexeme: eimi, base: true}, {lexeme: impf}, {lexeme: 3sg.past}], readings: {attic: ἦν}}]
+      reverse: |-
+        ἐν τῇ ἀγορᾷ ἦν
+        ἦν ἐν τῇ ἀγορᾷ
+  translations:
+    en: (He|She) was in the (agora|marketplace|market place|market).
+  provenance:
+    author: llm:claude@grc-persons-katantra-9
+    status: draft
 - id: s.cf07.1
   node: grc.cf07.was
   forms:
     grc-Grek/polytonic:
       text: χθὲς ἐν τῇ ἀγορᾷ ἦν.
-      tokens: [{surface: χθὲς, lexeme: chthes, readings: {attic: χθὲς}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}],
-          readings: {attic: τῇ}}, {surface: ἀγορᾷ, lexemes: [{lexeme: agora, base: true}, {lexeme: dat.sg}], readings: {attic: ᾰ̓γορᾷ}}, {surface: ἦν, lexemes: [{lexeme: eimi, base: true}, {lexeme: impf},
-            {lexeme: 3sg}], readings: {attic: ἦν}}]
+      tokens: [{surface: χθὲς, lexeme: chthes, readings: {attic: χθὲς}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.dat}],
+          readings: {attic: τῇ}}, {surface: ἀγορᾷ, lexemes: [{lexeme: agora, base: true}, {lexeme: dat.sg}], readings: {attic: ᾰ̓γορᾷ}}, {surface: ἦν, lexemes: [{lexeme: eimi, base: true}, {lexeme: impf}, {lexeme: 3sg.past}], readings: {attic: ἦν}}]
       reverse: |-
         χθὲς ἐν τῇ ἀγορᾷ ἦν
         ἐν τῇ ἀγορᾷ ἦν χθές
@@ -40,8 +54,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἔλεγέ τι.
-      tokens: [{surface: ἔλεγέ, lexemes: [{lexeme: lego, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔλεγέ}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut},
-            {lexeme: dir.sg}], readings: {attic: τῐ}}]
+      tokens: [{surface: ἔλεγέ, lexemes: [{lexeme: lego, base: true}, {lexeme: impf}, {lexeme: 3sg.past}], readings: {attic: ἔλεγέ}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ}}]
       reverse: |-
         ἔλεγέ τι
         ἔλεγέν τι
@@ -55,19 +68,75 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἤκουον.
-      tokens: [{surface: ἤκουον, lexemes: [{lexeme: akouo, base: true}, {lexeme: impf}, {lexeme: 1sg}], readings: {attic: ἤκουον}}]
+      tokens: [{surface: ἤκουον, lexemes: [{lexeme: akouo, base: true}, {lexeme: impf}, {lexeme: 1sg.past}], readings: {attic: ἤκουον}}]
       reverse: ἤκουον
   translations:
     en: I was listening.
   provenance:
     author: llm:claude@grc-closed-first-v1
     status: draft
+- id: s.cf07.46
+  node: grc.cf07.was-going
+  forms:
+    grc-Grek/polytonic:
+      text: εἰς τὴν ἀγορὰν ἐπορευόμην.
+      tokens: [{surface: εἰς, lexeme: eis, readings: {attic: εἰς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ἀγορὰν, lexemes: [{lexeme: agora, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓γορᾱ̀ν}}, {surface: ἐπορευόμην, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: impf}, {lexeme: 1sg.mid.past}], readings: {attic: ἐπορευόμην}}]
+      reverse: |-
+        εἰς τὴν ἀγορὰν ἐπορευόμην
+        ἐπορευόμην εἰς τὴν ἀγοράν
+  translations:
+    en: I was going to the (agora|marketplace|market place|market).
+  provenance:
+    author: llm:claude@grc-persons-katantra-9
+    status: draft
+- id: s.cf07.47
+  node: grc.cf07.was-going
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: πόθεν ἐπορεύου;
+      tokens: [{surface: πόθεν, lexeme: pothen, readings: {attic: πόθεν}}, {surface: ἐπορεύου, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: impf}, {lexeme: 2sg.mid.past}], readings: {attic: ἐπορεύου}}]
+      reverse: πόθεν ἐπορεύου
+  translations:
+    en: Where were you coming from?
+  provenance:
+    author: llm:claude@grc-persons-katantra-9
+    status: draft
+- id: s.cf07.48
+  node: grc.cf07.was-going
+  forms:
+    grc-Grek/polytonic:
+      text: πρὸς τὴν οἰκίαν ἐπορεύετο.
+      tokens: [{surface: πρὸς, lexeme: pros, readings: {attic: πρὸς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: οἰκίαν, lexemes: [{lexeme: oikia, base: true}, {lexeme: acc.sg}], readings: {attic: οἰκῐ́ᾱν}}, {surface: ἐπορεύετο, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: impf}, {lexeme: 3sg.mid.past}], readings: {attic: ἐπορεύετο}}]
+      reverse: |-
+        πρὸς τὴν οἰκίαν ἐπορεύετο
+        ἐπορεύετο πρὸς τὴν οἰκίαν
+  translations:
+    en: (He|She) was going (to|towards) the house.
+  provenance:
+    author: llm:claude@grc-persons-katantra-9
+    status: draft
+- id: s.cf07.49
+  node: grc.cf07.was-going
+  forms:
+    grc-Grek/polytonic:
+      text: παρὰ τὸν φίλον ἐπορεύοντο.
+      tokens: [{surface: παρὰ, lexeme: para, readings: {attic: πᾰρᾰ̀}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.acc}], readings: {attic: τὸν}}, {surface: φίλον, lexemes: [{lexeme: philos, base: true}, {lexeme: acc.sg}], readings: {attic: φῐ́λον}}, {surface: ἐπορεύοντο, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: impf}, {lexeme: 3pl.mid.past}], readings: {attic: ἐπορεύοντο}}]
+      reverse: |-
+        παρὰ τὸν φίλον ἐπορεύοντο
+        ἐπορεύοντο παρὰ τὸν φίλον
+  translations:
+    en: They were going to (the|their) friend('s|).
+  provenance:
+    author: llm:claude@grc-persons-katantra-9
+    status: draft
 - id: s.cf07.4
   node: grc.cf07.did
   forms:
     grc-Grek/polytonic:
       text: εἶπε τοῦτο.
-      tokens: [{surface: εἶπε, lexemes: [{lexeme: lego, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: εἶπε}}, {surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.sg}],
+      tokens: [{surface: εἶπε, lexemes: [{lexeme: lego, base: true}, {lexeme: aor}, {lexeme: 3sg.past}], readings: {attic: εἶπε}}, {surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: ns.dir}],
           readings: {attic: τοῦτο}}]
       reverse: |-
         εἶπε τοῦτο
@@ -86,7 +155,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί εἶπες;
-      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: εἶπες, lexemes: [{lexeme: lego, base: true}, {lexeme: aor}, {lexeme: 2sg}],
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}, {surface: εἶπες, lexemes: [{lexeme: lego, base: true}, {lexeme: aor}, {lexeme: 2sg.past}],
           readings: {attic: εἶπες}}]
       reverse: τί εἶπες
   translations:
@@ -108,13 +177,27 @@ sentences:
   provenance:
     author: llm:claude@grc-closed-first-v1
     status: draft
+- id: s.cf07.50
+  node: grc.cf07.did
+  forms:
+    grc-Grek/polytonic:
+      text: ἤκουσαν.
+      tokens: [{surface: ἤκουσαν, lexemes: [{lexeme: akouo, base: true}, {lexeme: aor}, {lexeme: 3pl.past}], readings: {attic: ἤκουσᾰν}}]
+      reverse: ἤκουσαν
+  translations:
+    en: |-
+      They (heard|listened).
+      They heard (it|that).
+  provenance:
+    author: llm:claude@grc-persons-katantra-9
+    status: draft
 - id: s.cf07.7
   node: grc.cf07.did
   forms:
     grc-Grek/polytonic:
       text: ἔνθα δὴ εἶπε τοῦτο.
-      tokens: [{surface: ἔνθα, lexeme: entha, readings: {attic: ἔνθᾰ}}, {surface: δὴ, lexeme: de-indeed, readings: {attic: δὴ}}, {surface: εἶπε, lexemes: [{lexeme: lego, base: true}, {lexeme: aor}, {lexeme: 3sg}],
-          readings: {attic: εἶπε}}, {surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τοῦτο}}]
+      tokens: [{surface: ἔνθα, lexeme: entha, readings: {attic: ἔνθᾰ}}, {surface: δὴ, lexeme: de-indeed, readings: {attic: δὴ}}, {surface: εἶπε, lexemes: [{lexeme: lego, base: true}, {lexeme: aor}, {lexeme: 3sg.past}],
+          readings: {attic: εἶπε}}, {surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: ns.dir}], readings: {attic: τοῦτο}}]
       reverse: |-
         ἔνθα δὴ εἶπε τοῦτο
         ἔνθα δὴ εἶπεν τοῦτο
@@ -125,13 +208,26 @@ sentences:
   provenance:
     author: llm:claude@grc-closed-first-v1
     status: draft
+- id: s.cf07.51
+  node: grc.cf07.did
+  forms:
+    grc-Grek/polytonic:
+      text: ἐνταῦθα ἔμεινα.
+      tokens: [{surface: ἐνταῦθα, lexeme: entautha, readings: {attic: ἐνταῦθᾰ}}, {surface: ἔμεινα, lexemes: [{lexeme: meno, base: true}, {lexeme: aor}, {lexeme: 1sg.past}], readings: {attic: ἔμεινᾰ}}]
+      reverse: |-
+        ἐνταῦθα ἔμεινα
+        ἔμεινα ἐνταῦθα
+  translations:
+    en: I (stayed|waited|remained) here.
+  provenance:
+    author: llm:claude@grc-persons-katantra-9
+    status: draft
 - id: s.cf07.8
   node: grc.cf07.will
   forms:
     grc-Grek/polytonic:
       text: τάχα ἐνταῦθα ἔσται.
-      tokens: [{surface: τάχα, lexeme: tacha, readings: {attic: τᾰ́χᾰ}}, {surface: ἐνταῦθα, lexeme: entautha, readings: {attic: ἐνταῦθᾰ}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut},
-            {lexeme: 3sg}], readings: {attic: ἔσται}}]
+      tokens: [{surface: τάχα, lexeme: tacha, readings: {attic: τᾰ́χᾰ}}, {surface: ἐνταῦθα, lexeme: entautha, readings: {attic: ἐνταῦθᾰ}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg.mid}], readings: {attic: ἔσται}}]
       reverse: |-
         τάχα ἐνταῦθα ἔσται
         ἐνταῦθα τάχα ἔσται
@@ -180,7 +276,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἀκούσομαι.
-      tokens: [{surface: ἀκούσομαι, lexemes: [{lexeme: akouo, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {attic: ᾰ̓κούσομαι}}]
+      tokens: [{surface: ἀκούσομαι, lexemes: [{lexeme: akouo, base: true}, {lexeme: fut}, {lexeme: 1sg.mid}], readings: {attic: ᾰ̓κούσομαι}}]
       reverse: ἀκούσομαι
   translations:
     en: |-
@@ -195,7 +291,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οἶδα.
-      tokens: [{surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}]
+      tokens: [{surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: perf}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}]
       reverse: οἶδα
   translations:
     en: I know.
@@ -221,7 +317,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐκ οἶδα.
-      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}]
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: perf}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}]
       reverse: οὐκ οἶδα
   translations:
     en: |-
@@ -235,9 +331,11 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ναί, ἦ δ’ ὅς.
-      tokens: [{surface: ναί, lexeme: nai, readings: {attic: ναί}}, {surface: ἦ, lexemes: [{lexeme: emi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἦ}}, {surface: δ’, lexeme: de, readings: {
-            attic: δ’}}, {surface: ὅς, lexemes: [{lexeme: hos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὅς}}]
-      reverse: ναί ἦ δ’ ὅς
+      tokens: [{surface: ναί, lexeme: nai, readings: {attic: ναί}}, {surface: ἦ, lexemes: [{lexeme: emi, base: true}, {lexeme: impf}, {lexeme: 3sg.past}], readings: {attic: ἦ}}, {surface: δ’, lexeme: de, readings: {
+            attic: δ’}}, {surface: ὅς, lexemes: [{lexeme: hos, base: true}, {lexeme: ms.nom}], readings: {attic: ὅς}}]
+      reverse: |-
+        ναί ἦ δ’ ὅς
+        ναί ἦ δὲ ὅς
   translations:
     en: Yes, (he said|said he).
   provenance:
@@ -248,9 +346,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Κρίτων σοφώτερός ἐστι τοῦ φίλου.
-      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: masc},
-            {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: τοῦ, lexemes: [{lexeme: ho,
-              base: true}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: φίλου, lexemes: [{lexeme: philos, base: true}, {lexeme: gen.sg}], readings: {attic: φῐ́λου}}]
+      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: ms.nom}], readings: {attic: σοφώτερός}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: τοῦ, lexemes: [{lexeme: ho,
+              base: true}, {lexeme: mn.gen}], readings: {attic: τοῦ}}, {surface: φίλου, lexemes: [{lexeme: philos, base: true}, {lexeme: gen.sg}], readings: {attic: φῐ́λου}}]
       reverse: |-
         Κρίτων σοφώτερός ἐστι τοῦ φίλου
         Κρίτων σοφώτερός ἐστιν τοῦ φίλου
@@ -264,8 +361,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: λέγων πορεύεται.
-      tokens: [{surface: λέγων, lexemes: [{lexeme: lego, base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: λέγων}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true},
-            {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πορεύεται}}]
+      tokens: [{surface: λέγων, lexemes: [{lexeme: lego, base: true}, {lexeme: ptcp}, {lexeme: ms.nom}], readings: {attic: λέγων}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg.mid}], readings: {attic: πορεύεται}}]
       reverse: λέγων πορεύεται
   translations:
     en: |-
@@ -280,8 +376,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τοῦτο λέγεται.
-      tokens: [{surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τοῦτο}}, {surface: λέγεται, lexemes: [{lexeme: lego, base: true}, {lexeme: pres},
-            {lexeme: mid}, {lexeme: 3sg}], readings: {attic: λέγεται}}]
+      tokens: [{surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: ns.dir}], readings: {attic: τοῦτο}}, {surface: λέγεται, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 3sg.mid}], readings: {attic: λέγεται}}]
       reverse: τοῦτο λέγεται
   translations:
     en: |-
@@ -298,8 +393,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: σύ, τίς εἶ;
-      tokens: [{surface: σύ, lexemes: [{lexeme: sy, base: true}, {lexeme: voc}], readings: {attic: σῠ́}}, {surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {
-            attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: σύ, lexemes: [{lexeme: sy, base: true}, {lexeme: voc}], readings: {attic: σῠ́}}, {surface: τίς, lexemes: [{lexeme: tis, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: ms.nom}], readings: {
+            attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: σύ τίς εἶ
   translations:
     en: |-
@@ -307,4 +402,341 @@ sentences:
       Hey you, who are you?
   provenance:
     author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf07.20
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: χαιρήσομεν.
+      tokens: [{surface: χαιρήσομεν, lexemes: [{lexeme: chairo, surface: χαιρή, base: true}, {lexeme: fut, surface: σ}, {lexeme: 1pl, surface: ομεν}], readings: {attic: χαιρήσομεν}}]
+      reverse: χαιρήσομεν
+  translations:
+    en: We will rejoice.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.21
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἐκελεύσαμεν.
+      tokens: [{surface: ἐκελεύσαμεν, lexemes: [{lexeme: keleuo, surface: ἐκελεύ, base: true}, {lexeme: aor, surface: σ}, {lexeme: 1pl, surface: αμεν}], readings: {attic: ἐκελεύσᾰμεν}}]
+      reverse: ἐκελεύσαμεν
+  translations:
+    en: We gave the order.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.22
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἔχαιρον.
+      tokens: [{surface: ἔχαιρον, lexemes: [{lexeme: chairo, surface: ἔχαιρ, base: true}, {lexeme: impf}, {lexeme: 1sg.past, surface: ον}], readings: {attic: ἔχαιρον}}]
+      reverse: ἔχαιρον
+  translations:
+    en: I (was rejoicing|used to rejoice).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.23
+  node: grc.cf07.more
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: ἔχαιρες.
+      tokens: [{surface: ἔχαιρες, lexemes: [{lexeme: chairo, surface: ἔχαιρ, base: true}, {lexeme: impf}, {lexeme: 2sg.past, surface: ες}], readings: {attic: ἔχαιρες}}]
+      reverse: ἔχαιρες
+  translations:
+    en: You (were rejoicing|used to rejoice).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.24
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: χαίρονται.
+      tokens: [{surface: χαίρονται, lexemes: [{lexeme: chairo, surface: χαίρ, base: true}, {lexeme: pres}, {lexeme: 3pl.mid, surface: ονται}], readings: {attic: χαίρονται}}]
+      reverse: χαίρονται
+  translations:
+    en: They (rejoice|are rejoicing).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.25
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἤκουσεν.
+      tokens: [{surface: ἤκουσεν, lexemes: [{lexeme: akouo, surface: ἤκου, base: true}, {lexeme: aor, surface: σ}, {lexeme: 3sg.past, surface: εν}], readings: {attic: ἤκουσεν}}]
+      reverse: ἤκουσεν
+  translations:
+    en: (he|she) heard.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.26
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: χαιρήσει.
+      tokens: [{surface: χαιρήσει, lexemes: [{lexeme: chairo, surface: χαιρή, base: true}, {lexeme: fut, surface: σ}, {lexeme: 3sg, surface: ει}], readings: {attic: χαιρήσει}}]
+      reverse: χαιρήσει
+  translations:
+    en: (he|she) will rejoice.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.27
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἀκούεται.
+      tokens: [{surface: ἀκούεται, lexemes: [{lexeme: akouo, surface: ἀκού, base: true}, {lexeme: pres}, {lexeme: 3sg.mid, surface: εται}], readings: {attic: ᾰ̓κούεται}}]
+      reverse: ἀκούεται
+  translations:
+    en: (he|she) hears.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.28
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἔσχον.
+      tokens: [{surface: ἔσχον, lexemes: [{lexeme: echo, surface: ἔσχ, base: true}, {lexeme: aor}, {lexeme: 1sg.past, surface: ον}], readings: {attic: ἔσχον}}]
+      reverse: ἔσχον
+  translations:
+    en: I had it.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.29
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἐκέλευον.
+      tokens: [{surface: ἐκέλευον, lexemes: [{lexeme: keleuo, surface: ἐκέλευ, base: true}, {lexeme: impf}, {lexeme: 1sg.past, surface: ον}], readings: {attic: ἐκέλευον}}]
+      reverse: ἐκέλευον
+  translations:
+    en: I (was giving the order|used to give the order).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.30
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἑώρων.
+      tokens: [{surface: ἑώρων, lexemes: [{lexeme: horao, surface: ἑώρ, base: true}, {lexeme: impf}, {lexeme: 1sg.past, surface: ων}], readings: {attic: ἑώρων}}]
+      reverse: ἑώρων
+  translations:
+    en: I (was seeing|used to see).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.31
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: χαίρεται.
+      tokens: [{surface: χαίρεται, lexemes: [{lexeme: chairo, surface: χαίρ, base: true}, {lexeme: pres}, {lexeme: 3sg.mid, surface: εται}], readings: {attic: χαίρεται}}]
+      reverse: χαίρεται
+  translations:
+    en: (he|she) (rejoices|is rejoicing).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.32
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: εἶδον.
+      tokens: [{surface: εἶδον, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 1sg.past, surface: ον}], readings: {attic: εἶδον}}]
+      reverse: εἶδον
+  translations:
+    en: I saw.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.33
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: κελεύσω.
+      tokens: [{surface: κελεύσω, lexemes: [{lexeme: keleuo, surface: κελεύ, base: true}, {lexeme: fut, surface: σ}, {lexeme: 1sg, surface: ω}], readings: {attic: κελεύσω}}]
+      reverse: κελεύσω
+  translations:
+    en: I will give the order.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.34
+  node: grc.cf07.more
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: ἐκέλευες.
+      tokens: [{surface: ἐκέλευες, lexemes: [{lexeme: keleuo, surface: ἐκέλευ, base: true}, {lexeme: impf}, {lexeme: 2sg.past, surface: ες}], readings: {attic: ἐκέλευες}}]
+      reverse: ἐκέλευες
+  translations:
+    en: You (were giving the order|used to give the order).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.35
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἐκέλευεν.
+      tokens: [{surface: ἐκέλευεν, lexemes: [{lexeme: keleuo, surface: ἐκέλευ, base: true}, {lexeme: impf}, {lexeme: 3sg.past, surface: εν}], readings: {attic: ἐκέλευεν}}]
+      reverse: ἐκέλευεν
+  translations:
+    en: (he|she) (was giving the order|used to give the order).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.36
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἐκέλευεν ἡμᾶς ἰδεῖν.
+      tokens: [{surface: ἐκέλευεν, lexemes: [{lexeme: keleuo, surface: ἐκέλευ, base: true}, {lexeme: impf}, {lexeme: 3sg.past, surface: εν}], readings: {attic: ἐκέλευεν}}, {surface: ἡμᾶς, lexemes: [{lexeme: hemeis,
+              base: true}, {lexeme: acc}], readings: {attic: ἡμᾶς}}, {surface: ἰδεῖν, lexemes: [{lexeme: horao, surface: ἰδ, base: true}, {lexeme: aor.stem}, {lexeme: inf, surface: εῖν}], readings: {attic: ἰδεῖν}}]
+      reverse: ἐκέλευεν ἡμᾶς ἰδεῖν
+  translations:
+    en: (He|She) was telling us to see.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.37
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἔμεινεν.
+      tokens: [{surface: ἔμεινεν, lexemes: [{lexeme: meno, surface: ἔμειν, base: true}, {lexeme: aor}, {lexeme: 3sg.past, surface: εν}], readings: {attic: ἔμεινεν}}]
+      reverse: ἔμεινεν
+  translations:
+    en: (he|she) stayed.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.38
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἔνθα δὴ εἶδεν.
+      tokens: [{surface: ἔνθα, lexeme: entha, readings: {attic: ἔνθᾰ}}, {surface: δὴ, lexeme: de-indeed, readings: {attic: δὴ}}, {surface: εἶδεν, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 3sg.past, surface: εν}], readings: {attic: εἶδεν}}]
+      reverse: ἔνθα δὴ εἶδεν
+  translations:
+    en: Then (he|she) saw.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.39
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: μένω, ἦ δὲ ὅς.
+      tokens: [{surface: μένω, lexemes: [{lexeme: meno, surface: μέν, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ω}], readings: {attic: μένω}}, {surface: ἦ, lexemes: [{lexeme: emi, base: true}, {lexeme: impf}, {lexeme: 3sg.past}], readings: {attic: ἦ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: ὅς, lexemes: [{lexeme: hos, base: true}, {lexeme: ms.nom}],
+          readings: {attic: ὅς}}]
+      reverse: μένω, ἦ δὲ ὅς
+  translations:
+    en: “I am staying,” (he said|said he).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.40
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: πάνυ γε, ἦ δὲ ὅς.
+      tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: ἦ, lexemes: [{lexeme: emi, base: true}, {lexeme: impf}, {lexeme: 3sg.past}],
+          readings: {attic: ἦ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: ὅς, lexemes: [{lexeme: hos, base: true}, {lexeme: ms.nom}], readings: {attic: ὅς}}]
+      reverse: πάνυ γε, ἦ δὲ ὅς
+  translations:
+    en: “Certainly,” (he said|said he).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.41
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: πορευόμεθα, ἦ δὲ ὅς.
+      tokens: [{surface: πορευόμεθα, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1pl.mid}], readings: {attic: πορευόμεθᾰ}}, {surface: ἦ, lexemes: [{lexeme: emi, base: true}, {lexeme: impf}, {lexeme: 3sg.past}], readings: {attic: ἦ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: ὅς, lexemes: [{lexeme: hos, base: true}, {lexeme: ms.nom}], readings: {attic: ὅς}}]
+      reverse: πορευόμεθα, ἦ δὲ ὅς
+  translations:
+    en: “We are going,” (he said|said he).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.42
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: εἶδον αὐτόν.
+      tokens: [{surface: εἶδον, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 1sg.past, surface: ον}], readings: {attic: εἶδον}}, {surface: αὐτόν, lexemes: [{lexeme: autos, surface: αὐτ,
+              base: true}, {lexeme: ms.acc, surface: όν}], readings: {attic: αὐτόν}}]
+      reverse: εἶδον αὐτόν
+  translations:
+    en: I saw him.
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.43
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: εἴδομεν τοῦτον.
+      tokens: [{surface: εἴδομεν, lexemes: [{lexeme: horao, surface: εἴδ, base: true}, {lexeme: aor}, {lexeme: 1pl, surface: ομεν}], readings: {attic: εἴδομεν}}, {surface: τοῦτον, lexemes: [{lexeme: houtos,
+              base: true}, {lexeme: ms.acc}], readings: {attic: τοῦτον}}]
+      reverse: εἴδομεν τοῦτον
+  translations:
+    en: We saw (this man|him).
+  provenance:
+    author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cf07.44
+  node: grc.cf07.more
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: εἶδε τὸν ἐμὸν φίλον.
+      tokens: [{surface: εἶδε, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 3sg.past, surface: ε}], readings: {attic: εἶδε}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.acc}], readings: {attic: τὸν}}, {surface: ἐμὸν, lexemes: [{lexeme: emos, surface: ἐμ, base: true}, {lexeme: ms.acc, surface: ὸν}], readings: {attic: ἐμὸν}},
+        {surface: φίλον, lexemes: [{lexeme: philos, base: true}, {lexeme: acc.sg}], readings: {attic: φῐ́λον}}]
+      reverse: εἶδε[ν] τὸν ἐμὸν φίλον
+  translations:
+    en: (He|She) saw my friend.
+  provenance:
+    author: llm:claude@grc-gates-v1
     status: draft

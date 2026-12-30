@@ -1,5 +1,5 @@
 /**
- * bar's order follows from what each of its affixes merges onto (ADR 0158 §2; docs/rules/bar.md): after a verb's stem
+ * bar's order follows from what each of its affixes merges onto (ADR 0158 §2; packages/katantra/languages/bar/notes/rules.md): after a verb's stem
  * its tense or mood (a zero), then the person; after a noun its number, then its case; after an adjective or an article
  * its gender and number, then its case. Every bar token that writes a base and two lexemes or more, the lexemes that
  * merge picked in any order, is put back by `mergeOrder` into the order the token writes them, and every token is
@@ -24,7 +24,7 @@ const ordersOf = (ids: readonly string[]): readonly (readonly string[])[] => {
 };
 
 it("puts every bar token's lexemes, picked in any order, back as the token writes them, each token complete", () => {
-  const bar = compileLanguage(read("lexicons/bar/language.yaml") as never, read("lexicons/bar/lexemes.yaml") as never);
+  const bar = compileLanguage(read("packages/katantra/languages/bar/language.yaml") as never, read("packages/katantra/languages/bar/lexemes.yaml") as never);
   if (!bar.ok) throw new Error(String(bar.error));
   const tokens = new Map<string, readonly WrittenLexeme[]>();
   const visit = (node: unknown): void => {

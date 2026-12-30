@@ -290,6 +290,15 @@ export const retrievability = (state: LearnerState, part: string, skill: Skill, 
   return card === undefined ? 0 : scheduler.get_retrievability(toCard(card), new Date(now), false);
 };
 
+/** FSRS retrievability of a card kept outside this fold (a rule's atom, learner/atoms.ts) at `now`. */
+export const recallOf = (card: StoredCard, now: string): number => scheduler.get_retrievability(toCard(card), new Date(now), false);
+
+/** Such a card after an answer at `at`, right or missed; a new one where there was none. */
+export const reviewed = (card: StoredCard | undefined, right: boolean, at: string): StoredCard => {
+  const now = new Date(at);
+  return fromCard(scheduler.next(card === undefined ? createEmptyCard(now) : toCard(card), now, right ? GRADES.good : GRADES.again).card);
+};
+
 /** The mean of it over parts, each by its own skill. */
 export const meanRetrievability = (state: LearnerState, refs: readonly SkillRef[], orthography: string, now: string, reading?: string): number =>
   refs.length === 0 ? 0 : refs.reduce((sum, ref) => sum + retrievability(state, ref.part, ref.skill, orthography, now, reading), 0) / refs.length;
@@ -398,7 +407,7 @@ const noteMistake = (d: Draft, item: string, template: TemplateId, at: string, w
 const questionOf = (e: AnswerSubmitted): Question | undefined => (askOf(e.outcome.parts, e.exercise.template) === undefined ? undefined : e.exercise.asks);
 
 /** An exercise's parts a card of its template can show, each with the skill it shows it by. */
-const shownBy = (template: TemplateId, parts: readonly string[]): readonly SkillRef[] => parts.filter((part) => asksOf(template, part)).map((part) => ({ part, skill: skillOf(template, part) }));
+export const shownBy = (template: TemplateId, parts: readonly string[]): readonly SkillRef[] => parts.filter((part) => asksOf(template, part)).map((part) => ({ part, skill: skillOf(template, part) }));
 
 const answered = (d: Draft, e: AnswerSubmitted): void => {
   const { template, item, parts } = e.exercise;
@@ -494,6 +503,19 @@ const gatedAnswer = (d: Draft, e: AnswerSubmitted, correct: boolean): void => {
   const { item } = e.exercise;
   const gate = e.exercise.gate;
   if (gate === undefined) return;
+  // A gate a placement logged before 2026-12-23 (ADR 0185; since then placement's gates count as any gate, #602): a pass
+  // counts, for its target and what else its sentence tests; nothing else is kept. Those tests asked sentences without
+  // minding what the pool had left, so their logs keep the rule they were taken under.
+  if (gate.placement === true) {
+    if (!correct) return;
+    const unwritten = new Set(e.outcome.gate?.alsoUnwritten ?? []);
+    for (const target of [...(e.outcome.gate?.unwritten === true ? [] : [gate.target]), ...(gate.also ?? []).filter((t) => !unwritten.has(t))]) {
+      const dates = (d.gates[target] ??= { production: [], understanding: [] })[gate.direction];
+      const last = dates[dates.length - 1];
+      if (last === undefined || e.localDate > last) dates.push(e.localDate);
+    }
+    return;
+  }
   const sentence = (d.gateSentences[item] ??= {});
   sentence.tried = e.localDate;
   if (gate.direction === "understanding" || correct) sentence.shown ??= e.localDate;
@@ -526,6 +548,8 @@ const skipped = (d: Draft, e: ExerciseSkipped): void => {
   const { template, parts } = e.exercise;
   // A gate skipped reveals nothing (ADR 0173 §2): what it tests waits as after a miss; no memory takes it.
   const gate = e.exercise.gate;
+  // A gate skipped in a placement logged before 2026-12-23 waits for nothing.
+  if (gate?.placement === true) return;
   if (gate !== undefined) {
     const sentence = (d.gateSentences[e.exercise.item] ??= {});
     sentence.tried = e.localDate;
@@ -649,7 +673,7 @@ const applyOne = (d: Draft, e: LearnerEvent): void => {
     case "exercise_presented":
       see(d, e);
       // An understanding gate shows its sentence as it opens (ADR 0173 §4): used up for production.
-      if (e.exercise.gate?.direction === "understanding") (d.gateSentences[e.exercise.item] ??= {}).shown ??= e.localDate;
+      if (e.exercise.gate?.direction === "understanding" && e.exercise.gate.placement !== true) (d.gateSentences[e.exercise.item] ??= {}).shown ??= e.localDate;
       return;
     case "story_line_read":
       see(d, e);
@@ -703,7 +727,7 @@ const FOLDS: Readonly<Record<LearnerEvent["type"], boolean>> = {
 
 /** Whether an event shows a gate sentence in the target language the state has not recorded as shown. */
 const showsGate = (state: LearnerState, e: LearnerEvent): boolean =>
-  e.type === "exercise_presented" && e.exercise.gate?.direction === "understanding" && state.gateSentences[e.exercise.item]?.shown === undefined;
+  e.type === "exercise_presented" && e.exercise.gate?.direction === "understanding" && e.exercise.gate.placement !== true && state.gateSentences[e.exercise.item]?.shown === undefined;
 
 /** Whether an event displayed anything at all. */
 const displays = (e: LearnerEvent): boolean => (e.type === "exercise_presented" || e.type === "story_line_read") && (e.displayed ?? []).length > 0;

@@ -1,11 +1,12 @@
-"""The generated character tables (`pnpm tables`, nabu.tables): what the grader and the
+"""The generated character tables (Katantra's `npm run characters`): what the grader and the
 reading cards rely on."""
 
 import json
 import re
-from pathlib import Path
 
-TABLES = Path(__file__).resolve().parents[2] / "profiles" / "tables"
+from nabu.paths import CHARACTERS
+
+TABLES = CHARACTERS
 
 
 def test_every_jyutping_reading_is_one_reading() -> None:

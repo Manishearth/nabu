@@ -64,7 +64,7 @@ export {
   type ParadigmTableRow,
 } from "./paradigm-grid.ts";
 export { textMatcher, type Searched } from "./search.ts";
-export { COMPOSED, composedExclusions, courseExclusions, facetExclusions, PARTS, partsExclusions, speechExclusions, speechSupportOf, voiceExclusions, type SpeechSupport } from "./exclusions.ts";
+export { buildsExclusions, COMPOSED, composedExclusions, courseExclusions, facetExclusions, PARTS, partsExclusions, speechExclusions, speechSupportOf, voiceExclusions, type SpeechSupport } from "./exclusions.ts";
 export { lessonNodes, type LessonNode } from "./nodes.ts";
 export { allLexemes, allSentences, assembleCourse, BUNDLE_FORMAT, composedFrom, coreFiles, createGrader, entryOf, glossOfPart, graphemesById, introducedAt, labelOf, lexemeOf, lexemesById, lexemesInOrder, lexemesOfUnit, marked, MEDIA_ROLES, onTrack, ownFeatureLabel, prepareGrading, profileOf, readCourse, ruleOf, spellingsIn, unitIndexOf, type CourseError, type CourseFiles, type CourseView, type Grader, type Spellings } from "./course.ts";
 export { analysed, askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formKey, formPartsOf, formSignature, isLexeme, kindOf, lexemeFormKey, lexemeIdsOf, lexemesOf, nodeOf, parseFormKey, sameKind, promptRegisters, sentencePersons, sentenceRegisters, type PartKind } from "./lexemes.ts";
@@ -105,7 +105,7 @@ export { fnv1a, seededRng, type Rng } from "./rng.ts";
 export { promptLevel, type PromptLevel } from "./situations.ts";
 export { formCellAt, lexemeForms, type LexemeFormRow, type LexemeForms } from "./forms.ts";
 export { cellFeats, formsOfLexeme, lexemesOfToken, mergedIn, mixedOfLexeme, paradigmForms, paradigmRows, paradigmWords, principalParts, regularisedOfLexeme, type ParadigmForm, type ParadigmRow, type ParadigmWord } from "./paradigms.ts";
-export { answerReadingHidden, answerTextOf, asksOf, cardGloss, chosenWordOf, formsOf, gradeExercise, LEXEME_LISTENING, LISTENING, madeOf, makeListenSpeak, makePartsWhole, makeSpeakScored, makeToneIdentify, makeComposeGloss, makeLevelChange, levelCounterparts, makeTransform, makeWholeParts, promptOf, rubySchemeOf, skillOf, skills, SPEAKING, solutionOf, TEMPLATES, type MakeContext, type TemplateInfo, type TokenParts } from "./templates.ts";
+export { answerReadingHidden, answerTextOf, asksOf, cardGloss, chosenWordOf, formsOf, gradeExercise, LEXEME_LISTENING, LISTENING, madeOf, makeListenSpeak, makePartsWhole, makeTellApart, makeWordBuild, makeSpeakScored, makeToneIdentify, makeComposeGloss, makeLevelChange, levelCounterparts, makeTransform, transformInto, makeWholeParts, promptOf, rubySchemeOf, skillOf, skills, SPEAKING, solutionOf, TEMPLATES, type MakeContext, type TemplateInfo, type TokenParts } from "./templates.ts";
 export { chosenTraditionKey, profileTraditions, readingTradition, readingTraditions, traditionKey } from "./traditions.ts";
 export { courseHomophones, homophoneScheme, homophoneTable, otherSpellings, type Homophones } from "./spellings.ts";
 export { homographsOf, otherReadings, otherReadingsAt, readingAsText, type HomographReading } from "./homographs.ts";
@@ -114,4 +114,4 @@ export { makeLetterPairs, makeLetterRead, makeWordRead, makeWordWrite, SCRIPT_TE
 export { distinctGloss, labelParts, leipzigLine, sentenceGloss, type LabelPart, type LeipzigCell, type LeipzigLine, type LeipzigPiece } from "./gloss-line.ts";
 export { gateHint, gateSentences, makeGate, targetLexeme, testedTokens, type GateSentence } from "./gate.ts";
 export { gateNames, type GateCondition, type GateName, type GateNames, type GateText } from "./gate-names.ts";
-export { counterparts, scopeOf, whereSaid, type Counterpart, type Scope, type WhereSaid } from "./where-said.ts";
+export { counterparts, ownValues, scopeOf, whereSaid, type Counterpart, type Scope, type WhereSaid } from "./where-said.ts";

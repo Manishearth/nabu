@@ -5,8 +5,8 @@
  */
 import type { BundleLabel, BundleSentence } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
-import { askedParts, creditOf } from "../src/learner/credit.ts";
-import { applyEvents, emptyLearnerState, parseCardKey, plan, practicableMistakes, type LearnerState } from "../src/learner/index.ts";
+import { askedParts, creditOf, facetOf } from "../src/learner/credit.ts";
+import { applyEvents, cardKey, emptyLearnerState, parseCardKey, plan, practicableMistakes, type LearnerState } from "../src/learner/index.ts";
 import {
   allSentences,
   baseOf,
@@ -355,10 +355,11 @@ describe("a word and its parts in a learner's sessions", () => {
     });
 
   // What plan() plans learners who walk the path, missing every seventh card (test/planned.ts). How
-  // often a card comes rests on three learners: one walk's count turns on its seed (a Spanish lesson
+  // often a card comes rests on six learners: one walk's count turns on its seed (a Spanish lesson
   // now has a spelling card too, ADR 0148, and one learner's walk went from 14 words taken apart to
-  // 1 while the two beside it kept 11 and 20), the three together do not.
-  const WALKS = [7, 8, 9];
+  // 1 while the two beside it kept 11 and 20). Three were too few (#588): es's sixteen walks averaged
+  // 4.9 words built with its new composed sentences and 5.1 before them, and three of them 3.
+  const WALKS = [7, 8, 9, 10, 11, 12];
   for (const [id, orthography] of [
     ["es", "es-Latn/standard"],
     ["hbo", "hbo-Hebr/tiberian"],
@@ -369,12 +370,16 @@ describe("a word and its parts in a learner's sessions", () => {
       const count = (exercises: readonly Exercise[], template: Exercise["template"]): number => exercises.filter((ex) => ex.template === template).length;
       for (const template of PARTS) {
         let planned = 0;
+        // The forms the card asks any of these learners, by the skill it shows.
+        const asked = new Set(walks.flatMap((sessions) => sessions.flatMap((s) => s.plan.exercises.filter((ex) => ex.template === template).flatMap((ex) => askedParts(ex) ?? []))));
         for (const [i, sessions] of walks.entries()) {
           for (const s of sessions) expect(count(s.plan.exercises, template), `learner ${String(WALKS[i])} ${s.label} ${template}`).toBeLessThanOrEqual(1);
           const lessons = sessions.filter((s) => s.request.mode === "lesson");
           const own = lessons.reduce((a, s) => a + count(s.plan.exercises, template), 0);
-          // Every learner meets the card along the path.
-          expect(own, `learner ${String(WALKS[i])} ${template}`).toBeGreaterThan(0);
+          // Every learner meets the card along the path, but one who has shown every form it asks some other way already.
+          const shown = sessions.at(-1)?.state.shown ?? {};
+          const lacking = [...asked].filter((part) => shown[cardKey(part, facetOf(template), orthography)] === undefined);
+          if (own === 0) expect(lacking, `learner ${String(WALKS[i])} ${template}`).toEqual([]);
           planned += own;
         }
         // More than three a learner, on average, in twenty-four lessons.
@@ -416,15 +421,15 @@ describe("a word taken apart is credited part by part, by the tiles picked (issu
   });
 
   it("hablo: the person picked beside another verb is right; another person in its place is wrong", () => {
-    // hablo is hablar + pres + 1sg; the present is a zero, heard nowhere, so 1sg is the one tile asked.
+    // hablo is hablar + pres.1sg: the first person of the present is one ending (ADR 0167).
     const ex = card("s.u11.27");
     expect(ex.prompt.tokens[ex.word]?.surface).toBe("hablo");
-    expect(askedParts(ex)).toEqual(["lexeme:1sg"]);
-    expect(pick(ex, ["lexeme:hacer", "lexeme:1sg"])).toMatchObject({ verdict: "WRONG" });
-    expect(pick(ex, ["lexeme:hacer", "lexeme:1sg"]).status("lexeme:1sg")).toBe("right");
-    expect(pick(ex, ["lexeme:hablar", "lexeme:3sg"]).status("lexeme:1sg")).toBe("wrong");
-    expect(pick(ex, ["lexeme:hablar", "lexeme:1sg"])).toMatchObject({ verdict: "CORRECT" });
-    expect(pick(ex, ["lexeme:hablar", "lexeme:1sg"]).status("lexeme:1sg")).toBe("right");
+    expect(askedParts(ex)).toEqual(["lexeme:pres.1sg"]);
+    expect(pick(ex, ["lexeme:hacer", "lexeme:pres.1sg"])).toMatchObject({ verdict: "WRONG" });
+    expect(pick(ex, ["lexeme:hacer", "lexeme:pres.1sg"]).status("lexeme:pres.1sg")).toBe("right");
+    expect(pick(ex, ["lexeme:hablar", "lexeme:pret.3sg"]).status("lexeme:pres.1sg")).toBe("wrong");
+    expect(pick(ex, ["lexeme:hablar", "lexeme:pres.1sg"])).toMatchObject({ verdict: "CORRECT" });
+    expect(pick(ex, ["lexeme:hablar", "lexeme:pres.1sg"]).status("lexeme:pres.1sg")).toBe("right");
   });
 
   it("without the picks (an answer credited whole), every asked part follows the verdict", () => {

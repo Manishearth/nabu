@@ -11,19 +11,20 @@
 
 ## What counts as closed
 
-`lexicons/bar/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/bar/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
-- every bound lexeme (the person endings, the case, number and gender lexemes, an adjective's definiteness zeros (`def`,
-  `ind`, #179), the tense and mood zeros, the participle, the infinitive, the command: `realises`);
+- every bound lexeme (the person endings, the case and number lexemes, an adjective's and an article's endings,
+  each for a gender, number and case (ADR 0167), the tense and mood zeros, the participle, the infinitive, the command: `realises`);
 - the words counted with them, as fa's are (the owner's ruling for fa, 2026-11-29: have, want, can, must; the light
   verbs; the pronominal adverbs): the modals megn and welln (hobm, sein, derfn, kinnen and miassn are AUX already),
   tian (do, and the would of `rule:tian-would`), gearn and liaber (liking is said with them: i trink gearn …), and
   the pronominal and focus adverbs do, dert, wo, wia, wiaviel, iatz, nor, schun, nou, lei, a (also), sehr;
 - not bissl (`except`): it stands only inside the phrase a bissl (`lexeme:a-bissl`), which the track teaches.
 
-91 lexemes in all. `ind` is introduced in cf03 (bar.cf03.mei), with the first adjective after a; no sentence
-writes an adjective after der yet, so the track never introduces `def` (`track.closed-untaught`, expected).
+103 lexemes in all. The neuter dative (`ns.dat`: *in mein Haus*) is introduced in cf05 (bar.cf05.fir). The weak
+endings after der, di, 's (Weiß 1998, p. 73) come in cf04 (`ms.obl.def` in bar.cf04.hon, `ms.nom.def` and `fn.dir.def`
+in bar.cf04.mi) and cf05 (`fn.dat.def` and `pl.def` in bar.cf05.za).
 
 | Class | Lexemes | Moser |
 |---|---|---|
@@ -35,7 +36,7 @@ writes an adjective after der yet, so the track never introduces `def` (`track.c
 | Conjunctions and particles | und, ober, oder; nit | nit [nịt] p. 275 |
 | AUX and modals | sein, hobm, derfn, kinnen, miassn, megn, welln; tian | hobm [hobm] p. 184 (and han, hasch, hatt); derfn [dẹrfn] p. 71; megn [megn] p. 254; kinnen under kunn [gach, dasig]; miassn under muaß [akrat]; welln under will [ochn]; sein under bisch [bisch], war [Tschach]; tian under tetn [Fetz] |
 | Adverbs counted with them | do, dert, wo, wia, wiaviel, iatz, nor, schun, nou, lei, a, sehr, gearn, liaber | do² [do] p. 75; iatz [íatz] p. 193; nor under nåcher [nạ̊cher] p. 270; lei [lei] p. 237; a (also) [a] p. 14 |
-| Bound lexemes | 1sg, 2sg, 3sg, 1pl, 2pl, 3pl; pres, past, sub; inf, ptcp; imp.sg, imp.pl; sg, pl; ms, fs, ns; nom, acc, dat | docs/rules/bar.md (the rules); ge- [ge-] for the participle; kemmts [umma] for the plural command; Weiß pp. 44–48 for the case on the article, pp. 50–54 for the substitute infinitive |
+| Bound lexemes | 1sg, 2sg, 3sg, 1pl, 2pl, 3pl; pres, past, sub; inf, ptcp; imp.sg, imp.pl; sg, pl; ms, fs, ns; nom, acc, dat | packages/katantra/languages/bar/notes/rules.md (the rules); ge- [ge-] for the participle; kemmts [umma] for the plural command; Weiß pp. 44–48 for the case on the article, pp. 50–54 for the substitute infinitive |
 
 ## The track
 
@@ -50,13 +51,13 @@ The closed phase, eight units, 27 lessons, 182 sentences, no stories:
 | cf01 | the personal pronouns in the nominative, sein in the present with each person, nit, und, a (also), sehr |
 | cf02 | des, the question words wer, wos, wo, wia, do and dert, oder and ober |
 | cf03 | the article (der, di, 's; a; koan), gender and number, the plural, the possessives, olle, an adjective's endings |
-| cf04 | a verb's present and its person endings, the accusative, the object pronouns, eppes, nix, hobm |
+| cf04 | a verb's present and its person endings, the accusative, the object pronouns, the reflexives (mi, di, ins, enk, si), eppes, nix, hobm |
 | cf05 | the prepositions and their cases, the dative article (mitn, afn) and pronouns (mir, dir, ins) |
 | cf06 | the modals with the infinitive, gearn and liaber, the command (singular and plural), tat and hatt (would) |
 | cf07 | the past: hobm or sein with the participle, sein's own past (wor), schun, nou, iatz, nor, lei, a bissl |
 | cf08 | the numbers oans to zwelf, wiaviel, um with a time |
 
-Then the vocabulary phase (`phase: vocabulary`), nine units, 28 lessons, 179 sentences over the course's words (the
+Then the vocabulary phase (`phase: vocabulary`), nine units, 28 lessons over the course's words (the
 main track's, shared through the lexicon), each new: greetings and languages, the family, food and drink, the home,
 the day and the week, the town, yesterday with friends, the mountains and the weather, törggelen. Its sentences put
 every rule's atom on two words where the language has two (as the main track does; #42): the four left on one word

@@ -237,12 +237,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡝᡵᡝ ᡝᡨᡠᡴᡠ ᠰᠠᡳᠨ᠉ ᡨᡝᡵᡝ ᡝᡨᡠᡴᡠ ᡝᡥᡝ᠉
-      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᡝᡨᡠᡴᡠ, lexeme: etuku, readings: {mollendorff: etuku}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}, {
-          surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᡝᡨᡠᡴᡠ, lexeme: etuku, readings: {mollendorff: etuku}}, {surface: ᡝᡥᡝ, lexeme: ehe, readings: {mollendorff: ehe}}]
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, n: 1, head: 2, rel: det, readings: {mollendorff: ere}}, {surface: ᡝᡨᡠᡴᡠ, lexeme: etuku, n: 2, head: 3, rel: nsubj, readings: {mollendorff: etuku}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, n: 3, readings: {mollendorff: sain}}, {
+          surface: ᡨᡝᡵᡝ, lexeme: tere, n: 4, head: 5, rel: det, readings: {mollendorff: tere}}, {surface: ᡝᡨᡠᡴᡠ, lexeme: etuku, n: 5, head: 6, rel: nsubj, readings: {mollendorff: etuku}}, {surface: ᡝᡥᡝ, lexeme: ehe, n: 6, readings: {mollendorff: ehe}}]
       reverse: ᡝᡵᡝ ᡝᡨᡠᡴᡠ ᠰᠠᡳᠨ ᡨᡝᡵᡝ ᡝᡨᡠᡴᡠ ᡝᡥᡝ
     mnc-Latn/mollendorff:
       text: ere etuku sain. tere etuku ehe.
-      tokens: [{surface: ere, lexeme: ere}, {surface: etuku, lexeme: etuku}, {surface: sain, lexeme: sain}, {surface: tere, lexeme: tere}, {surface: etuku, lexeme: etuku}, {surface: ehe, lexeme: ehe}]
+      tokens: [{surface: ere, lexeme: ere, n: 1, head: 2, rel: det}, {surface: etuku, lexeme: etuku, n: 2, head: 3, rel: nsubj}, {surface: sain, lexeme: sain, n: 3}, {surface: tere, lexeme: tere, n: 4, head: 5, rel: det}, {surface: etuku, lexeme: etuku, n: 5, head: 6, rel: nsubj}, {surface: ehe, lexeme: ehe, n: 6}]
       reverse: ere etuku sain tere etuku ehe
   translations:
     en: (These clothes are|This (garment|robe) is) good. (Those clothes are|That (garment|robe) is) bad.

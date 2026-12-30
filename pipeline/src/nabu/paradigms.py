@@ -266,7 +266,10 @@ def silent_zeros(lang: Language, sites: Iterable[Site], cli: CoreCli) -> set[tup
     every form so made is its own (bar's case on a noun: Hund in every case). A zero some other
     value changes is heard (hbo's qatal against the yiqtol, a noun's singular against its plural);
     so is one no other value makes a word of, which nothing shows silent (hbo's jussive, whose
-    cells name no person: a cell nothing merges for is the citation form, no word of that cell)."""
+    cells name no person: a cell nothing merges for is the citation form, no word of that cell),
+    but where core says the base stores no form for the other value (`_unstored`: apc bet, whose
+    plural the lexicon does not give), or never takes the lexeme that brings it (`_refused`: apc
+    wlad, which has no singular): nothing is heard against it, so it is silent."""
     if not merging(lang):
         return set()
     values = _names(_dumped(lang.declared).get("features"))
@@ -315,9 +318,16 @@ def silent_zeros(lang: Language, sites: Iterable[Site], cli: CoreCli) -> set[tup
     ]
     #: Each cell's form where lexemes were merged to make it (None otherwise).
     form: dict[tuple[str, str], str | None] = {}
+    #: The cells with no word, as the base stores no form for them, or takes no lexeme for them.
+    formless: set[tuple[str, str]] = set()
+    refused: set[tuple[str, str]] = set()
     for (ident, keys), answer in zip(by_base.items(), cli.batch(requests), strict=True):
         for k, r in zip(keys, _items(answer), strict=True):
             form[(ident, k)] = _realised(r)[0] if _merged(r) else None
+            if _unstored(r):
+                formless.add((ident, k))
+            elif _refused(r, ident):
+                refused.add((ident, k))
     # The notation's stress marks are the stress, never another word: a stored whole form leaves
     # its stress unmarked where the rules mark a made one's (hbo's רַחֲמִים).
     prosodic = stress_marks(lang)
@@ -330,7 +340,13 @@ def silent_zeros(lang: Language, sites: Iterable[Site], cli: CoreCli) -> set[tup
         own = unstressed(form.get((ident, key)))
         made = [unstressed(form.get((ident, k))) for k in others]
         made = [f for f in made if f is not None]
-        if own is not None and made and all(f == own for f in made):
+        contrastless = bool(made) or any((ident, k) in formless for k in others)
+        # A zero of one value is heard against that feature's other values alone; one of several
+        # (bar's sub: hatt) against words no cell here is (the present, hon).
+        entry = lang.get(zero)
+        if entry is not None and len(dict(entry.realises or {})) == 1:
+            contrastless = contrastless or any((ident, k) in refused for k in others)
+        if own is not None and contrastless and all(f == own for f in made):
             silent.add((ident, zero, key))
     return silent
 
@@ -524,6 +540,23 @@ def _realised(result: Any) -> tuple[str | None, bool]:
     return str(value.get("form")), bool(_items(value.get("steps"))) or bool(value.get("inflected"))
 
 
+def _unstored(result: Any) -> bool:
+    """Whether a paradigm cell has no word because its base stores no form for it (core's `attach`
+    with `stored`: apc's broken plural, on a noun whose plural the lexicon does not give)."""
+    r = _table(_table(result).get("result"))
+    error = _table(r.get("error"))
+    return not r.get("ok") and error.get("kind") == "attach" and error.get("stored") is True
+
+
+def _refused(result: Any, base: str) -> bool:
+    """Whether a paradigm cell has no word because the lexeme that brings its value has no form for
+    this base (core's `form`, of an allomorph that is `none`: apc's singular, on a noun only ever
+    plural, wlad)."""
+    r = _table(_table(result).get("result"))
+    error = _table(r.get("error"))
+    return not r.get("ok") and error.get("kind") == "form" and error.get("lexeme") != base
+
+
 def _merged(result: Any) -> list[str] | None:
     """The lexemes a paradigm cell's realisation merged with its base (core's `merged`, ADR 0159),
     before it then after it, as a token writes them; None where it merged none (a language that does
@@ -535,6 +568,13 @@ def _merged(result: Any) -> list[str] | None:
     if not merged:
         return None
     return [str(x) for x in [*_items(merged.get("before")), *_items(merged.get("after"))]]
+
+
+def leading_carrier(text: str) -> str | None:
+    """The modifier letter a spelling begins with, where it does. A modifier letter that joins
+    (the tatweel) is a carrier of the lexical notation, never a word's first character: a
+    spelling that begins with one is a realisation that went wrong, though it is in the script."""
+    return text[0] if text and unicodedata.category(text[0]) == "Lm" else None
 
 
 def in_script(
@@ -551,10 +591,7 @@ def in_script(
     if entry is None or outside is None:
         return True
     texts = [entry] if isinstance(entry, str) else entry
-    # A modifier letter that joins (the tatweel) is a carrier of the lexical notation, never a
-    # word's first character: a spelling that begins with one is a realisation that went wrong,
-    # though it is in the script.
-    leading = {t[0] for t in texts if t and unicodedata.category(t[0]) == "Lm"}
+    leading = {c for t in texts if (c := leading_carrier(t)) is not None}
     bad = sorted({c for i, t in enumerate(texts) for c in outside(orth, t, i > 0)} | leading)
     if bad and refused is not None:
         refused.append(Refused(lexeme, cell, orth, where, texts[0], bad))

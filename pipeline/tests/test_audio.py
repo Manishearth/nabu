@@ -21,10 +21,9 @@ from pathlib import Path
 from typing import Any, ClassVar
 
 import pytest
-import yaml
 
 from nabu import yamlio
-from nabu.audio import espeak, jyutping
+from nabu.audio import espeak
 from nabu.audio.course import (
     Item,
     audio_dir,
@@ -41,7 +40,9 @@ from nabu.audio.providers import Clip, EspeakProvider, Request
 from nabu.compiler import compile_course
 from nabu.formkey import is_form
 from nabu.items import Content
+from nabu.paths import LANGUAGES
 from nabu.schema.models import AudioVoice
+from nabu.schemes import plugins
 
 from .conftest import REQUIRE_TOOLS, ROOT, CoreCli, trimmed_copy
 from .units import content, grapheme, lexeme, sentence, token, unit
@@ -63,16 +64,6 @@ needs_espeak = pytest.mark.skipif(
 needs_speech = pytest.mark.skipif(
     not SPEECH, reason="needs the speech models (uv sync --group speech; NABU_SPEECH=1)"
 )
-
-
-def test_jyutping_phones() -> None:
-    assert jyutping.phones("ngan4 hong4") == ["ŋ", "ɐ", "n", "h", "ɔː", "ŋ"]
-    assert jyutping.phones("haang4 lou6") == ["h", "aː", "ŋ", "l", "o", "u"]
-    assert jyutping.phones("m4 goi1") == ["m", "k", "ɔː", "i"]
-    assert jyutping.phones("ng5") == ["ŋ"]
-    assert jyutping.phones("gwong2 zau1") == ["k", "w", "ɔː", "ŋ", "ts", "ɐ", "u"]
-    with pytest.raises(ValueError):
-        jyutping.phones("hong")  # no tone
 
 
 @needs_espeak
@@ -122,13 +113,13 @@ ESPEAK_AUDIO = (
 @pytest.fixture
 def yue_copy(tmp_path: Path) -> Path:
     """The yue course's first unit, without audio: enough to synthesize, round-trip and
-    recompile in seconds (the whole course is ten units). Its lexicon is the repo's, found
-    beside the copy as lexicons/ is beside courses/."""
+    recompile in seconds (the whole course is ten units). Its lexicon is Katantra's, found
+    in lexicons/ beside the copy."""
     course = tmp_path / "yue"
     shutil.copytree(ROOT / "courses" / "yue", course, ignore=shutil.ignore_patterns("audio"))
-    (tmp_path / "lexicons").symlink_to(ROOT / "lexicons")
+    (tmp_path / "lexicons").symlink_to(LANGUAGES)
     path = course / "course.yaml"
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = yamlio.load(path.read_text(encoding="utf-8"))
     assert len(data["units"]) > 1 and "audio" in data
     data["units"] = ["units/intro.yaml"]
     data.pop("tracks", None)  # the closed-first track's units are not in the copy's one unit
@@ -141,7 +132,7 @@ def yue_copy(tmp_path: Path) -> Path:
 
 def _said_by_a_woman(unit_file: Path, sentence_id: str) -> None:
     """Tags a sentence of a unit file as a woman's (ADR 0147: who speaks is a tag)."""
-    data = yaml.safe_load(unit_file.read_text(encoding="utf-8"))
+    data = yamlio.load(unit_file.read_text(encoding="utf-8"))
     said = next(s for s in data["sentences"] if s["id"] == sentence_id)
     tags = said.setdefault("tags", [])
     persons = next((t["persons"] for t in tags if "persons" in t), None)
@@ -309,10 +300,7 @@ def test_prune_lets_the_stale_clips_go_and_keeps_the_rest(
     # both, in a copy of the lexicons, or the token check refuses the sentences.
     lexicons = yue_copy.parent / "lexicons"
     lexicons.unlink()
-    shutil.copytree(ROOT / "lexicons", lexicons)
-    # The lexicon's pictures are found beside it, as courses/ is beside lexicons/.
-    (yue_copy.parent / "courses").mkdir()
-    (yue_copy.parent / "courses" / "images").symlink_to(ROOT / "courses" / "images")
+    shutil.copytree(LANGUAGES, lexicons)
     for path in (yue_copy / "units" / "intro.yaml", lexicons / "yue" / "lexemes.yaml"):
         text = path.read_text(encoding="utf-8")
         path.write_text(
@@ -342,7 +330,7 @@ def test_prune_forms_lets_the_clips_of_forms_go(tmp_path: Path) -> None:
     alone = _keep_a_clip(tmp_path, BUILT, b"a built word")
     recorded = {**_keep_a_clip(tmp_path, "lexeme:kif+lexeme:poss-2ms", b"a recording")}
     adir = audio_dir(tmp_path)
-    index = yaml.safe_load((adir / "index.yaml").read_text(encoding="utf-8"))
+    index = yamlio.load((adir / "index.yaml").read_text(encoding="utf-8"))
     for clip in index["clips"]:
         if clip["item"] == recorded["item"]:
             clip["synthetic"] = False
@@ -453,6 +441,8 @@ def test_forced_alignment_finds_token_onsets_within_80_ms() -> None:
     """Against eSpeak NG's own word onsets (exact by construction)."""
     from nabu.audio.phones import align_words
 
+    phones = plugins("jyutping").phones
+    assert phones is not None
     cases = [
         ("ngo5 dei6 hai6 hok6 saang1", "yue-Latn-jyutping"),
         ("ngan4 hong4 haang4 lou6", "yue-Latn-jyutping"),
@@ -463,7 +453,7 @@ def test_forced_alignment_finds_token_onsets_within_80_ms() -> None:
     errors: list[float] = []
     for job, s in zip(jobs, espeak.synthesize_all(jobs), strict=True):
         if job.voice == "yue-Latn-jyutping":
-            words = [jyutping.phones(syllable) for syllable in job.text.split()]
+            words = [phones(syllable) for syllable in job.text.split()]
         else:
             words = espeak.phonemes(job.text, job.voice)
         truth = [w.ms for w in s.words if w.length]
@@ -808,7 +798,7 @@ def _keep_a_clip(course: Path, item: str, sound: bytes) -> dict[str, Any]:
     }
     index = adir / "index.yaml"
     clips: list[dict[str, Any]] = (
-        yaml.safe_load(index.read_text(encoding="utf-8"))["clips"] if index.exists() else []
+        yamlio.load(index.read_text(encoding="utf-8"))["clips"] if index.exists() else []
     )
     index.write_text(yamlio.dump({"version": 1, "clips": [*clips, entry]}), encoding="utf-8")
     return entry
@@ -871,3 +861,22 @@ def test_the_clip_of_a_form_ships_in_no_bundle(core_cli: CoreCli, tmp_path: Path
     assert compiled.audio_items  # the course's other clips ship
     unknown = [d.message for d in diags.items if d.lint == "audio.unknown-item"]
     assert not [m for m in unknown if any(m.startswith(f"{f}:") for f in forms)]
+
+
+def test_the_round_trip_is_skipped_where_whisper_cannot_hear_the_language(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """#360: Whisper has no Ancient Greek (grc) and no macrolanguage for it, so `generate
+    --check` makes grc's clips unchecked instead of failing. A language heard as its
+    macrolanguage (apc as ar) and a fine-tune are heard."""
+    from nabu.audio import qa
+    from nabu.speech.setup import Recognizer
+
+    class Whisper:
+        supported_languages: ClassVar[list[str]] = ["ar", "el", "en"]
+
+    monkeypatch.setattr(qa, "recognizer", Whisper)
+    assert not qa.hears(Recognizer("grc"))
+    assert qa.hears(Recognizer("el"))
+    assert qa.hears(Recognizer("apc"))
+    assert qa.hears(Recognizer("grc", "someone/whisper-grc@" + "0" * 40, "el"))

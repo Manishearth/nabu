@@ -1,15 +1,15 @@
 # mr: Marathi
 
 A course in standard Marathi (`mr-Deva-IN`) for adult English speakers starting from nothing, A1 to early A2 in ten
-units ([ADR 0169](../../docs/adr/0169-marathi.md), Proposed). This file is the brief the drafts were written from,
+units ([ADR 0169](../../docs/adr/0169-marathi.md), accepted 2026-12-22). This file is the brief the drafts were written from,
 brought up to what was built. Every sentence, story line and scenario is an LLM's draft (`llm:claude@mr-draft-v1`,
 status draft) and compiles clean; [REVIEW.md](../REVIEW.md#mr-marathi) lists what a reviewer who speaks Marathi
 should look at first.
 
 The unit files and the lexicon were written by a generator kept in the reference library
 (`nabu/notes/mr/generator`: one line a sentence in a compact notation, each token realised and spelled through
-@nabu/core and checked against the rules). Edit the units here directly, or the specs there and run the generator
-over them in order (`python3 gen.py <repo> main`, `closed-first`): introductions are counted across units.
+@nabu/core and checked against the rules). They are sources now: edit them here, and never rerun
+the generator (its README says what it would undo).
 
 The grammar comes from the library's books (facts only, never their sentences, dialogues or translations):
 
@@ -60,19 +60,19 @@ Shantabai, Anil, Nirmala, Prakash and Mrs Deshmukh, in Pune, Mumbai, Nagpur and 
 
 - **Course:** `id: mr`, target `mr-Deva-IN`, one orthography `mr-Deva/standard`, support `en`, lexicon `mr`.
   `iPlusOne: 2`, `wordParts: true`, `consistentReadings: true`.
-- **The transcription** (scheme `marathi-transcription`, profiles/mr-Latn.transcription.yaml): ISO 15919's letters as
+- **The transcription** (scheme `marathi-transcription`, packages/katantra/languages/mr/orthographies/mr-Latn.transcription.yaml): ISO 15919's letters as
   the word is said, with no schwa the word does not say (मुलगा mulgā, करतो karto; ṁ for the anusvara). Pinned on every
   token by `cd pipeline && uv run nabu readings ../courses/mr --scheme marathi-transcription` from the token's form,
   never by hand; shown as ruby, never typed or graded.
 - **Units:** `units/uNN.yaml` (main), `units/cfNN.yaml` and `units/cvNN.yaml` (closed-first), `units/abc.yaml`
   (alphabet). Node ids `mr.uNN.<slug>`, sentence ids `s.uNN.<n>`, story nodes last.
-- **Lexicon:** lexicons/mr/lexemes.yaml (flat, sorted by id), lexicons/mr/language.yaml (the dimensions, the rules,
-  labels, `closed`). A lexeme's `form` is the transcription's notation, `_` marking a conjunct (docs/rules/mr.md).
+- **Lexicon:** packages/katantra/languages/mr/lexemes.yaml (flat, sorted by id), packages/katantra/languages/mr/language.yaml (the dimensions, the rules,
+  labels, `closed`). A lexeme's `form` is the transcription's notation, `_` marking a conjunct (packages/katantra/languages/mr/notes/rules.md).
 - **Tokens list the lexemes they write** (the merge model, ADR 0158): घोडे is `{lexeme: ghoda, base: true}, {lexeme:
   dir.pl}`; मोठी is `motha` + `f` + `dir.sg`; उठते is `uth` + `prs` + `f` + `1sg`; घरात is `{lexeme: ghar,
   surface: घरा, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}`: a postposition carries its own surface and
-  the base the letters before it. Never `feats` on a noun, adjective or verb; the pronouns and demonstratives
-  still choose their case (मी, मला; तो, त्याने).
+  the base the letters before it. Never `feats` on a noun, adjective or verb; a pronoun merges its
+  case (`dir`, `obl`): मला is `mi` + `obl` + `la`.
 - **Accept sets** (ADR 0085): the subject pronoun the verb names may be left out; a time word may stand before or
   after the subject (सकाळी मी उठते); आम्ही or आपण for an English "we"; ते, त्या, ती for "they" whatever the gender;
   the English takes "a" and "the" wherever Marathi says neither.
@@ -98,8 +98,8 @@ Shantabai, Anil, Nirmala, Prakash and Mrs Deshmukh, in Pune, Mumbai, Nagpur and 
 
 **Grammar words first** (ADR 0162; docs/rules/mr-closed.md): cf01 to cf11 teach the pronouns, the copula, the
 possessives, the oblique and the postpositions, the verb's tenses and forms, the numbers and the conjunctions over 36
-open words (47 lessons, 196 sentences, no stories); cv01 to cv08 then teach the main track's vocabulary with its
-lessons and stories (61 lessons, 325 sentences, 8 stories).
+open words (no stories); cv01 to cv08 then teach the main track's vocabulary with its
+lessons and stories.
 
 **Devanagari** (units/abc.yaml, ADR 0088, 0133): eight lessons of letters and vowel signs, each sign taught on क and
 found in words wherever it stands; a conjunct is read as its letters (त्र is त and र). The profile's
@@ -109,8 +109,8 @@ found in words wherever it stands; a conjunct is read as its letters (त्र 
 
 Two OmniVoice voices designed from speaker attributes (ADR 0169, question 4, the owner's choice by ear): mr-f, a young
 woman, and mr-m, a middle-aged man, each a reference every clip clones (courses/mr/audio/voices). Every sentence, story
-line, word and letter has a clip, 1,285 items in 1,054 files (items said alike share one), made on a Modal T4
+line, word and letter has a clip (items said alike share one), made on a Modal T4
 (pipeline/modal/audio_gpu.py, 2026-12-04) and given word timings by `nabu audio align`. Clips are CC-BY-NC-4.0 (the
-weights). Whisper reads Marathi poorly, so its round trip holds back 258 clips (all but five of the lone letters among
-them) and leaves 738 in review; a listener passes or rejects them in the audio check (debug mode, `#/mr/<orth>/audio`;
+weights). Whisper reads Marathi poorly, so its round trip holds many clips back (nearly all the lone letters among
+them) and leaves most of the rest in review (`nabu audio report`); a listener passes or rejects them in the audio check (debug mode, `#/mr/<orth>/audio`;
 `nabu audio verdicts`). After a sentence changes: `nabu audio generate ../courses/mr` on a GPU, align, `pnpm bundles`.

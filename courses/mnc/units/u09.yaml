@@ -37,6 +37,7 @@ nodes:
   - lexeme:pl
   - lexeme:haha
   - lexeme:hehe
+  - lexeme:aha
 - {id: mnc.u09.story, kind: story}
 sentences:
 - id: s.u09.1
@@ -372,6 +373,22 @@ sentences:
   translations:
     en: The women (are singing|sing|will sing).
   provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u09.119
+  node: mnc.u09.plural
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡥᠠ ᡠᠴᡠᠯᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᡥᠠ, lexeme: aha, readings: {mollendorff: aha}}, {surface: ᡠᠴᡠᠯᡝᠮᠪᡳ, lexemes: [{lexeme: uculembi, surface: ᡠᠴᡠᠯᡝ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: uculembi}}]
+      reverse: ᠠᡥᠠ ᡠᠴᡠᠯᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: aha uculembi.
+      tokens: [{surface: aha, lexeme: aha}, {surface: uculembi, lexemes: [{lexeme: uculembi, surface: ucule, base: true}, {lexeme: impf,
+              surface: mbi}]}]
+      reverse: aha uculembi
+  translations:
+    en: The slave (is singing|sings|will sing).
+  provenance: {author: 'llm:claude@mnc-second-words-v1', status: draft}
 - id: s.u09.20
   node: mnc.u09.plural
   forms:
@@ -746,13 +763,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡤᡠᠴᡠ ᡨᠠᠰᡥᠠ ᠰᠠᠪᡠᡴᡳ ᠰᡝᠮᠪᡳ᠉
-      tokens: [{surface: ᡤᡠᠴᡠ, lexeme: gucu, readings: {mollendorff: gucu}}, {surface: ᡨᠠᠰᡥᠠ, lexeme: tasha, readings: {mollendorff: tasha}}, {surface: ᠰᠠᠪᡠᡴᡳ, lexemes: [{lexeme: sabumbi, surface: ᠰᠠᠪᡠ,
-              base: true}, {lexeme: opt, surface: ᡴᡳ}], readings: {mollendorff: sabuki}}, {surface: ᠰᡝᠮᠪᡳ, lexemes: [{lexeme: sembi, surface: ᠰᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {
+      tokens: [{surface: ᡤᡠᠴᡠ, lexeme: gucu, readings: {mollendorff: gucu}}, {surface: ᡨᠠᠰᡥᠠ, lexeme: tasha, n: 2, head: 3, rel: obj, readings: {mollendorff: tasha}}, {surface: ᠰᠠᠪᡠᡴᡳ, lexemes: [{lexeme: sabumbi, surface: ᠰᠠᠪᡠ,
+              base: true, n: 3}, {lexeme: opt, surface: ᡴᡳ}], readings: {mollendorff: sabuki}}, {surface: ᠰᡝᠮᠪᡳ, lexemes: [{lexeme: sembi, surface: ᠰᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {
             mollendorff: sembi}}]
       reverse: ᡤᡠᠴᡠ ᡨᠠᠰᡥᠠ ᠰᠠᠪᡠᡴᡳ ᠰᡝᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: Gucu tasha sabuki sembi.
-      tokens: [{surface: Gucu, lexeme: gucu}, {surface: tasha, lexeme: tasha}, {surface: sabuki, lexemes: [{lexeme: sabumbi, surface: sabu, base: true}, {lexeme: opt, surface: ki}]}, {surface: sembi, lexemes: [
+      tokens: [{surface: Gucu, lexeme: gucu}, {surface: tasha, lexeme: tasha, n: 2, head: 3, rel: obj}, {surface: sabuki, lexemes: [{lexeme: sabumbi, surface: sabu, base: true, n: 3}, {lexeme: opt, surface: ki}]}, {surface: sembi, lexemes: [
             {lexeme: sembi, surface: se, base: true}, {lexeme: impf, surface: mbi}]}]
       reverse: Gucu tasha sabuki sembi
   translations:
@@ -834,13 +851,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᡨᠠᠰᡥᠠ ᠰᠠᠪᡠᠮᡝ ᠮᡠᡨᡝᠮᠪᡳ᠉
-      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᡨᠠᠰᡥᠠ, lexeme: tasha, readings: {mollendorff: tasha}}, {surface: ᠰᠠᠪᡠᠮᡝ, lexemes: [
-            {lexeme: sabumbi, surface: ᠰᠠᠪᡠ, base: true}, {lexeme: cvb.impf, surface: ᠮᡝ}], readings: {mollendorff: sabume}}, {surface: ᠮᡠᡨᡝᠮᠪᡳ, lexemes: [{lexeme: mutembi, surface: ᠮᡠᡨᡝ, base: true}, {
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᡨᠠᠰᡥᠠ, lexeme: tasha, n: 2, head: 3, rel: obj, readings: {mollendorff: tasha}}, {surface: ᠰᠠᠪᡠᠮᡝ, lexemes: [
+            {lexeme: sabumbi, surface: ᠰᠠᠪᡠ, base: true, n: 3}, {lexeme: cvb.impf, surface: ᠮᡝ}], readings: {mollendorff: sabume}}, {surface: ᠮᡠᡨᡝᠮᠪᡳ, lexemes: [{lexeme: mutembi, surface: ᠮᡠᡨᡝ, base: true}, {
               lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: mutembi}}]
       reverse: ᠪᡳ ᡨᠠᠰᡥᠠ ᠰᠠᠪᡠᠮᡝ ᠮᡠᡨᡝᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: Bi tasha sabume mutembi.
-      tokens: [{surface: Bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: tasha, lexeme: tasha}, {surface: sabume, lexemes: [{lexeme: sabumbi, surface: sabu, base: true}, {lexeme: cvb.impf,
+      tokens: [{surface: Bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: tasha, lexeme: tasha, n: 2, head: 3, rel: obj}, {surface: sabume, lexemes: [{lexeme: sabumbi, surface: sabu, base: true, n: 3}, {lexeme: cvb.impf,
               surface: me}]}, {surface: mutembi, lexemes: [{lexeme: mutembi, surface: mute, base: true}, {lexeme: impf, surface: mbi}]}]
       reverse: Bi tasha sabume mutembi
   translations:
@@ -923,11 +940,11 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡨᠠᠰᡥᠠ ᠰᠠᠪᡠ᠉
-      tokens: [{surface: ᡨᠠᠰᡥᠠ, lexeme: tasha, readings: {mollendorff: tasha}}, {surface: ᠰᠠᠪᡠ, lexemes: [{lexeme: sabumbi, base: true}, {lexeme: imp}], readings: {mollendorff: sabu}}]
+      tokens: [{surface: ᡨᠠᠰᡥᠠ, lexeme: tasha, n: 1, head: 2, rel: obj, readings: {mollendorff: tasha}}, {surface: ᠰᠠᠪᡠ, lexemes: [{lexeme: sabumbi, base: true, n: 2}, {lexeme: imp}], readings: {mollendorff: sabu}}]
       reverse: ᡨᠠᠰᡥᠠ ᠰᠠᠪᡠ
     mnc-Latn/mollendorff:
       text: Tasha sabu!
-      tokens: [{surface: Tasha, lexeme: tasha}, {surface: sabu, lexemes: [{lexeme: sabumbi, base: true}, {lexeme: imp}]}]
+      tokens: [{surface: Tasha, lexeme: tasha, n: 1, head: 2, rel: obj}, {surface: sabu, lexemes: [{lexeme: sabumbi, base: true, n: 2}, {lexeme: imp}]}]
       reverse: Tasha sabu
   translations:
     en: See (a|the) tiger!
@@ -998,12 +1015,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡠᠮᡝ ᡨᠠᠰᡥᠠ ᠰᠠᠪᡠᡵᡝ᠉
-      tokens: [{surface: ᡠᠮᡝ, lexeme: ume, readings: {mollendorff: ume}}, {surface: ᡨᠠᠰᡥᠠ, lexeme: tasha, readings: {mollendorff: tasha}}, {surface: ᠰᠠᠪᡠᡵᡝ, lexemes: [{lexeme: sabumbi, surface: ᠰᠠᠪᡠ, base: true},
+      tokens: [{surface: ᡠᠮᡝ, lexeme: ume, readings: {mollendorff: ume}}, {surface: ᡨᠠᠰᡥᠠ, lexeme: tasha, n: 2, head: 3, rel: obj, readings: {mollendorff: tasha}}, {surface: ᠰᠠᠪᡠᡵᡝ, lexemes: [{lexeme: sabumbi, surface: ᠰᠠᠪᡠ, base: true, n: 3},
             {lexeme: ipt, surface: ᡵᡝ}], readings: {mollendorff: sabure}}]
       reverse: ᡠᠮᡝ ᡨᠠᠰᡥᠠ ᠰᠠᠪᡠᡵᡝ
     mnc-Latn/mollendorff:
       text: Ume tasha sabure!
-      tokens: [{surface: Ume, lexeme: ume}, {surface: tasha, lexeme: tasha}, {surface: sabure, lexemes: [{lexeme: sabumbi, surface: sabu, base: true}, {lexeme: ipt, surface: re}]}]
+      tokens: [{surface: Ume, lexeme: ume}, {surface: tasha, lexeme: tasha, n: 2, head: 3, rel: obj}, {surface: sabure, lexemes: [{lexeme: sabumbi, surface: sabu, base: true, n: 3}, {lexeme: ipt, surface: re}]}]
       reverse: Ume tasha sabure
   translations:
     en: (Don't|Do not) see (a|the) tiger!
@@ -1169,12 +1186,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠰᡳ ᡨᠠᠰᡥᠠ ᠰᠠᠪᡠᡶᡳ ᠮᠠᡵᡳᡥᠠ᠉
-      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡨᠠᠰᡥᠠ, lexeme: tasha, readings: {mollendorff: tasha}}, {surface: ᠰᠠᠪᡠᡶᡳ, lexemes: [{lexeme: sabumbi, surface: ᠰᠠᠪᡠ, base: true},
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡨᠠᠰᡥᠠ, lexeme: tasha, n: 2, head: 3, rel: obj, readings: {mollendorff: tasha}}, {surface: ᠰᠠᠪᡠᡶᡳ, lexemes: [{lexeme: sabumbi, surface: ᠰᠠᠪᡠ, base: true, n: 3},
             {lexeme: cvb.prf, surface: ᡶᡳ}], readings: {mollendorff: sabufi}}, {surface: ᠮᠠᡵᡳᡥᠠ, lexemes: [{lexeme: marimbi, surface: ᠮᠠᡵᡳ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: mariha}}]
       reverse: ᠰᡳ ᡨᠠᠰᡥᠠ ᠰᠠᠪᡠᡶᡳ ᠮᠠᡵᡳᡥᠠ
     mnc-Latn/mollendorff:
       text: Si tasha sabufi mariha.
-      tokens: [{surface: Si, lexeme: si}, {surface: tasha, lexeme: tasha}, {surface: sabufi, lexemes: [{lexeme: sabumbi, surface: sabu, base: true}, {lexeme: cvb.prf, surface: fi}]}, {surface: mariha, lexemes: [
+      tokens: [{surface: Si, lexeme: si}, {surface: tasha, lexeme: tasha, n: 2, head: 3, rel: obj}, {surface: sabufi, lexemes: [{lexeme: sabumbi, surface: sabu, base: true, n: 3}, {lexeme: cvb.prf, surface: fi}]}, {surface: mariha, lexemes: [
             {lexeme: marimbi, surface: mari, base: true}, {lexeme: prf, surface: ha}]}]
       reverse: Si tasha sabufi mariha
   translations:
@@ -1459,6 +1476,40 @@ sentences:
   translations:
     en: The wives slept
   provenance: {author: 'llm:claude@mnc-gates-v1', status: draft}
+- id: s.u09.120
+  node: mnc.u09.plural
+  gate: true
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡥᠠᠰᡳ ᠠᠪᠠᠯᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᡥᠠᠰᡳ, lexemes: [{lexeme: aha, surface: ᠠᡥᠠ, base: true}, {lexeme: pl, surface: ᠰᡳ}], readings: {mollendorff: ahasi}}, {surface: ᠠᠪᠠᠯᠠᠮᠪᡳ, lexemes: [{lexeme: abalambi, surface: ᠠᠪᠠᠯᠠ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: abalambi}}]
+      reverse: ᠠᡥᠠᠰᡳ ᠠᠪᠠᠯᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: Ahasi abalambi.
+      tokens: [{surface: Ahasi, lexemes: [{lexeme: aha, surface: Aha, base: true}, {lexeme: pl, surface: si}]}, {surface: abalambi, lexemes: [{lexeme: abalambi, surface: abala, base: true}, {lexeme: impf,
+              surface: mbi}]}]
+      reverse: Ahasi abalambi
+  translations:
+    en: The slaves (are hunting|hunt|will hunt|go hunting).
+  provenance: {author: 'llm:claude@mnc-gates-v2', status: draft}
+- id: s.u09.121
+  node: mnc.u09.plural
+  gate: true
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡥᠠᠰᡳ ᡠᠴᡠᠯᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᡥᠠᠰᡳ, lexemes: [{lexeme: aha, surface: ᠠᡥᠠ, base: true}, {lexeme: pl, surface: ᠰᡳ}], readings: {mollendorff: ahasi}}, {surface: ᡠᠴᡠᠯᡝᠮᠪᡳ, lexemes: [{lexeme: uculembi, surface: ᡠᠴᡠᠯᡝ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: uculembi}}]
+      reverse: ᠠᡥᠠᠰᡳ ᡠᠴᡠᠯᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: Ahasi uculembi.
+      tokens: [{surface: Ahasi, lexemes: [{lexeme: aha, surface: Aha, base: true}, {lexeme: pl, surface: si}]}, {surface: uculembi, lexemes: [{lexeme: uculembi, surface: ucule, base: true}, {lexeme: impf,
+              surface: mbi}]}]
+      reverse: Ahasi uculembi
+  translations:
+    en: The slaves (are singing|sing|will sing).
+  provenance: {author: 'llm:claude@mnc-gates-v2', status: draft}
 stories:
 - id: mnc.story.u09
   node: mnc.u09.story

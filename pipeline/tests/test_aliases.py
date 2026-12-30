@@ -10,17 +10,17 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
-import yaml
 
+from nabu import yamlio
 from nabu.lexicon import load_language
-from nabu.paths import REPO
+from nabu.paths import LANGUAGES, REPO
 from nabu.schema.models import AliasTable
 
 COURSES = sorted(p.parent.name for p in (REPO / "courses").glob("*/course.yaml"))
 
 
 def _doc(path: Path) -> dict[str, Any]:
-    return cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")))
+    return cast(dict[str, Any], yamlio.load(path.read_text(encoding="utf-8")))
 
 
 def _targets(alias: dict[str, Any]) -> list[str]:
@@ -33,17 +33,17 @@ def _targets(alias: dict[str, Any]) -> list[str]:
     ]
 
 
+def _moved_to(moved: dict[str, Any]) -> list[str]:
+    return [*cast(list[str], moved["becomes"]), *cast(list[str], moved.get("seeds") or [])]
+
+
 def _lost(table: dict[str, Any], known: set[str]) -> list[str]:
     """Each old id sent to something `known` does not hold, as `old -> target`."""
     aliases = cast(dict[str, dict[str, Any]], table["aliases"])
-    return sorted(
-        {
-            f"{old} -> {target}"
-            for old, alias in aliases.items()
-            for target in _targets(alias)
-            if target not in known
-        }
-    )
+    moved = cast(dict[str, dict[str, Any]], table.get("moved") or {})
+    sent = [(old, target) for old, alias in aliases.items() for target in _targets(alias)]
+    sent += [(old, target) for old, to in moved.items() for target in _moved_to(to)]
+    return sorted({f"{old} -> {target}" for old, target in sent if target not in known})
 
 
 def test_there_is_a_table_for_every_course() -> None:
@@ -58,7 +58,7 @@ def test_a_table_fits_its_schema_and_names_what_its_course_has(course: str) -> N
     AliasTable.model_validate(table)
     assert table["course"] == course
     code = str(_doc(folder / "course.yaml")["lexicon"])
-    language, errors = load_language(REPO / "lexicons", code)
+    language, errors = load_language(LANGUAGES, code)
     assert language is not None and errors == []
     letters = {
         str(grapheme["id"])
@@ -91,3 +91,13 @@ def test_a_target_the_course_lacks_is_caught() -> None:
         "construction:y -> rule:y",
         "sense:a -> lexeme:a",
     ]
+
+
+def test_a_lexeme_moved_to_one_the_course_lacks_is_caught() -> None:
+    table: dict[str, Any] = {
+        "course": "x",
+        "aliases": {},
+        "moved": {"lexeme:1sg": {"becomes": ["lexeme:pres.1sg"], "seeds": ["lexeme:past.1sg"]}},
+    }
+    assert _lost(table, {"lexeme:pres.1sg", "lexeme:past.1sg"}) == []
+    assert _lost(table, {"lexeme:pres.1sg"}) == ["lexeme:1sg -> lexeme:past.1sg"]

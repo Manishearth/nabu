@@ -5,10 +5,14 @@
   of 2026-12-15, below)
 - Built (§9, steps 1 to 4, 2026-12-10 to 2026-12-13): `nabu gates`; gate sentences compiled and analysed (bundle
   formats 14 and 15, `gate.missing`, `gate.circular`); core's standings and gate cards; the gate card and its
-  feedback in the web app, which plans with gates. Pools: chg's and jv's; uz has none. The simulation does not
+  feedback in the web app, which plans with gates. Pools: chg's and jv's first, since every
+  course's. The simulation does not
   yet reach every target learned (Open). Gate records under chg's and jv's target names from before ADR 0172's atoms
   by sound (#102) are not upgraded (issue #124): no learner's log held a gate then, so no upgrade step is kept.
 - Date: 2026-12-10
+- Amended by: [0181](0181-gate-cycles-in-course-order.md) (§6: a cycle is read in course order, a target stuck at
+  a node standing at ready in the gates on or before it),
+  [0185](0185-placement-from-gate-pools.md) (Placement probes from gate pools; a gate passed in placement is a gate pass)
 - Builds on [0172](0172-knowing-a-rule.md) (atoms; shown on a new pair; established on two hosts; a lexeme's full
   knowledge derived), [0100](0100-known-words.md) (known: a first try right on a later local date),
   [0105](0105-learning-pace.md) (the pace bands), [0171](0171-composed-sentences.md) (composed sentences), 0085
@@ -146,7 +150,9 @@ and the gate's novelty is the sentence. This answers 0172's open question (b): a
 lexeme's atom, gated with it. So is a rule whose every host in the course is one lexeme, or closed-class lexemes
 only (chg's fleeting n, which only ul, bu, män and sän have; su's fleeting y): no learner carries it to a word never
 seen with it, so it is gated as those lexemes' own (anywhere, in a sentence never seen), and set aside where its one
-host is open-class, with the open-class lexemes.
+host is open-class, with the open-class lexemes. (Amended 2026-12-22, Proposed: so is an atom that a word's entry states
+as its own, `quirks`, a reading's too: ADR 0172's amendment. Amended 2026-12-25, accepted 2026-12-30: or that each of its words'
+entries states; and an ending that writes nothing, on words that never stand without it, has no gate.)
 
 A bound lexeme (an affix, or a word of its own that merges onto another: chg's copula) is used productively, so its
 gate is a rule's: on a **new host**, a word it merges onto that the learner has never seen with it (the owner,

@@ -57,9 +57,11 @@ sentences:
     mr-Deva/standard:
       text: ही माझी आई आहे.
       tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
-          readings: {marathi-transcription: mājhī}}, {surface: आई, lexemes: [{lexeme: ai, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āī}}, {surface: आहे, lexemes: [{lexeme: as, base: true},
+          readings: {marathi-transcription: māǰhī}}, {surface: आई, lexemes: [{lexeme: ai, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āī}}, {surface: आहे, lexemes: [{lexeme: as, base: true},
             {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ही माझी आई आहे.
+      reverse: |-
+        ही माझी आई आहे.
+        ती माझी आई आहे.
   translations:
     en: (This is|She is|She's) my (mother|mom|mum).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -71,7 +73,9 @@ sentences:
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: माझे, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.pl}],
           readings: {marathi-transcription: mājhe}}, {surface: बाबा, lexemes: [{lexeme: baba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: bābā}}, {surface: आहेत, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
-      reverse: हे माझे बाबा आहेत.
+      reverse: |-
+        हे माझे बाबा आहेत.
+        ते माझे बाबा आहेत.
   translations:
     en: (This is|He is|He's) my (father|dad).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -83,7 +87,9 @@ sentences:
       tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.sg}],
           readings: {marathi-transcription: mājhā}}, {surface: भाऊ, lexemes: [{lexeme: bhau, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāū}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हा माझा भाऊ आहे.
+      reverse: |-
+        हा माझा भाऊ आहे.
+        तो माझा भाऊ आहे.
   translations:
     en: (This is|He is|He's) my brother.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -93,9 +99,11 @@ sentences:
     mr-Deva/standard:
       text: ही माझी बहीण आहे.
       tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
-          readings: {marathi-transcription: mājhī}}, {surface: बहीण, lexemes: [{lexeme: bahin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bahīṇ}}, {surface: आहे, lexemes: [{lexeme: as,
+          readings: {marathi-transcription: māǰhī}}, {surface: बहीण, lexemes: [{lexeme: bahin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bahīṇ}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ही माझी बहीण आहे.
+      reverse: |-
+        ही माझी बहीण आहे.
+        ती माझी बहीण आहे.
   translations:
     en: (This is|She is|She's) my sister.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -104,7 +112,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझी आई शिक्षिका आहे.
-      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhī}}, {surface: आई, lexemes: [{lexeme: ai, base: true}, {lexeme: dir.sg}],
+      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: māǰhī}}, {surface: आई, lexemes: [{lexeme: ai, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: āī}}, {surface: शिक्षिका, lexemes: [{lexeme: shikshika, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣikā}}, {surface: आहे, lexemes: [
             {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: माझी आई शिक्षिका आहे.
@@ -133,7 +141,9 @@ sentences:
       tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.sg}],
           readings: {marathi-transcription: mājhā}}, {surface: मुलगा, lexemes: [{lexeme: mulga, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: mulgā}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हा माझा मुलगा आहे.
+      reverse: |-
+        हा माझा मुलगा आहे.
+        तो माझा मुलगा आहे.
   translations:
     en: (This is|He is|He's) my son.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -143,9 +153,11 @@ sentences:
     mr-Deva/standard:
       text: ही माझी मुलगी आहे.
       tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
-          readings: {marathi-transcription: mājhī}}, {surface: मुलगी, lexemes: [{lexeme: mulgi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: mulgī}}, {surface: आहे, lexemes: [{lexeme: as,
+          readings: {marathi-transcription: māǰhī}}, {surface: मुलगी, lexemes: [{lexeme: mulgi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: mulgī}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ही माझी मुलगी आहे.
+      reverse: |-
+        ही माझी मुलगी आहे.
+        ती माझी मुलगी आहे.
   translations:
     en: (This is|She is|She's) my daughter.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -218,9 +230,11 @@ sentences:
     mr-Deva/standard:
       text: ही माझी आजी आहे.
       tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
-          readings: {marathi-transcription: mājhī}}, {surface: आजी, lexemes: [{lexeme: aji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ājī}}, {surface: आहे, lexemes: [{lexeme: as,
+          readings: {marathi-transcription: māǰhī}}, {surface: आजी, lexemes: [{lexeme: aji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āǰī}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ही माझी आजी आहे.
+      reverse: |-
+        ही माझी आजी आहे.
+        ती माझी आजी आहे.
   translations:
     en: (This is|She is|She's) my (grandmother|grandma|granny).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -230,9 +244,11 @@ sentences:
     mr-Deva/standard:
       text: हे माझे आजोबा आहेत.
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: माझे, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.pl}],
-          readings: {marathi-transcription: mājhe}}, {surface: आजोबा, lexemes: [{lexeme: ajoba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: ājobā}}, {surface: आहेत, lexemes: [{lexeme: as,
+          readings: {marathi-transcription: mājhe}}, {surface: आजोबा, lexemes: [{lexeme: ajoba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āǰobā}}, {surface: आहेत, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
-      reverse: हे माझे आजोबा आहेत.
+      reverse: |-
+        हे माझे आजोबा आहेत.
+        ते माझे आजोबा आहेत.
   translations:
     en: (This is|He is|He's) my (grandfather|grandpa).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -306,7 +322,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझी लहान बहीण विद्यार्थिनी आहे.
-      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhī}}, {surface: लहान, lexeme: lahan, readings: {marathi-transcription: lahān}},
+      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: māǰhī}}, {surface: लहान, lexeme: lahan, readings: {marathi-transcription: lahān}},
         {surface: बहीण, lexemes: [{lexeme: bahin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bahīṇ}}, {surface: विद्यार्थिनी, lexemes: [{lexeme: vidyarthini, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: vidyārthinī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: माझी लहान बहीण विद्यार्थिनी आहे.
@@ -345,9 +361,12 @@ sentences:
     mr-Deva/standard:
       text: ती माझी मोठी बहीण आहे.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
-          readings: {marathi-transcription: mājhī}}, {surface: मोठी, lexemes: [{lexeme: motha, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: moṭhī}}, {surface: बहीण, lexemes: [
+          readings: {marathi-transcription: māǰhī}}, {surface: मोठी, lexemes: [{lexeme: motha, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: moṭhī}}, {surface: बहीण, lexemes: [
             {lexeme: bahin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bahīṇ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ती माझी मोठी बहीण आहे.
+      reverse: |-
+        ती माझी मोठी बहीण आहे.
+        माझी मोठी बहीण आहे.
+        ही माझी मोठी बहीण आहे.
   translations:
     en: (She is|She's|That is|That's) my (older|elder|big) sister.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -359,7 +378,10 @@ sentences:
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.sg}],
           readings: {marathi-transcription: mājhā}}, {surface: लहान, lexeme: lahan, readings: {marathi-transcription: lahān}}, {surface: भाऊ, lexemes: [{lexeme: bhau, base: true}, {lexeme: dir.sg}], readings: {
             marathi-transcription: bhāū}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: तो माझा लहान भाऊ आहे.
+      reverse: |-
+        तो माझा लहान भाऊ आहे.
+        माझा लहान भाऊ आहे.
+        हा माझा लहान भाऊ आहे.
   translations:
     en: (He is|He's|That is|That's) my (younger|little) brother.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -368,7 +390,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझी बहीण हुशार आहे.
-      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhī}}, {surface: बहीण, lexemes: [{lexeme: bahin, base: true}, {lexeme: dir.sg}],
+      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: māǰhī}}, {surface: बहीण, lexemes: [{lexeme: bahin, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: bahīṇ}}, {surface: हुशार, lexeme: hushar, readings: {marathi-transcription: huśār}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
           readings: {marathi-transcription: āhe}}]
       reverse: माझी बहीण हुशार आहे.
@@ -396,7 +418,10 @@ sentences:
       text: ती खूप सुंदर आहे.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: सुंदर,
           lexeme: sundar, readings: {marathi-transcription: suṁdar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ती खूप सुंदर आहे.
+      reverse: |-
+        ती खूप सुंदर आहे.
+        खूप सुंदर आहे.
+        ही खूप सुंदर आहे.
   translations:
     en: (She is|She's) (very|really|so) beautiful.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -405,7 +430,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझी आई खूप आनंदी आहे.
-      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhī}}, {surface: आई, lexemes: [{lexeme: ai, base: true}, {lexeme: dir.sg}],
+      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: māǰhī}}, {surface: आई, lexemes: [{lexeme: ai, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: āī}}, {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: आनंदी, lexeme: anandi, readings: {marathi-transcription: ānaṁdī}}, {surface: आहे,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: माझी आई खूप आनंदी आहे.
@@ -423,6 +448,7 @@ sentences:
         ते खूप हुशार आहेत.
         त्या खूप हुशार आहेत.
         ती खूप हुशार आहेत.
+        खूप हुशार आहेत.
   translations:
     en: (They are|They're) (very|really|so) (clever|smart).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -446,7 +472,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: राहुलची बहीण शिक्षिका आहे.
-      tokens: [{surface: राहुलची, lexemes: [{lexeme: rahul, surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: ca, surface: ची}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhulcī}},
+      tokens: [{surface: राहुलची, lexemes: [{lexeme: rahul, surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: ca, surface: ची}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhulčī}},
         {surface: बहीण, lexemes: [{lexeme: bahin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bahīṇ}}, {surface: शिक्षिका, lexemes: [{lexeme: shikshika, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: śikṣikā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: राहुलची बहीण शिक्षिका आहे.
@@ -494,7 +520,7 @@ sentences:
     mr-Deva/standard:
       text: हे माझ्या मित्राचे घर आहे.
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: माझ्या, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: obl.sg}],
-          readings: {marathi-transcription: mājhyā}}, {surface: मित्राचे, lexemes: [{lexeme: mitra, surface: मित्रा, base: true}, {lexeme: obl.sg}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: mitrāce}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे,
+          readings: {marathi-transcription: māǰhyā}}, {surface: मित्राचे, lexemes: [{lexeme: mitra, surface: मित्रा, base: true}, {lexeme: obl.sg}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: mitrāce}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: हे माझ्या मित्राचे घर आहे.
   translations:
@@ -505,7 +531,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझ्या आईचे नाव सीमा आहे.
-      tokens: [{surface: माझ्या, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: mājhyā}}, {surface: आईचे, lexemes: [{lexeme: ai, surface: आई, base: true},
+      tokens: [{surface: माझ्या, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: māǰhyā}}, {surface: आईचे, lexemes: [{lexeme: ai, surface: आई, base: true},
             {lexeme: obl.sg}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: āīce}}, {surface: नाव, lexemes: [{lexeme: nav, base: true}, {
               lexeme: dir.sg}], readings: {marathi-transcription: nāv}}, {surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: आहे,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
@@ -513,6 +539,125 @@ sentences:
   translations:
     en: My (mother's|mom's|mum's) name is Seema.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u02.38
+  node: mr.u02.whose
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुमचा मुलगा हुशार आहे.
+      tokens: [{surface: तुमचा, lexemes: [{lexeme: tumca, surface: तुमच, base: true}, {lexeme: dir.sg, surface: ा}, {lexeme: m}], readings: {marathi-transcription: tumcā}}, {surface: मुलगा, lexemes: [{
+              lexeme: mulga, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: mulgā}}, {surface: हुशार, lexeme: hushar, readings: {marathi-transcription: huśār}}, {surface: आहे, lexemes: [
+            {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: तुमचा मुलगा हुशार आहे.
+  translations:
+    en: Your son is clever
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u02.39
+  node: mr.u02.whose
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: हे घर खूप मोठे आहे.
+      tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: घर, lexemes: [{lexeme: ghar, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: मोठे, lexemes: [{lexeme: motha, base: true}, {lexeme: n},
+            {lexeme: dir.sg}], readings: {marathi-transcription: moṭhe}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हे घर खूप मोठे आहे.
+  translations:
+    en: This house is (very|really) big
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u02.40
+  node: mr.u02.whose
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुमची बहीण शिक्षिका आहे.
+      tokens: [{surface: तुमची, lexemes: [{lexeme: tumca, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: tumčī}}, {surface: बहीण, lexemes: [{lexeme: bahin, base: true}, {
+              lexeme: dir.sg}], readings: {marathi-transcription: bahīṇ}}, {surface: शिक्षिका, lexemes: [{lexeme: shikshika, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣikā}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: तुमची बहीण शिक्षिका आहे.
+  translations:
+    en: Your sister is a teacher
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u02.41
+  node: mr.u02.like
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: माझा भाऊ हुशार आहे.
+      tokens: [{surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhā}}, {surface: भाऊ, lexemes: [{lexeme: bhau, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: bhāū}}, {surface: हुशार, lexeme: hushar, readings: {marathi-transcription: huśār}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āhe}}]
+      reverse: माझा भाऊ हुशार आहे.
+  translations:
+    en: My brother is clever
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u02.42
+  node: mr.u02.like
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: माझी बहीण सुंदर आहे.
+      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: māǰhī}}, {surface: बहीण, lexemes: [{lexeme: bahin, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: bahīṇ}}, {surface: सुंदर, lexeme: sundar, readings: {marathi-transcription: suṁdar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āhe}}]
+      reverse: माझी बहीण सुंदर आहे.
+  translations:
+    en: My sister is beautiful
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u02.43
+  node: mr.u02.like
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आजी आनंदी आहे.
+      tokens: [{surface: आजी, lexemes: [{lexeme: aji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āǰī}}, {surface: आनंदी, lexeme: anandi, readings: {marathi-transcription: ānaṁdī}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: आजी आनंदी आहे.
+  translations:
+    en: Grandmother is happy
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u02.44
+  node: mr.u02.big-small
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आमचे घर लहान आहे.
+      tokens: [{surface: आमचे, lexemes: [{lexeme: amca, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: āmce}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: ghar}}, {surface: लहान, lexeme: lahan, readings: {marathi-transcription: lahān}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āhe}}]
+      reverse: आमचे घर लहान आहे.
+  translations:
+    en: Our house is small
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u02.45
+  node: mr.u02.like
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: माझा मित्र खूप हुशार आहे.
+      tokens: [{surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhā}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {
+              lexeme: dir.sg}], readings: {marathi-transcription: mitra}}, {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: हुशार, lexeme: hushar, readings: {marathi-transcription: huśār}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: माझा मित्र खूप हुशार आहे.
+  translations:
+    en: My friend is very clever
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u02.46
+  node: mr.u02.grandparents
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: काका शिक्षक आहेत.
+      tokens: [{surface: काका, lexemes: [{lexeme: kaka, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kākā}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: śikṣak}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: काका शिक्षक आहेत.
+  translations:
+    en: (Uncle|My uncle) is a teacher
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
 stories:
 - id: mr.story.u02
   node: mr.u02.story
@@ -585,7 +730,7 @@ stories:
         mr-Deva/standard:
           text: ही माझी आजी आहे. ती खूप आनंदी आहे.
           tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, n: 1, head: 4, rel: nsubj, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
-              readings: {marathi-transcription: mājhī}}, {surface: आजी, lexemes: [{lexeme: aji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ājī}}, {surface: आहे, lexemes: [{lexeme: as,
+              readings: {marathi-transcription: māǰhī}}, {surface: आजी, lexemes: [{lexeme: aji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āǰī}}, {surface: आहे, lexemes: [{lexeme: as,
                   base: true, n: 4}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}},
             {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: आनंदी, lexeme: anandi, readings: {marathi-transcription: ānaṁdī}}, {surface: आहे, lexemes: [{lexeme: as, base: true},
                 {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]

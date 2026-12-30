@@ -7,6 +7,7 @@
  */
 import { readFileSync } from "node:fs";
 import { explore, isLexiconSource, rulesExplorer, waysOf, EXPLORE_DEFAULTS, type ExploreRequest, type LexiconSource } from "@nabu/core/lesson";
+import { readProfile } from "@nabu/core/read-profile";
 import { expect, test } from "@playwright/test";
 import { parse } from "yaml";
 import { loadCourse, logOf, seriousAxeViolations } from "./solver.ts";
@@ -19,9 +20,9 @@ const sourceOf = (course: string): LexiconSource => {
   const source = {
     course,
     lexicon,
-    lexemes: yaml(`lexicons/${lexicon}/lexemes.yaml`),
-    language: yaml(`lexicons/${lexicon}/language.yaml`),
-    profiles: Object.fromEntries(orthographies.map((o) => [o, yaml(`profiles/${o.replace("/", ".")}.yaml`)])),
+    lexemes: yaml(`packages/katantra/languages/${lexicon}/lexemes.yaml`),
+    language: yaml(`packages/katantra/languages/${lexicon}/language.yaml`),
+    profiles: Object.fromEntries(orthographies.map((o) => [o, readProfile(o)])),
   };
   if (!isLexiconSource(source)) throw new Error(`${course}: no lexicon`);
   return source;
@@ -146,11 +147,11 @@ test("a lexicon no course uses: what brings a feature is found by its name, and 
     await offered(id).click();
   }
   await expect(root.locator("[data-rules-live] [data-rules-missing]").first()).toHaveAttribute("data-rules-missing", /Number/u);
-  await root.locator("[data-field=rules-add]").fill("mpl");
-  await offered("mpl").click();
+  await root.locator("[data-field=rules-add]").fill("ms");
+  await offered("ms").click();
   await expect(root.locator("[data-around=after] [data-attached]")).toHaveCount(3);
   expect(await root.locator("[data-around=after] [data-attached]").evaluateAll((els) => els.map((e) => e.getAttribute("data-attached")))).toEqual([
-    "lexeme:mpl",
+    "lexeme:ms",
     "lexeme:ind",
     "lexeme:obj-3ms",
   ]);

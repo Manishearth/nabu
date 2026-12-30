@@ -9,6 +9,7 @@ export const rightAnswer = (ex: Exercise): Response => {
     case "choose-translation":
     case "gap-fill":
     case "spelling-choice":
+    case "tell-apart":
     case "char-read":
     case "reading-feature":
     case "reading-disambiguation":
@@ -40,6 +41,7 @@ export const rightAnswer = (ex: Exercise): Response => {
     case "complete-translation":
       return { tag: "text", text: surfaceOf(ex.blank) };
     case "parts-whole":
+    case "word-build":
       return { tag: "text", text: surfaceOf(ex.whole) };
     case "whole-parts":
       return { tag: "tiles", order: ex.solution };
@@ -64,6 +66,7 @@ export const wrongAnswer = (ex: Exercise): Response | undefined => {
     case "choose-translation":
     case "gap-fill":
     case "spelling-choice":
+    case "tell-apart":
     case "char-read":
     case "reading-feature":
     case "reading-disambiguation":
@@ -89,6 +92,7 @@ export const wrongAnswer = (ex: Exercise): Response | undefined => {
     case "complete-translation":
     case "listen-type":
     case "parts-whole":
+    case "word-build":
     case "transform":
     case "compose-gloss":
     case "level-change":

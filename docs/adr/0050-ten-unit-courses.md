@@ -2,6 +2,10 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-04
+- Amended by: [0080](0080-apc-twenty-units.md) (apc grows to twenty units, checked against a reference grammar),
+  [0092](0092-yue-matthews-yip.md) (Cantonese checked against Matthews and Yip),
+  [0144](0144-read-first-then-write.md) (Words met in passages: read first, then written),
+  [0162](0162-tracks.md) (Tracks: a second path of one course, and a closed-classes-first track (fa first))
 - Amended by ADRs 0145–0151 (accepted 2026-11-20): [0146](0146-what-is-learned.md) (what a lesson presents: every
   new part; built with the lexical model, 2026-11-21, its parts lexemes since ADR 0159)
 

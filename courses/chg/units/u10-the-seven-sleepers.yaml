@@ -66,7 +66,9 @@ sentences:
     chg-Arab/standard:
       text: بو شهرده سو یوق ایرمیش.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}, {surface: ایرمیش, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}], readings: {schluessel: ermiš}}]
-      reverse: بو (شهرده|شهردا) سو یوق (ایرمیش|ایمیش)
+      reverse: |-
+        بو (شهرده|شهردا) سو یوق (ایرمیش|ایمیش)
+        شو (شهرده|شهردا) سو یوق (ایرمیش|ایمیش)
   translations:
     en: There was no water in this (city|town), (they say|it is said|apparently).
 - id: s.10.6
@@ -260,10 +262,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اوچ ییل اویومیشلار.
-      tokens: [{surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: ییل, lexemes: [{lexeme: yil, base: true}, {lexeme: nom}], readings: {schluessel: yil}}, {surface: اویومیشلار, lexemes: [{lexeme: oyu, surface: اویو, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: oyumišlar}}]
+      tokens: [{surface: اوچ, lexeme: uch, n: 1, head: 2, rel: nummod, readings: {schluessel: üč}}, {surface: ییل, lexemes: [{lexeme: yil, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: yil}}, {surface: اویومیشلار, lexemes: [{lexeme: oyu, surface: اویو, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: oyumišlar}}]
       reverse: |-
         اوچ (ییل|یل) (اویومیشلار|اویقمیشلار)
         اوچ (ییل|یل) (اویومیش|اویقمیش)
+        اوچ ییللار (اویومیشلار|اویقمیشلار)
   translations:
     en: They slept for three years, (they say|it is said).
 - id: s.10.27
@@ -440,6 +443,8 @@ sentences:
       reverse: |-
         اول بو کتابنی اوقومیش
         بو کتابنی اوقومیش
+        اول شو کتابنی اوقومیش
+        شو کتابنی اوقومیش
   translations:
     en: (He|She) read this book, (they say|it is said|apparently).
   provenance:
@@ -481,7 +486,9 @@ sentences:
       text: بو کشی پادشاه ایکان.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: پادشاه, lexemes: [{lexeme: padishah,
               base: true}, {lexeme: nom}], readings: {schluessel: pādišāh}}, {surface: ایکان, lexeme: ikan, readings: {schluessel: ikän}}]
-      reverse: بو کشی پادشاه ایکان
+      reverse: |-
+        بو کشی پادشاه ایکان
+        شو کشی پادشاه ایکان
   translations:
     en: This (person|man) (is|was) the king, it (turns out|turned out|seems).
   provenance:
@@ -511,7 +518,9 @@ sentences:
       tokens: [{surface: قوشلار, lexemes: [{lexeme: qush, surface: قوش, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: qušlar}}, {surface: تاغغه, lexemes: [{lexeme: tagh,
               surface: تاغ, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: taǧǧa}}, {surface: اوچرادیلار, lexemes: [{lexeme: uchra, surface: اوچرا, base: true}, {lexeme: past, surface: دی},
             {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: učradilar}}]
-      reverse: قوشلار تاغغه اوچرادیلار
+      reverse: |-
+        قوشلار تاغغه اوچرادیلار
+        قوشلار تاغغه اوچرادی
   translations:
     en: The birds came upon the mountain.
   provenance:
@@ -536,7 +545,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: یونان ملکیدا افسوس شهریدا دقیانوس اتلیغ ملک جبّار بار ایرمیش.
-          tokens: [{surface: یونان, lexemes: [{lexeme: yunan, base: true}, {lexeme: nom}], readings: {schluessel: Yūnān}}, {surface: ملکیدا, lexemes: [{lexeme: mulk, surface: ملک, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: دا}], readings: {schluessel: mulkida}}, {surface: افسوس, lexemes: [{lexeme: afsus, base: true}, {lexeme: nom}], readings: {schluessel: Afsūs}}, {surface: شهریدا, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: دا}], readings: {schluessel: šaharida}}, {surface: دقیانوس, lexemes: [{lexeme: daqyanus, base: true}, {lexeme: nom}], readings: {schluessel: Daqyānūs}}, {surface: اتلیغ, lexeme: atligh, readings: {schluessel: atliǧ}}, {surface: ملک, lexemes: [{lexeme: malik, surface: ملک, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: malik-i}}, {surface: جبّار, lexeme: jabbar, readings: {schluessel: jabbār}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}, {surface: ایرمیش, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}], readings: {schluessel: ermiš}}]
+          tokens: [{surface: یونان, lexemes: [{lexeme: yunan, base: true}, {lexeme: nom}], readings: {schluessel: Yūnān}}, {surface: ملکیدا, lexemes: [{lexeme: mulk, surface: ملک, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: دا}], readings: {schluessel: mulkida}}, {surface: افسوس, lexemes: [{lexeme: afsus, base: true}, {lexeme: nom}], readings: {schluessel: Afsūs}}, {surface: شهریدا, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: دا}], readings: {schluessel: šaharida}}, {surface: دقیانوس, lexemes: [{lexeme: daqyanus, base: true, n: 9, head: 10, rel: nmod}, {lexeme: nom}], readings: {schluessel: Daqyānūs}}, {surface: اتلیغ, lexeme: atligh, n: 10, readings: {schluessel: atliǧ}}, {surface: ملک, lexemes: [{lexeme: malik, surface: ملک, base: true, n: 11, head: 14, rel: nsubj}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: malik-i}}, {surface: جبّار, lexeme: jabbar, readings: {schluessel: jabbār}}, {surface: بار, lexeme: bar, n: 14, readings: {schluessel: bar}}, {surface: ایرمیش, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}], readings: {schluessel: ermiš}}]
       translations:
         en: In the kingdom of Greece, in the city of Ephesus, there was a tyrant king named Decius.
   - line:
@@ -578,7 +587,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: … اوچ یوز توقوز یل اویومیشلار.
-          tokens: [{surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}, {surface: توقوز, lexeme: toqquz, readings: {schluessel: toqquz}}, {surface: یل, lexemes: [{lexeme: yil, base: true}, {lexeme: nom}], readings: {schluessel: yil}}, {surface: اویومیشلار, lexemes: [{lexeme: oyu, surface: اویو, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: oyumišlar}}]
+          tokens: [{surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}, {surface: توقوز, lexeme: toqquz, n: 3, head: 4, rel: nummod, readings: {schluessel: toqquz}}, {surface: یل, lexemes: [{lexeme: yil, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: yil}}, {surface: اویومیشلار, lexemes: [{lexeme: oyu, surface: اویو, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: oyumišlar}}]
       translations:
         en: … they slept for three hundred and nine years.
   - line:

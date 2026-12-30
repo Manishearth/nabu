@@ -2,13 +2,13 @@
 
 - Status: drafted 2026-12-01 for [ADR 0162](../adr/0162-tracks.md) (tracks); every line REVIEW.
 - Sources: none cited. The reference library holds no grammar of present-day Spanish (only Lloyd's historical one), so
-  the inventory follows the course's own lexicon and docs/rules/es.md, and the units follow the main track's
+  the inventory follows the course's own lexicon and packages/katantra/languages/es/notes/rules.md, and the units follow the main track's
   conventions (courses/es/README.md: Cuban forms canonical, pan-Hispanic ones accepted). A grammar to check it against
   (Butt & Benjamin's, for one) would be welcome. Every sentence is drafted by an LLM and awaits a native reader.
 
 ## What counts as closed
 
-`lexicons/es/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/es/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
 - every bound lexeme (gender and number, the tenses and moods, the persons, the infinitive, gerund and participle, the
@@ -21,7 +21,7 @@
 ## The track
 
 `courses/es/course.yaml` `tracks: [closed-first]`: thirteen units of its own (`courses/es/units/cf01.yaml` …
-`cf13.yaml`), 52 lessons and 289 sentences, no stories. First written by a generator (`gen.py` and one spec per
+`cf13.yaml`), 53 lessons and 298 sentences, no stories. First written by a generator (`gen.py` and one spec per
 unit, asking @nabu/core for every token's lexical form and its spelling), which was never kept in the reference library
 (`nabu/notes/es/closed` holds only a note): the units are the source since 2026-12-15 (#106, #107), edited directly.
 Its tokens list their lexemes with no surfaces, as the main track's do; a pronoun chooses its values
@@ -44,7 +44,7 @@ inside a sentence (`~el*+fem+sg habana`: La Habana), and ¿ and ¡ join the word
 | cf12 | algo, alguien, nadie; alguno, ninguno; cada, todo, otro, mismo; sino, pues, así; se for people in general; a pesar de |
 | cf13 | the numbers |
 
-Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units, 25 lessons and 130 sentences over the
+Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units, 25 lessons over the
 main track's words and family (greetings and the family; Marisol's flat; Sunday lunch at Abuela's; the neighbourhood
 and the bus; a day in the week; shopping for Abuela's birthday; Abuelo at the clinic; Daniel's trip to Havana), each
 with a short drafted story.
@@ -57,7 +57,7 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 
 ## Changes to the lexicon it needed
 
-- 17 new lexemes: algo, alguien, nadie (pronouns); conmigo, contigo (pronouns: with me, with you); alguno and
+- New lexemes: algo, alguien, nadie (pronouns); alguno and
   ninguno (determiners, with algún and ningún before a noun as bueno's buen), cada, mismo; tampoco (an adverb); sino
   (a conjunction), pues; sobre, entre, hacia, durante (prepositions); Holguín (a name, Yasiel's city).
 
@@ -72,7 +72,9 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 | Class | Lexeme | Written | Gloss | Unit | Lesson |
 |---|---|---|---|---|---|
 | PRON | ella | ella | she; her | cf01 | es.cf01.he-she |
+| PRON | ellas | ellas | they (all women) | cf01 | es.cf01.nosotras |
 | PRON | ellos | ellos | they | cf01 | es.cf01.we-they |
+| PRON | nosotras | nosotras | we (all women) | cf01 | es.cf01.nosotras |
 | PRON | nosotros | nosotros | we | cf01 | es.cf01.we-they |
 | PRON | tú | tú | you (familiar) | cf01 | es.cf01.i-you |
 | PRON | usted | usted | you (polite) | cf01 | es.cf01.he-she |
@@ -81,11 +83,7 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 | PRON | él | él | he; him | cf01 | es.cf01.he-she |
 | PRON | quién | quién | who | cf02 | es.cf02.who-where |
 | PRON | qué | qué | what; how (¡qué…!) | cf02 | es.cf02.this-that |
-| PRON | mí | mí | me (after a preposition: para mí, a mí) | cf03 | es.cf03.with-for |
-| PRON | ti | ti | you (after a preposition: para ti, a ti) | cf03 | es.cf03.with-for |
 | PRON | poco | poco | little; a little, a bit (un poco) | cf05 | es.cf05.very |
-| PRON | conmigo | conmigo | with me | cf06 | es.cf06.go-to |
-| PRON | contigo | contigo | with you (tú) | cf07 | es.cf07.self-with |
 | PRON | le | le | (to) him; (to) her; (to) you (usted); les: (to) them, (to) you all | cf07 | es.cf07.to-him |
 | PRON | lo | lo | him; it (la: her, it; los, las: them) | cf07 | es.cf07.him-her |
 | PRON | me | me | me; myself | cf07 | es.cf07.me-you |
@@ -109,8 +107,8 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 | DET | nuestro | nuestro | our | cf03 | es.cf03.my-your |
 | DET | su | su | his; her; its; their; your (usted, ustedes) | cf03 | es.cf03.my-your |
 | DET | tu | tu | your (tú) | cf03 | es.cf03.my-your |
-| DET | mucho | mucho | a lot; much; many | cf05 | es.cf05.very |
 | DET | cuánto | cuánto | how much; how many | cf08 | es.cf08.when-how |
+| DET | mucho | mucho | a lot; much; many | cf09 | es.cf09.had-did |
 | DET | alguno | alguno | some; any | cf12 | es.cf12.any |
 | DET | cada | cada | each; every | cf12 | es.cf12.every |
 | DET | mismo | mismo | same; (my)self | cf12 | es.cf12.every |
@@ -193,6 +191,7 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 | ADV | bien | bien | well; good; fine | cf05 | es.cf05.very |
 | ADV | mal | mal | badly; ill; unwell | cf05 | es.cf05.very |
 | ADV | menos | menos | less; fewer; least | cf05 | es.cf05.very |
+| ADV | mucho.adv | mucho | a lot; much; very much | cf05 | es.cf05.very |
 | ADV | muy | muy | very | cf05 | es.cf05.very |
 | ADV | más | más | more; most; plus | cf05 | es.cf05.very |
 | ADV | tan | tan | as; so | cf05 | es.cf05.very |
@@ -201,6 +200,7 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 | ADV | cómo | cómo | how | cf07 | es.cf07.self-with |
 | ADV | mañana | mañana | morning; tomorrow | cf07 | es.cf07.me-you |
 | ADV | cuándo | cuándo | when | cf08 | es.cf08.when-how |
+| ADV | cuánto.adv | cuánto | how much | cf08 | es.cf08.when-how |
 | ADV | donde | donde | where (not asking): la casa donde vivo | cf08 | es.cf08.who-which |
 | ADV | anoche | anoche | last night | cf09 | es.cf09.went |
 | ADV | ayer | ayer | yesterday | cf09 | es.cf09.yesterday |
@@ -218,27 +218,34 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 | ADV | temprano | temprano | early | cf10 | es.cf10.will |
 | ADV | así | así | like this; like that; so | cf12 | es.cf12.but-so |
 | bound | 1pl | (unwritten) | we (nosotros): the verb's ending | cf01 | es.cf01.we-they |
-| bound | 1sg | (unwritten) | I (yo): the verb's ending | cf01 | es.cf01.i-you |
 | bound | 2sg | (unwritten) | you (tú): the verb's ending | cf01 | es.cf01.i-you |
 | bound | 3pl | (unwritten) | they, you all (ellos, ustedes): the verb's ending | cf01 | es.cf01.we-they |
-| bound | 3sg | (unwritten) | he, she, it, you (usted): the verb's ending | cf01 | es.cf01.he-she |
+| bound | 3sg | (unwritten) | he, she, it, you (usted): no ending | cf01 | es.cf01.he-she |
 | bound | fem | (unwritten) | feminine: -a (buena, la, una, cubana) | cf01 | es.cf01.i-you |
 | bound | masc | (unwritten) | masculine: no ending of its own (bueno, el, un, cubano) | cf01 | es.cf01.i-you |
 | bound | pl | (unwritten) | plural: -s, -es (casas, mujeres, cubanos) | cf01 | es.cf01.we-they |
-| bound | pres | (unwritten) | the present: no ending of its own (hablo, hablas) | cf01 | es.cf01.i-you |
+| bound | pres | (unwritten) | the present: hablas, comes, vives | cf01 | es.cf01.i-you |
+| bound | pres.1sg | (unwritten) | I (yo), in the present: -o | cf01 | es.cf01.i-you |
 | bound | sg | (unwritten) | singular: one (casa, buena) | cf01 | es.cf01.i-you |
 | bound | neut | (unwritten) | neuter: esto, eso (no noun: this, that) | cf02 | es.cf02.this-that |
+| bound | prep | (unwritten) | after a preposition: mí, ti (para mí, a ti) | cf03 | es.cf03.with-for |
 | bound | inf | (unwritten) | the infinitive: to … (hablar), as the verb is cited | cf05 | es.cf05.want |
-| bound | pret | (unwritten) | the past (preterite): hablé, comí | cf09 | es.cf09.yesterday |
-| bound | cond | (unwritten) | the conditional: would (hablaría, podría) | cf10 | es.cf10.would |
-| bound | fut | (unwritten) | the future: will (hablaré, comerá) | cf10 | es.cf10.will |
-| bound | impf | (unwritten) | the imperfect: was …ing, used to (hablaba, comía) | cf10 | es.cf10.used-to |
-| bound | sg.verb | (unwritten) | one person, I or he, she or you (usted): the verb's ending | cf10 | es.cf10.used-to |
+| bound | com | (unwritten) | with (con): conmigo, contigo | cf06 | es.cf06.go-to |
+| bound | pret.1pl | (unwritten) | we (nosotros), in the past (preterite): -amos, -imos | cf09 | es.cf09.yesterday |
+| bound | pret.1sg | (unwritten) | I (yo), in the past (preterite): -é, -í | cf09 | es.cf09.yesterday |
+| bound | pret.2sg | (unwritten) | you (tú), in the past (preterite): -aste, -iste | cf09 | es.cf09.yesterday |
+| bound | pret.3pl | (unwritten) | they, you all (ellos, ustedes), in the past (preterite): -aron, -ieron | cf09 | es.cf09.yesterday |
+| bound | pret.3sg | (unwritten) | he, she, it, you (usted), in the past (preterite): -ó, -ió | cf09 | es.cf09.yesterday |
+| bound | cond | (unwritten) | would: hablaría, comería | cf10 | es.cf10.would |
+| bound | fut | (unwritten) | the future: hablará, será | cf10 | es.cf10.will |
+| bound | fut.1pl | (unwritten) | we (nosotros), in the future: -emos | cf10 | es.cf10.will |
+| bound | fut.1sg | (unwritten) | I (yo), in the future: -é | cf10 | es.cf10.will |
+| bound | impf | (unwritten) | the imperfect: hablaba, comía | cf10 | es.cf10.used-to |
+| bound | sg.verb | (unwritten) | I, he, she, it, you (usted): no ending | cf10 | es.cf10.used-to |
 | bound | ger | (unwritten) | the gerund: -ando, -iendo (estoy trabajando) | cf11 | es.cf11.doing |
-| bound | imp | (unwritten) | a command (¡habla!, ¡hable!) | cf11 | es.cf11.commands |
-| bound | neg | (unwritten) | a command not to (¡no hables!): the subjunctive's ending | cf11 | es.cf11.commands |
+| bound | imp.2sg | (unwritten) | a command for one person (tú): ¡habla!, ¡come! | cf11 | es.cf11.commands |
 | bound | part | (unwritten) | the past participle: -ado, -ido (hablado, comido) | cf11 | es.cf11.doing |
-| bound | subj | (unwritten) | the present subjunctive (que hable, que coma) | cf11 | es.cf11.wish |
-| bound | subj.impf | (unwritten) | the imperfect subjunctive (si hablara, si tuviera) | cf11 | es.cf11.if |
+| bound | subj | (unwritten) | the present subjunctive: que hable, que coma | cf11 | es.cf11.commands |
+| bound | subj.impf | (unwritten) | the imperfect subjunctive: si hablara, si comiera | cf11 | es.cf11.if |
 
-169 closed lexemes.
+176 closed lexemes.

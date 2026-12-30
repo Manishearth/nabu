@@ -453,7 +453,11 @@ sentences:
       text: 此魚也。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 魚, lexeme: 魚, readings: {pinyin: yú, jyutping: jyu4, baxter: ngjo}}, {surface: 也, lexeme: 也, readings: {
             pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: 此[魚]也
+      reverse: |-
+        此[魚]也
+        斯魚也
+        是魚也
+        茲魚也
   translations:
     en: |-
       This is a fish.
@@ -470,7 +474,11 @@ sentences:
       text: 此非魚也。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 非, lexeme: 非, readings: {pinyin: fēi, jyutping: fei1, baxter: pj+j}}, {surface: 魚, lexeme: 魚, readings: {
             pinyin: yú, jyutping: jyu4, baxter: ngjo}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: 此非魚[也]
+      reverse: |-
+        此非魚[也]
+        斯非魚也
+        是非魚也
+        茲非魚也
   translations:
     en: |-
       This is not a fish.
@@ -501,7 +509,11 @@ sentences:
       text: 是鳥也。
       tokens: [{surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 鳥, lexeme: 鳥, readings: {pinyin: niǎo, jyutping: niu5, baxter: tewX}}, {surface: 也, lexeme: 也, readings: {
             pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (是|此)鳥也
+      reverse: |-
+        (是|此)鳥也
+        彼鳥也
+        斯鳥也
+        茲鳥也
   translations:
     en: |-
       This is a bird.
@@ -518,7 +530,9 @@ sentences:
       text: 彼，小人也。
       tokens: [{surface: 彼, lexeme: 彼, readings: {pinyin: bǐ, jyutping: bei2, baxter: pjeX}}, {surface: 小人, lexeme: 小人, readings: {pinyin: xiǎo rén, jyutping: siu2 jan4, baxter: sjewX nyin}}, {surface: 也,
           lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: 彼小人也
+      reverse: |-
+        彼小人也
+        是，小人也
   translations:
     en: |-
       He is a petty man.
@@ -536,7 +550,9 @@ sentences:
       tokens: [{surface: 彼, lexeme: 彼, readings: {pinyin: bǐ, jyutping: bei2, baxter: pjeX}}, {surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 也,
           lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}, {surface: 我, lexeme: 我, readings: {pinyin: wǒ, jyutping: ngo5, baxter: ngaX}}, {surface: 小人, lexeme: 小人, readings: {pinyin: xiǎo
               rén, jyutping: siu2 jan4, baxter: sjewX nyin}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: 彼君子也我小人也
+      reverse: |-
+        彼君子也我小人也
+        是君子也，我小人也
   translations:
     en: |-
       He is a gentleman; I am a petty man.
@@ -553,7 +569,11 @@ sentences:
       text: 此非鳥，魚也。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 非, lexeme: 非, readings: {pinyin: fēi, jyutping: fei1, baxter: pj+j}}, {surface: 鳥, lexeme: 鳥, readings: {
             pinyin: niǎo, jyutping: niu5, baxter: tewX}}, {surface: 魚, lexeme: 魚, readings: {pinyin: yú, jyutping: jyu4, baxter: ngjo}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: 此非鳥魚也
+      reverse: |-
+        此非鳥魚也
+        斯非鳥，魚也
+        是非鳥，魚也
+        茲非鳥，魚也
   translations:
     en: |-
       This is not a bird: it is a fish.
@@ -669,7 +689,11 @@ sentences:
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 之,
           lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 心, lexeme: 心, readings: {pinyin: xīn, jyutping: sam1, baxter: sim}}, {surface: 也, lexeme: 也, readings: {pinyin: yě,
             jyutping: jaa5, baxter: yaeX}}]
-      reverse: 此君子之心也
+      reverse: |-
+        此君子之心也
+        斯君子之心也
+        是君子之心也
+        茲君子之心也
   translations:
     en: |-
       This is the heart of a gentleman.
@@ -687,7 +711,11 @@ sentences:
       tokens: [{surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 非, lexeme: 非, readings: {pinyin: fēi, jyutping: fei1, baxter: pj+j}}, {surface: 小人, lexeme: 小人, readings: {
             pinyin: xiǎo rén, jyutping: siu2 jan4, baxter: sjewX nyin}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 道, lexeme: 道, readings: {pinyin: dào,
             jyutping: dou6, baxter: dawX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (是|此)非小人之道[也]
+      reverse: |-
+        (是|此)非小人之道[也]
+        彼非小人之道也
+        斯非小人之道也
+        茲非小人之道也
   translations:
     en: |-
       This is not the way of a petty man.
@@ -705,7 +733,11 @@ sentences:
       text: 此非鳥也。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 非, lexeme: 非, readings: {pinyin: fēi, jyutping: fei1, baxter: pj+j}}, {surface: 鳥, lexeme: 鳥, readings: {
             pinyin: niǎo, jyutping: niu5, baxter: tewX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: 此非鳥也
+      reverse: |-
+        此非鳥也
+        斯非鳥也
+        是非鳥也
+        茲非鳥也
   translations:
     en: This is not a bird.
   provenance:

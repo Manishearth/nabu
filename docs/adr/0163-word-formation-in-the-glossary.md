@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-12-01, the owner).
 - Date: 2026-11-30
+- Amended by: [0170](0170-lexemes-made-of-lexemes.md) (Lexemes made of lexemes: store as little as we can, derive as much as we can)
 - Amends [0145](0145-lexical-model.md) (a derivative's parts are its base and its pattern) for compounds and prefixes;
   builds on [0152](0152-a-word-and-its-parts.md) (a word's parts listed as a sum) and [0157](0157-tapped-words-in-a-dialog-with-their-forms.md) (the gloss
   dialog).

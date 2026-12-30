@@ -3,7 +3,7 @@
  * for one taught orthography and one support language. Assembling it is pure;
  * the shell fetches the files (gameplan §7.5 stage 9) and passes them in.
  */
-import type { BundleAudio, BundleAudioItem, BundleClip, BundleComposed, BundleFile, BundleGrapheme, BundleLabel, BundleLexeme, BundleLexicon, BundleManifest, BundleRule, BundleSentence, BundleTrack, BundleUnit, CourseNames, DataTable, Facet, KeyboardLayout, OrthographyProfile, PartId, PlacementPolicy, SchemeId, Situation, TaggedText, Token, UdFeatures } from "@nabu/schema";
+import type { AliasTable, BundleAudio, BundleAudioItem, BundleClip, BundleComposed, BundleFile, BundleGrapheme, BundleLabel, BundleLexeme, BundleLexicon, BundleManifest, BundleRule, BundleSentence, BundleTrack, BundleUnit, CourseNames, DataTable, Facet, KeyboardLayout, OrthographyProfile, PartId, PlacementPolicy, SchemeId, Situation, TaggedText, Token, UdFeatures } from "@nabu/schema";
 import { keyboardDistance, type WordForm } from "../match/compare.ts";
 import { compileAcceptSet, grade, lexiconKey, type CompiledAcceptSet, type Grade, type LexemeForm } from "../match/grade.ts";
 import { compileProfile, type CompiledProfile } from "../profile/compile.ts";
@@ -62,10 +62,14 @@ export interface CourseView {
   readonly wordParts?: true | undefined;
   /** The course asks sentences composed by its rules (ADR 0171): `transform` and `compose-gloss` are planned. */
   readonly composed?: true | undefined;
+  /** The course asks words it never writes, built from their parts (ADR 0172 §4): `word-build` is planned. */
+  readonly builds?: true | undefined;
   /** The registers the course's sentences are in where they say nothing else (ADR 0147): apc is colloquial throughout. */
   readonly registers?: readonly string[] | undefined;
   /** Situations that call for each register it teaches (ADR 0175), which a unit's prompts may name in its place. */
   readonly situations?: readonly Situation[] | undefined;
+  /** The lexemes it has cut otherwise since logs named them, and what each became (ADR 0167; learner/moved.ts). */
+  readonly moved?: AliasTable["moved"] | undefined;
 }
 
 /** Bundle files that stay URLs (pictures, audio); every other file is JSON the course needs. */
@@ -94,8 +98,11 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 22, format 21 with which kind of swap a
- * composed sentence is (ADR 0171: its swap's `kind`, grammatical or lexical, which a release keeps apart). 21 was
+ * The bundle format this build reads (the manifest's `formatVersion`): 25, format 24 with the words a
+ * build card asks and those to tell apart (ADR 0172 §4: a unit's `builds` and `contrasts`, the manifest's `builds`). 24 was format 23 with the names of
+ * what lexemes have of their own (the lexicon's `ownLabels`, ADR 0177: the gloss dialog). 23 was format 22 with a composed sentence known to
+ * be absurd (ADR 0186: its swap's `absurd`, which its card says once answered). 22 was format 21 with which kind of
+ * swap a composed sentence is (ADR 0171: its swap's `kind`, grammatical or lexical, which a release keeps apart). 21 was
  * format 20 with the text a quoted story or
  * line comes from (issue #16: a story's and a line's `source`, a line's own `license`; the landing page credits them).
  * 20 was format 19 with where words are said (ADR
@@ -125,7 +132,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 22;
+export const BUNDLE_FORMAT = 25;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }
@@ -222,6 +229,7 @@ export const assembleCourse = (bundle: CourseFiles, orthography?: string): Resul
   const units = allUnits.filter((u) => u.track === undefined);
   const lexicon = (read("lexicon")[0] as BundleLexicon | undefined) ?? { language: manifest.lexicon, lexemes: [] };
   const audio = audioFor((read("audio-index")[0] as BundleAudio | undefined)?.items ?? {}, allUnits, lexicon, chosen);
+  const moved = (read("aliases")[0] as AliasTable | undefined)?.moved;
   return ok({
     id: manifest.course,
     target: manifest.target,
@@ -239,8 +247,10 @@ export const assembleCourse = (bundle: CourseFiles, orthography?: string): Resul
     ...(manifest.placement === undefined ? {} : { placement: manifest.placement }),
     ...(manifest.wordParts === true ? { wordParts: true as const } : {}),
     ...(manifest.composed === true ? { composed: true as const } : {}),
+    ...(manifest.builds === true ? { builds: true as const } : {}),
     ...(manifest.registers === undefined ? {} : { registers: manifest.registers }),
     ...(manifest.situations === undefined ? {} : { situations: manifest.situations }),
+    ...(moved === undefined ? {} : { moved }),
   });
 };
 

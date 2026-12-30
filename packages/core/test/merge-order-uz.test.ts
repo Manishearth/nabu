@@ -1,5 +1,5 @@
 /**
- * uz's order follows from what each of its affixes merges onto (ADR 0158 §2; docs/rules/uz.md): stem + plural +
+ * uz's order follows from what each of its affixes merges onto (ADR 0158 §2; packages/katantra/languages/uz/notes/rules.md): stem + plural +
  * possessive + case, then a predicate's person; a verb's negative, one tense or mood, then its person. Every uz token
  * that writes a base and two lexemes or more, its lexemes picked in any order, is put back by `mergeOrder` into the
  * order the token writes them. -mi stands before or after a person (yaxshimisiz, borasizmi), so a token with it has
@@ -24,7 +24,7 @@ const ordersOf = (ids: readonly string[]): readonly (readonly string[])[] => {
 };
 
 it("puts every uz token's lexemes, picked in any order, back as the token writes them", () => {
-  const uz = compileLanguage(read("lexicons/uz/language.yaml") as never, read("lexicons/uz/lexemes.yaml") as never);
+  const uz = compileLanguage(read("packages/katantra/languages/uz/language.yaml") as never, read("packages/katantra/languages/uz/lexemes.yaml") as never);
   if (!uz.ok) throw new Error(String(uz.error));
   const tokens = new Map<string, readonly WrittenLexeme[]>();
   const visit = (node: unknown): void => {

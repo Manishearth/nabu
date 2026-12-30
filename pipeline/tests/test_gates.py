@@ -8,17 +8,22 @@ import shutil
 from pathlib import Path
 from typing import Any, cast
 
-import yaml
-
 from nabu import yamlio
 from nabu.analyzers import analyzers_by_tool
 from nabu.compiler import compile_course, load_profiles
 from nabu.compiler.release import release
-from nabu.gates import Found, GateSentence, _unmatched  # pyright: ignore[reportPrivateUsage]
+from nabu.gates import (
+    Found,
+    GateSentence,
+    Needs,
+    _settle,  # pyright: ignore[reportPrivateUsage]
+    _unmatched,  # pyright: ignore[reportPrivateUsage]
+)
+from nabu.paths import LANGUAGES
 
-from .conftest import FIXTURES, CoreCli
+from .conftest import FIXTURES, CoreCli, compiled_course
 
-CLEAN: dict[str, Any] = yaml.safe_load((FIXTURES / "clean.yaml").read_text(encoding="utf-8"))
+CLEAN: dict[str, Any] = yamlio.load((FIXTURES / "clean.yaml").read_text(encoding="utf-8"))
 GATE: dict[str, Any] = {
     "id": "s.gate.1",
     "node": "basics.1",
@@ -134,17 +139,17 @@ def test_a_gate_sentence_tests_what_is_new_in_it(core_cli: CoreCli, tmp_path: Pa
     repo = Path(__file__).resolve().parents[2]
     course = tmp_path / "courses" / "uz"
     shutil.copytree(repo / "courses" / "uz", course, ignore=shutil.ignore_patterns("audio"))
-    (tmp_path / "lexicons").symlink_to(repo / "lexicons")
+    (tmp_path / "lexicons").symlink_to(LANGUAGES)
     # The course's own pool (#95) out, so this gate is the only one.
     for path in sorted((course / "units").glob("*.yaml")):
-        source = cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")))
+        source = cast(dict[str, Any], yamlio.load(path.read_text(encoding="utf-8")))
         sentences = cast(list[dict[str, Any]], source.get("sentences") or [])
         kept = [s for s in sentences if not s.get("gate")]
         if len(kept) != len(sentences):
             source["sentences"] = kept
             path.write_text(yamlio.dump(source), encoding="utf-8")
     unit_file = course / "units" / "cv03.yaml"
-    unit = yaml.safe_load(unit_file.read_text(encoding="utf-8"))
+    unit = yamlio.load(unit_file.read_text(encoding="utf-8"))
     unit["sentences"].append(MUSHUK)
     unit_file.write_text(yamlio.dump(unit), encoding="utf-8")
     diags, compiled = compile_course(
@@ -154,25 +159,26 @@ def test_a_gate_sentence_tests_what_is_new_in_it(core_cli: CoreCli, tmp_path: Pa
     assert compiled is not None
     gate = next(s for u in compiled.units for s in u.gates or [])
     tests = {t.target: t for t in gate.tests or []}
-    ka = tests["lexeme:dat|after.endsIn=k"]
-    assert ka.kind == "allomorph" and str(ka.host) == "lexeme:mushuk"
+    ka = tests["rule:uz-hard-g|k"]
+    assert ka.kind == "rule" and str(ka.host) == "lexeme:mushuk"
     # suv and mushuk are open-class (no gate of theirs yet); bermoq is closed in uz (a light verb).
     assert not {"lexeme:suv", "lexeme:mushuk"} & set(tests)
     assert tests["lexeme:bermoq"].kind == "closed"
-    # The one sentence is each one's only gate: a cycle, each may stand at ready for the other.
-    assert tests["lexeme:bermoq"].ready == ["lexeme:dat|after.endsIn=k"]
-    assert ka.ready == ["lexeme:bermoq"]
+    # The one sentence is each one's only gate: a cycle, each may stand at ready for the others.
+    assert tests["lexeme:bermoq"].ready == ["lexeme:dat", "rule:uz-hard-g|k"]
+    assert ka.ready == ["lexeme:bermoq", "lexeme:dat"]
     assert {d.message.split(" ", 1)[0] for d in diags.items if d.lint == "gate.circular"} == {
         "lexeme:bermoq",
-        "lexeme:dat|after.endsIn=k",
+        "lexeme:dat",
+        "rule:uz-hard-g|k",
     }
-    # One sentence serves one gate: of -ka's and bermoq's four, the matching fills one.
+    # One sentence serves one gate: of -ka's, the dative's and bermoq's six, the matching fills one.
     got = {
         d.message.split(" ", 1)[0]: int(d.message.split(": ", 1)[1].split(" ", 1)[0])
         for d in diags.items
         if d.lint == "gate.missing" and "(closed-first)" in d.message
     }
-    assert got["lexeme:dat|after.endsIn=k"] + got["lexeme:bermoq"] == 1
+    assert got["rule:uz-hard-g|k"] + got["lexeme:dat"] + got["lexeme:bermoq"] == 1
 
 
 def test_a_sentence_serves_one_gate() -> None:
@@ -196,3 +202,36 @@ def test_a_sentence_serves_one_gate() -> None:
     assert _unmatched(
         [g("1", "A", production=False), g("2", "A", production=False)], ["A"], both
     ) == [("A", 1, 2)]
+
+
+def test_cycles_are_read_in_course_order() -> None:
+    """ADR 0181 (the owner, 2026-12-20, #414): a target no gate on or before a node can open is
+    stuck there, so the gates there list it in `ready`. S is taken by every sentence and tested
+    only at node 5: the node-0 gate of A may open with S ready, the node-5 gate of S takes
+    nothing else. The whole pool has no cycle."""
+
+    def g(i: str, at: int, tested: str, *others: str) -> GateSentence:
+        return GateSentence(
+            i, "main", True, [Found(tested, "rule")], {tested, *others}, position=at
+        )
+
+    a, s = g("1", 0, "A", "S"), g("2", 5, "S")
+    found = _settle([a, s], Needs("x", ["production"], []), {"main": {"A": "rule", "S": "rule"}})
+    assert a.tests[0].ready == ["S"]
+    assert s.tests[0].ready == []
+    assert found.circular == []
+    # Both on one node: a cycle of the whole pool, each ready for the other, as before.
+    a, s = g("1", 0, "A", "S"), g("2", 0, "S", "A")
+    found = _settle([a, s], Needs("x", ["production"], []), {"main": {"A": "rule", "S": "rule"}})
+    assert (a.tests[0].ready, s.tests[0].ready) == (["S"], ["A"])
+    assert found.circular == [("main", "A"), ("main", "S")]
+
+
+def test_a_verb_of_a_root_is_no_derived_word(core_cli: CoreCli) -> None:
+    """A rule only composites take is their own where a part of each is a word, never where the
+    parts are a root and its Form: every hbo verb is one (#616)."""
+    _diags, hbo = compiled_course(core_cli, "hbo")
+    assert hbo is not None and hbo.gate_needs is not None
+    for track in hbo.gate_needs.tracks:
+        assert "rule:hbo-wayyiqtol|alef" in {t.atom for t in track.rules}
+        assert "rule:hbo-wayyiqtol|alef" not in track.own

@@ -23,6 +23,18 @@ const withoutParadigms = (course: CourseView): CourseView => {
   return { ...course, units: [...course.units], lexicon };
 };
 
+describe("a verb's principal parts", () => {
+  const grc = loadCourse("grc", "grc-Grek/polytonic");
+  const partsOf = (id: string): string[] => principalParts(grc.lexicon, lexemesById(grc).get(`lexeme:${id}`), grc.orthography).map(surfaceOf);
+
+  it("are its middle forms where it has no others (grc: the aorist, then the future)", () => {
+    expect(partsOf("dechomai")).toEqual(["ἐδεξάμην", "δέξομαι"]);
+    expect(partsOf("poreuomai")).toEqual(["ἐπορεύθην", "πορεύσομαι"]);
+    expect(partsOf("akouo")).toEqual(["ἤκουσα", "ἀκούσομαι"]);
+    expect(partsOf("grapho")).toEqual(["ἔγραψα", "γράψω"]);
+  });
+});
+
 describe("apc's paradigms", () => {
   const arab = loadCourse("apc", "apc-Arab/standard");
   const latn = loadCourse("apc", "apc-Latn/arabizi");
@@ -44,10 +56,14 @@ describe("apc's paradigms", () => {
     expect(part?.lang).toBe(shereb?.forms?.[arab.orthography]?.[0]?.lang);
     expect(part?.tokens).toEqual([{ kind: "lexical", surface: "بْيِشْرَب", tileGroup: 0, lexemes: [{ lexeme: "lexeme:shereb", feats: cellFeats(HE_PRESENT) }] }]);
     expect(principalParts(latn.lexicon, lexemesById(latn).get("lexeme:shereb"), latn.orthography).map(surfaceOf)).toEqual(["byeshrab"]);
-    // An adjective has paradigms but no principal parts; a noun neither.
+    // An adjective and a noun have paradigms but no principal parts.
     expect(principalParts(arab.lexicon, lexemesById(arab).get("lexeme:kbir"), arab.orthography)).toEqual([]);
     expect(lexemesById(arab).get("lexeme:kbir")?.paradigm).toBeDefined();
-    expect(lexemesById(arab).get("lexeme:bet")?.paradigm).toBeUndefined();
+    // A noun's plural is shown where one is given (the sound plural of marra), never its singular in its place (bet).
+    expect(principalParts(latn.lexicon, lexemesById(latn).get("lexeme:marra"), latn.orthography)).toEqual([]);
+    expect(latn.lexicon.cells?.NOUN).toEqual(["Number=Dual", "Number=Plur", "Number=Sing"]);
+    expect(lexemesById(latn).get("lexeme:marra")?.paradigm?.[latn.orthography]).toEqual(["marrten", "marrat", "marra"]);
+    expect(lexemesById(latn).get("lexeme:bet")?.paradigm?.[latn.orthography]).toEqual(["beten", null, "bet"]);
   });
 
   it("let grading know a form no token writes as its lexeme's form in that cell", () => {
@@ -141,7 +157,7 @@ describe("apc's paradigms", () => {
 
 describe("a course whose language has no rules", () => {
   it("lists no paradigms and grades as before", () => {
-    // Toki Pona does not inflect: it has lexical forms and no realisation rules (docs/rules/tok.md).
+    // Toki Pona does not inflect: it has lexical forms and no realisation rules (packages/katantra/languages/tok/notes/rules.md).
     const tok = loadCourse("tok");
     expect(tok.lexicon.cells).toBeUndefined();
     expect(paradigmForms(tok.lexicon, tok.orthography)).toEqual([]);

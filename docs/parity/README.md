@@ -1,5 +1,8 @@
 # Working a parity issue
 
+**Every stage's issue is closed** (2026-12-26); section 5 is kept for what it teaches anyone who changes a course.
+`nabu parity` and record.json still hold each course to its level.
+
 This is the brief for an agent picking up an issue of milestone 1, *Architecture parity with chg* (epic #30). It is
 written so that a new chat needs only one line from the owner:
 
@@ -11,14 +14,14 @@ or, for a given issue:
 
 ## 1. Read first
 
-1. `CLAUDE.md`, all of it. It is the project's law. The sections that matter most here are "Merging lexemes notes"
-   (and its "Merging across words"), "Composite lexemes notes", "Gate notes", "Composed sentences notes", "Tracks
-   notes", "Rules notes" and the notes of the course you are working on.
+1. `CLAUDE.md`, all of it. It is the project's law. The sections that matter most here are "Merging lexemes"
+   (and its "Merging across words"), "Composite lexemes", "Gates", "Composed sentences", "Tracks" and "Rules", and
+   the course's own `courses/<id>/CLAUDE.md`.
 2. The epic, #30: what R, P, C, G and T mean, and the rules for every issue.
 3. Your issue and its parent (the course's "reach chg's architecture" issue). Read the comments too: an earlier
    agent may have left notes.
-4. The ADRs it names. chg is the model for everything: `lexicons/chg/language.yaml`, `docs/rules/chg.md`,
-   `docs/rules/chg-phrases.md`, `courses/chg/course.yaml`.
+4. The ADRs it names. chg is the model for everything: `packages/katantra/languages/chg/language.yaml`, `packages/katantra/languages/chg/notes/rules.md`,
+   `packages/katantra/languages/chg/notes/phrases.md`, `courses/chg/course.yaml`.
 5. The course's notes in the reference library (`cd pipeline && uv run nabu refs find …`; `nabu/notes/<course>/`):
    its generator and what earlier sessions learned. The library is private: never copy its text into the repo,
    issues or commits.
@@ -63,12 +66,29 @@ must come first; the waves are the recommended order among what is ready.
 Waves 7–11 (2026-12-18) regroup what was left of wave 6 and every other open issue by what it waits on. The
 ones outside milestone 1 (CI, clips, rulings) carry a wave label too but `next.sh` does not list them.
 
+Waves 12–21 (2026-12-19) are listed on epic #30. Wave 19 (2026-12-20) is split into chunks, labelled `wave 19a` …
+`wave 19j` (`next.sh` sorts them after `wave 19`, which keeps only the issues already in progress). Nothing in it is
+blocked by another issue; chunks that touch the same course wait for each other's pull requests.
+
+| Chunk | Theme | Issues |
+|---|---|---|
+| 19a | main and CI health | #322 chg placement bound (#332 closed by #417) |
+| 19b | the gate builder | #374, #370, #359, #355, #339 |
+| 19c | the composer and variants | #307 (ruled), #318, #291, #292, #260, #338 |
+| 19d | heads and phrases | #249, #261 apc (ruled), #245 mr (ruled), #251 sk |
+| 19e | hbo forms and readings | #390 (ruled: keep), #388, #382, #341, #298 |
+| 19f | grc forms | #354, #337, #266 (Claude's calls, REVIEW) |
+| 19g | sk | #366 (ruled: cover them all), #363, #319 |
+| 19h | es, apc, mr content | #368 es hay (ruled: a defective paradigm), #293, #373, #313, #306 |
+| 19i | reference checks | #222 bar, #207 chg (ruled: check the references) |
+| 19j | product and design | #161 (ruled: verb valency classes; an ADR), #283, #135, #176 (all ruled) |
+
 The pilot (uz) is how the stages are learned. Whoever works a uz stage adds what they learned to section 5 below:
 commands that were missing, traps, what took longest. Later agents read it.
 
 ## 4. Doing the work
 
-- Set up a fresh container as CLAUDE.md says ("Fresh cloud container setup"). `--no-group speech` is enough unless
+- Set up a fresh container as CLAUDE.md says ("Working in this repo": `bash scripts/setup-cloud.sh`). `--no-group speech` is enough unless
   your stage touches audio.
 - Mechanisms are general: never a special case for one course in core, the compiler, the composer or the builder.
   If the general mechanism cannot state what the course needs, extend it for every language (with conformance
@@ -81,12 +101,10 @@ commands that were missing, traps, what took longest. Later agents read it.
   stop that part. Do the rest if it does not depend on the answer.
 - After changing a course: `pnpm bundles`. Golden files only with `UPDATE_GOLDEN=1` for a deliberate change, each
   explained in the commit.
-- Check the stage with `cd pipeline && uv run nabu parity <course>` (#31). The issue's *Done when* is read off it.
+- Check the stage with `cd pipeline && uv run nabu parity ../courses/<id>` (#31). The issue's *Done when* is read off it.
   Regenerate the committed parity record with the command its test names, in the same commit.
 
 ## 5. What the pilot learned
-
-(The uz and jv agents fill this in.)
 
 **R, uz (#92, 2026-12-16).** Small: about an hour of work, most of it reading.
 - `nabu parity <course>` takes a course directory (`../courses/uz`), not an id. `nabu parity <dir> --write` rewrites
@@ -115,13 +133,13 @@ commands that were missing, traps, what took longest. Later agents read it.
   "they came"), which translates otherwise (ADR 0085). `nabu variants --write` only adds: after tightening a rule,
   check out the units and write the variants again.
 - `nabu heads` reads a head a token states (`n`, `head`, `rel` on its lexeme, since jv #68): an unsettled word is
-  settled in the source. chg keeps 16 unsettled, uz 11 (a subject shared by two clauses, a possessor before two nouns,
-  a noun before a noun: *oʻgʻil bola*); jv stated all 132 of its own.
+  settled in the source. None is left unsettled but es s.u12.34's two (stating them would compose *Cuando él era niña*,
+  #465); words a conjunction joins (*stôl a stolička*) are counted apart, as `joined` (the owner on #30, 2026-12-24).
 - A stated `n` counts the compiled token's lexemes, after a zero folds into its base (jv's `av`): numbering the
   source's list gives `parse.token-relation` errors whose message names the lexeme each `n` is. A first clause's
   subject (*Yèn aku bisa, aku teka*) is a rival of the main clause's for one head: state both.
-- The doc and vectors: copy packages/core/scripts/chg-phrases.ts per language (uz-phrases.ts) and run it from
-  packages/core; the conformance harnesses pick the new JSON up by its name.
+- The doc and vectors: copy Katantra's tools/notes/chg-phrases.ts per language (uz-phrases.ts) and run
+  `npm run notes <lang>` in packages/katantra; the conformance harnesses pick the new JSON up by its name.
 
 **C, uz (#94, 2026-12-16).** Short once P was in: set the two keys, read `nabu compose`, build.
 - `nabu compose` takes a few minutes on uz (1,400 sentences); run it in the background and read the file.
@@ -228,7 +246,7 @@ form signatures and story distractors, 8 errors, and left a classifier question 
   stated one (jv's 8 clefts, Sapa sing ana ing kono?: `sing` stated, sapa found, both ana's subjects; unsettled 0).
 - 呢本-type tokens re-parted with the classifier as base (286 tokens, both orthographies; `nabu jyutping` after), so the
   token's relation is read off the classifier. 11 forms where a classifier could govern two nouns state it on their
-  tokens; 1 stays unsettled (嗰架係邊架巴士: 嗰架 stands alone). 53 vectors, `scripts/yue-phrases.ts`.
+  tokens; 1 stays unsettled (嗰架係邊架巴士: 嗰架 stands alone). 53 vectors, `packages/katantra/tools/notes/yue-phrases.ts`.
 - `nabu parity` counts `listed` among a phrase's mechanisms.
 
 **C, yue (#98, 2026-12-16).** Short, after #97: the two keys and one general fix. composed no → yes, shipped 0 → 450.
@@ -236,7 +254,7 @@ form signatures and story distractors, 8 errors, and left a classifier question 
 - A noun put in a classifier's noun's place failed the merge where it does not take that classifier (`listed`), so
   only nouns sharing it stood in. Core `putsAt` now gives each dependent governed by lexeme the new noun's first-listed
   one (一隻貓 → 一本書, 呢隻貓 → 呢本書), reported as a word changed (`added`, `removed`), which compose.py respells and
-  counts as needed; a noun that lists none is not put in. 2 `phrase-puts` vectors in `scripts/yue-phrases.ts`.
+  counts as needed; a noun that lists none is not put in. 2 `phrase-puts` vectors in `packages/katantra/tools/notes/yue-phrases.ts`.
 - Many swaps are odd (飲隻雞啦, 聽日可能會落日): lexical swaps ship in release builds only once the read sample signs
   them off (ADR 0171 amendment, `nabu review sample`), as chg's. A walk plans 33 transform and 44 compose-gloss cards
   in Han (55 and 8 in Jyutping).
@@ -256,7 +274,7 @@ form signatures and story distractors, 8 errors, and left a classifier question 
   a rare verb or a new word for one spelling: left for the owner.
 
 **P, fa (#53, 2026-12-16).** A subject marks its verb's person and number (`phrase`: PRON drops, NOUN and PROPN do not;
-Yousef p. 178); docs/rules/fa-phrases.md and 36 vectors from packages/core/scripts/fa-phrases.ts (a copy of uz's).
+Yousef p. 178); packages/katantra/languages/fa/notes/phrases.md and 36 vectors from Katantra's tools/notes/fa-phrases.ts (a copy of uz's).
 - Pronouns stored no Person or Number, so only او found a head: store them on the personal pronouns first.
 - fa has no singular zero on nouns, so a bare noun left Number open and the verb took 3pl. A phrase role's new `default`
   (schema; core `phraseValue`, after the word's own) makes it singular; `realises` would override -hā's plural. A
@@ -324,7 +342,6 @@ Claude's (REVIEW). The four left have no second host in Moser: ablaut o (only he
 tian), b+t → p (gebm the only e-i verb in b; werfn is f, hebm weak) and st → scht before a vowel (Moser writes
 glụschtn with scht throughout, so it does not take the rule). Sentences have no clips yet: `nabu audio generate`
 (OmniVoice, on Kaggle) is left for the next audio run.
-
 
 **R, mr (#79, 2026-12-18).** Atoms on fewer than two lesson words 14 / 14 → 4 / 5 (class-chosen 12 / 11 → 7 / 7).
 - The rewrites already had branches: naming the 5 rewrites and 7 realisation rules in `rules[]` took minutes.
@@ -399,7 +416,7 @@ agrees with the object (`Subcat: Tran`, a lexical feature stored on 16 verbs, in
 - The builder gives hbo no readings: the session's script filled them from nabu.audio.pointing, whose stress by
   rule is often wrong (-ēhem, segolate-like -énâ, weqatal's -tî): read each one. A token copied from a maqaf-bound
   place keeps its "-" (`reading.bound` names it).
-- Read every form: the rules still give some wrong (listed in docs/rules/hbo.md); such a line is dropped, never the
+- Read every form: the rules still give some wrong (listed in packages/katantra/languages/hbo/notes/rules.md); such a line is dropped, never the
   rule bent. Most of what is left is one word by nature (מָה, הִנֵּה, אֶת's and מִן's own allomorphs, the qere, the
   pausal forms) or a suffix allomorph whose second host the course has not taught.
 
@@ -417,7 +434,7 @@ named, unbranched 5 → 0. About three hours.
   `form.spelling-script`): ὡ is an Attic letter, so the profile's `exemplarsExtra` takes it (REVIEW).
 
 **P, grc (#59, 2026-12-18).** About two hours. phrase no → yes (agrees, as, drop, marks, realises, unmarked); unsettled
-0; 93 vectors (`scripts/grc-phrases.ts`).
+0; 93 vectors (`packages/katantra/tools/notes/grc-phrases.ts`).
 - A preposition storing its `Case` became a nominal to the stem rules (πρός read as an o-stem, πρ): a class
   `preposition` and `notClass` on the stem rules keep them off it.
 - A neuter's dir.sg (Acc,Nom,Voc) failed a subject's `as: {Case: Nom}`: core `fitsGiven` now lets a lexeme's
@@ -430,7 +447,7 @@ named, unbranched 5 → 0. About three hours.
   "marked") turned bar's copular sentences (Hannes isch Bruader) into 91 unsettled heads, so it was left (#249).
 
 **P, es (#48, 2026-12-18).** A subject marks its verb's person and number (PRON drops; NOUN and PROPN do not); DET and
-ADJ agree in gender and number; mismo agrees with a pronoun in number. 71 vectors, `scripts/es-phrases.ts`; 58 variants
+ADJ agree in gender and number; mismo agrees with a pronoun in number. 71 vectors, `packages/katantra/tools/notes/es-phrases.ts`; 58 variants
 written; unsettled 50 → 0.
 - Storing Person on the pronouns broke a story gap's form signature (`story.distractor-form`): state the pronoun's
   Person in `lexical` (`PRON: [Person]`) and choose a gap whose options share a part of speech.
@@ -494,7 +511,10 @@ some of hbo's own. A walk plans 18 transform and 20 compose-gloss cards on main,
   course's parity record unchanged.
 - Left open: स्टेशनत, -त straight onto an invariable loanword (#306), and *तुम्ही तुला सांगाल*, a subject swap onto the
   object's person in the other number, which the binding guard keys on person and number (#307: a proposal to key it
-  on person alone, which moves chg's vectors).
+  on person alone, which moves chg's vectors). Ruled 2026-12-20 (ADR 0183): the guard is the first person's alone, by
+  person; a second person is never refused (another addressee), so तुम्ही तुला सांगाल stays. Shipped moved: bar
+  1202 → 1208, chg 2413 → 2415, mr 781 → 784, fa 1431 → 1429, uz 1095 → 1094. Refused again 2026-12-27 (#601, ADR 0183
+  rewritten): *you … you* in either number, for no doubtful sentence is offered.
 - Walk: main 28 transform, 39 compose-gloss; closed-first 29, 103.
 
 **C, es (#49, 2026-12-18).** composed no → yes, shipped 0 → 1,632; two general fixes. A walk plans 64 transform and
@@ -547,6 +567,95 @@ some of hbo's own. A walk plans 18 transform and 20 compose-gloss cards on main,
   stated on the tokens of pronoun + byť + noun lines, so the merge refuses a number swap (polite vy ste brat too).
   findHeads never finds it (agreement is no evidence), so it is stated. Every course has this gap (es somos
   estudiante): no course states predicates yet.
+
+**G, grc (#61, 2026-12-19).** gate sentences 228 → 934 (main) and 228 → 931 (closed-first), each against at least
+646; `llm:claude@grc-gates-v1`, REVIEW. It took about three hours, after #225's second words (u10's the-king,
+golden, i-received, more-forms) had given the class-chosen cells their hosts.
+- The spec generator is in the library (`nabu/notes/grc/gates`: gen.py, tables.py, closed.py, the specs and a note),
+  on uz's model. It frames lines per target kind:
+  - a verb by tense, imperative, μή + subjunctive, or the infinitive after κελεύω;
+  - a noun's case by a frame: πάρεστιν, ὁρῶ, the house of, ἐκ/ἔξω, λέγω/ἐν, χαῖρε ὦ;
+  - an adjective attributive, predicative or comparative.
+
+  The first pass wrote 1,541 lines across the tracks. Then came six lines for each closed lexeme, alternated between
+  the tracks (288), and about 60 by hand for what `gate.missing` still listed.
+- `gate.seen` reaches across tracks and between gates. A main batch written after a closed-first one can make an
+  earlier closed-first gate fail the next compile. Delete the newer line by hand.
+- Every bound lexeme's label already had its `gloss.abbr.*` message: none was added.
+- `gate.missing` is 167, every one with no gate of its own because no lesson writes it:
+  - #225's (b) cells: a neuter's nom/acc/voc is `dir.*`; participle, subjunctive and aorist-2pl endings; adjective
+    cells no adjective is written in;
+  - τάς on main;
+  - πατήρ's Acc,Nom Plur accent cell.
+
+  `measure` counts an allomorph as a target whenever its lexeme is introduced, even though the builder refuses every
+  line that takes an atom no lesson writes (#359). The gate simulation passes on both tracks: the first gate is tried
+  on day 10 (main) and day 22 (closed-first).
+
+**G, mr (#82, 2026-12-19).** gate sentences 0 → 475 (main, at least 320) and 0 → 497 (closed-first, at least 354),
+`llm:claude@mr-gates-v1`, REVIEW; `gate.missing` 0. It came after #228's second words (#350).
+- New hosts first: seven lexemes taught in one form and asked in another: अंडे, लोणी, पीठ, माळी, पाया, पळणे,
+  मांजर. 28 lesson lines carry them. Their clips and #350's were made on Kaggle.
+- The library's generator (`nabu/notes/mr/gates`: gen.py, the specs, select.py) frames subject, verb, object and
+  place. It wrote about 5,300 candidates. Some 180 lines by hand covered what `gate.missing` still listed: closed
+  lexemes, numbers, possessives, व्हा (ā + ā on होणे), पाया's y.
+- A pool that large is not kept. select.py runs the compiler's own matching over each target's slots (rarest
+  targets first, then earliest unit, then shortest sentence) and keeps one spare per target. `nabu gates unwrite`'s
+  function took out the other 4,630. Matching leaves some targets short where candidates are shared (jar … tar, a
+  closed lexeme beside a spelling atom). Each such target got three or four more lines.
+- Every vowel sign is a spelling atom, so every sentence holds six to twelve gated atoms. A gate waits until every
+  part of its sentence is known, and the abc script unit takes the first two weeks of the walk. By day 18 a main
+  learner knows only राहुल, सीमा, प्रिया, विद्यार्थी, मी, हा, तो, आहे and नाही. So 38 starters went on u01–u02 (22 on cf01–cf04) with
+  `--at node`, made of those words alone (हा राहुल नाही, मी प्रिया नाही). Main's first gate moved from day 55 to day 14.
+  Closed-first's is on day 59: its walk knows no open word by day 48, so no starter can open (#375).
+- Every bound lexeme's label already had its `gloss.abbr.*` message. `gate.circular` is 337 infos: nearly every
+  target's gates hold another's spelling atom, so those stand at ready.
+
+**G, sk (#87, 2026-12-19).** Gate sentences went from 0 to 1094 on main (minimum 748) and from 0 to 1002 on closed-first
+(minimum 770). They are drafted by `llm:claude@sk-gates-v1` and marked REVIEW. The generator, frames and specs are in
+the library (`nabu/notes/sk/gates/`). `gate.missing` went from 516 to 118: those are on #366 and in `EXPECTED_WARNINGS`.
+- The pool needs a sentence of its own for each target and direction (`_unmatched`: one sentence serves one gate). So
+  a line that also tests another target does not count for both. Closed lexemes take the largest share: 109 on main,
+  124 on closed-first.
+- The compiler's `cells` list only the cells the course writes. So the measure found no host for endings that no
+  lesson writes yet, such as the adjective dative. The spec's dump asks core for every case, number and gender cell
+  of each adjective, determiner, numeral and pronoun, and the gates found hosts there.
+- A track's own words matter: closed-first never writes `pije`, `je` or `vie` (third singular). Lines with those
+  words, or with a lexeme the track does not teach, were dropped for it (`BLOCK`, `refused.json`).
+- The rules do not yet make pronouns after prepositions (`k nemu`, `pre ňu`, `ku mne`, `so mnou`), so the builder wrote
+  `k mu` and `s mnou`. Those lines are left out until that lands (#363).
+- Left on #366: endings the track's lessons write on no word (47); every host already written (17); no host taught
+  (32); a closed word's own form no lesson writes (4); and 18 that a hand-written line could still reach.
+
+**G, apc (#39, 2026-12-19).** Gate sentences went from 0 to 382 on main (minimum 386) and from 0 to 438 on
+closed-first (minimum 440). They are drafted by `llm:claude@apc-gates-v1` and marked REVIEW. Six new words have 21
+lesson sentences (`llm:claude@apc-39-hosts-v1`) and clips from Kaggle. The generator, `select.py` and the specs are in
+the library (`nabu/notes/apc/gates/`). `gate.missing` is 3, all in `EXPECTED_WARNINGS`:
+- the Arabizi hamza on both tracks, pending the owner's spelling ruling (#345). Since ruled (2026-12-20: مأخود, the
+  hamza on alef after a fatha, a `spell` rule in apc-Arab.standard): a lesson writes ma2khude on each track, two gates
+  each ask ma2kul(e), and `gate.missing` is 1;
+- Arabizi q on main. Its only site no lesson writes is 2a3ed's passive participle, which an intransitive verb lacks (#373).
+
+What I learned:
+- One general fix, in gates.py `measure`. A bound lexeme's allomorph that only one lexeme takes is that lexeme's own,
+  as a rule branch of one word already was (#247: the owner, 2026-12-19). apc's -ki of `biki` is the case that
+  prompted it. The same fix took targets off other courses' pools: grc 2 (`gate.missing` 167 → 165), mnc 2 (jeke's
+  -ke, 9 → 7), sk 17 (names' endings, 118 → 101), hbo 4 (fem-et and gentilic -t, 154 → 150). Their stale `EXPECTED_WARNINGS` are gone.
+- A target with no fresh host needs a new lexeme. Six were added, each introduced on both tracks with lessons of its own
+  (REVIEW): souri, 2asir, m3attal, khalla, ejtime3 and bayda. The pools then test the forms the lessons leave out
+  (sureyye, 2sire, m3attle, khallayt, bayedti).
+- `gate.seen` reaches across tracks. Main and closed-first need different lines for the same target, so drop the
+  second with `nabu gates unwrite` (or `drop.py`).
+- `select.py` keeps a maximum matching of sentences to slots, since one sentence serves one slot. It unwrites the rest
+  of a round's lines, so each batch can be generous: 820 lines were kept across the rounds.
+- The builder has three faults, worked around in the specs (#374):
+  - An Arabizi plural verb with an object or la- comes out mixed-script, and the whole compile fails.
+  - wesel's command is written with its joining carrier (ـوصلوا).
+  - A token written alone (tna3sh) is copied where the noun-bound form is needed.
+- `nabu heads` found 15 words unsettled in the gates: a pronoun beside a verb and an adjective, or in a cleft.
+  Their heads are now stated on the tokens, as the lessons state them; `n` counts lexemes, not tokens.
+- The gate simulation passes on both tracks. Every bound lexeme's
+  label already had its `gloss.abbr.*` message.
 
 ## 6. Landing
 

@@ -1,5 +1,9 @@
 # South Tyrolean: the build plan
 
+Since [ADR 0192](adr/0192-languages-in-katantra.md) and [0193](adr/0193-profiles-in-two-halves.md) `lexicons/` is
+`packages/katantra/languages/`, and `profiles/keyboards/` is `packages/katantra/keyboards/`. The grammar's vectors
+(projection.json) are in `packages/katantra/vectors/`.
+
 - Date: 2026-11-23
 - Status: stages 0 to 6 built 2026-11-23 (the owner: "whatever, just go wild"), but for the units' review
   stop in stage 3, which waits for a reader; stage 5's clips made 2026-11-24; stage 7 later. Where each stage

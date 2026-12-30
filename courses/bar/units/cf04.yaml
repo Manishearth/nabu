@@ -28,10 +28,15 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:hobm
+  - lexeme:ms.obl
+  - lexeme:ms.obl.def
 - id: bar.cf04.mi
   kind: lesson
   introduces:
   - lexeme:sechn
+  - lexeme:ms.nom.def
+  - lexeme:fn.dir.def
+- {id: bar.cf04.own, kind: lesson, introduces: ['lexeme:mi', 'lexeme:di', 'lexeme:si', 'lexeme:ins', 'lexeme:enk']}
 sentences:
 - id: s.cf04.1
   node: bar.cf04.red
@@ -247,7 +252,7 @@ sentences:
     bar-Latn/moser:
       text: I hon an Hund.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: an, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ms.obl}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: I hon an Hund
   translations:
     en: I have a dog.
@@ -262,7 +267,7 @@ sentences:
     bar-Latn/moser:
       text: Hosch du a Kotz?
       tokens: [{surface: Hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: fs.dir}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: |-
         Hosch du a Kotz
         Hosch a Kotz
@@ -277,7 +282,7 @@ sentences:
     bar-Latn/moser:
       text: Er hot koan Hund.
       tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: koan, lexemes: [{lexeme: koan,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ms.obl}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Er hot koan Hund
   translations:
     en: He (doesn't have|does not have|has no) dog.
@@ -290,7 +295,7 @@ sentences:
     bar-Latn/moser:
       text: Mir hobm a Haus.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ns.dir}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir hobm a Haus
   translations:
     en: We have a house.
@@ -334,14 +339,40 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Tatte hot in Hund.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [
-            {lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true},
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [
+            {lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms.obl}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true},
             {lexeme: sg}, {lexeme: acc}]}]
       reverse: Der Tatte hot in Hund
   translations:
     en: (Dad|The father) has the dog.
   provenance:
     author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.65
+  node: bar.cf04.hon
+  forms:
+    bar-Latn/moser:
+      text: Lena hot in groaßn Hund.
+      tokens: [{surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms.obl}]}, {surface: groaßn, lexemes: [{lexeme: groaß, base: true}, {lexeme: ms.obl.def}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Lena hot in groaßn Hund
+  translations:
+    en: Lena has the (big|large) dog.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cf04.66
+  node: bar.cf04.hon
+  forms:
+    bar-Latn/moser:
+      text: I trink in guatn Kaffee.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: trink, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms.obl}]}, {surface: guatn, lexemes: [{lexeme: guat, base: true}, {lexeme: ms.obl.def}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I trink in guatn Kaffee
+  translations:
+    en: |-
+      I('m| am) drinking the good coffee.
+      I drink the good coffee.
+  provenance:
+    author: llm:claude@bar-weak-763
     status: draft
 - id: s.cf04.23
   node: bar.cf04.mi
@@ -448,6 +479,130 @@ sentences:
   provenance:
     author: llm:claude@bar-closed-first-v1
     status: draft
+- id: s.cf04.67
+  node: bar.cf04.mi
+  forms:
+    bar-Latn/moser:
+      text: Der groaße Hund isch do.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: groaße, lexemes: [{lexeme: groaß, base: true}, {lexeme: ms.nom.def}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: Der groaße Hund isch do
+  translations:
+    en: The (big|large) dog is here.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cf04.68
+  node: bar.cf04.mi
+  forms:
+    bar-Latn/moser:
+      text: Der guate Kaffee isch dert.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: guate, lexemes: [{lexeme: guat, base: true}, {lexeme: ms.nom.def}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
+      reverse: Der guate Kaffee isch dert
+  translations:
+    en: The good coffee is (there|over there).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cf04.69
+  node: bar.cf04.mi
+  forms:
+    bar-Latn/moser:
+      text: I siach di groaße Kotz.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: siach, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: groaße, lexemes: [{lexeme: groaß, base: true}, {lexeme: fn.dir.def}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I siach di groaße Kotz
+  translations:
+    en: I (see|can see) the (big|large) cat.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cf04.70
+  node: bar.cf04.mi
+  forms:
+    bar-Latn/moser:
+      text: '''s guate Brot isch do.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: guate, lexemes: [{lexeme: guat, base: true}, {lexeme: fn.dir.def}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: '''s guate Brot isch do'
+  translations:
+    en: The good bread is here.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cf04.57
+  node: bar.cf04.own
+  forms:
+    bar-Latn/moser:
+      text: I siach mi.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: siach, lexemes: [{lexeme: sechn, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 2, rel: 'expl:pv'}, {lexeme: acc}]}]
+      reverse: I siach mi
+  translations:
+    en: I (|can )see myself.
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.cf04.58
+  node: bar.cf04.own
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Siachsch di?
+      tokens: [{surface: Siachsch, lexemes: [{lexeme: sechn, base: true, n: 1}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: di, lexemes: [{lexeme: di, base: true, n: 2, head: 1, rel: 'expl:pv'}, {lexeme: acc}]}]
+      reverse: Siachsch di
+  translations:
+    en: (Do|Can) you see yourself?
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.cf04.59
+  node: bar.cf04.own
+  forms:
+    bar-Latn/moser:
+      text: Er siacht si.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: siacht, lexemes: [{lexeme: sechn, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: si, lexemes: [{lexeme: si, base: true, n: 3, head: 2, rel: 'expl:pv'}, {lexeme: acc}]}]
+      reverse: Er siacht si
+  translations:
+    en: He (sees|can see) himself.
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.cf04.60
+  node: bar.cf04.own
+  forms:
+    bar-Latn/moser:
+      text: Mir sechn ins.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sechn, lexemes: [{lexeme: sechn, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: ins, lexemes: [{lexeme: ins, base: true, n: 3, head: 2, rel: 'expl:pv'}, {lexeme: acc}]}]
+      reverse: Mir sechn ins
+  translations:
+    en: We (|can )see (ourselves|each other|one another).
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.cf04.61
+  node: bar.cf04.own
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: Sechts enk?
+      tokens: [{surface: Sechts, lexemes: [{lexeme: sechn, base: true, n: 1}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: enk, lexemes: [{lexeme: enk, base: true, n: 2, head: 1, rel: 'expl:pv'}, {lexeme: acc}]}]
+      reverse: Sechts enk
+  translations:
+    en: (Do|Can) you see (yourselves|each other|one another)?
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
+- id: s.cf04.62
+  node: bar.cf04.own
+  forms:
+    bar-Latn/moser:
+      text: Di Kotz siacht si nit.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: siacht, lexemes: [{lexeme: sechn, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: si, lexemes: [{lexeme: si, base: true, n: 4, head: 3, rel: 'expl:pv'}, {lexeme: acc}]}, {surface: nit, lexeme: nit}]
+      reverse: Di Kotz siacht si nit
+  translations:
+    en: The cat (doesn't|does not|can't|cannot) see (itself|herself|himself).
+  provenance:
+    author: llm:claude@bar-reflexives-v1
+    status: draft
 - id: s.cf04.30
   node: bar.cf04.mi
   gate: true
@@ -455,7 +610,7 @@ sentences:
     bar-Latn/moser:
       text: Mir hobm a Brot.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ns.dir}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir hobm a Brot
   translations:
     en: We have (a|an|some) bread.
@@ -468,8 +623,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I hon a Wosser.
-      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexemes: [{lexeme: a, base: true},
-            {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: I hon a Wosser
   translations:
     en: I have (a|an|some) water.
@@ -483,7 +637,7 @@ sentences:
     bar-Latn/moser:
       text: Sie hobm a Wosser.
       tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Sie hobm a Wosser
   translations:
     en: They have (a|an|some) water.
@@ -528,7 +682,7 @@ sentences:
     bar-Latn/moser:
       text: I trink in Kaffee.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: trink, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ms.obl}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: I trink in Kaffee
   translations:
     en: I drink the coffee.
@@ -542,7 +696,7 @@ sentences:
     bar-Latn/moser:
       text: I trink 's Wosser.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: trink, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: '''s', lexemes: [{lexeme: der,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: I trink 's Wosser
   translations:
     en: I drink the water.
@@ -556,7 +710,7 @@ sentences:
     bar-Latn/moser:
       text: Mir hobm 's Brot.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: '''s', lexemes: [{lexeme: der,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ns.dir}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir hobm 's Brot
   translations:
     en: We have the bread.
@@ -570,7 +724,7 @@ sentences:
     bar-Latn/moser:
       text: I hon 's Wosser.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: '''s', lexemes: [{lexeme: der,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: I hon 's Wosser
   translations:
     en: I have the water.
@@ -583,8 +737,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Sie hobm 's Wosser.
-      tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: '''s', lexemes: [
-            {lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Sie hobm 's Wosser
   translations:
     en: They have the water.
@@ -598,7 +751,7 @@ sentences:
     bar-Latn/moser:
       text: Mir hobm koan Brot.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: koan, lexemes: [{lexeme: koan,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ns.dir}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir hobm koan Brot
   translations:
     en: We (don't|do not|doesn't|does not) have (a|an|any) bread.
@@ -612,7 +765,7 @@ sentences:
     bar-Latn/moser:
       text: I hon koan Wosser.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: koan, lexemes: [{lexeme: koan,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: I hon koan Wosser
   translations:
     en: I (don't|do not|doesn't|does not) have (a|an|any) water.
@@ -625,8 +778,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir trinkn 's Wosser.
-      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: '''s', lexemes: [
-            {lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir trinkn 's Wosser
   translations:
     en: We drink the water.
@@ -642,8 +794,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Es trinkts 's Wosser.
-      tokens: [{surface: Es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: trinkts, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: '''s', lexemes: [
-            {lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: trinkts, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Es trinkts 's Wosser
   translations:
     en: You drink the water.
@@ -660,7 +811,7 @@ sentences:
     bar-Latn/moser:
       text: Du trinksch in Kaffee.
       tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: trinksch, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: in, lexemes: [{lexeme: der,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ms.obl}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Du trinksch in Kaffee
   translations:
     en: You drink the coffee.
@@ -673,8 +824,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Sie trinkn 's Wosser.
-      tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: '''s', lexemes: [
-            {lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Sie trinkn 's Wosser
   translations:
     en: They drink the water.
@@ -687,8 +837,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Er trinkt 's Wosser.
-      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: trinkt, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [{
-              lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: trinkt, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Er trinkt 's Wosser
   translations:
     en: He drinks the water.
@@ -701,8 +850,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Sie trinkt 's Wosser.
-      tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: trinkt, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [
-            {lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: trinkt, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Sie trinkt 's Wosser
   translations:
     en: She drinks the water.
@@ -719,8 +867,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Sie trinkn 's Wosser.
-      tokens: [{surface: Sie, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: nom}]}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: '''s', lexemes: [
-            {lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: nom}]}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Sie trinkn 's Wosser
   translations:
     en: You drink the water.
@@ -737,7 +884,7 @@ sentences:
     bar-Latn/moser:
       text: Mir sechn dein kloan Hund.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sechn, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: dein, lexemes: [{lexeme: dei,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: kloan, lexemes: [{lexeme: kloan, base: true}, {lexeme: ms}, {lexeme: acc}, {lexeme: ind}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg},
+              base: true}, {lexeme: ms.obl}]}, {surface: kloan, lexemes: [{lexeme: kloan, base: true}, {lexeme: ms.obl}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg},
             {lexeme: acc}]}]
       reverse: Mir sechn dein kloan Hund
   translations:
@@ -755,11 +902,53 @@ sentences:
     bar-Latn/moser:
       text: Mir sechn dei kloans Haus.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sechn, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: dei, lexemes: [{lexeme: dei,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: kloans, lexemes: [{lexeme: kloan, base: true}, {lexeme: ns}, {lexeme: acc}, {lexeme: ind}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {
+              base: true}, {lexeme: ns.dir}]}, {surface: kloans, lexemes: [{lexeme: kloan, base: true}, {lexeme: ns.dir}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {
               lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir sechn dei kloans Haus
   translations:
     en: We (see|can see) your (small|little) house.
   provenance:
     author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cf04.63
+  node: bar.cf04.own
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Kotz siacht si.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: siacht, lexemes: [
+            {lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: si, lexemes: [{lexeme: si, base: true}, {lexeme: acc}]}]
+      reverse: Di Kotz siacht si
+  translations:
+    en: The cat (sees|can see) (itself|herself|himself).
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.cf04.64
+  node: bar.cf04.own
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der Hund siacht si nit.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: siacht, lexemes: [
+            {lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: si, lexemes: [{lexeme: si, base: true}, {lexeme: acc}]}, {surface: nit, lexeme: nit}]
+      reverse: Der Hund siacht si nit
+  translations:
+    en: The dog (can't|cannot|doesn't|does not) see (itself|himself|herself).
+  provenance:
+    author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.cf04.71
+  node: bar.cf04.own
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der kloane Hund isch dert.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: kloane, lexemes: [{lexeme: kloan, base: true}, {lexeme: ms.nom.def}]}, {surface: Hund,
+          lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
+      reverse: Der kloane Hund isch dert
+  translations:
+    en: The (small|little) dog is (there|over there).
+  provenance:
+    author: llm:claude@bar-weak-763
     status: draft

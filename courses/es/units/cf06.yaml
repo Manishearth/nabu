@@ -46,7 +46,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo voy a Cuba.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: Cuba, lexeme: cuba}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: Cuba, lexeme: cuba}]
       reverse: '[Yo] voy a Cuba'
   translations:
     en: |-
@@ -83,7 +83,7 @@ sentences:
       text: Nosotros vamos al parque.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: al, lexeme: al}, {surface: parque,
           lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}]
-      reverse: '[Nosotros] vamos al parque'
+      reverse: '[(Nosotros|Nosotras)] vamos al parque'
   translations:
     en: |-
       We're going to the park.
@@ -116,7 +116,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo vengo de la playa.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: vengo, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de}, {surface: la, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vengo, lexemes: [{lexeme: venir, base: true}, {lexeme: pres.1sg}]}, {surface: de, lexeme: de}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] vengo de la playa'
   translations:
@@ -149,7 +149,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo soy de Cuba.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de}, {surface: Cuba, lexeme: cuba}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres.1sg}]}, {surface: de, lexeme: de}, {surface: Cuba, lexeme: cuba}]
       reverse: '[Yo] soy de Cuba'
   translations:
     en: |-
@@ -163,7 +163,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo trabajo desde casa.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: desde, lexeme: desde}, {surface: casa, lexemes: [{lexeme: casa,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: desde, lexeme: desde}, {surface: casa, lexemes: [{lexeme: casa,
               base: true}, {lexeme: sg}]}]
       reverse: '[Yo] trabajo desde casa'
   translations:
@@ -179,7 +179,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: trabajan, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hasta, lexeme: hasta}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos trabajan hasta la noche
+        (Ellos|Ellas) trabajan hasta la noche
         trabajan hasta la noche
   translations:
     en: |-
@@ -208,7 +208,9 @@ sentences:
     es-Latn/standard:
       text: Desde aquí hasta allá
       tokens: [{surface: Desde, lexeme: desde}, {surface: aquí, lexeme: aquí}, {surface: hasta, lexeme: hasta}, {surface: allá, lexeme: allá}]
-      reverse: Desde aquí hasta allá
+      reverse: |-
+        Desde aquí hasta allá
+        Desde aquí hasta ahí
   translations:
     en: |-
       From here to there
@@ -301,7 +303,7 @@ sentences:
       text: Nosotros vamos hacia la playa.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hacia, lexeme: hacia}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
-      reverse: '[Nosotros] vamos hacia la playa'
+      reverse: '[(Nosotros|Nosotras)] vamos hacia la playa'
   translations:
     en: |-
       We're going toward the beach.
@@ -314,7 +316,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo camino por el parque.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: camino, lexemes: [{lexeme: caminar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: por, lexeme: por}, {surface: el, lexemes: [{lexeme: el, base: true},
+      tokens: [{surface: Yo, lexeme: yo}, {surface: camino, lexemes: [{lexeme: caminar, base: true}, {lexeme: pres.1sg}]}, {surface: por, lexeme: por}, {surface: el, lexemes: [{lexeme: el, base: true},
             {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] camino por el parque'
   translations:
@@ -372,7 +374,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo estudio por la noche.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres.1sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] estudio por la noche'
   translations:
@@ -381,4 +383,236 @@ sentences:
       I study in the evening.
   provenance:
     author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.23
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella camina al parque.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: al, lexeme: al}, {surface: parque,
+          lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella camina al parque
+        camina al parque
+  translations:
+    en: She walks to the park.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf06.24
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros caminamos desde la playa.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: caminamos, lexemes: [{lexeme: caminar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: desde, lexeme: desde}, {surface: la, lexemes: [
+            {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        (Nosotros|Nosotras) caminamos desde la playa
+        caminamos desde la playa
+  translations:
+    en: We('re walking| are walking| walk) from the beach.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf06.25
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Durante la semana yo trabajo mucho.
+      tokens: [{surface: Durante, lexeme: durante}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: semana, lexemes: [{lexeme: semana, base: true}, {lexeme: sg}]},
+        {surface: yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: |-
+        Durante la semana yo trabajo mucho
+        Durante la semana trabajo mucho
+  translations:
+    en: During the week I work a lot.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf06.27
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El parque está entre las casas.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: entre, lexeme: entre}, {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: casas, lexemes: [
+            {lexeme: casa, base: true}, {lexeme: pl}]}]
+      reverse: El parque está entre las casas
+  translations:
+    en: The park is between the houses.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf06.28
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La leche está en la mesa.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa,
+              base: true}, {lexeme: sg}]}]
+      reverse: La leche está en la mesa
+  translations:
+    en: The milk is on the table.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf06.29
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos están en el parque.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: están, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        (Ellos|Ellas) están en el parque
+        están en el parque
+  translations:
+    en: They('re| are) in the park.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf06.30
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella camina hacia la playa.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: hacia, lexeme: hacia}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella camina hacia la playa
+        camina hacia la playa
+  translations:
+    en: She('s walking| is walking| walks) (toward|towards) the beach.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf06.31
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hay arroz en la mesa.
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}]
+      reverse: Hay arroz en la mesa
+  translations:
+    en: There('s| is) rice on the table.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf06.33
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi hermano vive lejos.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: hermano, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vive,
+          lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lejos, lexeme: lejos}]
+      reverse: Mi hermano vive lejos
+  translations:
+    en: My brother lives far (away|).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf06.34
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella camina mucho.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: |-
+        Ella camina mucho
+        camina mucho
+  translations:
+    en: She walks a lot.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf06.35
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella no puede venir.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: 'no', lexeme: 'no'}, {surface: puede, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: venir, lexemes: [{lexeme: venir,
+              base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Ella no puede venir
+        no puede venir
+  translations:
+    en: She (can't|cannot) come.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf06.36
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella camina por la playa.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: por, lexeme: por}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella camina por la playa
+        camina por la playa
+  translations:
+    en: She walks (along|on|by) the beach.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf06.38
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros hablamos sobre Cuba.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: hablamos, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: sobre, lexeme: sobre}, {surface: Cuba, lexeme: cuba}]
+      reverse: |-
+        (Nosotros|Nosotras) hablamos sobre Cuba
+        hablamos sobre Cuba
+  translations:
+    en: We('re talking| are talking| talk) about Cuba.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf06.39
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros vamos a el parque.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: el, lexemes: [{lexeme: el,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        (Nosotros|Nosotras) vamos a el parque
+        vamos a el parque
+  translations:
+    en: (We're going|We go) to the park.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf06.40
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos van a la playa.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: van, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        (Ellos|Ellas) van a la playa
+        van a la playa
+  translations:
+    en: They('re going| are going| go) to the beach.
+  provenance:
+    author: llm:claude@es-gates-v1
     status: draft

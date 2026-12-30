@@ -60,8 +60,9 @@ describe("template coverage", () => {
     const planned = new Set((GROUPS.planned ?? []).flatMap(([id, orthography]) => plannedCards(walked(id, orthography).sessions).map(({ ex }) => ex.template)));
     // Story questions come from stories (test/story.test.ts) and a script track's cards from its
     // nodes (test/script.test.ts); scored speaking and tones only where the app can do them (below); gates only
-    // where plan's `gates` is on (test/gate.test.ts), off until the app shows one (ADR 0173 step 4).
-    const elsewhere = new Set<TemplateId>(["speak", "listen-speak", "tone-identify", "gate-produce", "gate-understand", ...SCRIPT_TEMPLATES]);
+    // where plan's `gates` is on (test/gate.test.ts), off until the app shows one (ADR 0173 step 4),
+    // and words to build or tell apart where it is given the atoms' memories (test/word-build.test.ts).
+    const elsewhere = new Set<TemplateId>(["word-build", "tell-apart", "speak", "listen-speak", "tone-identify", "gate-produce", "gate-understand", ...SCRIPT_TEMPLATES]);
     expect([...planned].sort()).toEqual((Object.keys(TEMPLATES) as TemplateId[]).filter((t) => !t.startsWith("story-") && !elsewhere.has(t)).sort());
   });
 });

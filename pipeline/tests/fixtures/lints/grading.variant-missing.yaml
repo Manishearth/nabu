@@ -24,6 +24,32 @@ own:
     lexemes:
     - id: lexeme:kat
       pos: VERB
+      frame:
+        nsubj:
+          at: before
+          pos:
+          - NOUN
+          - PROPN
+          as:
+            Case: Nom
+          alone: true
+          expects:
+          - person
+          - animal
+          - time
+          - vehicle
+        obl:
+          at: before
+          pos:
+          - NOUN
+          - PROPN
+          as:
+            Case: Dat
+          expects:
+          - person
+          - place
+          - nature
+          - event
       gloss:
         en: to leave, go away
       notes:
@@ -184,7 +210,7 @@ own:
       - form: m
   language:
     id: chg
-    license: CC-BY-SA-4.0
+    license: CC-BY-4.0
     provenance:
       author: llm:claude@fca6dfeecaf7
       status: draft
@@ -309,6 +335,9 @@ own:
       AUX:
       - VerbForm
     features:
+      Deixis:
+      - Prox
+      - Remt
       Aspect:
       - Hab
       - Imp
@@ -365,6 +394,7 @@ own:
       - Form
       PronType:
       - Dem
+      - Emp
       - Ind
       - Int
       - Neg
@@ -382,6 +412,55 @@ own:
       - Part
       Voice:
       - Pass
+    semanticClasses:
+      person:
+        gloss:
+          en: people, by name, role, kin or nation
+      animal:
+        gloss:
+          en: animals
+      body:
+        gloss:
+          en: parts of the body
+      food:
+        gloss:
+          en: things eaten
+      drink:
+        gloss:
+          en: things drunk
+      place:
+        gloss:
+          en: places, buildings, rooms, towns, countries
+      nature:
+        gloss:
+          en: earth, sky, water, light, plants, fire
+      weather:
+        gloss:
+          en: the weather, wind, rain, snow
+      time:
+        gloss:
+          en: days, seasons, hours, moments
+      vehicle:
+        gloss:
+          en: vehicles one rides
+      clothing:
+        gloss:
+          en: things worn
+      artefact:
+        gloss:
+          en: 'made things: furniture, tools, weapons, phones'
+      text:
+        gloss:
+          en: 'things read or written: books, letters, lessons'
+      money:
+        gloss:
+          en: money and prices
+      saying:
+        gloss:
+          en: 'what is said, sung or told: a word, a name, a language'
+      event:
+        gloss:
+          en: 'what is done or happens: work, a journey, a meal'
     phrase:
       PRON:
         'on':
@@ -546,7 +625,29 @@ own:
           Person: '3'
         notes:
           en: 'A name, as a noun: Bābur bardi.'
+      NUM:
+        'on':
+          rel: nummod
+          at: before
+          pos:
+          - NOUN
+          lacks:
+          - NounType
+          - lexeme:yash
+          - lexeme:yaghach
+          opens:
+            Number: Plur
+          or:
+          - rel: nummod
+            pos:
+            - NOUN
+        notes:
+          en: A numeral stands before its noun, which stays singular (toqquz at) or, where its number is stressed, takes the plural (toqquz atlar; Eckmann 1966 §54); its verb or predicate may then take
+            -lAr too, or leave it out as after any plural. bir (one, a) never has a plural after it. REVIEW.
       CCONJ:
+        'on':
+          rel: cc
+          at: before
         clause:
           lacks:
           - lexeme:wa
@@ -569,6 +670,14 @@ own:
           en: before the dative
         n:
           en: elsewhere
+    - id: rule:chg-fleeting-y
+      name:
+        en: the stem of su
+      branches:
+        drop:
+          en: at the end and before a consonant
+        y:
+          en: before a vowel
     - id: rule:chg-fleeting-vowel
       name:
         en: a word's last syllable before an ending
@@ -590,6 +699,11 @@ own:
     - id: rule:chg-stem
       name:
         en: a verb's stem inside a word
+      branches:
+        ending:
+          en: before an ending
+        bare:
+          en: with no ending
     conditionNames:
       '{V}*':
         en: a vowel
@@ -611,6 +725,14 @@ own:
         en: an ending with n
       Ğ:
         en: the dative
+    classes:
+    - id: ezafe
+      pos: NOUN
+      gloss:
+        en: nouns that take the ezafe (ḥażrat-i, tārīḫ-i, malik-i)
+      notes:
+        en: 'REVIEW: a mark, and no word''s origin (Nabu''s ADR 0176; the owner, 2026-12-22). The nouns the course writes with it, with padishah and sultan (Schluessel 2018 § 10.4, p. 77; Eckmann 1966 §
+          51, p. 103).'
     labels:
     - feats:
         Case: Dat
@@ -1405,9 +1527,11 @@ own:
       find: Ă
       to: A
     - id: rule:chg-stem
+      branch: ending
       find: -+
       to: +
     - id: rule:chg-stem
+      branch: bare
       find: '-'
       at: end
       to: ''

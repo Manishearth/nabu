@@ -352,15 +352,15 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠰᡳ ᡳᠨᡩᡝ ᠠᡳ ᠪᡠᠮᠪᡳ᠉
-      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡳᠨᡩᡝ, lexemes: [{lexeme: i, surface: ᡳᠨ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: inde}}, {surface: ᠠᡳ,
-          lexeme: ai, readings: {mollendorff: ai}}, {surface: ᠪᡠᠮᠪᡳ, lexemes: [{lexeme: bumbi, surface: ᠪᡠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: bumbi}}]
+      tokens: [{surface: ᠰᡳ, lexeme: si, n: 1, head: 5, rel: nsubj, readings: {mollendorff: si}}, {surface: ᡳᠨᡩᡝ, lexemes: [{lexeme: i, surface: ᡳᠨ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: inde}}, {surface: ᠠᡳ,
+          lexeme: ai, n: 4, head: 5, rel: obj, readings: {mollendorff: ai}}, {surface: ᠪᡠᠮᠪᡳ, lexemes: [{lexeme: bumbi, surface: ᠪᡠ, base: true, n: 5}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: bumbi}}]
       reverse: |-
         ᠰᡳ ᡳᠨᡩᡝ ᠠᡳ ᠪᡠᠮᠪᡳ
         ᡳᠨᡩᡝ ᠠᡳ ᠪᡠᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: si inde ai bumbi?
-      tokens: [{surface: si, lexeme: si}, {surface: inde, lexemes: [{lexeme: i, surface: in, base: true}, {lexeme: de, surface: de}]}, {surface: ai, lexeme: ai}, {surface: bumbi, lexemes: [{lexeme: bumbi,
-              surface: bu, base: true}, {lexeme: impf, surface: mbi}]}]
+      tokens: [{surface: si, lexeme: si, n: 1, head: 5, rel: nsubj}, {surface: inde, lexemes: [{lexeme: i, surface: in, base: true}, {lexeme: de, surface: de}]}, {surface: ai, lexeme: ai, n: 4, head: 5, rel: obj}, {surface: bumbi, lexemes: [{lexeme: bumbi,
+              surface: bu, base: true, n: 5}, {lexeme: impf, surface: mbi}]}]
       reverse: |-
         si inde ai bumbi
         inde ai bumbi
@@ -547,12 +547,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡝᡵᡝ ᡝᡨᡠᡴᡠ ᠰᠠᡳᠨ᠉ ᡨᡝᡵᡝ ᡝᡨᡠᡴᡠ ᡝᡥᡝ᠉
-      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᡝᡨᡠᡴᡠ, lexeme: etuku, readings: {mollendorff: etuku}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}, {
-          surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᡝᡨᡠᡴᡠ, lexeme: etuku, readings: {mollendorff: etuku}}, {surface: ᡝᡥᡝ, lexeme: ehe, readings: {mollendorff: ehe}}]
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, n: 1, head: 2, rel: det, readings: {mollendorff: ere}}, {surface: ᡝᡨᡠᡴᡠ, lexeme: etuku, n: 2, head: 3, rel: nsubj, readings: {mollendorff: etuku}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, n: 3, readings: {mollendorff: sain}}, {
+          surface: ᡨᡝᡵᡝ, lexeme: tere, n: 4, head: 5, rel: det, readings: {mollendorff: tere}}, {surface: ᡝᡨᡠᡴᡠ, lexeme: etuku, n: 5, head: 6, rel: nsubj, readings: {mollendorff: etuku}}, {surface: ᡝᡥᡝ, lexeme: ehe, n: 6, readings: {mollendorff: ehe}}]
       reverse: ᡝᡵᡝ ᡝᡨᡠᡴᡠ ᠰᠠᡳᠨ ᡨᡝᡵᡝ ᡝᡨᡠᡴᡠ ᡝᡥᡝ
     mnc-Latn/mollendorff:
       text: ere etuku sain. tere etuku ehe.
-      tokens: [{surface: ere, lexeme: ere}, {surface: etuku, lexeme: etuku}, {surface: sain, lexeme: sain}, {surface: tere, lexeme: tere}, {surface: etuku, lexeme: etuku}, {surface: ehe, lexeme: ehe}]
+      tokens: [{surface: ere, lexeme: ere, n: 1, head: 2, rel: det}, {surface: etuku, lexeme: etuku, n: 2, head: 3, rel: nsubj}, {surface: sain, lexeme: sain, n: 3}, {surface: tere, lexeme: tere, n: 4, head: 5, rel: det}, {surface: etuku, lexeme: etuku, n: 5, head: 6, rel: nsubj}, {surface: ehe, lexeme: ehe, n: 6}]
       reverse: ere etuku sain tere etuku ehe
   translations:
     en: (These clothes are|This (garment|robe) is) good. (Those clothes are|That (garment|robe) is) bad.

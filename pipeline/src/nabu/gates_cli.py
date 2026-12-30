@@ -10,6 +10,8 @@ from typing import TYPE_CHECKING, Annotated, Any, cast
 import typer
 from typer.core import TyperGroup
 
+from nabu import yamlio
+
 if TYPE_CHECKING:
     from nabu.compiler.build import Compiled
     from nabu.compiler.diagnostics import Diagnostics
@@ -38,8 +40,13 @@ def _compile(
     course: Path, cli: CoreCli, profiles: dict[str, OrthographyProfile], mending: bool = False
 ) -> tuple[Diagnostics, Compiled]:
     from nabu.analyzers import analyzers_by_tool
-    from nabu.compiler import compile_course
+    from nabu.compiler import compile_course, saved
 
+    # The compile `pnpm bundles` kept of a course of courses/ whose inputs are unchanged, but never
+    # to mend: that one reads what was just written.
+    kept = None if mending else saved.kept(course)
+    if kept is not None:
+        return kept
     diags, compiled = compile_course(
         course, cli, profiles, analyzers_by_tool(), audio=False, mending=mending
     )
@@ -125,6 +132,15 @@ def build_command(
             " variants the phrase rules give.",
         ),
     ] = False,
+    lessons: Annotated[
+        bool,
+        typer.Option(
+            "--lessons",
+            help="Write lesson sentences, not gates (no `gate: true`): a new word's first lines"
+            " (a line naming its unit may use what that unit introduces), or an ending a track's"
+            " lessons must write.",
+        ),
+    ] = False,
 ) -> None:
     """Gate sentences from spec lines of lexemes (nabu.gate_builder's docstring has the format):
     each word realised and spelled by core in every orthography (a word the course writes with
@@ -178,6 +194,7 @@ def build_command(
             author,
             at,
             set(units) if units else None,
+            lessons,
         )
         for b in result.built:
             texts = " | ".join(b.texts.values())
@@ -198,7 +215,7 @@ def build_command(
         except typer.Exit:
             # The course no longer compiles at all (its diagnostics are printed): nothing says
             # which sentence broke it, so take out all this run wrote (issue #200).
-            gb.unwrite(written, lambda s: str(s["id"]) not in ours)
+            gb.unwrite(written, lambda s: str(s["id"]) not in ours, lessons)
             typer.echo(f"✗ the course stopped compiling: {len(ours)} taken out again", err=True)
             raise
     refused: dict[str, list[str]] = {}
@@ -227,7 +244,7 @@ def build_command(
             text = add_to_reverse(text, line, texts)
         path.write_text(text, encoding="utf-8")
     if refused:
-        gb.unwrite(written, lambda s: str(s["id"]) not in refused)
+        gb.unwrite(written, lambda s: str(s["id"]) not in refused, lessons)
         for sid, why in refused.items():
             typer.echo(f"✗ {sid} taken out: {why[0]}", err=True)
     added = sum(len(t) for _, t in (c for cs in edits.values() for c in cs))
@@ -250,7 +267,6 @@ def unwrite_command(
 ) -> None:
     """Take the gate sentences `author` wrote (`gate: true`, its provenance) out of the course's
     unit files, to write them again from their specs; the rest of each file is left as it is."""
-    import yaml
 
     from nabu import gate_builder as gb
 
@@ -260,7 +276,7 @@ def unwrite_command(
         if track is not None and t != track:
             continue
         if units:
-            unit = cast(dict[str, Any], yaml.safe_load(f.read_text(encoding="utf-8")))
+            unit = cast(dict[str, Any], yamlio.load(f.read_text(encoding="utf-8")))
             if str(unit.get("id")) not in units:
                 continue
         files.append(f)

@@ -208,7 +208,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الشاي منيح.
-      tokens: [{surface: الشاي, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: shay, surface: شاي, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: منيح, lexemes: [{lexeme: mni7, base: true, n: 3}, {lexeme: ms}]}]
+      tokens: [{surface: الشاي, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: shay, surface: شاي, base: true, n: 2}, {lexeme: sg}]}, {surface: منيح, lexemes: [{lexeme: mni7, base: true, n: 3}, {lexeme: ms}]}]
       reverse: الشاي منيح
     apc-Latn/arabizi:
       text: el shay mni7.
@@ -223,7 +223,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الأكل منيح.
-      tokens: [{surface: الأكل, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: akl, surface: أكل, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: منيح, lexemes: [{lexeme: mni7, base: true, n: 3}, {lexeme: ms}]}]
+      tokens: [{surface: الأكل, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: akl, surface: أكل, base: true, n: 2}, {lexeme: sg}]}, {surface: منيح, lexemes: [{lexeme: mni7, base: true, n: 3}, {lexeme: ms}]}]
       reverse: الأكل منيح
     apc-Latn/arabizi:
       text: el akl mni7.
@@ -317,7 +317,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الأكل طيّب!
-      tokens: [{surface: الأكل, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: akl, surface: أكل, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: طيّب, lexemes: [{lexeme: tayyeb, base: true, n: 3}, {lexeme: ms}]}]
+      tokens: [{surface: الأكل, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: akl, surface: أكل, base: true, n: 2}, {lexeme: sg}]}, {surface: طيّب, lexemes: [{lexeme: tayyeb, base: true, n: 3}, {lexeme: ms}]}]
       reverse: الأكل طيّب
     apc-Latn/arabizi:
       text: el akl tayyeb!
@@ -332,7 +332,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: المنقوشة طيّبة.
-      tokens: [{surface: المنقوشة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: man2oushe, surface: منقوشة, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: طيّبة, lexemes: [{lexeme: tayyeb, base: true, n: 3}, {lexeme: fs}]}]
+      tokens: [{surface: المنقوشة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: man2oushe, surface: منقوشة, base: true, n: 2}, {lexeme: sg}]}, {surface: طيّبة, lexemes: [{lexeme: tayyeb, base: true, n: 3}, {lexeme: fs}]}]
       reverse: المنقوشة طيّبة
     apc-Latn/arabizi:
       text: el man2oushe tayybe.
@@ -431,7 +431,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: مايا جوعانة.
-      tokens: [{surface: مايا, lexeme: maya, n: 1, head: 2, rel: nsubj}, {surface: جوعانة, lexemes: [{lexeme: jou3an, base: true, n: 2}, {lexeme: fs}]}]
+      tokens: [{surface: مايا, lexeme: maya, n: 1}, {surface: جوعانة, lexemes: [{lexeme: jou3an, base: true, n: 2}, {lexeme: fs}]}]
       reverse: مايا جوعانة
     apc-Latn/arabizi:
       text: Maya jou3ane.
@@ -494,7 +494,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: التبّولة طيّبة كتير!
-      tokens: [{surface: التبّولة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: tabbouleh, surface: تبّولة, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: طيّبة, lexemes: [{lexeme: tayyeb, base: true, n: 3}, {lexeme: fs}]}, {surface: كتير, lexeme: ktir}]
+      tokens: [{surface: التبّولة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: tabbouleh, surface: تبّولة, base: true, n: 2}, {lexeme: sg}]}, {surface: طيّبة, lexemes: [{lexeme: tayyeb, base: true, n: 3}, {lexeme: fs}]}, {surface: كتير, lexeme: ktir}]
       reverse: |-
         التبّولة طيّبة كتير
         التبّولة كتير طيّبة
@@ -689,6 +689,66 @@ sentences:
       Are you thirsty?
       Are you all thirsty?
       Are they thirsty?
+- id: s.food.47
+  node: apc.food.you-pl
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: إنت جوعان؟
+      tokens: [{surface: إنت, lexeme: enta}, {surface: جوعان, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      reverse: إنت جوعان
+    apc-Latn/arabizi:
+      text: enta jou3an?
+      tokens: [{surface: enta, lexeme: enta}, {surface: jou3an, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      reverse: enta jou3an
+  translations:
+    en: Are you hungry?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.food.49
+  node: apc.food.you-pl
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: كلي كمان!
+      tokens: [{surface: كلي, lexemes: [{lexeme: akal, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: كمان, lexeme: kamen}]
+      reverse: كلي كمان
+    apc-Latn/arabizi:
+      text: keli kamen!
+      tokens: [{surface: keli, lexemes: [{lexeme: akal, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: kamen, lexeme: kamen}]
+      reverse: keli kamen
+  translations:
+    en: Eat (more|some more)!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.food.50
+  node: apc.food.you-pl
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: كلوا كمان!
+      tokens: [{surface: كلوا, lexemes: [{lexeme: akal, base: true}, {lexeme: imp}, {lexeme: pl.verb}]}, {surface: كمان, lexeme: kamen}]
+      reverse: كلوا كمان
+    apc-Latn/arabizi:
+      text: kilo kamen!
+      tokens: [{surface: kilo, lexemes: [{lexeme: akal, base: true}, {lexeme: imp}, {lexeme: pl.verb}]}, {surface: kamen, lexeme: kamen}]
+      reverse: kilo kamen
+  translations:
+    en: Eat (more|some more)!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.teta-lunch
   node: apc.food.story
@@ -730,7 +790,7 @@ stories:
       forms:
         apc-Arab/standard:
           text: شُكْرا تيتا. الأَكِل طَيِّب كْتير!
-          tokens: [{surface: شُكْرا, lexeme: shukran}, {surface: تيتا, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}, {surface: الأَكِل, lexemes: [{lexeme: el, surface: ال, n: 3, head: 4, rel: det}, {lexeme: akl, surface: أَكِل, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: sg}]}, {surface: طَيِّب, lexemes: [{lexeme: tayyeb, base: true, n: 5}, {lexeme: ms}]}, {surface: كْتير, lexeme: ktir}]
+          tokens: [{surface: شُكْرا, lexeme: shukran}, {surface: تيتا, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}, {surface: الأَكِل, lexemes: [{lexeme: el, surface: ال, n: 3, head: 4, rel: det}, {lexeme: akl, surface: أَكِل, base: true, n: 4}, {lexeme: sg}]}, {surface: طَيِّب, lexemes: [{lexeme: tayyeb, base: true, n: 5}, {lexeme: ms}]}, {surface: كْتير, lexeme: ktir}]
         apc-Latn/arabizi:
           text: shukran teta. el akl tayyeb ktir!
           tokens: [{surface: shukran, lexeme: shukran}, {surface: teta, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el, n: 3, head: 4, rel: det}, {surface: akl, lexemes: [{lexeme: akl, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: sg}]}, {surface: tayyeb, lexemes: [{lexeme: tayyeb, base: true, n: 5}, {lexeme: ms}]}, {surface: ktir, lexeme: ktir}]

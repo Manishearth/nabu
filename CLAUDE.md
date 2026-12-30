@@ -4,9 +4,10 @@ Open-source, script-first, Duolingo-style language-learning app.
 Architecture and roadmap: docs/gameplan.md (Phases 0–10, built; errata in docs/gameplan-errata.md). Next: docs/next-steps.md.
 §1 lists the decisions; any change to one needs an ADR in docs/adr/.
 
-**Per-course notes live in courses/<id>/CLAUDE.md** (lexicons/<id>/CLAUDE.md imports the same file; Modern Standard
-Arabic's are in lexicons/arb/CLAUDE.md). Read the course's file before touching its units, lexicon, profiles, audio,
-rules doc or generator, even when you only run `nabu` commands from pipeline/.
+**Per-course notes live in courses/<id>/CLAUDE.md**. Read the course's file before touching its units, its language
+(packages/katantra/languages/<lang>/), profiles, audio, rules doc or generator, even when you only run `nabu` commands from
+pipeline/ or edit in packages/katantra. No course uses Modern Standard Arabic (`arb`): it opens in the rules explorer from
+Home in debug mode, and its notes are languages/arb/notes/rules.md.
 
 ## Non-negotiables
 - Language data is never a bare string. Use `TaggedText` (a BCP 47 tag with script, plus tokens) and render it only through `<T>`.
@@ -17,17 +18,34 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - NFC at every boundary. NFKC only through a named orthography-profile step.
 - No toLowerCase()/toUpperCase() on language data without a locale. Prefer the profile's case folding.
 - packages/core is pure: no I/O, no Date.now(), no Math.random(). Inject the clock and a seeded RNG.
+- packages/katantra is a Git submodule (ADR 0195), iwsfutcmd/katantra: the grammar engine (realise, merge, phrases, spell, sound and
+  reading projections; ADR 0191) and what is known of a language (ADR 0192, 0193): words, rules, gloss labels, vowel marks and
+  orthographies in packages/katantra/languages/ (**languages/** below), with how its rules were settled
+  (languages/<lang>/notes/rules.md) and their tables (phrases.md, ...); reading schemes, keyboards and character tables beside
+  it; the grammar's vectors in packages/katantra/vectors/ (ADR 0194), run by `pnpm conformance` beside conformance/, the app's own.
+- Edit it in place, on a branch off the top of Katantra's open stack, or of its main where none is open (a fresh checkout is on no
+  branch); after a rule changed `npm run notes <lang>` there, then `npm test`, commit, push the branch and open a pull request
+  there, stacked as here (its CLAUDE.md, "Pull requests"; the owner, 2026-12-29). Then `git add packages/katantra` here names the
+  new commit. `pnpm precheck` and CI fail (.github/scripts/katantra-on-main.sh) while it has uncommitted edits or a commit not on
+  Katantra's main: a pull request here that needs one there is a draft, linked to it, until that one is merged. In a cloud session `add_repo` iwsfutcmd/katantra to push. Its data
+  is CC BY 4.0. Nabu's own choices never go there: a lexeme's picture is in courses/images/lexemes/<lang>.yaml.
+- After a pull or a switch of branch: `git submodule update` (or once, `git config submodule.recurse true`). A new worktree or a
+  plain clone has an empty packages/katantra until `pnpm i` or `git submodule update --init`.
+- An orthography profile is two files (ADR 0193): languages/<lang>/orthographies/<id>.yaml says what is so (`spell`, sound,
+  variants, marks, contrasts), profiles/<id>.yaml what Nabu does with it (policies, notes, typo model, fading, fonts, speech),
+  naming the first's entries by id. Read a profile with `readProfile` (@nabu/core/read-profile) or `nabu.profiles`, never one
+  file alone. "The profile's …" below means the two joined.
 - Direction comes from the script subtag (our own CLDR-built maximize plus generated script metadata; Intl.Locale#maximize
   only cross-checks, ADR 0017), never from a language name.
 - During IME composition: never submit, never normalize, never reset the input value.
-- Every new normalization, matching or grading behavior needs vectors in conformance/ that pass in BOTH the TS and Python harnesses.
+- Every new normalization, matching or grading behavior needs vectors in conformance/ (the engine's: Katantra's vectors/) that pass in BOTH the TS and Python harnesses.
 - Every content item and asset needs provenance and an SPDX license.
 - What the prompt does not decide, the learner may choose (ADR 0085): accept sets take every order, word choice,
   optional word and form whose translation would be the prompt, in both directions; never one that would translate
   otherwise. The grader stays literal: the answers are listed in the accept set.
 - The fixture courses (fa, yue-Hant-HK, uz, apc, lzh, es, hbo, tok, grc, chg, sk, bar, mnc, mr, jv) must stay green, and UI
   changes must pass the visual matrix (LTR, RTL, vertical).
-- Never hand-edit packages/schema or the Pydantic models. Edit schemas/ and regenerate.
+- Never hand-edit packages/schema or the Pydantic models. Edit schemas/ (a language file's schema: Katantra's) and regenerate.
 - Never realise, spell, match glosses, compute projections or find heads in Python: core does it (core-cli ops), Python asks.
 - Never put a list of letters, marks, tones, forms, endings, genders or levels in code: they come from profile, scheme or lexicon data.
 - Profile and lexicon policies marked REVIEW await the owner's (Ben's) linguistic sign-off.
@@ -43,11 +61,11 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - pnpm test:visual:docker          # visual matrix in the pinned Playwright image (needs Docker)
 - pnpm test:visual:update          # same, rewriting baselines: review every changed PNG
 - pnpm storybook                   # toolbar: UI locale, pseudo-locale, target, dir, writing mode
-- pnpm codegen                     # schemas/ → packages/schema (TS) + pipeline (Pydantic); CSS module types
+- git submodule update --init      # packages/katantra at the commit this branch names (ADR 0195)
+- pnpm codegen                     # schemas/ and Katantra's → packages/schema (TS) + pipeline (Pydantic); CSS module types
 - pnpm cldr                        # regenerate packages/i18n/src/generated from the pinned CLDR packages
-- pnpm conformance                 # TS + Python harnesses over conformance/ (≥300 vectors)
+- pnpm conformance                 # TS + Python harnesses over conformance/ and Katantra's vectors
 - pnpm test:perf                   # grading p95 < 5 ms, 4× CPU throttling, cold caches (Chromium)
-- pnpm tables                      # regenerate profiles/tables from pinned Unihan/OpenCC
 - pnpm courses                     # compile every course in courses/ (lint only; diagnostics as file:line)
 - cd pipeline && uv run nabu build ../courses/<id>   # write the bundle to dist/<id>; `uv run nabu lints` lists lints
 - pnpm bundles                     # build apps/web/public/bundles (git-ignored, ADR 0178; only courses whose inputs changed)
@@ -55,21 +73,35 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - pnpm license-check               # what ships (web, API, mobile, the speech image's Python, fonts) has only allowed licenses
 - pnpm fonts                       # build derived fonts from packages/ui/src/fonts/manifest.json (ADR 0151; never committed)
 - pnpm check:catalogs              # every UI catalog in packages/i18n/messages passes the catalog check (ADR 0070)
+- pnpm precheck                    # the fast checks the changes since the upstream can break (#405); the pre-PR step
+- pnpm regen                       # rewrite the lint fixtures and core goldens content moves (#404); review the diff
 
 ## Working in this repo
 - Changes land through pull requests: push a branch, open a PR on top of the open stack (below), leave merging to the
   owner. Never push to main. One deliverable a PR; a PR that finishes an issue says `Closes #N`. CI
   (.github/workflows/ci.yml) stays green.
-  A pull request that changes only Markdown outside prompts/ runs no CI job but `changes` and `CI passed` (ci.yml).
+  A pull request that changes only Markdown outside prompts/ runs no CI job but `changes` and `CI passed` (ci.yml); nor
+  does one below its stack's top once the top contains its head: the top's run tests it, and posts `CI passed` on it on
+  passing (.github/scripts/ci-cover.sh). Until then it shows `Covered by #N` and cannot merge; if #N is closed, re-run
+  its CI. Pytest and core's tests run only where something they read changed (.github/scripts/ci-changes.sh): since main,
+  or since the PR beneath where that has passed. Main's pushes run everything.
 - A PR you open you watch until it is merged or closed (the owner, 2026-12-18): subscribe to its activity at once,
   unasked, and fix every CI failure it shows by a new commit on its branch.
 - Stack PRs by default (the owner, 2026-12-17, 2026-12-18), dependent or not: a new PR's base is the head branch of the
   top PR of the open stack, never main; only a stack's lowest PR targets main. Stacks are GitHub's own (REST only):
   find the open one (`gh api repos/iwsfutcmd/nabu/stacks`), merge its top branch into yours, open your PR on it, then
   append it (`echo '{"pull_requests":[<n>]}' | gh api -X POST repos/iwsfutcmd/nabu/stacks/<stack>/add --input -`).
+  `<stack>` is the stack's `number` (the list's `id` gives 404): `gh api repos/iwsfutcmd/nabu/stacks --jq '.[] |
+  select(.open) | .number'`.
   With no open stack, base on the newest open PR and create one (`POST …/stacks`, at least two PRs, bottom first).
+  Never start a second stack while one is open (the owner, 2026-12-20; #332: two stacks, each green on its own base, broke main's
+  cross-course goldens once both merged). Check right before opening the PR, not at the session's start: the list also
+  holds merged stacks, so a stack is open while any of its PRs is (`gh api repos/iwsfutcmd/nabu/pulls?state=open`).
+  Append to the open one; finding two open, file an issue.
   A PR in a stack cannot change its base (`POST …/stacks/<stack>/unstack` first). When a lower branch moves, merge it
-  upward branch by branch; never rebase or force-push a pushed branch. Parallel sessions all append to the one stack.
+  upward branch by branch, and push each by itself, lowest first, never within seconds of a change of its base (#732: that can
+  start two CI runs, and the check later posted on the cancelled one does not count); never rebase or force-push a pushed branch.
+  Parallel sessions all append to the one stack.
   Target main directly only for a good reason, said in the PR body: an urgent fix the owner wants alone, or work that
   must not wait on the stack. A stack merges into main whole, but `Closes #N` fires only for the lowest PR: close the
   rest's issues by hand, with a comment naming the PR.
@@ -77,16 +109,24 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   decision, an upload, access)? File a new GitHub issue for it (labelled, linked from your PR or issue) and carry on;
   never stop to ask in chat. Work this session cannot do but another can later (the library relay, Kaggle, the owner's
   personal Claude account) is an issue too, saying exactly what to run (the owner, 2026-12-17).
-- Before a PR run only quick checks on what changed (compile the course, `nabu parity`, `pnpm conformance` when rules or
-  vectors change, the tests you touched); leave full suites, planner walks, simulation, e2e and the visual matrix to CI.
-  Golden files you expect to move: run that test with UPDATE_GOLDEN=1 first. Write long output to a file; read its tail.
+  An issue about a language or the engine (a wrong form or rule, a word's features, frames, spelling) is filed in
+  iwsfutcmd/katantra; where lessons, tokens or gates must follow, one here links to it (the owner, 2026-12-26).
+- Before a PR the one step is `pnpm precheck` (#405): it maps the changed paths to the fast checks they can break (the
+  course's compile (every course's when code `nabu build` runs changed), course and parity tests, placement bounds,
+  core goldens, conformance, codegen, catalogs, the lint fixtures, packages/katantra's
+  commit, ESLint and ruff on the changed files, the tests you touched) and runs
+  only those. A Claude Code hook (.claude/settings.json) runs it
+  before `git push` and blocks the push while one fails (`NABU_PRECHECK=off git push` skips it; say why in the PR).
+  Leave full suites, planner walks, simulation, e2e and the visual matrix to CI. A pin your change moves: `pnpm regen`
+  (lint fixtures, core goldens), Katantra's `npm run notes` (vectors, tables), `nabu parity --write`. Write long output to a file; read its tail.
 - Heavy compute (a course's clips, voice benches, GPU or hours-long jobs) runs on Kaggle, never on a session's CPU.
   Cloud sessions have the Kaggle API (the proxy adds credentials; `uvx --with six kaggle` with placeholders
   `KAGGLE_USERNAME=iwsfutcmd` and a 32-hex `KAGGLE_KEY`). pipeline/kaggle/audio_gpu.py makes a course's clips on a T4
   (its docstring says how). When Kaggle stalls: pipeline/modal/audio.sh start|wait|status|clips|stop <course>.
 - Agents: shell heredocs can turn a typed `\uXXXX` into the literal character. Build escapes in code (chr(92)), then grep
   for literal invisibles before committing.
-- ADRs are Proposed until the owner accepts them; an ADR's header gives its status and what it amends.
+- ADRs are Proposed until the owner accepts them; the owner's approval in any GitHub comment accepts one (mark it
+  Accepted quoting and linking it, docs/adr/README.md). An ADR's header gives its status and what it amends.
 - Self-hosting: deploy/compose.yaml (deploy/README.md). Images keep the workspace layout (Node runs TS source);
   `VITE_NABU_API=/` means this origin; CI runs deploy/smoke.sh. Caddy sends a CSP (deploy/Caddyfile): no inline script
   or style and no eval in the app (index.html loads public/theme.js; Ajv validators compiled at build time,
@@ -95,16 +135,23 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   `--network host`, the proxy build args and `--secret id=ca,src=/root/.ccr/ca-bundle.crt`.
 - GitHub Pages (pages.yml) publishes Storybook and the demo on every push to main under a landing page written from the
   bundles and catalog (apps/web/landing.ts, `landing.*` messages): never hand-edit it.
-- Fresh cloud container: `pnpm i`; `apt-get install -y libicu-dev pkg-config espeak-ng ffmpeg` (sudo unless root);
-  `cd pipeline && uv sync --all-groups` (`--no-group speech` skips CPU PyTorch; tts is Piper, GPL, never in the speech
-  image). For `pnpm test:visual:docker` in a container start dockerd first: `(dockerd > /tmp/dockerd.log 2>&1 &)`.
+- Fresh cloud container: `bash scripts/setup-cloud.sh` (apt packages, `pnpm i`, `uv sync --all-groups`; `--no-torch`
+  skips CPU PyTorch; tts is Piper, GPL, never in the speech image). It is the one list of a container's packages: add a
+  new system dependency there. For `pnpm test:visual:docker` in a container start dockerd first:
+  `(dockerd > /tmp/dockerd.log 2>&1 &)`.
 
 ## Foundations (ADR 0013–0026)
 - TypeScript is pinned to 6.0.x: typescript-eslint's type-aware rules need the JS compiler API, which TS 7 lacks.
 - Workspace packages ship TS source; relative imports carry `.ts` extensions; Node ≥ 22.18 runs scripts directly.
+- One Node (#531): .node-version, .npmrc `use-node-version` (pnpm runs every command on it, downloading it where the
+  machine's node differs) and the images' tags, kept equal by packages/lint/test/node-version.test.ts. Run scripts
+  through pnpm, never a bare `node` that may be another version; `pnpm run` installs first where deps are stale.
 - Generated, never hand-edited (CI fails if stale): packages/schema/src/generated, pipeline/src/nabu/schema/models.py,
   packages/i18n/src/generated, **/*.module.d.css.ts.
 - Visual baselines are only valid from the pinned container; never update them from a bare host run.
+- The debug pages' stories (Data, Data/Rules explorer) render frozen courses (packages/ui/src/data/frozen, #403), never
+  live bundles, so content changes never move their baselines. Refreeze (`node scripts/freeze-data.ts` in packages/ui)
+  only when test/frozen.test.ts says the bundle format moved past them, then update the baselines in the pinned image.
 - Lint rules and their fixtures live in packages/lint. A new rule needs a fixture that proves it fires.
 - Write invisible characters (ZWNJ, bidi controls) as \u escapes in source, never literally.
 - Text in another language quoting the taught one (an English form name citing Persian, was (بود-): we) carries it as a
@@ -123,13 +170,14 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   `lexiconKey` (profile-ignored marks stripped), or a vocalized course's marked words never match typed answers.
 
 ## Course sources (ADR 0027–0033)
-- courses/<id>/course.yaml + units/*.yaml (schemas/course-source.schema.json), lexemes in lexicons/<lang>/. Every
+- courses/<id>/course.yaml + units/*.yaml (schemas/course-source.schema.json), lexemes in languages/<lang>/. Every
   orthography's form is pinned; tokens are aligned to `text`; translations and `reverse` are accept sets.
 - Courses are LLM-drafted (`llm:` provenance, status draft) and await native review; courses/REVIEW.md says what to check
   first. Tests pin fa/yue/uz/apc intro.yaml's sentences, readings and glossary forms: change them with care.
 - A new lint needs a registry entry (pipeline/src/nabu/compiler/diagnostics.py) and a fixture: add a mutation to
   pipeline/tests/fixtures/make_lint_fixtures.py and run it. clean.yaml must stay diagnostic-free.
-- Write course YAML with nabu.yamlio.dump (keeps invisibles as \u escapes), never yaml.safe_dump.
+- Write course YAML with nabu.yamlio.dump (keeps invisibles as \u escapes), never yaml.safe_dump; read YAML with
+  nabu.yamlio.load (libyaml, about six times as fast), never yaml.safe_load (tests/test_yamlio.py).
 - Quote YAML values like "on"/"off"/"yes": PyYAML reads them as booleans; the JS parser does not.
 - Analyzers (PyCantonese, hazm) are a default uv group; PyICU is the `icu` group. NABU_REQUIRE_TOOLS=1 turns
   tool-dependent skips into failures (CI sets it).
@@ -182,8 +230,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - Ratings come from the answer, never the learner (except tier-0 speaking): pace per unit of length decides Hard and Easy
   (`PACE_*`, ADR 0096); tune on real logs, never the simulator's latency model. Never delete events: starting over is a
   `progress_reset` event (ADR 0049).
-- A lesson's review (ADR 0097): earlier sentences picked by need (`reviewSentences`), at most a quarter of its cards,
-  `review: true`. Never pick review in course order.
+- A lesson's review (ADR 0097): earlier sentences picked by need (`reviewSentences`), at most a quarter of its cards
+  (the nearest gates' `GATE.pullSlots` cards aside, #563), `review: true`. Never pick review in course order.
 - The planner is pure: (request, state, bundle, now, seed) → plan. Re-tune CALIBRATION_WEIGHT only against
   test/simulation*.test.ts with NABU_FULL_SIMULATION=1 (every course within ±5pp of 85%, no lesson dropping a new part);
   golden files: UPDATE_GOLDEN=1. Every new part of a lesson is presented in it (hard constraint, ADR 0050).
@@ -193,13 +241,16 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   navigation goes ahead. Leave with `leave()`, never `location.hash =`. Sessions are keyed by route and visit
   (`routeVisit`). A reload resumes: the plan is kept until it ends (open-session.ts) and core `resume` folds logged
   answers through the player. Never re-plan a session under way.
-- Placement (ADR 0039, 0077, 0108, 0111, 0180) says what it does before and what it placed after; stopped part-way it
+- Placement (ADR 0039, 0077, 0108, 0111, 0180, 0185) says what it does before and what it placed after; stopped part-way it
   still places what the answers placed (D9). Offered until every node is done; it only adds nodes. A finished placement
   seeds what the placed nodes introduce (`seeded`, `placedParts`), with ease only what its right answers wrote
   (`evidenced`). It is adaptive (a block per unit, its probes covering what the unit introduces, gallop then bisect,
   skipped units confirmed by evidence or a check, then node steps); `placement: {production: typed}` types production.
-  The test is data and `runTest` pure. test/placement-simulation.test.ts measures it on simulated learners: its golden
-  pins only which bounds each track meets (UPDATE_GOLDEN=1); NABU_PLACEMENT_REPORT=<file> writes the numbers.
+  A unit's gate sentences probe first (ADR 0185: once, no hint); their answers count as any gate's, so the test takes
+  only sentences new to the learner that the pool can spare (`takeGate`). `gate.placement` marks old logs only.
+  The test is data and `runTest` pure. test/placement-simulation.test.ts measures it on simulated learners: every track
+  meets #277's bounds (`BOUNDS`, properties, never pinned numbers; `UNMET` excuses with a reason, #404);
+  NABU_PLACEMENT_REPORT=<file> writes the numbers.
 - e2e sessions: fix the clock (page.clock.setFixedTime), seed history through window.nabu, plan with the solver's
   `planned()`. Seeded history that gets uploaded needs `freshIds()`.
 - The API (apps/api) runs on PGlite unless DATABASE_URL is set; migrations are SQL in src/db/migrations.ts (append,
@@ -239,7 +290,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   Reviews answered right clear what is due in every course (test/due.test.ts): keep it so.
 - Readings on new words only (ADR 0131): <T> fades ruby only inside `FadeReadings` by `readingsShown` (pass it wherever
   `known` goes); never in a gloss, the word list, or on a word pressed, highlighted or asked about. Reading cards hide the
-  asked word's reading until answered (`answerReadingHidden`). A gloss always shows a reading (`glossRuby`). The
+  asked word's reading until answered (`answerReadingHidden`). A reading is typed only once
+  read right by choice, in every scheme. A gloss always shows a reading (`glossRuby`). The
   feedback's right answer and an answered word bank's tiles are tappable.
 - Writing side (ADR 0142, 0148): a typed word that says the expected one by a fixed correspondence has the right sound
   and wrong letter (orthographic, never a typo). `spelling-choice` offers the word among its other spellings
@@ -388,15 +440,17 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   no prompt shows a register and no accept set is held to it.
 
 ## Vowel marks and readings (ADR 0053–0054, 0095, 0098, 0109, 0137–0138)
-- Course sources stay as written; `vocalization.yaml` gives words marks at compile time (a token pins `vocalized` where
+- Course sources stay as written; languages/<lang>/vocalizations/ gives words marks at compile time (a course.yaml
+  names the orthographies it wants marked: `vocalization`) (a token pins `vocalized` where
   `ambiguous`). Compare letters, never marks. Voices read `Compiled.written`.
 - Pronunciation cards ask one word of a sentence (`<T emphasis>`), crediting only it: `vocalize` (choice among attested
   variants), `transcribe` (typed; a scheme with a syllable shape), `char-read` (its choice twin). Optional marks are
   profile data (`match.marks.optional`, `optionalBefore`, `optionalOn`, `spelledIn`). Reading cards show `persons` tags.
 - `vocalize-build` (where `input.markBuilder` is set) puts marks on letters from buttons once shown; graded by
   `gradeVowels`. Never a text field for marks.
-- Reading schemes are data (`profiles/schemes/<id>.yaml`, plug-ins in `nabu.schemes`, `reading-*` vectors). Never
-  hard-code a scheme id.
+- Reading schemes are data (`packages/katantra/schemes/<id>.yaml`, `reading-*` vectors). Never hard-code a scheme id. How a
+  reading is said (IPA), romanized, spelled or cited, and got from a written word, is the scheme's `rewrites` (ADR 0196; core-cli
+  `rewrite`, `nabu.rewriting`): never in Python. A voice's own signs are made from the IPA in pipeline/src/nabu/audio/phonemes.yaml.
 - Reading traditions (ADR 0138): an orthography's ruby layers with an `answer`. Cards ask the learner's (web
   `storedTradition`, passed as `reading`); with several, keys carry the scheme (`part|read-script|orth|scheme`).
 - A course's `facets` rule out every template of another facet (`facetExclusions`, wherever speechExclusions applies).
@@ -415,8 +469,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 
 ## Script tracks (ADR 0088, 0124, 0133, 0169, 0174)
 - A `script` node with `alphabet: {orthography, lexemes}` teaches an orthography's letters (the unit's `graphemes`); a
-  word is asked as its lexeme's pinned reading in Latin (the profile's `scriptTrack.reading`, the scheme's `latin`
-  plug-in), never a romanization of the spelling. `script.untaught-letter` stops a word with untaught letters; a word
+  word is asked as its lexeme's pinned reading in Latin (the profile's `scriptTrack.reading`, the scheme's
+  `rewrites.latin`), never a romanization of the spelling. `script.untaught-letter` stops a word with untaught letters; a word
   no sentence spells needs its entry's `readings` (`script.missing-reading`).
 - Its templates (letter-read, letter-pairs, word-read, word-write; lesson/script.ts) are built only for script nodes:
   never add them to SENTENCE_TEMPLATES. Letter-read distractors: the node's letters first, then same cluster length.
@@ -462,7 +516,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - There are no KCs. Units: the lexeme (`lexeme:tener`: stems, clitics and affixes alike), the feature value
   (`feature:Tense=Past`), the rule (`rule:used-to`), the letter (`grapheme:α`), the part (any of these, or
   `lexeme:mano|Gender`), the label (`labelOf`) and the form key (`lexeme:ra7|form:…`, `+` joining lexemes).
-- Lexemes: lexicons/<lang>/lexemes.yaml (schemas/lexicon.schema.json), flat, one list a language, sorted by id; no entry
+- Lexemes: languages/<lang>/lexemes.yaml (packages/katantra/schemas/lexicon.schema.json), flat, one list a language, sorted by id; no entry
   names a unit. Language data (dimensions, `citation`, `bare`, `defaults`, `labels`, `rules`, `closed`): language.yaml.
   A token names its `lexeme` or its `lexemes` (each with `surface`, `base`, `feats`), with `n`, `head`, `rel` where
   agreement or government matters. Words follow the order nodes introduce them (`lexemesInOrder`).
@@ -470,7 +524,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   now). The compiler lists a sentence's `parts`; `iPlusOne` counts new parts.
 - Events are schema 2. `upgrade(event, aliases)` (learner/upgrade.ts) is the one reader of schema 1 (the device, the
   server, old downloads). courses/<id>/aliases.yaml records old KC ids: renaming or removing a lexeme, rule or taught
-  value updates its right-hand sides (tests/test_aliases.py).
+  value updates its right-hand sides (tests/test_aliases.py). A lexeme cut otherwise (ADR 0167) is listed in its `moved`
+  with what it became; `replayFor(course, events)` reads old credits by it (learner/moved.ts), the log unchanged.
 - Seen is logged (ADR 0146): `displayed` on presented and answered events, `story_line_read`; core `displayedBefore`/
   `displayedWith` say what, never the UI. The fold's `seen` (`seenIn`, `formsSeen`) is exposure, never a card.
 - Token kinds: `lexical`, `punct`, `space`, `number`, `symbol` (`data-kind`). Raise `BUNDLE_FORMAT` (core) and
@@ -481,14 +536,14 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   lexeme. "Word" is for what a learner is shown.
 - Schema files are compact and hand-written: add a definition as text, never re-dump with a JSON library. Examples in
   schemas/examples/<dir>/{valid,invalid}, listed in `EXAMPLES`: a new schema gets both kinds.
-- Lexicons and units are sources, edited directly. docs/migration/ and docs/lexical-forms/ are frozen records.
+- Languages and units are sources, edited directly. docs/migration/ and docs/lexical-forms/ are frozen records.
 
-## Rules (docs/rules-design.md, docs/rules/<lang>.md)
+## Rules (docs/rules-design.md, languages/<lang>/notes/rules.md)
 - A lexeme's lexical form is its `form`: a string in the language's notation (language.yaml `notation`; signs as escapes)
   or a verb's radicals (`RadicalForm`). Each profile's `spell` (and its vocalized layer's) writes it; core runs it
-  (`compileSpeller`, `spell`; conformance/spell.json).
+  (`compileSpeller`, `spell`; packages/katantra/vectors/spell.json).
 - Rules are data in language.yaml (`rootClasses`, `stems`, `realisation`, `phonology`); core `realise`, `realiseToken`,
-  `paradigm` give each `{rule, branch}` taken (conformance/realise.json). Patterns name every boundary (`+`, `+?`, `#`).
+  `paradigm` give each `{rule, branch}` taken (packages/katantra/vectors/realise.json). Patterns name every boundary (`+`, `+?`, `#`).
   Branch names are lower-case ASCII and stable (they enter card keys).
 - Bundles carry no rule, notation, form or `spell`; they carry what the compiler works out (nabu/paradigms.py via
   core-cli): `cells`, `principalParts`, each inflecting lexeme's `paradigm`, `regularised`, `mixed`. A form spelled
@@ -499,7 +554,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - The compiler checks every token: core-cli `realise-token` then `spell` per orthography. A miss is `form.unaccounted`,
   an error: never fix one by bending a rule. An uninflected word stands in its citation cell, given by its form. Also `form.pinned-differs`, `form.redundant`, `form.rule-debt`,
   `form.projection` (the review list). Never change a form, spelling or rule to silence one. `nabu forms` reports
-  (`--paradigm <lexeme>`); `nabu forms prune ../lexicons/<lang>` removes redundant pins: never by hand.
+  (`--paradigm <lexeme>`); `nabu forms prune ../packages/katantra/languages/<lang>` removes redundant pins: never by hand.
 - An entry stores no spelling its form gives: the compiler derives it (`nabu.forms.derive_spellings`); a stored equal
   one is `lexicon.redundant` (error). Store a spelling only where it differs or beside variants. Defaults read the
   lexical form (`Language.shown`), never a spelling.
@@ -532,17 +587,27 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - What is learned is lexemes only, zeros included, never a feature value (values are names: labels, feedback). A rule
   branch is a memory under its lexeme. A card credits a lexeme only where the prompt decides it against its competitors;
   a zero only beside an audible one. A zero (`zero`: has `on`, writes nothing) is credited where shown, never asked or
-  due alone, no word-parts tile; a silent zero (`silent`) is never a part. A merged lexeme is a part from the node that
+  due alone, no word-parts tile; a silent zero (`silent`) is never a part. It is the unmarked
+  default, given from the start: no node need introduce it (`Taught.introduced_at`). A merged lexeme is a part from the node that
   introduces it. Credit reads a token's heard merged lexemes (`partIdsOf`). Feedback names swapped lexemes
   (`lexemeSwaps`); credit misses only them (`swappedValues`).
 - Merging across words is the same merge (`realisePhrase`): a word merges onto its head's phrase by language.yaml
-  `phrase` (`agrees`, `as`, `marks`, `marksOnly`, `brings`, `drop`, `unmarked`). Never a phrase rule beside `on`.
+  `phrase` (`agrees`, `as`, `marks`, `marksOnly`, `brings`, `drop`, `unmarked`, `opens`). Never a phrase rule beside `on`.
   A head's lexeme taken away for what it marks keeps asking its other values (apc perf-3ms: Aspect=Perf beside the person).
-  Heads not stated are found by `findHeads` (`nabu heads <course>`); unsettled ones are stated on tokens. Never guess a
-  head in Python. A sentence's `reverse` must take every phrase variant (`grading.variant-missing`): `nabu variants
-  <course> --write`, never by hand. A role's `clause` (conjunctions joining clauses; `clausesOf`) and `binding`
+  Heads not stated are found by `findHeads` (`nabu heads <course>`); unsettled ones are stated on tokens,
+  but for words a conjunction joins under one head (`joined`, the owner on #30, counted apart). A
+  word two verbs could take is its own clause's (`clause`, #472; the other told as `across`). Never guess a head in
+  Python. A sentence's `reverse` must take every phrase variant (`grading.variant-missing`): `nabu variants
+  <course> --write`, never by hand; so must it take every demonstrative the prompt fits (`Deixis`, `said`; ADR 0085,
+  amended: "that" is jv kuwi and kaé, "that (near you)" kuwi alone). A role's `clause` (conjunctions joining clauses; `clausesOf`) and `binding`
   (`reflexive`) bound where `swapsAt` looks for a pronoun a subject swap would bind (ADR 0171, 2026-12-17).
   A `postpositive` lexeme (grc μέν, δέ) leans on the word before it: a variant never leaves that word out.
+  A role's `controller` (ADR 0187) reads its `has`, `lacks`, `needs` and `agrees` off its head's dependent by that
+  relation, else off the head (sk's predicate noun reads its subject: a polite vy, Polite=Form, takes a singular). With
+  `required: true` a head its conditions hold of must have that dependent (ADR 0188: sk ja som bola, never ja bola).
+- Agreement finds no head, so `findHeads` says nothing of an adjective in the wrong form. One between an article or a preposition
+  and its noun can only be the noun's: core `disagreements` names it where those two refuse it, and the compiler stops
+  (`phrase.disagrees`, #770: bar 's kloans Haus). One after its noun is not checked. Correct the word, never the check.
 - Clitic slots (ADR 0166): a slot is a feature a clitic brings (UD layered: `Person[psor]`, `Person[obj]`), never a key
   of its own; a clitic may have `pos` and `realises` both, read by the merge alone. A clitic's join (=) is a word edge.
 
@@ -555,7 +620,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   whose meaning is not its parts' is a lexeme of its own listing its `lexemes`; the bundle's `madeOf` (one level) lists
   them in the gloss dialog (`PartsList`). Synchronic formations only; REVIEW.
 - Core derives composites once (`compileLanguage`); Python takes them from core-cli `composites`. Read `lang.lexemes`.
-  Lints: `lexeme.derivable`, `lexeme.override`, `lexeme.head-takes`, `lexeme.underivable`; vectors conformance/compose.json.
+  Lints: `lexeme.derivable`, `lexeme.override`, `lexeme.head-takes`, `lexeme.underivable`; vectors packages/katantra/vectors/compose.json.
 
 ## Gates (ADR 0172–0173)
 - A gate credits a target only where the answer writes it on its tested words (`testedTokens`, `gateWrites`); an
@@ -563,45 +628,81 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   missed. One pass counts for every open target its sentence tests (`gateAlsoOf`).
 - Gate sentences (`gate: true`) ship in a unit's `gates`, never `sentences`, never shown outside a gate. They teach
   nothing (`gate.new-part`) and repeat nothing seen (`gate.seen`). The compiler analyses the pool (`gate.missing`,
-  `gate.circular`); `nabu gates ../courses/<id>` measures what a pool must hold.
+  `gate.circular`; cycles read in course order, ADR 0181: a target no gate on or before a node opens is `ready` there);
+  `nabu gates ../courses/<id>` measures what a pool must hold.
 - An atom is an ending as it sounds (core `allomorphAtom`, `atomInventory`; `nabu atoms`). Every atom is written on two
   words of each track's lessons; where a track has only two words for it, lessons write one and gates ask the other.
+  The compiler warns where one is short (`rule.unexercised`, `rule.single-host`; counts in docs/parity/record.json).
 - One builder: `nabu gates build ../courses/<id> <specs> [--write] [--at node]` (nabu/gate_builder.py docstring has the
   spec format); `nabu gates unwrite`. Specs stay in the library. Marks and spacing between words are the profile's
   `writing` (`space`, `capitalise`, `joins`: `bound` for hbo's maqaf; REVIEW); an orthography with no `spell` takes a word only as the course writes it;
   a ruby layer with no `answer` is spelled in the orthography of its `lang`. A bound lexeme or rule whose every host is
-  closed-class is those lexemes' own.
+  closed-class is those lexemes' own; so is an atom an entry's `quirks` names (hbo's יהוה and נתן; בן and שם share one; the owner's call, never to
+  drop a count). An ending that writes nothing (core `silent`) on words never without it (`cells`) has no gate. A profile's `shapes` makes a letter's two shapes (ך, כ) one in reading atoms (ADR 0172, amended).
 - Core: `gateSentences`, `makeGate`, `readyOf`, `learnedOf`, `openGates`, `gateCards`, `standingOf` (projections). The
   fold keeps `supplied`, `gates`, `gateSentences`, `suspended`; events carry `exercise.gate` and `outcome.gate`, so the
   fold reads no bundle. Settings: `GATE` (learner/gate-settings.ts, never from pacing.ts), `PACE[band].gateRetry`.
   Simulated for every course whose bundle ships gates (test/gate.test.ts).
+- A rule's atom has a memory (ADR 0172 step 5): core `replayAtoms(course, log)`, a projection beside the fold, never a field of
+  the learner state (which is copied at every event). Two words never seen with it, on two dates, establish it.
 - UI: `GateView`, `GateFeedback` (never the answer; no report or claim beyond the gate's own). Names come from core
   `gateNames`, never an internal id. Colour `--nabu-color-gate-bg`.
 
-## Composed sentences (ADR 0171)
+## Composed sentences (ADR 0171, 0197)
+- The engine writes a composed sentence whole or says why not (core-cli `sentence-swaps`, `sentence-variants`; Katantra's
+  spec/sentences.md), given the course's sentences as the body whose ways of writing it follows. `nabu.compose` says which
+  words are asked, which lexemes each tries and what is untaught. What a sentence looks like is mended in Katantra, with a vector.
 - With `composed: true` the compiler ships sentences the rules make by swapping a subject (`nabu.compiler.composed`, as
   `nabu compose`), kept only where every orthography makes it, nothing untaught is needed, no authored sentence has its
   text, and its accept set takes it. Provenance `generated:compose@1`. Release builds keep grammatical swaps, and
-  lexical ones only while the course's read sample holds (composed-review.yaml via `nabu review apply`/`sample`).
+  lexical ones only while the course's read sample holds (composed-review.yaml via `nabu review apply`/`sample`/`reject`: 20 read as still composed, no rejection standing; ADR 0184).
 - Templates `transform` and `compose-gloss` (`composedFrom`; no clip; `composedExclusions`). They are part-typed
   (`PART_TYPED`): never a sentence's typing slot.
 - A word the composer makes that the course never writes needs its bound lexemes' order in the rules (`on.outside`);
   never fix one in the composer. A pointed course's words are spelled with its points (`Compiled.pointed`); a word the
   course never writes needs every reading scheme all its words pin (hbo's tiberian), else no sentence: never guessed.
-- The composer takes no case or neighbour's way it cannot see (compose.py): a word put in place of one capitalized
+- A word that comes to open a sentence takes the capital the orthography gives there (katantra#27); its `uncapitalised` form is what an
+  accept set's lines write (Ona je brat; je brat). Nothing else the engine cannot see is guessed (`refused`: `before`): a word put in place of one capitalized
   inside a sentence that the course never writes in lower case (sk Slovenka) is written as the course writes it inside
   one; a word before a changed one that the course writes several ways (sk v, vo) stays only as the course writes it
-  before the new word's first letter, else no sentence. A noun said of a subject is stated `xcomp` of byť (sk).
-- `lexicalSwaps: {pos, each}` (Proposed): Python picks candidates, core decides (`putsAt`). Never list verbs until rules
-  state valency. The composer drops a sentence that says what a gate says.
+  before the new word's first letter, else no sentence. A noun or adjective said of a subject is stated `xcomp` of
+  the copula (sk, es) and agrees in number; a swap remakes what agrees with what changed (`remake`, #318), but a noun of
+  the semantic class `group` keeps its number (`on.notSemantic`, read off the word itself; the owner on #453: familia, rodina).
+- `nabu compose` ends with the lines core refuses, so the composer passes over, and why (#560): a relation with no phrase
+  role is the usual cause. A word with a `case` word of its own, or a clitic pronoun, is never
+  found as a subject. `on.fits`: a value a word has
+  of its own must be its host's (es al, del). A profile's `writing.never`: two words never written side by side (de el).
+- `lexicalSwaps: {pos, each}`: Python picks candidates, core decides (`putsAt`). The composer drops a sentence
+  that says what a gate says, and one that writes the word a gate asks (`spare_gates`). Valency is a lexeme's `frame` (ADR 0186, REVIEW): its grammatical slots (`required`, `has`,
+  `lacks`) block a swap; `expects` against a noun's `semantic` classes (language.yaml `semanticClasses`) only marks it
+  `absurd`, shipped with a note on the card (core `frameFindings`). Never list verbs until their frames are stated.
+  A slot's theta role (agent, theme, ...) is worked out by language.yaml `roles` (ADR 0190, REVIEW; core `frameRoles`); a
+  slot's own `role` is an override. A copula gives no role: its predicate slot (`of: nsubj`) is said of its subject, and
+  language.yaml `predication` says which of two nouns is the subject (the more referential one); a token's `rel` wins.
+- A noun nothing determines is swapped only within its class (`phrase` role's `bare`, #588, REVIEW): es abuela, mami and
+  people's names (`name`), café and arroz (`mass`); bar foods, drinks, days (katantra#6); of no class, never. Mark a noun by how the course writes it bare.
 - A grammatical swap puts a closed-class word for another (a pronoun); an open-class one is a lexical swap. A composed
   sentence's variants take every value its new subject leaves open (`phraseVariants` `open`: apc ana, either gender).
 - A spelling alternative marked `beside` (profile `spell`; grc's grave, enclitic accents, οὐκ) is chosen by the words
-  beside it: a changed word and its neighbours are written only as the course writes them side by side, else the
-  sentence is not composed (compose.py `beside_choice`). Never guess sandhi in code (#226).
+  beside it, and no other is, wherever in the word it stands (#461: the course's free writings are copied): where the profile states `writing.beside` (grc, sk), a changed word and its neighbours are written by it,
+  as the gate builder writes them (the engine, through core-cli's `write-*` and `nabu.writing`, #338), their readings in a scheme that spells taking the same
+  variations, and an `optional` one's plain line accepted too; elsewhere only as the course writes them side by side,
+  else the sentence is not composed (`refused`: `beside`). Never guess sandhi in code (#226).
+
+- `builds: true` (ADR 0172 §4; chg, uz) ships words the course never writes, to be built from their parts
+  (`nabu.compiler.builds`, a unit's `builds`): made by the rules alone, never a pair a gate asks, with endings the
+  lessons write on another word of its kind, and only where the orthography shows the atom. None in a release build. It
+  also ships words the lessons write beside what each would be with one atom come out otherwise (a unit's `contrasts`;
+  the engine's `rivals`, never worked out in Python). The cards are `word-build` (core `wordsToBuild`) and `tell-apart`
+  (`wordsToTell`: before the rule is first shown; credits no lexeme, only the atom's `told`; over it other words that
+  take the atom and one that does not, `like`/`unlike`), one of each a session; a composed sentence that uses a rule on
+  a new word (its `atoms`; `sentencesToUse`, once a word built has shown the rule) shares the built word's slot. `plan`
+  asks them only where given `atoms` (`replayAtoms` of the course's log; the web's `atomsFor`, the e2e solver, the
+  simulator). Tune them only against the simulated learner who learns rules (`rules` in test/simulator.ts,
+  test/rules-simulation.test.ts).
 
 ## Losses and labels (ADR 0148, 0153)
-- A profile states what its orthography writes of the sound (`sound`, `stress`, `correspondences`; profiles/README.md):
+- A profile states what its orthography writes of the sound (`sound`, `stress`, `correspondences`; Katantra's spec/sound.md):
   `kind: fixed` (another spelling is an orthographic miss) or `free`; `rare` ways are read alike, never offered. No
   `sound`: the sound question is never asked. A scheme states the reading's side (`of`, `loses`, `ignores`;
   `sound: {from: reading}`). Every statement is REVIEW.
@@ -616,11 +717,11 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   Never tell a learner "another word" and then "right".
 - Credit follows the labels (learner/credit.ts): right sound, wrong letter misses `write-script` where the word has a
   spelling leftover; another form misses the form. The fold counts misses per correspondence (`state.letters`).
-- A new correspondence needs vectors in conformance/projection.json and grade.json, its courses' bundles rebuilt and their
+- A new correspondence needs vectors in packages/katantra/vectors/projection.json and conformance/grade.json, its courses' bundles rebuilt and their
   lessons looked at.
 
 ## Gloss labels (ADR 0164)
-- UD is the one scheme inside. A bound lexeme's label comes from lexicons/gloss-labels.yaml (Leipzig, else UniMorph,
+- UD is the one scheme inside. A bound lexeme's label comes from languages/gloss-labels.yaml (Leipzig, else UniMorph,
   else the UD value; REVIEW), a language's `glossLabels` or the entry's `label`: core `glossLabel`, shipped as `label`.
   A value no row labels stops the build. Each abbreviation needs an en message `gloss.abbr.<it>`.
 - A token's `morphs` come from core-cli `token-morphs` (`segmentSpelling`); the line follows the primary script's direction.

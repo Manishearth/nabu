@@ -1,13 +1,16 @@
 # 0167. No lexeme's form is chosen by its neighbour
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0167 …"; "Accept, but make
+  sure that if endings change strictly due to phonology or phonotactics, they still belong to the same lexeme.")
 - Date: 2026-12-02
 - Builds on [0158](0158-morphology-is-merging-lexemes.md) (morphology is merging lexemes; the citation form is a
   named merge) and [0159](0159-learning-merged-lexemes.md) (lexemes only, each by contrast; a zero credited only
-  beside an audible competitor). Amends, once accepted: docs/rules/es.md, arb.md and hbo.md (what each language's
+  beside an audible competitor). Amends, once accepted: packages/katantra/languages/{es,arb,hbo}/notes/rules.md (what each language's
   affixes are), and the lexicons they describe. Built: apc (2026-12-02, 271faa99, with the engine's `vowelDefaults`)
   and chg (2026-12-03: its fleeting vowel, n and y, no dative or genitive chosen by the word before, its plural
-  person endings split; §8, "chg built"); the decisions for es, arb, hbo and uz are recorded in §8 and not built.
+  person endings split; §8, "chg built"), es, uz, arb and hbo (2026-12-28; §8, "es built", "uz built",
+  "arb built", "hbo built").
 - The owner, 2026-12-01, on es *tengo*: "why is tengo tener + PRES + 1sg? seems like it could easily also be
   tener + PRES.1sg … wouldn't a learner effectively have to learn PRES.1sg, IMPF.1sg, etc. individually anyway?"
   Then: "1sg and 3sg should stay as always-0. we don't want to override person/number, we want to underspecify
@@ -153,17 +156,33 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   predicts every cell of pedir, sentir and dormir. The class is a default (an -ir verb with e or o in its last stem
   syllable changes), with annotations for what stress does (siento, duermo against pido) and for the exceptions
   (sumergir; discernir diphthongs but never rises).
+- **es built** (2026-12-28, [katantra#9](https://github.com/iwsfutcmd/katantra/issues/9); its rules' notes say how each
+  ending was settled). As decided above, and three things the cut showed. `1sg` is gone, not a zero everywhere: where a
+  first person has no ending of its own (hablaba, hablaría, hable) the form is the third person's too, and the course
+  already writes both `sg.verb`; where it has one it is a combo. `pret.2pl` and `fut.2pl` complete the sets, which the
+  course never writes. The imperfect, the conditional and the subjunctives keep a vowel of their own and take the plain
+  person endings, so *hablabas* is habl + aba + s. Why no combo is sound (§5): *habla* ends the word in the vowel *hablo*
+  lacks; *hablaré* and *hablará* both end it after a person that writes nothing; *hablábamos* keeps an a before the -mos
+  of *hablaremos*; the preterite's endings share nothing a tense could own; the short commands (*ten*, *pon*, *haz*) are
+  not the present's *habla*, *come*. All 15,472 cells were written before and after: 213 differ, each wrong before (*no
+  hable* for *no habléis*, *amos* for *vayamos*, *haban* for *hayan*).
 - **arb** (2026-12-02): verbs as built, with mood fused into the five verbs' suffix (`du.ind` -āni, `mpl.sub` -ū,
   `fpl` -na). The template stays with the verb, its base the imperfect stem, the perfect's vowel annotated only
   where it isn't the default. Nouns: the dual and the sound masculine plural fuse with case and state (four lexemes
   each). The sound feminine plural is -āt plus its case, nom or `obl`. No "not construct" lexeme. The broken plural
   is a principal part.
+- **arb built** (2026-12-28, [katantra#9](https://github.com/iwsfutcmd/katantra/issues/9)), as decided above. Mood, where a
+  number ending says it, is in that ending (`mpl.ind` -ūna, `mpl.sub` -ū for the subjunctive and the jussive,
+  `fpl.impf` -na for all three). A diptote has one ending for its case and its indefinite state (`dip.nom` -u, `dip.obl`
+  -a). A pronoun suffix goes onto the construct state, as an owner does, and no longer brings it. Tanwīn is one -n and
+  -hu, -hi one lexeme, by sound rules. The dual and the sound masculine plural, whose n is no tanwīn, take a zero for the
+  indefinite (`indef.0`). Every cell of every verb, noun and phrase comes out as it did.
 - **hbo** (2026-12-02): verbs as built, with `impf-3fp` t- of its own; the wayyiqtol short stem is a principal part.
   Nouns: vowel changes are phonology (one base and a class per noun); number and state fuse (`pl.abs` -îm,
   `pl.cons` -ê, `du.abs` -ayim, `du.cons` -ê, `sg.cons` ∅ or -aṯ); the pronoun is its own lexeme after the
   construct, singular or plural; `pl.cons+1cs` -ay, `+2fs` -ayiḵ and `+3ms` -āyw are combos; the ê after -ôṯ falls
   off at the end of a word (phonology). This needs Tiberian reduction rules the engine doesn't have.
-- **apc** (2026-12-02; built the same day, docs/rules/apc.md): the first person's alef is the seat of a word's
+- **apc** (2026-12-02; built the same day, packages/katantra/languages/apc/notes/rules.md): the first person's alef is the seat of a word's
   first vowel, unwritten after b- by a sound rule (`rule:apc-prefix-vowel|b`), so `impf-1sg` has one allomorph. The
   perfect's stems follow the ending's first sound (a consonant: the short stem), the verb's class giving their shape;
   the course's split in the weak verbs (mshit beside mashayna, Kline's) is still chosen by `selects`, for the owner to
@@ -209,6 +228,12 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   saŋa, meni, meniŋ, seni, seniŋ (S 10.13); the engine's männi, mäniŋ, aǧa are wrong. uz's ŋ, written ng as is n + g
   across a boundary (mening, unga: the profile notes the spelling cannot tell them apart), takes a sign of its own in
   the lexical forms, so that a rule reading n or g never reads half of it.
+- **uz built** (2026-12-28, [katantra#9](https://github.com/iwsfutcmd/katantra/issues/9)), as decided above: every ending
+  has one form but two, whose own shapes answer to the sound before them and to nothing else (the third person's
+  possessive, -i or -si, and *edi*, an e- after an apostrophe). The signs of the lexical forms are ĭ and ă (a vowel
+  that may drop: siŋĭl, shahăr, -ĭm), ṉ (shuṉ), ġ and ḍ (-ġa, -ḍi) and ŋ. 16,031 words were written before and after in
+  both scripts: only shu's and oʻsha's changed (*shunga*, *oʻshanda*, for *shuga*, *oʻshada*). The rewrite that drops a
+  stem's vowel is `stored`, so *singilim* is still known as the form a learner builds by the rules alone.
 - **chg built** (2026-12-03): -sizlAr harmonises (S p. 52, qilasizlar; was -sizlär everywhere). The fleeting vowel
   (oǧŭl, köŋü̆l), the fleeting n (ul's aṉ-, bu's muṉ-, the pronouns' meṉ-, maṉ-: ani, aŋa, anča, muni, muŋa, meniŋ,
   maŋa) and a fleeting y (suẏ: su, suǧa, suyi, suyum; the owner, 2026-12-03) are sound rules over a sign in the form.
@@ -226,9 +251,29 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   the suffix's before it, as Schluessel writes it (-sizlär, -ŋlar, -ŋizlar whatever the stem): an allomorph chosen
   by the lexeme it follows in the same word (`with`). It is the ending's own sound after that suffix, not a form one
   lexeme picks for another's sake (REVIEW).
-- **Still to go through:** sk, grc, bar, fa. The expectation, to be checked: most of grc's and sk's
-  conditions are declension class (move 2), and the rest are an agreeing word's ending chosen by its own gender
-  lexeme, which would fuse into gender.case.number combos.
+- **hbo built** (2026-12-28, [katantra#9](https://github.com/iwsfutcmd/katantra/issues/9)), as decided above for nouns,
+  prepositions and the endings verbs have for person. A noun's number and its state are one ending: `sg.cons`, `pl.cons`
+  and `du.cons` stand before an owner, a noun or a pronoun, and `cons` is gone; no sound makes -îm of -ê. The bound
+  plural is one -ay, which sound turns into -ê, -e-, -āw, -ayiḵ (`rule:hbo-ay`), and so a pronoun has one series, on
+  a singular as on a plural. `impf-3fp` is apart from `impf-3`. 70,132 words were written before and after: none
+  that the course writes changed but *ʾaḇ hammeleḵ*, which was wrong (*ʾăḇî*). A pronoun on a verb still reads the verb
+  for its linking vowel (55 allomorphs), verbs being left as built.
+- **sk's verbs and fa built (2026-12-28, katantra#9)**: sk's present writes its own vowel by paradigm (*rob-í-m, nes-ie-m*),
+  so each person has one ending in all of them; it was the person's before, chosen by `Tense=Pres` (84 allomorphs). They's
+  *-ú* and *-ia* drop the vowel and *-jú* shortens it, by sound (`rule:sk-theme`). fa's copula is *hast-* before an ending
+  that is heard and *ast* where none is, no longer by the person.
+- **bar built** (2026-12-30, katantra#9; the owner left bar's, sk's and grc's cuts to the session, not knowing the languages): an
+  agreeing word has one ending for gender, number and case, six strong and four weak and the plural's weak -n, cut where
+  Bavarian tells no cases apart (Weiß 1998, pp. 46-47). `ms`, `fs`, `ns` and the silent `def` and `ind` are gone; the old
+  preterites' third person is `3sg.past`. 1,591 cells and every sentence are written as before.
+- **sk's agreeing words built** (2026-12-30, katantra#9): 19 endings, each a gender, a number and a case, cut where no declension tells
+  two cells apart (Mistrík 1988, pp. 52-53, 58-63, 94), take the place of `masc`, `fem`, `neut`, `anim`, `inan` and of the case
+  endings that read them (141 allomorphs). Animacy is said only where it shows. Words are written as before, but *naším* and *vaším*,
+  which the rules had long. Five of the endings no lesson had taught: 37 lines teach them, on both tracks.
+- **grc's agreeing words built** (2026-12-30, katantra#9): 20 endings, each a gender, a number and a case, cut where no declension
+  tells two cells apart (van Emde Boas et al. 2019, 5.1-5.8, 5.17-5.18, 5.28-5.29, 7.10). `neut` is gone, and `masc` and `fem` are
+  παῖς's alone. Words are written as before, but a neuter's τίνες, which is τίνα. Ten lines teach what no lesson had.
+- **To build (katantra#9)**: grc's persons as four sets, active or middle by primary or secondary.
 
 ## Consequences
 
@@ -236,9 +281,24 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   vectors in both harnesses. Bundles change wherever a token's merged lexemes do, so card keys and credit move with
   them. The `upgrade` path and aliases.yaml must carry old memories across (a `1sg` memory becomes the combos'),
   through the same mechanism the lexical-model switch used.
+  **Built 2026-12-28**, in aliases.yaml but not in `upgrade`: a course's table lists what each lexeme it cut otherwise
+  became (`moved`), and core's `asCutNow` reads a log by it wherever a learner's state is folded with the course at
+  hand (`replayFor`). A credit goes to those of its lexeme's successors that its sentence has now (`1sg` in *compré* is
+  `pret.1sg`, in *hablo* `pres.1sg`). `upgrade` rewrites a log once and for all, which suited one switch of the event's
+  shape; conversions come one language at a time, and a device of an older build may send old names at any time, so
+  here the log keeps what was logged. A gate passed for an ending under its old name is not carried: its sentence is
+  used up, and the ending as it is now is asked again.
 - Combos are more lexemes (es 19 units under the rule, against 16 for the fewest-units cut; arb's verbs 12 combos), but none is a form chosen by a
   neighbour, and each is a thing a textbook names.
 - hbo needs phonology the engine lacks: Tiberian reduction by noun class (Joüon–Muraoka §96) and the verbs' III-he
   and hollow plural cells.
 - The grader gains a label for a right lexeme in the wrong class (es *comaba*, *vivemos*; ADR 0153's `regularised`
   was meant for its kin), since class is now where a verb's shape lives.
+
+## The owner's condition (2026-12-22)
+
+"Make sure that if endings change strictly due to phonology or phonotactics, they still belong to the same lexeme."
+This is §2's first move made a condition of the acceptance: no combo is made of a change that sound or position
+explains. A conversion says of each combo it makes why sound does not explain it (§5's minimal pair). The conversions
+are [#595](https://github.com/iwsfutcmd/nabu/issues/595). Two questions of §8's apc entry are still unanswered: the weak verbs' split, and the n of -en and -in
+before a possessive.

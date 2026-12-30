@@ -9,7 +9,7 @@
 
 ## What counts as closed
 
-`lexicons/hbo/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/hbo/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ (the suffixed pronouns are
   PRON);
@@ -23,7 +23,7 @@
 ## The track
 
 `courses/hbo/course.yaml` `tracks: [closed-first]`: eleven units of its own (`courses/hbo/units/cf01.yaml` …
-`cf11.yaml`), 49 lessons and 246 sentences, no stories. First written by a generator never kept in the reference
+`cf11.yaml`), 49 lessons, no stories. First written by a generator never kept in the reference
 library: the units are the source (#121, 2026-12-15), edited directly. Its generator (`gen.py` and one spec per unit)
 asked @nabu/core for every token's lexical form, spells it pointed (the text) and in letters (the accept set), and cuts
 each written lexeme's piece from the pointed word; the article after בְּ, לְ, כְּ is not listed, as the main track
@@ -43,7 +43,7 @@ writes it. A sentence ends with sof pasuq, as the main track's do.
 | cf10 | אֶחָד to עֲשָׂרָה; כֹּל; the construct; לָמָּה, מַדּוּעַ, מָתַי, אֵיךְ, מֵאַיִן | §§ 92, 100, 129, 139, 161 |
 | cf11 | שֶׁ; כָּמוֹךָ, עִמָּדִי; לְבִלְתִּי; the infinitive absolute; the passive participle; the cohortative; the dual; the ה of direction; the feminine plural | §§ 38, 45, 50, 91, 93, 114, 123, 160 |
 
-Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units, 24 lessons and 121 sentences over the
+Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units over the
 main track's words (the family; day and night; the king and his servant; at the well; words and names; in the garden;
 on the road; blessed is the LORD), each with a short drafted story.
 

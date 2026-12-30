@@ -150,7 +150,9 @@ sentences:
     chg-Arab/standard:
       text: بو یکیت بیر ماماغه حالینی بیان قیلدی.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یکیت, lexemes: [{lexeme: yigit, base: true}, {lexeme: nom}], readings: {schluessel: yigit}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: ماماغه, lexemes: [{lexeme: mama, surface: ماما, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: mamaǧa}}, {surface: حالینی, lexemes: [{lexeme: hal, surface: حال, base: true}, {lexeme: poss3, surface: ی}, {lexeme: acc, surface: نی}], readings: {schluessel: ḥālini}}, {surface: بیان, lexemes: [{lexeme: bayan-qil, base: true}, {lexeme: nom}], readings: {schluessel: bayān}}, {surface: قیلدی, lexemes: [{lexeme: bayan-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: qildi}}]
-      reverse: بو (یکیت|ییکیت) (بیر|بر) (ماماغه|ماماکه|ماماقه|ماماغا) حالینی بیان (قیلدی|قلدی)
+      reverse: |-
+        بو (یکیت|ییکیت) (بیر|بر) (ماماغه|ماماکه|ماماقه|ماماغا) حالینی بیان (قیلدی|قلدی)
+        شو (یکیت|ییکیت) (بیر|بر) (ماماغه|ماماکه|ماماقه|ماماغا) حالینی بیان (قیلدی|قلدی)
   translations:
     en: This young man (explained|told|described) his situation to an old woman.
 - id: s.15.16
@@ -179,7 +181,9 @@ sentences:
     chg-Arab/standard:
       text: بو یرغه کلینک!
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یرغه, lexemes: [{lexeme: yar, surface: یر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: yärgä}}, {surface: کلینک, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: imp, surface: ینک}], readings: {schluessel: keliŋ}}]
-      reverse: بو (یرغه|یرکه|یرقه|یرغا|یارغه|یارکه|یارقه|یارغا) کلینک
+      reverse: |-
+        بو (یرغه|یرکه|یرقه|یرغا|یارغه|یارکه|یارقه|یارغا) کلینک
+        شو (یرغه|یرکه|یرقه|یرغا|یارغه|یارکه|یارقه|یارغا) کلینک
   translations:
     en: (Come|Please come) (here|to this place)!
 - id: s.15.19
@@ -278,7 +282,7 @@ sentences:
     chg-Arab/standard:
       text: بو صندوق بیر امانت.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: صندوق, lexemes: [{lexeme: sanduq, base: true}, {lexeme: nom}], readings: {schluessel: ṣandūq}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: امانت, lexemes: [{lexeme: amanat, base: true}, {lexeme: nom}], readings: {schluessel: amānat}}]
-      reverse: "بو صندوق (بیر|بر) امانت\nبو صندوق (بیر|بر) امانت\u200cدور"
+      reverse: "بو صندوق (بیر|بر) امانت\nبو صندوق (بیر|بر) امانت\u200cدور\nشو صندوق (بیر|بر) امانت"
   translations:
     en: This (box|chest) is (a trust|held in trust|a deposit).
 - id: s.15.30
@@ -289,7 +293,9 @@ sentences:
     chg-Arab/standard:
       text: بو کتابنی ساقلاب بیرسانک؟
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: ساقلاب, lexemes: [{lexeme: saqla, surface: ساقلا, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: saqlap}}, {surface: بیرسانک, lexemes: [{lexeme: bar.give, surface: بیر, base: true}, {lexeme: cond, surface: سا}, {lexeme: pp2s, surface: نک}], readings: {schluessel: bärsäŋ}}]
-      reverse: بو کتابنی ساقلاب (بیرسانک|بیرسنک|برسانک|برسنک)
+      reverse: |-
+        بو کتابنی ساقلاب (بیرسانک|بیرسنک|برسانک|برسنک)
+        شو کتابنی ساقلاب (بیرسانک|بیرسنک|برسانک|برسنک)
   translations:
     en: Would you keep this book for me?
 - id: s.15.31
@@ -300,7 +306,10 @@ sentences:
     chg-Arab/standard:
       text: شونی ساقلاب بیرسانک؟
       tokens: [{surface: شونی, lexemes: [{lexeme: shu, surface: شو, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: šuni}}, {surface: ساقلاب, lexemes: [{lexeme: saqla, surface: ساقلا, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: saqlap}}, {surface: بیرسانک, lexemes: [{lexeme: bar.give, surface: بیر, base: true}, {lexeme: cond, surface: سا}, {lexeme: pp2s, surface: نک}], readings: {schluessel: bärsäŋ}}]
-      reverse: شونی ساقلاب (بیرسانک|بیرسنک|برسانک|برسنک)
+      reverse: |-
+        شونی ساقلاب (بیرسانک|بیرسنک|برسانک|برسنک)
+        مونی ساقلاب (بیرسانک|بیرسنک|برسانک|برسنک)
+        اولنی ساقلاب (بیرسانک|بیرسنک|برسانک|برسنک)
   translations:
     en: Would you keep (this|that|it) for me?
 - id: s.15.32
@@ -345,7 +354,9 @@ sentences:
       text: بو کتابنی اوقوینک.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}},
         {surface: اوقوینک, lexemes: [{lexeme: oqu, surface: اوقو, base: true}, {lexeme: imp, surface: ینک}], readings: {schluessel: oquiŋ}}]
-      reverse: بو کتابنی اوقوینک
+      reverse: |-
+        بو کتابنی اوقوینک
+        شو کتابنی اوقوینک
   translations:
     en: (Read|Please read) this book!
   provenance:
@@ -359,7 +370,9 @@ sentences:
       text: مونی کورونک.
       tokens: [{surface: مونی, lexemes: [{lexeme: bu, surface: مو, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: muni}}, {surface: کورونک, lexemes: [{lexeme: kor, surface: کور, base: true},
             {lexeme: imp, surface: ونک}], readings: {schluessel: körüŋ}}]
-      reverse: مونی کورونک
+      reverse: |-
+        مونی کورونک
+        شونی کورونک
   translations:
     en: (Look at|See|Please look at) this!
   provenance:
@@ -449,7 +462,9 @@ sentences:
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: بیلور, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: aor, surface: ور},
             {lexeme: p3}], readings: {schluessel: bilür}}, {surface: اما, lexeme: amma, readings: {schluessel: ammā}}, {surface: ایتماس, lexemes: [{lexeme: eyt, surface: ایت, base: true}, {lexeme: neg, surface: ما},
               {lexeme: aor, surface: س}, {lexeme: p3}], readings: {schluessel: eytmas}}]
-      reverse: اول بیلور اما ایتماس
+      reverse: |-
+        اول بیلور اما ایتماس
+        بیلور اما ایتماس
   translations:
     en: (He|She) knows, but (he|she) (will not|won't|does not|doesn't) tell.
   provenance:
@@ -525,6 +540,8 @@ sentences:
       reverse: |-
         من ایتتیمکه بو کتاب یخشی
         ایتتیمکه بو کتاب یخشی
+        من ایتتیمکه شو کتاب یخشی
+        ایتتیمکه شو کتاب یخشی
   translations:
     en: I said that this book is good.
   provenance:
@@ -538,7 +555,10 @@ sentences:
       text: شونی ییینک.
       tokens: [{surface: شونی, lexemes: [{lexeme: shu, surface: شو, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: šuni}}, {surface: ییینک, lexemes: [{lexeme: ye, surface: یی, base: true},
             {lexeme: imp, surface: ینک}], readings: {schluessel: yeiŋ}}]
-      reverse: شونی ییینک
+      reverse: |-
+        شونی ییینک
+        مونی ییینک
+        اولنی ییینک
   translations:
     en: Eat (this|that|it)!
   provenance:
@@ -552,7 +572,10 @@ sentences:
       text: شونی بیلورمن.
       tokens: [{surface: شونی, lexemes: [{lexeme: shu, surface: شو, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: šuni}}, {surface: بیلورمن, lexemes: [{lexeme: bil, surface: بیل, base: true},
             {lexeme: aor, surface: ور}, {lexeme: p1s, surface: من}], readings: {schluessel: bilürmän}}]
-      reverse: شونی بیلورمن
+      reverse: |-
+        شونی بیلورمن
+        مونی بیلورمن
+        اولنی بیلورمن
   translations:
     en: I know (this|that|it).
   provenance:

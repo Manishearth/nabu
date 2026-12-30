@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-06
+- Amended by: [0094](0094-yue-voxcpm2.md) (Cantonese voices: VoxCPM2 cloning two designed anchors)
 - Amends: [0040](0040-audio-pipeline.md)
 
 ## Context

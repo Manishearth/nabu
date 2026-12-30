@@ -78,7 +78,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me duele el cuerpo y no puedo dormir.
-      tokens: [{surface: Me, lexeme: me}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cuerpo, lexemes: [{lexeme: cuerpo, base: true, n: 4}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: 'no', lexeme: 'no'}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dormir, lexemes: [{lexeme: dormir, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Me, lexeme: me}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cuerpo, lexemes: [{lexeme: cuerpo, base: true, n: 4}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: 'no', lexeme: 'no'}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres.1sg}]}, {surface: dormir, lexemes: [{lexeme: dormir, base: true}, {lexeme: inf}]}]
       reverse: Me duele [todo] el cuerpo y [yo] no puedo dormir
   translations:
     en: |-
@@ -113,7 +113,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me siento mal y me duele el pecho.
-      tokens: [{surface: Me, lexeme: me}, {surface: siento, lexemes: [{lexeme: sentirse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mal, lexeme: mal}, {surface: y, lexeme: y}, {surface: me, lexeme: me}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pecho, lexemes: [{lexeme: pecho, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: Me, lexeme: me}, {surface: siento, lexemes: [{lexeme: sentirse, base: true}, {lexeme: pres.1sg}]}, {surface: mal, lexeme: mal}, {surface: y, lexeme: y}, {surface: me, lexeme: me}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pecho, lexemes: [{lexeme: pecho, base: true, n: 8}, {lexeme: sg}]}]
       reverse: '[Yo] me siento mal y me duele el pecho'
   translations:
     en: |-
@@ -146,7 +146,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela, ¿tú te sientes mal? ¿Qué te duele?
-      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: sientes, lexemes: [{lexeme: sentirse, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: mal, lexeme: mal}, {surface: Qué, lexeme: qué}, {surface: te, lexeme: te}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te, n: 3, head: 4, rel: 'expl:pv'}, {surface: sientes, lexemes: [{lexeme: sentirse, base: true, n: 4}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: mal, lexeme: mal}, {surface: Qué, lexeme: qué}, {surface: te, lexeme: te}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: (Abuela|Mi abuela) (tú te sientes mal|te sientes mal [tú]) (qué te duele|dónde te duele)
   translations:
     en: (Grandma|Abuela|Grandmother|Granny), (are you feeling|do you feel) (sick|unwell|bad|ill)? (What hurts|Where does it hurt)?
@@ -155,7 +155,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo tiene turno con el médico el lunes.
-      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: turno, lexemes: [{lexeme: turno, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: médico, lexemes: [{lexeme: médico, base: true, n: 6}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: turno, lexemes: [{lexeme: turno, base: true, n: 3, head: 2, rel: obj}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: médico, lexemes: [{lexeme: médico, base: true, n: 6}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true, n: 8, head: 2, rel: obl}, {lexeme: sg}]}]
       reverse: |-
         (Abuelo|Mi abuelo|El abuelo) tiene (turno|un turno|cita|una cita) con el (médico|doctor) el lunes
         El lunes (abuelo|mi abuelo|el abuelo) tiene (turno|un turno|cita|una cita) con el (médico|doctor)
@@ -196,7 +196,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Buenos días, doctora. Vengo con mi abuelo.
-      tokens: [{surface: Buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: doctora, lexemes: [{lexeme: doctor, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Vengo, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: con, lexeme: con, n: 5, head: 7, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: doctora, lexemes: [{lexeme: doctor, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Vengo, lexemes: [{lexeme: venir, base: true}, {lexeme: pres.1sg}]}, {surface: con, lexeme: con, n: 5, head: 7, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 7}, {lexeme: sg}]}]
       reverse: (Buenos días|Buen día|Buenas) doctora [yo] (vengo|estoy aquí|vine) con mi abuelo
   translations:
     en: Good morning, Doctor. (I'm here|I am here|I've come|I came) with my (grandfather|grandpa).
@@ -253,7 +253,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mañana yo tengo que trabajar, pero Lili puede ir con abuelo.
-      tokens: [{surface: Mañana, lexeme: mañana}, {surface: yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: tener-que}, {surface: trabajar, lexemes: [{lexeme: trabajar, base: true}, {lexeme: inf}]}, {surface: pero, lexeme: pero}, {surface: Lili, lexeme: lili}, {surface: puede, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: con, lexeme: con, n: 10, head: 11, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 11}, {lexeme: sg}]}]
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres.1sg}]}, {surface: que, lexeme: tener-que}, {surface: trabajar, lexemes: [{lexeme: trabajar, base: true}, {lexeme: inf}]}, {surface: pero, lexeme: pero}, {surface: Lili, lexeme: lili}, {surface: puede, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: con, lexeme: con, n: 10, head: 11, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 11}, {lexeme: sg}]}]
       reverse: |-
         (Mañana [yo]|Yo mañana) tengo que trabajar pero Lili puede ir con (abuelo|mi abuelo|el abuelo)
         [Yo] tengo que trabajar mañana pero Lili puede ir con (abuelo|mi abuelo|el abuelo)
@@ -321,7 +321,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tome esta pastilla por la mañana y por la noche.
-      tokens: [{surface: Tome, lexemes: [{lexeme: tomar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pastilla, lexemes: [{lexeme: pastilla, base: true, n: 3}, {lexeme: sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mañana, lexeme: mañana}, {surface: y, lexeme: y}, {surface: por, lexeme: por, n: 8, head: 10, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 10}, {lexeme: sg}]}]
+      tokens: [{surface: Tome, lexemes: [{lexeme: tomar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pastilla, lexemes: [{lexeme: pastilla, base: true, n: 3}, {lexeme: sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mañana, lexeme: mañana}, {surface: y, lexeme: y}, {surface: por, lexeme: por, n: 8, head: 10, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 10}, {lexeme: sg}]}]
       reverse: (Tome|Tómese) esta pastilla (por|en) la mañana y (por|en) la noche
   translations:
     en: Take this pill in the morning and (at night|in the evening).
@@ -333,7 +333,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Descanse esta semana y camine por la tarde.
-      tokens: [{surface: Descanse, lexemes: [{lexeme: descansar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: semana, lexemes: [{lexeme: semana, base: true, n: 3}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: camine, lexemes: [{lexeme: caminar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tarde, lexeme: tarde}]
+      tokens: [{surface: Descanse, lexemes: [{lexeme: descansar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: semana, lexemes: [{lexeme: semana, base: true, n: 3}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: camine, lexemes: [{lexeme: caminar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tarde, lexeme: tarde}]
       reverse: Descanse esta semana y camine (por|en) la tarde
   translations:
     en: (Rest|Get some rest) this week and (walk|go for a walk|take a walk) in the (afternoon|afternoons).
@@ -357,7 +357,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Vaya a la farmacia hoy y compre las pastillas.
-      tokens: [{surface: Vaya, lexemes: [{lexeme: ir, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true, n: 4}, {lexeme: sg}]}, {surface: hoy, lexeme: hoy}, {surface: y, lexeme: y}, {surface: compre, lexemes: [{lexeme: comprar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: pastillas, lexemes: [{lexeme: pastilla, base: true, n: 9}, {lexeme: pl}]}]
+      tokens: [{surface: Vaya, lexemes: [{lexeme: ir, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true, n: 4}, {lexeme: sg}]}, {surface: hoy, lexeme: hoy}, {surface: y, lexeme: y}, {surface: compre, lexemes: [{lexeme: comprar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: pastillas, lexemes: [{lexeme: pastilla, base: true, n: 9}, {lexeme: pl}]}]
       reverse: |-
         Vaya a la farmacia hoy y compre las pastillas
         Hoy vaya a la farmacia y compre las pastillas
@@ -374,7 +374,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Vuelva en dos semanas, por favor.
-      tokens: [{surface: Vuelva, lexemes: [{lexeme: volver, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: dos, lexeme: dos, n: 3}, {surface: semanas, lexemes: [{lexeme: semana, base: true}, {lexeme: pl}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      tokens: [{surface: Vuelva, lexemes: [{lexeme: volver, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: dos, lexeme: dos, n: 3}, {surface: semanas, lexemes: [{lexeme: semana, base: true}, {lexeme: pl}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       reverse: |-
         (Vuelva|Regrese|Venga) en dos semanas por favor
         Por favor (vuelva|regrese|venga) en dos semanas
@@ -389,7 +389,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Y ustedes también, coman menos azúcar.
-      tokens: [{surface: Y, lexeme: y}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: también, lexeme: también}, {surface: coman, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: 3pl}]}, {surface: menos, lexeme: menos}, {surface: azúcar, lexemes: [{lexeme: azúcar, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Y, lexeme: y}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: también, lexeme: también}, {surface: coman, lexemes: [{lexeme: comer, base: true}, {lexeme: subj}, {lexeme: 3pl}]}, {surface: menos, lexeme: menos}, {surface: azúcar, lexemes: [{lexeme: azúcar, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         [Y] ustedes también coman menos azúcar
         [Y] coman menos azúcar ustedes también
@@ -449,6 +449,294 @@ sentences:
     en: |-
       (The|Your) linden tea is (fine|okay|OK|good), but you (have to|need to|must) take your pills.
       Linden tea is fine, but you have to take your pills
+- id: s.u18.35
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi primo es muy alto.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: es, lexemes: [
+            {lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: alto, lexemes: [{lexeme: alto, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Mi primo es muy alto
+  translations:
+    en: My cousin is very tall.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.36
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella se sintió mal ayer.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: se, lexeme: se}, {surface: sintió, lexemes: [{lexeme: sentirse, surface: sint, base: true}, {lexeme: pret.3sg, surface: ió}]}, {surface: mal,
+          lexeme: mal}, {surface: ayer, lexeme: ayer}]
+      reverse: |-
+        Ella se sintió mal ayer
+        se sintió mal ayer
+  translations:
+    en: She felt ill yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.37
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hay dos farmacias en el barrio.
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dos, lexeme: dos}, {surface: farmacias, lexemes: [{lexeme: farmacia, surface: farmacia, base: true},
+            {lexeme: pl, surface: s}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true},
+            {lexeme: sg}]}]
+      reverse: Hay dos farmacias en el barrio
+  translations:
+    en: There are two pharmacies in the neighbourhood.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.38
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo descansa ahora.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: descansa, lexemes: [{lexeme: descansar, surface: descans, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: ahora, lexeme: ahora}]
+      reverse: Mi abuelo descansa ahora
+  translations:
+    en: My grandfather is resting now.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.39
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La farmacia está cerca.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{
+              lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cerca, lexeme: cerca}]
+      reverse: La farmacia está cerca
+  translations:
+    en: The pharmacy is (near|nearby|close).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.40
+  node: es.u18.remedios
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú debes descansar.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: debes, lexemes: [{lexeme: deber, surface: deb, base: true}, {lexeme: pres, surface: e}, {lexeme: 2sg, surface: s}]}, {surface: descansar, lexemes: [{lexeme: descansar,
+              base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Tú debes descansar
+        debes descansar
+  translations:
+    en: You (should|must|ought to) rest.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.41
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros debemos llamar a abuela.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: debemos, lexemes: [{lexeme: deber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: llamar, lexemes: [{lexeme: llamar, base: true},
+            {lexeme: inf}]}, {surface: a, lexeme: a}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        (Nosotros|Nosotras) debemos llamar a abuela
+        debemos llamar a abuela
+  translations:
+    en: We (should|must|ought to) call (Grandma|grandmother).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.42
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo descanso después.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: descanso, lexemes: [{lexeme: descansar, base: true}, {lexeme: pres.1sg}]}, {surface: después, lexeme: después}]
+      reverse: |-
+        Yo descanso después
+        descanso después
+  translations:
+    en: I('ll rest| rest| will rest) (afterwards|later).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.43
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: ¿Dónde está la farmacia?
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {
+              lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]}]
+      reverse: Dónde está la farmacia
+  translations:
+    en: Where is the pharmacy?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.44
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo voy a la farmacia.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {
+              lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo voy a la farmacia
+        voy a la farmacia
+  translations:
+    en: (I'm going|I go) to the pharmacy.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.45
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo está mal.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mal, lexeme: mal}]
+      reverse: Mi abuelo está mal
+  translations:
+    en: My grandfather is (not well|unwell|sick|bad).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.46
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él canta muy mal.
+      tokens: [{surface: Él, lexeme: él}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: mal, lexeme: mal}]
+      reverse: |-
+        Él canta muy mal
+        canta muy mal
+  translations:
+    en: He sings very (badly|poorly).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.47
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo es muy alto.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: alto, lexemes: [{lexeme: alto, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Mi abuelo es muy alto
+  translations:
+    en: My grandfather is very tall.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.48
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella descansa porque está mal.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: descansa, lexemes: [{lexeme: descansar, surface: descans, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: porque, lexeme: porque},
+        {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mal, lexeme: mal}]
+      reverse: |-
+        Ella descansa porque está mal
+        descansa porque está mal
+  translations:
+    en: She('s resting| is resting| rests) because she('s not| is not| isn't) well.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.49
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella va a la farmacia.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella va a la farmacia
+        va a la farmacia
+  translations:
+    en: She('s going| is going| goes) to the pharmacy.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.50
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Antes yo era muy alto.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: alto, lexemes: [{lexeme: alto, base: true, n: 5, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Antes yo era muy alto
+  translations:
+    en: (Before, I was|I used to be) very tall.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.51
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi primo es más alto que yo.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: es, lexemes: [
+            {lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: alto, lexemes: [{lexeme: alto, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que,
+          lexeme: que.than}, {surface: yo, lexeme: yo}]
+      reverse: Mi primo es más alto que yo
+  translations:
+    en: My cousin is taller than (I am|me|I).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.52
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo tengo que trabajar hoy.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres.1sg}]}, {surface: que, lexeme: tener-que}, {surface: trabajar, lexemes: [{lexeme: trabajar,
+              base: true}, {lexeme: inf}]}, {surface: hoy, lexeme: hoy}]
+      reverse: |-
+        Yo tengo que trabajar hoy
+        tengo que trabajar hoy
+  translations:
+    en: I (have to|need to|must) work today.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.53
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella tiene que llamar a su abuela.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: tiene, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: tener-que}, {surface: llamar, lexemes: [{lexeme: llamar,
+              base: true}, {lexeme: inf}]}, {surface: a, lexeme: a}, {surface: su, lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true},
+            {lexeme: sg}]}]
+      reverse: |-
+        Ella tiene que llamar a su abuela
+        tiene que llamar a su abuela
+  translations:
+    en: She (has to|needs to|must) call her grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u18
   node: es.u18.story
@@ -485,7 +773,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo me siento bien, Cachita. No tengo que ir.
-          tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: me, lexeme: me}, {surface: siento, lexemes: [{lexeme: sentirse, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien, lexeme: bien}, {surface: Cachita, lexeme: cachita}, {surface: 'No', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: tener-que}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}]
+          tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: me, lexeme: me}, {surface: siento, lexemes: [{lexeme: sentirse, base: true, n: 3}, {lexeme: pres.1sg}]}, {surface: bien, lexeme: bien}, {surface: Cachita, lexeme: cachita}, {surface: 'No', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres.1sg}]}, {surface: que, lexeme: tener-que}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}]
       translations:
         en: I feel fine, Cachita. I don't have to go.
   - line:
@@ -501,7 +789,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Vamos, abuelo. Yo voy también.
-          tokens: [{surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: también, lexeme: también}]
+          tokens: [{surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: también, lexeme: también}]
       translations:
         en: Come on, Grandpa. I'm going too.
   - choose:
@@ -533,7 +821,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y el pecho? ¿Le duele el pecho?
-          tokens: [{surface: Y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pecho, lexemes: [{lexeme: pecho, base: true, n: 3}, {lexeme: sg}]}, {surface: Le, lexeme: le}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pecho, lexemes: [{lexeme: pecho, base: true, n: 7}, {lexeme: sg}]}]
+          tokens: [{surface: Y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pecho, lexemes: [{lexeme: pecho, base: true, n: 3}, {lexeme: sg}]}, {surface: Le, lexeme: le}, {surface: duele, lexemes: [{lexeme: doler, base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pecho, lexemes: [{lexeme: pecho, base: true, n: 7, head: 5, rel: nsubj}, {lexeme: sg}]}]
       translations:
         en: And your chest? Does your chest hurt?
   - line:
@@ -563,7 +851,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Tome esta pastilla por la mañana y camine por la tarde.
-          tokens: [{surface: Tome, lexemes: [{lexeme: tomar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pastilla, lexemes: [{lexeme: pastilla, base: true, n: 3}, {lexeme: sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mañana, lexeme: mañana}, {surface: y, lexeme: y}, {surface: camine, lexemes: [{lexeme: caminar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tarde, lexeme: tarde}]
+          tokens: [{surface: Tome, lexemes: [{lexeme: tomar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pastilla, lexemes: [{lexeme: pastilla, base: true, n: 3}, {lexeme: sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mañana, lexeme: mañana}, {surface: y, lexeme: y}, {surface: camine, lexemes: [{lexeme: caminar, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tarde, lexeme: tarde}]
       translations:
         en: Take this pill in the morning and walk in the afternoon.
   - line:
@@ -571,7 +859,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y el café, doctora? ¿Debo tomar menos café?
-          tokens: [{surface: Y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 3}, {lexeme: sg}]}, {surface: doctora, lexemes: [{lexeme: doctor, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Debo, lexemes: [{lexeme: deber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tomar, lexemes: [{lexeme: tomar, base: true}, {lexeme: inf}]}, {surface: menos, lexeme: menos}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: Y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 3}, {lexeme: sg}]}, {surface: doctora, lexemes: [{lexeme: doctor, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Debo, lexemes: [{lexeme: deber, base: true}, {lexeme: pres.1sg}]}, {surface: tomar, lexemes: [{lexeme: tomar, base: true}, {lexeme: inf}]}, {surface: menos, lexeme: menos}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       translations:
         en: And coffee, Doctor? Should I drink less coffee?
   - line:
@@ -592,7 +880,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Aquí tiene la receta. Vaya a la farmacia hoy.
-          tokens: [{surface: Aquí, lexeme: aquí}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: receta, lexemes: [{lexeme: receta, base: true, n: 4}, {lexeme: sg}]}, {surface: Vaya, lexemes: [{lexeme: ir, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true, n: 8}, {lexeme: sg}]}, {surface: hoy, lexeme: hoy}]
+          tokens: [{surface: Aquí, lexeme: aquí}, {surface: tiene, lexemes: [{lexeme: tener, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: receta, lexemes: [{lexeme: receta, base: true, n: 4, head: 2, rel: obj}, {lexeme: sg}]}, {surface: Vaya, lexemes: [{lexeme: ir, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true, n: 8}, {lexeme: sg}]}, {surface: hoy, lexeme: hoy}]
       translations:
         en: Here's the prescription. Go to the pharmacy today.
   - choose:
@@ -616,7 +904,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Que tengo que tomar una pastilla y caminar.
-          tokens: [{surface: Que, lexeme: que}, {surface: tengo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: tener-que}, {surface: tomar, lexemes: [{lexeme: tomar, base: true}, {lexeme: inf}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pastilla, lexemes: [{lexeme: pastilla, base: true, n: 6}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: caminar, lexemes: [{lexeme: caminar, base: true}, {lexeme: inf}]}]
+          tokens: [{surface: Que, lexeme: que}, {surface: tengo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres.1sg}]}, {surface: que, lexeme: tener-que}, {surface: tomar, lexemes: [{lexeme: tomar, base: true}, {lexeme: inf}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pastilla, lexemes: [{lexeme: pastilla, base: true, n: 6}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: caminar, lexemes: [{lexeme: caminar, base: true}, {lexeme: inf}]}]
       translations:
         en: That I have to take a pill and walk.
   - line:
@@ -624,7 +912,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Muy bien. Y yo te voy a hacer un cocimiento.
-          tokens: [{surface: Muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: hacer, lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cocimiento, lexemes: [{lexeme: cocimiento, base: true, n: 10}, {lexeme: sg}]}]
+          tokens: [{surface: Muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres.1sg}]}, {surface: a, lexeme: a}, {surface: hacer, lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cocimiento, lexemes: [{lexeme: cocimiento, base: true, n: 10}, {lexeme: sg}]}]
       translations:
         en: Very good. And I'm going to make you an herbal tea.
   - line:
@@ -632,7 +920,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Un cocimiento? Cachita, ¡yo quiero un cafecito!
-          tokens: [{surface: Un, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cocimiento, lexemes: [{lexeme: cocimiento, base: true, n: 2}, {lexeme: sg}]}, {surface: Cachita, lexeme: cachita}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 7}, {lexeme: sg}]}]
+          tokens: [{surface: Un, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cocimiento, lexemes: [{lexeme: cocimiento, base: true, n: 2}, {lexeme: sg}]}, {surface: Cachita, lexeme: cachita}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 7}, {lexeme: sg}]}]
       translations:
         en: An herbal tea? Cachita, I want a cafecito!
   - line:
@@ -640,7 +928,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuelo, la doctora dice que por la noche no.
-          tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: doctora, lexemes: [{lexeme: doctor, base: true, n: 3}, {lexeme: fem}, {lexeme: sg}]}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: por, lexeme: por, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 8}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}]
+          tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true, n: 1, head: 4, rel: vocative}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: doctora, lexemes: [{lexeme: doctor, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: fem}, {lexeme: sg}]}, {surface: dice, lexemes: [{lexeme: decir, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: por, lexeme: por, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 8}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}]
       translations:
         en: Grandpa, the doctor says not at night.
   - choose:

@@ -1,10 +1,20 @@
 # 0172. What is taught: knowing a rule, not a word's form
 
-- Status: Proposed (a first draft, the start of a longer project)
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0172 …"). It is a first
+  draft, the start of a longer project.
+- Amended 2026-12-22 (below, Proposed: the owner approved both points; how they are built is for review): a letter's
+  shapes are one letter, and one word's own quirk asks for no second word (#242).
+- Amended 2026-12-25 (below; Accepted, the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)): two
+  words may share a quirk, and an ending that writes nothing on words never without it has no gate (#242).
+- Amended 2026-12-30 (last section, Proposed; nothing of it is built): agreement, what a head marks, and order, as rules
+  with a memory of their own (§8's last step, #756).
 - Built (§8): step 1 (`nabu atoms`), steps 2 and 3 for chg (`rule:chg-linking-vowel`; every atom on two words of
   each track) and step 4 (atoms traced in core, `Realisation.allomorphs` and `Spelled.atoms`; each sentence's
-  `atoms` in the bundles of the courses with gate sentences, chg and jv, format 15); of §2, the fold's `supplied`,
-  which ADR 0173 reads. Not built: a memory per atom (step 5), the cards of §4 (step 6), uz and the other courses.
+  `atoms` in the bundles of the courses with gate sentences, then chg and jv, since every course, format 15); of §2, the fold's `supplied`,
+  which ADR 0173 reads; step 5, a memory per atom (core `replayAtoms`, learner/atoms.ts): a projection of its own over
+  the log and the bundle, since the learner state's fold reads no bundle and copies its state at every event. Nothing
+  asks it yet. Not built: the cards of §4 (step 6), the simulation and the planner (step 7).
 - Date: 2026-12-09
 - Builds on [0146](0146-what-is-learned.md) (learned means every part no rule gives; a rule's parts are its branches,
   each shown on two lexemes never seen in that form; seen is logged), [0158](0158-morphology-is-merging-lexemes.md)
@@ -257,6 +267,9 @@ comes first (question 8).
    closed-first, with oǧul and köŋül brought onto it: the fleeting vowel had no word there.
 4. **Atoms traced** in core and shipped in the bundle, orthography's and reading's with them.
 5. **The fold:** memory per atom; established, known; seen pairs keyed by atom.
+   Done 2026-12-27 for allomorphs, affixes, rules' branches and spellings, as a projection beside the fold. A reading's
+   atoms have none (a typed answer writes no reading). A miss is pinned only where the sentence has one atom of the
+   missed lexeme; a sound change's never is, for it names no lexeme. The grades are FSRS's Good and Again (REVIEW).
 6. **Cards:** build on a new host first (stage 5, never built), then meet and tell apart, then the composer's goal.
 7. **The simulation and the planner**, tuned only against it.
 8. **Morphotactics and phrase rules**, as the merge states them (§4).
@@ -307,10 +320,40 @@ comes first (question 8).
   NumType from its parts; the unit stands in a stem stored for what follows it, tleta- before -3sh). A teen's token
   lists -3sh (`{lexeme: tleta3sh, base: true}, {lexeme: ta3sh}`), so -3shar is one atom, `lexeme:ta3sh|form=عْشَر`,
   written on the nine teens of each track. Built 2026-12-17: core composes a base before its affix head in the form it
-  stores for what follows (`forms` with `before`, conformance/compose.json `compose/stem-before-affix`), and a token
+  stores for what follows (`forms` with `before`, packages/katantra/vectors/compose.json `compose/stem-before-affix`), and a token
   that lists all of a composite's parts but one realises that part merged with them (`realiseToken`,
-  conformance/realise.json `realise/token/composite-part-listed*`). The teens' forms, readings and clips are
+  packages/katantra/vectors/realise.json `realise/token/composite-part-listed*`). The teens' forms, readings and clips are
   unchanged. Where the -ta- goes (stem or ending: 7da3sh and tna3sh have none) is REVIEW.
+
+## Amendment of 2026-12-22 (Proposed; issue #242)
+
+The owner's two answers to the questions on #242, as relayed by the session that asked them (no comment of the owner's
+own says so yet): yes, state in the data that a final letter is a shape of its ordinary one, for all five (ך ם ן ף ץ of
+כ מ נ פ צ); and yes, state that the reading of יהוה is that word's own quirk. The mechanism below is the proposal.
+
+- **A letter in two shapes is one letter.** A profile's `shapes` gives each letter that is another shape of one its
+  ordinary letter (`{ך: כ, …}`). A reading atom is named by the ordinary letter, so ך said k and כ said k are one atom,
+  `reading:tiberian|כ=k`, and a word that shows either is its host. Nothing said it before: a profile's `spell` maps ך
+  to כ and back, but says there where each is written, and a `map` may as well trade two letters.
+- **Only the reading side.** `spell`'s atoms keep the shape they take (`…:ך`): each names a rule's place, and where a
+  final form is written is what those atoms are. No two of them differ by shape alone.
+- **One word's own quirk.** A lexeme's `quirks` lists the atoms that are its own though a rule or a scheme states them:
+  יהוה's `rule:hbo-qere|adonay` and its two readings; and נתן's `rule:hbo-assimilation|nun` (its nun goes into the ת of
+  its endings, נָתַתִּי), which the owner ruled an irregular verb's on 2026-12-23. It extends what already holds of a rule whose every host is
+  closed-class or one lexeme (ADR 0173 §5) to a reading and to a word the owner names. `nabu atoms` calls such an atom
+  `quirk`, which is not short, and no gate asks it of a second word. It holds only while no other word takes the atom:
+  else the atom counts as any other, and the report notes it. A word gets one by the owner's call, never to make a
+  count drop.
+- **Nothing a learner has changes.** Neither key is in a bundle, and hbo's bundle came out the same byte for byte. The
+  ids that are gone (`reading:tiberian|ך=k`, `=kk`, `=ḵ`) were never a gate's target, so no stored event names one and
+  none needs an alias. An orthography whose reading atoms are gated would need one before it states `shapes`.
+- **A pattern and an exception under one branch are two atoms.** For a day (#613) נתן's nun shared its branch with what
+  every verb does, a last letter written once with the same letter of its ending (מַתִּי, כָּרַתָּ, נָתַנּוּ), so מַתִּי would have
+  stood for נָתַתִּי. That is now `rule:hbo-ending-once|once`; the branch `nun` is נתן's alone, as it was before #613. No
+  gate asked the shared branch and no memory per branch is kept yet (§8, step 5), so no stored event names either.
+- **Greek's ς** is a shape of σ too, but states nothing yet: Attic's scheme has no relation (`of`), so no atom would
+  read it.
+- Built the same day for hbo: atoms short 4 → 0 (main) and 1 → 0 (closed-first). No other course states either key.
 
 ## Consequences
 
@@ -323,3 +366,178 @@ comes first (question 8).
 - The bundle grows by each cell's atoms; preparation time is measured (test:perf) before format 14 lands.
 - Every number here (two hosts, the priors, the planner's weights) is a guess until the simulation and real logs
   say otherwise.
+
+## Amendment of 2026-12-25 (Accepted; issue #242)
+
+The owner's answers to two questions about Hebrew, as relayed by the session that asked them (no comment of the owner's
+own says so yet). The mechanism is the proposal.
+
+- **A quirk may be shared.** Two entries may state the same atom: `rule:hbo-short-tsere|suffix`, the vowel that בֵּן and
+  שֵׁם lose before a suffix (בְּנִי, שְׁמִי), which no other noun of the course has. An atom is a quirk where every word that
+  takes it states it; one word more, and it is a rule as any other, and the report notes it. Like one word's quirk it
+  is set aside with its words until the composer gates open-class lexemes (ADR 0173 §5).
+- **An ending that writes nothing, on words that never stand without it, has no gate.** מַיִם, שָׁמַיִם, פָּנִים and רַחֲמִים have
+  no singular: nothing in them shows the plural that is merged, and there is nothing to choose, so no sentence could
+  ask it. Core names the allomorphs that write nothing (`atomInventory`'s `silent`); a word that never stands without
+  one is one whose every complete form has it, by its own cells (`cells`, a defective paradigm). The ending is asked of
+  the words left: of none, it is no target; of one, it is that word's own (אֱלֹהִים, God or gods); of two or more, it is
+  gated as before. Of the 15 courses' endings only this one changes.
+
+**The lints of §1 and §1a** are built since 2026-12-27 (`nabu.compiler.gates.rule_lints`), over every kind of atom. Both
+warnings leave out what `nabu atoms` calls not short (`paired`, `closed`, `quirk`, `gap`); they become errors once the
+courses have none. `rule.repeated-alternation` lists alternations chosen by sound alone: the classes several case
+endings share are a declension's table, one rule already.
+
+**The words a build card asks** (§4, 3) are found by the compiler since 2026-12-28 (`nabu.compiler.builds`), for a
+course that switches them on (`builds: true`: chg and uz), and ship in a unit's `builds` (bundle format 25). What §4
+left open is settled so, each REVIEW:
+
+- **Which words.** For each atom the track's gates test, up to four words, those of the fewest endings first. Two
+  establish an atom; one whose answer was shown is new no more, so there are as many again.
+- **Never a gate's.** A card shows its answer, so a word a gate asks an atom on (or writes in that form) is left to it.
+- **Endings met on a word of its kind.** The track's lessons write the same endings, by then, on another word of its part
+  of speech, with the same values of its own and a semantic class in common where it has any. The rules alone put any
+  ending on any word of a part of speech: uz *birinchiroq*, "more first".
+- **What an orthography shows** is worked out by putting something else in the atom's place, as §4 asks. A rule's branch:
+  the word made again by the language without that branch. An ending chosen by sound: another of its forms is written
+  otherwise. chg's -lar and -lär after a person are one spelling in Arabic letters, so neither is asked there.
+- **No phrase's word** (qïl- of ʿazm qïl-, its noun unsaid), and none in a release build until a sample can be read.
+- Not asked at all: an atom left no word by these (a listed stem's; uz's voicing, on the one word its gate asks), and
+  the endings that merge onto more than a paradigm lists (chg's copula). Spellings and readings are left out.
+
+**The card** (`word-build`, 2026-12-28): a word's parts as a sum and a field, no sentence around them, graded as any typed
+word; its endings are credited, its own word being given. A lesson or a review has one slot for it, beside the built
+word's of ADR 0152, taken once the typed sentences have theirs and only where the session can still come near its target.
+`wordsToBuild` offers words whose lesson is done, whose own word is recognized and whose endings were each read right, for
+an atom not yet established that the learner never met on that word: the atoms fewest words have shown come first (§6).
+A sound change stands for no lexeme of the answer, so a word built right shows it too. The planner is given the atoms'
+memories, which the learner state does not hold: the app reads them from the course's log as a session opens. In a
+simulated month (gates open, main track) an able learner established 10 of uz's 31 atoms and 13 of chg's 58 where sessions
+without the card reached one, their success within three points; a weak learner shows hardly any. Tuning it is step 7.
+
+**Telling apart** (`tell-apart`, 2026-12-28): a word the lessons write, its parts as a sum, and two to four ways to write it
+that differ only where one atom comes out: *parkka*, *parkga*. What it is not is the engine's to say (`rivals`: the word made
+again with another form of the ending, or without the rule's branch), so a card is made only where a rule changed
+something: of an ending that stays as it is (*kitobga*) nothing is asked, and between two options the changed one is always
+right. Mixing words that change with words that do not would mend that, and is left open (REVIEW). It comes once the
+word and its endings are recognized, for an atom neither told apart nor shown yet, one a session. The right one chosen
+on a first try is kept as `told`: known by sight, it establishes and maintains nothing, and puts the rule's words to build
+first. It credits no lexeme, for every option has the same ones. A simulated month (four learners each, gates open) keeps
+its success within two points. The able learner established 9 of uz's 31 atoms with the card and 9 without, but 13 of chg's
+58 with it and 17.5 without: a simulated learner gains nothing from telling words apart, so there the card only takes places
+from others. When it should give way is step 7's.
+
+**Meeting** (2026-12-28) is no card of its own, which would have nothing to answer: the words stand at the head of the card
+that tells one apart (`like`, `unlike`), each beside its own word: *qoshiq, qoshiqqa*, then *bozor, bozorga*, over the
+question how *qishloq* goes. One or two take the atom; the one that does not has the same endings where a word met by then
+does, else the same ending among others, else there is none. Nothing states the rule. The question waits for the lesson by
+which another word that takes the atom is written, so that there is always one to look at where the track has two (uz: all
+59 of its words to tell apart, 46 of them with one that does not; chg: 156 of 157, and 139). The words count as seen, and
+credit nothing.
+
+**Using** (2026-12-28): the composer already puts rules on words the lessons never do (uz: 299 of 1,129 composed sentences; chg:
+485 of 2,122), so it is given no goal of its own. The compiler says which
+atoms each composed sentence uses on a new word (`atoms`, where rules alone give the word and the orthography shows the
+rule), and the planner takes the one whose atom has the fewest words shown, as a `transform` card in the slot of the word
+built. It comes only once the rule was shown on a word built, where the course has one to build: a whole sentence is missed
+more easily, and a word missed is new no more. Asked before that, the able learner on uz's closed-first track established 2
+atoms in a simulated month, not 5. In this order (six learners each) the card moves little but on chg's closed-first
+track, where the able learner established 11 atoms and not 8; elsewhere the difference is one atom at most either way, and
+success stays within a point. Phrase rules (agreement, government) are not asked yet: that is §8's last step.
+
+**The simulated learner of rules** (step 7, 2026-12-28; `rules` in core's test/simulator.ts): knowing an atom, they write it
+on any word; not knowing it, they recall the word's form as they met it, else guess. Each new word met with an atom may
+give them the rule, one they supplied or told apart three times as likely as one they read. The numbers are guesses
+(REVIEW). They answer two questions, over months of six learners each on uz and chg, both
+tracks, able (1.3) and weak (0.4):
+
+- *Is "established" true?* Mostly: about nine in ten of the atoms the app calls established were known to the learner. It
+  is late rather than wrong: uz's able learner knows about 16 atoms after a month, and had shown 1 to 3.
+- *What holds it back?* Room, and asking too soon. Words to build were there to ask from the second week, but a session took
+  one only where it could and still reach its target success, about one in five; and of those built only 25 to 40% came
+  out right. So the two slots that ask a rule may now bring a session's expected success 5 points under its target
+  (`RULE_SLACK`), and of the atoms shown on equally few words the one met on the most comes first.
+
+Atoms the able learner establishes in a month, and first tries right:
+
+| track | before | now |
+|---|---|---|
+| uz, main | 3.3 (77.5%) | 5.8 (76.5%) |
+| uz, closed-first | 1.2 (78.2%) | 4.3 (77.0%) |
+| chg, main | 7.2 (76.5%) | 8.5 (74.5%) |
+| chg, closed-first | 2.3 (79.3%) | 2.8 (78.4%) |
+
+The weak learner is asked a few more words (5 to 14 a month, not 3 to 11) and loses up to two points of success. Taking the
+slot whatever it costs would show more still on uz (7.2 and 6.0 before the new order), but it asks the weak learner as
+much as the able one: some 30 words a month, most of them wrong.
+
+What is left of §8 is [#600](https://github.com/iwsfutcmd/nabu/issues/600).
+
+## Amendment of 2026-12-30 (Proposed; issue #756)
+
+§8's last step: the rules of phrases and of order. Drafted by a session and ruled on by nobody yet; the three questions at
+its end are the owner's. Nothing is built.
+
+**What is a rule here, and what is a word's own.** §1's line holds: what the data derives is a rule's, what an entry lists
+is the lexeme's. So
+
+| what a sentence needs | where it is stated | whose |
+|---|---|---|
+| the adjective takes its noun's gender | `phrase` role, `agrees` | a rule: `phrase:amod\|Gender` |
+| the verb takes its subject's person | `phrase` role, `marks` | a rule: `phrase:nsubj\|Person` |
+| a subject stands in the nominative | `phrase` role, `as` | a rule: `phrase:nsubj\|as` |
+| sk *s* takes the instrumental, bar *helfn* the dative | the entry's own case or `frame` | the word's: a part of the lexeme, as its gender is |
+| the case after the plural and the possessor (uz -lar-im-ga) | `on.outside` | a rule: `order:dat` |
+| the adjective before its noun | the role's `at` | a rule: `phrase:amod\|at` |
+| the verb second (bar), the verb last (uz) | nowhere | not taught as a rule until the merge states it (§4) |
+
+- **One atom a relation and a feature**, not a relation alone: a learner may have number right and gender wrong, and the
+  grade tells them apart already (`swappedValues`). Not one a value either: which ending says the feminine is the
+  ending's atom (`lexeme:fem`), and this one is that the noun decided it.
+- **No atom where nothing is at stake:** a role with no `at` (es *casa grande*, *gran casa*) teaches no order, and a feature
+  the dependent never shows differently teaches no agreement. `as` and `at` count only where a competitor would be
+  written otherwise (§4's "asked only where an orthography shows it").
+- **One language's clauses are one atom.** bar's two adjective clauses (the plural, which shows no gender, and the rest) both say the
+  adjective agrees; they are its range, as an ending's allomorphs are (the ruling of 2026-12-15).
+
+**What a new instance is** (the question #756 leaves to be settled). For an ending it is a word never seen with it. Here it is
+**a pair of words never seen together in that relation**: *a groaßer Hund* is new to one who has met *groaß* on *Haus* and
+*Hund* after *kloan*. Both words, and the ending itself, may be old: had they to be new too, a miss would not say
+which was missing.
+
+**Two instances establish it, of two different values.** Endings need only two hosts, for each ending is an atom of its own. A
+learner who always writes -a has two new feminine pairs right and knows nothing of agreement. So the second instance
+must take another value than the first: a feminine and a neuter, a *du* and a *sie*. One of the two may be the
+unmarked value, but not both. Each on a later date than the last, as ever.
+
+**Who gets the credit.** The dependent's or head's ending is credited as today. The phrase atom is credited beside it, on the
+same answer, where the learner supplied the ending and the pair was new. A miss is the phrase atom's only where the
+ending written is a real one of that feature with the wrong value (*kloans* for *kloaner* before *Hund*); an
+ending misspelled is the ending's miss. This changes no lexeme's credit.
+
+**Where it is asked.** In sentences only (§4): in gates, in composed sentences and in the typing of lessons. No build card and no
+card of its own.
+
+**What the gates hold already** (counted 2026-12-30 by a throwaway script in eleven courses, by track): of the 61 relations its tracks' lessons use, 42 have two new pairs of two endings in the gate
+sentences written for other targets. The 19 that do not are reflexive pronouns, predicates, auxiliaries, jv's honour (which the
+script does not read) and adjectives in es, hbo, apc and mr. The counts are rough, and low where a head cannot be found
+(next point), but they say that most of this costs
+no new sentence.
+
+**What stands in the way.** An instance is read off a sentence's heads, and agreement proves none: `findHeads` finds no
+`amod` in bar or mr and one in sk. Place proves those before their noun (`disagreements`, #770); an adjective after its
+noun (es, hbo, apc) must be stated in the source, or found by a rule not written yet. So the first step is heads,
+not cards.
+
+**Order of work**, once accepted: (1) an attributive adjective's and an article's head found by place in core, the rest
+stated, `nabu heads` listing every one that agrees and has none; (2) the atoms named in core and counted by `nabu atoms`;
+(3) the memory in `replayAtoms` and gates that test them, with sentences for what is short; (4) the planner's choice of
+composed sentences by them. The simulated learner of step 7 judges (3) and (4), as it did the endings.
+
+**For the owner:**
+
+1. Is an instance a new pair of words, the words and the ending themselves being old?
+2. Must the two instances take different values?
+3. Is the case a preposition or a verb asks for the word's own, learned with it, and no rule?
+
+The draft's answer to each is yes.

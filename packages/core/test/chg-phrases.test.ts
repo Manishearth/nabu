@@ -1,5 +1,5 @@
 /**
- * Merging across words in Chaghatay (lexicons/chg `phrase`): a subject marks its person and number on its head
+ * Merging across words in Chaghatay (packages/katantra/languages/chg `phrase`): a subject marks its person and number on its head
  * (`marks`, head-marking agreement), on a finite verb's person ending and on a predicate's copula, as the course
  * writes them (Schluessel 2018, 4.3 and 6.3.1).
  */
@@ -9,17 +9,18 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { realisePhrase, type PhraseWord } from "../src/lexicon/index.ts";
 import { lexiconCourse, rulesExplorer, type LexiconSource, type RulesExplorer } from "../src/lesson/index.ts";
+import { readProfile } from "../scripts/read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const read = (path: string): unknown => parse(readFileSync(resolve(ROOT, path), "utf8")) as unknown;
 const numberingSystems = JSON.parse(readFileSync(resolve(ROOT, "packages/i18n/src/generated/numbering-systems.json"), "utf8")) as Record<string, string>;
 const SOURCE = {
-  lexemes: read("lexicons/chg/lexemes.yaml"),
-  language: read("lexicons/chg/language.yaml"),
+  lexemes: read("packages/katantra/languages/chg/lexemes.yaml"),
+  language: read("packages/katantra/languages/chg/language.yaml"),
   profiles: {
-    "chg-Arab/standard": read("profiles/chg-Arab.standard.yaml"),
-    "chg-Latn/schluessel": read("profiles/chg-Latn.schluessel.yaml"),
-    "en-Latn/standard": read("profiles/en-Latn.standard.yaml"),
+    "chg-Arab/standard": readProfile("chg-Arab/standard"),
+    "chg-Latn/schluessel": readProfile("chg-Latn/schluessel"),
+    "en-Latn/standard": readProfile("en-Latn/standard"),
   },
 } as LexiconSource;
 

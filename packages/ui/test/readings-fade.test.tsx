@@ -4,12 +4,11 @@
  * a lesson or story that shows readings so. Cantonese and Chaghatay start that way.
  */
 import { allSentences, createGrader, sampleExercise, seededRng, start, step, type Exercise, type Outcome, type Response } from "@nabu/core/lesson";
+import { readProfile } from "@nabu/core/read-profile";
 import { allStories, startStory, storyScript } from "@nabu/core/story";
 import type { OrthographyProfile, SchemeId, TaggedText } from "@nabu/schema";
-import { readFileSync } from "node:fs";
 import type { JSX } from "react";
 import { describe, expect, it } from "vitest";
-import { parse } from "yaml";
 import { DEMO_ORTHOGRAPHIES } from "../src/demo/profiles.ts";
 import { ChoiceWords, FadeReadings, WordStatusProvider } from "../src/marks.tsx";
 import { useDisplay, type DisplayChoice } from "../src/player/Display.tsx";
@@ -27,7 +26,7 @@ const JYUTPING = "jyutping" as SchemeId;
 const ORTH = "yue-Hant-HK/standard";
 const yue = DEMO_ORTHOGRAPHIES.get(ORTH);
 const lzh = DEMO_ORTHOGRAPHIES.get("lzh-Hant/standard");
-const chg = parse(readFileSync(new URL("../../../profiles/chg-Arab.standard.yaml", import.meta.url), "utf8")) as OrthographyProfile;
+const chg = readProfile("chg-Arab/standard");
 const course = loadCourse("yue");
 
 const word = (surface: string, jyutping: string, lexeme: string): TaggedText["tokens"][number] => {
@@ -80,8 +79,8 @@ describe("readings before the learner chooses (ADR 0131)", () => {
 });
 
 describe("on-demand readings (peek mode)", () => {
-  const mr = parse(readFileSync(new URL("../../../profiles/mr-Deva.standard.yaml", import.meta.url), "utf8")) as OrthographyProfile;
-  const yueLatn = parse(readFileSync(new URL("../../../profiles/yue-Latn.jyutping.yaml", import.meta.url), "utf8")) as OrthographyProfile;
+  const mr = readProfile("mr-Deva/standard");
+  const yueLatn = readProfile("yue-Latn/jyutping");
   const MR_SCHEME = "marathi-transcription" as SchemeId;
 
   const ControlFor = ({

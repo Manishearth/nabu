@@ -4,10 +4,10 @@
  * not eligible), `grade` turns a response into an outcome. Randomness comes
  * from the injected seeded Rng only.
  */
-import type { BundleComposed, BundleLabel, BundleLexeme, BundleSentence, LexemeId, PartId, Persons, Question, SchemeId, Skill, TaggedText, Token, UdFeatures } from "@nabu/schema";
+import type { BundleBuild, BundleComposed, BundleContrast, BundleLabel, BundleLexeme, BundleSentence, LexemeId, PartId, Persons, Question, SchemeId, Skill, TaggedText, Token, UdFeatures } from "@nabu/schema";
 import { literalAccept } from "../accept/notation.ts";
 import { glossUnits } from "../match/gloss.ts";
-import { compileAcceptSet, grade, type CompiledAcceptSet } from "../match/grade.ts";
+import { compileAcceptSet, grade, lexiconKey, type CompiledAcceptSet } from "../match/grade.ts";
 import { readingProjection, readingTag } from "../profile/schemes.ts";
 import { attestedMarks, gradeReading, gradeVowels, hasVowelMarks, letterVariants, readingFeatures, schemeSpelling, toneVariants, transcribable, typedByProfile, vocalizationVariants, withoutMarks, type OptionalBefore, type VowelMarks } from "../match/pronounce.ts";
 import { graphemes } from "../text/graphemes.ts";
@@ -33,7 +33,7 @@ import type {
   MatchPairs,
   MinimalPair,
   Outcome,
-  PartsWhole,
+  PartsWhole, WordBuild, TellApart, MetWord,
   ReadingDisambiguation,
   SkillRef,
   Transcribe,
@@ -141,6 +141,11 @@ export const TEMPLATES: Readonly<Record<TemplateId, TemplateInfo>> = {
   // Taken apart: several picks among a few, as hard as a sentence arranged from tiles. Guesses, until
   // answers say otherwise (REVIEW on real logs). One of each a session.
   "parts-whole": { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 0.2, perSession: 1 },
+  // The same with a word the learner has never seen so (ADR 0172 §4), and no sentence to help: a little harder. A guess
+  // (REVIEW on real logs).
+  "word-build": { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 0.4, perSession: 1 },
+  // A word among what a learner who does not know its rule would write: a choice of two to four. A guess (REVIEW).
+  "tell-apart": { facet: "recognize", modality: { audioOut: false, mic: false, input: "choice" }, prior: 0, perSession: 1 },
   "whole-parts": { facet: "recognize", modality: { audioOut: false, mic: false, input: "tiles" }, prior: 0.0, perSession: 1 },
   // Sentences composed by the rules (ADR 0171). A transformation shows the sentence and asks only what the change
   // makes of it: easier than typing a sentence from its meaning, harder than a word from its parts. Typing a
@@ -495,7 +500,7 @@ const capitalized = (course: CourseView, text: TaggedText): boolean => {
 };
 
 /** Places `answer` among `others` at a random position. */
-const withAnswer = <T>(ctx: MakeContext, answer: T, others: readonly T[]): { readonly options: readonly T[]; readonly answer: number } => {
+const withAnswer = <T>(ctx: Pick<MakeContext, "rng">, answer: T, others: readonly T[]): { readonly options: readonly T[]; readonly answer: number } => {
   const at = ctx.rng.int(others.length + 1);
   return { options: [...others.slice(0, at), answer, ...others.slice(at)], answer: at };
 };
@@ -1447,6 +1452,45 @@ export const makePartsWhole = (ctx: MakeContext, s: BundleSentence): PartsWhole 
 };
 
 /**
+ * A word the course never writes, to be built from its parts (ADR 0172 §4, 3). None where the orthography asks
+ * nothing of it, where a part cannot be named, or where a word the card shows would be taken for it.
+ */
+export const makeWordBuild = (course: CourseView, build: BundleBuild): WordBuild | undefined => {
+  const { orthography } = course;
+  const form = build.forms[orthography];
+  const token = form?.text.tokens[0];
+  if (form === undefined || token === undefined) return undefined;
+  const wordParts = wordPartsOf(course, token);
+  if (wordParts === undefined || formsOf(wordParts, new Set(build.parts)).length === 0) return undefined;
+  const set = compileAcceptSet(form.accept, profileOf(course, orthography));
+  if (!set.ok) return undefined;
+  const { words: lexicon, inflected, forms } = spellingsIn(course, orthography);
+  if (wordParts.some((p) => p.text !== undefined && isCorrect(grade(set.value, surfaceOf(p.text), { lexicon, inflected, forms }).verdict))) return undefined;
+  return { template: "word-build", id: id("word-build", build.id), item: build.id, parts: build.parts, orthography, wordParts, whole: form.text, accept: form.accept };
+};
+
+/** A word to tell apart from what it is not (ADR 0172 §4, 2). None where the orthography shows no difference, or a part cannot be named. */
+export const makeTellApart = (course: CourseView, contrast: BundleContrast, rng: Rng): TellApart | undefined => {
+  const { orthography } = course;
+  const form = contrast.forms[orthography];
+  const token = form?.text.tokens[0];
+  if (form === undefined || token === undefined) return undefined;
+  const wordParts = wordPartsOf(course, token);
+  if (wordParts === undefined) return undefined;
+  const metWord = (text: TaggedText): MetWord | undefined => {
+    const [word] = text.tokens;
+    const base = word === undefined ? undefined : wordPartsOf(course, word)?.find((p) => p.base === true)?.text;
+    return base === undefined ? undefined : { base, whole: text };
+  };
+  const like = (form.like ?? []).flatMap((x) => metWord(x) ?? []);
+  const unlike = form.unlike === undefined ? undefined : metWord(form.unlike);
+  const meet = like.length === 0 ? undefined : { like, ...(unlike === undefined ? {} : { unlike }) };
+  const correct: TaggedText = { ...form.text, tokens: [stripRuby(token)] };
+  const { options, answer } = withAnswer({ rng }, correct, rng.shuffle([...form.others]).slice(0, 3));
+  return { template: "tell-apart", id: id("tell-apart", contrast.id), item: contrast.id, parts: contrast.parts, orthography, ...(meet === undefined ? {} : { meet }), wordParts, options, answer };
+};
+
+/**
  * The values a named form adds to a word of a part of speech: those that are not the cell its
  * lexemes are cited in (the lexicon's `bare`; all of them where the language names no such cell).
  * "Feminine" adds the feminine; "feminine plural", the feminine and the plural.
@@ -1658,9 +1702,15 @@ export const makeWholeParts = (ctx: MakeContext, s: BundleSentence): WholeParts 
 
 // ------------------------------------------------------------------------------------ spelling choice
 
-/** A word's other spellings of its sound in the course (`otherSpellings`): what a spelling card offers it among. */
-const soundAlikeSpellings = (ctx: MakeContext, token: Token): readonly string[] =>
-  otherSpellings(profileOf(ctx.course, ctx.course.orthography), token, courseHomophones(ctx.course));
+/**
+ * A word's other spellings of its sound in the course (`otherSpellings`): what a spelling card offers
+ * it among; none by a correspondence free in the forms the course stands it in (names, `freeIn`).
+ */
+const soundAlikeSpellings = (ctx: MakeContext, token: Token): readonly string[] => {
+  const profile = profileOf(ctx.course, ctx.course.orthography);
+  const forms = profile.projection?.from === "spelling" && profile.projection.byForm ? spellingsIn(ctx.course, ctx.course.orthography).forms.get(lexiconKey(profile, token.surface)) : undefined;
+  return otherSpellings(profile, token, courseHomophones(ctx.course), forms);
+};
 
 /**
  * Which spelling of a word fits the gap (ADR 0142, 0148): the sentence with the word left out, what
@@ -2431,14 +2481,18 @@ const wordOf = (text: TaggedText, lexeme: LexemeId, changed: readonly number[] =
  * produce, with a translation.
  */
 export const makeTransform = (ctx: MakeContext, s: BundleSentence): Transform | undefined => {
-  const form = formOf(ctx.course, s);
-  const translation = translationOf(ctx.course, s);
-  if (!s.production || form === undefined || translation === undefined) return undefined;
   const found = composedOf(ctx, s);
-  if (found === undefined) return undefined;
-  const { c, form: composed } = found;
+  return found === undefined ? undefined : transformInto(ctx.course, s, found.c);
+};
+
+/** The transformation of a sentence into one composed from it. */
+export const transformInto = (course: CourseView, s: BundleSentence, c: BundleComposed): Transform | undefined => {
+  const form = formOf(course, s);
+  const translation = translationOf(course, s);
+  const composed = c.forms[course.orthography];
+  if (!s.production || form === undefined || translation === undefined || composed === undefined) return undefined;
   const word = wordOf(form.text, c.swap.replaced, composed.changed);
-  const about = distinctGloss(ctx.course, c.swap.lexeme);
+  const about = distinctGloss(course, c.swap.lexeme);
   if (word === undefined || about === undefined) return undefined;
   return {
     template: "transform",
@@ -2446,16 +2500,17 @@ export const makeTransform = (ctx: MakeContext, s: BundleSentence): Transform | 
     item: s.id,
     composed: c.id,
     parts: c.parts,
-    orthography: ctx.course.orthography,
+    orthography: course.orthography,
     prompt: form.text,
     translation: translation.text,
-    ...composedPromptTagsOf(ctx.course, s, c),
+    ...composedPromptTagsOf(course, s, c),
     word,
     about,
     swap: { replaced: c.swap.replaced, lexeme: c.swap.lexeme },
     accept: composed.reverse,
     canonical: composed.text,
     changed: composed.changed,
+    ...(c.swap.absurd === true && { absurd: true as const }),
   };
 };
 
@@ -2551,6 +2606,7 @@ export const makeComposeGloss = (ctx: MakeContext, s: BundleSentence): ComposeGl
     ...promptLevel(ctx.course, { ...s, id: c.id, tags: c.tags ?? [] }),
     accept: form.reverse,
     canonical: form.text,
+    ...(c.swap.absurd === true && { absurd: true as const }),
   };
 };
 
@@ -2641,6 +2697,7 @@ export const gradeExercise = (ex: Exercise, response: Response, grader: Grader):
     case "choose-translation":
     case "gap-fill":
     case "spelling-choice":
+    case "tell-apart":
     case "char-read":
     case "reading-feature":
     case "reading-disambiguation":
@@ -2717,6 +2774,7 @@ export const gradeExercise = (ex: Exercise, response: Response, grader: Grader):
         ? graded(grader, ex, `${surfaceOf(ex.before)}${response.text}${surfaceOf(ex.after)}`, ex.canonical)
         : mismatch(ex, response);
     case "parts-whole":
+    case "word-build":
       return response.tag === "text" ? graded(grader, ex, response.text, ex.whole) : mismatch(ex, response);
     case "transform":
     case "compose-gloss":
@@ -2750,6 +2808,7 @@ export const solutionOf = (ex: Exercise): TaggedText | undefined => {
     case "choose-translation":
     case "gap-fill":
     case "spelling-choice":
+    case "tell-apart":
     case "char-read":
     case "reading-feature":
     case "reading-disambiguation":
@@ -2783,6 +2842,7 @@ export const solutionOf = (ex: Exercise): TaggedText | undefined => {
     case "transcribe":
       return ex.reading;
     case "parts-whole":
+    case "word-build":
       return ex.whole;
     case "transform":
     case "compose-gloss":
@@ -2844,6 +2904,8 @@ export const promptOf = (ex: Exercise): TaggedText | undefined => {
     case "story-complete":
     case "match-pairs":
     case "letter-pairs":
+    case "word-build": // its prompt is its parts, some named in the support language
+    case "tell-apart":
     case "compose-gloss": // its prompt is its words' glosses, no text of one language
     case "gate-produce": // a gate is never listed after a session (ADR 0173 §2)
     case "gate-understand":

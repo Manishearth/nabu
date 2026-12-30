@@ -8,7 +8,7 @@
 
 ## What counts as closed
 
-`lexicons/mnc/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/mnc/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ: the pronouns, which write
   their cases as one word with them (mini, mimbe, minde, minci: Gorelova pp. 214-217), the demonstratives, the case
@@ -25,7 +25,8 @@
 ## The track
 
 `courses/mnc/course.yaml` `tracks: [closed-first]`: eleven units of its own (`courses/mnc/units/cf01.yaml` …
-`cf11.yaml`), 45 lessons and 190 sentences, no stories. Written by the course's generator (reference library:
+`cf11.yaml`), 45 lessons, no stories. First written by the course's generator, superseded: the
+units are the source (courses/mnc/CLAUDE.md). It was (reference library:
 `nabu/notes/mnc/generator`: `gen.py closed-first` over `specs/cf01.txt` … `cf11.txt`, one line a sentence: its
 Möllendorff text with each suffix after a hyphen, `stem-0` for the command, then its translations), which spells
 each word in Manchu script and checks every token against the rules through @nabu/core (`realise-token`, `spell`)
@@ -174,6 +175,7 @@ The genitive's i is written apart from its noun in the shape i has inside a word
 | ADV | umesi | ᡠᠮᡝᠰᡳ umesi | very | cf11 | mnc.cf11.all |
 | ADV | yooni | ᠶᠣᠣᠨᡳ yooni | all, entirely | cf11 | mnc.cf11.all |
 | ADJ | akū | ᠠᡴᡡ akū | there is not, is not (there); no | cf02 | mnc.cf02.there-is |
+| bound | nom | ∅ | the subject's form (nominative) | cf01 | mnc.cf01.i-you |
 | bound | impf | -mbi | -mbi: does, will do (the present and the future) | cf04 | mnc.cf04.go |
 | bound | imp | -so, -su | the command: the bare stem (gene! go!) | cf05 | mnc.cf05.command |
 | bound | neg.ipt | -rakū | -rakū: does not, will not | cf06 | mnc.cf06.not |
@@ -188,4 +190,4 @@ The genitive's i is written apart from its noun in the shape i has inside a word
 | bound | opt | -ki | -ki: let me, let us; with sembi: want to | cf08 | mnc.cf08.want |
 | bound | pl | -se, -si, -ta, -te, -sa | -sa, -se, -si, -ta, -te: plural (of people) | cf11 | mnc.cf11.plural |
 
-103 closed lexemes.
+104 closed lexemes.

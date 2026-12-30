@@ -9,13 +9,15 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
-import yaml
 
 from nabu import yamlio
 from nabu.analyzers import analyzers_by_tool
 from nabu.compiler import Diagnostics, compile_course, load_profiles, saved
 from nabu.compiler.build import Compiled
 from nabu.corecli import CoreCli
+from nabu.paths import LANGUAGES
+
+from .schedule import CACHE_KEY, KEPT_FROM, committed, deal, shard_of, split
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMAS = ROOT / "schemas"
@@ -55,6 +57,9 @@ _shared_key = pytest.StashKey[str]()
 
 
 def pytest_configure(config: pytest.Config) -> None:
+    cache = _cache(config)
+    if not hasattr(config, "workerinput") and cache is not None:
+        config.pluginmanager.register(_Times(cache), "nabu-test-times")
     if not hasattr(config, "workerinput") and _SHARED not in os.environ:
         os.environ[_SHARED] = tempfile.mkdtemp(prefix="nabu-compiles-")
         config.stash[_shared_key] = os.environ[_SHARED]
@@ -67,19 +72,68 @@ def pytest_unconfigure(config: pytest.Config) -> None:
         os.environ.pop(_SHARED, None)
 
 
-#: Where `pnpm bundles` keeps each course's compile, and its bundles (compiler/saved.py).
-KEPT_COMPILES = ROOT / "pipeline" / ".compiled"
-BUNDLES = ROOT / "apps" / "web" / "public" / "bundles"
-#: Compile every course here rather than read a kept compile (CI's nightly run: an input the
-#: digest leaves out shows there).
-FRESH_COMPILES = os.environ.get("NABU_FRESH_COMPILES") == "1"
+# The longest tests first on every worker (tests/schedule.py), by what each took last run.
+def _cache(config: pytest.Config) -> pytest.Cache | None:
+    return getattr(config, "cache", None)
+
+
+def _times(cache: pytest.Cache) -> dict[str, float]:
+    kept = cast(object, cache.get(CACHE_KEY, {}))  # pyright: ignore[reportUnknownMemberType]
+    if not isinstance(kept, dict):
+        return {}
+    return {
+        str(k): float(v)
+        for k, v in cast(dict[object, object], kept).items()
+        if isinstance(v, int | float)
+    }
+
+
+def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+    # This runner's share of the suite (CI's runners: NABU_PYTEST_SHARD=k/n), split by the committed
+    # times alone so every runner splits alike (tests/schedule.py).
+    shard = os.environ.get("NABU_PYTEST_SHARD")
+    if shard:
+        k, n = shard_of(shard)
+        keep = set(split([item.nodeid for item in items], committed(), n)[k - 1])
+        config.hook.pytest_deselected(items=[x for i, x in enumerate(items) if i not in keep])
+        items[:] = [x for i, x in enumerate(items) if i in keep]
+    workerinput = getattr(config, "workerinput", None)
+    cache = _cache(config)
+    if workerinput is None:
+        return
+    times = (_times(cache) if cache is not None else {}) or committed()
+    if times:
+        order = deal([item.nodeid for item in items], times, int(workerinput["workercount"]))
+        items[:] = [items[i] for i in order]
+
+
+class _Times:
+    """What each test took (setup, call and teardown), kept in pytest's cache at the end. Registered
+    on the controlling process alone, which under xdist gets every worker's reports."""
+
+    def __init__(self, cache: pytest.Cache) -> None:
+        self.cache = cache
+        self.measured: dict[str, float] = {}
+
+    def pytest_runtest_logreport(self, report: pytest.TestReport) -> None:
+        self.measured[report.nodeid] = self.measured.get(report.nodeid, 0.0) + report.duration
+
+    def pytest_sessionfinish(self) -> None:
+        if not self.measured:
+            return
+        times = _times(self.cache)
+        for nodeid, seconds in self.measured.items():
+            if seconds >= KEPT_FROM:
+                times[nodeid] = round(seconds, 2)
+            else:
+                times.pop(nodeid, None)
+        self.cache.set(CACHE_KEY, times)
 
 
 def _compile(cli: CoreCli, course: str) -> tuple[Diagnostics, Compiled | None]:
-    if not FRESH_COMPILES:
-        kept = saved.load(KEPT_COMPILES, ROOT / "courses" / course, BUNDLES / course)
-        if kept is not None:
-            return kept
+    kept = saved.kept(ROOT / "courses" / course)
+    if kept is not None:
+        return kept
     return compile_course(ROOT / "courses" / course, cli, load_profiles(), analyzers_by_tool())
 
 
@@ -119,21 +173,19 @@ def trimmed_copy(
 ) -> Path:
     """A copy of courses/<course> at parent/courses/<course> holding only `units`, its main track's
     (no other tracks), for a test that needs a few units and compiles the copy: a whole course takes
-    seconds. Pictures and lexicons are where the repo has them (parent/courses/images,
-    parent/lexicons). Given a cli, the copy is compiled and must have no errors: the course's own
-    lexicon is then a copy, with the pinned forms only the units left out write taken out (each
-    would be `form.pinned-differs`, an error: apc's)."""
+    seconds. Its lexicons are Katantra's, in parent/lexicons. Given a cli, the copy is compiled
+    and must have no errors: the course's own lexicon is then a copy, with the pinned forms only the
+    units left out write taken out (each would be `form.pinned-differs`, an error: apc's)."""
     out = parent / "courses" / course
     shutil.copytree(
         ROOT / "courses" / course, out, ignore=None if audio else shutil.ignore_patterns("audio")
     )
-    (parent / "courses" / "images").symlink_to(ROOT / "courses" / "images")
     path = out / "course.yaml"
-    data = cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")))
+    data = cast(dict[str, Any], yamlio.load(path.read_text(encoding="utf-8")))
     language = str(data["lexicon"])
     lexicons = parent / "lexicons"
     lexicons.mkdir()
-    for entry in (ROOT / "lexicons").iterdir():
+    for entry in (LANGUAGES).iterdir():
         if cli is not None and entry.name == language:
             shutil.copytree(entry, lexicons / entry.name)
         else:
@@ -154,7 +206,7 @@ def trimmed_copy(
     }
     if differs:
         file = lexicons / language / "lexemes.yaml"
-        lexicon = yaml.safe_load(file.read_text(encoding="utf-8"))
+        lexicon = yamlio.load(file.read_text(encoding="utf-8"))
         for lexeme in cast(list[dict[str, Any]], lexicon["lexemes"]):
             forms = [
                 f

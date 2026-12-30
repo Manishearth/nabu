@@ -35,7 +35,9 @@ sentences:
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: राहुलचे, lexemes: [{lexeme: rahul, surface: राहुल, base: true},
             {lexeme: obl.sg}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhulce}}, {surface: घर, lexemes: [{lexeme: ghar, base: true},
             {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हे राहुलचे घर आहे.
+      reverse: |-
+        हे राहुलचे घर आहे.
+        ते राहुलचे घर आहे.
   translations:
     en: (This is|This's|It is|It's) Rahul's (house|home).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -45,9 +47,11 @@ sentences:
     mr-Deva/standard:
       text: ही सीमाची मैत्रीण आहे.
       tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: सीमाची, lexemes: [{lexeme: sima, surface: सीमा, base: true}, {lexeme: obl.sg},
-            {lexeme: ca, surface: ची}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmācī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.sg}],
+            {lexeme: ca, surface: ची}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmāčī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: maitrīṇ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ही सीमाची मैत्रीण आहे.
+      reverse: |-
+        ही सीमाची मैत्रीण आहे.
+        ती सीमाची मैत्रीण आहे.
   translations:
     en: (This is|This's|She is|She's) Seema's friend.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -59,7 +63,9 @@ sentences:
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: प्रियाचे, lexemes: [{lexeme: priya, surface: प्रिया, base: true},
             {lexeme: obl.sg}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: priyāce}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true},
             {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हे प्रियाचे पुस्तक आहे.
+      reverse: |-
+        हे प्रियाचे पुस्तक आहे.
+        ते प्रियाचे पुस्तक आहे.
   translations:
     en: (This is|This's|It is|It's) Priya's book.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -71,7 +77,9 @@ sentences:
       tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: अमितचा, lexemes: [{lexeme: amit, surface: अमित, base: true}, {
               lexeme: obl.sg}, {lexeme: ca, surface: चा}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: amitcā}}, {surface: भाऊ, lexemes: [{lexeme: bhau, base: true},
             {lexeme: dir.sg}], readings: {marathi-transcription: bhāū}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हा अमितचा भाऊ आहे.
+      reverse: |-
+        हा अमितचा भाऊ आहे.
+        तो अमितचा भाऊ आहे.
   translations:
     en: (This is|This's|He is|He's) Amit's brother.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -83,7 +91,9 @@ sentences:
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: मित्राचे, lexemes: [{lexeme: mitra, surface: मित्रा, base: true},
             {lexeme: obl.sg}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: mitrāce}}, {surface: घर, lexemes: [{lexeme: ghar, base: true},
             {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हे मित्राचे घर आहे.
+      reverse: |-
+        हे मित्राचे घर आहे.
+        ते मित्राचे घर आहे.
   translations:
     en: (This is|This's|It is|It's) (a|my) friend's (house|home).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -92,7 +102,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझ्या मित्राचे नाव अमित आहे.
-      tokens: [{surface: माझ्या, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: mājhyā}}, {surface: मित्राचे, lexemes: [{lexeme: mitra, surface: मित्रा,
+      tokens: [{surface: माझ्या, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: māǰhyā}}, {surface: मित्राचे, lexemes: [{lexeme: mitra, surface: मित्रा,
               base: true}, {lexeme: obl.sg}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: mitrāce}}, {surface: नाव, lexemes: [{lexeme: nav,
               base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: nāv}}, {surface: अमित, lexemes: [{lexeme: amit, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: amit}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
@@ -106,10 +116,12 @@ sentences:
     mr-Deva/standard:
       text: ही माझ्या भावाची मैत्रीण आहे.
       tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: माझ्या, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: obl.sg}],
-          readings: {marathi-transcription: mājhyā}}, {surface: भावाची, lexemes: [{lexeme: bhau, surface: भावा, base: true}, {lexeme: obl.sg}, {lexeme: ca, surface: ची}, {lexeme: f}, {lexeme: dir.sg}],
-          readings: {marathi-transcription: bhāvācī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: आहे, lexemes: [
+          readings: {marathi-transcription: māǰhyā}}, {surface: भावाची, lexemes: [{lexeme: bhau, surface: भावा, base: true}, {lexeme: obl.sg}, {lexeme: ca, surface: ची}, {lexeme: f}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: bhāvāčī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: आहे, lexemes: [
             {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ही माझ्या भावाची मैत्रीण आहे.
+      reverse: |-
+        ही माझ्या भावाची मैत्रीण आहे.
+        ती माझ्या भावाची मैत्रीण आहे.
   translations:
     en: (This is|This's|She is|She's) my brother's friend.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -164,7 +176,9 @@ sentences:
       text: हे कोणाचे पुस्तक आहे?
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: कोणाचे, lexemes: [{lexeme: kon, surface: कोणा, base: true}, {lexeme: obl}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: koṇāce}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true},
             {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हे कोणाचे पुस्तक आहे?
+      reverse: |-
+        हे कोणाचे पुस्तक आहे?
+        ते कोणाचे पुस्तक आहे?
   translations:
     en: Whose book is (this|it)?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -176,7 +190,9 @@ sentences:
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: शिक्षकांचे, lexemes: [{lexeme: shikshak, surface: शिक्षकां, base: true},
             {lexeme: obl.pl}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣakāṁce}}, {surface: घर, lexemes: [{lexeme: ghar, base: true},
             {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हे शिक्षकांचे घर आहे.
+      reverse: |-
+        हे शिक्षकांचे घर आहे.
+        ते शिक्षकांचे घर आहे.
   translations:
     en: (This is|This's|It is|It's) the teachers' (house|home).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -186,7 +202,7 @@ sentences:
     mr-Deva/standard:
       text: ही विद्यार्थ्यांची पुस्तके आहेत.
       tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: विद्यार्थ्यांची, lexemes: [{lexeme: vidyarthi, surface: विद्यार्थ्यां,
-              base: true}, {lexeme: obl.pl}, {lexeme: ca, surface: ची}, {lexeme: n}, {lexeme: dir.pl}], readings: {marathi-transcription: vidyārthyāṁcī}}, {surface: पुस्तके, lexemes: [
+              base: true}, {lexeme: obl.pl}, {lexeme: ca, surface: ची}, {lexeme: n}, {lexeme: dir.pl}], readings: {marathi-transcription: vidyārthyāṁčī}}, {surface: पुस्तके, lexemes: [
             {lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: ही विद्यार्थ्यांची पुस्तके आहेत.
   translations:
@@ -197,7 +213,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आमच्या शाळेचे नाव काय आहे?
-      tokens: [{surface: आमच्या, lexemes: [{lexeme: amca, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: āmcyā}}, {surface: शाळेचे, lexemes: [{lexeme: shala, surface: शाळे,
+      tokens: [{surface: आमच्या, lexemes: [{lexeme: amca, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: āmčyā}}, {surface: शाळेचे, lexemes: [{lexeme: shala, surface: शाळे,
               base: true}, {lexeme: obl.sg}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: śāḷece}}, {surface: नाव, lexemes: [{lexeme: nav,
               base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: nāv}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: आहे, lexemes: [
             {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
@@ -213,9 +229,23 @@ sentences:
     mr-Deva/standard:
       text: हे माझ्या भावाचे मित्र आहेत.
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: माझ्या, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: obl.sg}],
-          readings: {marathi-transcription: mājhyā}}, {surface: भावाचे, lexemes: [{lexeme: bhau, surface: भावा, base: true}, {lexeme: obl.sg}, {lexeme: ca, surface: चे}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: bhāvāce}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mitra}}, {surface: आहेत,
+          readings: {marathi-transcription: māǰhyā}}, {surface: भावाचे, lexemes: [{lexeme: bhau, surface: भावा, base: true}, {lexeme: obl.sg}, {lexeme: ca, surface: चे}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: bhāvāce}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mitra}}, {surface: आहेत,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: हे माझ्या भावाचे मित्र आहेत.
   translations:
     en: (These are|They are|They're) my brother's friends.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf04.17
+  node: mr.cf04.names
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: हे राहुलचे घर आहे का?
+      tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: राहुलचे, lexemes: [{lexeme: rahul,
+              surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhulce}}, {surface: घर, lexemes: [{lexeme: ghar,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}},
+        {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: हे राहुलचे घर आहे का?
+  translations:
+    en: Is this Rahul's house?
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

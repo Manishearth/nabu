@@ -1,8 +1,8 @@
 # jv: Javanese
 
 A course in Javanese as Yogyakarta and Surakarta speak it (`jv-Java-ID`), for adult English speakers starting from
-nothing, A1 to early A2 in fourteen units, in every speech level, in aksara Jawa and in Latin letters
-([ADR 0174](../../docs/adr/0174-javanese.md) and [ADR 0175](../../docs/adr/0175-speech-levels.md), Proposed). This
+nothing, A1 to early A2 in fifteen units, in every speech level, in aksara Jawa and in Latin letters
+([ADR 0174](../../docs/adr/0174-javanese.md) and [ADR 0175](../../docs/adr/0175-speech-levels.md), accepted 2026-12-14). This
 file is the brief the drafts were written from, brought up to what was built. Every sentence, story line and lexeme is
 an LLM's draft (`llm:claude@jv-draft-v1`, status draft) and compiles clean; [REVIEW.md](../REVIEW.md#jv-javanese)
 lists what a reviewer who speaks Javanese should look at first.
@@ -38,10 +38,10 @@ definitions):
   (plain, honouring the one spoken to), krama lugu (polite) and krama alus (polite, honouring the one spoken to and
   humbling oneself); someone honoured who is spoken about takes krama inggil in every level (Bapakku lagi dhahar). A
   sentence is written once by its meaning and spelled in each level it is taught in; its `register` tags are every
-  level it is right in, and a prompt into Javanese says which (ADR 0175: 1,212 sentences are right in two levels, 476
-  in one, 17 in all four). The levels come in together from unit 1, never ngoko first. A prompt names the level
-  in the first units, then a situation that calls for it as often as the level (u05-u09, cf05-cf12), then the
-  situation alone (u10 on, cv01-cv12): "to your teacher", answered "to your teacher: krama alus" (course.yaml
+  level it is right in, and a prompt into Javanese says which (ADR 0175: most in two levels, some in one, a
+  few in all four). The levels come in together from unit 1, never ngoko first. A prompt names the level
+  in the first units, then a situation that calls for it as often as the level (u05-u09, cf05-cf13), then the
+  situation alone (u10 on, cv01-cv13): "to your teacher", answered "to your teacher: krama alus" (course.yaml
   `situations`, drafts).
 - **Voices, not tenses.** A verb takes the active's nasal prefix (maca, nulis) or a passive's (diwaca, dipunwaos,
   dakwaca, kokwaca); time and aspect are words (wis, lagi, arep; sampun, saweg, badhé). Unit 8 teaches the passive.
@@ -66,8 +66,8 @@ Friends, family and neighbours who come back from unit to unit; no stand-in for 
 
 - **Course:** `id: jv`, target `jv-Java-ID`, orthographies `jv-Java/simplified` (first) and `jv-Latn/pujl`, support
   `en`, lexicon `jv`, `registers` the four levels. `iPlusOne: 2`, `wordParts: true`, `consistentReadings: true`;
-  `facets` recognize, produce, read-script and write-script (no clips yet).
-- **Aksara** (`jv-Java/simplified`, profiles/jv-Java.simplified.yaml): Simplified's twenty letters and the swara of loans
+  every facet is practised (no `facets`).
+- **Aksara** (`jv-Java/simplified`, packages/katantra/languages/jv/orthographies/jv-Java.simplified.yaml): Simplified's twenty letters and the swara of loans
   and names (Amérika ꦄꦩꦺꦫꦶꦏ, Inggris ꦆꦁꦒꦿꦶꦱ꧀: ˆ before the vowel in the lexical form), no murda or mahaprana. The source writes U+200B between words (`segmentation.wordMark`): the compiler checks them and drops them
   from texts, so no learner sees one (they would keep the font from joining a word's last pangkon to the next word's
   pasangan); the accept sets keep them, the words a typed answer is graded by (ADR 0174: an answer typed with or without
@@ -78,10 +78,10 @@ Friends, family and neighbours who come back from unit to unit; no stand-in for 
   them too (the owner, 2026-12-13: e, é and è are three vowels), dh and th, a doubled word with a hyphen (bocah-bocah). Every aksara token pins its PUJL spelling as its reading.
 - **Units:** `units/uNN.yaml` (main), `units/cfNN.yaml` and `units/cvNN.yaml` (closed-first), `units/abc.yaml`
   (alphabet). Node ids `jv.uNN.<slug>`, sentence ids `s.uNN.<n>`, story nodes last.
-- **Lexicon:** lexicons/jv/lexemes.yaml (flat, sorted by id), lexicons/jv/language.yaml (the levels and their scopes,
+- **Lexicon:** packages/katantra/languages/jv/lexemes.yaml (flat, sorted by id), packages/katantra/languages/jv/language.yaml (the levels and their scopes,
   the voice rules, labels, `closed`). A lexeme's `form` is its PUJL spelling with `+` where an affix joins; a lexeme
   that has a counterpart in another level stores its `Polite` and a `concept` they share (concept:eat: mangan, nedha,
-  dhahar). docs/rules/jv.md says how the rules were built.
+  dhahar). packages/katantra/languages/jv/notes/rules.md says how the rules were built.
 - **Tokens list the lexemes they write** (the merge model, ADR 0158): mangan is `{lexeme: av}, {lexeme: mangan, base:
   true}`; dipunwaos `{lexeme: dipun}, {lexeme: maos, base: true}`; bukuné `{lexeme: buku, base: true}, {lexeme: e}`;
   bukuku `buku` + `ku`. Never `feats` on a token.
@@ -112,12 +112,13 @@ Friends, family and neighbours who come back from unit to unit; no stand-in for 
 | u12 | All together | times of day and of the year, many and all, only and also, then, for, the one that, don't (aja, sampun), let's (ayo) |
 | u13 | For others | derived verbs in every level: -aké and -aken (nukokaké, numbasaken), -i (nunggoni, ngirimi; mènèhi, nyukani, maringi, ngaturi), -an nouns (tulisan, seratan, dolanan) |
 | u14 | Do it! | commands in ngoko: -a (mangana, tukua), -en (panganen, cekelen), -na and -ana on derived verbs (tukokna, tunggonana); krama's mangga with the passive or a verb of no voice |
+| u15 | If and by accident | the irrealis -a (ngertia), ke- for what happens unmeant, formal ka- and literary -in-, the doubled verb with a changed vowel (bola-bali), countries |
 
-**Grammar words first** (ADR 0162; docs/rules/jv-closed.md): cf01 to cf12 teach the pronouns in every level, the
+**Grammar words first** (ADR 0162; docs/rules/jv-closed.md): cf01 to cf13 teach the pronouns in every level, the
 demonstratives, the possessives, where and the prepositions, going and coming, the aspect words and negation, the
-numbers, the time words, can and must, the passive's prefixes, the conjunctions and the commands over few open words
-(51 lessons, 412 sentences, no stories); cv01 to cv12 then teach the main track's vocabulary with its lessons and
-stories (72 lessons, 602 sentences, 12 stories).
+numbers, the time words, can and must, the passive's prefixes, the conjunctions, the commands, -aké, -aken and -i,
+the irrealis, ke-, ka- and -in- over few open words (no stories); cv01 to cv13 then teach the main track's vocabulary
+with its lessons and stories.
 
 **Aksara Jawa** (units/abc.yaml, ADR 0088, 0133): ten lessons, 33 letters and signs and the 22 pasangan: the carakan
 in its order (ha na ca ra ka …) over four, with suku, wulu, taling and pangkon among them; then taling tarung, pepet,
@@ -131,8 +132,7 @@ before a pasangan (ADR 0174).
 
 ## Gate sentences
 
-The course finishes learning by gates (ADR 0173): 847 sentences no lesson shows, 398 on the main track and 449 on the
-closed-first track (256 in its closed phase, 193 in its vocabulary units), each on its unit's last lesson. Each says
+The course finishes learning by gates (ADR 0173): sentences no lesson shows, on both tracks, each on its unit's last lesson. Each says
 with words the track has taught something no lesson, story line or other gate says, in each level it is right in. They
 ask what a learner can only show by using it on something new: every closed word (the pronouns, the numbers, the
 demonstratives, the conjunctions) in a sentence of its own; the voices on verbs no lesson writes with them (the

@@ -1,6 +1,6 @@
 # Cantonese (courses/yue)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/yue, its rules docs/rules/yue*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/yue, its rules in notes/ there (docs/rules/yue-closed.md: the closed-first track).
 
 ## The course (see docs/adr/0092)
 - courses/yue is checked against Matthews & Yip, *Cantonese: A Comprehensive Grammar* (2011); notes in `nabu/notes/yue/`.
@@ -22,7 +22,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   (scheme `characters`). Never written by hand: after changing a yue sentence, lexicon entry or story line, run
   `cd pipeline && uv run nabu jyutping ../courses/yue` (it lists readings it took from PyCantonese for a person to
   check); the compiler and `--check` (tests) catch a stale one. Tones are never typos there (contrast sets).
-- Classifiers are governed by lexeme (the owner on #97, 2026-12-16; docs/rules/yue-phrases.md): a noun lists the
+- Classifiers are governed by lexeme (the owner on #97, 2026-12-16; packages/katantra/languages/yue/notes/phrases.md): a noun lists the
   classifiers and measure words it takes (lexemes.yaml `classifiers`, its usual one first; REVIEW), and language.yaml's
   `phrase` merges a classifier (`clf`, before its noun) only onto a noun that lists it (`listed: classifiers`), never a
   feature. A demonstrative, number or question word written with its classifier (呢本, 嗰隻, 幾位) is one token whose
@@ -35,12 +35,12 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   every closed lexeme with M&Y's pages.
 
 ## Merging
-- yue, lzh and tok merge (2026-12-01, docs/rules/yue.md, lzh.md, tok.md): none inflects, so each states `requires: {}`
+- yue, lzh and tok merge (2026-12-01, packages/katantra/languages/yue/notes/rules.md; lzh's and tok's beside it): none inflects, so each states `requires: {}`
   (the schema allows it for this; a category it names still requires something) and every token stands in its
   citation cell as before. yue's 哋 (`pl`) says it merges onto a pronoun (`on: {at: after, pos: [PRON]}`) and is
   written, never a zero; a singular pronoun is the pronoun alone (no zero `sg`); its other tokens of several lexemes
   (呢本, 禮拜六, 四十, 得唔得閒) write words of their own and merge nothing. lzh and tok write one lexeme a token.
-  Their bundles stayed byte-identical (REVIEW). A new token of theirs chooses no value; a new bound lexeme says its `on`.
+  All REVIEW. A new token of theirs chooses no value; a new bound lexeme says its `on`.
 
 ## Gate pool
 - yue's pool (538, `llm:claude@yue-gates-v1`, REVIEW; sources in `nabu/notes/yue/gates`): Han written with no spaces

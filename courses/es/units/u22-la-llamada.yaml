@@ -22,8 +22,8 @@ sentences:
       text: Los domingos hacemos una videollamada a La Habana.
       tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: domingos, lexemes: [{lexeme: domingo, base: true, n: 2}, {lexeme: pl}]}, {surface: hacemos, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: videollamada, lexemes: [{lexeme: videollamada, base: true, n: 5}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 8}]
       reverse: |-
-        Los domingos [nosotros] hacemos una videollamada a La Habana
-        [Nosotros] hacemos una videollamada a La Habana los domingos
+        Los domingos [(nosotros|nosotras)] hacemos una videollamada a La Habana
+        [(Nosotros|Nosotras)] hacemos una videollamada a La Habana los domingos
   translations:
     en: |-
       ([On] Sundays|Every Sunday) we (make|do|have) a video call to Havana.
@@ -35,7 +35,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tía, ¿tú me oyes? Yo no te oigo bien.
-      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: me, lexeme: me}, {surface: oyes, lexemes: [{lexeme: oír, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: oigo, lexemes: [{lexeme: oír, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien, lexeme: bien}]
+      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: me, lexeme: me}, {surface: oyes, lexemes: [{lexeme: oír, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: oigo, lexemes: [{lexeme: oír, base: true}, {lexeme: pres.1sg}]}, {surface: bien, lexeme: bien}]
       reverse: |-
         (Tía|Tía Marisol) (tú me oyes|me oyes [tú]) [yo] no te oigo bien
         Tía, ¿me puedes oír? No te oigo bien.
@@ -75,6 +75,7 @@ sentences:
       reverse: |-
         Allá en Cuba el wifi es (muy caro|carísimo)
         El wifi es (muy caro|carísimo) allá en Cuba
+        ahí en Cuba, el wifi es muy caro
   translations:
     en: |-
       (Over there in|Back in|In) Cuba, wifi is (very|really) expensive.
@@ -84,7 +85,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Anoche recibí una llamada de Yunior por WhatsApp.
-      tokens: [{surface: Anoche, lexeme: anoche}, {surface: recibí, lexemes: [{lexeme: recibir, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: llamada, lexemes: [{lexeme: llamada, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Yunior, lexeme: yunior, n: 6}, {surface: por, lexeme: por, n: 7, head: 8, rel: case}, {surface: WhatsApp, lexeme: whatsapp, n: 8}]
+      tokens: [{surface: Anoche, lexeme: anoche}, {surface: recibí, lexemes: [{lexeme: recibir, base: true}, {lexeme: pret.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: llamada, lexemes: [{lexeme: llamada, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Yunior, lexeme: yunior, n: 6}, {surface: por, lexeme: por, n: 7, head: 8, rel: case}, {surface: WhatsApp, lexeme: whatsapp, n: 8}]
       reverse: |-
         Anoche [yo] recibí una llamada de Yunior por WhatsApp
         [Yo] recibí una llamada de Yunior por WhatsApp anoche
@@ -100,7 +101,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ahora sí te oigo, Yunior. ¡Qué bolá!
-      tokens: [{surface: Ahora, lexeme: ahora}, {surface: sí, lexeme: sí}, {surface: te, lexeme: te}, {surface: oigo, lexemes: [{lexeme: oír, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Yunior, lexeme: yunior}, {surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}]
+      tokens: [{surface: Ahora, lexeme: ahora}, {surface: sí, lexeme: sí}, {surface: te, lexeme: te}, {surface: oigo, lexemes: [{lexeme: oír, base: true}, {lexeme: pres.1sg}]}, {surface: Yunior, lexeme: yunior}, {surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}]
       reverse: Ahora sí te oigo Yunior (qué bolá|qué volá|qué bola|qué hubo|qué tal)
   translations:
     en: (Now I can hear you|I can hear you now), Yunior. (What's up|How's it going)!
@@ -109,7 +110,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Se cayó la llamada cuando Yunior estaba hablando de pelota.
-      tokens: [{surface: Se, lexeme: se}, {surface: cayó, lexemes: [{lexeme: caerse, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: llamada, lexemes: [{lexeme: llamada, base: true, n: 4}, {lexeme: sg}]}, {surface: cuando, lexeme: cuando}, {surface: Yunior, lexeme: yunior}, {surface: estaba, lexemes: [{lexeme: estar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: hablando, lexemes: [{lexeme: hablar, base: true}, {lexeme: ger}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: pelota, lexemes: [{lexeme: pelota, base: true, n: 10}, {lexeme: sg}]}]
+      tokens: [{surface: Se, lexeme: se}, {surface: cayó, lexemes: [{lexeme: caerse, base: true}, {lexeme: pret.3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: llamada, lexemes: [{lexeme: llamada, base: true, n: 4}, {lexeme: sg}]}, {surface: cuando, lexeme: cuando}, {surface: Yunior, lexeme: yunior}, {surface: estaba, lexemes: [{lexeme: estar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: hablando, lexemes: [{lexeme: hablar, base: true}, {lexeme: ger}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: pelota, lexemes: [{lexeme: pelota, base: true, n: 10}, {lexeme: sg}]}]
       reverse: (Se cayó la llamada|La llamada se cayó) cuando Yunior (estaba hablando|hablaba) de pelota
   translations:
     en: The call (dropped|cut out|got cut off) (when|while) Yunior was talking about baseball.
@@ -120,7 +121,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tía, te congelaste. No te veo.
-      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: te, lexeme: te}, {surface: congelaste, lexemes: [{lexeme: congelarse, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: 'No', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: veo, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: te, lexeme: te}, {surface: congelaste, lexemes: [{lexeme: congelarse, base: true}, {lexeme: pret.2sg}]}, {surface: 'No', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: veo, lexemes: [{lexeme: ver, base: true}, {lexeme: pres.1sg}]}]
       reverse: |-
         (Tía|Tía Marisol) te congelaste [yo] no te veo
         Tía, te quedaste congelada. No te veo.
@@ -132,7 +133,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Anoche hubo un apagón de ocho horas en La Habana.
-      tokens: [{surface: Anoche, lexeme: anoche}, {surface: hubo, lexemes: [{lexeme: haber, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: apagón, lexemes: [{lexeme: apagón, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: ocho, lexeme: ocho, n: 6}, {surface: horas, lexemes: [{lexeme: hora, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 10}]
+      tokens: [{surface: Anoche, lexeme: anoche}, {surface: hubo, lexemes: [{lexeme: haber, base: true}, {lexeme: pret.3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: apagón, lexemes: [{lexeme: apagón, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: ocho, lexeme: ocho, n: 6}, {surface: horas, lexemes: [{lexeme: hora, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 10}]
       reverse: |-
         Anoche hubo un apagón de (ocho|8) horas en La Habana
         Hubo un apagón de (ocho|8) horas en La Habana anoche
@@ -145,7 +146,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Se fue la corriente, y con este calor no hay ventilador.
-      tokens: [{surface: Se, lexeme: se}, {surface: fue, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: corriente, lexemes: [{lexeme: corriente, base: true, n: 4}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: este, lexemes: [{lexeme: este, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true, n: 8}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Se, lexeme: se}, {surface: fue, lexemes: [{lexeme: ir, base: true}, {lexeme: pret.3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: corriente, lexemes: [{lexeme: corriente, base: true, n: 4}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: este, lexemes: [{lexeme: este, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true, n: 8}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: Se fue (la corriente|la luz) y con este calor no hay ventilador
   translations:
     en: The power went (out|off), and (in|with) this heat (there's|there is) no fan.
@@ -156,7 +157,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No te oigo nada, Yunior. ¿Ya vino la corriente?
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: oigo, lexemes: [{lexeme: oír, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nada, lexeme: nada}, {surface: Yunior, lexeme: yunior}, {surface: Ya, lexeme: ya}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: corriente, lexemes: [{lexeme: corriente, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: oigo, lexemes: [{lexeme: oír, base: true}, {lexeme: pres.1sg}]}, {surface: nada, lexeme: nada}, {surface: Yunior, lexeme: yunior}, {surface: Ya, lexeme: ya}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret.3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: corriente, lexemes: [{lexeme: corriente, base: true, n: 9}, {lexeme: sg}]}]
       reverse: '[Yo] no te oigo nada Yunior (ya vino la corriente|vino ya la corriente|ya volvió la corriente|ya vino la luz)'
   translations:
     en: I (can't|cannot) hear (you at all|anything), Yunior. (Is the power back|Has the power come back|Did the power come back|Is the power on) [yet]?
@@ -167,7 +168,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No cuelgues todavía, Yunior. Abuela quiere hablar con Marisol.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: cuelgues, lexemes: [{lexeme: colgar, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}, {surface: todavía, lexeme: todavía}, {surface: Yunior, lexeme: yunior}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hablar, lexemes: [{lexeme: hablar, base: true}, {lexeme: inf}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: Marisol, lexeme: marisol, n: 9}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: cuelgues, lexemes: [{lexeme: colgar, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: todavía, lexeme: todavía}, {surface: Yunior, lexeme: yunior}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hablar, lexemes: [{lexeme: hablar, base: true}, {lexeme: inf}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: Marisol, lexeme: marisol, n: 9}]
       reverse: |-
         No cuelgues todavía Yunior (Abuela|la abuela|mi abuela) quiere hablar con (Marisol|tía Marisol|tu mamá|tu mami)
         No cuelgues aún, Yunior. Abuela quiere hablar con Marisol.
@@ -221,7 +222,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Siento que no puedas venir a la Nochebuena, tía.
-      tokens: [{surface: Siento, lexemes: [{lexeme: sentir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: 'no', lexeme: 'no'}, {surface: puedas, lexemes: [{lexeme: poder, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: venir, lexemes: [{lexeme: venir, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Nochebuena, lexeme: nochebuena, n: 8}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Siento, lexemes: [{lexeme: sentir, base: true}, {lexeme: pres.1sg}]}, {surface: que, lexeme: que}, {surface: 'no', lexeme: 'no'}, {surface: puedas, lexemes: [{lexeme: poder, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: venir, lexemes: [{lexeme: venir, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Nochebuena, lexeme: nochebuena, n: 8}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: (Siento|Siento mucho|Lamento) que no puedas venir (a|para|en) la Nochebuena (tía|tía Marisol)
   translations:
     en: |-
@@ -258,7 +259,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo también te extraño, y siento que estemos tan lejos.
-      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 4, rel: nsubj}, {surface: también, lexeme: también}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true, n: 4}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: y, lexeme: y}, {surface: siento, lexemes: [{lexeme: sentir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: estemos, lexemes: [{lexeme: estar, base: true}, {lexeme: subj}, {lexeme: 1pl}]}, {surface: tan, lexeme: tan}, {surface: lejos, lexeme: lejos}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 4, rel: nsubj}, {surface: también, lexeme: también}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true, n: 4}, {lexeme: pres.1sg}]}, {surface: y, lexeme: y}, {surface: siento, lexemes: [{lexeme: sentir, base: true}, {lexeme: pres.1sg}]}, {surface: que, lexeme: que}, {surface: estemos, lexemes: [{lexeme: estar, base: true}, {lexeme: subj}, {lexeme: 1pl}]}, {surface: tan, lexeme: tan}, {surface: lejos, lexeme: lejos}]
       reverse: |-
         [Yo] también te extraño y siento que estemos tan lejos
         Yo también te extraño, y lamento que estemos tan lejos
@@ -272,7 +273,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me alegra que podamos hablar todos juntos por videollamada.
-      tokens: [{surface: Me, lexeme: me}, {surface: alegra, lexemes: [{lexeme: alegrar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: podamos, lexemes: [{lexeme: poder, base: true}, {lexeme: subj}, {lexeme: 1pl}]}, {surface: hablar, lexemes: [{lexeme: hablar, base: true}, {lexeme: inf}]}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: juntos, lexemes: [{lexeme: junto, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: por, lexeme: por, n: 8, head: 9, rel: case}, {surface: videollamada, lexemes: [{lexeme: videollamada, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: Me, lexeme: me}, {surface: alegra, lexemes: [{lexeme: alegrar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: podamos, lexemes: [{lexeme: poder, base: true, n: 4}, {lexeme: subj}, {lexeme: 1pl}]}, {surface: hablar, lexemes: [{lexeme: hablar, base: true, n: 5, head: 4, rel: xcomp}, {lexeme: inf}]}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: juntos, lexemes: [{lexeme: junto, base: true, n: 7, head: 5, rel: advcl}, {lexeme: masc}, {lexeme: pl}]}, {surface: por, lexeme: por, n: 8, head: 9, rel: case}, {surface: videollamada, lexemes: [{lexeme: videollamada, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         (Me alegra|Me alegro de|Me alegro) que podamos hablar todos juntos por videollamada
         Me alegra que todos podamos hablar juntos por videollamada
@@ -303,6 +304,7 @@ sentences:
       reverse: |-
         (Cómo está la cosa|Cómo anda la cosa|Cómo están las cosas) por allá
         ¿Cómo están las cosas allá?
+        ¿Cómo está la cosa por ahí
   translations:
     en: (How are things|How's everything|How is everything) [over] there?
 - id: s.u22.24
@@ -310,7 +312,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yunior hizo tres horas de cola para comprar pollo.
-      tokens: [{surface: Yunior, lexeme: yunior}, {surface: hizo, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: tres, lexeme: tres}, {surface: horas, lexemes: [{lexeme: hora, base: true}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: cola, lexemes: [{lexeme: cola, base: true, n: 6}, {lexeme: sg}]}, {surface: para, lexeme: para}, {surface: comprar, lexemes: [{lexeme: comprar, base: true}, {lexeme: inf}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Yunior, lexeme: yunior}, {surface: hizo, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret.3sg}]}, {surface: tres, lexeme: tres}, {surface: horas, lexemes: [{lexeme: hora, base: true}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: cola, lexemes: [{lexeme: cola, base: true, n: 6}, {lexeme: sg}]}, {surface: para, lexeme: para}, {surface: comprar, lexemes: [{lexeme: comprar, base: true}, {lexeme: inf}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
       reverse: Yunior (hizo (tres|3) horas de cola|estuvo (tres|3) horas en la cola) para comprar pollo
   translations:
     en: |-
@@ -336,7 +338,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Te mandé una recarga para que puedas llamarnos.
-      tokens: [{surface: Te, lexeme: te}, {surface: mandé, lexemes: [{lexeme: mandar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: recarga, lexemes: [{lexeme: recarga, base: true, n: 4}, {lexeme: sg}]}, {surface: para, lexeme: para}, {surface: que, lexeme: que}, {surface: puedas, lexemes: [{lexeme: poder, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: llamarnos, lexemes: [{lexeme: llamar, surface: llamar, base: true}, {lexeme: inf}, {lexeme: nos, surface: nos, feats: {Number: Plur}}]}]
+      tokens: [{surface: Te, lexeme: te}, {surface: mandé, lexemes: [{lexeme: mandar, base: true}, {lexeme: pret.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: recarga, lexemes: [{lexeme: recarga, base: true, n: 4}, {lexeme: sg}]}, {surface: para, lexeme: para}, {surface: que, lexeme: que}, {surface: puedas, lexemes: [{lexeme: poder, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: llamarnos, lexemes: [{lexeme: llamar, surface: llamar, base: true}, {lexeme: inf}, {lexeme: nos, surface: nos, feats: {Number: Plur}}]}]
       reverse: |-
         [Yo] te mandé una recarga para que (puedas llamarnos|nos puedas llamar)
         Te envié una recarga para que puedas llamarnos
@@ -360,7 +362,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'No te preocupes, tía: el paquete llega la semana que viene.'
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: preocupes, lexemes: [{lexeme: preocupar, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 6}, {lexeme: sg}]}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: semana, lexemes: [{lexeme: semana, base: true, n: 9}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: viene, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: preocupes, lexemes: [{lexeme: preocupar, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 6}, {lexeme: sg}]}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: semana, lexemes: [{lexeme: semana, base: true, n: 9}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: viene, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: No te preocupes (tía|tía Marisol) el paquete (llega|va a llegar) (la semana que viene|la próxima semana)
   translations:
     en: 'Don''t worry, (Auntie|Tía|Aunt Marisol): the (package|parcel) (arrives|is arriving|will arrive|is coming|will come|gets there) next week.'
@@ -369,7 +371,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No creo que la corriente vuelva hoy.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: creo, lexemes: [{lexeme: creer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: corriente, lexemes: [{lexeme: corriente, base: true, n: 5}, {lexeme: sg}]}, {surface: vuelva, lexemes: [{lexeme: volver, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: hoy, lexeme: hoy}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: creo, lexemes: [{lexeme: creer, base: true}, {lexeme: pres.1sg}]}, {surface: que, lexeme: que}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: corriente, lexemes: [{lexeme: corriente, base: true, n: 5}, {lexeme: sg}]}, {surface: vuelva, lexemes: [{lexeme: volver, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: hoy, lexeme: hoy}]
       reverse: '[Yo] no creo que (la corriente|la luz) (vuelva|venga|regrese) hoy'
   translations:
     en: |-
@@ -380,7 +382,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Marisol cree que el paquete llega el lunes, pero yo lo dudo.
-      tokens: [{surface: Marisol, lexeme: marisol}, {surface: cree, lexemes: [{lexeme: creer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 5}, {lexeme: sg}]}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true, n: 8}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: lo, lexeme: lo}, {surface: dudo, lexemes: [{lexeme: dudar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Marisol, lexeme: marisol}, {surface: cree, lexemes: [{lexeme: creer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 5}, {lexeme: sg}]}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true, n: 8}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: lo, lexeme: lo}, {surface: dudo, lexemes: [{lexeme: dudar, base: true}, {lexeme: pres.1sg}]}]
       reverse: (Marisol|Tía Marisol) cree que el paquete (llega|va a llegar|llegará) el lunes pero [yo] lo dudo
   translations:
     en: (Marisol|Aunt Marisol) thinks the (package|parcel) (arrives|will arrive|is arriving|is coming|will come|gets there) [on] Monday, but I doubt it.
@@ -389,7 +391,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Dudo que Yunior tenga wifi en su casa.
-      tokens: [{surface: Dudo, lexemes: [{lexeme: dudar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: Yunior, lexeme: yunior}, {surface: tenga, lexemes: [{lexeme: tener, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: wifi, lexemes: [{lexeme: wifi, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: Dudo, lexemes: [{lexeme: dudar, base: true}, {lexeme: pres.1sg}]}, {surface: que, lexeme: que}, {surface: Yunior, lexeme: yunior}, {surface: tenga, lexemes: [{lexeme: tener, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: wifi, lexemes: [{lexeme: wifi, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 8}, {lexeme: sg}]}]
       reverse: '[Yo] dudo que Yunior tenga wifi en (su casa|la casa|casa)'
   translations:
     en: I doubt [that] Yunior has wifi (at home|at his house|in his house).
@@ -409,7 +411,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No creo que Abuela sepa hacer una videollamada.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: creo, lexemes: [{lexeme: creer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: sepa, lexemes: [{lexeme: saber, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: hacer, lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: videollamada, lexemes: [{lexeme: videollamada, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: creo, lexemes: [{lexeme: creer, base: true}, {lexeme: pres.1sg}]}, {surface: que, lexeme: que}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: sepa, lexemes: [{lexeme: saber, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: hacer, lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: videollamada, lexemes: [{lexeme: videollamada, base: true, n: 8}, {lexeme: sg}]}]
       reverse: '[Yo] no creo que (Abuela|la abuela|mi abuela) sepa hacer una videollamada'
   translations:
     en: |-
@@ -431,7 +433,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mañana oiremos la música.
-      tokens: [{surface: Mañana, lexeme: mañana}, {surface: oiremos, lexemes: [{lexeme: oír, surface: oir, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]}, {surface: la, lexemes: [{lexeme: el,
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: oiremos, lexemes: [{lexeme: oír, surface: oir, base: true}, {lexeme: fut.1pl, surface: emos}]}, {surface: la, lexemes: [{lexeme: el,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: música, lexemes: [{lexeme: música, base: true}, {lexeme: sg}]}]
       reverse: '[Mañana] [(nosotros|nosotras)] (oiremos|vamos a oír) la música [mañana]'
   translations:
@@ -444,7 +446,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo sigo en Miami.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: sigo, lexemes: [{lexeme: seguir, surface: sig, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: en, lexeme: en}, {surface: Miami, lexeme: miami}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: sigo, lexemes: [{lexeme: seguir, surface: sig, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: en, lexeme: en}, {surface: Miami, lexeme: miami}]
       reverse: '[Yo] sigo en Miami'
   translations:
     en: I('m| am) still in Miami.
@@ -458,13 +460,180 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo te envío un mensaje.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: envío, lexemes: [{lexeme: enviar, surface: enví, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: un, lexemes: [
+      tokens: [{surface: Yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: envío, lexemes: [{lexeme: enviar, surface: enví, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: un, lexemes: [
             {lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mensaje, lexemes: [{lexeme: mensaje, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] te (envío|mando|voy a enviar|voy a mandar|enviaré|mandaré) un mensaje'
   translations:
     en: I('ll send| will send|'m sending| am sending| send) you a message.
   provenance:
     author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.u22.38
+  node: es.u22.no-creo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo me caigo mucho.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: caigo, lexemes: [{lexeme: caerse, surface: ca, base: true}, {lexeme: pres.1sg, surface: igo}]}, {surface: mucho,
+          lexeme: mucho.adv}]
+      reverse: |-
+        Yo me caigo mucho
+        me caigo mucho
+  translations:
+    en: I fall down a lot.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u22.39
+  node: es.u22.no-creo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Siempre me caigo en la calle.
+      tokens: [{surface: Siempre, lexeme: siempre}, {surface: me, lexeme: me}, {surface: caigo, lexemes: [{lexeme: caerse, surface: ca, base: true}, {lexeme: pres.1sg, surface: igo}]}, {surface: en,
+          lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true}, {lexeme: sg}]}]
+      reverse: Siempre me caigo en la calle
+  translations:
+    en: I always fall in the street.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u22.40
+  node: es.u22.no-creo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi primo siguió trabajando.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: siguió,
+          lexemes: [{lexeme: seguir, surface: sigu, base: true}, {lexeme: pret.3sg, surface: ió}]}, {surface: trabajando, lexemes: [{lexeme: trabajar, base: true}, {lexeme: ger}]}]
+      reverse: Mi primo siguió trabajando
+  translations:
+    en: My cousin went on working.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u22.41
+  node: es.u22.no-creo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él siguió a su abuelo.
+      tokens: [{surface: Él, lexeme: él}, {surface: siguió, lexemes: [{lexeme: seguir, surface: sigu, base: true}, {lexeme: pret.3sg, surface: ió}]}, {surface: a, lexeme: a}, {surface: su, lexemes: [
+            {lexeme: su, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él siguió a su abuelo
+        siguió a su abuelo
+  translations:
+    en: He followed his grandfather.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u22.42
+  node: es.u22.no-creo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él oyó la música.
+      tokens: [{surface: Él, lexeme: él}, {surface: oyó, lexemes: [{lexeme: oír, surface: o, base: true}, {lexeme: pret.3sg, surface: yó}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: música, lexemes: [{lexeme: música, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él oyó la música
+        oyó la música
+  translations:
+    en: He heard the music.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u22.43
+  node: es.u22.no-creo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos creyeron a mi abuela.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: creyeron, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pret.3pl, surface: yeron}]}, {surface: a, lexeme: a}, {surface: mi,
+          lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        (Ellos|Ellas) creyeron a mi abuela
+        creyeron a mi abuela
+  translations:
+    en: They believed my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u22.44
+  node: es.u22.no-creo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El paquete incluyó medicina.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true}, {lexeme: sg}]}, {surface: incluyó, lexemes: [{lexeme: incluir, surface: inclu, base: true}, {lexeme: pret.3sg, surface: yó}]}, {surface: medicina, lexemes: [{lexeme: medicina, base: true}, {lexeme: sg}]}]
+      reverse: El paquete incluyó medicina
+  translations:
+    en: The package included medicine.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u22.45
+  node: es.u22.no-creo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi familia vive allá.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]}, {surface: vive, lexemes: [{lexeme: vivir,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: allá, lexeme: allá}]
+      reverse: |-
+        Mi familia vive allá
+        Mi familia vive ahí
+  translations:
+    en: My family lives (there|over there).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u22.46
+  node: es.u22.no-creo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La playa está allá.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: allá, lexeme: allá}]
+      reverse: |-
+        La playa está allá
+        La playa está ahí
+  translations:
+    en: The beach is over there.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u22.48
+  node: es.u22.no-creo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella no come nada.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: 'no', lexeme: 'no'}, {surface: come, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nada, lexeme: nada}]
+      reverse: |-
+        Ella no come nada
+        no come nada
+  translations:
+    en: She (doesn't|does not) eat anything.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u22.49
+  node: es.u22.no-creo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo no sé nada.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres.1sg}]}, {surface: nada, lexeme: nada}]
+      reverse: |-
+        Yo no sé nada
+        no sé nada
+  translations:
+    en: I (don't|do not) know anything.
+  provenance:
+    author: llm:claude@es-gates-v1
     status: draft
 stories:
 - id: es.story.u22
@@ -522,7 +691,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Bien, pero anoche hubo un apagón de diez horas.
-          tokens: [{surface: Bien, lexeme: bien}, {surface: pero, lexeme: pero}, {surface: anoche, lexeme: anoche}, {surface: hubo, lexemes: [{lexeme: haber, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: apagón, lexemes: [{lexeme: apagón, base: true, n: 6}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: diez, lexeme: diez, n: 8}, {surface: horas, lexemes: [{lexeme: hora, base: true}, {lexeme: pl}]}]
+          tokens: [{surface: Bien, lexeme: bien}, {surface: pero, lexeme: pero}, {surface: anoche, lexeme: anoche}, {surface: hubo, lexemes: [{lexeme: haber, base: true}, {lexeme: pret.3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: apagón, lexemes: [{lexeme: apagón, base: true, n: 6}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: diez, lexeme: diez, n: 8}, {surface: horas, lexemes: [{lexeme: hora, base: true}, {lexeme: pl}]}]
       translations:
         en: Fine, but last night there was a ten-hour blackout.
   - line:
@@ -543,7 +712,7 @@ stories:
       forms:
         es-Latn/standard:
           text: No te preocupes, abuela. Ya vino la corriente.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: preocupes, lexemes: [{lexeme: preocupar, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Ya, lexeme: ya}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: corriente, lexemes: [{lexeme: corriente, base: true, n: 8}, {lexeme: sg}]}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: preocupes, lexemes: [{lexeme: preocupar, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Ya, lexeme: ya}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret.3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: corriente, lexemes: [{lexeme: corriente, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: Don't worry, Grandma. The power's back now.
   - choose:
@@ -559,7 +728,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Qué bueno, primo! ¿Y el paquete? ¿Ya llegó?
-          tokens: [{surface: Qué, lexeme: qué}, {surface: bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 6}, {lexeme: sg}]}, {surface: Ya, lexeme: ya}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
+          tokens: [{surface: Qué, lexeme: qué}, {surface: bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 6}, {lexeme: sg}]}, {surface: Ya, lexeme: ya}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret.3sg}]}]
       translations:
         en: Great, cousin! And the package? Has it arrived yet?
   - line:
@@ -567,7 +736,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Todavía no. Mami cree que llega el jueves, pero yo lo dudo.
-          tokens: [{surface: Todavía, lexeme: todavía}, {surface: 'no', lexeme: 'no'}, {surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: cree, lexemes: [{lexeme: creer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: jueves, lexemes: [{lexeme: jueves, base: true, n: 8}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: lo, lexeme: lo}, {surface: dudo, lexemes: [{lexeme: dudar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+          tokens: [{surface: Todavía, lexeme: todavía}, {surface: 'no', lexeme: 'no'}, {surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: cree, lexemes: [{lexeme: creer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: jueves, lexemes: [{lexeme: jueves, base: true, n: 8}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: lo, lexeme: lo}, {surface: dudo, lexemes: [{lexeme: dudar, base: true}, {lexeme: pres.1sg}]}]
       translations:
         en: Not yet. Mom thinks it's coming on Thursday, but I doubt it.
   - line:
@@ -599,7 +768,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yunior, te congelaste. No te veo.
-          tokens: [{surface: Yunior, lexeme: yunior}, {surface: te, lexeme: te}, {surface: congelaste, lexemes: [{lexeme: congelarse, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: 'No', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: veo, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+          tokens: [{surface: Yunior, lexeme: yunior}, {surface: te, lexeme: te}, {surface: congelaste, lexemes: [{lexeme: congelarse, base: true}, {lexeme: pret.2sg}]}, {surface: 'No', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: veo, lexemes: [{lexeme: ver, base: true}, {lexeme: pres.1sg}]}]
       translations:
         en: Yunior, you froze. I can't see you.
   - line:
@@ -615,7 +784,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Ahora sí te vemos. Mi'ja, siento mucho que no puedas venir a la Nochebuena.
-          tokens: [{surface: Ahora, lexeme: ahora}, {surface: sí, lexeme: sí}, {surface: te, lexeme: te}, {surface: vemos, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Mi'ja, lexemes: [{lexeme: mijo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: siento, lexemes: [{lexeme: sentir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: que, lexeme: que}, {surface: 'no', lexeme: 'no'}, {surface: puedas, lexemes: [{lexeme: poder, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: venir, lexemes: [{lexeme: venir, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 12, head: 14, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 13, head: 14, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Nochebuena, lexeme: nochebuena, n: 14}]
+          tokens: [{surface: Ahora, lexeme: ahora}, {surface: sí, lexeme: sí}, {surface: te, lexeme: te}, {surface: vemos, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Mi'ja, lexemes: [{lexeme: mijo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: siento, lexemes: [{lexeme: sentir, base: true}, {lexeme: pres.1sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: que, lexeme: que}, {surface: 'no', lexeme: 'no'}, {surface: puedas, lexemes: [{lexeme: poder, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: venir, lexemes: [{lexeme: venir, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 12, head: 14, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 13, head: 14, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Nochebuena, lexeme: nochebuena, n: 14}]
       translations:
         en: Now we can see you. Honey, I'm so sorry you can't come for Christmas Eve.
   - line:
@@ -623,7 +792,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo también, mami. Los extraño mucho a todos.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: Los, lexemes: [{lexeme: lo, base: true}, {lexeme: pl}]}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: a, lexeme: a}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: Los, lexemes: [{lexeme: lo, base: true}, {lexeme: pl}]}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres.1sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: a, lexeme: a}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       translations:
         en: So am I, Mom. I miss you all so much.
   - line:
@@ -648,7 +817,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Ojalá que vengas, primo! Aquí te espero.
-          tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: que, lexeme: que}, {surface: vengas, lexemes: [{lexeme: venir, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Aquí, lexeme: aquí}, {surface: te, lexeme: te}, {surface: espero, lexemes: [{lexeme: esperar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+          tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: que, lexeme: que}, {surface: vengas, lexemes: [{lexeme: venir, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Aquí, lexeme: aquí}, {surface: te, lexeme: te}, {surface: espero, lexemes: [{lexeme: esperar, base: true}, {lexeme: pres.1sg}]}]
       translations:
         en: I hope you come, cousin! I'll be waiting for you here.
   - line:
@@ -656,7 +825,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Y en ese momento, se cayó la llamada.
-          tokens: [{surface: Y, lexeme: y}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: ese, lexemes: [{lexeme: ese, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: momento, lexemes: [{lexeme: momento, base: true, n: 4}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: cayó, lexemes: [{lexeme: caerse, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: llamada, lexemes: [{lexeme: llamada, base: true, n: 8}, {lexeme: sg}]}]
+          tokens: [{surface: Y, lexeme: y}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: ese, lexemes: [{lexeme: ese, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: momento, lexemes: [{lexeme: momento, base: true, n: 4}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: cayó, lexemes: [{lexeme: caerse, base: true}, {lexeme: pret.3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: llamada, lexemes: [{lexeme: llamada, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: And at that moment, the call dropped.
   - choose:

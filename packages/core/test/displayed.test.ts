@@ -46,8 +46,8 @@ const NAMED: readonly (readonly [string, string | undefined, string, readonly st
   ["es", undefined, "gap-fill:s.u01.22", ["lexeme:yo", SER_1S, "lexeme:daniel", "lexeme:sí", "lexeme:gracias", "lexeme:hola"], []],
   // A spelling card: only the right spelling is a form of the word (Muy bien.).
   ["es", undefined, "spelling-choice:s.u01.12:bien", ["lexeme:muy", "lexeme:bien"], []],
-  // Soy Daniel., and the parts offered as the lexicon spells them.
-  ["es", undefined, "whole-parts:s.u01.21", [SER_1S, "lexeme:daniel", "lexeme:estar", "lexeme:ser"], []],
+  // Daniel es de Miami., and the parts offered as the lexicon spells them.
+  ["es", undefined, "whole-parts:s.u01.26", ["lexeme:daniel", SER_3S, "lexeme:de", "lexeme:miami", "lexeme:ser", "lexeme:estar"], []],
   // Él es de Cuba. with "es" left out: the word comes with the answer.
   ["es", undefined, "complete-translation:s.u01.33", ["lexeme:él", "lexeme:de", "lexeme:cuba"], [SER_3S]],
   // Typed into Spanish: nothing before the answer, the sentence with it (¡Buenas tardes!).
@@ -57,21 +57,22 @@ const NAMED: readonly (readonly [string, string | undefined, string, readonly st
   // Typed into Persian: the sentence only once answered.
   ["fa", undefined, "translate-type.l1-l2:s.5", [], ["lexeme:na", "lexeme:mamnun"]],
   ["fa", undefined, "translate-tap.l1-l2:s.6", ["lexeme:budan|form:Tense=Pres;VerbForm=Fin", "lexeme:1sg", "lexeme:va", "lexeme:kheyli", "lexeme:maryam", "lexeme:salam"], []],
-  // Akamning ismi Bobur. with akamning marked: its tile is aka's lemma beside the parts offered, the endings among them.
-  // A word in the nominative is seen in that form since uz merges (its zero is folded into its values: docs/rules/uz.md).
-  ["uz", "uz-Latn/standard", "whole-parts:s.family.12", ["lexeme:aka", "lexeme:poss-1sg", "lexeme:gen", "lexeme:ism|form:Case=Nom", "lexeme:poss-3", "lexeme:bobur|form:Case=Nom", "lexeme:kitob", "lexeme:oqituvchi"], []],
-  // Ismingiz nima? with ismingiz marked: the tile is ism's lemma, the possessive offered beside other words.
-  ["uz", "uz-Latn/standard", "whole-parts:s.26", ["lexeme:ism|form:Case=Nom", "lexeme:poss-2", "lexeme:nima|form:Case=Nom", "lexeme:kitob", "lexeme:ism", "lexeme:talaba"], []],
+  // Mening otam oʻqituvchi. with otam marked: its tile is ota's lemma beside the parts offered, the possessive among them.
+  // A word in the nominative is seen in that form since uz merges (its zero is folded into its values: packages/katantra/languages/uz/notes/rules.md).
+  ["uz", "uz-Latn/standard", "whole-parts:s.family.3", ["lexeme:men", "lexeme:gen", "lexeme:ota|form:Case=Nom", "lexeme:poss-1sg", "lexeme:oqituvchi|form:Case=Nom", "lexeme:oqituvchi", "lexeme:ota", "lexeme:ona"], []],
   // A heard word's written options are on the card.
-  ["uz", "uz-Latn/standard", "listen-select:lexeme:ha", ["lexeme:oqituvchi", "lexeme:salom", "lexeme:ha"], []],
-  ["uz", "uz-Latn/standard", "complete-translation:s.5", ["lexeme:rahmat"], ["lexeme:yoq"]],
+  ["uz", "uz-Latn/standard", "listen-select:lexeme:xayr", ["lexeme:aziz", "lexeme:mana", "lexeme:xayr"], []],
+  // Salom, Aziz! with salom left out.
+  ["uz", "uz-Latn/standard", "complete-translation:s.6", ["lexeme:aziz|form:Case=Nom"], ["lexeme:salom"]],
   // Reading cards: the sentence; its options are readings, never displayed.
   ["yue", undefined, "char-read:s.5:拜拜", ["lexeme:拜拜"], []],
-  ["yue", undefined, "transform:s.17.c3-老師", ["lexeme:我", "lexeme:pl", "lexeme:係", "lexeme:學生"], ["lexeme:老師"]],
-  ["yue", undefined, "transcribe:s.2", ["lexeme:你好"], []],
-  // 我唔係學生。 with 我 left out.
-  ["yue", undefined, "complete-translation:s.13", ["lexeme:唔", "lexeme:係", "lexeme:學生"], ["lexeme:我"]],
-  ["yue", undefined, "gap-fill:s.17", ["lexeme:係", "lexeme:學生", "lexeme:我", "lexeme:pl", "lexeme:佢", "lexeme:你"], []],
+  // 你哋係唔係老師呀？ made 你哋係唔係學生呀？: the new word comes with the answer.
+  ["yue", undefined, "transform:s.19.c5-學生", ["lexeme:你", "lexeme:pl", "lexeme:係", "lexeme:唔", "lexeme:老師", "lexeme:呀"], ["lexeme:學生"]],
+  ["yue", undefined, "transcribe:s.10", ["lexeme:係", "lexeme:我"], []],
+  // 佢係老師。 with 係 left out.
+  ["yue", undefined, "complete-translation:s.16", ["lexeme:佢", "lexeme:老師"], ["lexeme:係"]],
+  // 我去。 with its gap, and the options (你, 我, 佢).
+  ["yue", undefined, "gap-fill:s.20", ["lexeme:去", "lexeme:你", "lexeme:我", "lexeme:佢"], []],
 ];
 
 describe("what a card displays (ADR 0146)", () => {

@@ -2,8 +2,9 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-08
-- Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this: [0145](0145-lexical-model.md)
-  (tok's pinned readings become projections)
+- Amended by: [0196](0196-pronunciation-in-katantra.md) (where the conversions are: Katantra's; Proposed)
+- Amended by ADRs 0145–0151 (accepted 2026-11-20; the lexical model is built): [0145](0145-lexical-model.md)
+  (tok's pinned readings become projections; the course still pins them)
 
 ## Context
 

@@ -141,11 +141,15 @@ sentences:
     uz-Latn/standard:
       text: Bu qalamim.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: qalamim, lexemes: [{lexeme: qalam, surface: qalam, base: true}, {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}]
-      reverse: Bu qalamim
+      reverse: |-
+        Bu qalamim
+        Shu qalamim
     uz-Cyrl/standard:
       text: Бу қаламим.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: қаламим, lexemes: [{lexeme: qalam, surface: қалам, base: true}, {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}]
-      reverse: Бу қаламим
+      reverse: |-
+        Бу қаламим
+        Шу қаламим
   translations:
     en: This is my pen.
   provenance:
@@ -294,12 +298,16 @@ sentences:
       text: Bu qutimiz emas.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: qutimiz, lexemes: [{lexeme: quti, surface: quti, base: true}, {lexeme: poss-1pl, surface: miz}, {lexeme: nom}]},
         {surface: emas, lexeme: emas}]
-      reverse: Bu qutimiz emas
+      reverse: |-
+        Bu qutimiz emas
+        Shu qutimiz emas
     uz-Cyrl/standard:
       text: Бу қутимиз эмас.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: қутимиз, lexemes: [{lexeme: quti, surface: қути, base: true}, {lexeme: poss-1pl, surface: миз}, {lexeme: nom}]},
         {surface: эмас, lexeme: emas}]
-      reverse: Бу қутимиз эмас
+      reverse: |-
+        Бу қутимиз эмас
+        Шу қутимиз эмас
   translations:
     en: |-
       This is not our box.
@@ -391,6 +399,8 @@ sentences:
       reverse: |-
         Bu ularning qutisi
         Bu qutisi
+        Shu ularning qutisi
+        Shu qutisi
     uz-Cyrl/standard:
       text: Бу уларнинг қутиси.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: уларнинг, lexemes: [{lexeme: ular, surface: улар, base: true}, {lexeme: gen, surface: нинг}]}, {surface: қутиси,
@@ -398,6 +408,8 @@ sentences:
       reverse: |-
         Бу уларнинг қутиси
         Бу қутиси
+        Шу уларнинг қутиси
+        Шу қутиси
   translations:
     en: This is their box.
   provenance:
@@ -410,12 +422,16 @@ sentences:
       text: Bu kimning qalami?
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: kimning, lexemes: [{lexeme: kim, surface: kim, base: true}, {lexeme: gen, surface: ning}]}, {surface: qalami,
           lexemes: [{lexeme: qalam, surface: qalam, base: true}, {lexeme: poss-3, surface: i}, {lexeme: nom}]}]
-      reverse: Bu kimning qalami
+      reverse: |-
+        Bu kimning qalami
+        Shu kimning qalami
     uz-Cyrl/standard:
       text: Бу кимнинг қалами?
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: кимнинг, lexemes: [{lexeme: kim, surface: ким, base: true}, {lexeme: gen, surface: нинг}]}, {surface: қалами,
           lexemes: [{lexeme: qalam, surface: қалам, base: true}, {lexeme: poss-3, surface: и}, {lexeme: nom}]}]
-      reverse: Бу кимнинг қалами
+      reverse: |-
+        Бу кимнинг қалами
+        Шу кимнинг қалами
   translations:
     en: Whose pen is this?
   provenance:
@@ -537,12 +553,16 @@ sentences:
       text: Bu oʻzim eshigim.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: oʻzim, lexemes: [{lexeme: oz, surface: oʻz, base: true}, {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}, {surface: eshigim,
           lexemes: [{lexeme: eshik, surface: eshig, base: true}, {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}]
-      reverse: Bu oʻzim eshigim
+      reverse: |-
+        Bu oʻzim eshigim
+        Shu oʻzim eshigim
     uz-Cyrl/standard:
       text: Бу ўзим эшигим.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: ўзим, lexemes: [{lexeme: oz, surface: ўз, base: true}, {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}, {surface: эшигим,
           lexemes: [{lexeme: eshik, surface: эшиг, base: true}, {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}]
-      reverse: Бу ўзим эшигим
+      reverse: |-
+        Бу ўзим эшигим
+        Шу ўзим эшигим
   translations:
     en: This is my own door.
   provenance:

@@ -3,7 +3,7 @@
 # 36, 37, 102, 154, 160).
 # First written by a generator not kept in the reference library (edit this YAML directly); drafted by an LLM, every sentence and
 # reading REVIEW: forms by the course's rules or pinned in the lexicon (not yet checked against a paradigm table),
-# readings the main track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+# readings the main track's where it writes the same word, else `nabu tiberian`'s (stress by rule).
 id: cf02
 title:
   en: This, who, where
@@ -379,4 +379,104 @@ sentences:
       Is there anyone here?
   provenance:
     author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.26
+  node: hbo.cf02.there-is
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲנַחְנוּ שָׁם׃
+      tokens: [{surface: אֲנַחְנוּ, lexeme: anachnu, readings: {tiberian: ʾănáḥnû}}, {surface: שָׁם, lexeme: sham, readings: {tiberian: šām}}]
+      reverse: אנחנו שם
+  translations:
+    en: We are there.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cf02.30
+  node: hbo.cf02.there-is
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא פֹּה׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
+      reverse: הוא פה
+  translations:
+    en: He is here.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cf02.31
+  node: hbo.cf02.there-is
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: מִי הָאִשָּׁה׃
+      tokens: [{surface: מִי, lexeme: mi, readings: {tiberian: mî}}, {surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}]
+      reverse: מי האשה
+  translations:
+    en: Who is the woman?
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cf02.32
+  node: hbo.cf02.there-is
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַתֶּם אֲנָשִׁים טוֹבִים׃
+      tokens: [{surface: אַתֶּם, lexeme: attem, readings: {tiberian: ʾattem}}, {surface: אֲנָשִׁים, lexemes: [{lexeme: ish, base: true}, {lexeme: pl}], readings: {tiberian: ʾănāšîm}}, {surface: טוֹבִים,
+          lexemes: [{lexeme: tov, base: true}, {lexeme: mp}], readings: {tiberian: ṭôḇîm}}]
+      reverse: |-
+        אתם אנשים טובים
+        אנשים טובים אתם
+  translations:
+    en: You are good men.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf02.33
+  node: hbo.cf02.there-is
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵם פֹּה׃
+      tokens: [{surface: הֵם, lexeme: hem, readings: {tiberian: hēm}}, {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
+      reverse: |-
+        הם פה
+        פה הם
+  translations:
+    en: They are here.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf02.34
+  node: hbo.cf02.there-is
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵיפֹה הָאִישׁ׃
+      tokens: [{surface: אֵיפֹה, lexeme: eifoh, readings: {tiberian: ʾêp̄ōh}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {
+            tiberian: hāʾîš}}]
+      reverse: איפה האיש
+  translations:
+    en: Where is the man?
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf02.35
+  node: hbo.cf02.there-is
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אִישׁ אָנִי׃
+      tokens: [{surface: אִישׁ, lexemes: [{lexeme: ish, base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: אָנִי, lexeme: ani, readings: {tiberian: ʾā́nî}, context: pause}]
+      reverse: איש אני
+  translations:
+    en: I am a man.
+  provenance:
+    author: llm:claude@hbo-gates-v12
     status: draft

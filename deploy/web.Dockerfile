@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1.7
 # The web app, built once and served by Caddy with the API behind it on the same origin
 # (deploy/Caddyfile): VITE_NABU_API=/ means "this origin", so the image fits any domain.
 #
@@ -6,7 +5,7 @@
 #
 # Behind a TLS-inspecting proxy, pass its CA as a build secret: --secret id=ca,src=<pem>.
 # The course bundles (ADR 0178): the build context's, else compiled here (deploy/bundles.sh).
-FROM node:22.23-slim AS bundles
+FROM node:22.24.0-slim AS bundles
 ENV CI=1
 WORKDIR /srv/nabu
 RUN corepack enable
@@ -15,7 +14,7 @@ ENV UV_LINK_MODE=copy UV_PYTHON_INSTALL_DIR=/opt/uv-python
 COPY . .
 RUN --mount=type=secret,id=ca,required=false sh deploy/bundles.sh
 
-FROM node:22.23-slim AS build
+FROM node:22.24.0-slim AS build
 ENV CI=1
 WORKDIR /srv/nabu
 RUN corepack enable

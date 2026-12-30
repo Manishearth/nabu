@@ -499,11 +499,11 @@ sentences:
   forms:
     tok-Latn/standard:
       text: soweli pi jan Mila li lape.
-      tokens: [{surface: soweli, lexeme: soweli, readings: {lasina: soweli}}, {surface: pi, lexeme: pi, readings: {lasina: pi}}, {surface: jan, lexeme: jan, readings: {lasina: jan}}, {surface: Mila, lexeme: mila, readings: {lasina: Mila}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: lape, lexeme: lape, readings: {lasina: lape}}]
+      tokens: [{surface: soweli, lexeme: soweli, n: 1, head: 6, rel: nsubj, readings: {lasina: soweli}}, {surface: pi, lexeme: pi, readings: {lasina: pi}}, {surface: jan, lexeme: jan, n: 3, head: 1, rel: nmod, readings: {lasina: jan}}, {surface: Mila, lexeme: mila, readings: {lasina: Mila}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: lape, lexeme: lape, n: 6, readings: {lasina: lape}}]
       reverse: soweli pi jan Mila li lape
     tok-Qaap/sitelen-pona:
       text: 󱥢󱥍󱤑󱦐󱤱󱤎󱤪󱤀󱦑󱤧󱤢
-      tokens: [{surface: 󱥢, lexeme: soweli, readings: {lasina: soweli}}, {surface: 󱥍, lexeme: pi, readings: {lasina: pi}}, {surface: 󱤑, lexeme: jan, readings: {lasina: jan}}, {surface: 󱦐󱤱󱤎󱤪󱤀󱦑, lexeme: mila}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤢, lexeme: lape, readings: {lasina: lape}}]
+      tokens: [{surface: 󱥢, lexeme: soweli, n: 1, head: 6, rel: nsubj, readings: {lasina: soweli}}, {surface: 󱥍, lexeme: pi, readings: {lasina: pi}}, {surface: 󱤑, lexeme: jan, n: 3, head: 1, rel: nmod, readings: {lasina: jan}}, {surface: 󱦐󱤱󱤎󱤪󱤀󱦑, lexeme: mila}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤢, lexeme: lape, n: 6, readings: {lasina: lape}}]
       reverse: 󱥢󱥍󱤑󱦐󱤱󱤎󱤪󱤀󱦑󱤧󱤢
   translations:
     en: Mila's (cat|dog|pet|animal) (is sleeping|sleeps|is asleep|slept).

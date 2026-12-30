@@ -41,7 +41,7 @@ from nabu.compiler.diagnostics import Diagnostics
 from nabu.corecli import CoreCli
 from nabu.gates import measure
 from nabu.heads import find
-from nabu.paths import REPO
+from nabu.paths import KATANTRA, REPO
 
 #: The committed record of every course's report.
 RECORD = REPO / "docs" / "parity" / "record.json"
@@ -54,11 +54,11 @@ PHRASE_OPS = frozenset(
 #: The mechanisms a phrase role's `on` may state (language.yaml `phrase`).
 MECHANISMS = ("agrees", "as", "brings", "drop", "listed", "marks", "marksOnly", "unmarked")
 #: The mechanisms a phrase role states beside `on`.
-ROLE_MECHANISMS = ("binding", "clause", "realises")
+ROLE_MECHANISMS = ("bare", "binding", "clause", "realises")
 
 
-def phrase_vectors(lang: str, root: Path = REPO / "conformance") -> int:
-    """The conformance vectors (conformance/*.json) of the phrase ops for `lang`."""
+def phrase_vectors(lang: str, root: Path = KATANTRA / "vectors") -> int:
+    """Katantra's vectors (packages/katantra/vectors/*.json) of the phrase ops for `lang`."""
     n = 0
     for path in sorted(root.glob("*.json")):
         data: Any = json.loads(path.read_text(encoding="utf-8"))
@@ -148,6 +148,7 @@ def parity(compiled: Compiled, diags: Diagnostics, cli: CoreCli) -> dict[str, An
     p = {
         "phrase": _mechanisms(phrase) if phrase else None,
         "unsettled": sum(len(f.unsettled) for f in heads) if heads else 0,
+        "joined": sum(len(f.joined) for f in heads) if heads else 0,
         "headErrors": sum(1 for f in heads if f.error is not None) if heads else 0,
         "vectors": phrase_vectors(lang.code),
         "variantMissing": lints["grading.variant-missing"],
@@ -214,7 +215,8 @@ def format_report(course: str, rep: Mapping[str, Any]) -> list[str]:
             )
     mechanisms = ", ".join(p["phrase"]) if p["phrase"] else "none"
     lines.append(
-        f"P  phrase: {'yes' if p['phrase'] else 'no'} ({mechanisms}); unsettled {p['unsettled']},"
+        f"P  phrase: {'yes' if p['phrase'] else 'no'} ({mechanisms});"
+        f" unsettled {p['unsettled']} (joined {p['joined']}),"
         f" head errors {p['headErrors']}; phrase vectors {p['vectors']};"
         f" variants missing {p['variantMissing']}"
     )

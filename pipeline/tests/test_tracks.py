@@ -10,6 +10,7 @@ from typing import Any
 from nabu import yamlio
 from nabu.analyzers import analyzers_by_tool
 from nabu.compiler import compile_course, load_profiles, write_bundle
+from nabu.compiler.build import Taught
 
 from .conftest import CoreCli
 from .fixtures.make_lint_fixtures import CLEAN, m, track_sentence, tracked, with_track
@@ -45,7 +46,7 @@ def test_the_manifest_lists_the_track_and_each_unit_says_its_own(
     _, out = compiled(core_cli, m(tracked)(), tmp_path)
     assert out is not None
     manifest = write_bundle(out, PROFILES, ANALYZERS, tmp_path / "bundle")
-    assert manifest["formatVersion"] == 22
+    assert manifest["formatVersion"] == 25
     assert manifest["tracks"] == [
         {
             "id": "closed-first",
@@ -100,3 +101,19 @@ def test_i_plus_one_counts_new_parts_on_the_track(core_cli: CoreCli, tmp_path: P
     assert [d.message for d in diags.items if d.lint == "curriculum.i-plus-one"] == [
         "s.cf.2 brings in 2 new things to learn (lexeme:salom, lexeme:men); at most 1"
     ]
+
+
+def test_a_zero_is_the_unmarked_default_and_needs_no_node(
+    core_cli: CoreCli, tmp_path: Path
+) -> None:
+    """A zero (ADR 0159, amended 2026-12-29) is given from the start of every track, wherever the
+    lexicon sets something against it. What marks a word is taught: a plural needs a node."""
+    taught = Taught(
+        node_pos={"a": 0, "b": 1, "cf.a": 2},
+        track_of=["main", "main", "closed-first"],
+        on={"main": {"lexeme:sg": 1}, "closed-first": {}},
+        zeros={"lexeme:sg"},
+    )
+    assert taught.introduced_at("lexeme:sg", 0) == 1  # a node says where its contrast is taught
+    assert taught.introduced_at("lexeme:sg", 2) == 0  # no node of the track names it: given
+    assert taught.introduced_at("lexeme:pl", 2) is None

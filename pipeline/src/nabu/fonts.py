@@ -15,6 +15,8 @@ import json
 import os
 import shutil
 import tempfile
+import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -27,6 +29,11 @@ OUT = REPO / "packages" / "ui" / "src" / "fonts" / "built"
 CACHE = Path(os.environ.get("NABU_FONTS_CACHE", REPO / ".cache" / "fonts"))
 
 
+# Seconds before each further round of tries at a download: a busy host (503) may answer later
+# (#629).
+RETRY_WAITS = (2.0, 5.0, 15.0)
+
+
 class FontError(Exception):
     """A source, license or output that does not match its pin, or a manifest not well formed."""
 
@@ -35,6 +42,8 @@ class FontError(Exception):
 class Pinned:
     url: str
     sha256: str
+    mirrors: tuple[str, ...] = ()
+    """The same file on other hosts, asked where the first is busy; the sha256 holds for all."""
 
     @property
     def name(self) -> str:
@@ -56,7 +65,10 @@ def _pinned(entry: dict[str, Any], where: str) -> Pinned:
     url, sha = entry.get("url"), entry.get("sha256")
     if not isinstance(url, str) or not isinstance(sha, str) or len(sha) != 64:
         raise FontError(f"{where}: needs a url and a sha256")
-    return Pinned(url, sha.lower())
+    mirrors: list[Any] = entry.get("mirrors", [])
+    if not all(isinstance(mirror, str) for mirror in mirrors):
+        raise FontError(f"{where}: mirrors is a list of urls")
+    return Pinned(url, sha.lower(), tuple(mirrors))
 
 
 def load_manifest(path: Path = MANIFEST) -> list[Font]:
@@ -93,14 +105,47 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def passing(error: OSError) -> bool:
+    """Whether a failed download may succeed if tried again: the host busy or failing (429, 5xx), or
+    no answer; never another HTTP error (a URL that is wrong stays wrong)."""
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code == 429 or error.code >= 500
+    return True
+
+
+def download(*urls: str) -> bytes:
+    """The body at the first of the URLs that answers. All are asked before each of RETRY_WAITS, and
+    once after the last; one whose failure will not pass (a 404) is not asked again."""
+    left = list(urls)
+    failure: OSError | None = None
+    for wait in (0.0, *RETRY_WAITS):
+        if wait > 0:
+            time.sleep(wait)
+        for url in tuple(left):
+            try:
+                return _read(url)
+            except OSError as error:
+                failure = error
+                if not passing(error):
+                    left.remove(url)
+        if not left:
+            break
+    raise failure or FontError("a download needs a url")
+
+
+def _read(url: str) -> bytes:
+    with urllib.request.urlopen(url, timeout=120) as response:
+        body: bytes = response.read()
+    return body
+
+
 def fetch(pinned: Pinned, cache: Path = CACHE) -> Path:
     """The pinned file, from the cache or fetched into it; its sha256 checked either way."""
     cached = cache / f"{pinned.sha256}-{pinned.name}"
     if cached.exists() and sha256(cached) == pinned.sha256:
         return cached
     cache.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(pinned.url, timeout=120) as response:
-        body: bytes = response.read()
+    body = download(pinned.url, *pinned.mirrors)
     got = hashlib.sha256(body).hexdigest()
     if got != pinned.sha256:
         raise FontError(f"{pinned.url}: sha256 {got}, the manifest pins {pinned.sha256}")

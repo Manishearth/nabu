@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-05
+- Amended by: [0072](0072-sign-off.md) (Signing off content: in the app, applied to the source)
 - Amends: [0040](0040-audio-pipeline.md)
 
 ## Context

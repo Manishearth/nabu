@@ -6,16 +6,18 @@ them all."""
 from __future__ import annotations
 
 import json
+import os
+from collections.abc import Iterator
 from enum import StrEnum
 from pathlib import Path
 from typing import Annotated, Any
 
 import typer
-import yaml
 from pydantic import BaseModel, ValidationError
 
-from nabu import __version__
-from nabu.paths import REPO
+from nabu import __version__, yamlio
+from nabu.paths import PROFILES, REPO
+from nabu.profiles import read_profile
 from nabu.schema import OrthographyProfile, TaggedText
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
@@ -91,7 +93,7 @@ class Kind(StrEnum):
 
 def load_document(path: Path) -> Any:
     text = path.read_text(encoding="utf-8")
-    return json.loads(text) if path.suffix == ".json" else yaml.safe_load(text)
+    return json.loads(text) if path.suffix == ".json" else yamlio.load(text)
 
 
 def model_for(kind: Kind, data: Any) -> type[BaseModel]:
@@ -113,6 +115,8 @@ def validate(
     failed = 0
     for path in files:
         data = load_document(path)
+        if path.resolve().parent == PROFILES:  # one half of a profile (ADR 0193): checked whole
+            data = read_profile(str(data["id"]))
         model = model_for(kind, data)
         try:
             model.model_validate(data)
@@ -169,14 +173,21 @@ def build(
             "(compiler/saved.py). A course is built again where its kept compile is out of date."
         ),
     ] = None,
+    jobs: Annotated[
+        int,
+        typer.Option(
+            help="Courses compiled side by side, each in a process of its own "
+            "(compiler/batch.py); 0: one a CPU core.",
+            min=0,
+        ),
+    ] = 0,
 ) -> None:
     """Compile courses into content-addressed bundles (gameplan §7.5). A course whose bundle in
     --out was built from the same inputs is left as it is (ADR 0178: compiler/stamp.py)."""
-    from nabu.analyzers import analyzers_by_tool
-    from nabu.compiler import compile_course, load_profiles, saved, stamp, write_bundle
+    from nabu.compiler import saved, stamp
+    from nabu.compiler.batch import Options
     from nabu.compiler.build import lexicons_dir
     from nabu.compiler.package import canonical
-    from nabu.corecli import CoreCli
 
     paths = _course_paths(courses)
     if not paths:
@@ -213,57 +224,53 @@ def build(
         _write_index(out, index, failed=failed, many=len(paths) > 1, canonical=canonical)
         _prune(out, courses, built)
         raise typer.Exit(code=0)
-    profiles = load_profiles()
-    analyzers = analyzers_by_tool()
-    with CoreCli() as cli:
-        for course in pending:
-            diags, compiled = compile_course(course, cli, profiles, analyzers)
-            for d in diags.sorted():
-                typer.echo(d.format(), err=True)
-            errors = len(diags.errors)
-            warnings = sum(1 for d in diags.items if d.severity == "warning")
-            summary = f"{errors} errors, {warnings} warnings"
-            if compiled is None or errors or (strict and warnings):
-                typer.echo(f"✗ {course} ({summary})", err=True)
-                failed = True
-            elif check:
-                typer.echo(f"✓ {compiled.course.id} ({summary})")
-            else:
-                if release:
-                    from nabu.compiler.release import release as release_of
-
-                    compiled, report = release_of(compiled)
-                    if not compiled.units:
-                        typer.echo(f"✗ {course}: nothing reviewed yet, so no release", err=True)
-                        failed = True
-                        continue
-                    kept = ", ".join(f"{v} {k}" for k, v in sorted(report.kept.items()))
-                    dropped = ", ".join(f"{v} {k}" for k, v in sorted(report.dropped.items()) if v)
-                    typer.echo(f"  release: kept {kept}; left out {dropped or 'nothing'}")
-                    if report.stale:
-                        typer.echo(
-                            "  release: no lexical swap, since composed-review.yaml names "
-                            f"{len(report.stale)} composed sentences not composed as they were "
-                            f"read: {', '.join(report.stale)}",
-                            err=True,
-                        )
-                manifest = write_bundle(
-                    compiled, profiles, analyzers, out / compiled.course.id, release=release
-                )
-                # A course's folder is its id: a stamp under another name would never be read.
-                if compiled.course.id == course.name:
-                    stamp.write(out / compiled.course.id, digests.get(course))
-                    if keep_compiled is not None and not release:
-                        saved.save(
-                            keep_compiled, course.name, saved.digest_of(course), diags, compiled
-                        )
-                typer.echo(f"✓ {compiled.course.id} → {manifest['id']} ({summary})")
-                index.append(_index_entry(compiled.course.id, manifest))
-                built.add(compiled.course.id)
+    options = Options(
+        out=out, strict=strict, check=check, release=release, keep_compiled=keep_compiled
+    )
+    workers = min(jobs or os.cpu_count() or 1, len(pending))
+    for outcome in _build_pending(pending, digests, options, workers):
+        for text, err in outcome.lines:
+            typer.echo(text, err=err)
+        failed = failed or outcome.failed
+        if outcome.built is not None and outcome.manifest is not None:
+            index.append(_index_entry(outcome.built, outcome.manifest))
+            built.add(outcome.built)
     _write_index(out, index, failed=failed, many=len(paths) > 1, canonical=canonical)
     if not failed and not check:
         _prune(out, courses, built)
     raise typer.Exit(code=1 if failed else 0)
+
+
+def _build_pending(
+    pending: list[Path], digests: dict[Path, str | None], options: Any, workers: int
+) -> Iterator[Any]:
+    """Each pending course's build (compiler/batch.py `Outcome`), in course order: in this process
+    where one worker builds, else in `workers` processes of their own, the largest courses first."""
+    from nabu.compiler.batch import build_course, build_in_worker, cost
+
+    if workers <= 1:
+        from nabu.analyzers import analyzers_by_tool
+        from nabu.compiler import load_profiles
+        from nabu.corecli import CoreCli
+
+        profiles = load_profiles()
+        analyzers = analyzers_by_tool()
+        with CoreCli() as cli:
+            for course in pending:
+                yield build_course(course, digests.get(course), options, cli, profiles, analyzers)
+        return
+    import multiprocessing
+    from concurrent.futures import ProcessPoolExecutor
+
+    # spawn: a worker starts clean, with no core-cli or open pipe of this process's.
+    context = multiprocessing.get_context("spawn")
+    with ProcessPoolExecutor(max_workers=workers, mp_context=context) as pool:
+        largest_first = sorted(pending, key=cost, reverse=True)
+        futures = {
+            c: pool.submit(build_in_worker, c, digests.get(c), options) for c in largest_first
+        }
+        for course in pending:
+            yield futures[course].result()
 
 
 def _index_entry(course_id: str, manifest: dict[str, Any]) -> dict[str, Any]:
@@ -324,17 +331,23 @@ def tiberian_reading(
         ),
     ],
 ) -> None:
-    """The Tiberian reading of pointed words, as the hbo course pins them (ADR 0082): the reading,
-    its IPA, and where its stress came from."""
-    from nabu.audio import tiberian
-    from nabu.audio.pointing import reading, strip_accents
+    """The Tiberian reading of pointed words, as the hbo course pins them (ADR 0082): the word as
+    the course writes it, its reading and its IPA."""
+    from nabu.corecli import CoreCli
+    from nabu.schemes import plugins, scheme
 
-    for argument in words:
-        parts = argument.strip().split("\u05be")
-        for k, word in enumerate(parts):
-            r = reading(word, bound=k < len(parts) - 1)  # a final ׃ makes it verse-final
-            shown = strip_accents(word.strip().removesuffix("\u05c3"))
-            typer.echo(f"{shown}\t{r.text}\t{tiberian.ipa(r.text)}\t{r.stress}")
+    found = plugins("tiberian")
+    bound = scheme("tiberian").bound
+    assert found.drafted is not None and found.ipa is not None and bound is not None
+    with CoreCli() as cli:
+        for argument in words:
+            parts = argument.strip().split(bound.before)
+            for k, word in enumerate(parts):
+                reading = found.drafted(
+                    word, k < len(parts) - 1
+                )  # a final \u05c3 makes it verse-final
+                shown = cli.result("normalize", profile="hbo-Hebr/tiberian", text=word)
+                typer.echo(f"{shown}\t{reading}\t{found.ipa(reading)}")
 
 
 @app.command("attic")
@@ -349,15 +362,18 @@ def attic_reading(
     ],
 ) -> None:
     """How the grc voices say a reading (ADR 0087): its written form, its IPA (CGCG §1.15) and the
-    eSpeak NG phonemes, or why it cannot be said (an unmarked length)."""
-    from nabu.audio import attic
+    phonemes a Piper voice takes, or why it cannot be said (an unmarked length)."""
+    from nabu.rewriting import RewriteError
+    from nabu.schemes import plugins
 
+    found = plugins("attic")
+    assert found.spelling is not None and found.ipa is not None and found.piper is not None
     failed = False
     for reading in readings:
         try:
-            typer.echo(f"{attic.surface(reading)}\t{attic.ipa(reading)}\t{attic.espeak(reading)}")
-        except attic.AtticReadingError as e:
-            typer.echo(f"{reading}\t{e}", err=True)
+            typer.echo(f"{found.spelling(reading)}\t{found.ipa(reading)}\t{found.piper(reading)}")
+        except RewriteError as e:
+            typer.echo(str(e), err=True)
             failed = True
     if failed:
         raise typer.Exit(1)
@@ -439,6 +455,13 @@ def readings_command(
     check: Annotated[
         bool, typer.Option("--check", help="Change nothing; fail if a unit is not up to date.")
     ] = False,
+    fill: Annotated[
+        bool,
+        typer.Option(
+            "--fill",
+            help="Only tokens with no reading yet, as the scheme's `stressed` plug-in reads them.",
+        ),
+    ] = False,
 ) -> None:
     """Pin every token's reading in a scheme spelled from its lexical form (fa's transcription).
 
@@ -446,6 +469,12 @@ def readings_command(
     scheme as a reading layer gets, in its `readings`, what that orthography spells from the form
     the rules give the token (the compiler's token check; core-cli spells it). After a change to a
     form, a rule or the spelling, run it again: the compiler reports a stale one (`form.reading`).
+
+    `--fill` (a scheme with a `stressed` plug-in: hbo's tiberian, #341): each token with no reading
+    in the scheme yet gets one read off its written word, its stress where the rules put it
+    (core-cli `stress-from-end` on the token's form); a pinned reading is kept, and a token in a
+    context of its own (pause, nesiga) is left to the text. Run it after `nabu gates build`, then
+    review.
     """
     from nabu.analyzers import analyzers_by_tool
     from nabu.compiler import compile_course, load_profiles
@@ -475,7 +504,7 @@ def readings_command(
             typer.echo(f"✗ {course} does not compile, or its language has no rules", err=True)
             raise typer.Exit(code=1)
         try:
-            files = rewrite_course(course, scheme, compiled.tokens, profiles, cli)
+            files = rewrite_course(course, scheme, compiled.tokens, profiles, cli, fill)
         except ValueError as e:
             typer.echo(f"✗ {course}: {e}", err=True)
             raise typer.Exit(code=1) from e
@@ -537,7 +566,9 @@ def forms_command(
     ],
     lexicon: Annotated[
         Path | None,
-        typer.Argument(help="With `prune`: the language's folder (../lexicons/apc)."),
+        typer.Argument(
+            help="With `prune`: the language's folder (../packages/katantra/languages/apc)."
+        ),
     ] = None,
     paradigm: Annotated[
         str | None,
@@ -558,10 +589,10 @@ def forms_command(
     course's tokens choose on its part of speech) as the rules give them, spelled in each
     orthography, beside what the course writes.
 
-    `nabu forms prune ../lexicons/<lang>` removes each pinned form that pins spellings only and
-    whose cell the rules give in every spelling it pins (stage 3), with targeted edits, and lists
-    what it removed and the pinned forms it kept (rule debt); then each spelling an entry stores
-    that its form gives.
+    `nabu forms prune ../packages/katantra/languages/<lang>` removes each pinned form that pins
+    spellings only and whose cell the rules give in every spelling it pins (stage 3), with targeted
+    edits, and lists what it removed and the pinned forms it kept (rule debt); then each spelling an
+    entry stores that its form gives.
     """
     from nabu.analyzers import analyzers_by_tool
     from nabu.compiler import compile_course, load_profiles
@@ -574,7 +605,9 @@ def forms_command(
         from nabu.forms import prune
 
         if lexicon is None or not (lexicon / "lexemes.yaml").is_file():
-            typer.echo("✗ prune needs a lexicon's folder (../lexicons/apc)", err=True)
+            typer.echo(
+                "✗ prune needs a lexicon's folder (../packages/katantra/languages/apc)", err=True
+            )
             raise typer.Exit(code=1)
         with CoreCli() as cli:
             try:
@@ -707,11 +740,14 @@ def compose_command(
     word of a part of speech the course lists (`lexicalSwaps`) with the lexemes it takes, its head
     made again by the merge across words and each changed word spelled by core. Each is listed with
     the lexemes it needs that the course has not taught at the sentence's place. In the course's
-    first orthography; story lines are left as they are. Nothing is written."""
+    first orthography; story lines are left as they are. Nothing is written. Last, for each
+    orthography, how many lines core refuses as they are written, and why (#560: a relation no
+    phrase role states): the composer passes over those."""
     from nabu.analyzers import analyzers_by_tool
     from nabu.compiler import compile_course, load_profiles
-    from nabu.compose import compose, format_report
+    from nabu.compose import compose, format_report, refusals
     from nabu.corecli import CoreCli
+    from nabu.heads import find
 
     profiles = load_profiles()
     with CoreCli() as cli:
@@ -722,6 +758,7 @@ def compose_command(
             typer.echo(f"✗ {course} does not compile, or its language has no rules", err=True)
             raise typer.Exit(code=1)
         orth = compiled.orthographies[0]
+        forms = {o: find(compiled.tokens, o, cli) for o in compiled.orthographies}
         made = compose(
             compiled.tokens,
             compiled.units,
@@ -729,12 +766,18 @@ def compose_command(
             orth,
             profiles,
             cli,
+            forms=forms[orth],
             lexical=compiled.course.lexicalSwaps,
             written=compiled.written,
             pointed=compiled.pointed,
         )
+        passed = [(o, refusals(compiled.tokens, forms[o], cli)) for o in compiled.orthographies]
     for line in format_report(made):
         typer.echo(line)
+    for o, lines in passed:
+        typer.echo(f"{o}: {lines[0]}")
+        for line in lines[1:]:
+            typer.echo(line)
 
 
 @app.command("variants")
@@ -866,17 +909,6 @@ def import_librelingo(
     imported = import_course(source, course_id, orthography)
     write(imported, out)
     typer.echo(f"wrote {out} ({len(imported.units)} units)")
-
-
-@app.command()
-def tables(
-    out: Annotated[Path, typer.Option(help="Output directory.")] = Path("../profiles/tables"),
-) -> None:
-    """Regenerate profile data tables from pinned Unihan and OpenCC sources."""
-    from nabu.tables import generate
-
-    for path in generate(out):
-        typer.echo(f"wrote {path}")
 
 
 fonts_app = typer.Typer(

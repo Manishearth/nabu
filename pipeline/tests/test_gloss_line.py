@@ -1,5 +1,5 @@
 """The gloss line (ADR 0164) in the built bundles: each bound lexeme's label, as core works it
-out from lexicons/gloss-labels.yaml, and each token of several lexemes parted as its orthography
+out from languages/gloss-labels.yaml, and each token of several lexemes parted as its orthography
 writes it (`morphs`), the pieces' letters concatenating to the token's own."""
 
 from __future__ import annotations
@@ -40,7 +40,8 @@ def tokens(course: str) -> Iterator[dict[str, Any]]:
 def test_bound_lexemes_carry_their_labels() -> None:
     es = {lx["id"]: lx for lx in lexicon("es")["lexemes"]}
     assert es["lexeme:impf"]["label"] == "PST.IPFV"
-    assert es["lexeme:1sg"]["label"] == "1SG"
+    assert es["lexeme:2sg"]["label"] == "2SG"
+    assert es["lexeme:pres.1sg"]["label"] == "PRS.1SG"
     assert "label" not in es["lexeme:hablar"]
     grc = {lx["id"]: lx for lx in lexicon("grc")["lexemes"]}
     assert grc["lexeme:perf"]["label"] == "PRF"

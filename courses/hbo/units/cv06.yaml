@@ -2,7 +2,7 @@
 # track's words; new sentences and a drafted story.
 # First written by a generator not kept in the reference library (edit this YAML directly); drafted by an LLM, every sentence and
 # reading REVIEW: forms by the course's rules or pinned in the lexicon (not yet checked against a paradigm table),
-# readings the main track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+# readings the main track's where it writes the same word, else `nabu tiberian`'s (stress by rule).
 id: cv06
 title:
   en: In the garden
@@ -22,6 +22,12 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:nahash
+  - lexeme:ayil
+  - lexeme:chamor
+  - lexeme:par.bull
+  - lexeme:nata
+  - lexeme:nasha
+  - lexeme:harag
 - id: hbo.cv06.story
   kind: story
 sentences:
@@ -44,7 +50,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: הָעֵץ בְּתוֹךְ הַגָּן׃
       tokens: [{surface: הָעֵץ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ets, surface: עֵץ, base: true}, {lexeme: sg}], readings: {tiberian: hāʿēṣ}}, {surface: בְּתוֹךְ, lexemes: [{lexeme: be, surface: בְּ},
-            {lexeme: tokh, surface: תוֹךְ, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bəṯôḵ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true},
+            {lexeme: tokh, surface: תוֹךְ, base: true}, {lexeme: sg.cons}], readings: {tiberian: bəṯôḵ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true},
             {lexeme: sg}], readings: {tiberian: haggān}}]
       reverse: העץ בתוך הגן
   translations:
@@ -57,8 +63,8 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הָאָדָם שֹׁמֵר אֶת־הַגָּן׃
-      tokens: [{surface: הָאָדָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: adam, surface: אָדָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʾāḏām}}, {surface: שֹׁמֵר, lexemes: [{lexeme: shamar,
-              base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōmēr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan,
+      tokens: [{surface: הָאָדָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: adam, surface: אָדָם, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}], readings: {tiberian: hāʾāḏām}}, {surface: שֹׁמֵר, lexemes: [{lexeme: shamar,
+              base: true, n: 3}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōmēr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan,
               surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
       reverse: האדם שמר את הגן
   translations:
@@ -129,8 +135,8 @@ sentences:
   node: hbo.cv06.eat
   forms:
     hbo-Hebr/tiberian:
-      text: וַיֹּאכֶל הָאָדָם׃
-      tokens: [{surface: וַיֹּאכֶל, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: akhal, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾḵel}}, {surface: הָאָדָם, lexemes: [{lexeme: ha,
+      text: וַיֹּאכַל הָאָדָם׃
+      tokens: [{surface: וַיֹּאכַל, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: akhal, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾḵal}}, {surface: הָאָדָם, lexemes: [{lexeme: ha,
               surface: הָ}, {lexeme: adam, surface: אָדָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʾāḏām}}]
       reverse: ויאכל האדם
   translations:
@@ -245,10 +251,11 @@ sentences:
     status: draft
 - id: s.cv06.16
   node: hbo.cv06.snake
+  gate: true
   forms:
     hbo-Hebr/tiberian:
       text: אַדְמַת הַמֶּלֶךְ טוֹבָה׃
-      tokens: [{surface: אַדְמַת, lexemes: [{lexeme: adamah, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ʾaḏmaṯ}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
+      tokens: [{surface: אַדְמַת, lexemes: [{lexeme: adamah, base: true}, {lexeme: sg.cons}], readings: {tiberian: ʾaḏmaṯ}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
               surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: טוֹבָה, lexemes: [{lexeme: tov, base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
       reverse: |-
         אדמת המלך טובה
@@ -272,6 +279,341 @@ sentences:
     en: I will say to the king.
   provenance:
     author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.cv06.18
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵמָּה יֹאכְלוּם׃
+      tokens: [{surface: הֵמָּה, lexeme: hem, readings: {tiberian: hḗmmâ}}, {surface: יֹאכְלוּם, lexemes: [{lexeme: impf-3, surface: יֹ}, {lexeme: akhal, surface: אכְל, base: true}, {lexeme: yiqtol}, {
+              lexeme: mp.verb, surface: וּ}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: yōʾḵəlûm}}]
+      reverse: |-
+        המה יאכלום
+        הם יאכלום
+        יאכלום
+  translations:
+    en: They will eat them.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.cv06.19
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָכְלָה׃
+      tokens: [{surface: אָכְלָה, lexemes: [{lexeme: akhal, surface: אָכְלָ, base: true}, {lexeme: qatal}, {lexeme: perf-3fs, surface: ה}], readings: {tiberian: ʾā́ḵlâ}}]
+      reverse: אכלה
+  translations:
+    en: She ate.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv06.20
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֹכְלָה׃
+      tokens: [{surface: אֹכְלָה, lexemes: [{lexeme: impf-1cs, surface: אֹ}, {lexeme: akhal, surface: כְלָ, base: true}, {lexeme: coh, surface: ה}], readings: {tiberian: ʾōḵəlâ}}]
+      reverse: אכלה
+  translations:
+    en: Let me eat.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv06.21
+  node: hbo.cv06.snake
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: וְאָכַלְתָּ׃
+      tokens: [{surface: וְאָכַלְתָּ, lexemes: [{lexeme: weqatal, surface: וְ}, {lexeme: akhal, surface: אָכַלְ, base: true}, {lexeme: perf-2ms, surface: תָּ}], readings: {tiberian: wəʾāḵaltā}}]
+      reverse: |-
+        ואכלת
+        ותאכל
+        ואתה תאכל
+  translations:
+    en: And you will eat.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv06.22
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִיא אִשַּׁת אָחִי׃
+      tokens: [{surface: הִיא, lexeme: hi, readings: {tiberian: hîʾ}}, {surface: אִשַּׁת, lexemes: [{lexeme: ishah, base: true}, {lexeme: sg.cons}], readings: {tiberian: ʾiššaṯ}}, {surface: אָחִי,
+          lexemes: [{lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}]
+      reverse: היא אשת אחי
+  translations:
+    en: She is my brother's wife.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv06.23
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: יֵשׁ אַיִל׃
+      tokens: [{surface: יֵשׁ, lexeme: yesh, readings: {tiberian: yēš}}, {surface: אַיִל, lexemes: [{lexeme: ayil, base: true}, {lexeme: sg}], readings: {tiberian: ʾáyil}}]
+      reverse: יש איל
+  translations:
+    en: There is a ram.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv06.24
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה חֲמוֹר׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: חֲמוֹר, lexemes: [{lexeme: chamor, base: true}, {lexeme: sg}], readings: {tiberian: ḥămôr}}]
+      reverse: הנה חמור
+  translations:
+    en: Here is a donkey.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv06.26
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֶה פַּר׃
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: פַּר, lexemes: [{lexeme: par.bull, base: true}, {lexeme: sg}], readings: {tiberian: par}}]
+      reverse: זה פר
+  translations:
+    en: This is a bull.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv06.27
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּטַּע גַּן׃
+      tokens: [{surface: וַיִּטַּע, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: nata, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyiṭṭaʿ}}, {surface: גַּן, lexemes: [{lexeme: gan,
+              base: true}, {lexeme: sg}], readings: {tiberian: gan}}]
+      reverse: |-
+        ויטע גן
+        נטע גן
+        הוא נטע גן
+  translations:
+    en: He planted a garden.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv06.28
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַנָּחָשׁ הִשִּׁיאַנִי׃
+      tokens: [{surface: הַנָּחָשׁ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: nahash, surface: נָּחָשׁ, base: true}, {lexeme: sg}], readings: {tiberian: hannāḥāš}}, {surface: הִשִּׁיאַנִי, lexemes: [
+            {lexeme: nasha, surface: הִשִּׁיאַ, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hiššîʾánî}}]
+      reverse: |-
+        הנחש השיאני
+        השיאני הנחש
+  translations:
+    en: The snake deceived me.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv06.29
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ הָרַג אֶת־הַנָּחָשׁ׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: הָרַג, lexemes: [{lexeme: harag,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hāraḡ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַנָּחָשׁ, lexemes: [{lexeme: ha, surface: הַ},
+            {lexeme: nahash, surface: נָּחָשׁ, base: true}, {lexeme: sg}], readings: {tiberian: hannāḥāš}}]
+      reverse: האיש הרג את הנחש
+  translations:
+    en: The man killed the snake.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv06.30
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יֵשׁ פָּרִים׃
+      tokens: [{surface: יֵשׁ, lexeme: yesh, readings: {tiberian: yēš}}, {surface: פָּרִים, lexemes: [{lexeme: par.bull, surface: פָּרִ, base: true}, {lexeme: pl, surface: ים}], readings: {tiberian: pārîm}}]
+      reverse: יש פרים
+  translations:
+    en: There are bulls.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.cv06.31
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַפָּרִים גְּדוֹלִים׃
+      tokens: [{surface: הַפָּרִים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: par.bull, surface: פָּרִ, base: true}, {lexeme: pl, surface: ים}], readings: {tiberian: happārîm}}, {surface: גְּדוֹלִים,
+          lexemes: [{lexeme: gadol, base: true}, {lexeme: mp}], readings: {tiberian: gəḏôlîm}}]
+      reverse: |-
+        הפרים גדולים
+        גדולים הפרים
+  translations:
+    en: The bulls are big.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.cv06.32
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַפָּר טוֹב׃
+      tokens: [{surface: הַפָּר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: par.bull, surface: פָּר, base: true}, {lexeme: sg}], readings: {tiberian: happār}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: |-
+        הפר טוב
+        טוב הפר
+  translations:
+    en: The bull is good.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.cv06.33
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין הַפָּר׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: הַפָּר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: par.bull, surface: פָּר, base: true}, {lexeme: sg}], readings: {tiberian: happār}}]
+      reverse: אין הפר
+  translations:
+    en: The bull is not here.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.cv06.34
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אֵיל הָאִישׁ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אֵיל, lexemes: [{lexeme: ayil, base: true}, {lexeme: sg.cons}], readings: {tiberian: ʾêl}}, {surface: הָאִישׁ,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: הנה איל האיש
+  translations:
+    en: Here is the man's ram.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.cv06.35
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵיל הַמֶּלֶךְ גָּדוֹל׃
+      tokens: [{surface: אֵיל, lexemes: [{lexeme: ayil, base: true}, {lexeme: sg.cons}], readings: {tiberian: ʾêl}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
+              surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol, base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: |-
+        איל המלך גדול
+        גדול איל המלך
+  translations:
+    en: The king's ram is big.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.cv06.36
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה הַפָּרִים׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: הַפָּרִים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: par.bull, surface: פָּרִ, base: true}, {lexeme: pl, surface: ים}],
+          readings: {tiberian: happārîm}}]
+      reverse: הנה הפרים
+  translations:
+    en: Here are the bulls.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.cv06.37
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא הִשִּׁיאַנִי׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: הִשִּׁיאַנִי, lexemes: [{lexeme: nasha, surface: הִשִּׁיאַ, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}, {lexeme: sfx-1cs,
+              surface: נִי}], readings: {tiberian: hiššîʾánî}}]
+      reverse: |-
+        הוא השיאני
+        השיאני
+  translations:
+    en: He deceived me.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.cv06.38
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ בְּתוֹכֵנוּ׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: בְּתוֹכֵנוּ, lexemes: [{lexeme: be,
+              surface: בְּ}, {lexeme: tokh, surface: תוֹכֵ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: bəṯôḵḗnû}}]
+      reverse: |-
+        האיש בתוכנו
+        בתוכנו האיש
+  translations:
+    en: The man is among us.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cv06.39
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהוָה בְּתוֹכָם׃
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: בְּתוֹכָם, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: tokh, surface: תוֹכָ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3mp,
+              surface: ם}], readings: {tiberian: bəṯôḵām}}]
+      reverse: |-
+        יהוה בתוכם
+        בתוכם יהוה
+  translations:
+    en: The LORD is among them.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cv06.40
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: רָאִיתִי פָּרִים׃
+      tokens: [{surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}, {surface: פָּרִים, lexemes: [{lexeme: par.bull, surface: פָּרִ,
+              base: true}, {lexeme: pl, surface: ים}], readings: {tiberian: pārîm}}]
+      reverse: |-
+        ראיתי פרים
+        (אני|אנכי) ראיתי פרים
+  translations:
+    en: I saw bulls.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cv06.41
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְדַעְתִּים׃
+      tokens: [{surface: יְדַעְתִּים, lexemes: [{lexeme: yada, surface: יְדַעְ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: yəḏaʿtîm}}]
+      reverse: ידעתים
+  translations:
+    en: I knew them.
+  provenance:
+    author: llm:claude@hbo-gates-v12
     status: draft
 stories:
 - id: hbo.story.cv06

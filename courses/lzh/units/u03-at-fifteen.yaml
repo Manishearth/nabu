@@ -438,7 +438,11 @@ sentences:
     lzh-Hant/standard:
       text: 是吾所欲也。
       tokens: [{surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 所, lexeme: 所, readings: {pinyin: suǒ, jyutping: so2, baxter: srjoX}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (是|此)(吾|我)所欲也
+      reverse: |-
+        (是|此)(吾|我)所欲也
+        彼吾所欲也
+        斯吾所欲也
+        茲吾所欲也
   translations:
     en: |-
       (This|That) is what I (want|desire|wish for).

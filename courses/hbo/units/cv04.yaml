@@ -2,7 +2,7 @@
 # words; new sentences and a drafted story.
 # First written by a generator not kept in the reference library (edit this YAML directly); drafted by an LLM, every sentence and
 # reading REVIEW: forms by the course's rules or pinned in the lexicon (not yet checked against a paradigm table),
-# readings the main track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+# readings the main track's where it writes the same word, else `nabu tiberian`'s (stress by rule).
 id: cv04
 title:
   en: At the well
@@ -23,7 +23,8 @@ nodes:
   - lexeme:shatah
 - id: hbo.cv04.give
   kind: lesson
-  introduces: []
+  introduces:
+  - lexeme:goral
 - id: hbo.cv04.story
   kind: story
 sentences:
@@ -64,7 +65,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: הַשֶּׂה עִם־אִמּוֹ׃
       tokens: [{surface: הַשֶּׂה, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: seh, surface: שֶּׂה, base: true}, {lexeme: sg}], readings: {tiberian: haśśeh}}, {surface: עִם, lexeme: im.with, readings: {
-            tiberian: ʿim-}}, {surface: אִמּוֹ, lexemes: [{lexeme: em, surface: אִמּ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾimmô}}]
+            tiberian: ʿim-}}, {surface: אִמּוֹ, lexemes: [{lexeme: em, surface: אִמּ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾimmô}}]
       reverse: השה עם אמו
   translations:
     en: The lamb is with its mother.
@@ -158,8 +159,8 @@ sentences:
   node: hbo.cv04.water
   forms:
     hbo-Hebr/tiberian:
-      text: וַיִּשֶׁת הַגָּמָל׃
-      tokens: [{surface: וַיִּשֶׁת, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shatah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyíšeṯ}}, {surface: הַגָּמָל, lexemes: [{lexeme: ha,
+      text: וַיֵּשְׁתְּ הַגָּמָל׃
+      tokens: [{surface: וַיֵּשְׁתְּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shatah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyēšt}}, {surface: הַגָּמָל, lexemes: [{lexeme: ha,
               surface: הַ}, {lexeme: gamal, surface: גָּמָל, base: true}, {lexeme: sg}], readings: {tiberian: haggāmāl}}]
       reverse: וישת הגמל
   translations:
@@ -257,6 +258,344 @@ sentences:
   provenance:
     author: llm:claude@hbo-atoms-v1
     status: draft
+- id: s.cv04.17
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָתַן גּוֹרָלוֹת׃
+      tokens: [{surface: נָתַן, lexemes: [{lexeme: natan, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: nāṯan}}, {surface: גּוֹרָלוֹת, lexemes: [{lexeme: goral, base: true}, {
+              lexeme: pl}], readings: {tiberian: gôrālôṯ}}]
+      reverse: נתן גורלות
+  translations:
+    en: He cast lots.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.cv04.18
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֶשְׁתֶּה׃
+      tokens: [{surface: אֶשְׁתֶּה, lexemes: [{lexeme: impf-1cs, surface: אֶ}, {lexeme: shatah, surface: שְׁתֶּה, base: true}, {lexeme: coh}], readings: {tiberian: ʾešteh}}]
+      reverse: אשתה
+  translations:
+    en: Let me drink.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.19
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֶרְעֶה׃
+      tokens: [{surface: אֶרְעֶה, lexemes: [{lexeme: impf-1cs, surface: אֶ}, {lexeme: raah.graze, surface: רְעֶה, base: true}, {lexeme: coh}], readings: {tiberian: ʾerʿeh}}]
+      reverse: ארעה
+  translations:
+    en: Let me tend.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.20
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה גּוֹרַל הַמֶּלֶךְ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: גּוֹרַל, lexemes: [{lexeme: goral, base: true}, {lexeme: sg.cons}], readings: {tiberian: gôral}}, {surface: הַמֶּלֶךְ,
+          lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: הנה גורל המלך
+  translations:
+    en: Here is the lot of the king.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.21
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא שֹׁאֵב׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: שֹׁאֵב, lexemes: [{lexeme: shaav, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōʾēḇ}}]
+      reverse: הוא שאב
+  translations:
+    en: He is drawing water.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.22
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַתִּשְׁאַב׃
+      tokens: [{surface: וַתִּשְׁאַב, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3fs}, {lexeme: shaav, base: true}], readings: {tiberian: wattišʾaḇ}}]
+      reverse: ותשאב
+  translations:
+    en: And she drew water.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.24
+  node: hbo.cv04.give
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֶשְׁתְּךָ׃
+      tokens: [{surface: אֶשְׁתְּךָ, lexemes: [{lexeme: impf-1cs, surface: אֶ}, {lexeme: shatah, surface: שְׁתְּ, base: true}, {lexeme: yiqtol}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾeštəḵā}}]
+      reverse: אשתך
+  translations:
+    en: I will drink you.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.25
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: כֵּן שָׁתִינוּ׃
+      tokens: [{surface: כֵּן, lexeme: ken, readings: {tiberian: kēn}}, {surface: שָׁתִינוּ, lexemes: [{lexeme: shatah, surface: שָׁתִי, base: true}, {lexeme: qatal}, {lexeme: perf-1cp, surface: נוּ}],
+          readings: {tiberian: šāṯî́nû}}]
+      reverse: כן שתינו
+  translations:
+    en: So we drank.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.26
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: גַּם הוּא רָעָה׃
+      tokens: [{surface: גַּם, lexeme: gam, readings: {tiberian: gam}}, {surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: רָעָה, lexemes: [{lexeme: raah.graze, base: true}, {lexeme: qatal},
+            {lexeme: perf-3ms}], readings: {tiberian: rāʿâ}}]
+      reverse: |-
+        גם הוא רעה
+        גם רעה
+  translations:
+    en: He also tended.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.27
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: רַק הוּא רָעָה׃
+      tokens: [{surface: רַק, lexeme: raq, readings: {tiberian: raq}}, {surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: רָעָה, lexemes: [{lexeme: raah.graze, base: true}, {lexeme: qatal},
+            {lexeme: perf-3ms}], readings: {tiberian: rāʿâ}}]
+      reverse: |-
+        רק הוא רעה
+        רק רעה
+  translations:
+    en: Only he tended.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.28
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: כֹּה שָׁתוּ׃
+      tokens: [{surface: כֹּה, lexeme: koh, readings: {tiberian: kōh}}, {surface: שָׁתוּ, lexemes: [{lexeme: shatah, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: šāṯû}}]
+      reverse: כה שתו
+  translations:
+    en: Thus they drank.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.29
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַשֶּׂה טוֹב מְאֹד׃
+      tokens: [{surface: הַשֶּׂה, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: seh, surface: שֶּׂה, base: true}, {lexeme: sg}], readings: {tiberian: haśśeh}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true},
+            {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: מְאֹד, lexeme: meod, readings: {tiberian: məʾōḏ}}]
+      reverse: השה טוב מאד
+  translations:
+    en: The lamb is very good.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.30
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵם רֹעִים׃
+      tokens: [{surface: הֵם, lexeme: hem, readings: {tiberian: hēm}}, {surface: רֹעִים, lexemes: [{lexeme: raah.graze, base: true}, {lexeme: ptc}, {lexeme: mp}], readings: {tiberian: rōʿîm}}]
+      reverse: הם רעים
+  translations:
+    en: They are tending.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.31
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יִשְׁתּוּ׃
+      tokens: [{surface: יִשְׁתּוּ, lexemes: [{lexeme: impf-3, surface: יִ}, {lexeme: shatah, surface: שְׁתּ, base: true}, {lexeme: yiqtol}, {lexeme: mp.verb, surface: וּ}], readings: {tiberian: yištû}}]
+      reverse: ישתו
+  translations:
+    en: They will drink.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.32
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָמַר לִי לְבִלְתִּי שְׁתוֹת׃
+      tokens: [{surface: אָמַר, lexemes: [{lexeme: amar, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: ʾāmar}}, {surface: לִי, lexemes: [{lexeme: le, surface: לִ, base: true},
+            {lexeme: sfx-1cs, surface: י}], readings: {tiberian: lî}}, {surface: לְבִלְתִּי, lexemes: [{lexeme: le, surface: לְ}, {lexeme: bilti, surface: בִלְתִּי, base: true}], readings: {tiberian: ləḇiltî}},
+        {surface: שְׁתוֹת, lexemes: [{lexeme: shatah, base: true}, {lexeme: inf}], readings: {tiberian: šəṯôṯ}}]
+      reverse: אמר לי לבלתי שתות
+  translations:
+    en: He told me not to drink.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.33
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵם כַּגְּמַלִּים׃
+      tokens: [{surface: הֵם, lexeme: hem, readings: {tiberian: hēm}}, {surface: כַּגְּמַלִּים, lexemes: [{lexeme: ke, surface: כַּ}, {lexeme: ha}, {lexeme: gamal, surface: גְּמַלִּ, base: true}, {lexeme: pl,
+              surface: ים}], readings: {tiberian: kaggəmallîm}}]
+      reverse: הם כגמלים
+  translations:
+    en: They are like the camels.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.34
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָתַן לוֹ שֶׂה׃
+      tokens: [{surface: נָתַן, lexemes: [{lexeme: natan, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: nāṯan}}, {surface: לוֹ, lexemes: [{lexeme: le, surface: ל, base: true},
+            {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: lô}}, {surface: שֶׂה, lexemes: [{lexeme: seh, base: true}, {lexeme: sg}], readings: {tiberian: śeh}}]
+      reverse: נתן לו שה
+  translations:
+    en: He gave him a lamb.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv04.35
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה גָּמָל׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: גָּמָל, lexemes: [{lexeme: gamal, base: true}, {lexeme: sg}], readings: {tiberian: gāmāl}}]
+      reverse: הנה גמל
+  translations:
+    en: Here is a camel.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cv04.36
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַיֵּה הַיַּמִּים׃
+      tokens: [{surface: אַיֵּה, lexeme: ayyeh, readings: {tiberian: ʾayyēh}}, {surface: הַיַּמִּים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: yam, surface: יַּמִּ, base: true}, {lexeme: pl, surface: ים}],
+          readings: {tiberian: hayyammîm}}]
+      reverse: איה הימים
+  translations:
+    en: Where are the seas?
+  provenance:
+    author: llm:claude@hbo-gates-v5
+    status: draft
+- id: s.cv04.37
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה הַיַּמִּים׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: הַיַּמִּים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: yam, surface: יַּמִּ, base: true}, {lexeme: pl, surface: ים}],
+          readings: {tiberian: hayyammîm}}]
+      reverse: הנה הימים
+  translations:
+    en: Here are the seas.
+  provenance:
+    author: llm:claude@hbo-gates-v5
+    status: draft
+- id: s.cv04.38
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֶשְׁלַח אֶת־הַגָּמָל׃
+      tokens: [{surface: אֶשְׁלַח, lexemes: [{lexeme: impf-1cs, surface: אֶ}, {lexeme: shalach, surface: שְׁלַח, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾéšlaḥ}}, {surface: אֶת, lexeme: et,
+          readings: {tiberian: ʾeṯ-}, context: bound}, {surface: הַגָּמָל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gamal, surface: גָּמָל, base: true}, {lexeme: sg}], readings: {tiberian: haggāmāl}}]
+      reverse: אשלח את הגמל
+  translations:
+    en: I will send the camel.
+  provenance:
+    author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.cv04.39
+  node: hbo.cv04.give
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁלַחַתְּ אֶת־הַגָּמָל׃
+      tokens: [{surface: שָׁלַחַתְּ, lexemes: [{lexeme: shalach, surface: שָׁלַחַ, base: true}, {lexeme: qatal}, {lexeme: perf-2fs, surface: תְּ}], readings: {tiberian: šāláḥatt}}, {surface: אֶת, lexeme: et,
+          readings: {tiberian: ʾeṯ-}, context: bound}, {surface: הַגָּמָל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gamal, surface: גָּמָל, base: true}, {lexeme: sg}], readings: {tiberian: haggāmāl}}]
+      reverse: שלחת את הגמל
+  translations:
+    en: You sent the camel.
+  provenance:
+    author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.cv04.40
+  node: hbo.cv04.give
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה הַגּוֹרָל׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: הַגּוֹרָל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: goral, surface: גּוֹרָל, base: true}, {lexeme: sg}], readings: {
+            tiberian: haggôrāl}}]
+      reverse: הנה הגורל
+  translations:
+    en: Here is the lot.
+  provenance:
+    author: llm:claude@hbo-second-words-v9
+    status: draft
+- id: s.cv04.41
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּאתִי לִשְׁלֹחַ אֶת־הַגָּמָל׃
+      tokens: [{surface: בָּאתִי, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: bā́ʾṯî}}, {surface: לִשְׁלֹחַ, lexemes: [{lexeme: le, surface: לִ}, {lexeme: shalach,
+              surface: שְׁלֹחַ, base: true}, {lexeme: inf}], readings: {tiberian: lišlōaḥ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound}, {surface: הַגָּמָל, lexemes: [{lexeme: ha,
+              surface: הַ}, {lexeme: gamal, surface: גָּמָל, base: true}, {lexeme: sg}], readings: {tiberian: haggāmāl}}]
+      reverse: באתי לשלח את־הגמל
+  translations:
+    en: I came to send the camel.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
 stories:
 - id: hbo.story.cv04
   node: hbo.cv04.story
@@ -291,7 +630,7 @@ stories:
         hbo-Hebr/tiberian:
           text: שְׁתֵה אֲדֹנִי׃
           tokens: [{surface: שְׁתֵה, lexemes: [{lexeme: shatah, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəṯēh}}, {surface: אֲדֹנִי, lexemes: [{lexeme: adon, surface: אֲדֹנִ,
-                  base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾăḏōnî}}]
+                  base: true}, {lexeme: sg.cons}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾăḏōnî}}]
       translations:
         en: Drink, my lord.
   - choose:
@@ -325,7 +664,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: בַּת מִי אַתְּ׃
-          tokens: [{surface: בַּת, lexemes: [{lexeme: bat, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: baṯ}}, {surface: מִי, lexeme: mi, readings: {tiberian: mî}}, {surface: אַתְּ, lexeme: at, readings: {tiberian: ʾatt}}]
+          tokens: [{surface: בַּת, lexemes: [{lexeme: bat, base: true}, {lexeme: sg.cons}], readings: {tiberian: baṯ}}, {surface: מִי, lexeme: mi, readings: {tiberian: mî}}, {surface: אַתְּ, lexeme: at, readings: {tiberian: ʾatt}}]
       translations:
         en: Whose daughter are you?
   - choose:

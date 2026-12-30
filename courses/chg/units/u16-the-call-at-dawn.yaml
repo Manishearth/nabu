@@ -47,10 +47,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: الته کون آولادیلار.
-      tokens: [{surface: الته, lexeme: alta, readings: {schluessel: altä}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: آولادیلار, lexemes: [{lexeme: awla, surface: آولا, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: awladilar}}]
+      tokens: [{surface: الته, lexeme: alta, n: 1, head: 2, rel: nummod, readings: {schluessel: altä}}, {surface: کون, lexemes: [{lexeme: kun, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: آولادیلار, lexemes: [{lexeme: awla, surface: آولا, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: awladilar}}]
       reverse: |-
         (الته|آلته|التی) کون (آولادیلار|اولادیلار)
         (الته|آلته|التی) کون (آولادی|اولادی)
+        (الته|آلته|التی) کونلار (آولادیلار|اولادیلار)
   translations:
     en: They hunted (for|) six days.
 - id: s.16.5
@@ -58,8 +59,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: بیر مینک یتی یوز کشی.
-      tokens: [{surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: مینک, lexeme: ming, readings: {schluessel: miŋ}}, {surface: یتی, lexeme: yatti, readings: {schluessel: yätti}}, {surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}]
-      reverse: (بیر|بر) مینک (یتی|ییتی|یته) یوز (کشی|کیشی)
+      tokens: [{surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: مینک, lexeme: ming, readings: {schluessel: miŋ}}, {surface: یتی, lexeme: yatti, readings: {schluessel: yätti}}, {surface: یوز, lexeme: yuz, n: 4, head: 5, rel: nummod, readings: {schluessel: yüz}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 5}, {lexeme: nom}], readings: {schluessel: kiši}}]
+      reverse: |-
+        (بیر|بر) مینک (یتی|ییتی|یته) یوز (کشی|کیشی)
+        (بیر|بر) مینک (یتی|ییتی|یته) یوز کشیلار
   translations:
     en: (One thousand seven hundred|Seventeen hundred|1700) (people|men).
 - id: s.16.6
@@ -157,7 +160,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اول یتار ایردی.
-      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: یتار, lexemes: [{lexeme: yat.lie, surface: یت, base: true}, {lexeme: aor, surface: ار}, {lexeme: p3}], readings: {schluessel: yatar}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: یتار, lexemes: [{lexeme: yat.lie, surface: یت, base: true}, {lexeme: aor, surface: ار}, {lexeme: p3}], readings: {schluessel: yatar}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true, n: 4}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
       reverse: |-
         اول (یتار|یاتار) (ایردی|ایدی)
         (یتار|یاتار) (ایردی|ایدی)
@@ -337,7 +340,7 @@ sentences:
     chg-Arab/standard:
       text: "اول منادی\u200cکرنی الیب کلکیل!"
       tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: "منادی\u200cکرنی", lexemes: [{lexeme: munadagar, surface: "منادی\u200cکر", base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: munādà·garni}}, {surface: الیب, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: alip}}, {surface: کلکیل, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: imp, surface: کیل}], readings: {schluessel: kälgil}}]
-      reverse: "اول منادی\u200cکرنی (الیب|آلیب) (کلکیل|کیلکیل)"
+      reverse: "اول منادی\u200cکرنی (الیب|آلیب) (کلکیل|کیلکیل)\nشو منادی\u200cکرنی (الیب|آلیب) (کلکیل|کیلکیل)"
   translations:
     en: Bring (that|the) (herald|crier)!
 - id: s.16.36
@@ -391,7 +394,9 @@ sentences:
       text: بو کتابنی اوقواین.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}},
         {surface: اوقواین, lexemes: [{lexeme: oqu, surface: اوقو, base: true}, {lexeme: vol-1s, surface: این}], readings: {schluessel: oquayin}}]
-      reverse: بو کتابنی اوقواین
+      reverse: |-
+        بو کتابنی اوقواین
+        شو کتابنی اوقواین
   translations:
     en: (Let me|I shall|I will|I want to) read this book.
   provenance:
@@ -405,7 +410,9 @@ sentences:
       text: بو کتاب یازیلدی.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: یازیلدی, lexemes: [
             {lexeme: yaz, surface: یاز, base: true}, {lexeme: pass, surface: یل}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yazildi}}]
-      reverse: بو کتاب یازیلدی
+      reverse: |-
+        بو کتاب یازیلدی
+        شو کتاب یازیلدی
   translations:
     en: This book was written.
   provenance:
@@ -636,7 +643,9 @@ sentences:
       tokens: [{surface: آولاغان, lexemes: [{lexeme: awla, surface: آولا, base: true}, {lexeme: pcp, surface: غان}], readings: {schluessel: awlaǧan}}, {surface: کشیلار, lexemes: [{lexeme: kishi, surface: کشی,
               base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: kišilär}}, {surface: کلدیلار, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی},
             {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: käldilär}}]
-      reverse: آولاغان کشیلار کلدیلار
+      reverse: |-
+        آولاغان کشیلار کلدیلار
+        آولاغان کشیلار کلدی
   translations:
     en: The (people|men) who (hunted|were hunting) came.
   provenance:
@@ -675,7 +684,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: "بر یل اردویل\u200cدین آوغه بر منک یته یوز کشی بیله کلدی."
-          tokens: [{surface: بر, lexeme: bir, readings: {schluessel: bir}}, {surface: یل, lexemes: [{lexeme: yil, base: true}, {lexeme: nom}], readings: {schluessel: yil}}, {surface: "اردویل\u200cدین", lexemes: [{lexeme: ardawil, surface: "اردویل\u200c", base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: Ardawīl·din}}, {surface: آوغه, lexemes: [{lexeme: aw, surface: آو, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: awǧa}}, {surface: بر, lexeme: bir, readings: {schluessel: bir}}, {surface: منک, lexeme: ming, readings: {schluessel: miŋ}}, {surface: یته, lexeme: yatti, readings: {schluessel: yättä}}, {surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
+          tokens: [{surface: بر, lexeme: bir, readings: {schluessel: bir}}, {surface: یل, lexemes: [{lexeme: yil, base: true, n: 2, head: 13, rel: obl}, {lexeme: nom}], readings: {schluessel: yil}}, {surface: "اردویل\u200cدین", lexemes: [{lexeme: ardawil, surface: "اردویل\u200c", base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: Ardawīl·din}}, {surface: آوغه, lexemes: [{lexeme: aw, surface: آو, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: awǧa}}, {surface: بر, lexeme: bir, readings: {schluessel: bir}}, {surface: منک, lexeme: ming, readings: {schluessel: miŋ}}, {surface: یته, lexeme: yatti, readings: {schluessel: yättä}}, {surface: یوز, lexeme: yuz, n: 10, head: 11, rel: nummod, readings: {schluessel: yüz}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 11, head: 13, rel: obl}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true, n: 13}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
       translations:
         en: One year he came from Erdabil to hunt with seventeen hundred men.
   - line:
@@ -683,7 +692,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: الته کون اولاب کلیب، آی کولکه توشتی.
-          tokens: [{surface: الته, lexeme: alta, readings: {schluessel: altä}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولاب, lexemes: [{lexeme: awla, surface: اولا, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: awlap}}, {surface: کلیب, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: kelip}}, {surface: آی, lexemes: [{lexeme: ay.month, base: true}, {lexeme: nom}], readings: {schluessel: Ay}}, {surface: کولکه, lexemes: [{lexeme: kol, surface: کول, base: true}, {lexeme: dat, surface: که}], readings: {schluessel: Kölgä}}, {surface: توشتی, lexemes: [{lexeme: tush, surface: توش, base: true}, {lexeme: past, surface: تی}, {lexeme: p3}], readings: {schluessel: tüšti}}]
+          tokens: [{surface: الته, lexeme: alta, n: 1, head: 2, rel: nummod, readings: {schluessel: altä}}, {surface: کون, lexemes: [{lexeme: kun, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولاب, lexemes: [{lexeme: awla, surface: اولا, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: awlap}}, {surface: کلیب, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: kelip}}, {surface: آی, lexemes: [{lexeme: ay.month, base: true}, {lexeme: nom}], readings: {schluessel: Ay}}, {surface: کولکه, lexemes: [{lexeme: kol, surface: کول, base: true}, {lexeme: dat, surface: که}], readings: {schluessel: Kölgä}}, {surface: توشتی, lexemes: [{lexeme: tush, surface: توش, base: true}, {lexeme: past, surface: تی}, {lexeme: p3}], readings: {schluessel: tüšti}}]
       translations:
         en: They hunted for six days, then came and camped at Moon Lake.
   - line:

@@ -11,8 +11,8 @@ import type { MissLabel } from "@nabu/schema";
 import type { CompiledProfile } from "../profile/compile.ts";
 import { readingProjection } from "../profile/schemes.ts";
 import { compareByReading } from "../project/by-reading.ts";
-import type { ReadingProjection } from "../project/reading.ts";
-import type { SoundComparison } from "../project/sound.ts";
+import type { ReadingProjection } from "katantra";
+import type { SoundComparison } from "katantra";
 import { err, ok, type Result } from "../result.ts";
 import { graphemes } from "../text/graphemes.ts";
 import { compareUnits, contrastOf, COST, type Comparison, type MatchKind, type WordForm } from "./compare.ts";
@@ -237,9 +237,11 @@ const comparer = (set: CompiledAcceptSet) => (expected: string, actual: string):
 };
 
 /** Spelling-projection sound comparisons of an accept set, memoized. */
-const sounder = (set: CompiledAcceptSet) => (expected: string, actual: string): SoundComparison | undefined => {
+const sounder = (set: CompiledAcceptSet) => (expected: string, actual: string, forms?: readonly WordForm[]): SoundComparison | undefined => {
   const projection = set.profile.projection;
   if (projection === undefined || projection.from === "reading") return undefined;
+  // The expected word's forms matter only where a correspondence is free by form (`freeIn`).
+  if (projection.byForm && forms !== undefined) return projection.compare(expected, actual, forms);
   const k = `${expected}\u0000${actual}`;
   let c = set.sounds.get(k);
   if (c === undefined) {
@@ -643,7 +645,7 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
       const readings = options.readings?.get(keyOf(expected));
       return scheme === undefined || readings === undefined || readings.length === 0 ? undefined : compareByReading(scheme, readings, expected, actual);
     }
-    return spelled(expected, actual);
+    return spelled(expected, actual, options.forms?.get(keyOf(expected)));
   };
 
   const correspondences: string[] = [];

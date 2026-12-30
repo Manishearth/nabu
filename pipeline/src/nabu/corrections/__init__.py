@@ -14,11 +14,15 @@ comments and formatting stay:
   the change touches only plain text (`(Hello|Hi), Maryam!` keeps its alternatives); otherwise
   the line is replaced and the variants it accepted are flagged. A story line's, replaced.
 - **Words** (ADR 0057): a lexeme's first spelling in an orthography (what word exercises show)
-  and its gloss, in its language's lexicon (lexicons/<lang>/lexemes.yaml, or a one-file course's
+  and its gloss, in its language's lexicon (languages/<lang>/lexemes.yaml, or a one-file course's
   `own` lexicon). The item is the lexeme's id; an older correction names the id the word had
   before the lexical model, which the course's aliases.yaml turns into the lexeme's. Sentences
   and stories that write the word are listed to check, not changed. A word's reading comes from
   the sentences that pin it, so a reading correction is left for a person.
+
+A composed sentence (ADR 0171, its id `<source>.c<n>-<lexeme>`) has no source to edit: a report of
+one is listed, with the sentence it was made from, for a person to look at the swap or the rules
+that made it (lexicalSwaps, language.yaml), never applied.
 
 Every edit first checks that the source still says what the learner saw (`shown`); if not, the
 correction is skipped with the reason, never applied to text it was not about. Nothing is dropped
@@ -38,12 +42,16 @@ from typing import Any, cast
 import regex
 import yaml
 
+from nabu import yamlio
 from nabu.notation import canonical_map, escape, literal
 from nabu.schema.models import SentenceCorrection
 from nabu.vocalization import remark, unmarker, word_mark
 from nabu.yamlio import INVISIBLE, FlowList, dump
 
 WORDISH = regex.compile(r"[\p{L}\p{M}\p{N}]")
+#: A composed sentence's id (ADR 0171, composed-review.schema.json): its source's, `.c<n>-<lexeme>`
+#: (a lexeme's id may hold dots: `maduro.noun`), and any values chosen for it (`~Plur`).
+COMPOSED_ID = regex.compile(r"^(?P<source>.+?)\.c[0-9]+-.+$")
 
 
 # ------------------------------------------------------------------------------------- reading
@@ -195,7 +203,7 @@ def lexicon_file(course: Path) -> tuple[Path, tuple[str, ...]] | None:
     course_file = course / "course.yaml"
     if not course_file.is_file():
         return None
-    data = yaml.safe_load(course_file.read_text(encoding="utf-8"))
+    data = yamlio.load(course_file.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         return None
     data = cast(dict[str, Any], data)
@@ -218,7 +226,7 @@ def lexeme_of(course: Path, item: str) -> str | None:
     path = course / "aliases.yaml"
     if not path.is_file():
         return None
-    table: Any = yaml.safe_load(path.read_text(encoding="utf-8"))
+    table: Any = yamlio.load(path.read_text(encoding="utf-8"))
     found: Any = cast(dict[str, Any], table).get("aliases") if isinstance(table, dict) else None
     aliases = cast(dict[str, Any], found) if isinstance(found, dict) else {}
     alias = aliases.get(item)
@@ -628,7 +636,16 @@ def apply(rows: list[SentenceCorrection], courses: Path, cli: Any) -> Outcome:
         if entry is None and row.step is None:
             entry = _locate_word(courses / row.course, row.item, texts)
         if entry is None:
-            out.skipped.append(Skipped(row, f"{_label(row)} is not in the course source"))
+            composed = COMPOSED_ID.match(row.item) if row.step is None else None
+            source = None if composed is None else locate(units, texts, composed["source"], None)
+            if composed is not None and source is not None:
+                reason = (
+                    f"a sentence the rules composed from {composed['source']} (ADR 0171): no"
+                    " source to edit; look at the swap or the rules that made it"
+                )
+                out.skipped.append(Skipped(row, reason, source.where(root)))
+            else:
+                out.skipped.append(Skipped(row, f"{_label(row)} is not in the course source"))
             continue
         where = entry.where(root)
         try:
@@ -638,7 +655,7 @@ def apply(rows: list[SentenceCorrection], courses: Path, cli: Any) -> Outcome:
             continue
         texts[entry.file] = _apply_edits(texts[entry.file], edits)
         # The edited file must still read as YAML with the corrected values.
-        yaml.safe_load(texts[entry.file])
+        yamlio.load(texts[entry.file])
         applied.where = where
         out.applied.append(applied)
         out.files[entry.file] = texts[entry.file]

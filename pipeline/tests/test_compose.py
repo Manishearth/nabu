@@ -1,30 +1,44 @@
 """Sentences composed from chg's own: a subject swapped, its head made again by the merge
-(nabu.compose over core-cli `find-heads`, `phrase-swaps`, `phrase-variants` and `spell`)."""
+(nabu.compose over core-cli `find-heads`, `sentence-swaps` and `sentence-variants`)."""
 
 from __future__ import annotations
 
-from pathlib import Path
-from typing import cast
+import unicodedata
+from collections.abc import Iterable
+from dataclasses import replace
+from typing import Any, cast
 
-import yaml
+import pytest
 
+from nabu import writing, yamlio
 from nabu.compiler.build import load_profiles
+from nabu.compiler.composed import relate
 from nabu.compiler.gates import gate_texts, says
 from nabu.compose import (
+    Body,
     Composed,
     add_to_reverse,
-    beside_choice,
     candidates,
     compose,
-    respell,
+    plain_line,
+    refusals,
+    reverse_lines,
+    variants,
 )
+from nabu.heads import find
 from nabu.lexicon import load_language
-from nabu.schema.models import LexicalSwaps
+from nabu.paths import LANGUAGES
+from nabu.schema.models import LexicalSwaps, SourceToken
 
-from .conftest import CoreCli, compiled_course
+from .conftest import ROOT, CoreCli, compiled_course
+
+_CHG: dict[tuple[str, str], Composed] = {}
 
 
 def _chg(core_cli: CoreCli) -> dict[tuple[str, str], Composed]:
+    """chg's sentences composed, once a worker (25 s each time): tests only read them."""
+    if _CHG:
+        return _CHG
     _diags, compiled = compiled_course(core_cli, "chg")
     assert compiled is not None and compiled.tokens is not None
     made = compose(
@@ -35,7 +49,30 @@ def _chg(core_cli: CoreCli) -> dict[tuple[str, str], Composed]:
         {},
         core_cli,
     )
-    return {(c.item, c.lexeme.removeprefix("lexeme:")): c for c in made}
+    _CHG.update({(c.item, c.lexeme.removeprefix("lexeme:")): c for c in made})
+    return _CHG
+
+
+_ES: list[Composed] = []
+
+
+def _es(core_cli: CoreCli) -> list[Composed]:
+    """es's sentences composed as its compile makes them, once a worker."""
+    if not _ES:
+        _diags, compiled = compiled_course(core_cli, "es")
+        assert compiled is not None and compiled.tokens is not None
+        _ES.extend(
+            compose(
+                compiled.tokens,
+                compiled.units,
+                compiled.lexicon,
+                "es-Latn/standard",
+                load_profiles(),
+                core_cli,
+                lexical=LexicalSwaps.model_validate({"pos": ["NOUN"], "each": 1}),
+            )
+        )
+    return _ES
 
 
 def test_a_subject_swapped_remakes_its_verb(core_cli: CoreCli) -> None:
@@ -72,19 +109,36 @@ def test_a_composed_sentence_has_its_variants(core_cli: CoreCli) -> None:
     assert made[("s.cf07.1", "ular")].variants == ["اولار کتتی.", "کتتیلار.", "کتتی."]
 
 
-def test_respell_leaves_a_word_out_with_its_space() -> None:
-    text, surfaces = "اولار شهردین چیقتیلار.", ["اولار", "شهردین", "چیقتیلار"]
-    assert respell(text, surfaces, {1: None}) == "شهردین چیقتیلار."
-    assert respell(text, surfaces, {3: None}) == "اولار شهردین."
-    assert respell(text, surfaces, {3: "چیقتی"}) == "اولار شهردین چیقتی."
-    assert respell(text, ["nowhere"], {}) is None
+def test_a_demonstrative_the_prompt_fits_is_a_variant(core_cli: CoreCli) -> None:
+    # ADR 0085, amended: English that is jv kuwi or kaé; that (near you) is kuwi alone.
+    def said_of(word: str) -> list[dict[str, object]]:
+        return [
+            {"text": word, "lexemes": [{"lexeme": f"lexeme:{word.lower().replace('é', 'e')}"}]},
+            {"text": " "},
+            {"text": "tas", "lexemes": [{"lexeme": "lexeme:tas"}]},
+            {"text": "."},
+        ]
+
+    body = Body(
+        args={
+            "lang": "jv",
+            "profile": "jv-Latn/pujl",
+            "sentences": [said_of("Kuwi"), said_of("Kaé")],
+        },
+        at={"kuwi": 0, "kae": 1},
+    )
+    said = {"kuwi": ("en", "(That's|That is) a bag.")}
+    assert variants(core_cli, body, ["kuwi"], said) == [[("Kaé tas.", {1: "Kaé"})]]
+    said = {"kuwi": ("en", "That (near you) is a bag.")}
+    assert variants(core_cli, body, ["kuwi"], said) == [[]]
+    assert variants(core_cli, body, ["kuwi"], {}) == [[]]
 
 
 def test_a_variant_joins_its_reverse_set() -> None:
     unit = 'x:\n  forms:\n    o:\n      text: "a b."\n      reverse: "a b\\nb"\n  next: 1\n'
     out = add_to_reverse(unit, 5, ["a c.", "b."])
     # Without the sentence's full stop, which the set's first line lacks; b is there already.
-    assert yaml.safe_load(out) == {
+    assert yamlio.load(out) == {
         "x": {"forms": {"o": {"text": "a b.", "reverse": "a b\nb\na c"}}, "next": 1}
     }
     assert add_to_reverse(unit, 5, ["b."]) == unit
@@ -142,84 +196,199 @@ def test_a_noun_given_another_lexeme_ships(core_cli: CoreCli) -> None:
             assert said not in gated, c.id
 
 
+@pytest.mark.parametrize("course", ["chg", "fa"])
+def test_no_composed_sentence_writes_the_word_a_gate_asks(core_cli: CoreCli, course: str) -> None:
+    # Nor may it, where no lesson of its track does: the word would be one already seen (ADR 0172
+    # §2). The tables have most such words, but not a copula on a noun in a case (chg öydädürlär).
+    _diags, compiled = compiled_course(core_cli, course)
+    assert compiled is not None
+
+    def words(form: Any, at: Iterable[int]) -> set[tuple[str, ...]]:
+        tokens = [form.text.tokens[i] for i in at]
+        return {
+            tuple(
+                sorted(str(x) for p in every for x in [p.lexeme, *cast(list[Any], p.merged or [])])
+            )
+            for t in tokens
+            if (every := cast(list[Any], t.lexemes))
+        }
+
+    asked: dict[str, set[tuple[str, ...]]] = {}
+    for u in compiled.units:
+        for g in u.gates or []:
+            hosts = {str(t.host) for t in g.tests or [] if t.host}
+            for f in g.forms.values():
+                asked.setdefault(str(u.track), set()).update(
+                    w for w in words(f, range(len(f.text.tokens))) if len(w) > 1 and hosts & {*w}
+                )
+    for u in compiled.units:
+        for s in u.sentences:
+            for f in s.forms.values():
+                asked.get(str(u.track), set()).difference_update(
+                    words(f, range(len(f.text.tokens)))
+                )
+    assert any(asked.values())
+    for u in compiled.units:
+        for c in u.composed or []:
+            for f in c.forms.values():
+                assert not words(f, f.changed) & asked.get(str(u.track), set()), c.id
+
+
+def test_a_swap_its_verbs_frame_finds_absurd_ships_marked(core_cli: CoreCli) -> None:
+    # yue's verbs state frames (ADR 0186, REVIEW): 搭 takes a vehicle, so 我搭老師返工
+    # (a teacher for the metro) is made, its accept set as any, and marked absurd; a vehicle
+    # put in is not marked.
+    _diags, compiled = compiled_course(core_cli, "yue")
+    assert compiled is not None
+    composed = [c for unit in compiled.units for c in unit.composed or []]
+    absurd = [c for c in composed if c.swap.absurd]
+    assert absurd and all(c.swap.kind == "lexical" for c in absurd)
+    source = yamlio.load(
+        (ROOT / "packages/katantra/languages/yue/lexemes.yaml").read_text(encoding="utf-8")
+    )
+    classes = {x["id"]: x.get("semantic") for x in source["lexemes"]}
+    for c in absurd:
+        assert classes[str(c.swap.lexeme)], c.id
+    plain = [c for c in composed if c.swap.kind == "lexical" and not c.swap.absurd]
+    assert plain
+
+
+@pytest.mark.parametrize(
+    ("course", "orthography", "absurd", "plain"),
+    [
+        # An object, a subject the predicate marks nothing of, what falls and where (katantra#8).
+        (
+            "uz",
+            "uz-Latn/standard",
+            {"So\u02bbm iching!", "Singil qimmat emas.", "Divanda qor yog\u02bbadi."},
+            {"Stol oling.", "Ukam ertalab ishlaydi."},
+        ),
+        # A passive's subject is what the active takes as its object, and a command's.
+        (
+            "jv",
+            "jv-Latn/pujl",
+            {"Srengéngé nyapu kamar.", "Kabaré ombénen!", "Iwaké dipangan sepur."},
+            {"Banyuné dikirim.", "Tèhipun dipunombé Budi."},
+        ),
+    ],
+)
+def test_a_noun_its_frame_does_not_expect_is_marked(
+    core_cli: CoreCli, course: str, orthography: str, absurd: set[str], plain: set[str]
+) -> None:
+    _diags, compiled = compiled_course(core_cli, course)
+    assert compiled is not None
+    marked = {
+        "".join(t.surface for t in c.forms[orthography].text.tokens): c.swap.absurd is True
+        for unit in compiled.units
+        for c in unit.composed or []
+    }
+    assert {t for t in absurd if marked.get(t) is not True} == set()
+    assert {t for t in plain if marked.get(t) is not False} == set()
+
+
+def test_a_noun_with_no_plural_takes_no_plural_verb(core_cli: CoreCli) -> None:
+    # uz Singlim ishga ketdi: a noun without -lar is one, so ketdilar is no answer, though a
+    # composed sentence takes each value its subject leaves open (apc ana, either gender).
+    _diags, compiled = compiled_course(core_cli, "uz")
+    assert compiled is not None
+    orth = "uz-Latn/standard"
+    seen = 0
+    for c in (c for unit in compiled.units for c in unit.composed or []):
+        form = c.forms[orth]
+        text = "".join(t.surface for t in form.text.tokens)
+        if "lar" not in text:
+            seen += 1
+            assert "lar" not in (form.reverse or ""), (c.id, form.reverse)
+    assert seen > 1000
+
+
 def test_candidates_are_taught_open_and_in_a_fixed_order(core_cli: CoreCli) -> None:
     _diags, compiled = compiled_course(core_cli, "chg")
     assert compiled is not None
     nouns = {str(x.id) for x in compiled.lexicon.lexemes if str(x.pos) == "NOUN"}
     known = sorted(nouns)[:40]
-    got = candidates("s.x", 2, known[0], "NOUN", compiled.lexicon, known)
+    got = candidates("s.x", 2, known[0], {"NOUN"}, compiled.lexicon, known)
     assert known[0] not in got and set(got) <= set(known[1:])
-    assert got == candidates("s.x", 2, known[0], "NOUN", compiled.lexicon, list(reversed(known)))
+    assert got == candidates("s.x", 2, known[0], {"NOUN"}, compiled.lexicon, list(reversed(known)))
     # Another sentence or word tries them in another order.
-    assert got != candidates("s.y", 2, known[0], "NOUN", compiled.lexicon, known)
-    # A word with a bound lexeme whose hosts must be attested (chg's ezafe) takes only its hosts.
-    hosts = {known[3], known[5], "lexeme:not-taught"}
-    assert candidates("s.x", 2, known[0], "NOUN", compiled.lexicon, known, [hosts]) == [
-        x for x in got if x in hosts
-    ]
+    assert got != candidates("s.y", 2, known[0], {"NOUN"}, compiled.lexicon, known)
 
 
-def test_an_ezafe_takes_only_a_noun_the_course_writes_with_it(core_cli: CoreCli) -> None:
-    """chg's `lexicalSwaps.attested`: a noun swapped where it carries the ezafe is one the course
-    writes with it; a word of a phrase (a light verb, a set ezafe phrase) is never swapped."""
-    _diags, compiled = compiled_course(core_cli, "chg")
+def test_a_name_and_a_noun_standing_as_one_take_each_other_s_place(core_cli: CoreCli) -> None:
+    """#588: es Abuela, with no article, gives Mami or Marisol, never a noun that needs one; a
+    name gives it back; and a name is only ever swapped within its class."""
+    _diags, compiled = compiled_course(core_cli, "es")
     assert compiled is not None
-    # Every token the course writes with the ezafe (lessons, stories, gates), as the composer
-    # reads them.
-    hosts: set[str] = set()
+    source = yamlio.load(
+        (ROOT / "packages/katantra/languages/es/lexemes.yaml").read_text(encoding="utf-8")
+    )
+    entries = {x["id"]: x for x in source["lexemes"]}
 
-    def visit(node: object) -> None:
-        if isinstance(node, list):
-            for x in cast(list[object], node):
-                visit(x)
-        elif isinstance(node, dict):
-            for key, value in cast(dict[str, object], node).items():
-                if key == "lexemes" and isinstance(value, list):
-                    parts = [
-                        cast(dict[str, object], x)
-                        for x in cast(list[object], value)
-                        if isinstance(x, dict)
-                    ]
-                    if any(p.get("lexeme") == "ezafe" for p in parts):
-                        hosts.update(f"lexeme:{p['lexeme']}" for p in parts if p.get("base"))
-                else:
-                    visit(value)
+    def named(ident: object) -> bool:
+        return "name" in (entries[str(ident)].get("semantic") or [])
 
-    units = Path(__file__).parents[2] / "courses" / "chg" / "units"
-    for path in sorted(units.glob("*.yaml")):
-        visit(yaml.safe_load(path.read_text(encoding="utf-8")))
-    lang, errors = load_language(Path(__file__).parents[2] / "lexicons", "chg")
+    swaps = [
+        (str(c.swap.replaced), str(c.swap.lexeme))
+        for u in compiled.units
+        for c in u.composed or []
+        if c.swap.kind == "lexical"
+    ]
+    propn = {i for i, e in entries.items() if e.get("pos") == "PROPN"}
+    crossed = [(a, b) for a, b in swaps if (a in propn) != (b in propn)]
+    assert any(a in propn for a, _ in crossed) and any(b in propn for _, b in crossed)
+    assert all(named(a) and named(b) for a, b in swaps if a in propn or b in propn)
+
+
+def test_an_ezafe_takes_only_a_noun_marked_for_it(core_cli: CoreCli) -> None:
+    """chg's class `ezafe` (ADR 0176): a noun put where the word carries the ezafe is one marked as
+    taking it; a word of a phrase (a light verb, a set ezafe phrase) is never swapped. Read off the
+    composer: one shipped may not be left, where a gate asks its word (`spare_gates`)."""
+    _diags, compiled = compiled_course(core_cli, "chg")
+    assert compiled is not None and compiled.tokens is not None
+    lang, errors = load_language(LANGUAGES, "chg")
     assert lang is not None, errors
+    source = yamlio.load((LANGUAGES / "chg" / "lexemes.yaml").read_text(encoding="utf-8"))
+    hosts = {x["id"] for x in source["lexemes"] if "ezafe" in x.get("classes", [])}
     phrases = {k for k, c in lang.composites.items() if "phrase" in c}
     assert "lexeme:shukr-qil" in phrases and "lexeme:dargah-haqq" in phrases
+    made = compose(
+        compiled.tokens,
+        compiled.units,
+        compiled.lexicon,
+        "chg-Arab/standard",
+        {},
+        core_cli,
+        lexical=compiled.course.lexicalSwaps,
+    )
     swapped = 0
-    for unit in compiled.units:
-        for c in unit.composed or []:
-            form = c.forms["chg-Arab/standard"]
-            for i in form.changed:
-                tok = form.text.tokens[i]
-                base = next(
-                    (str(x.lexeme) for x in tok.lexemes or [] if x.base),
-                    str((tok.lexemes or [])[0].lexeme),
-                )
-                assert base not in phrases
-                merged = [str(m) for x in tok.lexemes or [] for m in x.merged or []]
-                if "lexeme:ezafe" in [str(x.lexeme) for x in tok.lexemes or []] + merged:
-                    swapped += 1
-                    assert base in hosts, (c.id, base)
+    for c in made:
+        for t in c.changed:
+            lexemes = [str(x["lexeme"]) for x in t.lexemes]
+            base = next((str(x["lexeme"]) for x in t.lexemes if x.get("base")), lexemes[0])
+            assert base not in phrases
+            if "lexeme:ezafe" in lexemes:
+                swapped += 1
+                assert base in hosts, (c.item, base)
     assert swapped > 0
 
 
-def test_no_sentence_is_composed_in_the_wrong_case(core_cli: CoreCli) -> None:
-    # uz Kitob qani? (s.11): a noun the course never writes capitalized (ism) does not open it,
-    # since no case is changed in code; every composed sentence starts as its source does.
+def test_a_word_that_opens_a_sentence_takes_the_capital(core_cli: CoreCli) -> None:
+    # uz Kitob qani? (s.11): a noun the course writes only small (ism) opens it with the capital
+    # core gives it (katantra#27); every composed sentence starts as its source does.
     _diags, compiled = compiled_course(core_cli, "uz")
     assert compiled is not None and compiled.tokens is not None
     made = compose(
-        compiled.tokens, compiled.units, compiled.lexicon, "uz-Latn/standard", {}, core_cli
+        compiled.tokens,
+        compiled.units,
+        compiled.lexicon,
+        "uz-Latn/standard",
+        {},
+        core_cli,
+        lexical=compiled.course.lexicalSwaps,
     )
-    assert made
-    assert ("s.11", "lexeme:ism") not in {(c.item, c.lexeme) for c in made}
+    [ism] = [c for c in made if (c.item, c.lexeme) == ("s.11", "lexeme:ism")]
+    assert ism.text == "Ism qani?"
+    assert [(t.surface, t.uncapitalised) for t in ism.changed] == [("Ism", "ism")]
     assert all(c.text[:1] != c.text[:1].lower() for c in made if c.text[:1].isalpha())
 
 
@@ -298,22 +467,16 @@ def test_a_clitic_never_stands_for_a_free_pronoun(core_cli: CoreCli) -> None:
     assert not swapped & {"lexeme:nos", "lexeme:me", "lexeme:te", "lexeme:se"}
 
 
-def test_a_word_beside_a_changed_one_is_written_as_the_course_writes_them() -> None:
-    # grc writes a final acute grave before another word and an enclitic's accent by the word
-    # before it (`beside` alternatives): each two tokens beside a change, one of whose spelling
-    # its neighbour chooses, must be two the course writes side by side, or nothing is composed.
-    stream: list[int | str] = [1, 2, "."]
-    pairs = {(None, "ὁ"), ("ὁ", "υἱός"), ("υἱός", "."), ("ὁ", "υἱὸς"), ("υἱὸς", "καὶ")}
-    surfaces = ["ὁ", "πατήρ"]
-    options = {2: ["υἱὸς", "υἱός"]}
-    varies = {2: True}
-    assert beside_choice(stream, options, varies, surfaces, pairs) == {2: "υἱός"}
-    assert beside_choice([1, 2, 3], options, varies, ["ὁ", "πατὴρ", "ἐστι"], pairs) is None
-    # A word whose spelling nothing beside it chooses needs no such evidence.
-    assert beside_choice(stream, {2: ["νύξ"]}, {2: False}, surfaces, set()) == {2: "νύξ"}
+def test_a_pointed_course_reads_beside_from_its_vocalization_layer(core_cli: CoreCli) -> None:
+    # hbo spells its words in its vocalized layer (`pointed`): the spirant after a vowel and the
+    # conjunctive dagesh are chosen by the word before (#298); וָ is by the word's own stress (#461),
+    # and plene and defective are free.
+    pointed = writing.varies(core_cli, "hbo-Hebr/tiberian", "vocalized")
+    assert pointed == writing.Varies(frozenset({"spirant", "dagesh-conjunctive"}), settled=False)
+    assert writing.varies(core_cli, "hbo-Hebr/tiberian").ids == frozenset()
 
 
-def test_grc_composes_its_graves_and_enclitics_as_the_course_writes_them(core_cli: CoreCli) -> None:
+def test_grc_composes_its_graves_and_enclitics_by_writing_beside(core_cli: CoreCli) -> None:
     _diags, compiled = compiled_course(core_cli, "grc")
     assert compiled is not None and compiled.tokens is not None
     made = compose(
@@ -330,8 +493,9 @@ def test_grc_composes_its_graves_and_enclitics_as_the_course_writes_them(core_cl
     assert texts[("s.02.3", "hyios")] == "ὁ υἱὸς καὶ ἡ μήτηρ."
     # νῦν νὺξ ἐστιν: ἡμέρα, a paroxytone, keeps the enclitic's accent (ἡμέρα ἐστίν).
     assert texts[("s.01.30", "hemera")] == "νῦν ἡμέρα ἐστίν."
-    # οὐχ ἡμέρα ἐστίν: νύξ would need οὐ, which no sentence writes before it: not composed.
-    assert ("s.01.29", "nyx") not in texts
+    # οὐχ ἡμέρα ἐστίν: νύξ takes οὐ before its consonant, and the enclitic after an oxytone no
+    # accent, as the profile's `writing.beside` says, though no sentence writes them so (#338).
+    assert texts[("s.01.29", "nyx")] == "οὐ νύξ ἐστιν."
 
 
 def test_a_pointed_course_composes_its_words_pointed(core_cli: CoreCli) -> None:
@@ -352,13 +516,16 @@ def test_a_pointed_course_composes_its_words_pointed(core_cli: CoreCli) -> None:
 def test_a_composed_word_has_every_reading_the_course_pins(core_cli: CoreCli) -> None:
     # Every hbo word pins its tiberian reading (from the Codex); the rules make none, so a word
     # the course never writes (הֲטוֹבָה, s.cf01.23 with אֲנִי) leaves its sentence uncomposed,
-    # and one it writes (טוֹבָה, s.cf01.24) ships with the course's reading.
+    # and one it writes (אָדָם, s.cf01.2) ships with the course's reading. טוֹבָה (s.cf01.24 with
+    # אֲנִי) is written too, but its first letter's dagesh is chosen by the word before it
+    # (`dagesh-conjunctive`, `beside`), and the course never writes it after הֲלֹא (#298).
     _diags, compiled = compiled_course(core_cli, "hbo")
     assert compiled is not None
     composed = {c.id: c for unit in compiled.units for c in unit.composed or []}
     assert composed
     assert "s.cf01.23.c2-ani" not in composed
-    assert "s.cf01.24.c3-ani" in composed
+    assert "s.cf01.24.c3-ani" not in composed
+    assert any(i.startswith("s.cf01.2.") and i.endswith("-adam") for i in composed)
     for c in composed.values():
         for form in c.forms.values():
             for t in form.text.tokens:
@@ -419,17 +586,196 @@ def test_a_capital_of_the_word_itself_is_not_given_to_another(core_cli: CoreCli)
 
 def test_a_word_written_by_the_next_is_not_guessed(core_cli: CoreCli) -> None:
     # sk v, vo; k, ku; s, so stand as the course writes them before the new word's letter: no
-    # vo mobil (s.u16.2), K káve (s.cf07.12), so izbou (s.cf07.19) or v farbe (s.cv08.10).
+    # vo mobil (s.u16.2), K káve (s.cf07.12) or v farbe (s.cv08.10). Which stands before a word is
+    # stated (`writing.beside`): Hovorím so sestrou (s.cf07.19), s izbou; and with the capital of
+    # its place: V chate je zima, Vo farbe je zima.
     made = _sk(core_cli)
     texts = {c.text for c in made.values()}
     assert not any(t.startswith("Vo mobil") or t.startswith("K káve") for t in texts)
-    assert ("s.cf07.19", "izba") not in made
-    assert ("s.cv08.10", "farba") not in made
+    assert made[("s.cf07.19", "izba")].text == "Hovorím s izbou."
+    assert made[("s.cv08.10", "farba")].text == "Vo farbe je zima."
 
 
-def test_a_noun_said_of_the_subject_keeps_its_number(core_cli: CoreCli) -> None:
-    # sk Ja som brat (s.cf01.3): brat is stated as byť's xcomp, agreeing in number, so the merge
-    # refuses my sme brat; ty si brat is made.
+def test_a_noun_said_of_the_subject_follows_it(core_cli: CoreCli) -> None:
+    # sk Ja som brat (s.cf01.3): brat is stated as byť's xcomp, agreeing in number, so a swapped
+    # subject remakes it (#318, the owner on #453): my sme bratia, never my sme brat.
     made = _sk(core_cli)
     assert made[("s.cf01.3", "ty")].text == "Ty si brat."
-    assert ("s.cf01.3", "my") not in made
+    assert made[("s.cf01.3", "my")].text == "My sme bratia."
+
+
+def test_a_name_is_said_of_nobody_of_another_gender(core_cli: CoreCli) -> None:
+    # sk On je Dominik, Ona je Tereza, Vy ste pán Baláž? (#561): a name is one person's, of its
+    # own gender, and so is a noun that names someone by sex (brat); ja, ty and vy have none.
+    texts = {c.text for c in _sk(core_cli).values()}
+    assert {"Ja som Dominik.", "Ty si Tereza.", "Ona je Lucka."} <= texts
+    assert not {"Ona je Dominik.", "On je Tereza.", "On je Lucka.", "Ona je pán Baláž?"} & texts
+    assert not {"Ona je brat.", "On je sestra.", "My sme Dominik."} & texts
+
+
+def test_a_reverse_line_keeps_the_authors_alternatives(core_cli: CoreCli) -> None:
+    # #291, #260: a line of the authored set that writes the sentence's words one by one is
+    # written again with the words put in: the other words keep their alternatives and the
+    # set's spelling, a word put in is written as reverse sets write it (hbo: no points).
+    hbo = "hbo-Hebr/tiberian"
+    reverse = "אני ידעתי את האיש\n(אנכי|אנוכי) ידעתי את האיש\nידעתי את האיש"
+    surfaces = ["אָנֹכִי", "יָדַעְתִּי", "אֶת", "הָאִישׁ"]
+    made = reverse_lines(
+        core_cli,
+        hbo,
+        [(reverse, surfaces, {1: None}), (reverse, surfaces, {4: "הָאָדָם"})],
+        plain=True,
+    )
+    # Only the line whose words take the sentence's (אנכי, not אני) is written again.
+    assert made == [["ידעתי את האיש"], ["(אנכי|אנוכי) ידעתי את האדם"]]
+    assert plain_line(core_cli, hbo, "אֶת־אָחִי אֲנִי מְבַקֶּשֶׁת׃") == "את אחי אני מבקשת"
+    # es: an optional subject is a word of its own; a line in another order writes none.
+    es = "es-Latn/standard"
+    made = reverse_lines(
+        core_cli,
+        es,
+        [("[Tú] eres cubano\nEres tú cubano", ["Tú", "eres", "cubano"], {3: "cubana"})],
+    )
+    assert made == [["[Tú] eres cubana"]]
+
+
+def test_a_pointed_courses_composed_accept_sets_are_plain(core_cli: CoreCli) -> None:
+    # #260, #291: hbo's reverse sets are written without points, the composed ones too, and a
+    # composed set keeps the alternatives its source's set gives the words left as they were.
+    _diags, compiled = compiled_course(core_cli, "hbo")
+    assert compiled is not None
+    orth = "hbo-Hebr/tiberian"
+    composed = {str(c.id): c for u in compiled.units for c in u.composed or []}
+    assert composed
+    for c in composed.values():
+        reverse = str(c.forms[orth].reverse or "")
+        assert reverse and not any(unicodedata.category(x) == "Mn" for x in reverse), c.id
+    # (s.13.25 with אָח for its first word: its source's spellings of the words left as they were)
+    assert "(ואלהיך|ואלוהיך) (אלהי|אלוהי)" in str(composed["s.13.25.c1-ah"].forms[orth].reverse)
+
+
+def test_a_copied_word_does_not_keep_the_context_it_was_written_in(core_cli: CoreCli) -> None:
+    # #292: a word put in a new place is not copied with what its first place gave it: hbo's
+    # spirant after a word ending in a vowel (בָאת, written after מִזֶּה, never after אַתְּ) nor a
+    # pausal form (שְׁמֶךָ) where no pause stands.
+    _diags, compiled = compiled_course(core_cli, "hbo")
+    assert compiled is not None and compiled.tokens is not None
+    orth = "hbo-Hebr/tiberian"
+    profiles = load_profiles()
+    made = compose(
+        compiled.tokens,
+        compiled.units,
+        compiled.lexicon,
+        orth,
+        profiles,
+        core_cli,
+        pointed=compiled.pointed,
+    )
+    texts = {c.text for c in made}
+    assert "גַּם אַתְּ בָאת׃" not in texts
+    shem = {c.text for c in made if c.item == "s.cf05.6"}
+    assert "שָׁמַעְתִּי אֶת־שְׁמֶךָ׃" not in shem
+    # #461: וָ is chosen by its word's own stress, not by the word before, so וָיוֹם, which the
+    # course writes after לַיְלָה alone, is put after another word too.
+    shipped = {
+        "".join(str(t.surface) for t in c.forms[orth].text.tokens)
+        for u in compiled.units
+        for c in u.composed or []
+    }
+    assert {"וָיוֹם", "אוֹר וָיוֹם", "עֶרֶב וָיוֹם"} <= shipped
+
+
+def test_a_line_with_a_preposition_is_composed(core_cli: CoreCli) -> None:
+    # es and apc (#560): a preposition is a word of the phrase (`rel: case`), so its line composes,
+    # but never into one the language does not write.
+    texts = {c.item: set[str]() for c in _es(core_cli)}
+    for c in _es(core_cli):
+        texts[c.item].add(c.text)
+    assert "Ellos vienen con nosotros." not in texts.get("s.u10.11", set())
+    assert "¿Ellos vienen con nosotros?" in texts["s.u10.11"]
+    # A pronoun after a preposition is no subject: Daniel va a ir con él al médico.
+    assert not any("van" in t for t in texts.get("s.u18.13", set()))
+    # A subject of two verbs, one of which says no person: Yo iría con ustedes, pero hoy trabajo.
+    assert not any(t.startswith("Ellos") for t in texts.get("s.u19.29", set()))
+    every = {t for ts in texts.values() for t in ts}
+    assert not any(" de el " in t or " a el " in t for t in every)
+    assert "Ese poema me llegó al presión, abuela." not in every
+
+
+def test_the_lines_core_refuses_are_reported(core_cli: CoreCli) -> None:
+    _diags, compiled = compiled_course(core_cli, "es")
+    assert compiled is not None and compiled.tokens is not None
+    forms = find(compiled.tokens, "es-Latn/standard", core_cli)
+    # Every line of the course is made (Yo canto como él since #586, De niña yo siempre le
+    # contestaba since katantra#13).
+    lines = refusals(compiled.tokens, forms, core_cli)
+    assert lines == [f"0 of {len(forms)} sentences and story lines passed over: core refuses them"]
+    # Why one is not, with where it stands: a noun by a relation that is no phrase role's.
+    one = next(f for f in forms if f.found)
+    wrong = replace(one, found=[replace(r, rel="parataxis") for r in one.found])
+    lines = refusals(compiled.tokens, [wrong], core_cli)
+    assert lines[0].startswith("1 of 1 ")
+    assert any("attach parataxis" in x and "es/units/" in x for x in lines[1:])
+
+
+def test_a_composed_line_numbers_its_own_words(core_cli: CoreCli) -> None:
+    # #691: a word copied from another sentence brought that one's numbers. ἐν τῇ οἰκίᾳ εἰμί: the
+    # preposition and the article name the noun put in, by its number here.
+    _diags, compiled = compiled_course(core_cli, "grc")
+    assert compiled is not None
+    seen = 0
+    for c in (c for unit in compiled.units for c in unit.composed or []):
+        for form in c.forms.values():
+            parts = [p for t in form.text.tokens for p in t.lexemes or []]
+            for i, p in enumerate(parts, 1):
+                assert p.n in (None, i), c.id
+                if p.head is not None:
+                    seen += 1
+                    assert parts[p.head - 1].n == p.head, c.id
+        if c.id == "s.cv03.24.c3-oikia":
+            parts = [p for t in next(iter(c.forms.values())).text.tokens for p in t.lexemes or []]
+            assert parts[(parts[0].head or 0) - 1].lexeme == "lexeme:oikia"
+    assert seen > 0
+
+
+def test_a_relation_follows_its_word() -> None:
+    # A word written with one lexeme more moves the numbers after it; its base stands for the old.
+    def word(surface: str, **more: object) -> SourceToken:
+        return SourceToken.model_validate({"surface": surface, **more})
+
+    source = [
+        word("a", lexeme="x", n=1, head=2, rel="nsubj"),
+        word("b", lexeme="y", n=2),
+        word("c", lexeme="z", n=3, head=2, rel="obj"),
+    ]
+    tokens = [
+        {"lexemes": [{"lexeme": "lexeme:w", "base": True, "n": 7}, {"lexeme": "lexeme:end"}]},
+        {"lexemes": [{"lexeme": "lexeme:y", "n": 2}]},
+        {"lexemes": [{"lexeme": "lexeme:z", "n": 3, "head": 2, "rel": "obj"}]},
+    ]
+    relate(source, tokens)
+    assert tokens == [
+        {
+            "lexemes": [
+                {"lexeme": "lexeme:w", "base": True, "n": 1, "head": 3, "rel": "nsubj"},
+                {"lexeme": "lexeme:end"},
+            ]
+        },
+        {"lexemes": [{"lexeme": "lexeme:y", "n": 3}]},
+        {"lexemes": [{"lexeme": "lexeme:z", "n": 4, "head": 3, "rel": "obj"}]},
+    ]
+
+
+def test_a_pronoun_ships_in_each_number(core_cli: CoreCli) -> None:
+    # #693: sk on chooses its number where the verb marks it, and each is a line of its own. The
+    # singular, once the only one, keeps its id.
+    _diags, compiled = compiled_course(core_cli, "sk")
+    assert compiled is not None
+    texts = {
+        c.id: "".join(t.surface for t in next(iter(c.forms.values())).text.tokens)
+        for unit in compiled.units
+        for c in unit.composed or []
+    }
+    assert texts["s.cf01.20.c1-on"] == "On tam nie je."
+    assert texts["s.cf01.20.c1-on~Plur"] == "Oni tam nie sú."
+    assert len(set(texts.values())) == len(texts)

@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-12
+- Amended by: [0101](0101-skill-targets.md) (Sessions aim at the skills words lack)
 - Amends: [0097](0097-review-in-lessons.md) (how much review), gameplan §9.4 (calibration), §12.3 (the gate)
 
 ## Context

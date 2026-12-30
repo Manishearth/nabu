@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-05
+- Amended by: [0136](0136-unwritten-morphs.md) (Morphs the script does not write)
 - Amends: [0043](0043-stories.md), [0057](0057-word-corrections.md)
 - Amended by ADRs 0145–0151 (accepted 2026-11-20): [0145](0145-lexical-model.md) (a KC's forms become a
   lexeme's listed forms and stems; built 2026-11-21, when the KCs went)

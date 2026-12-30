@@ -2,7 +2,7 @@
 # perfect: and you shall), הָיָה (be) and וַיְהִי, יְהִי (JM §§ 43, 47, 79, 117-119, 166).
 # First written by a generator not kept in the reference library (edit this YAML directly); drafted by an LLM, every sentence and
 # reading REVIEW: forms by the course's rules or pinned in the lexicon (not yet checked against a paradigm table),
-# readings the main track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+# readings the main track's where it writes the same word, else `nabu tiberian`'s (stress by rule).
 id: cf07
 title:
   en: And he said
@@ -140,7 +140,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיָּבוֹאוּ הָאֲנָשִׁים׃
-      tokens: [{surface: וַיָּבוֹאוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: bo, base: true}, {lexeme: mp.verb}], readings: {tiberian: wayyāḇṓʾû}}, {surface: הָאֲנָשִׁים, lexemes: [{
+      tokens: [{surface: וַיָּבוֹאוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: bo, base: true}, {lexeme: mp.verb}], readings: {tiberian: wayyāḇốʾû}}, {surface: הָאֲנָשִׁים, lexemes: [{
               lexeme: ha, surface: הָ}, {lexeme: ish, surface: אֲנָשִׁים, base: true}, {lexeme: pl}], readings: {tiberian: hāʾănāšîm}}]
       reverse: ויבואו האנשים
   translations:
@@ -316,7 +316,7 @@ sentences:
     hbo-Hebr/tiberian:
       text: וְשָׁמְעוּ אֶת־קוֹלְךָ׃
       tokens: [{surface: וְשָׁמְעוּ, lexemes: [{lexeme: weqatal}, {lexeme: shama, base: true}, {lexeme: perf-3cp}], readings: {tiberian: wəšāməʿû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
-        {surface: קוֹלְךָ, lexemes: [{lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qôləḵā}}]
+        {surface: קוֹלְךָ, lexemes: [{lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg.cons}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qôləḵā}}]
       reverse: ושמעו את קולך
   translations:
     en: |-
@@ -341,4 +341,218 @@ sentences:
       Then you will sit here.
   provenance:
     author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.40
+  node: hbo.cf07.and-then
+  forms:
+    hbo-Hebr/tiberian:
+      text: מֶה הָיָה׃
+      tokens: [{surface: מֶה, lexeme: mah, readings: {tiberian: meh}}, {surface: הָיָה, lexemes: [{lexeme: hayah, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hāyâ}}]
+      reverse: מה היה
+  translations:
+    en: What happened?
+  provenance:
+    author: llm:claude@hbo-second-words-v9
+    status: draft
+- id: s.cf07.21
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּתְּנוּ׃
+      tokens: [{surface: וַיִּתְּנוּ, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3, surface: יִּ}, {lexeme: natan, surface: תְּנ, base: true}, {lexeme: mp.verb, surface: וּ}], readings: {
+            tiberian: wayyittənû}}]
+      reverse: |-
+        ויתנו
+        הם נתנו
+        והם נתנו
+  translations:
+    en: And they gave.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cf07.22
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַנֹּאמֶר׃
+      tokens: [{surface: וַנֹּאמֶר, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-1cp, surface: נֹּ}, {lexeme: amar, surface: אמֶר, base: true}], readings: {tiberian: wannṓʾmer}}]
+      reverse: |-
+        ונאמר
+        אנחנו אמרנו
+        ואנחנו אמרנו
+  translations:
+    en: And we said.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cf07.23
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַתֵּלֶךְ׃
+      tokens: [{surface: וַתֵּלֶךְ, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3fs, surface: תֵּ}, {lexeme: halakh, surface: לֶךְ, base: true}], readings: {tiberian: wattḗleḵ}}]
+      reverse: |-
+        ותלך
+        היא הלכה
+        והיא הלכה
+  translations:
+    en: And she went.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cf07.24
+  node: hbo.cf07.and-then
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: וְשָׁמַעְתָּ׃
+      tokens: [{surface: וְשָׁמַעְתָּ, lexemes: [{lexeme: weqatal, surface: וְ}, {lexeme: shama, surface: שָׁמַעְ, base: true}, {lexeme: perf-2ms, surface: תָּ}], readings: {tiberian: wəšāmaʿtā}}]
+      reverse: |-
+        ושמעת
+        ותשמע
+        ואתה תשמע
+  translations:
+    en: And you will hear.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cf07.25
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּתֵּן׃
+      tokens: [{surface: וַיִּתֵּן, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: natan, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyittēn}}]
+      reverse: |-
+        ויתן
+        הוא נתן
+        והוא נתן
+  translations:
+    en: And he gave.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cf07.26
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֵּדַע׃
+      tokens: [{surface: וַיֵּדַע, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3, surface: יֵּ}, {lexeme: yada, surface: דַע, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyḗḏaʿ}}]
+      reverse: |-
+        וידע
+        הוא ידע
+        והוא ידע
+  translations:
+    en: And he knew.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cf07.27
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וְאָמַר׃
+      tokens: [{surface: וְאָמַר, lexemes: [{lexeme: weqatal, surface: וְ}, {lexeme: amar, surface: אָמַר, base: true}, {lexeme: perf-3ms}], readings: {tiberian: wəʾāmar}}]
+      reverse: |-
+        ואמר
+        ויאמר
+        והוא יאמר
+  translations:
+    en: And he will say.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cf07.28
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וְנָתַן׃
+      tokens: [{surface: וְנָתַן, lexemes: [{lexeme: weqatal}, {lexeme: natan, base: true}, {lexeme: perf-3ms}], readings: {tiberian: wənāṯan}}]
+      reverse: |-
+        ונתן
+        ויתן
+        והוא יתן
+  translations:
+    en: And he will give.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cf07.29
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָיְתָה אִשָּׁה טוֹבָה׃
+      tokens: [{surface: הָיְתָה, lexemes: [{lexeme: hayah, base: true}, {lexeme: qatal}, {lexeme: perf-3fs}], readings: {tiberian: hāyəṯâ}}, {surface: אִשָּׁה, lexemes: [{lexeme: ishah, base: true}, {
+              lexeme: sg}], readings: {tiberian: ʾiššâ}}, {surface: טוֹבָה, lexemes: [{lexeme: tov, base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
+      reverse: היתה אשה טובה
+  translations:
+    en: She was a good woman.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cf07.30
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וָאֵלֵךְ אֶל־הָהָר׃
+      tokens: [{surface: וָאֵלֵךְ, lexemes: [{lexeme: wayyiqtol, surface: וָ}, {lexeme: impf-1cs, surface: אֵ}, {lexeme: halakh, surface: לֵךְ, base: true}], readings: {tiberian: wāʾēlēḵ}}, {surface: אֶל,
+          lexeme: el, readings: {tiberian: ʾel-}, context: bound}, {surface: הָהָר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: har, surface: הָר, base: true}, {lexeme: sg}], readings: {tiberian: hāhār}}]
+      reverse: ואלך אל ההר
+  translations:
+    en: And I went to the mountain.
+  provenance:
+    author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.cf07.31
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֹּאמֶר הִנֵּנִי׃
+      tokens: [{surface: וַיֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾmer}}, {surface: הִנֵּנִי, lexemes: [{lexeme: hinneh,
+              surface: הִנֵּ, base: true}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hinnḗnî}, context: pause}]
+      reverse: ויאמר הנני
+  translations:
+    en: 'And he said: Here I am.'
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cf07.41
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: מֶה הָיָה בָּעִיר׃
+      tokens: [{surface: מֶה, lexeme: mah, readings: {tiberian: meh}}, {surface: הָיָה, lexemes: [{lexeme: hayah, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hāyâ}}, {surface: בָּעִיר,
+          lexemes: [{lexeme: be, surface: בָּ}, {lexeme: ha, surface: ''}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: bāʿîr}}]
+      reverse: מה היה בעיר
+  translations:
+    en: What happened in the city?
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cf07.42
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: מֶה הָיָה שָׁם׃
+      tokens: [{surface: מֶה, lexeme: mah, readings: {tiberian: meh}}, {surface: הָיָה, lexemes: [{lexeme: hayah, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hāyâ}}, {surface: שָׁם,
+          lexeme: sham, readings: {tiberian: šām}}]
+      reverse: מה היה שם
+  translations:
+    en: What happened there?
+  provenance:
+    author: llm:claude@hbo-gates-v12
     status: draft

@@ -3,27 +3,23 @@
  * fading layers such as Marathi and Cantonese, multi-layer orthographies such as Classical Chinese,
  * and non-fading layers such as Cantonese Jyutping's character ruby).
  */
+import { readProfile } from "@nabu/core/read-profile";
 import type { OrthographyProfile, SchemeId } from "@nabu/schema";
-import { readFileSync } from "node:fs";
 import type { JSX } from "react";
 import { describe, expect, it } from "vitest";
-import { parse } from "yaml";
 import { DEMO_ORTHOGRAPHIES } from "../src/demo/profiles.ts";
 import { useDisplay, type DisplayChoice } from "../src/player/Display.tsx";
 import { ReadingsControl, useReadings } from "../src/player/Readings.tsx";
 import { HeaderToggles, ReadingsToggle, useToggles } from "../src/player/Shell.tsx";
 import { render } from "./render.tsx";
 
-const profile = (name: string): OrthographyProfile =>
-  parse(readFileSync(new URL(`../../../profiles/${name}.yaml`, import.meta.url), "utf8")) as OrthographyProfile;
-
-const mr = profile("mr-Deva.standard");
-const fa = profile("fa-Arab.standard");
-const jv = profile("jv-Java.simplified");
-const mnc = profile("mnc-Mong.standard");
-const tok = profile("tok-Qaap.sitelen-pona");
+const mr = readProfile("mr-Deva/standard");
+const fa = readProfile("fa-Arab/standard");
+const jv = readProfile("jv-Java/simplified");
+const mnc = readProfile("mnc-Mong/standard");
+const tok = readProfile("tok-Qaap/sitelen-pona");
 const yue = DEMO_ORTHOGRAPHIES.get("yue-Hant-HK/standard");
-const yueLatn = profile("yue-Latn.jyutping");
+const yueLatn = readProfile("yue-Latn/jyutping");
 const lzh = DEMO_ORTHOGRAPHIES.get("lzh-Hant/standard");
 const uz = DEMO_ORTHOGRAPHIES.get("uz-Latn/standard");
 

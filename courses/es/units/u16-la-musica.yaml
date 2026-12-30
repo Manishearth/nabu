@@ -115,7 +115,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Benny Moré cantó boleros y sones.
-      tokens: [{surface: Benny, lexeme: benny-moré}, {surface: Moré, lexeme: benny-moré}, {surface: cantó, lexemes: [{lexeme: cantar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: boleros, lexemes: [{lexeme: bolero, base: true}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: sones, lexemes: [{lexeme: son, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: Benny, lexeme: benny-moré}, {surface: Moré, lexeme: benny-moré}, {surface: cantó, lexemes: [{lexeme: cantar, base: true}, {lexeme: pret.3sg}]}, {surface: boleros, lexemes: [{lexeme: bolero, base: true}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: sones, lexemes: [{lexeme: son, base: true}, {lexeme: pl}]}]
       reverse: Benny Moré cantó (boleros y sones|sones y boleros)
   translations:
     en: Benny Moré sang (boleros and sones|sones and boleros|boleros and son|son and boleros).
@@ -231,7 +231,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En La Habana, Yunior toca el bongó los sábados.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 3}, {surface: Yunior, lexeme: yunior}, {surface: toca, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bongó, lexemes: [{lexeme: bongó, base: true, n: 7}, {lexeme: sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: sábados, lexemes: [{lexeme: sábado, base: true, n: 9}, {lexeme: pl}]}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 3}, {surface: Yunior, lexeme: yunior}, {surface: toca, lexemes: [{lexeme: tocar, base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bongó, lexemes: [{lexeme: bongó, base: true, n: 7, head: 5, rel: obj}, {lexeme: sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: sábados, lexemes: [{lexeme: sábado, base: true, n: 9, head: 5, rel: obl}, {lexeme: pl}]}]
       reverse: |-
         En La Habana Yunior toca (el bongó|los bongós|el bongo|los bongos) los sábados
         Yunior toca (el bongó|los bongós|el bongo|los bongos) los sábados en La Habana
@@ -271,7 +271,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lili toca la clave y yo toco las maracas.
-      tokens: [{surface: Lili, lexeme: lili}, {surface: toca, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: clave, lexemes: [{lexeme: clave, base: true, n: 4}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: toco, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: maracas, lexemes: [{lexeme: maraca, base: true, n: 9}, {lexeme: pl}]}]
+      tokens: [{surface: Lili, lexeme: lili}, {surface: toca, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: clave, lexemes: [{lexeme: clave, base: true, n: 4}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: toco, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres.1sg}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: maracas, lexemes: [{lexeme: maraca, base: true, n: 9}, {lexeme: pl}]}]
       reverse: Lili toca (la clave|las claves) y [yo] toco las maracas
   translations:
     en: |-
@@ -282,7 +282,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no toco el bongó, pero juego dominó.
-      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: toco, lexemes: [{lexeme: tocar, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bongó, lexemes: [{lexeme: bongó, base: true, n: 5}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: juego, lexemes: [{lexeme: jugar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: toco, lexemes: [{lexeme: tocar, base: true, n: 3}, {lexeme: pres.1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bongó, lexemes: [{lexeme: bongó, base: true, n: 5}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: juego, lexemes: [{lexeme: jugar, base: true}, {lexeme: pres.1sg}]}, {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] no toco (el bongó|los bongós|el bongo|los bongos) pero juego [al] dominó'
   translations:
     en: |-
@@ -311,7 +311,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo canto menos que abuela, pero bailo más.
-      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: canto, lexemes: [{lexeme: cantar, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: menos, lexeme: menos}, {surface: que, lexeme: que.than}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: bailo, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: más, lexeme: más}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: canto, lexemes: [{lexeme: cantar, base: true, n: 2}, {lexeme: pres.1sg}]}, {surface: menos, lexeme: menos}, {surface: que, lexeme: que.than}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: bailo, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres.1sg}]}, {surface: más, lexeme: más}]
       reverse: '[Yo] canto menos que [la|mi] abuela pero bailo más'
   translations:
     en: I sing less than (Grandma|my grandma|my grandmother), but I dance more.
@@ -375,7 +375,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo canto peor que abuelo, pero bailo mejor.
-      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: canto, lexemes: [{lexeme: cantar, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: peor, lexemes: [{lexeme: peor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: bailo, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: canto, lexemes: [{lexeme: cantar, base: true, n: 2}, {lexeme: pres.1sg}]}, {surface: peor, lexemes: [{lexeme: peor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: bailo, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres.1sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Yo] canto peor que [el|mi] abuelo pero bailo mejor'
   translations:
     en: I sing worse than (Grandpa|my grandpa|my grandfather), but I dance better.
@@ -406,7 +406,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En el Buena Vista Social Club, Compay Segundo es el más viejo.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Buena, lexemes: [{lexeme: buena-vista, base: true, n: 3}, {lexeme: fem}, {lexeme: sg}]}, {surface: Vista, lexemes: [{lexeme: buena-vista, base: true}, {lexeme: sg}]}, {surface: Social, lexemes: [{lexeme: buena-vista, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Club, lexemes: [{lexeme: buena-vista, base: true}, {lexeme: sg}]}, {surface: Compay, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: sg}]}, {surface: Segundo, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: viejo, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Buena, lexemes: [{lexeme: buena-vista, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Vista, lexemes: [{lexeme: buena-vista, base: true}, {lexeme: sg}]}, {surface: Social, lexemes: [{lexeme: buena-vista, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Club, lexemes: [{lexeme: buena-vista, base: true, n: 6}, {lexeme: sg}]}, {surface: Compay, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: sg}]}, {surface: Segundo, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: viejo, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         En el Buena Vista Social Club Compay Segundo (es|era|fue) el (más viejo|mayor)
         Compay Segundo (es|era|fue) el (más viejo|mayor) del Buena Vista Social Club
@@ -423,6 +423,157 @@ sentences:
       reverse: Esa es la peor canción del disco
   translations:
     en: (That's|That is) the worst song (on|in|of) the (record|album).
+- id: s.u16.36
+  node: es.u16.el-mejor
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer yo toqué el bongó.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: toqué, lexemes: [{lexeme: tocar, surface: toqu, base: true}, {lexeme: pret.1sg, surface: é}]}, {surface: el,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: bongó, lexemes: [{lexeme: bongó, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer yo toqué el bongó
+        Ayer toqué el bongó
+  translations:
+    en: Yesterday I played the bongo.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u16.37
+  node: es.u16.el-mejor
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella canta cuando cocina.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cuando, lexeme: cuando}, {surface: cocina, lexemes: [{lexeme: cocinar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: |-
+        Ella canta cuando cocina
+        canta cuando cocina
+  translations:
+    en: She sings when she cooks.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u16.38
+  node: es.u16.el-mejor
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo trabajo menos.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: menos, lexeme: menos}]
+      reverse: |-
+        Yo trabajo menos
+        trabajo menos
+  translations:
+    en: I work less.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u16.39
+  node: es.u16.el-mejor
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella come menos arroz.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: come, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: menos, lexeme: menos}, {surface: arroz, lexemes: [{lexeme: arroz,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella come menos arroz
+        come menos arroz
+  translations:
+    en: She eats less rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u16.40
+  node: es.u16.el-mejor
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo canto mientras cocino.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: canto, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres.1sg}]}, {surface: mientras, lexeme: mientras}, {surface: cocino, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pres.1sg, surface: o}]}]
+      reverse: |-
+        Yo canto mientras cocino
+        canto mientras cocino
+  translations:
+    en: I sing while I cook.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u16.42
+  node: es.u16.el-mejor
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo tomo café sin azúcar.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tomo, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres.1sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {
+          surface: sin, lexeme: sin}, {surface: azúcar, lexemes: [{lexeme: azúcar, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo tomo café sin azúcar
+        tomo café sin azúcar
+  translations:
+    en: I drink (my|) coffee without sugar.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u16.43
+  node: es.u16.el-mejor
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La playa es tan linda.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tan, lexeme: tan}, {surface: linda, lexemes: [{lexeme: lindo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La playa es tan linda
+  translations:
+    en: The beach is so (pretty|beautiful|lovely).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u16.44
+  node: es.u16.el-mejor
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Todos los niños juegan.
+      tokens: [{surface: Todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: niños,
+          lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: juegan, lexemes: [{lexeme: jugar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
+      reverse: Todos los niños juegan
+  translations:
+    en: All the (children|kids|boys) (play|are playing).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u16.45
+  node: es.u16.el-mejor
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela cocina mejor que yo.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocinar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: yo, lexeme: yo}]
+      reverse: Mi abuela cocina mejor que yo
+  translations:
+    en: My grandmother cooks better than (I do|me|I).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u16.46
+  node: es.u16.el-mejor
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La casa es más grande que el cuarto.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: que, lexeme: que.than},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cuarto, lexemes: [{lexeme: cuarto, base: true}, {lexeme: sg}]}]
+      reverse: La casa es más grande que el cuarto
+  translations:
+    en: The house is bigger than the room.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u16
   node: es.u16.story
@@ -551,7 +702,7 @@ stories:
       forms:
         es-Latn/standard:
           text: No, abuela. Yo toco las maracas.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Yo, lexeme: yo}, {surface: toco, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: maracas, lexemes: [{lexeme: maraca, base: true, n: 6}, {lexeme: pl}]}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Yo, lexeme: yo}, {surface: toco, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres.1sg}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: maracas, lexemes: [{lexeme: maraca, base: true, n: 6}, {lexeme: pl}]}]
       translations:
         en: No, Grandma. I play the maracas.
   - line:
@@ -559,7 +710,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Y yo toco la clave. ¡Vamos!
-          tokens: [{surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: toco, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: clave, lexemes: [{lexeme: clave, base: true, n: 5}, {lexeme: sg}]}, {surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+          tokens: [{surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: toco, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres.1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: clave, lexemes: [{lexeme: clave, base: true, n: 5}, {lexeme: sg}]}, {surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
       translations:
         en: And I'll play the claves. Let's go!
   - choose:
@@ -582,7 +733,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Compay Segundo canta muy bien. ¡Y yo canto como él!
-          tokens: [{surface: Compay, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: sg}]}, {surface: Segundo, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: canto, lexemes: [{lexeme: cantar, base: true, n: 8}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: como, lexeme: como.like, n: 9, head: 10, rel: case}, {surface: él, lexeme: él, n: 10, head: 8, rel: obl}]
+          tokens: [{surface: Compay, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: sg}]}, {surface: Segundo, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: canto, lexemes: [{lexeme: cantar, base: true, n: 8}, {lexeme: pres.1sg}]}, {surface: como, lexeme: como.like, n: 9, head: 10, rel: case}, {surface: él, lexeme: él, n: 10, head: 8, rel: obl}]
       translations:
         en: Compay Segundo sings really well. And I sing like him!
   - line:
@@ -603,7 +754,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, ¡pero yo bailo mejor que él!
-          tokens: [{surface: Sí, lexeme: sí}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: bailo, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: él, lexeme: él}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: bailo, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres.1sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: él, lexeme: él}]
       translations:
         en: Yes, but I dance better than he does!
   - choose:

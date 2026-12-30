@@ -66,7 +66,7 @@ license: CC-BY-SA-4.0
 provenance:
   author: llm:claude@chg-draft-v1
   status: draft
-# A Chaghatay word is a stem and its suffixes: a new word with a new suffix is two KCs.
+# A Chaghatay word is a stem and its suffixes: a new word with a new suffix is two lexemes.
 iPlusOne: 2
 # Read and written (as lzh, ADR 0071): no one speaks Chaghatay today, and the course has no audio. The script facets
 # are the alphabet track's (units/abc.yaml: reading letters and words, writing words from letters).
@@ -81,12 +81,13 @@ facets:
 wordParts: true
 # Sentences composed by the rules (ADR 0171): a subject swapped, its verb or predicate made again.
 composed: true
+# Words the course never writes, built from their parts (ADR 0172 §4, #600).
+builds: true
 # Words whose lexeme the composer also puts another in place of (ADR 0171 amendment): nouns, one each. A word with
-# the ezafe takes only a noun the course writes with it (a Persian or Arabic noun: the lexicon does not say which yet).
+# the ezafe takes only a noun marked as taking it (Katantra's language.yaml `classes`; ADR 0176).
 lexicalSwaps:
   pos: [NOUN]
   each: 1
-  attested: [lexeme:ezafe]
 units:
 - units/abc.yaml
 - units/u01-a-small-country.yaml

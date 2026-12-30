@@ -1,6 +1,6 @@
 # Attic Greek (courses/grc)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/grc, its rules docs/rules/grc*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/grc, its rules in notes/ there (docs/rules/grc-closed.md: the closed-first track).
 
 ## The course (see docs/adr/0087)
 - courses/grc is Attic, never Modern Greek: no voice may read its text. Every word token pins `readings: {attic: …}`,
@@ -16,9 +16,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   tokens show.
 - A noun's gender is its lexeme's (stored where language.yaml's `defaults` do not give it; παῖς `chooses: [Gender]`);
   its tokens list the lexeme that brings case and number (ADR 0158: `{lexeme: logos, base: true}, {lexeme: gen.sg}`).
-  Adjectives, pronouns and the article list a gender zero before it (ADR 0132 amendment): ὁ `[ho, masc, nom.sg]`,
-  τὴν `[ho, fem, acc.sg]`, τὸ `[ho, neut, dir.sg]` (a neuter is one form as subject, object or address: `dir.sg`,
-  Acc,Nom,Voc). A new sentence's tokens need them; ἐγώ, σύ, ἡμεῖς, ὑμεῖς choose case and number (their number is
+  Adjectives, pronouns, participles and the article have one ending for gender, number and case (ADR 0167, katantra#9; the
+  table in notes/rules.md): ὁ `[ho, ms.nom]`, τὴν `[ho, fs.acc]`, τὸ `[ho, ns.dir]` (a neuter is one form as subject, object or
+  address: `ns.dir`, a noun's `dir.sg`, Acc,Nom,Voc). A new sentence's tokens need them; ἐγώ, σύ, ἡμεῖς, ὑμεῖς choose case and number (their number is
   their own).
 
 ## Closed-first track (#57, docs/rules/grc-closed.md)
@@ -27,8 +27,13 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   the closed classes (106 lexemes); docs/rules/grc-closed.md lists each with CGCG's section and page.
 - Written by the generator in the library (`nabu/notes/grc/closed-first`: gen.py, one spec a unit; cv.py for the cv
   units); the specs are the source: edit a spec, rerun gen.py over every cf spec in order, then cv.py (also after any
-  change to a main-track unit), then `nabu variants ../courses/grc --write`, then build. gen.py writes the sentence's
+  change to a main-track unit; it leaves main's gates out and keeps each cv unit's own), then `nabu variants ../courses/grc --write`, then build. gen.py writes the sentence's
   accent sandhi (graves, enclitics, ἔστι, movable ν, οὐκ/οὐχ/ἐξ) and pins readings from the forms' lengths.
+- What is said of ἐγώ, σύ, ἡμεῖς or ὑμεῖς, written or left out, is stated on its token: `xcomp` of εἰμί (σοφοί ἐσμεν, τίς εἶ
+  σύ;, Κρίτων εἰμί; #687), so the composer can put it in the plural. Beside a noun subject an adjective is found by
+  itself. The units were edited as YAML; the generator's specs do not state it.
+- Authored lines take the sandhi `writing.beside` gives (#310): a two-syllable enclitic is cited accented (ἐσμέν, ἐστέ)
+  and written by the word before it (σοφοί ἐσμεν, φίλοι ἐσμέν; CGCG 24.38). test_gate_builder.py pins cf01's and cf02's.
 
 ## Second words (#225)
 - Class-chosen cells the lessons wrote on one word got a second member (the owner, 2026-12-19): βασιλεύς beside
@@ -39,26 +44,54 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   or that no word of its part of speech is written in (#225 lists them).
 
 ## Gates (#61)
+- Pools: main and closed-first (`llm:claude@grc-gates-v1`), from the generator and specs in the library
+  (`nabu/notes/grc/gates`: gen.py over `nabu gates` measure's targets, closed.py for the closed lexemes; its note gives
+  the order). An atom no lesson or story of a track writes is no gate target (#359); `gate.missing`
+  lists the written ones the pools do not cover yet (none since #634). A new main unit line can collide with a gate
+  (`gate.seen` crosses tracks): rewrite the gate.
+- What gates alone ask (#634, `llm:claude@grc-gates-v5`): never write these in a lesson of either track. ἄλσος but in the
+  singular ἄλσος; τράπεζα but in the dative and genitive; δῶρον in the singular; τιμῶ with an ο-sound ending or in the
+  aorist; καταμένω but in the present; τεῖχος and ἄστυ as τεῖχος, ἄστυ; the singular of πολίτης; ἄδικος in the nominative
+  singular; ὦ Ἱππόκρατες; μητέρα; ἑλληνιῶ; the dative of ἀνδρωνῖτις; ὀνόματα; γείτων but in the nominative singular;
+  a present participle of λέγω (main), of βαδίζω or ἀκούω (closed-first). u10 and cv10 were edited as YAML: cv.py's
+  specs no longer give them.
 - `nabu gates build` writes the same sandhi as data (#226): the polytonic profile's `writing.beside` says which of its
   `spell` statement's `beside` variations a word takes beside its neighbours (grave, enclitic, accented, esti, ouk,
-  oukh, ek, nu; REVIEW), reading the lexicon's `enclitic` (τις, γε; ἐγώ's and σύ's με μοι μου, σε σοι σου; εἰμί's
+  oukh, ek, elision, nu; REVIEW), reading the lexicon's `enclitic` (τις, γε; ἐγώ's and σύ's με μοι μου, σε σοι σου; εἰμί's
   present but εἶ, whose graved free forms a sentence writes). A new word's Attic reading is spelled by the attic
-  scheme's own `spell` (its lengths kept), with the same variations. It never elides. A lemma whose form lacks a
-  length (Κῦρος, names in -ῖτις, νύξ's stem) gets a reading without it: fix the form, not the reading.
+  scheme's own `spell` (its lengths kept), with the same variations. It elides where `elision` says (ἀλλ’, δ’, the prepositions that elide, before a vowel; #339),
+  its reverse set taking the full form too (`optional`); an unaccented proclitic takes an acute before an enclitic
+  (οὔκ εἰμι, CGCG 24.39, #355). The existential ἔστι (there is, ἔστι μοι, it is possible) is a
+  token's `context: existential` (a spec word's `~existential`), which `writing.beside` writes ἔστι wherever it stands
+  (CGCG 24.34 n. 1, 26.10; #339): annotate every such token, gen.py's cf03 line included when it is rerun. The movable ν is written as CGCG 1.39 has it
+  and accepted both ways before a consonant (#339): a reverse line writes such a word `εἰσι[ν]`, and the builder's
+  `nu` entry is `optional`. A line the course elides (ἦ δ’ ὅς) takes the full form in its reverse set too. τις is
+  cited with the notation's grave (τῐ̀ς, stem τῐ̀ν) like εἰμί's forms; prosody's `grave` moves it to the new ending
+  (τινὸς, spelled τινος, or τινός where the word before calls for it; #339). A lemma whose form lacks a
+  length gets a reading without it: fix the form, not the reading. A length a circumflex hides in the lemma but an
+  acute shows elsewhere is marked beside it (Κῡ͂ρος, Κῡ́ρου; -ῑ͂τῐς; νύξ's stem νῠ́κτ: #337).
+
+## An agreeing word's endings (katantra#9)
+- The lines that teach what no lesson had (`llm:claude@grc-endings-katantra-9`) and their gates (`llm:claude@grc-gates-katantra-9`)
+  are edited in the units, as are a verb's (`llm:claude@grc-persons-katantra-9`); no spec in the library gives them, nor the new endings: convert the specs before they are run again.
 
 ## Merging
-- grc merges (2026-11-29, docs/rules/grc.md): its 35 realisation rules are affixes' allomorphs, written from them in
+- grc merges (2026-11-29, packages/katantra/languages/grc/notes/rules.md): its 35 realisation rules are affixes' allomorphs, written from them in
   the rules' order; the rules left only take a lemma's cited ending off (`strip`). An allomorph's `base` reads its
   token's base lexeme's own form, the lemma (`ends`, `endsIn`), with blocking off too (it is no class): the middle
   endings after a verb cited in -ομαι, a declension by -ος, -η/-ᾱ, -ᾰ, -ης, -ον. A verb takes `pres`, `impf`, `aor`,
-  `aor.sub` (-σ-, or nothing by class), `fut` or `perf`, then `1sg` … `3pl`; or `imp.2sg`/`imp.2pl`, `inf`, `ptcp`;
-  `mid` for Voice=Mid. A nominal takes a case and number (`nom.sg` … `dat.pl`; a neuter's `dir.sg`, `dir.pl`), an
-  agreeing word (and παῖς) a gender zero first (`masc`, `fem`, `neut`), a comparable adjective `cmp`; the second
+  `aor.sub` (-σ-, or nothing by class), `fut` or `perf`, then one of 20 personal endings (katantra#9): `1sg` … `3pl`, `.mid` with
+  the middle's, `.past` with a past tense's (`3sg.mid.past`; we and you, several, have one for both tenses: `1pl`, `2pl.mid`); or
+  `imp.2sg`/`imp.2pl`, `inf` (each with `.mid`), `ptcp`. The endings say the form, never the sense: ἐπορεύθην is `1sg.past`. A noun takes a case and number (`nom.sg` … `dat.pl`; a neuter's `dir.sg`, `dir.pl`; παῖς its gender
+  first, `masc` or `fem`), an agreeing word one of 20 endings (`ms.nom`, `mn.gen`, `fp.dat` …), a comparable adjective `cmp` before it; the second
   declension is a word's with a gender of its own, before the adjective's (else ὁδός declines as ὁδή). The personal
   pronouns ἐγώ, σύ, ἡμεῖς, ὑμεῖς merge their case (`nom`, `dat`, `acc`: case alone), their number their own (the owner,
   2026-12-08; REVIEW). A new grc token lists its lexemes, never `feats` on its base.
-- Phrases (#59, docs/rules/grc-phrases.md, `node scripts/grc-phrases.ts` in packages/core): a subject marks its verb's
+- Phrases (#59, packages/katantra/languages/grc/notes/phrases.md, written by Katantra's `npm run notes grc`): a subject marks its verb's
   person and number; the article, possessives and adjectives agree; a preposition stores the case it governs (class
   `preposition`, which keeps the stem rules off it); an owner is genitive. ἐγώ, σύ, ἡμεῖς, ὑμεῖς store their person and
   may be left out, never before a `postpositive` (μέν, δέ, οὖν, γε, δή). Noun subjects are not found by `nabu heads`
   (nom.sg brings Number): state a head where a sentence needs one. REVIEW.
+- Second words (#573, `llm:claude@grc-second-words-v3`, gates `llm:claude@grc-gates-v9`): ν before -σι(ν) is taught on
+  Ἕλλησι and ἀλεκτρυόσι, γενοῦ stands for the aorist middle's command. No lesson line may write γείτων outside the
+  nominative (the gates' word for `grc-third-stem|short` too) nor ἀφικοῦ.

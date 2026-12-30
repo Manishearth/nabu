@@ -9,7 +9,7 @@ title:
 cefr: B1
 nodes:
 - {id: es.u20.nochebuena, kind: lesson, introduces: ['lexeme:nochebuena', 'lexeme:diciembre', 'lexeme:fut', 'lexeme:entero', 'lexeme:fiesta', 'lexeme:navidad']}
-- {id: es.u20.el-lechon, kind: lesson, introduces: ['lexeme:asar', 'lexeme:lechón', 'lexeme:asado', 'lexeme:caja-china', 'lexeme:preparar']}
+- {id: es.u20.el-lechon, kind: lesson, introduces: ['lexeme:asar', 'lexeme:lechón', 'lexeme:asado', 'lexeme:caja-china', 'lexeme:preparar', 'lexeme:fut.1sg', 'lexeme:fut.1pl']}
 - {id: es.u20.la-mesa, kind: lesson, introduces: ['lexeme:invitar', 'lexeme:turrón', 'lexeme:vino']}
 - {id: es.u20.fin-de-ano, kind: lesson, introduces: ['lexeme:celebrar', 'lexeme:doce', 'lexeme:uva', 'lexeme:medianoche', 'lexeme:tirar']}
 - {id: es.u20.los-reyes, kind: lesson, introduces: ['lexeme:enero', 'lexeme:rey', 'lexeme:regalo']}
@@ -120,7 +120,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo y papi asarán el lechón en la caja china.
-      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: asarán, lexemes: [{lexeme: asar, base: true}, {lexeme: fut}, {lexeme: 3pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lechón, lexemes: [{lexeme: lechón, base: true, n: 6}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: caja, lexeme: caja-china, n: 9}, {surface: china, lexemes: [{lexeme: caja-china, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: asarán, lexemes: [{lexeme: asar, base: true}, {lexeme: fut}, {lexeme: 3pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lechón, lexemes: [{lexeme: lechón, base: true, n: 6}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: caja, lexemes: [{lexeme: caja-china, base: true, n: 9}, {lexeme: sg}]}, {surface: china, lexemes: [{lexeme: caja-china, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         (Abuelo|El abuelo) y (papi|papá) (asarán|van a asar) el lechón en la caja china
         (Papi|Papá) y (abuelo|el abuelo) (asarán|van a asar) el lechón en la caja china
@@ -147,7 +147,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo prepararé los tostones con Lili.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: prepararé, lexemes: [{lexeme: preparar, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: tostones, lexemes: [{lexeme: tostón, base: true, n: 4}, {lexeme: pl}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: Lili, lexeme: lili, n: 6}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: prepararé, lexemes: [{lexeme: preparar, base: true}, {lexeme: fut.1sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: tostones, lexemes: [{lexeme: tostón, base: true, n: 4}, {lexeme: pl}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: Lili, lexeme: lili, n: 6}]
       reverse: '[Yo] (prepararé|voy a preparar|haré|voy a hacer) los tostones con Lili'
   translations:
     en: |-
@@ -158,7 +158,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Asaremos el lechón temprano por la mañana.
-      tokens: [{surface: Asaremos, lexemes: [{lexeme: asar, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lechón, lexemes: [{lexeme: lechón, base: true, n: 3}, {lexeme: sg}]}, {surface: temprano, lexeme: temprano}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mañana, lexeme: mañana}]
+      tokens: [{surface: Asaremos, lexemes: [{lexeme: asar, base: true}, {lexeme: fut.1pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lechón, lexemes: [{lexeme: lechón, base: true, n: 3}, {lexeme: sg}]}, {surface: temprano, lexeme: temprano}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mañana, lexeme: mañana}]
       reverse: |-
         [(Nosotros|Nosotras)] (asaremos|vamos a asar) el lechón temprano (por|en) la mañana
         [(Nosotros|Nosotras)] (asaremos|vamos a asar) el lechón (por|en) la mañana temprano
@@ -171,7 +171,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Comeremos lechón, congrí y yuca.
-      tokens: [{surface: Comeremos, lexemes: [{lexeme: comer, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: lechón, lexemes: [{lexeme: lechón, base: true}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: yuca, lexemes: [{lexeme: yuca, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Comeremos, lexemes: [{lexeme: comer, base: true}, {lexeme: fut.1pl}]}, {surface: lechón, lexemes: [{lexeme: lechón, base: true}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: yuca, lexemes: [{lexeme: yuca, base: true}, {lexeme: sg}]}]
       reverse: '[(Nosotros|Nosotras)] (comeremos|vamos a comer) lechón congrí y yuca'
   translations:
     en: |-
@@ -204,7 +204,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela compró turrones en la bodega.
-      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: compró, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: turrones, lexemes: [{lexeme: turrón, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true, n: 6}, {lexeme: sg}]}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: compró, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret.3sg}]}, {surface: turrones, lexemes: [{lexeme: turrón, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true, n: 6}, {lexeme: sg}]}]
       reverse: (Abuela|La abuela|Mi abuela) compró (turrones|turrón) en la bodega
   translations:
     en: (Grandma|Grandmother|Granny|Abuela|My grandma|My grandmother) bought (turrones|turrón|nougat) at the (bodega|corner store|store).
@@ -241,7 +241,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Invitaremos a Yasiel. Su familia está en Cuba.
-      tokens: [{surface: Invitaremos, lexemes: [{lexeme: invitar, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 2, head: 3, rel: case}, {surface: Yasiel, lexeme: yasiel, n: 3}, {surface: Su, lexemes: [{lexeme: su, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 5}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: Cuba, lexeme: cuba, n: 8}]
+      tokens: [{surface: Invitaremos, lexemes: [{lexeme: invitar, base: true}, {lexeme: fut.1pl}]}, {surface: a, lexeme: a, n: 2, head: 3, rel: case}, {surface: Yasiel, lexeme: yasiel, n: 3}, {surface: Su, lexemes: [{lexeme: su, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 5}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: Cuba, lexeme: cuba, n: 8}]
       reverse: '[(Nosotros|Nosotras)] (invitaremos|vamos a invitar) a Yasiel [porque] su familia está en Cuba'
   translations:
     en: |-
@@ -253,7 +253,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Celebraremos el Año Nuevo en casa.
-      tokens: [{surface: Celebraremos, lexemes: [{lexeme: celebrar, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Año, lexemes: [{lexeme: año, base: true, n: 3}, {lexeme: sg}]}, {surface: Nuevo, lexemes: [{lexeme: nuevo, base: true, n: 4, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 6}, {lexeme: sg}]}]
+      tokens: [{surface: Celebraremos, lexemes: [{lexeme: celebrar, base: true}, {lexeme: fut.1pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Año, lexemes: [{lexeme: año, base: true, n: 3}, {lexeme: sg}]}, {surface: Nuevo, lexemes: [{lexeme: nuevo, base: true, n: 4, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 6}, {lexeme: sg}]}]
       reverse: '[(Nosotros|Nosotras)] (celebraremos|vamos a celebrar) el Año Nuevo en (casa|la casa)'
   translations:
     en: |-
@@ -264,7 +264,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: A las doce, todos comeremos uvas.
-      tokens: [{surface: A, lexeme: a, n: 1, head: 3, rel: case}, {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: doce, lexeme: doce, n: 3}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: comeremos, lexemes: [{lexeme: comer, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: uvas, lexemes: [{lexeme: uva, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 3, rel: case}, {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: doce, lexeme: doce, n: 3}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: comeremos, lexemes: [{lexeme: comer, base: true}, {lexeme: fut.1pl}]}, {surface: uvas, lexemes: [{lexeme: uva, base: true}, {lexeme: pl}]}]
       reverse: |-
         A las doce [todos] (comeremos|vamos a comer) uvas
         [Todos] (comeremos|vamos a comer) uvas a las doce
@@ -278,7 +278,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Comeremos las doce uvas a medianoche.
-      tokens: [{surface: Comeremos, lexemes: [{lexeme: comer, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 2, head: 4, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: doce, lexeme: doce}, {surface: uvas, lexemes: [{lexeme: uva, base: true, n: 4}, {lexeme: pl}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: medianoche, lexemes: [{lexeme: medianoche, base: true, n: 6}, {lexeme: sg}]}]
+      tokens: [{surface: Comeremos, lexemes: [{lexeme: comer, base: true}, {lexeme: fut.1pl}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 2, head: 4, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: doce, lexeme: doce}, {surface: uvas, lexemes: [{lexeme: uva, base: true, n: 4}, {lexeme: pl}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: medianoche, lexemes: [{lexeme: medianoche, base: true, n: 6}, {lexeme: sg}]}]
       reverse: |-
         [(Nosotros|Nosotras)] (comeremos|vamos a comer) las doce uvas a (medianoche|la medianoche|las doce)
         A (medianoche|la medianoche|las doce) [(nosotros|nosotras)] (comeremos|vamos a comer) las doce uvas
@@ -321,7 +321,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El año que viene viajaremos a Cuba.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: año, lexemes: [{lexeme: año, base: true, n: 2}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: viene, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: viajaremos, lexemes: [{lexeme: viajar, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 6, head: 7, rel: case}, {surface: Cuba, lexeme: cuba, n: 7}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: año, lexemes: [{lexeme: año, base: true, n: 2}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: viene, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: viajaremos, lexemes: [{lexeme: viajar, base: true}, {lexeme: fut.1pl}]}, {surface: a, lexeme: a, n: 6, head: 7, rel: case}, {surface: Cuba, lexeme: cuba, n: 7}]
       reverse: |-
         (El año que viene|El próximo año) [(nosotros|nosotras)] (viajaremos|vamos a viajar|iremos|vamos a ir) a Cuba
         [(Nosotros|Nosotras)] (viajaremos|vamos a viajar|iremos|vamos a ir) a Cuba (el año que viene|el próximo año)
@@ -348,7 +348,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El Día de Reyes, abuela tendrá regalos para todos.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Día, lexemes: [{lexeme: día, base: true, n: 2}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Reyes, lexemes: [{lexeme: rey, base: true, n: 4}, {lexeme: pl}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tendrá, lexemes: [{lexeme: tener, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: regalos, lexemes: [{lexeme: regalo, base: true}, {lexeme: pl}]}, {surface: para, lexeme: para}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Día, lexemes: [{lexeme: día, base: true, n: 2, head: 6, rel: obl}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Reyes, lexemes: [{lexeme: rey, base: true, n: 4}, {lexeme: pl}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 5, head: 6, rel: nsubj}, {lexeme: sg}]}, {surface: tendrá, lexemes: [{lexeme: tener, base: true, n: 6}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: regalos, lexemes: [{lexeme: regalo, base: true}, {lexeme: pl}]}, {surface: para, lexeme: para}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         El Día de [los] Reyes (abuela|la abuela) (tendrá|va a tener) regalos para todos
         (Abuela|La abuela) (tendrá|va a tener) regalos para todos el Día de [los] Reyes
@@ -378,7 +378,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Le compraré un pulóver azul.
-      tokens: [{surface: Le, lexeme: le}, {surface: compraré, lexemes: [{lexeme: comprar, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 4}, {lexeme: sg}]}, {surface: azul, lexemes: [{lexeme: azul, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Le, lexeme: le}, {surface: compraré, lexemes: [{lexeme: comprar, base: true}, {lexeme: fut.1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 4}, {lexeme: sg}]}, {surface: azul, lexemes: [{lexeme: azul, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         [Yo] le (compraré|voy a comprar) (un pulóver|una camiseta|una playera) azul
         Voy a comprarle un pulóver azul
@@ -392,7 +392,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Llevaremos regalos para Yunior a La Habana.
-      tokens: [{surface: Llevaremos, lexemes: [{lexeme: llevar, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: regalos, lexemes: [{lexeme: regalo, base: true}, {lexeme: pl}]}, {surface: para, lexeme: para, n: 3, head: 4, rel: case}, {surface: Yunior, lexeme: yunior, n: 4}, {surface: a, lexeme: a, n: 5, head: 7, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 7}]
+      tokens: [{surface: Llevaremos, lexemes: [{lexeme: llevar, base: true}, {lexeme: fut.1pl}]}, {surface: regalos, lexemes: [{lexeme: regalo, base: true}, {lexeme: pl}]}, {surface: para, lexeme: para, n: 3, head: 4, rel: case}, {surface: Yunior, lexeme: yunior, n: 4}, {surface: a, lexeme: a, n: 5, head: 7, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 7}]
       reverse: |-
         [(Nosotros|Nosotras)] (llevaremos|vamos a llevar) regalos (para|pa') Yunior a La Habana
         [(Nosotros|Nosotras)] (llevaremos|vamos a llevar) regalos a La Habana (para|pa') Yunior
@@ -445,7 +445,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no bailo bien, pero bailaré en los quince.
-      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: bailo, lexemes: [{lexeme: bailar, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien, lexeme: bien}, {surface: pero, lexeme: pero}, {surface: bailaré, lexemes: [{lexeme: bailar, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: quince, lexeme: quince, n: 9}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: bailo, lexemes: [{lexeme: bailar, base: true, n: 3}, {lexeme: pres.1sg}]}, {surface: bien, lexeme: bien}, {surface: pero, lexeme: pero}, {surface: bailaré, lexemes: [{lexeme: bailar, base: true}, {lexeme: fut.1sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: quince, lexeme: quince, n: 9}]
       reverse: '[Yo] no bailo bien pero (bailaré|voy a bailar) en los quince'
   translations:
     en: |-
@@ -468,7 +468,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mañana lo sabremos.
-      tokens: [{surface: Mañana, lexeme: mañana}, {surface: lo, lexeme: lo}, {surface: sabremos, lexemes: [{lexeme: saber, surface: sabr, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]}]
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: lo, lexeme: lo}, {surface: sabremos, lexemes: [{lexeme: saber, surface: sabr, base: true}, {lexeme: fut.1pl, surface: emos}]}]
       reverse: '[Mañana] [(nosotros|nosotras)] lo (sabremos|vamos a saber) [mañana]'
   translations:
     en: (We'll|We will|We're going to|We are going to) know (tomorrow|it tomorrow).
@@ -480,7 +480,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela freirá los plátanos.
-      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: freirá, lexemes: [{lexeme: freír, surface: freir, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: á}]},
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: freirá, lexemes: [{lexeme: freír, surface: freir, base: true}, {lexeme: fut, surface: á}, {lexeme: 3sg}]},
         {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: plátanos, lexemes: [{lexeme: plátano, base: true}, {lexeme: pl}]}]
       reverse: |-
         Abuela freirá los plátanos
@@ -489,6 +489,461 @@ sentences:
     en: (Grandma|Grandmother) (will fry|is going to fry) the plantains.
   provenance:
     author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.u20.38
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Antes nosotros asábamos el pollo.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: asábamos, lexemes: [{lexeme: asar, surface: as, base: true}, {lexeme: impf, surface: ába}, {lexeme: 1pl, surface: mos}]},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Antes (nosotros|nosotras) asábamos el pollo
+        Antes asábamos el pollo
+  translations:
+    en: We used to roast the chicken.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.39
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana nosotros abriremos la maleta.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: abriremos, lexemes: [{lexeme: abrir, surface: abrir, base: true}, {lexeme: fut.1pl, surface: emos}]},
+        {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana (nosotros|nosotras) abriremos la maleta
+        Mañana abriremos la maleta
+  translations:
+    en: We will open the suitcase tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.40
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana yo abriré la maleta.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: yo, lexeme: yo}, {surface: abriré, lexemes: [{lexeme: abrir, surface: abrir, base: true}, {lexeme: fut.1sg, surface: é}]}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana yo abriré la maleta
+        Mañana abriré la maleta
+  translations:
+    en: I will open the suitcase tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.41
+  node: es.u20.los-quince
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Asa el pollo.
+      tokens: [{surface: Asa, lexemes: [{lexeme: asar, surface: As, base: true}, {lexeme: imp.2sg, surface: a}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: Asa el pollo
+  translations:
+    en: Roast the chicken.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.42
+  node: es.u20.los-quince
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Mañana tú abrirás la maleta.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: tú, lexeme: tú}, {surface: abrirás, lexemes: [{lexeme: abrir, surface: abrir, base: true}, {lexeme: fut, surface: á}, {lexeme: 2sg, surface: s}]}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana tú abrirás la maleta
+        Mañana abrirás la maleta
+  translations:
+    en: You will open the suitcase tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.43
+  node: es.u20.los-quince
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Antes tú asabas el pollo.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: tú, lexeme: tú}, {surface: asabas, lexemes: [{lexeme: asar, surface: as, base: true}, {lexeme: impf, surface: aba}, {lexeme: 2sg, surface: s}]}, {surface: el,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Antes tú asabas el pollo
+        Antes asabas el pollo
+  translations:
+    en: You used to roast the chicken.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.44
+  node: es.u20.los-quince
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Ayer tú asaste el pollo.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: asaste, lexemes: [{lexeme: asar, surface: as, base: true}, {lexeme: pret.2sg, surface: aste}]}, {surface: el,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer tú asaste el pollo
+        Ayer asaste el pollo
+  translations:
+    en: You roasted the chicken yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.45
+  node: es.u20.los-quince
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú asas el pollo.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: asas, lexemes: [{lexeme: asar, surface: as, base: true}, {lexeme: pres, surface: a}, {lexeme: 2sg, surface: s}]}, {surface: el, lexemes: [{lexeme: el, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú asas el pollo
+        asas el pollo
+  translations:
+    en: You roast the chicken.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.46
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana ellos abrirán la maleta.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: ellos, lexeme: ellos}, {surface: abrirán, lexemes: [{lexeme: abrir, surface: abrir, base: true}, {lexeme: fut, surface: á}, {lexeme: 3pl, surface: 'n'}]},
+        {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana (ellos|ellas) abrirán la maleta
+        Mañana abrirán la maleta
+  translations:
+    en: They will open the suitcase tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.47
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Antes ellos asaban el pollo.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: ellos, lexeme: ellos}, {surface: asaban, lexemes: [{lexeme: asar, surface: as, base: true}, {lexeme: impf, surface: aba}, {lexeme: 3pl, surface: 'n'}]}, {surface: el,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Antes (ellos|ellas) asaban el pollo
+        Antes asaban el pollo
+  translations:
+    en: They used to roast the chicken.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.48
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer ellos asaron el pollo.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: asaron, lexemes: [{lexeme: asar, surface: as, base: true}, {lexeme: pret.3pl, surface: aron}]}, {surface: el,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer (ellos|ellas) asaron el pollo
+        Ayer asaron el pollo
+  translations:
+    en: They roasted the chicken yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.49
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana ella abrirá la maleta.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: ella, lexeme: ella}, {surface: abrirá, lexemes: [{lexeme: abrir, surface: abrir, base: true}, {lexeme: fut, surface: á}, {lexeme: 3sg}]}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana ella abrirá la maleta
+        Mañana abrirá la maleta
+  translations:
+    en: She will open the suitcase tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.50
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer él asó el pollo.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: él, lexeme: él}, {surface: asó, lexemes: [{lexeme: asar, surface: as, base: true}, {lexeme: pret.3sg, surface: ó}]}, {surface: el, lexemes: [
+            {lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer él asó el pollo
+        Ayer asó el pollo
+  translations:
+    en: He roasted the chicken yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.51
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella está asando el pollo.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: asando, lexemes: [{lexeme: asar, surface: as, base: true},
+            {lexeme: ger, surface: ando}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella está asando el pollo
+        está asando el pollo
+  translations:
+    en: She is roasting the chicken.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.52
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El día entero yo trabajé.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: día, lexemes: [{lexeme: día, base: true}, {lexeme: sg}]}, {surface: entero, lexemes: [{lexeme: entero,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: trabajé, lexemes: [{lexeme: trabajar, surface: trabaj, base: true}, {lexeme: pret.1sg, surface: é}]}]
+      reverse: |-
+        El día entero yo trabajé
+        El día entero trabajé
+  translations:
+    en: I worked the whole day.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.53
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Antes ella asaba el pollo.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: ella, lexeme: ella}, {surface: asaba, lexemes: [{lexeme: asar, surface: as, base: true}, {lexeme: impf, surface: aba}, {lexeme: sg.verb}]}, {surface: el,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: Antes ella asaba el pollo
+  translations:
+    en: She used to roast the chicken.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.54
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros hemos asado el pollo.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: hemos, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: asado, lexemes: [{lexeme: asar, surface: as, base: true},
+            {lexeme: part, surface: ado}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        (Nosotros|Nosotras) hemos asado el pollo
+        hemos asado el pollo
+  translations:
+    en: We have roasted the chicken.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.55
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos celebran el cumpleaños de su abuela.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: celebran, lexemes: [{lexeme: celebrar, surface: celebr, base: true}, {lexeme: pres, surface: a}, {lexeme: 3pl, surface: 'n'}]}, {surface: el, lexemes: [{lexeme: el,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cumpleaños, lexemes: [{lexeme: cumpleaños, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: su, lexemes: [{lexeme: su,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        (Ellos|Ellas) celebran el cumpleaños de su abuela
+        celebran el cumpleaños de su abuela
+  translations:
+    en: They're celebrating their grandmother's birthday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.56
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo invito a mi primo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: invito, lexemes: [{lexeme: invitar, surface: invit, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [
+            {lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        Yo invito a mi primo
+        invito a mi primo
+  translations:
+    en: I'm inviting my cousin.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.57
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana nosotros nos reiremos.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: nos, lexeme: nos}, {surface: reiremos, lexemes: [{lexeme: reírse, surface: reir, base: true}, {lexeme: fut.1pl, surface: emos}]}]
+      reverse: |-
+        Mañana (nosotros|nosotras) nos reiremos
+        Mañana nos reiremos
+  translations:
+    en: Tomorrow we'll laugh.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.58
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: ¿Cuándo es la fiesta?
+      tokens: [{surface: Cuándo, lexeme: cuándo}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: fiesta, lexemes: [{lexeme: fiesta, base: true}, {lexeme: sg}]}]
+      reverse: Cuándo es la fiesta
+  translations:
+    en: When is the party?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.59
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi hijo tiene doce años.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: hijo, lexemes: [{lexeme: hijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tiene, lexemes: [
+            {lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doce, lexeme: doce}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+      reverse: Mi hijo tiene doce años
+  translations:
+    en: My son is twelve (years old|).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.60
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El pollo cuesta doce dólares.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doce, lexeme: doce}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
+      reverse: El pollo cuesta doce dólares
+  translations:
+    en: The chicken costs twelve dollars.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.61
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Este regalo es para mi abuela.
+      tokens: [{surface: Este, lexemes: [{lexeme: este, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{
+              lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: Este regalo es para mi abuela
+  translations:
+    en: This (present|gift) is for my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.62
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana yo podré ir.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: yo, lexeme: yo}, {surface: podré, lexemes: [{lexeme: poder, surface: podr, base: true}, {lexeme: fut.1sg, surface: é}]}, {surface: ir,
+          lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Mañana yo podré ir
+        Mañana podré ir
+  translations:
+    en: Tomorrow I('ll| will) be able to go.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.63
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella sabrá qué hacer.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: sabrá, lexemes: [{lexeme: saber, surface: sabr, base: true}, {lexeme: fut, surface: á}, {lexeme: 3sg}]}, {surface: qué, lexeme: qué}, {surface: hacer,
+          lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Ella sabrá qué hacer
+        sabrá qué hacer
+  translations:
+    en: She('ll| will) know what to do.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.64
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos sabrán qué hacer.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: sabrán, lexemes: [{lexeme: saber, surface: sabr, base: true}, {lexeme: fut, surface: á}, {lexeme: 3pl, surface: 'n'}]}, {surface: qué, lexeme: qué}, {surface: hacer,
+          lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        (Ellos|Ellas) sabrán qué hacer
+        sabrán qué hacer
+  translations:
+    en: They('ll| will) know what to do.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u20.65
+  node: es.u20.los-quince
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú podrás venir mañana.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: podrás, lexemes: [{lexeme: poder, surface: podr, base: true}, {lexeme: fut, surface: á}, {lexeme: 2sg, surface: s}]}, {surface: venir, lexemes: [{lexeme: venir,
+              base: true}, {lexeme: inf}]}, {surface: mañana, lexeme: mañana}]
+      reverse: |-
+        Tú podrás venir mañana
+        podrás venir mañana
+  translations:
+    en: You('ll| will) be able to come tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
     status: draft
 stories:
 - id: es.story.u20
@@ -542,7 +997,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuelo y yo asaremos el lechón en la caja china.
-          tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: asaremos, lexemes: [{lexeme: asar, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lechón, lexemes: [{lexeme: lechón, base: true, n: 6}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: caja, lexeme: caja-china, n: 9}, {surface: china, lexemes: [{lexeme: caja-china, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+          tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: asaremos, lexemes: [{lexeme: asar, base: true}, {lexeme: fut.1pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lechón, lexemes: [{lexeme: lechón, base: true, n: 6}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: caja, lexemes: [{lexeme: caja-china, base: true, n: 9}, {lexeme: sg}]}, {surface: china, lexemes: [{lexeme: caja-china, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       translations:
         en: Grandpa and I will roast the pig in the caja china.
   - line:
@@ -550,7 +1005,7 @@ stories:
       forms:
         es-Latn/standard:
           text: En Cuba yo asé muchos lechones en el patio.
-          tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Cuba, lexeme: cuba, n: 2}, {surface: yo, lexeme: yo}, {surface: asé, lexemes: [{lexeme: asar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: lechones, lexemes: [{lexeme: lechón, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: patio, lexemes: [{lexeme: patio, base: true, n: 9}, {lexeme: sg}]}]
+          tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Cuba, lexeme: cuba, n: 2}, {surface: yo, lexeme: yo}, {surface: asé, lexemes: [{lexeme: asar, base: true}, {lexeme: pret.1sg}]}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: lechones, lexemes: [{lexeme: lechón, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: patio, lexemes: [{lexeme: patio, base: true, n: 9}, {lexeme: sg}]}]
       translations:
         en: In Cuba I roasted a lot of pigs in the yard.
   - line:
@@ -582,7 +1037,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Ellos están en La Habana, pero hablaremos con ellos por teléfono.
-          tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}, n: 1, head: 2, rel: nsubj}, {surface: están, lexemes: [{lexeme: estar, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 5}, {surface: pero, lexeme: pero}, {surface: hablaremos, lexemes: [{lexeme: hablar, base: true, n: 7}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: ellos, lexeme: ellos, feats: {Number: Plur}, n: 9, head: 7, rel: obl}, {surface: por, lexeme: por, n: 10, head: 11, rel: case}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 11}, {lexeme: sg}]}]
+          tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}, n: 1, head: 2, rel: nsubj}, {surface: están, lexemes: [{lexeme: estar, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 5}, {surface: pero, lexeme: pero}, {surface: hablaremos, lexemes: [{lexeme: hablar, base: true, n: 7}, {lexeme: fut.1pl}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: ellos, lexeme: ellos, feats: {Number: Plur}, n: 9, head: 7, rel: obl}, {surface: por, lexeme: por, n: 10, head: 11, rel: case}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 11}, {lexeme: sg}]}]
       translations:
         en: They're in Havana, but we'll talk to them on the phone.
   - choose:
@@ -622,7 +1077,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y qué comeremos?
-          tokens: [{surface: Y, lexeme: y}, {surface: qué, lexeme: qué}, {surface: comeremos, lexemes: [{lexeme: comer, base: true}, {lexeme: fut}, {lexeme: 1pl}]}]
+          tokens: [{surface: Y, lexeme: y}, {surface: qué, lexeme: qué}, {surface: comeremos, lexemes: [{lexeme: comer, base: true}, {lexeme: fut.1pl}]}]
       translations:
         en: And what will we eat?
   - line:
@@ -639,7 +1094,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Y a medianoche comeremos las doce uvas!
-          tokens: [{surface: Y, lexeme: y}, {surface: a, lexeme: a, n: 2, head: 3, rel: case}, {surface: medianoche, lexemes: [{lexeme: medianoche, base: true, n: 3}, {lexeme: sg}]}, {surface: comeremos, lexemes: [{lexeme: comer, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 5, head: 7, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: doce, lexeme: doce}, {surface: uvas, lexemes: [{lexeme: uva, base: true, n: 7}, {lexeme: pl}]}]
+          tokens: [{surface: Y, lexeme: y}, {surface: a, lexeme: a, n: 2, head: 3, rel: case}, {surface: medianoche, lexemes: [{lexeme: medianoche, base: true, n: 3}, {lexeme: sg}]}, {surface: comeremos, lexemes: [{lexeme: comer, base: true}, {lexeme: fut.1pl}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 5, head: 7, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: doce, lexeme: doce}, {surface: uvas, lexemes: [{lexeme: uva, base: true, n: 7}, {lexeme: pl}]}]
       translations:
         en: And at midnight we'll eat the twelve grapes!
   - line:

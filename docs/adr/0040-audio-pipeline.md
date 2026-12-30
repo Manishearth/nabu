@@ -2,6 +2,20 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
+- Amended by: [0042](0042-hosted-tts-providers.md) (Hosted TTS providers: ElevenLabs and Cartesia),
+  [0058](0058-lahgtna-voice.md) (A Lebanese voice: Lahgtna on OmniVoice, run locally),
+  [0059](0059-navoiy-voice.md) (An Uzbek voice: Navoiy on CosyVoice2, in its own environment),
+  [0060](0060-audio-check.md) (Audio check: a person listens to every clip),
+  [0062](0062-slow-playback.md) (Slow speech: the player slows the clip down),
+  [0063](0063-final-stop.md) (Voices read a lone word as a sentence),
+  [0064](0064-say-when-answered.md) (Every card says its clip once answered),
+  [0065](0065-persian-voice.md) (Persian speaks with Mana-Persian-Piper; short items inside a carrier sentence),
+  [0075](0075-persons-coverage.md) (Courses exercise every person their language marks),
+  [0078](0078-random-voices.md) (A course's voices read its items at random, except where grammar says who speaks),
+  [0094](0094-yue-voxcpm2.md) (Cantonese voices: VoxCPM2 cloning two designed anchors),
+  [0110](0110-credits-once.md) (A bundle defines each credit once),
+  [0117](0117-pinned-readings-on-kc-forms.md) (One pinned reading per word, pinned by the compiler on KC forms),
+  [0126](0126-yue-jyutping-orthography.md) (Cantonese in Jyutping: a second orthography, written from the characters)
 
 ## Context
 

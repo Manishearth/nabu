@@ -1,6 +1,6 @@
 /**
  * Realisation (docs/rules-design.md, sections 2 and 4): the engine's own semantics, beside the
- * vectors of conformance/realise.json (which run in both harnesses). Patterns match letters with
+ * vectors of packages/katantra/vectors/realise.json (which run in both harnesses). Patterns match letters with
  * their sets of marks and name every boundary; an affix's carrier gives its vowel to the letter it
  * joins; realisation is deterministic, and a rewrite that matches nothing changes nothing.
  */
@@ -11,7 +11,7 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { compileLanguage, paradigm, realise, realiseToken, type CompiledLanguage } from "../src/lexicon/index.ts";
-import { applyRewrite, compileNotation, compilePattern, textOf, unitsOf, type CompiledRewrite } from "../src/lexicon/realise-pattern.ts";
+import { applyRewrite, compileNotation, compilePattern, textOf, unitsOf, type CompiledRewrite } from "katantra/lexicon/realise-pattern";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const FATHA = "َ";
@@ -156,9 +156,25 @@ describe("properties", () => {
   });
 });
 
+describe("a stem that is a gap (none, #445)", () => {
+  it("gives the doubled class no perfect: no-rule, the sound class's template untouched", () => {
+    const lang = compiled({ ...DECLARED, stems: [...(DECLARED.stems ?? []).filter((s) => s.class === undefined), { id: "perfect", form: "I", class: "doubled", none: true }] });
+    expect(formOf(lang, "lexeme:katab", { Aspect: "Perf", Person: "1" })).toBe(`ك${FATHA}ت${FATHA}ب${SUKUN}+ت`);
+    const gap = realise(lang, "lexeme:7abb", { Aspect: "Perf", Person: "1" });
+    expect(gap.ok ? undefined : gap.error.kind).toBe("no-rule");
+  });
+
+  it("is a template or none, never both, and has no branch", () => {
+    const both = compileLanguage({ ...DECLARED, stems: [{ id: "perfect", form: "I", template: "123", none: true }] }, LEXICON);
+    const neither = compileLanguage({ ...DECLARED, stems: [{ id: "perfect", form: "I" }] }, LEXICON);
+    const branch = compileLanguage({ ...DECLARED, stems: [{ id: "perfect", form: "I", none: true, branch: "gap" }] }, LEXICON);
+    for (const made of [both, neither, branch]) expect(made.ok).toBe(false);
+  });
+});
+
 describe("apc's rules", () => {
   it("compile, with the notation and every pattern", () => {
-    const declared = parse(readFileSync(resolve(ROOT, "lexicons/apc/language.yaml"), "utf8")) as LanguageDeclaration;
+    const declared = parse(readFileSync(resolve(ROOT, "packages/katantra/languages/apc/language.yaml"), "utf8")) as LanguageDeclaration;
     const made = compileLanguage(declared, { ...LEXICON, language: "apc", lexemes: [] });
     expect(made.ok ? [] : made.error).toEqual([]);
   });
@@ -166,8 +182,8 @@ describe("apc's rules", () => {
 
 describe("merging lexemes (ADR 0158): a stem chosen by the lexeme that joins", () => {
   const read = (path: string): unknown => parse(readFileSync(resolve(ROOT, path), "utf8")) as unknown;
-  const declared = read("lexicons/apc/language.yaml") as LanguageDeclaration;
-  const lexicon = read("lexicons/apc/lexemes.yaml") as Lexicon;
+  const declared = read("packages/katantra/languages/apc/language.yaml") as LanguageDeclaration;
+  const lexicon = read("packages/katantra/languages/apc/lexemes.yaml") as Lexicon;
   const rules = compileLanguage(declared, lexicon);
   // apc's perfect as lexemes: the perfect (a zero morpheme that takes the perfect stem) and its 1sg and
   // 3fs endings, the 1sg taking the short stem where the verb has one, as rule:apc-perfect's branches do.

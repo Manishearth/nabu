@@ -43,8 +43,6 @@ Policies the pass adopted, to confirm or reverse:
   - *Sen* forms are accepted for "you", respectful *-lar* for elders, and *dadam / oyim* for father
     and mother.
   - *Choy ich* and *Choy iching* are interchangeable.
-  - The profile's typo tolerance accepts the agreement error *Siz yaxshimisan* as a typo. It is a
-    grading issue, not content: tighten `uz-Latn` typo rules, or list it as a near miss.
 - **apc:**
   - The English progressive (*I'm eating*) is no longer accepted for b- verbs; عم carries it.
   - Initial ق in Arabizi is inconsistent (*ahwe* but *2arib*). Both are accepted; pick one.
@@ -75,7 +73,7 @@ Policies the pass adopted, to confirm or reverse:
 Every course's accept sets were then read against
 [ADR 0085](../docs/adr/0085-what-the-prompt-leaves-open.md): an answer is right if its own
 translation would be the prompt. The answers a model was sure of were added, about 3,400 across
-the courses. [accept-doubts.md](accept-doubts.md) lists the 434 it was not sure of, sentence by
+the courses. [accept-doubts.md](accept-doubts.md) lists the 427 it was not sure of, sentence by
 sentence, and eight questions of policy (English contractions, register, yue spellings, digits).
 Answering a policy question settles many rows at once.
 
@@ -89,10 +87,9 @@ A fill-in now asks which word (every option in the answer's form and of its part
   A wrong one changes which words a question offers against each other.
 - **Story questions.** All 200 `complete` steps were redone: the wrong options of a word question make the
   line false or absurd, those of a form question make it ungrammatical, and nothing else marks the answer.
-- **Agreement.** Every agreeing adjective, determiner and pronoun of es, apc, hbo and grc now chooses its
-  gender and number in its token's `feats` (es, apc and hbo `{Gender: Fem, Number: Sing}`; grc gender, case
-  and number in one: `{Case: Acc, Gender: Fem, Number: Sing}`), and a noun's token its number (grc's its
-  case too, hbo's its state: `{Definite: Cons, Number: Plur}`). A noun's gender is its lexeme's, stored in
+- **Agreement.** Every agreeing adjective, determiner and pronoun of es, apc, hbo and grc has its
+  gender and number as lexemes in its token (es `fem`, `sg`; grc `fem`, `acc.sg`), and a noun its number (grc's its
+  case too, hbo's its state). A noun's gender is its lexeme's, stored in
   the lexicon where the language's defaults do not give it. So a word question offers only words that
   agree. Check first the nouns' genders chosen by hand.
 - [choice-doubts.md](choice-doubts.md) lists the tags, the steps and the agreement choices the drafts were
@@ -145,10 +142,10 @@ With an account on a server, corrections also reach the review queue at `/admin/
    ببخشین، نوش جون، حرف می‌زنم and بعدش be accepted?
 9. **Glosses and register notes.** Check the Tehrani forms (می‌رم, میام, می‌خوام, خونه, نون),
    خواهر with its silent و, and دوست glossed as "friend (also in دوست داشتن: to like)".
-10. **"Nine" is not taught.** نه "nine" is spelled like نه "no" and would collide with it in the
+10. **The main track does not teach "nine".** The closed-first track does (cf10), with its vowel. نه "nine" is spelled like نه "no" and would collide with it in the
     glossary. The numbers drill still covers it.
-11. **Vowel marks** (`vocalization.yaml`, [ADR 0053](../docs/adr/0053-vocalization.md)). The
-    draft uses formal written forms and no sukun. First check its `uncertain` list:
+11. **Vowel marks** (`fa-Arab.standard.yaml` in its language's vocalizations/, [ADR 0053](../docs/adr/0053-vocalization.md)). The
+    draft uses formal written forms and no sukun. First check these (also in its languages/fa/notes/rules.md):
     - و as *va* (speech often has *o*);
     - چطور as *chetor* (Tehran) rather than *chetowr*;
     - تومان as *toman*;
@@ -169,7 +166,7 @@ With an account on a server, corrections also reach the review queue at `/admin/
     accept sets drop the تو forms. Should colloquial شماها also be accepted? The singular stays
     untagged: شما is also the polite singular, so a "to one person" tag would rule nothing out until
     register (T–V) is modelled.
-13. **The transcription** ([ADR 0160](../docs/adr/0160-persian-transcription.md), accepted 2026-11-29; docs/rules/fa.md, "The
+13. **The transcription** ([ADR 0160](../docs/adr/0160-persian-transcription.md), accepted 2026-11-29; packages/katantra/languages/fa/notes/rules.md, "The
     transcription"). A Latin ruby, off until chosen, written from the lexical forms. Check:
     - the stress (its rules checked against Yousef 2018, 2.1.4): ámmā, lótfan, máʿmulan, which he leaves unmarked, and
       the days of the week left final;
@@ -185,13 +182,16 @@ With an account on a server, corrections also reach the review queue at `/admin/
     strangers as polite; تولدت مبارک and the family questions in unit 2 as the course wrote them. Audio: 595 clips
     the round trip had never heard were checked (47 fail and are held back; 203 await a listener); تو مرد هستی fails
     again in its second take, as short sentences in this voice often do.
-15. **What a word is made of** ([ADR 0163](../docs/adr/0163-word-formation-in-the-glossary.md), proposed 2026-11-30).
-    A tapped word's dialog lists its parts where lexicons/fa/lexemes.yaml gives them (`base`, `pattern`), all drafted:
+15. **What a word is made of** ([ADR 0163](../docs/adr/0163-word-formation-in-the-glossary.md), accepted 2026-12-01).
+    A tapped word's dialog lists its parts where packages/katantra/languages/fa/lexemes.yaml gives them (`lexemes`), all drafted:
     compounds (دانشجو دانش + جستن, آشپزخانه آشپز + خانه, داروخانه, دستشویی دست + شستن + -i, خودکار, خوشمزه,
     یخچال), derivatives (دانشگاه and ایستگاه with -gāh, دانش with -eš, آبی ابری آفتابی ایرانی قدیمی فارسی with -i,
     زندگی, صبحانه with -āne, the ordinals with -om and -in, دیروز دیشب with di-, امروز with em-). Check each split
     and each new gloss (the bases دانش, جستن, آش, پختن, دارو, دست, شستن, ایستادن, مزه, یخ, چال, ابر, آفتاب, ایران,
     فارس, قدیم, زنده); left out as no longer heard as parts: تابستان, زمستان, خانواده, مهربان, پیاده.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
+  is of no class its verb expects ships with a note that it is silly. Check that none so marked is ordinary
+  (`"absurd": true` in the bundle), and that no class is missing from a slot. An adjective has no frame here.
 
 ## yue (Cantonese)
 
@@ -242,8 +242,8 @@ What a native speaker should still check:
    尋|琴|噚日 and 咩|乜嘢. 嗎 questions are accepted in 38 sets: they translate the prompt, but are formal.
 8. **Characters kept out by the script audit.** 佬 畀 埋 叉 粥 餓 㗎 吖 咋 啩 晏 晝 炒 腸 嫲 啫 噃
    嚿 囡 are not in CLDR's yue_Hant exemplars. So the course has no 細佬 (M&Y's only word for
-   "younger brother"), 㗎, 埋單 or 叉燒. Allowing them means adding them to the profile's
-   `exemplarsExtra`, marked REVIEW.
+   "younger brother"), 㗎, 埋單 or 叉燒. Allowing them means adding them to the orthography's
+   `exemplarsExtra` (packages/katantra), marked REVIEW.
 9. **One person or several** ([ADR 0075](../docs/adr/0075-persons-coverage.md)). The 57 "you"
    sentences whose English does not say how many (outside the intro unit) are tagged "to one person",
    so they take 你 and not 你哋. 15 new sentences, tagged "to several people", are their 你哋
@@ -291,13 +291,16 @@ What a native speaker should still check:
 8. **Short dialogue answers.** "Men keldim!" (I'm home!), "U yer uzoq emas." and "Xona bormi?" at
    a hotel.
 9. **The dative.** "parkka", and the note on -ka/-qa.
-10. **The Cyrillic.** The 121 info notes where ICU's transform differs are ICU errors (э after
-    consonants, ёʻ for йў). The pinned Cyrillic follows the standard spelling. Loanwords are
+10. **The Cyrillic.** It is spelled from the Latin by the `spell` of `uz-Cyrl/standard`. Loanwords are
     pinned in their standard form (поезд, самолёт, Англия).
 11. **Several people** ([ADR 0075](../docs/adr/0075-persons-coverage.md)). Seven new sentences,
     tagged "to several people", say *Sizlar … -sizlar* (Yaxshimisizlar?, Tushundingizlarmi?). Their
     accept sets take *siz* or *sizlar* forms and drop *sen*. Is the doubled plural (*Sizlar … borasizlar*)
     natural, or should *Siz … borasizlar* be the shown form?
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs and adjectives; ADR 0186): a composed line whose
+  noun is of no class its verb or adjective expects ships with a note that it is silly
+  (*Soʻm iching!*, *Singil qimmat emas*). Check that none so marked is ordinary (`"absurd": true` in the
+  bundle), and that no class is missing from a slot.
 
 ## apc (Lebanese Arabic)
 
@@ -372,12 +375,12 @@ points below land, and its chapter is cited where it does.
    - nhar vs yom.
 8. **Phrasing.** "b hayda el shere3" (vs "bi hal shere3"), "jeddo kbir" for "grandpa is old",
    "shob" for hot weather, تا for "ta", and على قلبك vs ع قلبك.
-9. **Vowel marks** (`vocalization.yaml` and the stories, [ADR 0053](../docs/adr/0053-vocalization.md)).
+9. **Vowel marks** (`apc-Arab.standard.yaml` in its language's vocalizations/, and the stories, [ADR 0053](../docs/adr/0053-vocalization.md)).
    Lebanese short vowels have no standard; the draft follows the course's Arabizi, and every vowelless
    consonant gets a sukun.
    - **Left bare.** بيت and بيروت, rather than imply the mountain pronunciation *bayt*; also على,
      الله and والله. The stories, though, mark هَيدا and اللَّيْلِة with the diphthong.
-   - **The `uncertain` list:**
+   - **Check first** (also in languages/apc/notes/rules.md):
      - لأ;
      - بحكي (*ba7ki* or *bi7ki*) and بتحكي;
      - the bare alif of اسْتَنّى;
@@ -404,7 +407,7 @@ points below land, and its chapter is cited where it does.
     - **Where to start:** `nabu audio report ../courses/apc` lists the clips the round-trip check
       put up for review. Whisper writes Lebanese words in MSA spelling (هيدا as هذا), so a high CER
       is not always a bad clip, and a low one is not always a good one.
-    - **A wrong clip:** fix the vowel marks (vocalization.yaml or the token's `vocalized`) and
+    - **A wrong clip:** fix the vowel marks (the vocalizations/ file or the token's `vocalized`) and
       regenerate, or record the sentence (`nabu audio ingest`).
 12. **Women speaking, women and groups addressed** ([ADR 0075](../docs/adr/0075-persons-coverage.md)).
     50 new sentences.
@@ -450,7 +453,7 @@ points below land, and its chapter is cited where it does.
     - **u20 (celebrations):** mabrouk / allah ybarek fik(i); 3irs, hdiyye; 3azamni, 3azmetna, e3zmak /
       e3zmik; 3ajabni, 3ajabetni, 3ajabak, 3ajabetkon; za3len / za3lene, m3asseb / m3assbe / m3assbin,
       khayef / khayfe, ma tkhafi; lesh; ya 7aram; shu 7elo!, lek / leke / leko.
-    - **Vowel marks:** 384 new entries in vocalization.yaml (a block of its own). ج is marked as a sun
+    - **Vowel marks:** 384 new entries in the vocalizations/ file (a block of its own). ج is marked as a sun
       letter (الجّيران, الجّايِة), as Kline counts it. The older marks (الجِمْعَة, بِالجَبَل) don't do
       that yet; changing them changes their clips.
     - **Persons:** 46 to a man, 33 to a woman, 19 to several people; a man speaking 14, a woman 13.
@@ -484,6 +487,10 @@ points below land, and its chapter is cited where it does.
     - **Rules:** three new branches (REVIEW): ة as t after a doubled letter, a doubled verb's present in a, and the
       passive participle. `cd pipeline && uv run nabu forms ../courses/apc` lists what the rules do not yet give.
     - **Persons:** 36 to a man, 20 to a woman, 15 to several people; a man speaking 29, a woman 28.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs and adjectives; ADR 0186): a composed
+  line whose noun is of no class its verb expects ships with a note that it is silly (*شي مَرَّة طْلِعْتوا عَالجَبَل
+  بِالعَسّول؟*, *باكُل إِبِن.*). Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no
+  class is missing from a slot.
 
 ## lzh (Classical Chinese)
 
@@ -537,8 +544,11 @@ the reference library (`nabu/notes/lzh/`). A reviewer of Classical Chinese shoul
    吾 is no longer accepted where only 我 can stand (我也, 非我也). 于 is no longer accepted for
    於 (a different word, and today's simplified spelling); 於 is still accepted for the
    Analects' 于. Older and regional forms (爲, 説) are accepted with a note.
-8. **Characters outside CLDR zh_Hant** are in the profile's `exemplarsExtra`, marked REVIEW:
+8. **Characters outside CLDR zh_Hant** are in the orthography's `exemplarsExtra` (packages/katantra), marked REVIEW:
    焉 歟 孰 奚 罔 慍 誨 殆 踰 矩 濠 鯈 遽 墜 耕 株 冀 耒 鬻 叟 啼.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs and adjectives; ADR 0186): a composed
+  line whose noun is of no class its verb expects ships with a note that it is silly (*君子學鳥。*, *莊周學刃。*). Check that
+  none so marked is ordinary (`"absurd": true` in the bundle), and that no class is missing from a slot.
 
 ## hbo (Biblical Hebrew)
 
@@ -610,6 +620,10 @@ reference library, nabu/notes/hbo): what they showed wrong is fixed, and what th
 10. **Glosses** agree with Holladay (305 of 312; the others fixed, ADR 0084), but his are narrower for נְאוֹת
    (under נָוָה) and צַלְמָוֶת (he reads צַלְמוּת, "darkness"; the course keeps "the shadow of death" as the
    traditional rendering).
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs and adjectives; ADR 0186): a composed
+  line whose noun is of no class its verb expects ships with a note that it is silly (*הַחֹשֶׁךְ רֹעֶה אֶת־הַצֹּאן׃*,
+  *וַיְדַבֵּר אֶל־הָעָב׃*). Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no class
+  is missing from a slot.
 
 ## es (Cuban Spanish)
 
@@ -626,8 +640,7 @@ Across the course, check first:
 2. **Register and family speech.** *Abuela*, *abuelo*, *mami*, *papi* without an article and in
    lowercase mid-sentence (RAE style); *tú* to most people, *usted* to elders and offices; non-
    inverted questions (*¿Qué tú quieres?*) as the canonical form.
-3. **Accent pairs.** Grading treats a missing accent that spells another word of the course as
-   wrong (*esta* for *está*). The pairs in u11 (*tú/tu, él/el, sí/si, mí/mi, té/te, sé/se,
+3. **Accent pairs.** Grading refuses every missing accent. The pairs in u11 (*tú/tu, él/el, sí/si, mí/mi, té/te, sé/se,
    hablo/habló*) are the ones that matter most.
 4. **Facts in lexicon notes.** Dates of the exile (u24), music history (u16), national symbols (u26),
    and customs (u20) were written from memory and should be checked.
@@ -705,7 +718,6 @@ By unit, what the drafts were least sure of:
 - u12 s.4 "Yo iba a la escuela en guagua con Lili." (el bus de la escuela?).
 - u11 reverse sets with object pronouns (te/le, s.24, s.36) accept usted versions only partly.
 - u11 story line "Y con tildes" (Marisol praising Daniel's accents) may be too metalinguistic.
-- mas and tí pass with an accent note (the course writes neither).
 
 ### u13 Los cuentos de Abuela, u14 La cocina cubana
 - penoso = shy; the note that guapo often means tough or angry in Cuba (a handsome man is lindo or buen mozo).
@@ -745,7 +757,7 @@ By unit, what the drafts were least sure of:
 - The future vs ir a: va a + infinitive accepted wherever the future is canonical. Stricter in a future-teaching unit?
 - Wording: "Doña Ofelia estaría feliz con un cafecito"; "Abuela tirará agua a la calle"; "Pase, pase… Está en su casa"; Doña rendered Doña, Miss or Mrs.
 - s.u19.12 with les ("les piden la bendición a sus padres"), le also accepted.
-- quisiera tagged `{Mood: Sub, Number: Sing, Tense: Imp, VerbForm: Fin}` (imperfect subjunctive, not conditional).
+- quisiera is written with `subj.impf` (imperfect subjunctive, not conditional).
 
 ### u21 Los consejos de Abuela, u22 La llamada
 - Slang and culture in notes: los baros (money); uaifai; IMO as the app Cubans used first; ETECSA double-credit recargas; fajarse for a fistfight; "muchacha" up to about forty.
@@ -788,6 +800,10 @@ By unit, what the drafts were least sure of:
 - Spelling: *espanglish* (RAE) canonical, *spanglish* accepted; *cubanoamericano* as one word.
 - Accept sets: reported-speech tenses (*me preguntó de dónde era/soy*, *le dije que era/soy cubano*); *Cuando era niña / De niña*; the English of the toasts (*Many happy returns*, *Here's to many more*).
 - The u30 scenario: Abuelo Pepe as master of ceremonies, teasing Daniel when he slips into Spanglish.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
+  is of no class its verb expects ships with a note that it is silly (*Ella deshizo la tienda.*, *El tostón ya
+  llegó.*). Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no class is missing from
+  a slot. An adjective has no frame here, since the copula and not the adjective is its clause's head.
 
 ## tok (Toki Pona)
 
@@ -841,6 +857,10 @@ references in the reference library (find them with `nabu refs find`; notes in n
    the listen facet until human recordings exist? Linku has recordings of every word, licence unknown.
 7. **Content about a real person.** u10 says that jan Sonja made Toki Pona and wrote pu (facts), and quotes her
    nowhere. Its sentences about what Toki Pona can do are said by the course's characters.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
+  is of no class its verb expects ships with a note that it is silly (*mi moku e tomo.*, *kili li moku e pipi.*).
+  Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no class is missing from a slot. An
+  adjective has no frame here.
 
 ## grc (Attic Greek)
 
@@ -848,12 +868,17 @@ references in the reference library (find them with `nabu refs find`; notes in n
   postpositives, enclitic accents and movable ν were kept right in each alternative).
 - The vowel lengths pinned in the `attic` readings: from memory, not yet checked against the Cambridge Greek
   Lexicon (Λυσίας as Λῡσίᾱς, Δαρεῖος as Δᾱρεῖος, ὑμεῖς as ῡ̔μεῖς).
-- The grading policies marked REVIEW in profiles/grc-Grek.polytonic.yaml: marks noted, grave silent, adscript,
-  the contrast sets.
+- The grading policies marked REVIEW in profiles/grc-Grek.polytonic.yaml: marks noted, grave silent, adscript;
+  and the contrast sets, in packages/katantra/languages/grc/orthographies/.
 - The audio: stress for the pitch accent, ου as [oː] (CGCG 1.21), ῃ as [ɛːi].
 - The alphabet track (units/abc.yaml): the letter order, the notes on each letter's sound, the Latin spellings
-  (nabu/greek_translit.py), and which words each node drills.
+  (packages/katantra/schemes/attic.yaml, `rewrites.latin`), and which words each node drills.
 - The voice: Piper's Modern Greek voice saying IPA (a stopgap); aspiration said as a following h.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
+  is of no class its verb expects ships with a note that it is silly (*ἡ γλῶττα τὸ παιδίον ἐθήλασεν.*, *ἡ ἀνδρωνῖτις
+  κελεύει τὸν παῖδα μαθεῖν.*). Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no
+  class is missing from a slot. An adjective has no frame here, since the copula and not the adjective is its clause's
+  head.
 
 
 ## chg (Chaghatay)
@@ -874,9 +899,10 @@ references in the reference library (find them with `nabu refs find`; notes in n
 - The passages: each story line against Schluessel's typescript (ch. 11-14) and, ideally, the manuscripts; the
   places marked with … where a line was shortened; the English translations, which are the course's own.
 - The grading policies marked REVIEW in profiles/chg-Arab.standard.yaml and profiles/chg-Latn.schluessel.yaml:
-  half-spaces silent, ک/گ as one letter, transliteration marks noted not failed, the contrast sets.
+  half-spaces silent, ک/گ as one letter, transliteration marks noted not failed; and the contrast sets, in
+  packages/katantra/languages/chg/orthographies/.
 - "You": siz is drafted as the polite singular and the plural, sän as familiar (Schluessel, 4.3.1); tags follow.
-- Three readings are listed in the scheme against their letters (profiles/schemes/schluessel.yaml), each as
+- Three readings are listed in the scheme against their letters (packages/katantra/schemes/schluessel.yaml), each as
   Schluessel spells and reads it at its place (checked against his text, 2026-11-22). Decide whether each stays a
   listed reading or the line is read otherwise:
   - موغالستان Moǧulistān (u16's story): the Tadhkira's scribe writes an alif. His glossary has موغولستان, which the
@@ -898,13 +924,16 @@ references in the reference library (find them with `nabu refs find`; notes in n
   transliteration of the passage has rawī ʿālam) and leaves out the passage's closing threat of a curse. Unit 18's passage is the blacksmiths'
   manual as Schluessel altered it for clarity; it reads ahangirlik as he does (ahangarlik elsewhere in his book). Unit 19's story leaves out one coarse word (qoŋ) of
   its passage.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs and adjectives; ADR 0186): a composed
+  line whose noun is of no class its verb expects ships with a note that it is silly. Check that none so marked is
+  ordinary (`"absurd": true` in the bundle), and that no class is missing from a slot.
 
 ## mnc (Manchu)
 
 - Every sentence, translation and accept set: drafted by an LLM from Gorelova's grammar and Norman's lexicon. A
   reviewer who reads Qing Manchu should check that they read as eighteenth-century written Manchu, not as English
   in Manchu words (word order: the verb last, a modifier before what it modifies; what the case words govern).
-- The verbs' harmony classes (lexicons/mnc/lexemes.yaml `classes`): which i-and-u stems take -he (ji-he, bi-he,
+- The verbs' harmony classes (packages/katantra/languages/mnc/lexemes.yaml `classes`): which i-and-u stems take -he (ji-he, bi-he,
   bu-he) and which -ha (aci-ha); the -ka, -ke, -ko perfects (dosika, jeke, tucike, tuheke, ilaka) and their negative
   -hekū for a -ke verb (tucihekū); the irregular forms listed (bisire, jetere, jidere, ojoro; jio, gaisu, jefu, oso,
   baisu, takasu, gaju; baha).
@@ -923,8 +952,12 @@ references in the reference library (find them with `nabu refs find`; notes in n
   lessons (only syllables a word of the course writes) and their notes on each shape: front and back k, g, h; f
   before a and e beside i, o and u, as Noto Sans Mongolian draws them.
 - The grading policies marked REVIEW in profiles/mnc-Mong.standard.yaml and mnc-Latn.mollendorff.yaml: Latin typed
-  for the script, v and x for ū and š, the variation selectors removed, the marks of ū and š required, the contrast
-  set of verb endings.
+  for the script, v and x for ū and š, the variation selectors removed, the marks of ū and š required; and the
+  contrast set of verb endings, in packages/katantra/languages/mnc/orthographies/.
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs and adjectives; ADR 0186): a composed
+  line whose noun is of no class its verb expects ships with a note that it is silly (*jui jugūn omimbi.*, *bithe
+  indahūn de gelembi.*). Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no class is
+  missing from a slot.
 
 ## sk (Slovak)
 
@@ -954,7 +987,7 @@ Slovak* (2012). No one who speaks Slovak has read it yet. Check first:
    *horší od teba* (worse than you, with *od*), *i* for too. Check that a learner can read it, and that the
    lessons (which teach *kam* and *ako*/*než*) do not make the tale's words look wrong. *A ty že kam?* is a lesson
    sentence built on the tale's *že*: check that it is natural.
-9. **The sound statement** (profiles/sk-Latn.standard.yaml, REVIEW): d t n l before e and i are read soft, so the
+9. **The sound statement** (packages/katantra/languages/sk/orthographies/sk-Latn.standard.yaml, REVIEW): d t n l before e and i are read soft, so the
    words that keep them hard (*teraz*, *ten*, *jeden*, loanwords) take a missed letter as an orthographic miss where
    a phonemic one is due; the voicing of ď and ť was left out (*choť* for *choď* is phonemic), so rare spellings are
    never offered.
@@ -967,6 +1000,10 @@ Slovak* (2012). No one who speaks Slovak has read it yet. Check first:
     listener passes them: start at the audio check (`#/sk/sk-Latn.standard/audio`), the failed clips first.
 12. **Left out** for a later pass: possessive adjectives (*otcov*, *mamin*), *všetci*, the reflexive passive
     (*predáva sa*), years read in full, vocatives (*Mami!*: the course writes *Mama*).
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
+  is of no class its verb expects ships with a note that it is silly (*Na Štedrý večer jeme brata.*, *Paradajka
+  pristala.*). Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no class is missing
+  from a slot. An adjective has no frame here, since the copula and not the adjective is its clause's head.
 
 ## bar (South Tyrolean)
 
@@ -984,7 +1021,7 @@ from and no norm. No one who speaks the dialect has read it yet. Check first:
 2. **Is it Bozen's speech?** The canonical forms are Moser's headwords (the most widespread), meant as Bozen's and
    the Eisacktal's: koan, hoam, Stoan; isch; kemmen, gian; nit; o for the long a. A form that only the west or the
    Pustertal says, or none, is a draft gone wrong.
-3. **The spelling's free variants** (profiles/bar-Latn.moser.yaml): -n/-en, ia/ie, ß/ss, -sch/-scht are accepted. Are
+3. **The spelling's free variants** (packages/katantra/languages/bar/orthographies/bar-Latn.moser.yaml): -n/-en, ia/ie, ß/ss, -sch/-scht are accepted. Are
    there others people write every day that the course would mark wrong? oa/ua and on-/un- are left out on purpose
    (ADR 0156); the dark a is written o, and å accepted (the voice reads o best).
 4. **Every token's case.** A generator chose each article's and noun's case from its preposition and its place in
@@ -1002,6 +1039,11 @@ from and no norm. No one who speaks the dialect has read it yet. Check first:
    (courses/bar/audio/index.yaml, `references`).
 8. **Names and places:** Lena, Giulia, Hannes, Luis, Flori, Frau Pichler, Herr Gruber; Bozn, Meran, Brixn, the Ritten,
    Sidtirol. Is Sidtirol how people write it, and Bozn?
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
+  is of no class its verb expects ships with a note that it is silly (*I iss zwoa Buabm.*, *Der Wirt bringt Teg.*).
+  Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no class is missing from a slot. An
+  adjective has no frame here, since the copula is its clause's head. A food that is counted (*Apfl*, *Knedl*) has a
+  class of its own, `dish`, as `food` is what stands with no article.
 
 ## mr (Marathi)
 
@@ -1011,7 +1053,7 @@ scenario is an LLM draft, its endings checked against Deshpande & Salpekar's *Te
 no Marathi dictionary in the library, so the words, spellings and glosses are Claude's. No one who speaks Marathi has
 read it yet. Check first:
 
-1. **Every token's form.** A generator chose each word's ending from the rules (docs/rules/mr.md): a noun's plural and
+1. **Every token's form.** A generator chose each word's ending from the rules (packages/katantra/languages/mr/notes/rules.md): a noun's plural and
    oblique by its gender and ending, an adjective's agreement, a verb's person and gender. The Data page (debug mode,
    `#/mr/mr-Deva.standard/data`) lists every token with its lexemes. Look first at the listed past stems (गेलो, आली,
    केले, प्यायले, खाल्ला, म्हटले, सांगितले, पाहिला, निघालो, मिळाली, लिहिले), the obliques (पावसात, भावाचे,
@@ -1033,7 +1075,7 @@ read it yet. Check first:
 7. **The transcription** (ruby, scheme `marathi-transcription`): written as the word is said, a schwa the word does not
    say left out (mulgā, karto, uṭhte). Each word's schwa is the lexicon's form: check them, and ADR 0169's question 2
    (as said, letter by letter, or a popular romanization).
-8. **The sound statement** (profiles/mr-Deva.standard.yaml): `correspondences: []`, so श for ष, ि for ी, ु for ू are
+8. **The sound statement** (packages/katantra/languages/mr/orthographies/mr-Deva.standard.yaml): `correspondences: []`, so श for ष, ि for ी, ु for ू are
    wrong letters, not the right sound with the wrong letter (ADR 0169, question 1). The verb's person endings are
    contrast sets: a slip from बोलतो to बोलते is another word.
 9. **The alphabet track** (units/abc.yaml): the order of the letters (the commonest first, not the varnamala's), the
@@ -1045,6 +1087,11 @@ read it yet. Check first:
     compound tenses but the present progressive (करत होतो, केले आहे), the habitual past, -आवे (should), the passive,
     causatives, relative clauses (जो … तो), the honorific plural beyond kinship words.
 12. **No audio.** No voice reads the course; there are no listening cards (ADR 0169, question 4).
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
+  is of no class its verb expects ships with a note that it is silly (*मी रात्री केळे वाचतो.*, *राहुल रोज खोली
+  धुतो.*). Check that none so marked is ordinary (`"absurd": true` in the bundle), and that no class is missing from a
+  slot. An adjective has no frame here. A person or an animal as object of a verb takes -ला, so none stands in the
+  direct case.
 
 ## jv (Javanese)
 
@@ -1061,7 +1108,7 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
    was taken to be the same in ngoko alus as in ngoko lugu and in krama alus as in krama lugu, unless it names an
    elder (bapak, ibu, simbah, pak, bu): check that rule, and every sentence tagged with one level only. The Data page
    (debug mode, `#/jv/jv-Latn.pujl/data`) finds a sentence by its tag (`register=krama-alus`).
-2. **Each word's level and its counterparts** (lexicons/jv/lexemes.yaml: `Polite` and `concept`): ngoko, krama,
+2. **Each word's level and its counterparts** (packages/katantra/languages/jv/lexemes.yaml: `Polite` and `concept`): ngoko, krama,
    krama inggil and krama andhap, and which words share a concept (mangan, nedha, dhahar; turu, tilem, saré; lunga,
    késah, tindak; teka, dhateng, rawuh). A word given no level is said in all four: check those that should have one.
    A word typed in another level than the prompt asks is marked "right meaning, another way of speaking" (the scope
@@ -1072,7 +1119,7 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
    panjenengan for "you"), never of oneself; krama andhap (matur, sowan, nyuwun) only of one's own act toward someone
    honoured. Krama inggil said of the speaker's own child or of oneself is the commonest learner error: make sure no
    sentence teaches it.
-4. **The voices** (unit 8, cf10; docs/rules/jv.md): the nasal prefix by the stem's first sound (maca, nulis, nyuwun,
+4. **The voices** (unit 8, cf10; packages/katantra/languages/jv/notes/rules.md): the nasal prefix by the stem's first sound (maca, nulis, nyuwun,
    ngirim, mbukak, njupuk, nggawa, ngombé); the verbs whose active is bare (tuku, masak, tumbas, dhahar) and those that
    take no voice (lunga, turu, adus); di- and dipun-, dak- and kok- and the order around them (bukuné dakwaca). Check
    each verb's class, and didol beside adol.
@@ -1098,7 +1145,7 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
    pasangan's note (where it stands: beside the letter for ha, sa, pa and pa cerek, under it for the rest, as the
    course's font draws them). The last lesson's pasangan (nga, nya, ya, tha, pa cerek's, nga lelet's) are written only
    where two words meet, so its words are review. Pengkal is not taught: the course writes no word with it.
-10. **Left out** for a later pass (docs/rules/jv.md, docs/rules/jv-closed.md): the suffixes -i, -aké, -an and -a; ka-
+10. **Left out** for a later pass (packages/katantra/languages/jv/notes/rules.md, docs/rules/jv-closed.md): the suffixes -i, -aké, -an and -a; ka-
     and -in-; krama madya; dialects (ADR 0174, question 4); Tradisional (question 1).
 11. **No audio.** No voice reads the course; there are no listening or speaking cards (ADR 0174, question 3).
 12. **The gate sentences** (817, ADR 0173; jv/README.md, "Gate sentences"): sentences no lesson shows, which a learner
@@ -1106,3 +1153,7 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
     tagged with. Check first the actives of the verbs the lessons write only in the passive (Budi methik kembang, Sari
     njaluk teh, Ibu nggoreng gedhang), the numbers standing after their noun (Anaké Bu Wulan telu: Mrs Wulan has
     three children) and the questions with an object last (Kowé nggoreng apa?).
+- What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs and adjectives; ADR 0186): a composed line whose
+  noun is of no class its verb or adjective expects ships with a note that it is silly
+  (*Srengéngé nyapu kamar*, *Kabaré ombénen!*). Check that none so marked is ordinary (`"absurd": true` in the
+  bundle), and that no class is missing from a slot.

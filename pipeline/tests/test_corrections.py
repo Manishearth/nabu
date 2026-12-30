@@ -10,12 +10,13 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
-import yaml
 from typer.testing import CliRunner
 
+from nabu import yamlio
 from nabu.cli import app
 from nabu.corecli import CoreCli
 from nabu.corrections import (
+    COMPOSED_ID,
     Outcome,
     apply,
     edit_notation,
@@ -23,6 +24,7 @@ from nabu.corrections import (
     retokenize,
     summary,
 )
+from nabu.paths import LANGUAGES
 from nabu.schema.models import SentenceCorrection
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -42,14 +44,13 @@ def courses(tmp_path: Path) -> Path:
         shutil.copytree(
             ROOT / "courses" / course, out / course, ignore=shutil.ignore_patterns("audio")
         )
-        shutil.copytree(ROOT / "lexicons" / course, tmp_path / "lexicons" / course)
+        shutil.copytree(LANGUAGES / course, tmp_path / "lexicons" / course)
         path = out / course / "course.yaml"
         text, n = re.subn(
             r"(?m)^units:\n(- .*\n)+", "units: [units/intro.yaml]\n", path.read_text("utf-8")
         )
         assert n == 1
         path.write_text(text, encoding="utf-8")
-    (out / "images").symlink_to(ROOT / "courses" / "images")
     return out
 
 
@@ -91,7 +92,7 @@ def lexicon(courses: Path, language: str) -> str:
 
 
 def entries(text: str) -> list[dict[str, Any]]:
-    return cast(list[dict[str, Any]], yaml.safe_load(text)["lexemes"])
+    return cast(list[dict[str, Any]], yamlio.load(text)["lexemes"])
 
 
 def first_word(text: str, orth: str) -> dict[str, Any]:
@@ -117,9 +118,7 @@ def shown_word(course: str, orth: str) -> tuple[str, str]:
 
 
 def lexicon_file(language: str) -> str:
-    return (Path(__file__).parents[2] / "lexicons" / language / "lexemes.yaml").read_text(
-        encoding="utf-8"
-    )
+    return (LANGUAGES / language / "lexemes.yaml").read_text(encoding="utf-8")
 
 
 def changed_lines(before: str, after: str) -> list[tuple[str, str]]:
@@ -178,7 +177,7 @@ def test_tokens_follow_a_punctuation_or_spelling_fix_and_nothing_else() -> None:
 def test_scalars_are_written_safely_anywhere() -> None:
     for value in ["早晨", "a, b", "yes", "#x", f"می{ZWNJ}خوانم.", "it's"]:
         text = flow_scalar(value)
-        assert yaml.safe_load("{k: " + text + "}")["k"] == value
+        assert yamlio.load("{k: " + text + "}")["k"] == value
         assert ZWNJ not in text
 
 
@@ -267,7 +266,7 @@ def test_a_translation_that_cannot_be_edited_in_place_is_replaced_and_flagged(
 def test_text_follows_its_tokens_and_keeps_zwnj_escaped(courses: Path, core_cli: CoreCli) -> None:
     source = unit(courses, "fa")
     zwnj_line = next(line for line in source.splitlines() if "text:" in line and "\\u200c" in line)
-    current = yaml.safe_load("{" + zwnj_line.strip() + "}")["text"]
+    current = yamlio.load("{" + zwnj_line.strip() + "}")["text"]
     sentence = re.search(
         r"(?ms)^- id: (s\.\d+)\n(?:(?!^- id:).)*?" + re.escape(zwnj_line.strip()), source
     )
@@ -289,9 +288,9 @@ def test_text_follows_its_tokens_and_keeps_zwnj_escaped(courses: Path, core_cli:
     written(courses, outcome)
     after = unit(courses, "fa")
     assert ZWNJ not in after
-    assert yaml.safe_load(after) is not None
+    assert yamlio.load(after) is not None
     [(_, new)] = changed_lines(source, after)
-    assert yaml.safe_load("{" + new.strip() + "}")["text"] == fixed
+    assert yamlio.load("{" + new.strip() + "}")["text"] == fixed
 
 
 def test_a_spelling_fix_moves_the_token_and_flags_nothing_it_cannot_see(
@@ -318,7 +317,7 @@ def test_a_spelling_fix_moves_the_token_and_flags_nothing_it_cannot_see(
 
 
 def test_a_story_line_is_found_by_its_step(courses: Path, core_cli: CoreCli) -> None:
-    story = yaml.safe_load(unit(courses, "yue"))["stories"][0]
+    story = yamlio.load(unit(courses, "yue"))["stories"][0]
     step = next(n for n, s in enumerate(story["steps"]) if "line" in s)
     line = story["steps"][step]["line"]
     text = line["forms"][YUE]["text"]
@@ -338,7 +337,7 @@ def test_a_story_line_is_found_by_its_step(courses: Path, core_cli: CoreCli) -> 
     )
     assert len(outcome.applied) == 1, outcome.skipped
     written(courses, outcome)
-    after = yaml.safe_load(unit(courses, "yue"))["stories"][0]["steps"][step]["line"]
+    after = yamlio.load(unit(courses, "yue"))["stories"][0]["steps"][step]["line"]
     assert after["forms"][YUE]["text"] == fixed
     assert after["translations"]["en"] == "Morning!"
 
@@ -381,7 +380,7 @@ def test_a_word_named_by_its_old_id_is_found_through_the_course_s_aliases(
 ) -> None:
     """A correction made before the lexical model names the word's old id: aliases.yaml says
     which lexeme it became. An old id that became no lexeme of its own is not a word."""
-    table = yaml.safe_load((courses / "fa" / "aliases.yaml").read_text(encoding="utf-8"))
+    table = yamlio.load((courses / "fa" / "aliases.yaml").read_text(encoding="utf-8"))
     aliases = cast(dict[str, dict[str, Any]], table["aliases"])
     old, lexeme = next(
         (k, a["part"])
@@ -415,7 +414,7 @@ def test_a_one_file_course_s_word_is_its_own_lexicon_s(tmp_path: Path, core_cli:
     course.mkdir(parents=True)
     source = (ROOT / "pipeline" / "tests" / "fixtures" / "clean.yaml").read_text(encoding="utf-8")
     (course / "course.yaml").write_text(source, encoding="utf-8")
-    data = yaml.safe_load(source)
+    data = yamlio.load(source)
     word = next(
         k
         for k in cast(list[dict[str, Any]], data["own"]["lexicon"]["lexemes"])
@@ -436,7 +435,7 @@ def test_a_one_file_course_s_word_is_its_own_lexicon_s(tmp_path: Path, core_cli:
     )
     assert len(outcome.applied) == 1, outcome.skipped
     written(tmp_path / "courses", outcome)
-    after = yaml.safe_load((course / "course.yaml").read_text(encoding="utf-8"))
+    after = yamlio.load((course / "course.yaml").read_text(encoding="utf-8"))
     [now] = [k for k in after["own"]["lexicon"]["lexemes"] if k["id"] == word["id"]]
     assert now["gloss"]["en"] == f"{gloss}, really"
 
@@ -509,6 +508,40 @@ def test_what_cannot_be_applied_is_listed_with_why_and_where(
     text = summary(outcome)
     assert "<bdi>سلام، مریم!</bdi>" in text or "سلام، مریم!" in text
     assert "### Not applied" in text
+
+
+def test_a_composed_sentence_is_listed_with_its_source_never_applied(
+    courses: Path, core_cli: CoreCli
+) -> None:
+    """A report of a sentence the rules composed (ADR 0171) has no unit text to edit: it is named
+    as composed, at the sentence it was made from, with the learner's note and suggestion."""
+    shown = {"forms": {FA: {"text": "سلام مریم!"}}}
+    suggestion = {"forms": {FA: {"text": "سلام علی!"}}}
+    rows = [
+        row("fa", "s.6.c1-ali", shown, suggestion, notes=["this swap is ungrammatical"]),
+        row("fa", "s.9999.c1-ali", shown, {}, notes=["no source"]),
+    ]
+    before = unit(courses, "fa")
+    outcome = apply(rows, courses, core_cli)
+    assert not outcome.applied and not outcome.files
+    assert unit(courses, "fa") == before
+    first, second = outcome.skipped
+    assert first.reason.startswith("a sentence the rules composed from s.6 (ADR 0171)")
+    assert first.where == "courses/fa/units/intro.yaml:71"
+    assert second.reason == "s.9999.c1-ali is not in the course source"
+    text = summary(outcome)
+    assert "this swap is ungrammatical" in text and "سلام علی!" in text
+
+
+def test_a_composed_id_names_its_source() -> None:
+    # A lexeme's id may hold dots, and a line may say a value chosen (#693).
+    for item, source in (
+        ("s.u29.16.c2-maduro.noun", "s.u29.16"),
+        ("s.cf01.20.c1-on~Plur", "s.cf01.20"),
+    ):
+        found = COMPOSED_ID.match(item)
+        assert found is not None and found["source"] == source
+    assert COMPOSED_ID.match("s.cf01.20") is None
 
 
 def test_the_command_writes_checks_compiles_and_summarizes(courses: Path, tmp_path: Path) -> None:

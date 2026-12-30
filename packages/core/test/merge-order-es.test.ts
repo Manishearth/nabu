@@ -1,5 +1,5 @@
 /**
- * es's order follows from what each of its affixes merges onto (ADR 0158 §2; docs/rules/es.md): after a verb's stem
+ * es's order follows from what each of its affixes merges onto (ADR 0158 §2; packages/katantra/languages/es/notes/rules.md): after a verb's stem
  * its tense or mood (a zero), the negative command's zero, then the person; after an adjective, a determiner, a
  * numeral, a participle or lo its gender, then its number. Every es token that writes a base and two lexemes or more,
  * the lexemes picked in any order, is put back by `mergeOrder` into the order the token writes them, and every token
@@ -24,7 +24,7 @@ const ordersOf = (ids: readonly string[]): readonly (readonly string[])[] => {
 };
 
 it("puts every es token's lexemes, picked in any order, back as the token writes them, each token complete", () => {
-  const es = compileLanguage(read("lexicons/es/language.yaml") as never, read("lexicons/es/lexemes.yaml") as never);
+  const es = compileLanguage(read("packages/katantra/languages/es/language.yaml") as never, read("packages/katantra/languages/es/lexemes.yaml") as never);
   if (!es.ok) throw new Error(String(es.error));
   const tokens = new Map<string, readonly WrittenLexeme[]>();
   const visit = (node: unknown): void => {

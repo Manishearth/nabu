@@ -41,6 +41,9 @@ nodes:
   - lexeme:loc.pl
   - lexeme:dat.pl
   - lexeme:ins.pl
+  - lexeme:pl.dat
+  - lexeme:pl.ins
+  - lexeme:pl.obl
 - id: sk.cf12.numbers
   kind: lesson
   introduces:
@@ -160,8 +163,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čí je ten dom?
-      tokens: [{surface: Čí, lexemes: [{lexeme: čí, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {
-          surface: ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Čí, lexemes: [{lexeme: čí, base: true}, {lexeme: ms.nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {
+          surface: ten, lexemes: [{lexeme: ten, base: true}, {lexeme: ms.nom}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
       reverse: Čí je ten dom
   translations:
     en: |-
@@ -175,8 +178,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čia je tá kniha?
-      tokens: [{surface: Čia, lexemes: [{lexeme: čí, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tá, lexemes: [
-            {lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Čia, lexemes: [{lexeme: čí, base: true}, {lexeme: fs.nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fs.nom}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
       reverse: Čia je tá kniha
   translations:
     en: |-
@@ -255,8 +257,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kniha je napísaná.
-      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: napísaná, lexemes: [
-            {lexeme: napísať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: napísaná, lexemes: [{lexeme: napísať, base: true}, {lexeme: pass}, {lexeme: fs.nom}]}]
       reverse: Kniha je napísaná
   translations:
     en: |-
@@ -335,6 +336,96 @@ sentences:
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft
+- id: s.cf12.41
+  node: sk.cf12.plural
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o malých domoch.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: o, lexeme: o}, {surface: malých, lexemes: [{lexeme: malý, base: true}, {lexeme: pl.obl}]}, {surface: domoch, lexemes: [{lexeme: dom, base: true}, {lexeme: loc.pl}]}]
+      reverse: Hovoríme o malých domoch
+  translations:
+    en: |-
+      We are talking about small houses.
+      We're talking about the small houses.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.cf12.42
+  node: sk.cf12.plural
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o tvojich sestrách.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: o, lexeme: o}, {surface: tvojich, lexemes: [{lexeme: tvoj, base: true}, {lexeme: pl.obl}]}, {surface: sestrách, lexemes: [{lexeme: sestra, base: true}, {lexeme: loc.pl}]}]
+      reverse: Hovoríme o tvojich sestrách
+  translations:
+    en: |-
+      We are talking about your sisters.
+      We're talking about your sisters.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.cf12.43
+  node: sk.cf12.plural
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    sk-Latn/standard:
+      text: Píšem tvojim sestrám.
+      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tvojim, lexemes: [{lexeme: tvoj, base: true}, {lexeme: pl.dat}]}, {surface: sestrám, lexemes: [{lexeme: sestra, base: true}, {lexeme: dat.pl}]}]
+      reverse: Píšem tvojim sestrám
+  translations:
+    en: |-
+      I'm writing to your sisters.
+      I am writing to your sisters.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.cf12.44
+  node: sk.cf12.plural
+  forms:
+    sk-Latn/standard:
+      text: Idem k veľkým domom.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: veľkým, lexemes: [{lexeme: veľký, base: true}, {lexeme: pl.dat}]}, {surface: domom, lexemes: [{lexeme: dom, base: true}, {lexeme: dat.pl}]}]
+      reverse: Idem k veľkým domom
+  translations:
+    en: |-
+      I'm going to the big houses.
+      I'm walking towards the big houses.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.cf12.45
+  node: sk.cf12.plural
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    sk-Latn/standard:
+      text: Idem s tvojimi bratmi.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: s, lexeme: s}, {surface: tvojimi, lexemes: [{lexeme: tvoj, base: true}, {lexeme: pl.ins}]}, {surface: bratmi, lexemes: [{lexeme: brat, base: true}, {lexeme: ins.pl}]}]
+      reverse: Idem s tvojimi bratmi
+  translations:
+    en: |-
+      I'm going with your brothers.
+      I am going with your brothers.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.cf12.46
+  node: sk.cf12.plural
+  forms:
+    sk-Latn/standard:
+      text: Auto je medzi veľkými domami.
+      tokens: [{surface: Auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: medzi, lexeme: medzi}, {surface: veľkými, lexemes: [{lexeme: veľký, base: true}, {lexeme: pl.ins}]}, {surface: domami, lexemes: [{lexeme: dom, base: true}, {lexeme: ins.pl}]}]
+      reverse: Auto je medzi veľkými domami
+  translations:
+    en: |-
+      The car is between the big houses.
+      The car is between big houses.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
 - id: s.cf12.20
   node: sk.cf12.numbers
   forms:
@@ -394,4 +485,319 @@ sentences:
     en: Fifty or seventy?
   provenance:
     author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.25
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Napíšeme to.
+      tokens: [{surface: Napíšeme, lexemes: [{lexeme: napísať, surface: Napíš, base: true}, {lexeme: pres, surface: e}, {lexeme: 1pl, surface: me}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}]
+      reverse: Napíšeme to
+  translations:
+    en: We will write it.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.26
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Napíšem to.
+      tokens: [{surface: Napíšem, lexemes: [{lexeme: napísať, surface: Napíš, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}]
+      reverse: Napíšem to
+  translations:
+    en: I will write it.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.27
+  node: sk.cf12.numbers
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Napíšete to.
+      tokens: [{surface: Napíšete, lexemes: [{lexeme: napísať, surface: Napíš, base: true}, {lexeme: pres, surface: e}, {lexeme: 2pl, surface: te}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}]
+      reverse: Napíšete to
+  translations:
+    en: You will write it.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.28
+  node: sk.cf12.numbers
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Napíšeš to.
+      tokens: [{surface: Napíšeš, lexemes: [{lexeme: napísať, surface: Napíš, base: true}, {lexeme: pres, surface: e}, {lexeme: 2sg, surface: š}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}]
+      reverse: Napíšeš to
+  translations:
+    en: You will write it.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.29
+  node: sk.cf12.numbers
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Napíš to!
+      tokens: [{surface: Napíš, lexemes: [{lexeme: napísať, base: true}, {lexeme: imp.2sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}]
+      reverse: Napíš to
+  translations:
+    en: Write it!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.30
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o dedinách.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: dedinách, lexemes: [{lexeme: dedina,
+              surface: dedin, base: true}, {lexeme: loc.pl, surface: ách}]}]
+      reverse: Hovoríme o dedinách
+  translations:
+    en: (We're|We are) talking about the villages.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.31
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o bratoch.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: bratoch, lexemes: [{lexeme: brat,
+              surface: brat, base: true}, {lexeme: loc.pl, surface: och}]}]
+      reverse: Hovoríme o bratoch
+  translations:
+    en: (We're|We are) talking about the brothers.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.32
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Napíšme to!
+      tokens: [{surface: Napíšme, lexemes: [{lexeme: napísať, surface: Napíš, base: true}, {lexeme: imp.1pl, surface: me}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}]
+      reverse: Napíšme to
+  translations:
+    en: Let's write it!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.33
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Napíšme!
+      tokens: [{surface: Napíšme, lexemes: [{lexeme: napísať, surface: Napíš, base: true}, {lexeme: imp.1pl, surface: me}]}]
+      reverse: Napíšme
+  translations:
+    en: Let's write!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.34
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Nenapíšme to!
+      tokens: [{surface: Nenapíšme, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: napísať, surface: napíš, base: true}, {lexeme: imp.1pl, surface: me}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}]
+      reverse: Nenapíšme to
+  translations:
+    en: Let's not write it!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.35
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Nenapíšme!
+      tokens: [{surface: Nenapíšme, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: napísať, surface: napíš, base: true}, {lexeme: imp.1pl, surface: me}]}]
+      reverse: Nenapíšme
+  translations:
+    en: Let's not write!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.36
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dajme si kávu!
+      tokens: [{surface: Dajme, lexemes: [{lexeme: dať-si, surface: D, base: true}, {lexeme: imp.1pl, surface: ajme}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: kávu,
+          lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dajme si kávu
+  translations:
+    en: Let's have coffee!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.37
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čí je ten stôl?
+      tokens: [{surface: Čí, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: ms.nom, surface: í}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: ten, lexemes: [{lexeme: ten, base: true}, {lexeme: ms.nom}]}, {surface: stôl, lexemes: [{lexeme: stôl, base: true}, {lexeme: nom.sg}]}]
+      reverse: |-
+        Čí je ten stôl
+        Čí je tento stôl
+  translations:
+    en: Whose table is (that|this)?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.38
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čia je táto lampa?
+      tokens: [{surface: Čia, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: fs.nom, surface: ia}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fs.nom}]}, {surface: lampa, lexemes: [{lexeme: lampa, base: true}, {lexeme: nom.sg}]}]
+      reverse: |-
+        Čia je táto lampa
+        Čia je tá lampa
+  translations:
+    en: Whose lamp is this?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.39
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čí je tento stôl?
+      tokens: [{surface: Čí, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: ms.nom, surface: í}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: tento, lexemes: [{lexeme: tento, base: true}, {lexeme: ms.nom}]}, {surface: stôl, lexemes: [{lexeme: stôl, base: true}, {lexeme: nom.sg}]}]
+      reverse: |-
+        Čí je tento stôl
+        Čí je ten stôl
+  translations:
+    en: Whose table is this?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.40
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o dobrých bratoch.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: dobrých, lexemes: [{lexeme: dobrý,
+              surface: dobr, base: true}, {lexeme: pl.obl, surface: ých}]}, {surface: bratoch, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: loc.pl, surface: och}]}]
+      reverse: Hovoríme o dobrých bratoch
+  translations:
+    en: (We're|We are) talking about the good brothers.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.47
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Sestra ide s mojimi bratmi.
+      tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: s, lexeme: s},
+        {surface: mojimi, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: pl.ins, surface: imi}]}, {surface: bratmi, lexemes: [{lexeme: brat, base: true}, {lexeme: ins.pl}]}]
+      reverse: Sestra ide s mojimi bratmi
+  translations:
+    en: The sister is going with my brothers.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.cf12.48
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Auto je medzi našimi domami.
+      tokens: [{surface: Auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: medzi, lexeme: medzi},
+        {surface: našimi, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: pl.ins, surface: imi}]}, {surface: domami, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: ins.pl, surface: ami}]}]
+      reverse: Auto je medzi našimi domami
+  translations:
+    en: The car is between our houses.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.cf12.49
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Auto je medzi malými domami.
+      tokens: [{surface: Auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: medzi, lexeme: medzi},
+        {surface: malými, lexemes: [{lexeme: malý, surface: mal, base: true}, {lexeme: pl.ins, surface: ými}]}, {surface: domami, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: ins.pl, surface: ami}]}]
+      reverse: Auto je medzi malými domami
+  translations:
+    en: The car is between (the small|small) houses.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.cf12.50
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kniha je pod malými lampami.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pod, lexeme: pod},
+        {surface: malými, lexemes: [{lexeme: malý, surface: mal, base: true}, {lexeme: pl.ins, surface: ými}]}, {surface: lampami, lexemes: [{lexeme: lampa, surface: lamp, base: true}, {lexeme: ins.pl,
+              surface: ami}]}]
+      reverse: Kniha je pod malými lampami
+  translations:
+    en: The book is under (the small|small) lamps.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.cf12.51
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Sestra hovorí o mojich bratoch.
+      tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
+        {surface: mojich, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: pl.obl, surface: ich}]}, {surface: bratoch, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: loc.pl, surface: och}]}]
+      reverse: Sestra hovorí o mojich bratoch
+  translations:
+    en: The sister is talking about my brothers.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.cf12.52
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kniha je od našich bratov.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: od, lexeme: od},
+        {surface: našich, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: pl.obl, surface: ich}]}, {surface: bratov, lexemes: [{lexeme: brat, base: true}, {lexeme: gen.pl}]}]
+      reverse: Kniha je od našich bratov
+  translations:
+    en: The book is from our brothers.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
     status: draft

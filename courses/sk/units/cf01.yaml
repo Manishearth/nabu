@@ -12,7 +12,6 @@ nodes:
   introduces:
   - lexeme:ja
   - lexeme:byť
-  - lexeme:pres
   - lexeme:1sg
   - lexeme:brat
   - lexeme:nom.sg
@@ -156,8 +155,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On je brat.
-      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: brat,
-          lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: brat,
+          lexemes: [{lexeme: brat, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: |-
         On je brat
         Je brat
@@ -190,7 +189,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ono je tu.
-      tokens: [{surface: Ono, lexemes: [{lexeme: ono, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
+      tokens: [{surface: Ono, lexemes: [{lexeme: ono, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: |-
         Ono je tu
         Je tu
@@ -390,4 +389,17 @@ sentences:
       No, I am not.
   provenance:
     author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf01.23
+  node: sk.cf01.we-they
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Brat a sestra.
+      tokens: [{surface: Brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
+      reverse: Brat a sestra
+  translations:
+    en: (A brother|Brother) and (a sister|sister).
+  provenance:
+    author: llm:claude@sk-one-ending-gates-v1
     status: draft

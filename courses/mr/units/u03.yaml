@@ -59,7 +59,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी चहा पितो.
-      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}},
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}},
         {surface: पितो, lexemes: [{lexeme: pi, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: pito}}]
       reverse: |-
         मी चहा पितो.
@@ -74,7 +74,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी चहा पिते.
-      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}},
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}},
         {surface: पिते, lexemes: [{lexeme: pi, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: pite}}]
       reverse: |-
         मी चहा पिते.
@@ -89,7 +89,10 @@ sentences:
       text: ती पाणी पिते.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: पाणी, lexemes: [{lexeme: pani, base: true}, {lexeme: dir.sg}], readings: {
             marathi-transcription: pāṇī}}, {surface: पिते, lexemes: [{lexeme: pi, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: pite}}]
-      reverse: ती पाणी पिते.
+      reverse: |-
+        ती पाणी पिते.
+        पाणी पिते.
+        ही पाणी पिते.
   translations:
     en: She drinks water.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -129,7 +132,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तू चहा पितेस का?
-      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}},
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}},
         {surface: पितेस, lexemes: [{lexeme: pi, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 2sg}], readings: {marathi-transcription: pites}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
       reverse: |-
         तू चहा पितेस का?
@@ -146,7 +149,9 @@ sentences:
       text: मी भात खातो.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: भात, lexemes: [{lexeme: bhat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāt}},
         {surface: खातो, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: khāto}}]
-      reverse: मी भात खातो.
+      reverse: |-
+        मी भात खातो.
+        भात खातो.
   translations:
     en: I eat rice.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -157,7 +162,10 @@ sentences:
       text: ती पोळी खाते.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {
             marathi-transcription: poḷī}}, {surface: खाते, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāte}}]
-      reverse: ती पोळी खाते.
+      reverse: |-
+        ती पोळी खाते.
+        पोळी खाते.
+        ही पोळी खाते.
   translations:
     en: She eats (chapati|chapatis|roti|rotis).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -166,12 +174,13 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही भाजी आणि पोळी खातो.
-      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: भाजी, lexemes: [{lexeme: bhaji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhājī}},
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: भाजी, lexemes: [{lexeme: bhaji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāǰī}},
         {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: poḷī}}, {surface: खातो,
           lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: khāto}}]
       reverse: |-
         आम्ही भाजी आणि पोळी खातो.
         आपण भाजी आणि पोळी खातो.
+        भाजी आणि पोळी खातो.
   translations:
     en: We eat (vegetables|a vegetable dish) and (chapatis|chapati|roti|rotis).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -212,6 +221,7 @@ sentences:
         ते काय खातात?
         त्या काय खातात?
         ती काय खातात?
+        काय खातात?
   translations:
     en: What do they eat?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -255,9 +265,11 @@ sentences:
     mr-Deva/standard:
       text: तिला चहा आवडतो.
       tokens: [{surface: तिला, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tilā}}, {surface: चहा,
-          lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: आवडतो, lexemes: [{lexeme: avad, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}],
+          lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: आवडतो, lexemes: [{lexeme: avad, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}],
           readings: {marathi-transcription: āvaḍto}}]
-      reverse: तिला चहा आवडतो.
+      reverse: |-
+        तिला चहा आवडतो.
+        हिला चहा आवडतो.
   translations:
     en: She likes tea.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -269,7 +281,9 @@ sentences:
       tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
         {surface: कॉफी, lexemes: [{lexeme: kophi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kôphī}}, {surface: आवडत, lexemes: [{lexeme: avad, base: true}, {lexeme: ipfv}], readings: {
             marathi-transcription: āvaḍat}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}]
-      reverse: त्याला कॉफी आवडत नाही.
+      reverse: |-
+        त्याला कॉफी आवडत नाही.
+        याला कॉफी आवडत नाही.
   translations:
     en: (He doesn't|He does not) like coffee.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -290,7 +304,7 @@ sentences:
     mr-Deva/standard:
       text: मला चहा हवा आहे.
       tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: चहा, lexemes: [{lexeme: caha,
-              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: हवा, lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: havā}},
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: हवा, lexemes: [{lexeme: hava, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: havā}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: मला चहा हवा आहे.
   translations:
@@ -327,7 +341,7 @@ sentences:
     mr-Deva/standard:
       text: मला कॉफी पाहिजे.
       tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: कॉफी, lexemes: [{lexeme: kophi,
-              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kôphī}}, {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhije}}]
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kôphī}}, {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhiǰe}}]
       reverse: मला कॉफी पाहिजे.
   translations:
     en: I (want|need|would like) (|some )coffee.
@@ -411,7 +425,7 @@ sentences:
     mr-Deva/standard:
       text: आम्हाला जेवण पाहिजे.
       tokens: [{surface: आम्हाला, lexemes: [{lexeme: amhi, surface: आम्हा, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: āmhālā}}, {surface: जेवण, lexemes: [
-            {lexeme: jevan, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: jevaṇ}}, {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhije}}]
+            {lexeme: jevan, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ǰevaṇ}}, {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhiǰe}}]
       reverse: आम्हाला जेवण पाहिजे.
   translations:
     en: We (want|need) (a meal|food|to eat).
@@ -425,7 +439,9 @@ sentences:
         {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: भूक, lexemes: [{lexeme: bhuk-lag, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhūk}}, {surface: लागली,
           lexemes: [{lexeme: bhuk-lag, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: lāglī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {
               lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: त्याला खूप भूक लागली आहे.
+      reverse: |-
+        त्याला खूप भूक लागली आहे.
+        याला खूप भूक लागली आहे.
   translations:
     en: (He is|He's) (very|really|so) hungry.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -437,7 +453,7 @@ sentences:
       tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: तहान, lexemes: [{lexeme: tahan-lag,
               base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: tahān}}, {surface: लागली, lexemes: [{lexeme: tahan-lag, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: lāglī}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: पाणी, lexemes: [{lexeme: pani, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāṇī}},
-        {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhije}}]
+        {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhiǰe}}]
       reverse: मला तहान लागली आहे. मला पाणी पाहिजे.
   translations:
     en: (I am|I'm) thirsty. I (want|need) (|some )water.
@@ -459,7 +475,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: चहा गरम आहे.
-      tokens: [{surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: गरम, lexeme: garam, readings: {marathi-transcription: garam}},
+      tokens: [{surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: गरम, lexeme: garam, readings: {marathi-transcription: garam}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: चहा गरम आहे.
   translations:
@@ -505,7 +521,10 @@ sentences:
       text: ती मोदक खाते.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}],
           readings: {marathi-transcription: modak}}, {surface: खाते, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāte}}]
-      reverse: ती मोदक खाते.
+      reverse: |-
+        ती मोदक खाते.
+        मोदक खाते.
+        ही मोदक खाते.
   translations:
     en: She eats (modaks|a modak).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -515,9 +534,11 @@ sentences:
     mr-Deva/standard:
       text: त्याला गरम चहा आवडतो.
       tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
-        {surface: गरम, lexeme: garam, readings: {marathi-transcription: garam}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: आवडतो,
+        {surface: गरम, lexeme: garam, readings: {marathi-transcription: garam}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: आवडतो,
           lexemes: [{lexeme: avad, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: āvaḍto}}]
-      reverse: त्याला गरम चहा आवडतो.
+      reverse: |-
+        त्याला गरम चहा आवडतो.
+        याला गरम चहा आवडतो.
   translations:
     en: He likes hot tea.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -526,12 +547,217 @@ sentences:
   forms:
     mr-Deva/standard:
       text: राहुल मासा खातो.
-      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: मासा, lexemes: [{lexeme: masa, surface: मास, base: true}, {
-              lexeme: dir.sg, surface: ा}], readings: {marathi-transcription: māsā}}, {surface: खातो, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: khāto}}]
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: मासा, lexemes: [{lexeme: masa, surface: मास, base: true}, {
+              lexeme: dir.sg, surface: ा}], readings: {marathi-transcription: māsā}}, {surface: खातो, lexemes: [{lexeme: kha, base: true, n: 4}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: khāto}}]
       reverse: राहुल मासा खातो.
   translations:
     en: Rahul eats fish.
   provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.u03.41
+  node: mr.u03.sweets
+  gate: true
+  tags:
+  - {persons: {addressee: f, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू मोदक खातेस.
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}], readings: {
+            marathi-transcription: modak}}, {surface: खातेस, lexemes: [{lexeme: kha, surface: खा, base: true}, {lexeme: prs, surface: ते}, {lexeme: f}, {lexeme: 2sg, surface: स}], readings: {marathi-transcription: khātes}}]
+      reverse: |-
+        तू मोदक खातेस.
+        मोदक खातेस.
+  translations:
+    en: (You eat (the modaks|modaks)|You are eating (the modaks|modaks)).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u03.42
+  node: mr.u03.sweets
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: माझी मैत्रीण केळी खाते.
+      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: māǰhī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: केळी, lexemes: [{lexeme: kele, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: keḷī}}, {surface: खाते,
+          lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāte}}]
+      reverse: माझी मैत्रीण केळी खाते.
+  translations:
+    en: (My friend eats (the bananas|bananas)|My friend is eating (the bananas|bananas)).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u03.43
+  node: mr.u03.sweets
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आंबे मोठे आहेत.
+      tokens: [{surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}}, {surface: मोठे, lexemes: [{lexeme: motha, surface: मोठ, base: true}, {lexeme: dir.pl,
+              surface: े}, {lexeme: m}], readings: {marathi-transcription: moṭhe}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: आंबे मोठे आहेत.
+  translations:
+    en: The mangoes are big.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u03.44
+  node: mr.u03.sweets
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: तो केळी खातो.
+      tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: केळी, lexemes: [{lexeme: kele, base: true},
+            {lexeme: dir.pl}], readings: {marathi-transcription: keḷī}}, {surface: खातो, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: khāto}}]
+      reverse: |-
+        तो केळी खातो.
+        केळी खातो.
+        हा केळी खातो.
+  translations:
+    en: (He eats (the bananas|bananas)|He is eating (the bananas|bananas)).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u03.47
+  node: mr.u03.sweets
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आम्ही आंबा खातो.
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {
+            marathi-transcription: āṁbā}}, {surface: खातो, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: khāto}}]
+      reverse: |-
+        आम्ही आंबा खातो.
+        आंबा खातो.
+  translations:
+    en: (We eat (the mango|a mango)|We are eating (the mango|a mango)).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u03.48
+  node: mr.u03.sweets
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: माझा भाऊ केळी खातो.
+      tokens: [{surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhā}}, {surface: भाऊ, lexemes: [{lexeme: bhau, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: bhāū}}, {surface: केळी, lexemes: [{lexeme: kele, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: keḷī}}, {surface: खातो, lexemes: [{lexeme: kha,
+              base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: khāto}}]
+      reverse: माझा भाऊ केळी खातो.
+  translations:
+    en: (My brother eats (the bananas|bananas)|My brother is eating (the bananas|bananas)).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u03.50
+  node: mr.u03.sweets
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: हा चांगला आंबा आहे.
+      tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: चांगला, lexemes: [{lexeme: cangla,
+              base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: cāṁglā}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: |-
+        हा चांगला आंबा आहे.
+        तो चांगला आंबा आहे.
+  translations:
+    en: (This is a good mango|This's a good mango|It is a good mango|It's a good mango).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u03.51
+  node: mr.u03.sweets
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: ती भात खाते.
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: भात, lexemes: [{lexeme: bhat, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: bhāt}}, {surface: खाते, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāte}}]
+      reverse: |-
+        ती भात खाते.
+        भात खाते.
+        ही भात खाते.
+  translations:
+    en: (She eats (rice|the rice)|She is eating (rice|the rice)).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u03.52
+  node: mr.u03.sweets
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: माझी मैत्रीण पोळी खाते.
+      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: māǰhī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true, n: 2, head: 4, rel: nsubj},
+            {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: poḷī}}, {surface: खाते,
+          lexemes: [{lexeme: kha, base: true, n: 4}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāte}}]
+      reverse: माझी मैत्रीण पोळी खाते.
+  translations:
+    en: (My friend eats (the chapati|a chapati)|My friend is eating (the chapati|a chapati)).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u03.54
+  node: mr.u03.sweets
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: मला दूध हवे आहे.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: दूध, lexemes: [{lexeme: dudh,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: dūdh}}, {surface: हवे, lexemes: [{lexeme: hava, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: have}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: मला दूध हवे आहे.
+  translations:
+    en: I (want|would like) (|some )milk
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u03.55
+  node: mr.u03.sweets
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: राहुलला पोळी हवी आहे.
+      tokens: [{surface: राहुलला, lexemes: [{lexeme: rahul, surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: rāhullā}}, {surface: पोळी, lexemes: [
+            {lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: poḷī}}, {surface: हवी, lexemes: [{lexeme: hava, surface: हव, base: true}, {lexeme: dir.sg, surface: ी}, {lexeme: f}],
+          readings: {marathi-transcription: havī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: राहुलला पोळी हवी आहे.
+  translations:
+    en: Rahul (wants|would like) (a|the) chapati
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u03.56
+  node: mr.u03.sweets
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: तिला पाणी पाहिजे.
+      tokens: [{surface: तिला, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tilā}}, {
+          surface: पाणी, lexemes: [{lexeme: pani, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāṇī}}, {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhiǰe}}]
+      reverse: |-
+        तिला पाणी पाहिजे.
+        हिला पाणी पाहिजे.
+  translations:
+    en: She (wants|needs) (|some )water
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u03.57
+  node: mr.u03.sweets
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: मला भात नको.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: भात, lexemes: [{lexeme: bhat,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāt}}, {surface: नको, lexeme: nako, readings: {marathi-transcription: nako}}]
+      reverse: मला भात नको.
+  translations:
+    en: (I don't want|I do not want) (|any )rice
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u03.58
+  node: mr.u03.sweets
+  gate: true
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तुला काय हवे आहे?
+      tokens: [{surface: तुला, lexemes: [{lexeme: tu, surface: तु, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tulā}}, {surface: काय, lexemes: [{lexeme: kay,
+              base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: हवे, lexemes: [{lexeme: hava, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: have}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: तुला काय हवे आहे?
+  translations:
+    en: What (do you want|would you like)?
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u03.59
+  node: mr.u03.sweets
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: सीमा काय खाते?
+      tokens: [{surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {
+            marathi-transcription: kāy}}, {surface: खाते, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāte}}]
+      reverse: सीमा काय खाते?
+  translations:
+    en: What (does Seema eat|is Seema eating)?
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
 stories:
 - id: mr.story.u03
   node: mr.u03.story
@@ -573,7 +799,7 @@ stories:
           text: तुला काय हवे आहे? पोळी पाहिजे का?
           tokens: [{surface: तुला, lexemes: [{lexeme: tu, surface: तु, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tulā}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: हवे, lexemes: [{lexeme: hava, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: have}},
             {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}],
-              readings: {marathi-transcription: poḷī}}, {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhije}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+              readings: {marathi-transcription: poḷī}}, {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhiǰe}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
       translations:
         en: What do you want? Do you want chapati?
   - line:
@@ -582,8 +808,8 @@ stories:
         mr-Deva/standard:
           text: हो, मला पोळी आणि भाजी पाहिजे.
           tokens: [{surface: हो, lexeme: ho.yes, readings: {marathi-transcription: ho}}, {surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: poḷī}}, {surface: आणि, lexeme: ani, readings: {
-                marathi-transcription: āṇi}}, {surface: भाजी, lexemes: [{lexeme: bhaji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhājī}}, {surface: पाहिजे, lexeme: pahije, readings: {
-                marathi-transcription: pāhije}}]
+                marathi-transcription: āṇi}}, {surface: भाजी, lexemes: [{lexeme: bhaji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāǰī}}, {surface: पाहिजे, lexeme: pahije, readings: {
+                marathi-transcription: pāhiǰe}}]
       translations:
         en: Yes, I want chapati and vegetables.
   - line:
@@ -591,7 +817,7 @@ stories:
       forms:
         mr-Deva/standard:
           text: आणि चहा?
-          tokens: [{surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}]
+          tokens: [{surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}]
       translations:
         en: And tea?
   - line:
@@ -599,7 +825,7 @@ stories:
       forms:
         mr-Deva/standard:
           text: नाही, मला चहा नको. मला थंड पाणी हवे आहे.
-          tokens: [{surface: नाही, lexeme: nahi.no, readings: {marathi-transcription: nāhī}}, {surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: नको, lexeme: nako, readings: {
+          tokens: [{surface: नाही, lexeme: nahi.no, readings: {marathi-transcription: nāhī}}, {surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: नको, lexeme: nako, readings: {
                 marathi-transcription: nako}}, {surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {
               surface: थंड, lexeme: thand, readings: {marathi-transcription: thaṁḍ}}, {surface: पाणी, lexemes: [{lexeme: pani, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāṇī}}, {
               surface: हवे, lexemes: [{lexeme: hava, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: have}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs},

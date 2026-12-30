@@ -118,13 +118,13 @@ sentences:
   forms:
     uz-Latn/standard:
       text: Yoz issiq, qish sovuq.
-      tokens: [{surface: Yoz, lexemes: [{lexeme: yoz, base: true}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq}, {surface: qish, lexemes: [{lexeme: qish, base: true}, {lexeme: nom}]}, {surface: sovuq,
-          lexeme: sovuq}]
+      tokens: [{surface: Yoz, lexemes: [{lexeme: yoz, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq, n: 2}, {surface: qish, lexemes: [{lexeme: qish, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom}]}, {surface: sovuq,
+          lexeme: sovuq, n: 4}]
       reverse: Yoz issiq qish sovuq
     uz-Cyrl/standard:
       text: Ёз иссиқ, қиш совуқ.
-      tokens: [{surface: Ёз, lexemes: [{lexeme: yoz, base: true}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq}, {surface: қиш, lexemes: [{lexeme: qish, base: true}, {lexeme: nom}]}, {surface: совуқ,
-          lexeme: sovuq}]
+      tokens: [{surface: Ёз, lexemes: [{lexeme: yoz, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq, n: 2}, {surface: қиш, lexemes: [{lexeme: qish, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom}]}, {surface: совуқ,
+          lexeme: sovuq, n: 4}]
       reverse: Ёз иссиқ қиш совуқ
   translations:
     en: Summer is hot, winter is cold.
@@ -279,13 +279,13 @@ sentences:
   forms:
     uz-Latn/standard:
       text: Samolyot qimmat, poyezd arzon.
-      tokens: [{surface: Samolyot, lexemes: [{lexeme: samolyot, base: true}, {lexeme: nom}]}, {surface: qimmat, lexeme: qimmat}, {surface: poyezd, lexemes: [{lexeme: poyezd, base: true}, {lexeme: nom}]},
-        {surface: arzon, lexeme: arzon}]
+      tokens: [{surface: Samolyot, lexemes: [{lexeme: samolyot, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: qimmat, lexeme: qimmat, n: 2}, {surface: poyezd, lexemes: [{lexeme: poyezd, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom}]},
+        {surface: arzon, lexeme: arzon, n: 4}]
       reverse: Samolyot qimmat poyezd arzon
     uz-Cyrl/standard:
       text: Самолёт қиммат, поезд арзон.
-      tokens: [{surface: Самолёт, lexemes: [{lexeme: samolyot, base: true}, {lexeme: nom}]}, {surface: қиммат, lexeme: qimmat}, {surface: поезд, lexemes: [{lexeme: poyezd, base: true}, {lexeme: nom}]},
-        {surface: арзон, lexeme: arzon}]
+      tokens: [{surface: Самолёт, lexemes: [{lexeme: samolyot, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: қиммат, lexeme: qimmat, n: 2}, {surface: поезд, lexemes: [{lexeme: poyezd, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom}]},
+        {surface: арзон, lexeme: arzon, n: 4}]
       reverse: Самолёт қиммат поезд арзон
   translations:
     en: The plane is expensive, the train is cheap.
@@ -473,12 +473,16 @@ sentences:
       text: Bu bilet chiroyliroq.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: bilet, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}, {surface: chiroyliroq, lexemes: [{lexeme: chiroyli,
               surface: chiroyli, base: true}, {lexeme: comp, surface: roq}]}]
-      reverse: Bu bilet chiroyliroq
+      reverse: |-
+        Bu bilet chiroyliroq
+        Shu bilet chiroyliroq
     uz-Cyrl/standard:
       text: Бу билет чиройлироқ.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: билет, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}, {surface: чиройлироқ, lexemes: [{lexeme: chiroyli,
               surface: чиройли, base: true}, {lexeme: comp, surface: роқ}]}]
-      reverse: Бу билет чиройлироқ
+      reverse: |-
+        Бу билет чиройлироқ
+        Шу билет чиройлироқ
   translations:
     en: This ticket is (more beautiful|prettier|nicer).
   provenance:
@@ -612,21 +616,21 @@ sentences:
   gate: true
   forms:
     uz-Latn/standard:
-      text: Men bahordan beri shuda ishlayapman.
+      text: Men bahordan beri shunda ishlayapman.
       tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: bahordan, lexemes: [{lexeme: bahor, surface: bahor, base: true}, {lexeme: abl, surface: dan}]}, {surface: beri,
-          lexeme: beri}, {surface: shuda, lexemes: [{lexeme: shu, surface: shu, base: true}, {lexeme: loc, surface: da}]}, {surface: ishlayapman, lexemes: [{lexeme: ishlamoq, surface: ishla, base: true},
+          lexeme: beri}, {surface: shunda, lexemes: [{lexeme: shu, surface: shun, base: true}, {lexeme: loc, surface: da}]}, {surface: ishlayapman, lexemes: [{lexeme: ishlamoq, surface: ishla, base: true},
             {lexeme: prog, surface: yap}, {lexeme: cop-1sg, surface: man}]}]
       reverse: |-
-        Men bahordan beri shuda ishlayapman
-        bahordan beri shuda ishlayapman
+        Men bahordan beri shunda ishlayapman
+        bahordan beri shunda ishlayapman
     uz-Cyrl/standard:
-      text: Мен баҳордан бери шуда ишлаяпман.
+      text: Мен баҳордан бери шунда ишлаяпман.
       tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: баҳордан, lexemes: [{lexeme: bahor, surface: баҳор, base: true}, {lexeme: abl, surface: дан}]}, {surface: бери,
-          lexeme: beri}, {surface: шуда, lexemes: [{lexeme: shu, surface: шу, base: true}, {lexeme: loc, surface: да}]}, {surface: ишлаяпман, lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: prog,
+          lexeme: beri}, {surface: шунда, lexemes: [{lexeme: shu, surface: шун, base: true}, {lexeme: loc, surface: да}]}, {surface: ишлаяпман, lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: prog,
               surface: яп}, {lexeme: cop-1sg, surface: ман}]}]
       reverse: |-
-        Мен баҳордан бери шуда ишлаяпман
-        баҳордан бери шуда ишлаяпман
+        Мен баҳордан бери шунда ишлаяпман
+        баҳордан бери шунда ишлаяпман
   translations:
     en: I have been working here since spring.
   provenance:
@@ -637,21 +641,21 @@ sentences:
   gate: true
   forms:
     uz-Latn/standard:
-      text: Men qishdan beri shuda ishlayapman.
+      text: Men qishdan beri shunda ishlayapman.
       tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: qishdan, lexemes: [{lexeme: qish, surface: qish, base: true}, {lexeme: abl, surface: dan}]}, {surface: beri,
-          lexeme: beri}, {surface: shuda, lexemes: [{lexeme: shu, surface: shu, base: true}, {lexeme: loc, surface: da}]}, {surface: ishlayapman, lexemes: [{lexeme: ishlamoq, surface: ishla, base: true},
+          lexeme: beri}, {surface: shunda, lexemes: [{lexeme: shu, surface: shun, base: true}, {lexeme: loc, surface: da}]}, {surface: ishlayapman, lexemes: [{lexeme: ishlamoq, surface: ishla, base: true},
             {lexeme: prog, surface: yap}, {lexeme: cop-1sg, surface: man}]}]
       reverse: |-
-        Men qishdan beri shuda ishlayapman
-        qishdan beri shuda ishlayapman
+        Men qishdan beri shunda ishlayapman
+        qishdan beri shunda ishlayapman
     uz-Cyrl/standard:
-      text: Мен қишдан бери шуда ишлаяпман.
+      text: Мен қишдан бери шунда ишлаяпман.
       tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: қишдан, lexemes: [{lexeme: qish, surface: қиш, base: true}, {lexeme: abl, surface: дан}]}, {surface: бери, lexeme: beri},
-        {surface: шуда, lexemes: [{lexeme: shu, surface: шу, base: true}, {lexeme: loc, surface: да}]}, {surface: ишлаяпман, lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: prog, surface: яп},
+        {surface: шунда, lexemes: [{lexeme: shu, surface: шун, base: true}, {lexeme: loc, surface: да}]}, {surface: ишлаяпман, lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: prog, surface: яп},
             {lexeme: cop-1sg, surface: ман}]}]
       reverse: |-
-        Мен қишдан бери шуда ишлаяпман
-        қишдан бери шуда ишлаяпман
+        Мен қишдан бери шунда ишлаяпман
+        қишдан бери шунда ишлаяпман
   translations:
     en: I have been working here since winter.
   provenance:
@@ -702,11 +706,15 @@ sentences:
     uz-Latn/standard:
       text: Bu ikkinchi bilet.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: ikkinchi, lexeme: ikkinchi}, {surface: bilet, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}]
-      reverse: Bu ikkinchi bilet
+      reverse: |-
+        Bu ikkinchi bilet
+        Shu ikkinchi bilet
     uz-Cyrl/standard:
       text: Бу иккинчи билет.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: иккинчи, lexeme: ikkinchi}, {surface: билет, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}]
-      reverse: Бу иккинчи билет
+      reverse: |-
+        Бу иккинчи билет
+        Шу иккинчи билет
   translations:
     en: This is the second ticket.
   provenance:
@@ -742,11 +750,17 @@ sentences:
     uz-Latn/standard:
       text: Shu bilet uzoq.
       tokens: [{surface: Shu, lexemes: [{lexeme: shu, base: true}, {lexeme: nom}]}, {surface: bilet, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}, {surface: uzoq, lexeme: uzoq}]
-      reverse: Shu bilet uzoq
+      reverse: |-
+        Shu bilet uzoq
+        Bu bilet uzoq
+        Oʻsha bilet uzoq
     uz-Cyrl/standard:
       text: Шу билет узоқ.
       tokens: [{surface: Шу, lexemes: [{lexeme: shu, base: true}, {lexeme: nom}]}, {surface: билет, lexemes: [{lexeme: bilet, base: true}, {lexeme: nom}]}, {surface: узоқ, lexeme: uzoq}]
-      reverse: Шу билет узоқ
+      reverse: |-
+        Шу билет узоқ
+        Бу билет узоқ
+        Ўша билет узоқ
   translations:
     en: (This|That) ticket is far.
   provenance:
@@ -895,13 +909,13 @@ stories:
         uz-Latn/standard:
           text: Mana, biletlar menda. Mehmonxona ham tayyor.
           tokens: [{surface: Mana, lexeme: mana}, {surface: biletlar, lexemes: [{lexeme: bilet, surface: bilet, base: true}, {lexeme: pl, surface: lar}, {lexeme: nom}]}, {surface: menda, lexemes: [{lexeme: men,
-                  surface: men, base: true}, {lexeme: loc, surface: da}]}, {surface: Mehmonxona, lexemes: [{lexeme: mehmonxona, base: true}, {lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: tayyor,
-              lexeme: tayyor}]
+                  surface: men, base: true}, {lexeme: loc, surface: da}]}, {surface: Mehmonxona, lexemes: [{lexeme: mehmonxona, base: true, n: 6, head: 8, rel: nsubj}, {lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: tayyor,
+              lexeme: tayyor, n: 8}]
         uz-Cyrl/standard:
           text: Мана, билетлар менда. Меҳмонхона ҳам тайёр.
           tokens: [{surface: Мана, lexeme: mana}, {surface: билетлар, lexemes: [{lexeme: bilet, surface: билет, base: true}, {lexeme: pl, surface: лар}, {lexeme: nom}]}, {surface: менда, lexemes: [{lexeme: men,
-                  surface: мен, base: true}, {lexeme: loc, surface: да}]}, {surface: Меҳмонхона, lexemes: [{lexeme: mehmonxona, base: true}, {lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: тайёр,
-              lexeme: tayyor}]
+                  surface: мен, base: true}, {lexeme: loc, surface: да}]}, {surface: Меҳмонхона, lexemes: [{lexeme: mehmonxona, base: true, n: 6, head: 8, rel: nsubj}, {lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: тайёр,
+              lexeme: tayyor, n: 8}]
       translations:
         en: Here, I have the tickets. The hotel is ready too.
   - line:

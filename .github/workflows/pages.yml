@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+        with:
+          submodules: true
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -59,7 +61,7 @@ jobs:
       # the demo's bundles carry are not copied again.
       - name: Audio check
         run: node apps/web/audio-check.ts site/demo/audio-check site/demo/bundles
-      # The lexicon's own files (lexicons/<lang>/), for the Data page's Lexicon and Language views:
+      # The lexicon's own files (packages/katantra/languages/<lang>/), for the Data page's Lexicon and Language views:
       # what the lexicon stores, which bundles carry only in part.
       - name: Lexicon source
         run: node apps/web/lexicon-source.ts site/demo/lexicon-source
@@ -69,7 +71,13 @@ jobs:
         env:
           PROJECT: ${{ vars.NABU_FIREBASE_PROJECT }}
           API_KEY: ${{ vars.NABU_FIREBASE_API_KEY }}
+        # Without a key the app's writes would all fail: write no reports.json (the app then says
+        # reports go nowhere, ADR 0115) and warn, rather than send reports into a void (#431).
         run: |
+          if [ -z "$API_KEY" ]; then
+            echo "::warning title=Report intake::NABU_FIREBASE_PROJECT is set but NABU_FIREBASE_API_KEY is not: no reports.json, so the demo sends no reports."
+            exit 0
+          fi
           node -e 'process.stdout.write(JSON.stringify({ firestore: { project: process.env.PROJECT, apiKey: process.env.API_KEY } }))' > site/demo/reports.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

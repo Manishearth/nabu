@@ -23,7 +23,7 @@ from nabu import notation
 from nabu.compiler import tokens as tk
 from nabu.compiler.diagnostics import Diagnostics
 from nabu.compiler.gates import gate_texts, says
-from nabu.compose import Composed, ComposedToken, compose, lexeme_key
+from nabu.compose import Composed, ComposedToken, compose, lexeme_key, plain_line, reverse_lines
 from nabu.forms import language_args
 from nabu.lexicon import LEXEME
 from nabu.schema.models import BundleComposed, BundleUnit, SentenceForm, SourceToken, TokenLexeme
@@ -56,7 +56,10 @@ def _authored_tokens(
             for t in form.tokens or [] if form is not None else []:
                 wrote = _wrote(ctx, t)
                 if wrote:
-                    out.setdefault(lexeme_key(wrote), {}).setdefault(t.surface, t)
+                    have = out.setdefault(lexeme_key(wrote), {})
+                    # One read in no context first (#292: hbo's pause is its place's).
+                    if t.surface not in have or (have[t.surface].context and not t.context):
+                        have[t.surface] = t
     return out
 
 
@@ -178,23 +181,62 @@ def _vocalized(ctx: Ctx, orth: str, c: ComposedToken) -> str | None:
     return None
 
 
-def _accept(lines: Sequence[str]) -> str:
+def _accept(lines: Sequence[str], written: Sequence[str] = ()) -> str:
     """An accept set of `lines`, each literal, its final punctuation left off (as authored
-    `reverse` sets write them: the grader does not ask for it)."""
-    out: list[str] = []
+    `reverse` sets write them: the grader does not ask for it): the first, then the lines
+    `written` in the notation already (`reverse_lines`), then the rest of `lines`."""
+    own: list[str] = []
     for line in lines:
         while line and unicodedata.category(line[-1]).startswith("P"):
             line = line[:-1].rstrip()
-        if line and line not in out:
+        if line:
+            own.append(notation.literal(line))
+    out: list[str] = []
+    for line in [*own[:1], *written, *own[1:]]:
+        if line not in out:
             out.append(line)
-    return "\n".join(notation.literal(x) for x in out)
+    return "\n".join(out)
+
+
+@dataclasses.dataclass(frozen=True)
+class _Ask:
+    """What a composed sentence's accept set is made of in one orthography: its source's reverse
+    set and words, the words put in their place for the sentence and for each variant (by
+    number; None: left out), and its own lines (its text, then its variants)."""
+
+    reverse: str
+    surfaces: list[str]
+    puts: list[dict[int, str | None]]
+    lines: list[str]
+
+
+def _reverses(
+    ctx: Ctx, compiled: Compiled, asks: Mapping[tuple[int, str], _Ask]
+) -> dict[tuple[int, str], str]:
+    """Each composed sentence's accept set (ADR 0085): its text and its variants, and every line
+    of its source's reverse set that writes the source's words one by one, with the changed words
+    put in (`reverse_lines`: the alternatives the author gave the other words kept, hbo's
+    (אנכי|אנוכי), es [Yo]). Where the course writes its marks in the text and not in its reverse
+    sets (`Compiled.pointed`: hbo), its own lines are written without them (`plain_line`)."""
+    out: dict[tuple[int, str], str] = {}
+    for orth in sorted({o for _, o in asks}):
+        keys = [k for k in asks if k[1] == orth]
+        plain = orth in compiled.pointed
+        flat = [(asks[k].reverse, asks[k].surfaces, put) for k in keys for put in asks[k].puts]
+        made = iter(reverse_lines(ctx.cli, orth, flat, plain=plain))
+        for k in keys:
+            a = asks[k]
+            written = [line for _ in a.puts for line in next(made)]
+            lines = [plain_line(ctx.cli, orth, x) for x in a.lines] if plain else a.lines
+            out[k] = _accept(lines, written)
+    return out
 
 
 def compose_into(
     ctx: Ctx, units: list[Unit], compiled: Compiled, taught: Taught, orthographies: Sequence[str]
 ) -> list[BundleUnit]:
     """The bundle's units, each with its sentences composed (ADR 0171)."""
-    from nabu.compiler.build import compile_form, parts_of, word_mark
+    from nabu.compiler.build import check_relations, compile_form, parts_of, word_mark
 
     course = compiled.course
     report = compiled.tokens
@@ -218,12 +260,17 @@ def compose_into(
     }
     # What the gate pool says: a composed sentence saying it would show a gate (`gate.seen`).
     gated = gate_texts(compiled.units)
-    # A swap is one in every orthography: the same sentence, word, lexeme and kind.
-    by_swap: dict[tuple[str, int, str, str], dict[str, Composed]] = {}
+    # A swap is one in every orthography: the same sentence, word, lexeme, kind and values chosen
+    # for the lexeme (sk on je tam, oni sú tam: one lexeme, each number).
+    by_swap: dict[tuple[str, int, str, str, str], dict[str, Composed]] = {}
     for orth, composed in found.items():
         for c in composed:
             if c.authored is None and not c.untaught:
-                by_swap.setdefault((c.item, c.n, c.lexeme, c.kind), {})[orth] = c
+                chosen = "".join(f"~{v}" for _, v in sorted(c.chosen.items()))
+                by_swap.setdefault((c.item, c.n, c.lexeme, c.kind, chosen), {})[orth] = c
+    # The last of a lexeme's swaps keeps the id that says no value: learners' logs name it so
+    # from when it was the only one made (#693).
+    plain_id = {key[:4]: key for key in by_swap}
     where = {
         str(s.id): (ui, si)
         for ui, unit in enumerate(units)
@@ -240,10 +287,16 @@ def compose_into(
         ctx, diags=Diagnostics(), observed=copy.deepcopy(ctx.observed), merged=dict(ctx.merged)
     )
     built_tokens: list[SourceToken] = []
+    asks: dict[tuple[int, str], _Ask] = {}
     texts: set[tuple[str, ...]] = set()
     out: dict[int, list[dict[str, Any]]] = {}
     pending: list[tuple[int, dict[str, Any]]] = []
-    for (item, _n, lexeme, kind), forms in by_swap.items():
+    # Those first, so that of two lines with one text the one shipped before keeps shipping.
+    order = {key: i for i, key in enumerate(by_swap)}
+    placed: dict[str, int] = {}
+    for key in sorted(by_swap, key=lambda k: (plain_id[k[:4]] != k, order[k])):
+        forms = by_swap[key]
+        item, _n, lexeme, kind, chosen = key
         if set(forms) != set(orthographies) or item not in where:
             continue
         seen = tuple(forms[o].text for o in orthographies)
@@ -275,7 +328,16 @@ def compose_into(
                     tokens.append(t)
                     continue
                 new = changed[n]
-                same = authored[orth].get(lexeme_key(new.lexemes), {}).get(new.surface)
+                known = authored[orth].get(lexeme_key(new.lexemes), {})
+                same = known.get(new.surface)
+                small = known.get(new.uncapitalised or "")
+                if (
+                    same is None
+                    and small is not None
+                    and not any(x.surface for x in small.lexemes or [])
+                ):
+                    # The course's own word, with the capital core gave it for opening the sentence.
+                    same = small.model_copy(update={"surface": new.surface})
                 if same is None and not pinned[orth] <= set(new.readings):
                     # A word the course never writes, with no reading the rules make for a scheme
                     # every word of the course pins (hbo's tiberian): not composed.
@@ -297,6 +359,10 @@ def compose_into(
             )
             if tagged is None or len(scratch.diags.errors) != errors:
                 break
+            relate(source.tokens, tagged["tokens"])
+            check_relations(
+                ctx, f"{item} with {lexeme}", tagged["tokens"], unit.doc.loc("sentences", si)
+            )
             public = [
                 {k: v for k, v in t.items() if not k.startswith("_")} for t in tagged["tokens"]
             ]
@@ -313,10 +379,19 @@ def compose_into(
             parts_of(ctx, taught, position, public, parts)
             built[orth] = {
                 "text": {**tagged, "tokens": public},
-                "reverse": _accept(_marked_lines([text, *c.variants], tokens, mark)),
                 "changed": changed_at,
             }
+            # Its accept set, made below for every sentence at once (`_reverses`).
+            put: dict[int, str | None] = {t.n: t.surface for t in c.changed}
+            asks[(len(pending), orth)] = _Ask(
+                source.reverse or "",
+                [t.surface for t in source.tokens if tk.written(t)],
+                [put, *({**put, **v} for v in c.variant_puts)],
+                _marked_lines([text, *c.variants], tokens, mark),
+            )
         if set(built) != set(orthographies):
+            for orth in orthographies:
+                asks.pop((len(pending), orth), None)
             continue
         # The speech levels it is said in (ADR 0175): those every word of it is said in. A swap
         # whose words share none (kula beside ngoko words) makes no sentence; an honour swap may
@@ -324,11 +399,14 @@ def compose_into(
         # saré, every level).
         levels = _levels(ctx, built[orthographies[0]]["text"]["tokens"], course.registers or [])
         if levels == []:
+            for orth in orthographies:
+                asks.pop((len(pending), orth), None)
             continue
         texts.add(seen)
         first = forms[orthographies[0]]
         parts += [u for u in dict.fromkeys(str(u) for u in s.uses or []) if u not in parts]
-        short = lexeme.removeprefix(LEXEME)
+        short = lexeme.removeprefix(LEXEME) + ("" if plain_id[key[:4]] == key else chosen)
+        placed[f"{item}.c{first.n}-{short}"] = order[key]
         pending.append(
             (
                 ui,
@@ -336,7 +414,13 @@ def compose_into(
                     "id": f"{item}.c{first.n}-{short}",
                     "from": item,
                     "node": str(s.node),
-                    "swap": {"replaced": first.replaced, "lexeme": lexeme, "kind": kind},
+                    "swap": {
+                        "replaced": first.replaced,
+                        "lexeme": lexeme,
+                        "kind": kind,
+                        # Known to be absurd in some orthography's phrase (ADR 0186): marked.
+                        **({"absurd": True} if any(c.absurd for c in forms.values()) else {}),
+                    },
                     "forms": built,
                     "parts": parts,
                     **({"tags": [{"register": r} for r in levels]} if levels else {}),
@@ -345,6 +429,8 @@ def compose_into(
                 },
             )
         )
+    for (k, orth), reverse in _reverses(ctx, compiled, asks).items():
+        pending[k][1]["forms"][orth]["reverse"] = reverse
     # Each composed sentence's accept set takes its own text (a check on the notation).
     graded = ctx.cli.batch(
         [
@@ -358,12 +444,51 @@ def compose_into(
     for ui, c in pending:
         if all(next(verdicts)["verdict"] in CORRECT for _ in orthographies):
             out.setdefault(ui, []).append(c)
+    for made in out.values():
+        made.sort(key=lambda c: placed[c["id"]])
     return [
         unit.model_copy(update={"composed": [BundleComposed.model_validate(c) for c in out[ui]]})
         if ui in out
         else unit
         for ui, unit in enumerate(compiled.units)
     ]
+
+
+def relate(source: Sequence[SourceToken], tokens: Sequence[dict[str, Any]]) -> None:
+    """Gives the words of a composed form (`tokens`, one for each word of its `source`) the
+    relations its source states, numbered as it writes its own lexemes: a word copied from another
+    sentence brings that one's numbers (#691), and one written with more lexemes or fewer moves
+    those after it. Of a changed word, a lexeme takes the place of the same lexeme, else the base
+    the base's; one whose place is gone is named by its word's base."""
+    before = [tk.written(t) for t in source if tk.written(t)]
+    after = [parts for t in tokens if (parts := tk.lexemes_of(t))]
+    stated: list[tuple[dict[str, Any], int, str]] = []
+    # The source's numbers, each with the lexeme that now stands there.
+    now: dict[int, dict[str, Any]] = {}
+    for old, new in zip(before, after, strict=True):
+        base = next((p for p in new if p.get("base")), new[0])
+        for part in new:
+            for key in ("n", "head", "rel"):
+                part.pop(key, None)
+        same = [p["lexeme"] for p in old] == [p["lexeme"] for p in new]
+        for i, was in enumerate(old):
+            own = (
+                new[i]
+                if same
+                else next((p for p in new if p["lexeme"] == was["lexeme"]), None)
+                or (base if was.get("base") or len(old) == 1 else None)
+            )
+            if "n" in was:
+                now[int(was["n"])] = own or base
+            if own is not None and "head" in was:
+                stated.append((own, int(was["head"]), str(was["rel"])))
+    numbers = {id(p): i for i, p in enumerate((p for new in after for p in new), 1)}
+    for part, at, rel in stated:
+        head = now.get(at)
+        if head is None or head is part:
+            continue
+        part.update(n=numbers[id(part)], head=numbers[id(head)], rel=rel)
+        head["n"] = numbers[id(head)]
 
 
 def _levels(
@@ -376,15 +501,18 @@ def _levels(
     levels = [str(r) for r in taught]
     if len(levels) < 2:
         return None
-    out = set(levels)
-    for t in tokens:
-        for part in tk.lexemes_of(t):
-            merged = cast(Sequence[Any], part.get("merged") or [])
-            for ident in [str(part["lexeme"]), *(str(m) for m in merged)]:
-                said = said_in(ctx.lang, ident)
-                if said is not None:
-                    out &= said
-    return None if out == set(levels) else [r for r in levels if r in out]
+    words = [
+        ident
+        for t in tokens
+        for part in tk.lexemes_of(t)
+        for ident in [
+            str(part["lexeme"]),
+            *(str(m) for m in cast(Sequence[Any], part.get("merged") or [])),
+        ]
+    ]
+    [said] = said_in(ctx, [words])
+    out = levels if said is None else [r for r in levels if r in said]
+    return None if out == levels else out
 
 
 def _marked(text: str, tokens: Sequence[SourceToken], mark: str | None) -> str | None:

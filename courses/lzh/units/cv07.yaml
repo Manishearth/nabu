@@ -170,8 +170,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 恐王不聽。
-      tokens: [{surface: 恐, lexeme: 恐, readings: {pinyin: kǒng, jyutping: hung2, baxter: khjowngX}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 不, lexeme: 不,
-          readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 聽, lexeme: 聽, readings: {pinyin: tīng, jyutping: ting1, baxter: theng}}]
+      tokens: [{surface: 恐, lexeme: 恐, readings: {pinyin: kǒng, jyutping: hung2, baxter: khjowngX}}, {surface: 王, lexeme: 王, n: 2, head: 4, rel: nsubj, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 不, lexeme: 不,
+          readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 聽, lexeme: 聽, n: 4, readings: {pinyin: tīng, jyutping: ting1, baxter: theng}}]
       reverse: 恐王不聽
   translations:
     en: |-
@@ -187,8 +187,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 恐群臣不聽。
-      tokens: [{surface: 恐, lexeme: 恐, readings: {pinyin: kǒng, jyutping: hung2, baxter: khjowngX}}, {surface: 群臣, lexeme: 群臣, readings: {pinyin: qún chén, jyutping: kwan4 san4, baxter: gjun dzyin}}, {
-          surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 聽, lexeme: 聽, readings: {pinyin: tīng, jyutping: ting1, baxter: theng}}]
+      tokens: [{surface: 恐, lexeme: 恐, readings: {pinyin: kǒng, jyutping: hung2, baxter: khjowngX}}, {surface: 群臣, lexeme: 群臣, n: 2, head: 4, rel: nsubj, readings: {pinyin: qún chén, jyutping: kwan4 san4, baxter: gjun dzyin}}, {
+          surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 聽, lexeme: 聽, n: 4, readings: {pinyin: tīng, jyutping: ting1, baxter: theng}}]
       reverse: 恐群臣不聽
   translations:
     en: |-
@@ -254,8 +254,8 @@ sentences:
       text: 趙高欲為亂，恐群臣不聽。
       tokens: [{surface: 趙高, lexeme: 趙高, readings: {pinyin: zhào gāo, jyutping: ziu6 gou1, baxter: drjewX kaw}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 為,
           lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 亂, lexeme: 亂, readings: {pinyin: luàn, jyutping: lyun6, baxter: lwanH}}, {surface: 恐, lexeme: 恐, readings: {pinyin: kǒng,
-            jyutping: hung2, baxter: khjowngX}}, {surface: 群臣, lexeme: 群臣, readings: {pinyin: qún chén, jyutping: kwan4 san4, baxter: gjun dzyin}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1,
-            baxter: pjuw}}, {surface: 聽, lexeme: 聽, readings: {pinyin: tīng, jyutping: ting1, baxter: theng}}]
+            jyutping: hung2, baxter: khjowngX}}, {surface: 群臣, lexeme: 群臣, n: 6, head: 8, rel: nsubj, readings: {pinyin: qún chén, jyutping: kwan4 san4, baxter: gjun dzyin}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1,
+            baxter: pjuw}}, {surface: 聽, lexeme: 聽, n: 8, readings: {pinyin: tīng, jyutping: ting1, baxter: theng}}]
       reverse: 趙高欲為亂恐群臣不聽
   translations:
     en: |-
@@ -302,7 +302,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 持鹿而來。
-      tokens: [{surface: 持, lexeme: 持, readings: {pinyin: chí, jyutping: ci4, baxter: dri}}, {surface: 鹿, lexeme: 鹿, readings: {pinyin: lù, jyutping: luk6, baxter: luwk}}, {surface: 而, lexeme: 而, readings: {
+      tokens: [{surface: 持, lexeme: 持, n: 1, readings: {pinyin: chí, jyutping: ci4, baxter: dri}}, {surface: 鹿, lexeme: 鹿, n: 2, head: 1, rel: obj, readings: {pinyin: lù, jyutping: luk6, baxter: luwk}}, {surface: 而, lexeme: 而, readings: {
             pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}]
       reverse: 持鹿而來
   translations:
@@ -352,7 +352,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 謂鹿為馬。
-      tokens: [{surface: 謂, lexeme: 謂, readings: {pinyin: wèi, jyutping: wai6, baxter: hjw+jH}}, {surface: 鹿, lexeme: 鹿, readings: {pinyin: lù, jyutping: luk6, baxter: luwk}}, {surface: 為, lexeme: 為, readings: {
+      tokens: [{surface: 謂, lexeme: 謂, n: 1, readings: {pinyin: wèi, jyutping: wai6, baxter: hjw+jH}}, {surface: 鹿, lexeme: 鹿, n: 2, head: 1, rel: obj, readings: {pinyin: lù, jyutping: luk6, baxter: luwk}}, {surface: 為, lexeme: 為, readings: {
             pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 馬, lexeme: 馬, readings: {pinyin: mǎ, jyutping: maa5, baxter: maeX}}]
       reverse: 謂鹿為馬
   translations:
@@ -660,6 +660,8 @@ sentences:
       reverse: |-
         此鹿也
         是鹿也
+        斯鹿也
+        茲鹿也
   translations:
     en: This is a deer.
   provenance:
@@ -676,6 +678,8 @@ sentences:
       reverse: |-
         是非鹿也
         此非鹿也
+        斯非鹿也
+        茲非鹿也
   translations:
     en: This is not a deer.
   provenance:
@@ -733,7 +737,11 @@ sentences:
       tokens: [{surface: 二世, lexeme: 二世, readings: {pinyin: èr shì, jyutping: ji6 sai3, baxter: nyijH syejH}}, {surface: 曰, lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6, baxter: hjwot}}, {surface: 此,
           lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 鹿, lexeme: 鹿, readings: {pinyin: lù, jyutping: luk6, baxter: luwk}}, {surface: 也, lexeme: 也, readings: {pinyin: yě,
             jyutping: jaa5, baxter: yaeX}}]
-      reverse: 二世曰：「此鹿也
+      reverse: |-
+        二世曰：「此鹿也
+        二世曰：「斯鹿也
+        二世曰：「是鹿也
+        二世曰：「茲鹿也
   translations:
     en: The Second Emperor said, "This is a deer."
   provenance:
@@ -750,6 +758,9 @@ sentences:
       reverse: |-
         此鹿與
         此鹿邪
+        斯鹿與
+        是鹿與
+        茲鹿與
   translations:
     en: Is this a deer?
   provenance:
@@ -777,7 +788,11 @@ sentences:
       text: 否，此鹿也。
       tokens: [{surface: 否, lexeme: 否, readings: {pinyin: fǒu, jyutping: fau2, baxter: pjuwX}}, {surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 鹿, lexeme: 鹿, readings: {
             pinyin: lù, jyutping: luk6, baxter: luwk}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: 否，此鹿也
+      reverse: |-
+        否，此鹿也
+        否，斯鹿也
+        否，是鹿也
+        否，茲鹿也
   translations:
     en: No, this is a deer.
   provenance:
@@ -947,8 +962,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 趙高使群臣言鹿。
-      tokens: [{surface: 趙高, lexeme: 趙高, readings: {pinyin: zhào gāo, jyutping: ziu6 gou1, baxter: drjewX kaw}}, {surface: 使, lexeme: 使, readings: {pinyin: shǐ, jyutping: si2, baxter: sriX}}, {surface: 群臣,
-          lexeme: 群臣, readings: {pinyin: qún chén, jyutping: kwan4 san4, baxter: gjun dzyin}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}, {surface: 鹿, lexeme: 鹿, readings: {
+      tokens: [{surface: 趙高, lexeme: 趙高, readings: {pinyin: zhào gāo, jyutping: ziu6 gou1, baxter: drjewX kaw}}, {surface: 使, lexeme: 使, n: 2, readings: {pinyin: shǐ, jyutping: si2, baxter: sriX}}, {surface: 群臣,
+          lexeme: 群臣, n: 3, head: 2, rel: obj, readings: {pinyin: qún chén, jyutping: kwan4 san4, baxter: gjun dzyin}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}, {surface: 鹿, lexeme: 鹿, readings: {
             pinyin: lù, jyutping: luk6, baxter: luwk}}]
       reverse: 趙高使群臣言鹿
   translations:
@@ -1008,7 +1023,10 @@ sentences:
       text: 此是鹿。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 是, lexeme: 是.cop, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 鹿, lexeme: 鹿,
           readings: {pinyin: lù, jyutping: luk6, baxter: luwk}}]
-      reverse: 此是鹿
+      reverse: |-
+        此是鹿
+        斯是鹿
+        茲是鹿
   translations:
     en: This is a deer.
   provenance:
@@ -1050,7 +1068,11 @@ sentences:
       text: 是鹿與？
       tokens: [{surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 鹿, lexeme: 鹿, readings: {pinyin: lù, jyutping: luk6, baxter: luwk}}, {surface: 與, lexeme: 與.yu, readings: {
             pinyin: yú, jyutping: jyu4, baxter: yo}}]
-      reverse: 是鹿與
+      reverse: |-
+        是鹿與
+        斯鹿與
+        此鹿與
+        茲鹿與
   translations:
     en: Is this a deer?
   provenance:
@@ -1087,8 +1109,8 @@ stories:
           text: 趙高欲為亂，恐群臣不聽，
           tokens: [{surface: 趙高, lexeme: 趙高, readings: {pinyin: zhào gāo, jyutping: ziu6 gou1, baxter: drjewX kaw}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 為,
               lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 亂, lexeme: 亂, readings: {pinyin: luàn, jyutping: lyun6, baxter: lwanH}}, {surface: 恐, lexeme: 恐, readings: {pinyin: kǒng,
-                jyutping: hung2, baxter: khjowngX}}, {surface: 群臣, lexeme: 群臣, readings: {pinyin: qún chén, jyutping: kwan4 san4, baxter: gjun dzyin}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1,
-                baxter: pjuw}}, {surface: 聽, lexeme: 聽, readings: {pinyin: tīng, jyutping: ting1, baxter: theng}}]
+                jyutping: hung2, baxter: khjowngX}}, {surface: 群臣, lexeme: 群臣, n: 6, head: 8, rel: nsubj, readings: {pinyin: qún chén, jyutping: kwan4 san4, baxter: gjun dzyin}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1,
+                baxter: pjuw}}, {surface: 聽, lexeme: 聽, n: 8, readings: {pinyin: tīng, jyutping: ting1, baxter: theng}}]
       translations:
         en: Zhao Gao wanted to rebel, but he feared the ministers would not obey him,
   - line:
@@ -1144,7 +1166,7 @@ stories:
         lzh-Hant/standard:
           text: 「丞相誤邪？謂鹿為馬。」
           tokens: [{surface: 丞相, lexeme: 丞相, readings: {pinyin: chéng xiàng, jyutping: sing4 soeng3, baxter: dzying sjangH}}, {surface: 誤, lexeme: 誤, readings: {pinyin: wù, jyutping: ng6, baxter: nguH}},
-            {surface: 邪, lexeme: 邪, readings: {pinyin: yé, jyutping: je4, baxter: yae}}, {surface: 謂, lexeme: 謂, readings: {pinyin: wèi, jyutping: wai6, baxter: hjw+jH}}, {surface: 鹿, lexeme: 鹿, readings: {
+            {surface: 邪, lexeme: 邪, readings: {pinyin: yé, jyutping: je4, baxter: yae}}, {surface: 謂, lexeme: 謂, n: 4, readings: {pinyin: wèi, jyutping: wai6, baxter: hjw+jH}}, {surface: 鹿, lexeme: 鹿, n: 5, head: 4, rel: obj, readings: {
                 pinyin: lù, jyutping: luk6, baxter: luwk}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 馬, lexeme: 馬, readings: {pinyin: mǎ, jyutping: maa5,
                 baxter: maeX}}]
       translations:
@@ -1170,8 +1192,8 @@ stories:
         lzh-Hant/standard:
           text: 或言馬以阿順趙高，或言鹿。
           tokens: [{surface: 或, lexeme: 或, readings: {pinyin: huò, jyutping: waak6, baxter: hwok}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}, {surface: 馬, lexeme: 馬,
-              readings: {pinyin: mǎ, jyutping: maa5, baxter: maeX}}, {surface: 以, lexeme: 以, readings: {pinyin: yǐ, jyutping: ji5, baxter: yiX}}, {surface: 阿順, lexeme: 阿順, readings: {pinyin: ē shùn, jyutping: o1
-                  seon6, baxter: '''a zywinH'}}, {surface: 趙高, lexeme: 趙高, readings: {pinyin: zhào gāo, jyutping: ziu6 gou1, baxter: drjewX kaw}}, {surface: 或, lexeme: 或, readings: {pinyin: huò, jyutping: waak6,
+              readings: {pinyin: mǎ, jyutping: maa5, baxter: maeX}}, {surface: 以, lexeme: 以, readings: {pinyin: yǐ, jyutping: ji5, baxter: yiX}}, {surface: 阿順, lexeme: 阿順, n: 5, readings: {pinyin: ē shùn, jyutping: o1
+                  seon6, baxter: '''a zywinH'}}, {surface: 趙高, lexeme: 趙高, n: 6, head: 5, rel: obj, readings: {pinyin: zhào gāo, jyutping: ziu6 gou1, baxter: drjewX kaw}}, {surface: 或, lexeme: 或, readings: {pinyin: huò, jyutping: waak6,
                 baxter: hwok}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}, {surface: 鹿, lexeme: 鹿, readings: {pinyin: lù, jyutping: luk6, baxter: luwk}}]
       translations:
         en: some said “horse” to curry favour with Zhao Gao, and some said “deer”.

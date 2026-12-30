@@ -71,7 +71,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 道大，天大，地大，王亦大。
-      tokens: [{surface: 道, lexeme: 道, readings: {pinyin: dào, jyutping: dou6, baxter: dawX}}, {surface: 大, lexeme: 大, readings: {pinyin: dà, jyutping: daai6, baxter: daH}}, {surface: 天, lexeme: 天, readings: {pinyin: tiān, jyutping: tin1, baxter: then}}, {surface: 大, lexeme: 大, readings: {pinyin: dà, jyutping: daai6, baxter: daH}}, {surface: 地, lexeme: 地, readings: {pinyin: dì, jyutping: dei6, baxter: dijH}}, {surface: 大, lexeme: 大, readings: {pinyin: dà, jyutping: daai6, baxter: daH}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6, baxter: yek}}, {surface: 大, lexeme: 大, readings: {pinyin: dà, jyutping: daai6, baxter: daH}}]
+      tokens: [{surface: 道, lexeme: 道, n: 1, head: 2, rel: nsubj, readings: {pinyin: dào, jyutping: dou6, baxter: dawX}}, {surface: 大, lexeme: 大, n: 2, readings: {pinyin: dà, jyutping: daai6, baxter: daH}}, {surface: 天, lexeme: 天, n: 3, head: 4, rel: nsubj, readings: {pinyin: tiān, jyutping: tin1, baxter: then}}, {surface: 大, lexeme: 大, n: 4, readings: {pinyin: dà, jyutping: daai6, baxter: daH}}, {surface: 地, lexeme: 地, n: 5, head: 6, rel: nsubj, readings: {pinyin: dì, jyutping: dei6, baxter: dijH}}, {surface: 大, lexeme: 大, n: 6, readings: {pinyin: dà, jyutping: daai6, baxter: daH}}, {surface: 王, lexeme: 王, n: 7, head: 9, rel: nsubj, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6, baxter: yek}}, {surface: 大, lexeme: 大, n: 9, readings: {pinyin: dà, jyutping: daai6, baxter: daH}}]
       reverse: 道大天大地大王亦大
   translations:
     en: |-
@@ -103,6 +103,8 @@ sentences:
       reverse: |-
         此(吾|我)床也
         是吾床也
+        斯，吾床也
+        茲，吾床也
   translations:
     en: |-
       This is my bed.
@@ -132,6 +134,8 @@ sentences:
         此是霜
         此霜也
         是霜也
+        斯是霜
+        茲是霜
   translations:
     en: |-
       This is frost.
@@ -325,7 +329,7 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 舉頭望明月，低頭思故鄉。
-      tokens: [{surface: 舉, lexeme: 舉, readings: {pinyin: jǔ, jyutping: geoi2, baxter: kjoX}}, {surface: 頭, lexeme: 頭, readings: {pinyin: tóu, jyutping: tau4, baxter: duw}}, {surface: 望, lexeme: 望, readings: {pinyin: wàng, jyutping: mong6, baxter: mjangH}}, {surface: 明, lexeme: 明, readings: {pinyin: míng, jyutping: ming4, baxter: mjaeng}}, {surface: 月, lexeme: 月, readings: {pinyin: yuè, jyutping: jyut6, baxter: ngjwot}}, {surface: 低, lexeme: 低, readings: {pinyin: dī, jyutping: dai1, baxter: tej}}, {surface: 頭, lexeme: 頭, readings: {pinyin: tóu, jyutping: tau4, baxter: duw}}, {surface: 思, lexeme: 思, readings: {pinyin: sī, jyutping: si1, baxter: si}}, {surface: 故鄉, lexeme: 故鄉, readings: {pinyin: gù xiāng, jyutping: gu3 hoeng1, baxter: kuH xjang}}]
+      tokens: [{surface: 舉, lexeme: 舉, n: 1, readings: {pinyin: jǔ, jyutping: geoi2, baxter: kjoX}}, {surface: 頭, lexeme: 頭, n: 2, head: 1, rel: obj, readings: {pinyin: tóu, jyutping: tau4, baxter: duw}}, {surface: 望, lexeme: 望, n: 3, readings: {pinyin: wàng, jyutping: mong6, baxter: mjangH}}, {surface: 明, lexeme: 明, readings: {pinyin: míng, jyutping: ming4, baxter: mjaeng}}, {surface: 月, lexeme: 月, n: 5, head: 3, rel: obj, readings: {pinyin: yuè, jyutping: jyut6, baxter: ngjwot}}, {surface: 低, lexeme: 低, readings: {pinyin: dī, jyutping: dai1, baxter: tej}}, {surface: 頭, lexeme: 頭, readings: {pinyin: tóu, jyutping: tau4, baxter: duw}}, {surface: 思, lexeme: 思, readings: {pinyin: sī, jyutping: si1, baxter: si}}, {surface: 故鄉, lexeme: 故鄉, readings: {pinyin: gù xiāng, jyutping: gu3 hoeng1, baxter: kuH xjang}}]
       reverse: |-
         舉頭望明月低頭思故鄉
         吾舉頭望明月低頭思故鄉
@@ -410,6 +414,8 @@ sentences:
       reverse: |-
         此何聲[也]
         是何聲也
+        斯何聲也
+        茲何聲也
   translations:
     en: |-
       What sound is this?
@@ -639,6 +645,8 @@ sentences:
       reverse: |-
         此是吾故鄉
         此是我故鄉
+        斯是吾故鄉
+        茲是吾故鄉
   translations:
     en: This is my home town.
   provenance:
@@ -708,7 +716,10 @@ sentences:
       text: 此是月光。
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 是, lexeme: 是.cop, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 月, lexeme: 月,
           readings: {pinyin: yuè, jyutping: jyut6, baxter: ngjwot}}, {surface: 光, lexeme: 光, readings: {pinyin: guāng, jyutping: gwong1, baxter: kwang}}]
-      reverse: 此是月光
+      reverse: |-
+        此是月光
+        斯是月光
+        茲是月光
   translations:
     en: This is moonlight.
   provenance:
@@ -723,7 +734,10 @@ sentences:
       tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 是, lexeme: 是.cop, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 王, lexeme: 王,
           readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 劍, lexeme: 劍, readings: {pinyin: jiàn, jyutping: gim3,
             baxter: kjaemH}}]
-      reverse: 此是王之劍
+      reverse: |-
+        此是王之劍
+        斯是王之劍
+        茲是王之劍
   translations:
     en: This is the king's sword.
   provenance:

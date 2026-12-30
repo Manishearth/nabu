@@ -10,7 +10,7 @@
 
 ## What counts as closed
 
-`lexicons/jv/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/jv/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ: the personal pronouns in every
   level (aku, kula; kowé, sampéyan, panjenengan; dhèwèké, piyambakipun, panjenenganipun), the question words (apa,
@@ -18,8 +18,8 @@
   and their krama), the aspect and modal words (wis, durung, lagi, isih, arep, bisa, kudu, gelem and theirs), the
   negations (ora, dudu, aja; mboten, sanès, sampun), the numbers and the conjunctions;
 - every bound lexeme: the active's nasal prefix (`av`), the passive's di- and dipun-, dak- and kok-, the definite -é
-  and -ipun, the possessors -ku and -mu, the commands -a and -en, and the heads of derived words (-i, -aké, -aken,
-  -an: each derived word is a lexeme of its own, open, taught in the vocabulary phase);
+  and -ipun, the possessors -ku and -mu, the commands -a and -en, the irrealis -a, ke-, ka- and -in-, and the heads of derived words (-i, -aké, -aken,
+  taught in cf13, and -an; a derived word that is a lexeme of its own is open, taught in the vocabulary phase);
 - 38 words counted with them as in the other closed-first tracks (`also`): the pronominal adverbs of place and manner
   (kéné, kono, kana, ngendi, piyé and their krama), the words of time (saiki, mengko, sésuk, wingi, kapan) and of
   degree and quantity (akèh, banget, mung), ana and wonten (there is), uga, banjur. Each is a word of its own in
@@ -27,10 +27,10 @@
 
 ## The track
 
-`courses/jv/course.yaml` `tracks: [closed-first]`: twelve units of its own (`courses/jv/units/cf01.yaml` …
-`cf12.yaml`), 51 lessons and 412 sentences, no stories, and 256 gate sentences (ADR 0173). Written by the course's
+`courses/jv/course.yaml` `tracks: [closed-first]`: thirteen units of its own (`courses/jv/units/cf01.yaml` …
+`cf13.yaml`), 57 lessons, no stories, and gate sentences (ADR 0173). Written by the course's
 generator (reference library: `nabu/notes/jv/generator`: `gen.py <repo> closed-first` over `specs/cf01.txt` …
-`cf12.txt`, one line a sentence,
+`cf13.txt`, one line a sentence,
 written once by its concepts and spelled in each level it is taught in), which asks @nabu/core for every word
 (`realise-token`, `spell`) before it writes a unit. Every unit teaches its words in ngoko and krama together: a lesson
 that brings in aku brings in kula.
@@ -49,13 +49,14 @@ that brings in aku brings in kula.
 | cf10 | the bare active (tuku, tumbas); the passive di- (ngoko) and dipun- (krama); dak-, done by me, and kok-, done by you (ngoko) |
 | cf11 | and (lan), but (nanging), or (utawa, utawi), also (uga, ugi); because (amarga, amargi), if (yèn, menawi), then (banjur, lajeng); very (banget, sanget), only (mung, namung); who, which (sing, ingkang); for (kanggo, kangge) |
 | cf12 | commands, ngoko only: the active's -a (mangana, tukua) and the passive's -en, -nen (panganen, wacanen, tukunen); krama's mangga with the passive (mangga dipundhahar) |
+| cf13 | -aké, -aken and -i on any verb; the irrealis -a (tukua); ke-, happened to it (kewaca); the formal ka- and the literary -in- (kawaos, winaca); the doubled verb with a changed vowel (bola-bali) |
 
-Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): twelve units, 72 lessons, 602 sentences and 193
-gate sentences, the main track's lessons, each with the main track's story: cv01 greetings and the family (most of u01's lessons and
+Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): thirteen units with gate
+sentences, the main track's lessons, each with the main track's story: cv01 greetings and the family (most of u01's lessons and
 u02's, u02's story), cv02 food and drink (u03), cv03 home and town (u04), cv04 the day (u05), cv05 the market (u06), cv06 plans
 (u07), cv07 done to it (u08), cv08 asking and telling and a visit (u09's and u10's lessons, u10's story), cv09 what is
 around us (u11), cv10 times and the small words (u12), cv11 doing for others, the derived verbs and nouns (u13),
-cv12 commands on them (u14).
+cv12 commands on them (u14), cv13 if and by accident (u15).
 
 The open words the closed phase needs (the compiler's `track.open-lexeme` list, 66): greetings and names, people and
 things (guru, murid, buku, tas, sekolah, omah and griya, pasar and peken), a few adjectives in both levels (cilik,
@@ -64,10 +65,8 @@ teka, rawuh; mangan, nedha, dhahar; turu, tilem, saré; maca, maos; tuku, tumbas
 
 ## Not taught yet
 
-- **The irrealis -a** beyond the command, and the suffixes as rules a learner applies to a word never met with them
-  (each derived word is a lexeme, taught where a lesson writes it; docs/rules/jv.md).
-- **ka- and -in-**, the literary passive, and the passive with its agent named by déning (dipun- … déning).
-- **The reflexive and reciprocal** (dhéwé, piyambak; -an … -an), and the doubled verb with its changed vowel.
+- **The passive** with its agent named by déning (dipun- … déning).
+- **The reflexive and reciprocal** (dhéwé, piyambak; -an … -an).
 - **Krama inggil's pronouns of the third person beside a name** (panjenenganipun Pak Lurah) and the address words
   beyond Pak, Bu, Mas, Mbak and Simbah (Dhik, Ndara).
 
@@ -161,6 +160,17 @@ teka, rawuh; mangan, nedha, dhahar; turu, tilem, saré; maca, maos; tuku, tumbas
 | bound | di |  |  | passive: done (by him, her, them or someone) | cf10 | jv.cf10.passive |
 | bound | dipun |  |  | passive, in krama: done (by him, her, them or someone) | cf10 | jv.cf10.passive |
 | bound | kok |  |  | done by you (ngoko) | cf10 | jv.cf10.byyou |
+| bound | pass.kr |  |  | passive, in krama, after the doer's word: the bare verb (bukunipun kula waos, sampéyan tumbas) | cf10 | jv.cf10.byme |
+| bound | imp |  |  | -a: a command (do it!), on the active or a verb with no voice (ngoko) | cf12 | jv.cf12.do |
+| bound | imp.pass |  |  | -en, -nen: a command about the thing done (eat it!), with no prefix (ngoko) | cf12 | jv.cf12.eatit |
+| bound | ake |  |  | -aké, -kaké: makes a verb of doing for someone, or of making something do (causative, ngoko) | cf13 | jv.cf13.for |
+| bound | aken |  |  | -aken, -kaken: makes a verb of doing for someone, or of making something do (causative, krama) | cf13 | jv.cf13.for |
+| bound | dwi |  |  | doubled with a changed vowel: over and over, back and forth (mloka-mlaku, bola-bali) | cf13 | jv.cf13.again |
+| bound | i |  |  | -i, -ni: makes a verb of doing to, at or for a place or person (locative) | cf13 | jv.cf13.for |
+| bound | in |  |  | -in-: passive, literary, after the first consonant (tinulis, written; ginawé, made) | cf13 | jv.cf13.literary |
+| bound | irr |  |  | -a: would, were to, even if (irrealis, ngoko) | cf13 | jv.cf13.if |
+| bound | ka |  |  | ka-: passive, formal (kaserat, written; katampi, received) | cf13 | jv.cf13.formal |
+| bound | ke |  |  | ke-: happens to it, unmeant or as it can (kegawa, carried along; kecekel, caught) | cf13 | jv.cf13.accident |
 | VERB | ana | ana ꦲꦤ | ngoko | there is; be (somewhere) | cf03 | jv.cf03.the |
 | ADV | piye | piyé ꦥꦶꦪꦺ | ngoko | how | cf03 | jv.cf03.how |
 | ADV | pripun | pripun ꦥꦿꦶꦥꦸꦤ꧀ | krama | how | cf03 | jv.cf03.how |

@@ -327,7 +327,7 @@ describe("player", () => {
   it("asks an adaptive test as its answers decide (placement, ADR 0077)", () => {
     const test = placementTest(course, 4).test;
     const units = test.blocks.map((b) => b.id);
-    const unitOf = new Map(course.units.flatMap((u) => u.sentences.map((x) => [x.id, u.id] as const)));
+    const unitOf = new Map(course.units.flatMap((u) => [...u.sentences, ...(u.gates ?? [])].map((x) => [x.id, u.id] as const)));
     // A learner who knows the first two units.
     const knows = (ex: Exercise): boolean => units.indexOf(unitOf.get(ex.item) ?? "") < 2;
     const [s0] = start("placement", runTest(test, new Map()).next, { adaptive: test });
@@ -962,6 +962,18 @@ describe("a Chaghatay word read in its sentence, by choice (ADR 0131)", () => {
       expect(options.every((o) => capital(o) === capital(answer)), ex.id).toBe(true);
       expect(isCorrect(gradeExercise(ex, rightAnswer(ex), grader).verdict), ex.id).toBe(true);
     }
+  });
+});
+
+describe("a Cantonese word's Jyutping typed, once read right by choice (ADR 0131, #641)", () => {
+  const yue = loadCourse("yue");
+  const planned = (state: ReturnType<typeof emptyLearnerState>) =>
+    lessonNodes(yue).slice(0, 8).flatMap((n) => plan(yue, state, { mode: "lesson", node: n.node.id }, { now: "2026-03-01T08:00:00.000Z", seed: 3 }).exercises);
+
+  it("is planned only for words whose reading the learner has shown", () => {
+    expect(planned(emptyLearnerState()).filter((ex) => ex.template === "transcribe")).toEqual([]);
+    const shown = { ...emptyLearnerState(), shown: Object.fromEntries(allLexemes(yue).map((k) => [`${k.id}|read-script|${yue.orthography}`, "2026-02-01"])) };
+    expect(planned(shown).filter((ex) => ex.template === "transcribe").length).toBeGreaterThan(0);
   });
 });
 

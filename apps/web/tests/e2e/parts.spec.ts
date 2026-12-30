@@ -6,6 +6,7 @@
  *   refused, and the word as the sentence writes it is right.
  * - whole-parts: a part too many is wrong, and the feedback says the word's parts as well as marking
  *   their tiles; the word's own parts, picked in any order, are right.
+ * - word-build (ADR 0172 §4): a word the course never writes, from its parts alone, in the two courses that ask it.
  */
 import { cardGallery, type Exercise } from "@nabu/core/lesson";
 import { surfaceOf } from "@nabu/core/text";
@@ -117,5 +118,38 @@ for (const [id, orthography] of COURSES) {
     await expect(feedback).toHaveAttribute("data-verdict", "CORRECT");
     await expect(feedback.locator("[data-parts]")).toHaveCount(0);
     expect(errors).toEqual([]);
+  });
+}
+
+for (const [id, orthography] of [
+  ["uz", "uz-Latn/standard"],
+  ["chg", "chg-Arab/standard"],
+] as const) {
+  test(`${id}: a word the course never writes is built from its parts`, async ({ page }, info) => {
+    const mode = info.project.name as Mode;
+    const ex = cardGallery(loadCourse(id, orthography), 7).find((c) => c.template === "word-build")?.exercise;
+    if (ex?.template !== "word-build") throw new Error(`${id}'s gallery has a word-build card`);
+    await tryCard(page, id, orthography, "word-build");
+    const player = page.locator("[data-lesson-player]");
+    await expect(player.locator("[data-parts]")).toHaveAttribute("dir", directionOf(ex.whole.lang));
+    await expect(player.locator("[data-parts] [data-part]")).toHaveCount(ex.wordParts.length);
+    await expect(player.locator("[data-answer-input]")).toBeFocused();
+    expect(await seriousAxeViolations(page)).toEqual([]);
+    await answer(page, ex, mode);
+    await expect(player.locator("[data-feedback]")).toHaveAttribute("data-verdict", "CORRECT");
+    expect(await seriousAxeViolations(page)).toEqual([]);
+  });
+
+  test(`${id}: a word is told apart from what it is not`, async ({ page }, info) => {
+    const mode = info.project.name as Mode;
+    const ex = cardGallery(loadCourse(id, orthography), 7).find((c) => c.template === "tell-apart")?.exercise;
+    if (ex?.template !== "tell-apart") throw new Error(`${id}'s gallery has a tell-apart card`);
+    await tryCard(page, id, orthography, "tell-apart");
+    const player = page.locator("[data-lesson-player]");
+    await expect(player.locator("[data-parts] [data-part]")).toHaveCount(ex.wordParts.length);
+    expect(await seriousAxeViolations(page)).toEqual([]);
+    await answer(page, ex, mode);
+    await expect(player.locator("[data-feedback]")).toHaveAttribute("data-verdict", "CORRECT");
+    expect(await seriousAxeViolations(page)).toEqual([]);
   });
 }

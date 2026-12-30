@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-12
+- Amended by: [0120](0120-where-to-go-next.md) (Where to go next: Home continues, and the course page opens at Continue)
 - Amends: [0044](0044-gamification-and-notifications.md) (when reminders come, the caps), gameplan §12.6 ("the median of their recent session start times")
 
 ## Context

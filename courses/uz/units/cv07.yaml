@@ -1609,9 +1609,11 @@ sentences:
   forms:
     uz-Latn/standard:
       text: Men uxladim, chunki charchadim.
-      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: uxladim, lexemes: [{lexeme: uxlamoq, surface: uxla, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg,
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: uxladim, lexemes: [{lexeme: uxlamoq, surface: uxla, base: true, n: 2}, {lexeme: past, surface: di}, {lexeme: past-1sg,
               surface: m}]}, {surface: chunki, lexeme: chunki}, {surface: charchadim, lexemes: [{lexeme: charchamoq, surface: charcha, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
-      reverse: Men uxladim, chunki charchadim
+      reverse: |-
+        Men uxladim, chunki charchadim
+        uxladim, chunki charchadim
     uz-Cyrl/standard:
       text: Мен ухладим, чунки чарчадим.
       tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ухладим, lexemes: [{lexeme: uxlamoq, surface: ухла, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg,
@@ -1749,12 +1751,16 @@ sentences:
       text: Bu piyoz doʻstim uchun.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: piyoz, lexemes: [{lexeme: piyoz, base: true}, {lexeme: nom}]}, {surface: doʻstim, lexemes: [{lexeme: dost, surface: doʻst,
               base: true}, {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}, {surface: uchun, lexeme: uchun}]
-      reverse: Bu piyoz doʻstim uchun
+      reverse: |-
+        Bu piyoz doʻstim uchun
+        Shu piyoz doʻstim uchun
     uz-Cyrl/standard:
       text: Бу пиёз дўстим учун.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: пиёз, lexemes: [{lexeme: piyoz, base: true}, {lexeme: nom}]}, {surface: дўстим, lexemes: [{lexeme: dost, surface: дўст,
               base: true}, {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}, {surface: учун, lexeme: uchun}]
-      reverse: Бу пиёз дўстим учун
+      reverse: |-
+        Бу пиёз дўстим учун
+        Шу пиёз дўстим учун
   translations:
     en: This onion is for my friend.
   provenance:
@@ -1934,6 +1940,25 @@ sentences:
     en: I (get|will get) up early.
   provenance:
     author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv07.86
+  node: uz.cv07.last-year
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Doʻstim bugun bunda.
+      tokens: [{surface: Doʻstim, lexemes: [{lexeme: dost, surface: Doʻst, base: true}, {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}, {surface: bugun, lexeme: bugun}, {surface: bunda, lexemes: [{lexeme: bu,
+              surface: bun, base: true}, {lexeme: loc, surface: da}]}]
+      reverse: Doʻstim bugun bunda
+    uz-Cyrl/standard:
+      text: Дўстим бугун бунда.
+      tokens: [{surface: Дўстим, lexemes: [{lexeme: dost, surface: Дўст, base: true}, {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}, {surface: бугун, lexeme: bugun}, {surface: бунда, lexemes: [{lexeme: bu,
+              surface: бун, base: true}, {lexeme: loc, surface: да}]}]
+      reverse: Дўстим бугун бунда
+  translations:
+    en: My friend is here today.
+  provenance:
+    author: llm:claude@uz-gates-v2
     status: draft
 stories:
 - id: uz.story.cv07

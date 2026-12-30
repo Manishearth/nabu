@@ -84,11 +84,12 @@ sentences:
     mr-Deva/standard:
       text: आम्ही गणपतीची पूजा करतो.
       tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: गणपतीची, lexemes: [{lexeme: ganpati, surface: गणपती, base: true}, {lexeme: obl.sg},
-            {lexeme: ca, surface: ची}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: gaṇpatīcī}}, {surface: पूजा, lexemes: [{lexeme: puja, base: true}, {lexeme: dir.sg}],
-          readings: {marathi-transcription: pūjā}}, {surface: करतो, lexemes: [{lexeme: kar, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: karto}}]
+            {lexeme: ca, surface: ची}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: gaṇpatīčī}}, {surface: पूजा, lexemes: [{lexeme: puja, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: pūǰā}}, {surface: करतो, lexemes: [{lexeme: kar, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: karto}}]
       reverse: |-
         आम्ही गणपतीची पूजा करतो.
         आपण गणपतीची पूजा करतो.
+        गणपतीची पूजा करतो.
   translations:
     en: We (worship Ganpati|do Ganpati's puja|do the puja of Ganpati).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -102,6 +103,7 @@ sentences:
       reverse: |-
         दिवाळीत आम्ही दिवे लावतो.
         दिवाळीत आपण दिवे लावतो.
+        दिवाळीत दिवे लावतो.
   translations:
     en: (At|During|On) Diwali we light lamps.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -112,7 +114,7 @@ sentences:
       text: आम्ही सगळे एकत्र जेवतो.
       tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: सगळे, lexemes: [{lexeme: sagla, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {
             marathi-transcription: sagḷe}}, {surface: एकत्र, lexeme: ekatra, readings: {marathi-transcription: ekatra}}, {surface: जेवतो, lexemes: [{lexeme: jev, base: true}, {lexeme: prs}, {lexeme: 1pl}],
-          readings: {marathi-transcription: jevto}}]
+          readings: {marathi-transcription: ǰevto}}]
       reverse: |-
         आम्ही सगळे एकत्र जेवतो.
         आपण सगळे एकत्र जेवतो.
@@ -269,7 +271,7 @@ sentences:
       text: मला घरी जायला पाहिजे.
       tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: घरी, lexeme: ghari, readings: {
             marathi-transcription: gharī}}, {surface: जायला, lexemes: [{lexeme: ja, base: true}, {lexeme: sup}], readings: {marathi-transcription: jāylā}}, {surface: पाहिजे, lexeme: pahije, readings: {
-            marathi-transcription: pāhije}}]
+            marathi-transcription: pāhiǰe}}]
       reverse: मला घरी जायला पाहिजे.
   translations:
     en: I (have to|must|need to|should) go home.
@@ -282,7 +284,10 @@ sentences:
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: pustak}}, {surface: वाचायला, lexemes: [{lexeme: vac, base: true}, {lexeme: sup}], readings: {marathi-transcription: vācāylā}}, {surface: बसली, lexemes: [{lexeme: bas,
               base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: baslī}}]
-      reverse: ती पुस्तक वाचायला बसली.
+      reverse: |-
+        ती पुस्तक वाचायला बसली.
+        पुस्तक वाचायला बसली.
+        ही पुस्तक वाचायला बसली.
   translations:
     en: She sat [down] to read (a|the) book.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -291,7 +296,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही जेवून मंदिरात जाऊ.
-      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: जेवून, lexemes: [{lexeme: jev, base: true}, {lexeme: cvb}], readings: {marathi-transcription: jevūn}},
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: जेवून, lexemes: [{lexeme: jev, base: true}, {lexeme: cvb}], readings: {marathi-transcription: ǰevūn}},
         {surface: मंदिरात, lexemes: [{lexeme: mandir, surface: मंदिरा, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: maṁdirāt}}, {surface: जाऊ, lexemes: [{
               lexeme: ja, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: jāū}}]
       reverse: |-
@@ -307,9 +312,12 @@ sentences:
     mr-Deva/standard:
       text: ती पूजा करून घरी आली.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: पूजा, lexemes: [{lexeme: puja, base: true}, {lexeme: dir.sg}], readings: {
-            marathi-transcription: pūjā}}, {surface: करून, lexemes: [{lexeme: kar, base: true}, {lexeme: cvb}], readings: {marathi-transcription: karūn}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}},
+            marathi-transcription: pūǰā}}, {surface: करून, lexemes: [{lexeme: kar, base: true}, {lexeme: cvb}], readings: {marathi-transcription: karūn}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}},
         {surface: आली, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: ālī}}]
-      reverse: ती पूजा करून घरी आली.
+      reverse: |-
+        ती पूजा करून घरी आली.
+        पूजा करून घरी आली.
+        ही पूजा करून घरी आली.
   translations:
     en: (After the puja|After doing the puja|Having done the puja), she came home.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -318,7 +326,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी चहा पिऊन निघेन.
-      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}},
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}},
         {surface: पिऊन, lexemes: [{lexeme: pi, base: true}, {lexeme: cvb}], readings: {marathi-transcription: piūn}}, {surface: निघेन, lexemes: [{lexeme: nigh, base: true}, {lexeme: fut}, {lexeme: 1sg}],
           readings: {marathi-transcription: nighen}}]
       reverse: |-
@@ -361,11 +369,12 @@ sentences:
       text: ते परत येऊन जेवले.
       tokens: [{surface: ते, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: te}}, {surface: परत, lexeme: parat, readings: {marathi-transcription: parat}},
         {surface: येऊन, lexemes: [{lexeme: ye, base: true}, {lexeme: cvb}], readings: {marathi-transcription: yeūn}}, {surface: जेवले, lexemes: [{lexeme: jev, base: true}, {lexeme: pst}, {lexeme: m}, {
-              lexeme: 3pl}], readings: {marathi-transcription: jevle}}]
+              lexeme: 3pl}], readings: {marathi-transcription: ǰevle}}]
       reverse: |-
         ते परत येऊन जेवले.
         त्या परत येऊन जेवल्या.
         ती परत येऊन जेवली.
+        परत येऊन जेवले.
   translations:
     en: They came back and (ate|had a meal|had dinner|had lunch).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -378,7 +387,7 @@ sentences:
       text: हे मोदक तुमच्यासाठी आहेत.
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}],
           readings: {marathi-transcription: modak}}, {surface: तुमच्यासाठी, lexemes: [{lexeme: tumca, surface: तुमच्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: sathi, surface: साठी}], readings: {
-            marathi-transcription: tumcyāsāṭhī}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+            marathi-transcription: tumčyāsāṭhī}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: हे मोदक तुमच्यासाठी आहेत.
   translations:
     en: These modaks are for you.
@@ -389,7 +398,7 @@ sentences:
     mr-Deva/standard:
       text: आईने माझ्यासाठी लाडू केले.
       tokens: [{surface: आईने, lexemes: [{lexeme: ai, surface: आई, base: true}, {lexeme: obl.sg}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: āīne}}, {surface: माझ्यासाठी, lexemes: [{
-              lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: sathi, surface: साठी}], readings: {marathi-transcription: mājhyāsāṭhī}}, {surface: लाडू, lexemes: [{lexeme: ladu,
+              lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: sathi, surface: साठी}], readings: {marathi-transcription: māǰhyāsāṭhī}}, {surface: लाडू, lexemes: [{lexeme: ladu,
               base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: lāḍū}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3pl}], readings: {marathi-transcription: kele}}]
       reverse: आईने माझ्यासाठी लाडू केले.
   translations:
@@ -425,12 +434,13 @@ sentences:
     mr-Deva/standard:
       text: त्याने आमच्यासाठी चहा केला.
       tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}},
-        {surface: आमच्यासाठी, lexemes: [{lexeme: amca, surface: आमच्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: sathi, surface: साठी}], readings: {marathi-transcription: āmcyāsāṭhī}}, {surface: चहा,
-          lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: केला, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}],
+        {surface: आमच्यासाठी, lexemes: [{lexeme: amca, surface: आमच्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: sathi, surface: साठी}], readings: {marathi-transcription: āmčyāsāṭhī}}, {surface: चहा,
+          lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: केला, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}],
           readings: {marathi-transcription: kelā}}]
       reverse: |-
         त्याने आमच्यासाठी चहा केला.
         त्याने आपल्यासाठी चहा केला.
+        याने आमच्यासाठी चहा केला.
   translations:
     en: He made (tea|some tea) for us.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -490,7 +500,10 @@ sentences:
         {surface: आहे, lexemes: [{lexeme: as, base: true, n: 3}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: कारण, lexeme: karan, readings: {marathi-transcription: kāraṇ}},
         {surface: आज, lexeme: aj, readings: {marathi-transcription: āj}}, {surface: दिवाळी, lexemes: [{lexeme: divali, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: divāḷī}}, {surface: आहे,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ती आनंदी आहे कारण आज दिवाळी आहे.
+      reverse: |-
+        ती आनंदी आहे कारण आज दिवाळी आहे.
+        आनंदी आहे कारण आज दिवाळी आहे.
+        ही आनंदी आहे कारण आज दिवाळी आहे.
   translations:
     en: (She is|She's) happy because today is Diwali.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -614,6 +627,502 @@ sentences:
   translations:
     en: (|Please )(Wash|wash) the clothes(|, please).
   provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.u10.50
+  node: mr.u10.because
+  gate: true
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी कॉफी आणायला जातो.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: कॉफी, lexemes: [{lexeme: kophi, base: true}, {lexeme: dir.sg}], readings: {
+            marathi-transcription: kôphī}}, {surface: आणायला, lexemes: [{lexeme: an, surface: आणा, base: true}, {lexeme: sup, surface: यला}], readings: {marathi-transcription: āṇāylā}}, {surface: जातो,
+          lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: jāto}}]
+      reverse: |-
+        मी कॉफी आणायला जातो.
+        कॉफी आणायला जातो.
+  translations:
+    en: (I go to bring (coffee|the coffee)|I am going to bring (coffee|the coffee)|I'm going to bring (coffee|the coffee)).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.53
+  node: mr.u10.because
+  gate: true
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी घरी पळायला जातो.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: पळायला,
+          lexemes: [{lexeme: pal, surface: पळा, base: true}, {lexeme: sup, surface: यला}], readings: {marathi-transcription: paḷāylā}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs},
+            {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: jāto}}]
+      reverse: |-
+        मी घरी पळायला जातो.
+        घरी पळायला जातो.
+  translations:
+    en: (I go to run home|I am going to run home|I'm going to run home).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.82
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: राहुल फूल पाहून घरी आला.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: फूल, lexemes: [{lexeme: phul, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: phūl}}, {surface: पाहून, lexemes: [{lexeme: pah, surface: पाहू, base: true}, {lexeme: cvb, surface: न}], readings: {marathi-transcription: pāhūn}}, {surface: घरी,
+          lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: आला, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: ālā}}]
+      reverse: राहुल फूल पाहून घरी आला.
+  translations:
+    en: Rahul saw (the flower|a flower) and came home.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.91
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: तो दिवा लावतो.
+      tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: दिवा, lexemes: [{lexeme: diva, surface: दिव,
+              base: true}, {lexeme: dir.sg, surface: ा}], readings: {marathi-transcription: divā}}, {surface: लावतो, lexemes: [{lexeme: lav, surface: लाव, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg,
+              surface: ो}, {lexeme: m}], readings: {marathi-transcription: lāvto}}]
+      reverse: |-
+        तो दिवा लावतो.
+        दिवा लावतो.
+        हा दिवा लावतो.
+  translations:
+    en: (He lights (the lamp|a lamp)|He is lighting (the lamp|a lamp)).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.195
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: हा चहा मुलांसाठी आहे.
+      tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: चहा, lexemes: [{lexeme: caha, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: मुलांसाठी, lexemes: [{lexeme: mul, base: true}, {lexeme: obl.pl}, {lexeme: sathi}], readings: {marathi-transcription: mulāṁsāṭhī}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हा चहा मुलांसाठी आहे.
+  translations:
+    en: This tea is for the children.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.202
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: मुले पांढऱ्या टेबलांजवळ खेळतात.
+      tokens: [{surface: मुले, lexemes: [{lexeme: mul, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mule}}, {surface: पांढऱ्या, lexemes: [{lexeme: pandhra, surface: पांढऱ, base: true},
+            {lexeme: obl.pl, surface: ्या}, {lexeme: n}], readings: {marathi-transcription: pāṁḍhryā}}, {surface: टेबलांजवळ, lexemes: [{lexeme: tebal, base: true}, {lexeme: obl.pl}, {lexeme: javal}], readings: {
+            marathi-transcription: ṭebalāṁjavaḷ}}, {surface: खेळतात, lexemes: [{lexeme: khel, surface: खेळ, base: true}, {lexeme: prs, surface: ता}, {lexeme: 3pl, surface: त}], readings: {marathi-transcription: kheḷtāt}}]
+      reverse: मुले पांढऱ्या टेबलांजवळ खेळतात.
+  translations:
+    en: (The children play near the white tables|The children are playing near the white tables).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.233
+  node: mr.u10.because
+  gate: true
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    mr-Deva/standard:
+      text: मी दिवा लावते.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: दिवा, lexemes: [{lexeme: diva, surface: दिव, base: true}, {lexeme: dir.sg,
+              surface: ा}], readings: {marathi-transcription: divā}}, {surface: लावते, lexemes: [{lexeme: lav, surface: लाव, base: true}, {lexeme: prs, surface: त}, {lexeme: 1sg, surface: े}, {lexeme: f}],
+          readings: {marathi-transcription: lāvte}}]
+      reverse: |-
+        मी दिवा लावते.
+        दिवा लावते.
+  translations:
+    en: (I light (the lamp|a lamp)|I am lighting (the lamp|a lamp)).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.245
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: राहुल भात खाऊन घरी आला.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true, n: 1, head: 5, rel: nsubj}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: भात, lexemes: [{lexeme: bhat, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: bhāt}}, {surface: खाऊन, lexemes: [{lexeme: kha, base: true}, {lexeme: cvb}], readings: {marathi-transcription: khāūn}}, {surface: घरी, lexeme: ghari, readings: {
+            marathi-transcription: gharī}}, {surface: आला, lexemes: [{lexeme: ye, base: true, n: 5}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: ālā}}]
+      reverse: राहुल भात खाऊन घरी आला.
+  translations:
+    en: Rahul ate (rice|the rice) and came home.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.259
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: मुले हिरव्या टेबलांजवळ खेळतात.
+      tokens: [{surface: मुले, lexemes: [{lexeme: mul, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mule}}, {surface: हिरव्या, lexemes: [{lexeme: hirva, surface: हिरव, base: true},
+            {lexeme: obl.pl, surface: ्या}, {lexeme: n}], readings: {marathi-transcription: hirvyā}}, {surface: टेबलांजवळ, lexemes: [{lexeme: tebal, base: true}, {lexeme: obl.pl}, {lexeme: javal}], readings: {
+            marathi-transcription: ṭebalāṁjavaḷ}}, {surface: खेळतात, lexemes: [{lexeme: khel, surface: खेळ, base: true}, {lexeme: prs, surface: ता}, {lexeme: 3pl, surface: त}], readings: {marathi-transcription: kheḷtāt}}]
+      reverse: मुले हिरव्या टेबलांजवळ खेळतात.
+  translations:
+    en: (The children play near the green tables|The children are playing near the green tables).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.261
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: राहुल घरी पळून घरी आला.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}},
+        {surface: पळून, lexemes: [{lexeme: pal, surface: पळू, base: true}, {lexeme: cvb, surface: न}], readings: {marathi-transcription: paḷūn}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}},
+        {surface: आला, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: ālā}}]
+      reverse: राहुल घरी पळून घरी आला.
+  translations:
+    en: Rahul ran home and came home.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.285
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आजी दिवा लावते.
+      tokens: [{surface: आजी, lexemes: [{lexeme: aji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āǰī}}, {surface: दिवा, lexemes: [{lexeme: diva, surface: दिव, base: true}, {lexeme: dir.sg,
+              surface: ा}], readings: {marathi-transcription: divā}}, {surface: लावते, lexemes: [{lexeme: lav, surface: लाव, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: े}, {lexeme: f}],
+          readings: {marathi-transcription: lāvte}}]
+      reverse: आजी दिवा लावते.
+  translations:
+    en: (Grandmother lights (the lamp|a lamp)|Grandmother is lighting (the lamp|a lamp)).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.399
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: मुले पिवळ्या दारांजवळ खेळतात.
+      tokens: [{surface: मुले, lexemes: [{lexeme: mul, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mule}}, {surface: पिवळ्या, lexemes: [{lexeme: pivla, surface: पिवळ, base: true},
+            {lexeme: obl.pl, surface: ्या}, {lexeme: n}], readings: {marathi-transcription: pivḷyā}}, {surface: दारांजवळ, lexemes: [{lexeme: dar, base: true}, {lexeme: obl.pl}, {lexeme: javal}], readings: {
+            marathi-transcription: dārāṁjavaḷ}}, {surface: खेळतात, lexemes: [{lexeme: khel, surface: खेळ, base: true}, {lexeme: prs, surface: ता}, {lexeme: 3pl, surface: त}], readings: {marathi-transcription: kheḷtāt}}]
+      reverse: मुले पिवळ्या दारांजवळ खेळतात.
+  translations:
+    en: (The children play near the yellow doors|The children are playing near the yellow doors).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.418
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: हा चहा मुलींसाठी आहे.
+      tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: चहा, lexemes: [{lexeme: caha, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: मुलींसाठी, lexemes: [{lexeme: mulgi, surface: मुलीं, base: true}, {lexeme: obl.pl}, {lexeme: sathi, surface: साठी}], readings: {
+            marathi-transcription: mulīṁsāṭhī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हा चहा मुलींसाठी आहे.
+  translations:
+    en: This tea is for the girls.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.424
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: हे हिरवे फूल आहे.
+      tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: हिरवे, lexemes: [{lexeme: hirva, surface: हिरव,
+              base: true}, {lexeme: dir.sg, surface: े}, {lexeme: n}], readings: {marathi-transcription: hirve}}, {surface: फूल, lexemes: [{lexeme: phul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: phūl}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: |-
+        हे हिरवे फूल आहे.
+        ते हिरवे फूल आहे.
+  translations:
+    en: (This is a green flower|This's a green flower|It is a green flower|It's a green flower).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.453
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: हा चहा मुलांसाठी आहे.
+      tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: चहा, lexemes: [{lexeme: caha, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: मुलांसाठी, lexemes: [{lexeme: mulga, surface: मुलां, base: true}, {lexeme: obl.pl}, {lexeme: sathi, surface: साठी}], readings: {
+            marathi-transcription: mulāṁsāṭhī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हा चहा मुलांसाठी आहे.
+  translations:
+    en: This tea is for the boys.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.478
+  node: mr.u10.because
+  gate: true
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी फूल आणायला जातो.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: फूल, lexemes: [{lexeme: phul, base: true}, {lexeme: dir.sg}], readings: {
+            marathi-transcription: phūl}}, {surface: आणायला, lexemes: [{lexeme: an, surface: आणा, base: true}, {lexeme: sup, surface: यला}], readings: {marathi-transcription: āṇāylā}}, {surface: जातो, lexemes: [
+            {lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: jāto}}]
+      reverse: |-
+        मी फूल आणायला जातो.
+        फूल आणायला जातो.
+  translations:
+    en: (I go to bring (the flower|a flower)|I am going to bring (the flower|a flower)|I'm going to bring (the flower|a flower)).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.498
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आज आम्ही बागेत खेळू.
+      tokens: [{surface: आज, lexeme: aj, readings: {marathi-transcription: āj}}, {surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: बागेत,
+          lexemes: [{lexeme: bag, surface: बागे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: bāget}}, {surface: खेळू, lexemes: [{lexeme: khel, surface: खेळ,
+              base: true}, {lexeme: 1pl, surface: ू}, {lexeme: fut}], readings: {marathi-transcription: kheḷū}}]
+      reverse: |-
+        आज आम्ही बागेत खेळू.
+        आज बागेत खेळू.
+  translations:
+    en: (Today we will|Today we'll|We will|We'll) play in the garden(| today)
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.499
+  node: mr.u10.because
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: जरा इथे बसा.
+      tokens: [{surface: जरा, lexeme: jara, readings: {marathi-transcription: jarā}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: बसा, lexemes: [{lexeme: bas, base: true},
+            {lexeme: imp.pl}], readings: {marathi-transcription: basā}}]
+      reverse: जरा इथे बसा.
+  translations:
+    en: (|Please )(Sit|sit) here (a little|for a bit)(|, please)
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.500
+  node: mr.u10.because
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: जरा दूध द्या.
+      tokens: [{surface: जरा, lexeme: jara, readings: {marathi-transcription: jarā}}, {surface: दूध, lexemes: [{lexeme: dudh, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: dūdh}}, {
+          surface: द्या, lexemes: [{lexeme: de, base: true}, {lexeme: imp.pl}], readings: {marathi-transcription: dyā}}]
+      reverse: जरा दूध द्या.
+  translations:
+    en: (|Please )(Give|give) [me] a little milk(|, please)
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.501
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: राहुलकडे काही पुस्तके आहेत.
+      tokens: [{surface: राहुलकडे, lexemes: [{lexeme: rahul, surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: rāhulkaḍe}}, {surface: काही,
+          lexemes: [{lexeme: kahi, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāhī}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}},
+        {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: राहुलकडे काही पुस्तके आहेत.
+  translations:
+    en: Rahul has (some|a few) books
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.502
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: मला काही केळी हवी आहेत.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: काही, lexemes: [{lexeme: kahi,
+              base: true}, {lexeme: dir}], readings: {marathi-transcription: kāhī}}, {surface: केळी, lexemes: [{lexeme: kele, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: keḷī}}, {
+          surface: हवी, lexemes: [{lexeme: hava, base: true}, {lexeme: n}, {lexeme: dir.pl}], readings: {marathi-transcription: havī}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
+            {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: मला काही केळी हवी आहेत.
+  translations:
+    en: I (want|would like) (some|a few) bananas
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.503
+  node: mr.u10.because
+  gate: true
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी घरी आहे कारण पाऊस पडत आहे.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: आहे,
+          lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: कारण, lexeme: karan, readings: {marathi-transcription: kāraṇ}}, {surface: पाऊस,
+          lexemes: [{lexeme: paus-pad, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}}, {surface: पडत, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: paḍat}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: मी घरी आहे कारण पाऊस पडत आहे.
+  translations:
+    en: (I am|I'm) (at home|home) because (it is|it's) raining
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.504
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: राहुल शाळेत नाही कारण तो आजारी आहे.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true},
+            {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}},
+        {surface: कारण, lexeme: karan, readings: {marathi-transcription: kāraṇ}}, {surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}},
+        {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: |-
+        राहुल शाळेत नाही कारण तो आजारी आहे.
+        राहुल शाळेत नाही कारण आजारी आहे.
+  translations:
+    en: Rahul is not at school because (he is|he's) (ill|sick)
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.505
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: पाऊस पडत आहे, म्हणून आम्ही घरी आहोत.
+      tokens: [{surface: पाऊस, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}}, {surface: पडत, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: ipfv}],
+          readings: {marathi-transcription: paḍat}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: म्हणून, lexeme: mhanun,
+          readings: {marathi-transcription: mhaṇūn}}, {surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: घरी, lexeme: ghari, readings: {
+            marathi-transcription: gharī}}, {surface: आहोत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: āhot}}]
+      reverse: |-
+        पाऊस पडत आहे, म्हणून आम्ही घरी आहोत.
+        पाऊस पडत आहे, म्हणून घरी आहोत.
+  translations:
+    en: (It is|It's) raining, so (we are|we're) (at home|home)
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.506
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: राहुल आजारी आहे, म्हणून तो घरी आहे.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: म्हणून, lexeme: mhanun, readings: {marathi-transcription: mhaṇūn}},
+        {surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: |-
+        राहुल आजारी आहे, म्हणून तो घरी आहे.
+        राहुल आजारी आहे, म्हणून घरी आहे.
+  translations:
+    en: Rahul is (ill|sick), so (he is|he's) (at home|home)
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.507
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: सगळे मित्र आले.
+      tokens: [{surface: सगळे, lexemes: [{lexeme: sagla, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: sagḷe}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {
+              lexeme: dir.pl}], readings: {marathi-transcription: mitra}}, {surface: आले, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3pl}], readings: {marathi-transcription: āle}}]
+      reverse: सगळे मित्र आले.
+  translations:
+    en: All (|of )the friends came
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.509
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: सीमा सुद्धा येईल.
+      tokens: [{surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: सुद्धा, lexeme: suddha, readings: {marathi-transcription: suddhā}},
+        {surface: येईल, lexemes: [{lexeme: ye, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: yeīl}}]
+      reverse: सीमा सुद्धा येईल.
+  translations:
+    en: Seema will (come too|also come)
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.510
+  node: mr.u10.because
+  gate: true
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी सुद्धा चहा पितो.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: सुद्धा, lexeme: suddha, readings: {marathi-transcription: suddhā}}, {surface: चहा,
+          lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: पितो, lexemes: [{lexeme: pi, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}],
+          readings: {marathi-transcription: pito}}]
+      reverse: |-
+        मी सुद्धा चहा पितो.
+        सुद्धा चहा पितो.
+  translations:
+    en: I (also drink tea|drink tea too)
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.511
+  node: mr.u10.because
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: पूजांसाठी फुले आणा.
+      tokens: [{surface: पूजांसाठी, lexemes: [{lexeme: puja, base: true}, {lexeme: obl.pl}, {lexeme: sathi}], readings: {marathi-transcription: pūǰāṁsāṭhī}}, {surface: फुले, lexemes: [{lexeme: phul, base: true},
+            {lexeme: dir.pl}], readings: {marathi-transcription: phule}}, {surface: आणा, lexemes: [{lexeme: an, base: true}, {lexeme: imp.pl}], readings: {marathi-transcription: āṇā}}]
+      reverse: पूजांसाठी फुले आणा.
+  translations:
+    en: (|Please )(Bring|bring) flowers for the pujas(|, please)
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.512
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: मला माशाबरोबर भात आवडतो.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: माशाबरोबर, lexemes: [{lexeme: masa,
+              base: true}, {lexeme: obl.sg}, {lexeme: barobar}], readings: {marathi-transcription: māśābarobar}}, {surface: भात, lexemes: [{lexeme: bhat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāt}},
+        {surface: आवडतो, lexemes: [{lexeme: avad, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: āvaḍto}}]
+      reverse: मला माशाबरोबर भात आवडतो.
+  translations:
+    en: I like rice with fish
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.513
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: माशाचा रंग पिवळा आहे.
+      tokens: [{surface: माशाचा, lexemes: [{lexeme: masa, base: true}, {lexeme: obl.sg}, {lexeme: ca}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: māśācā}}, {surface: रंग, lexemes: [
+            {lexeme: rang, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: raṁg}}, {surface: पिवळा, lexemes: [{lexeme: pivla, surface: पिवळ, base: true}, {lexeme: dir.sg, surface: ा},
+            {lexeme: m}], readings: {marathi-transcription: pivḷā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: माशाचा रंग पिवळा आहे.
+  translations:
+    en: The fish's colour is yellow
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.514
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आजीने लाडवासाठी पीठ आणले.
+      tokens: [{surface: आजीने, lexemes: [{lexeme: aji, base: true}, {lexeme: obl.sg}, {lexeme: ne}], readings: {marathi-transcription: āǰīne}}, {surface: लाडवासाठी, lexemes: [{lexeme: ladu, base: true},
+            {lexeme: obl.sg}, {lexeme: sathi}], readings: {marathi-transcription: lāḍvāsāṭhī}}, {surface: पीठ, lexemes: [{lexeme: pith, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pīṭh}},
+        {surface: आणले, lexemes: [{lexeme: an, surface: आण, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3sg, surface: े}, {lexeme: n}], readings: {marathi-transcription: āṇle}}]
+      reverse: आजीने लाडवासाठी पीठ आणले.
+  translations:
+    en: Grandmother brought flour for the ladoo
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.516
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: राहुल दुधासाठी बाजाराला जातो.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: दुधासाठी, lexemes: [{lexeme: dudh, base: true}, {lexeme: obl.sg},
+            {lexeme: sathi}], readings: {marathi-transcription: dudhāsāṭhī}}, {surface: बाजाराला, lexemes: [{lexeme: bajar, base: true}, {lexeme: obl.sg}, {lexeme: la}], readings: {marathi-transcription: bājārālā}},
+        {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: jāto}}]
+      reverse: राहुल दुधासाठी बाजाराला जातो.
+  translations:
+    en: Rahul goes to the market for milk
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.517
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: सगळा चहा टेबलावर आहे.
+      tokens: [{surface: सगळा, lexemes: [{lexeme: sagla, surface: सगळ, base: true}, {lexeme: dir.sg, surface: ा}, {lexeme: m}], readings: {marathi-transcription: sagḷā}}, {surface: चहा, lexemes: [{lexeme: caha,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: čahā}}, {surface: टेबलावर, lexemes: [{lexeme: tebal, surface: टेबला, base: true}, {lexeme: obl.sg}, {lexeme: var, surface: वर}],
+          readings: {marathi-transcription: ṭebalāvar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: सगळा चहा टेबलावर आहे.
+  translations:
+    en: All (|of )the tea is on the table
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u10.518
+  node: mr.u10.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: सगळा भात कुठे आहे?
+      tokens: [{surface: सगळा, lexemes: [{lexeme: sagla, surface: सगळ, base: true}, {lexeme: dir.sg, surface: ा}, {lexeme: m}], readings: {marathi-transcription: sagḷā}}, {surface: भात, lexemes: [{lexeme: bhat,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāt}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: आहे, lexemes: [{lexeme: as, base: true},
+            {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: सगळा भात कुठे आहे?
+  translations:
+    en: Where is all (|of )the rice?
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
 stories:
 - id: mr.story.u10
   node: mr.u10.story
@@ -644,7 +1153,7 @@ stories:
         mr-Deva/standard:
           text: नमस्कार. तुमच्या घरात गणपती खूप सुंदर आहे.
           tokens: [{surface: नमस्कार, lexeme: namaskar, readings: {marathi-transcription: namaskār}}, {surface: तुमच्या, lexemes: [{lexeme: tumca, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {
-                marathi-transcription: tumcyā}}, {surface: घरात, lexemes: [{lexeme: ghar, surface: घरा, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: gharāt}},
+                marathi-transcription: tumčyā}}, {surface: घरात, lexemes: [{lexeme: ghar, surface: घरा, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: gharāt}},
             {surface: गणपती, lexemes: [{lexeme: ganpati, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gaṇpatī}}, {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}},
             {surface: सुंदर, lexeme: sundar, readings: {marathi-transcription: suṁdar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       translations:
@@ -655,7 +1164,7 @@ stories:
         mr-Deva/standard:
           text: धन्यवाद. आम्ही सकाळी पूजा केली.
           tokens: [{surface: धन्यवाद, lexeme: dhanyavad, readings: {marathi-transcription: dhanyavād}}, {surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: सकाळी,
-              lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: पूजा, lexemes: [{lexeme: puja, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pūjā}}, {surface: केली,
+              lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: पूजा, lexemes: [{lexeme: puja, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pūǰā}}, {surface: केली,
               lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: kelī}}]
       translations:
         en: Thank you. We did the puja in the morning.
@@ -675,12 +1184,12 @@ stories:
       forms:
         mr-Deva/standard:
           text: हे मोदक तुझ्यासाठी आहेत. माझ्या आईने मोदक केले.
-          tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, n: 1, head: 4, rel: nsubj, feats: {Gender: Masc, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}],
+          tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, n: 1, head: 5, rel: nsubj, feats: {Gender: Masc, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true, n: 2, head: 5, rel: nsubj}, {lexeme: dir.pl}],
               readings: {marathi-transcription: modak}}, {surface: तुझ्यासाठी, lexemes: [{lexeme: tuza, surface: तुझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: sathi, surface: साठी}], readings: {
-                marathi-transcription: tujhyāsāṭhī}}, {surface: आहेत, lexemes: [{lexeme: as, base: true, n: 4}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}, {surface: माझ्या, lexemes: [
-                {lexeme: maza, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: mājhyā}}, {surface: आईने, lexemes: [{lexeme: ai, surface: आई, base: true}, {lexeme: obl.sg},
-                {lexeme: ne, surface: ने}], readings: {marathi-transcription: āīne}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: modak}},
-            {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3pl}], readings: {marathi-transcription: kele}}]
+                marathi-transcription: tuǰhyāsāṭhī}}, {surface: आहेत, lexemes: [{lexeme: as, base: true, n: 5}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}, {surface: माझ्या, lexemes: [
+                {lexeme: maza, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: māǰhyā}}, {surface: आईने, lexemes: [{lexeme: ai, surface: आई, base: true}, {lexeme: obl.sg},
+                {lexeme: ne, surface: ने}], readings: {marathi-transcription: āīne}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true, n: 9, head: 10, rel: obj}, {lexeme: dir.pl}], readings: {marathi-transcription: modak}},
+            {surface: केले, lexemes: [{lexeme: kar, base: true, n: 10}, {lexeme: pst}, {lexeme: m}, {lexeme: 3pl}], readings: {marathi-transcription: kele}}]
       translations:
         en: These modaks are for you. My mother made the modaks.
   - line:
@@ -702,7 +1211,7 @@ stories:
           text: संध्याकाळी आम्ही सगळे एकत्र जेवू. तू सुद्धा थांब!
           tokens: [{surface: संध्याकाळी, lexeme: sandhyakali, readings: {marathi-transcription: saṁdhyākāḷī}}, {surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}},
             {surface: सगळे, lexemes: [{lexeme: sagla, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: sagḷe}}, {surface: एकत्र, lexeme: ekatra, readings: {marathi-transcription: ekatra}},
-            {surface: जेवू, lexemes: [{lexeme: jev, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: jevū}}, {surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}},
+            {surface: जेवू, lexemes: [{lexeme: jev, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: ǰevū}}, {surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}},
             {surface: सुद्धा, lexeme: suddha, readings: {marathi-transcription: suddhā}}, {surface: थांब, lexemes: [{lexeme: thamb, base: true}, {lexeme: imp.sg}], readings: {marathi-transcription: thāṁb}}]
       translations:
         en: In the evening we will all eat together. You stay too!

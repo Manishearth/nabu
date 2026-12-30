@@ -232,7 +232,7 @@ sentences:
     chg-Arab/standard:
       text: بو تیل ترکی.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: تیل, lexemes: [{lexeme: til, base: true}, {lexeme: nom}], readings: {schluessel: til}}, {surface: ترکی, lexemes: [{lexeme: turki, base: true}, {lexeme: nom}], readings: {schluessel: Turkī}}]
-      reverse: "بو تیل (ترکی|تورکی)\nبو تیل (ترکی\u200cدور|تورکی\u200cدور)"
+      reverse: "بو تیل (ترکی|تورکی)\nبو تیل (ترکی\u200cدور|تورکی\u200cدور)\nشو تیل (ترکی|تورکی)"
   translations:
     en: This language is Turki.
 - id: s.05.21
@@ -276,6 +276,7 @@ sentences:
       reverse: |-
         بو کتابنی اوقویمن
         من بو کتابنی اوقویمن
+        شو کتابنی اوقویمن
   translations:
     en: I (read|am reading|will read) this book.
 - id: s.05.25
@@ -453,7 +454,7 @@ sentences:
     chg-Arab/standard:
       text: بو کافر ایماس، مسلمان.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کافر, lexemes: [{lexeme: kafir, base: true}, {lexeme: nom}], readings: {schluessel: kāfir}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}, {surface: مسلمان, lexemes: [{lexeme: musulman, base: true}, {lexeme: nom}], readings: {schluessel: musulmān}}]
-      reverse: "بو کافر (ایماس|ایرماس) مسلمان\nبو کافر (ایماس|ایرماس) مسلمان\u200cدور"
+      reverse: "بو کافر (ایماس|ایرماس) مسلمان\nبو کافر (ایماس|ایرماس) مسلمان\u200cدور\nشو کافر (ایماس|ایرماس) مسلمان"
   translations:
     en: (He|She|This one) is not an unbeliever, but a Muslim.
 - id: s.05.41
@@ -476,6 +477,8 @@ sentences:
       reverse: |-
         من مونی دییمن
         مونی دییمن
+        من شونی دییمن
+        شونی دییمن
   translations:
     en: I (say|am saying) this.
   provenance:
@@ -761,6 +764,9 @@ sentences:
         بیز مونی قیلماسمیز
         بیزلار مونی قیلماسمیز
         مونی قیلماسمیز
+        بیز شونی قیلماسمیز
+        بیزلار شونی قیلماسمیز
+        شونی قیلماسمیز
   translations:
     en: We (do not|don't|will not|won't) do this.
   provenance:
@@ -838,7 +844,9 @@ sentences:
       text: بو کتابنی ال.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}},
         {surface: ال, lexemes: [{lexeme: al, base: true}, {lexeme: imp.sg}], readings: {schluessel: al}}]
-      reverse: بو کتابنی ال
+      reverse: |-
+        بو کتابنی ال
+        شو کتابنی ال
   translations:
     en: (Take|Buy) this book!
   provenance:
@@ -880,9 +888,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: سکز کتاب بار.
-      tokens: [{surface: سکز, lexeme: sakkiz, readings: {schluessel: säkkiz}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: بار, lexeme: bar,
+      tokens: [{surface: سکز, lexeme: sakkiz, n: 1, head: 2, rel: nummod, readings: {schluessel: säkkiz}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: بار, lexeme: bar,
           readings: {schluessel: bar}}]
-      reverse: سکز کتاب بار
+      reverse: |-
+        سکز کتاب بار
+        سکز کتابلار بار
   translations:
     en: There are eight books.
   provenance:
@@ -896,7 +906,7 @@ sentences:
       text: "بو کتاب تولا یخشی\u200cدور."
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: تولا, lexeme: tola,
           readings: {schluessel: tola}}, {surface: "یخشی\u200cدور", lexemes: [{lexeme: yakhshi, surface: "یخشی\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: yaḫši·dur}}]
-      reverse: "بو کتاب تولا یخشی\u200cدور"
+      reverse: "بو کتاب تولا یخشی\u200cدور\nشو کتاب تولا یخشی\u200cدور"
   translations:
     en: This book is very good.
   provenance:
@@ -908,8 +918,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اوچ کتاب.
-      tokens: [{surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}]
-      reverse: اوچ کتاب
+      tokens: [{surface: اوچ, lexeme: uch, n: 1, head: 2, rel: nummod, readings: {schluessel: üč}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kitāb}}]
+      reverse: |-
+        اوچ کتاب
+        اوچ کتابلار
   translations:
     en: Three books.
   provenance:
@@ -921,9 +933,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: یتی کتاب بار.
-      tokens: [{surface: یتی, lexeme: yatti, readings: {schluessel: yätti}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: بار, lexeme: bar,
+      tokens: [{surface: یتی, lexeme: yatti, n: 1, head: 2, rel: nummod, readings: {schluessel: yätti}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: بار, lexeme: bar,
           readings: {schluessel: bar}}]
-      reverse: یتی کتاب بار
+      reverse: |-
+        یتی کتاب بار
+        یتی کتابلار بار
   translations:
     en: There are seven books.
   provenance:

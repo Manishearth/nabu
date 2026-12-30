@@ -9,23 +9,22 @@ import dataclasses
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from nabu import yamlio
 from nabu.analyzers import analyzers_by_tool
 from nabu.compiler import compile_course, load_profiles
 from nabu.forms import Site
 from nabu.lexicon import load_language
 from nabu.paradigms import Refused, cell_key, cells_of, in_script, token_cell, written_affixes
+from nabu.paths import LANGUAGES
 
-from .conftest import FIXTURES, ROOT, CoreCli
+from .conftest import FIXTURES, CoreCli, compiled_course
 
 PROFILES = load_profiles()
 ANALYZERS = analyzers_by_tool()
 ORTH = "apc-Latn/arabizi"
 PAST_1SG = {"Aspect": "Perf", "Number": "Sing", "Person": "1"}
 #: The fixture pinning shereb's past 1sg as the rules give it (make_lint_fixtures `_apc_redundant`).
-BASE: dict[str, Any] = yaml.safe_load(
+BASE: dict[str, Any] = yamlio.load(
     (FIXTURES / "lints" / "form.redundant.yaml").read_text(encoding="utf-8")
 )
 
@@ -112,7 +111,7 @@ def test_principal_parts(core_cli: CoreCli, tmp_path: Path) -> None:
 
 def test_a_language_without_rules_has_no_paradigms(core_cli: CoreCli, tmp_path: Path) -> None:
     compiled = _compile(
-        core_cli, tmp_path, yaml.safe_load((FIXTURES / "clean.yaml").read_text(encoding="utf-8"))
+        core_cli, tmp_path, yamlio.load((FIXTURES / "clean.yaml").read_text(encoding="utf-8"))
     )
     lexicon = compiled.lexicon.model_dump(mode="json", by_alias=True, exclude_none=True)
     assert "cells" not in lexicon
@@ -122,7 +121,7 @@ def test_a_language_without_rules_has_no_paradigms(core_cli: CoreCli, tmp_path: 
 def test_a_spelling_outside_the_script_is_not_shipped(core_cli: CoreCli, tmp_path: Path) -> None:
     """A form whose Arabizi spelling keeps an Arabic letter (no `spell` rule for it) is null in
     the paradigm and reported (`form.spelling-script`), never shipped."""
-    course = yaml.safe_load(
+    course = yamlio.load(
         (FIXTURES / "lints" / "form.spelling-script.yaml").read_text(encoding="utf-8")
     )
     path = tmp_path / "course.yaml"
@@ -170,8 +169,8 @@ def test_a_token_s_affix_lexemes_give_its_cell() -> None:
     I, with the finite form the past brings; a predicate's -man brings its person to the noun
     (uydaman), which no NOUN cell keeps (a noun's dimensions hold no Person, and no lexeme brings
     its Number alone); apc's shereb + perf-3fs is the she-past."""
-    uz, _ = load_language(ROOT / "lexicons", "uz")
-    apc, _ = load_language(ROOT / "lexicons", "apc")
+    uz, _ = load_language(LANGUAGES, "uz")
+    apc, _ = load_language(LANGUAGES, "apc")
     assert uz is not None and apc is not None
     affixes = written_affixes(uz)
     assert affixes["VERB"]["lexeme:past"] == {"Tense": "Past", "VerbForm": "Fin"}
@@ -212,7 +211,7 @@ def test_an_unmarked_value_is_taught() -> None:
     """A cell is listed only where each of its values is taught. A language's `unmarked` values (es
     Mood Ind), used from the start and never introduced as a part, count as taught: without them
     a course that introduces only the marked moods (Sub, Imp) lists no indicative cell."""
-    apc, _ = load_language(ROOT / "lexicons", "apc")
+    apc, _ = load_language(LANGUAGES, "apc")
     assert apc is not None
     present = {"Aspect": "Imp", "Mood": "Ind", "Person": "1", "Number": "Sing"}
     site = Site(
@@ -251,3 +250,28 @@ def test_a_cell_says_what_it_is_made_of(core_cli: CoreCli, tmp_path: Path) -> No
         assert [lx.model_dump(exclude_none=True) for lx in written] == [
             {"lexeme": "lexeme:shereb", "feats": PAST_1SG, "merged": ["lexeme:perf-1sg"]}
         ]
+
+
+def test_a_number_no_other_is_heard_against_is_silent(core_cli: CoreCli) -> None:
+    """A noun's singular is a zero, learned against its other numbers (ADR 0159): silent on a noun
+    that has none (apc kahraba, electricity), heard on one with a dual (bet, beten) or a plural of
+    its own (marra, marrat). Silent too is the plural of a noun only ever plural (wlad,
+    katantra#24), which never takes the singular."""
+    _diags, compiled = compiled_course(core_cli, "apc")
+    assert compiled is not None
+    silent: dict[tuple[str, str], set[bool]] = {}
+    for unit in compiled.units:
+        for s in unit.sentences:
+            for form in s.forms.values():
+                for t in form.text.tokens:
+                    for lx in t.lexemes or []:
+                        for zero in {"lexeme:sg", "lexeme:pl.noun"} & {
+                            str(m) for m in lx.merged or []
+                        }:
+                            told = zero in {str(m) for m in lx.silent or []}
+                            silent.setdefault((str(lx.lexeme), zero), set()).add(told)
+    assert silent[("lexeme:kahraba", "lexeme:sg")] == {True}
+    assert silent[("lexeme:bet", "lexeme:sg")] == {False}
+    assert silent[("lexeme:marra", "lexeme:sg")] == {False}
+    assert silent[("lexeme:wlad", "lexeme:pl.noun")] == {True}
+    assert ("lexeme:wlad", "lexeme:sg") not in silent

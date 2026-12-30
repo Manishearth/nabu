@@ -97,7 +97,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: بيروت حلوة.
-      tokens: [{surface: بيروت, lexeme: beirut, n: 1, head: 2, rel: nsubj}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true, n: 2}, {lexeme: fs}]}]
+      tokens: [{surface: بيروت, lexeme: beirut, n: 1}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true, n: 2}, {lexeme: fs}]}]
       reverse: بيروت حلوة
     apc-Latn/arabizi:
       text: Beirut 7elwe.
@@ -125,7 +125,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: لبنان حلو.
-      tokens: [{surface: لبنان, lexeme: lebnen, n: 1, head: 2, rel: nsubj}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 2}, {lexeme: ms}]}]
+      tokens: [{surface: لبنان, lexeme: lebnen, n: 1}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 2}, {lexeme: ms}]}]
       reverse: لبنان حلو
     apc-Latn/arabizi:
       text: Lebnen 7elo.
@@ -332,7 +332,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: البيت قريب.
-      tokens: [{surface: البيت, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: bet, surface: بيت, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: قريب, lexemes: [{lexeme: 2arib, base: true, n: 3}, {lexeme: ms}]}]
+      tokens: [{surface: البيت, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: bet, surface: بيت, base: true, n: 2}, {lexeme: sg}]}, {surface: قريب, lexemes: [{lexeme: 2arib, base: true, n: 3}, {lexeme: ms}]}]
       reverse: البيت قريب
     apc-Latn/arabizi:
       text: el bet 2arib.
@@ -345,7 +345,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: المدرسة بعيدة؟
-      tokens: [{surface: المدرسة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: madrase, surface: مدرسة, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: بعيدة, lexemes: [{lexeme: b3id, base: true, n: 3}, {lexeme: fs}]}]
+      tokens: [{surface: المدرسة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: madrase, surface: مدرسة, base: true, n: 2}, {lexeme: sg}]}, {surface: بعيدة, lexemes: [{lexeme: b3id, base: true, n: 3}, {lexeme: fs}]}]
       reverse: المدرسة بعيدة
     apc-Latn/arabizi:
       text: el madrase b3ide?
@@ -522,7 +522,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الصالون حلو.
-      tokens: [{surface: الصالون, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: salon, surface: صالون, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 3}, {lexeme: ms}]}]
+      tokens: [{surface: الصالون, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: salon, surface: صالون, base: true, n: 2}, {lexeme: sg}]}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 3}, {lexeme: ms}]}]
       reverse: الصالون حلو
     apc-Latn/arabizi:
       text: el salon 7elo.
@@ -600,6 +600,80 @@ sentences:
       Where is Adam?
   provenance:
     author: llm:claude@apc-247-v1
+    status: draft
+- id: s.home.39
+  node: apc.home.directions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: آدم هون.
+      tokens: [{surface: آدم, lexeme: adam}, {surface: هون, lexeme: hon}]
+      reverse: آدم هون
+    apc-Latn/arabizi:
+      text: Adam hon.
+      tokens: [{surface: Adam, lexeme: adam}, {surface: hon, lexeme: hon}]
+      reverse: Adam hon
+  translations:
+    en: Adam is here.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.home.44
+  node: apc.home.directions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: أنا من بيروت.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: من, lexeme: men}, {surface: بيروت, lexeme: beirut}]
+      reverse: أنا من بيروت
+    apc-Latn/arabizi:
+      text: ana men Beirut.
+      tokens: [{surface: ana, lexeme: ana}, {surface: men, lexeme: men}, {surface: Beirut, lexeme: beirut}]
+      reverse: ana men Beirut
+  translations:
+    en: I('m| am) from Beirut.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.home.47
+  node: apc.home.directions
+  gate: true
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: أنا مش جوعانة!
+      tokens: [{surface: أنا, lexeme: ana}, {surface: مش, lexeme: mish}, {surface: جوعانة, lexemes: [{lexeme: jou3an, base: true}, {lexeme: fs}]}]
+      reverse: أنا مش جوعانة
+    apc-Latn/arabizi:
+      text: ana mish jou3ane!
+      tokens: [{surface: ana, lexeme: ana}, {surface: mish, lexeme: mish}, {surface: jou3ane, lexemes: [{lexeme: jou3an, base: true}, {lexeme: fs}]}]
+      reverse: ana mish jou3ane
+  translations:
+    en: I('m| am) not hungry!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.home.48
+  node: apc.home.directions
+  gate: true
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: أنا مش عطشانة!
+      tokens: [{surface: أنا, lexeme: ana}, {surface: مش, lexeme: mish}, {surface: عطشانة, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: fs}]}]
+      reverse: أنا مش عطشانة
+    apc-Latn/arabizi:
+      text: ana mish 3atshane!
+      tokens: [{surface: ana, lexeme: ana}, {surface: mish, lexeme: mish}, {surface: 3atshane, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: fs}]}]
+      reverse: ana mish 3atshane
+  translations:
+    en: I('m| am) not thirsty!
+  provenance:
+    author: llm:claude@apc-gates-v1
     status: draft
 stories:
 - id: apc.story.new-house

@@ -11,19 +11,18 @@ import functools
 import hashlib
 import json
 import unicodedata
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from itertools import pairwise
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
 import regex
-import yaml
 from pydantic import BaseModel, ValidationError
 
 from nabu import forms as lexical_forms
 from nabu import lexicon as lx
-from nabu import sitelen_pona
+from nabu import sitelen_pona, yamlio
 from nabu.analyzers import Analyzer, analyzers_by_tool
 from nabu.compiler import consistency
 from nabu.compiler import pictures as pics
@@ -37,10 +36,11 @@ from nabu.compiler.scenarios import compile_scenarios
 from nabu.compiler.script import compile_alphabets, with_alphabets
 from nabu.compiler.source import Doc, load_doc
 from nabu.compiler.stories import LineForm, compile_stories
-from nabu.compose import course_writes, phrase_words
+from nabu.compose import body_of
 from nabu.compose import variants as phrase_variants
 from nabu.corecli import CoreCli
 from nabu.drills.rbnf import icu_version, spellout, transform
+from nabu.heads import disagreements
 from nabu.heads import find as find_heads
 from nabu.items import Content, line_item
 from nabu.lexicon import LEXEME
@@ -53,7 +53,8 @@ from nabu.paradigms import (
     silent_zeros,
     zero_cell,
 )
-from nabu.paths import I18N_GENERATED, PROFILES
+from nabu.paths import COURSES, I18N_GENERATED, LANGUAGES
+from nabu.profiles import load_profiles
 from nabu.projections import leftovers, unaccounted
 from nabu.schema.models import (
     BundleLexicon,
@@ -67,13 +68,13 @@ from nabu.schema.models import (
     SentenceSource,
     SourceToken,
     UnitSource,
-    VocalizationSource,
+    Vocalization,
 )
 from nabu.schemes import plugins, schemes
 
 if TYPE_CHECKING:
     from nabu.atoms import Report
-    from nabu.gates import Needs
+    from nabu.gates import Analysis, Needs
     from nabu.heads import FormHeads
 
 #: What counts towards a sentence's new material (i+1): lexemes, the feature values a node
@@ -82,16 +83,6 @@ I_PLUS_ONE_KINDS = ("lexeme", "feature", "rule")
 #: The main track's id (ADR 0162): the course source's `units`.
 MAIN_TRACK = "main"
 CORRECT = ("CORRECT", "CORRECT_ALT")
-
-
-def load_profiles() -> dict[str, OrthographyProfile]:
-    out: dict[str, OrthographyProfile] = {}
-    for path in sorted(PROFILES.glob("*.yaml")):
-        profile = OrthographyProfile.model_validate(
-            yaml.safe_load(path.read_text(encoding="utf-8"))
-        )
-        out[profile.id] = profile
-    return out
 
 
 def load_exemplars() -> dict[str, dict[str, list[str]]]:
@@ -154,6 +145,7 @@ class Compiled:
     lang: lx.Language | None = None
     atoms: Report | None = None
     gate_needs: Needs | None = None
+    gate_analysis: Analysis | None = None
     heads: list[FormHeads] | None = None
     #: The read sample of its composed sentences (courses/<id>/composed-review.yaml), where it has
     #: one: a release keeps its lexical swaps only while the sample holds (compiler/release.py).
@@ -386,15 +378,37 @@ def _outside_exemplars(letters: set[str], text: str) -> list[str]:
     )
 
 
-def _outside_script(ctx: Ctx, orth: str, text: str, marked: bool) -> list[str]:
+def outside_script(
+    profile: OrthographyProfile,
+    script: tx.Script,
+    exemplars: dict[str, dict[str, list[str]]],
+    text: str,
+    marked: bool,
+) -> list[str]:
     """What of a text is not its orthography's script, as the script audit and the token check
     have it: letters of another script (`foreign_letters`) and, for a spelling (not the marked
     text, whose vowel signs CLDR does not list), characters outside the exemplars."""
-    found = set(tx.foreign_letters(text, _script(ctx, orth)))
-    sets = _exemplar_sets(ctx.exemplars, ctx.profiles[orth])
+    found = set(tx.foreign_letters(text, script))
+    sets = _exemplar_sets(exemplars, profile)
     if sets is not None and not marked:
         found.update(_outside_exemplars(sets[0], text))
     return sorted(found)
+
+
+def _outside_script(ctx: Ctx, orth: str, text: str, marked: bool) -> list[str]:
+    return outside_script(ctx.profiles[orth], _script(ctx, orth), ctx.exemplars, text, marked)
+
+
+def unopened(profile: OrthographyProfile, text: str) -> bool:
+    """Whether a sentence of `text` closes with a mark its orthography opens a sentence for, and
+    opens with none (`writing.opens`: Spanish ?, with no ¿). Any of the opening marks serves any of
+    the closing ones, as a question that is also an exclamation may take one of each."""
+    rules = (profile.writing.opens or []) if profile.writing is not None else []
+    if not rules:
+        return False
+    closing = "".join(regex.escape(c) for r in rules for c in r.marks)
+    *closed, _ = regex.split(f"[{closing}]+", text)
+    return any(not any(r.write in part for r in rules) for part in closed)
 
 
 def _hygiene(
@@ -426,6 +440,13 @@ def _hygiene(
                 + " ".join(foreign_punct),
                 loc,
             )
+    if unopened(profile, text):
+        diags.report(
+            "text.unopened",
+            "a question or an exclamation closes and does not open: write "
+            + " or ".join(r.write for r in (profile.writing and profile.writing.opens) or []),
+            loc,
+        )
     for tok in toks:
         if tok.get("kind", "lexical") == "lexical":
             foreign = tx.foreign_letters(tok["surface"], script)
@@ -624,19 +645,19 @@ def compile_form(
 def _load_vocalization(
     ctx: Ctx, course: CourseSource, course_file: Path, display: Callable[[Path], str], doc: Doc
 ) -> None:
-    """The course's vowel marks (ADR 0053), from files next to course.yaml or given inline."""
+    """The course's vowel marks (ADR 0053), from its language's files or given inline."""
     for i, item in enumerate(course.vocalization or []):
-        if isinstance(item, VocalizationSource):
+        if isinstance(item, Vocalization):
             source, vdoc = item, doc.sub("vocalization", i)
         else:
-            path = course_file.parent / item
+            path = ctx.lang.folder / "vocalizations" / f"{str(item).replace('/', '.')}.yaml"
             if not path.is_file():
                 ctx.diags.report(
-                    "parse.schema", f"no vocalization file {item}", doc.loc("vocalization", i)
+                    "parse.schema", f"no vocalization of {item!s}", doc.loc("vocalization", i)
                 )
                 continue
-            vdoc = load_doc(path, display(path))
-            loaded = _validate(VocalizationSource, vdoc, ctx.diags)
+            vdoc = load_doc(path, lx.shown_path(path))
+            loaded = _validate(Vocalization, vdoc, ctx.diags)
             if loaded is None:
                 continue
             source = loaded
@@ -849,13 +870,16 @@ def _course_file(path: Path) -> Path:
 
 
 def lexicons_dir(course_file: Path) -> Path:
-    """Where a course's lexicons are kept: the repo's lexicons/, beside courses/; for a course
-    kept elsewhere (a test's), a lexicons/ folder beside it or above it."""
+    """Where a course's language is kept: Katantra's languages (packages/katantra/languages); for
+    a course kept elsewhere (a test's, a draft's), a lexicons/ folder beside it or above it, where
+    there is one."""
+    if course_file.resolve().is_relative_to(COURSES):
+        return LANGUAGES
     here = course_file.parent
     for folder in (here, here.parent, here.parent.parent):
         if (folder / "lexicons").is_dir():
             return folder / "lexicons"
-    return here.parent.parent / "lexicons"
+    return LANGUAGES
 
 
 def compile_course(
@@ -869,7 +893,7 @@ def compile_course(
 ) -> tuple[Diagnostics, Compiled | None]:
     """`audio=False` leaves out the checks of the audio index: the audio commands write that
     index, so a broken one must not stop them mending it. `lexicons`: where the course's
-    language keeps its lexicon, if not the repo's lexicons/. `mending`: the course as compiled
+    language keeps its lexicon, if not Katantra's languages. `mending`: the course as compiled
     even where the checks on the bundle found errors, for a command that mends what they found
     (`nabu variants --write`)."""
     diags = Diagnostics()
@@ -893,6 +917,11 @@ def compile_course(
             course.own.language,
             doc.sub("own", "lexicon"),
             doc.sub("own", "language"),
+            lx.Pictures(
+                course.own.pictures or {},
+                course_file.parent,
+                doc.sub("own", "pictures") if course.own.pictures else None,
+            ),
         )
         lx.compose(
             language,
@@ -998,6 +1027,8 @@ def compile_course(
     sentence_parts = _curriculum(ctx, course, units, compiled_forms, taught)
     stories = compile_stories(ctx, course, units, compiled_forms, taught)
     _register_scopes(ctx, course, units, compiled_forms, stories.lines)
+    for line in stories.lines:
+        check_relations(ctx, "a story line", line.tokens, line.doc.loc(*line.at))
     if not course.situations:
         for unit in units:
             if (
@@ -1084,7 +1115,7 @@ def compile_course(
     _unaccounted(ctx, units, compiled)
     _forms(ctx, compiled)
     sites = _token_forms(ctx, units, compiled)
-    _variant_accepts(ctx, units, compiled)
+    _variant_accepts(ctx, course, units, compiled)
     # ---- sentences composed by the rules (ADR 0171), where the course composes
     from nabu.compiler.composed import compose_into
 
@@ -1111,13 +1142,18 @@ def compile_course(
                 ctx.lang.loc(r.lexeme),
             )
     # ---- the gate pool's analysis (ADR 0173), where the course has gate sentences
-    from nabu.compiler.gates import gate_units, seen_gates
+    from nabu.compiler.gates import gate_units, seen_gates, spare_gates
 
     seen_gates(ctx, units, compiled)
     gate_units(ctx, course, units, compiled)
+    spare_gates(compiled)
+    # ---- the words a build card asks (ADR 0172 §4), where the course asks them
+    from nabu.compiler.builds import build_into
+
+    compiled.units = build_into(ctx, units, compiled, taught)
     aliases = course_file.parent / "aliases.yaml"
     if aliases.is_file():
-        compiled.aliases = yaml.safe_load(aliases.read_text(encoding="utf-8"))
+        compiled.aliases = yamlio.load(aliases.read_text(encoding="utf-8"))
     # The read sample of its composed sentences (ADR 0171), which a release asks of a lexical swap.
     from nabu.review import COMPOSED_REVIEW, load_composed_review
 
@@ -1196,7 +1232,7 @@ def _forms(ctx: Ctx, compiled: Compiled) -> None:
 
 def pointed_layer(ctx: Ctx, orth: str) -> str | None:
     """The vocalization layer an orthography's text is written in, where the course writes its
-    marks in its own text (hbo's points): it has no vocalization file, and its profile has a
+    marks in its own text (hbo's points): it names no vocalization, and its profile has a
     vocalization layer that states `spell`. Its text is then its own marked text, which that
     layer's spelling is checked against. None elsewhere."""
     profile = ctx.profiles.get(orth)
@@ -1844,20 +1880,20 @@ def _token_forms(
 
 def _images(ctx: Ctx, course: CourseSource, used: set[str], compiled: Compiled) -> dict[str, str]:
     """The pictures of the course's lexemes → content-addressed bundle paths; licenses and
-    provenance join the summary. A picture's file is relative to its lexicon's own file."""
+    provenance join the summary."""
     out: dict[str, str] = {}
     sharing: dict[str, list[tuple[pics.Pictured, str]]] = {}
-    lexicon_dir = ctx.lang.folder
+    pictures = ctx.lang.pictures
     for entry in ctx.lang.lexicon.lexemes:
-        image = entry.image
+        image = pictures.of(str(entry.id))
         if image is None or str(entry.id) not in used:
             continue
-        path = lexicon_dir / image.file
+        path = pictures.root / image.file
         if not path.is_file():
             ctx.diags.report(
                 "parse.missing-asset",
                 f"{entry.id}: no image file {image.file}",
-                ctx.lang.loc(str(entry.id), "image", "file"),
+                pictures.loc(str(entry.id)),
             )
             continue
         data = path.read_bytes()
@@ -1878,14 +1914,14 @@ def _images(ctx: Ctx, course: CourseSource, used: set[str], compiled: Compiled) 
                         "image.meanings",
                         f"{later.id} and {earlier.id} share the picture {file}, and neither "
                         "one's gloss is a sense of the other's, nor do they share a concept",
-                        ctx.lang.loc(later.id, "image", "file"),
+                        pictures.loc(later.id),
                     )
     # Across courses: the folder's other lexicons (this course's own language is the lexicon
     # just read) and this course's lexemes must agree on one meaning per picture.
     folder = pics.folder_users()
     for entries in sharing.values():
         first, file = entries[0]
-        path = (lexicon_dir / file).resolve()
+        path = (pictures.root / file).resolve()
         others = [u for u in folder.get(path, []) if u.language != first.language]
         users = [e for e, _ in entries] + others
         if others and pics.meaning(users, languages) is None:
@@ -1897,7 +1933,7 @@ def _images(ctx: Ctx, course: CourseSource, used: set[str], compiled: Compiled) 
             ctx.diags.report(
                 "image.meanings-across",
                 f"{file} shows no one meaning for all who use it: {listed}",
-                ctx.lang.loc(first.id, "image", "file"),
+                pictures.loc(first.id),
             )
     return out
 
@@ -2213,10 +2249,15 @@ class Taught:
     on: dict[str, dict[str, int]] = field(default_factory=lambda: {})
     #: Where each is introduced on each track, for a diagnostic.
     where_on: dict[str, dict[str, Loc]] = field(default_factory=lambda: {})
+    #: The language's zero lexemes: the unmarked default, so given from the start (ADR 0159).
+    zeros: set[str] = field(default_factory=lambda: set())
 
     def introduced_at(self, teachable: str, position: int) -> int | None:
-        """The place where the track of `position` introduces a teachable, or None."""
-        return self.on.get(self.track_of[position], {}).get(teachable)
+        """The place where the track of `position` introduces a teachable, or None. A zero no node
+        of the track names is given from its first place: what is taught is what marks a word
+        against it. A node may name one, to say where that contrast is taught."""
+        given = 0 if teachable in self.zeros else None
+        return self.on.get(self.track_of[position], {}).get(teachable, given)
 
     @property
     def introduced(self) -> set[str]:
@@ -2252,7 +2293,7 @@ def _taught(ctx: Ctx, units: list[Unit]) -> Taught:
         return None if teachable in letters else "is no letter a unit lists"
 
     merging = lang.declared.requires is not None
-    out = Taught()
+    out = Taught(zeros={str(e.id) for e in lang.lexicon.lexemes if is_zero(e)})
     position = 0
     for unit in units:
         introduced = out.on.setdefault(unit.track, {})
@@ -2336,7 +2377,7 @@ def heard(part: Mapping[str, Any]) -> list[str]:
     return [str(m) for m in cast(list[Any], part.get("merged") or []) if str(m) not in silent]
 
 
-def _relations(ctx: Ctx, name: str, tokens: list[dict[str, Any]], loc: Loc) -> None:
+def check_relations(ctx: Ctx, name: str, tokens: list[dict[str, Any]], loc: Loc) -> None:
     """A form's relations hold together: a lexeme with a head has a relation and the other way
     round, numbers count the lexemes the form writes, and a head is one of them. And every
     feature value a token names is one its language declares."""
@@ -2449,8 +2490,8 @@ def _tracks(ctx: Ctx, course: CourseSource, doc: Doc, units: list[Unit], taught:
         }
         for entry in ctx.lang.lexicon.lexemes:
             # A derivational pattern (a function head) is no token's: nothing introduces it
-            # (ADR 0163).
-            if entry.head is not None or str(entry.id) in inside:
+            # (ADR 0163). A zero is given, never taught (ADR 0159).
+            if entry.head is not None or is_zero(entry) or str(entry.id) in inside:
                 continue
             if ctx.lang.is_closed(entry) and str(entry.id) not in introduced:
                 diags.report(
@@ -2490,7 +2531,7 @@ def _curriculum(
             for orth in course.orthographies:
                 tokens = forms.get((ui, si), {}).get(orth, {}).get("tokens", [])
                 parts_of(ctx, taught, taught.node_pos[s.node], tokens, parts)
-                _relations(ctx, s.id, tokens, unit.doc.loc("sentences", si, "forms", orth))
+                check_relations(ctx, s.id, tokens, unit.doc.loc("sentences", si, "forms", orth))
                 # A lexeme merged into a word, met before the node that teaches it, is still to be
                 # taught by some node of the sentence's track (ADR 0159, 0162).
                 position = taught.node_pos[s.node]
@@ -2581,25 +2622,12 @@ def _curriculum(
     return out
 
 
-def said_in(lang: lx.Language, ident: str) -> set[str] | None:
-    """The registers a lexeme is said in (ADR 0175), or None where it is said in every one: its own
-    `scope`, else what the language's `scopes` give for its feature values (jv nedha, Polite=Form:
-    the krama registers), else everywhere."""
-    entry = lang.get(ident)
-    if entry is None:
-        return None
-    if entry.scope is not None and entry.scope.registers:
-        return {str(r) for r in entry.scope.registers}
-    scopes = lang.declared.scopes or {}
-    values = lang.lexical(entry)
-    out: set[str] | None = None
-    for feature, by_value in scopes.items():
-        value = values.get(str(feature))
-        if value is None or value not in by_value:
-            continue
-        registers = {str(r) for r in by_value[value]}
-        out = registers if out is None else out & registers
-    return out
+def said_in(ctx: Ctx, lexemes: Sequence[Sequence[str]]) -> list[list[str] | None]:
+    """For each list of lexemes, the registers they are all said in, or None where that is every one
+    (ADR 0175; the engine's `registers`)."""
+    if not lexemes:
+        return []
+    return ctx.cli.result("registers", **lexical_forms.language_args(ctx.lang), of=lexemes)
 
 
 def _register_scopes(
@@ -2617,7 +2645,10 @@ def _register_scopes(
     if not lang.declared.scopes:
         return
     taught = [str(r) for r in course.registers or []]
-    cache: dict[str, set[str] | None] = {}
+    written = [t for by in forms.values() for form in by.values() for t in form["tokens"]]
+    written += [t for line in story_lines for t in line.tokens]
+    idents = list(dict.fromkeys(ident for t in written for ident in tk.ids_of(t)))
+    where = dict(zip(idents, said_in(ctx, [[i] for i in idents]), strict=True))
 
     def check(
         item: str, orth: str, tokens: list[dict[str, Any]], registers: list[str], loc: Loc
@@ -2625,9 +2656,7 @@ def _register_scopes(
         reported: set[str] = set()
         for t in tokens:
             for ident in tk.ids_of(t):
-                if ident not in cache:
-                    cache[ident] = said_in(lang, ident)
-                said = cache[ident]
+                said = where[ident]
                 if said is None or ident in reported:
                     continue
                 outside = [r for r in registers if r not in said]
@@ -2714,6 +2743,30 @@ def _merging_lexemes(ctx: Ctx) -> set[str]:
     if ctx.lang.declared.requires is None:
         return set()
     return {str(e.id) for e in ctx.lang.lexicon.lexemes if e.on is not None}
+
+
+def _frame_roles(ctx: Ctx) -> None:
+    """Overrides that override nothing (`frame.role-redundant`, ADR 0190): core works out the role
+    each slot of a frame plays (core-cli `frame-roles`) from the language's `roles`."""
+    lang = ctx.lang
+    stated = [
+        e
+        for e in lang.lexicon.lexemes
+        if any(slot.role is not None for slot in (e.frame or {}).values())
+    ]
+    if not stated:
+        return
+    source = lexical_forms.language_args(lang)
+    asks = [{"op": "frame-roles", **source, "lexeme": str(e.id)} for e in stated]
+    for entry, slots in zip(stated, ctx.cli.batch(asks), strict=True):
+        for slot in slots:
+            if slot.get("redundant"):
+                ctx.diags.report(
+                    "frame.role-redundant",
+                    f"{entry.id}'s {slot['rel']} is stated {slot['role']}, the role {lang.code}'s "
+                    "`roles` give it: take it out",
+                    lang.loc(str(entry.id), "frame", str(slot["rel"]), "role"),
+                )
 
 
 def _composites(ctx: Ctx) -> None:
@@ -2808,10 +2861,20 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
     if lang.lexicon.language != lang.code or declared.id != lang.code:
         diags.report(
             "lexicon.undeclared",
-            f"lexicons/{lang.code} holds the lexicon of {lang.lexicon.language} and the "
+            f"languages/{lang.code} holds the lexicon of {lang.lexicon.language} and the "
             f"declaration of {declared.id}",
             lang.doc.loc("language"),
         )
+    # The classes whose words stand bare (`bare.stands`): each one the language states.
+    for role_pos, role in (declared.phrase or {}).items():
+        for name in role.bare.stands if role.bare is not None else []:
+            if str(name) not in (declared.semanticClasses or {}):
+                diags.report(
+                    "lexicon.undeclared",
+                    f"phrase {getattr(role_pos, 'value', role_pos)}: {name} is no semantic class "
+                    "the language states",
+                    lang.doc.loc("language"),
+                )
     # What a word is made of (ADR 0163, 0170): every lexeme of its tuple a lexeme of this lexicon.
     for entry in lang.lexicon.lexemes:
         ident = str(entry.id)
@@ -2831,6 +2894,7 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
                     lang.loc(ident, "classifiers"),
                 )
     _composites(ctx)
+    _frame_roles(ctx)
     ids = [str(entry.id) for entry in lang.lexicon.lexemes]
     if ids != sorted(ids):
         first = next(i for i, (a, b) in enumerate(zip(ids, sorted(ids), strict=True)) if a != b)
@@ -2874,6 +2938,19 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
                 diags.report(
                     "lexicon.undeclared", f"{ident}: {name} is no class the language states", loc
                 )
+        # Semantic classes and a frame's `expects` (ADR 0186): classes the language's
+        # `semanticClasses` states.
+        semantic = set((lang.declared.semanticClasses or {}).keys())
+        named = [str(c) for c in entry.semantic or []] + [
+            str(c) for slot in (entry.frame or {}).values() for c in slot.expects or []
+        ]
+        for name in named:
+            if name not in semantic:
+                diags.report(
+                    "lexicon.undeclared",
+                    f"{ident}: {name} is no semantic class the language states",
+                    loc,
+                )
         own = lang.own_features(entry)
         for feature in entry.chooses or []:
             if feature not in own:
@@ -2897,6 +2974,8 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
                 )
     for li, label in enumerate(declared.labels or []):
         feats_ok(label.feats, "a label", lang.declared_doc.loc("labels", li))
+    for li, label in enumerate(declared.ownLabels or []):
+        feats_ok(label.feats, "a label", lang.declared_doc.loc("ownLabels", li))
     for di, default in enumerate(declared.defaults or []):
         feats_ok(default.gives, f"default {default.id}", lang.declared_doc.loc("defaults", di))
 
@@ -3002,13 +3081,14 @@ def _grading(ctx: Ctx, course: CourseSource, units: list[Unit]) -> None:
                 )
 
 
-def _variant_accepts(ctx: Ctx, units: list[Unit], compiled: Compiled) -> None:
+def _variant_accepts(ctx: Ctx, course: CourseSource, units: list[Unit], compiled: Compiled) -> None:
     """Each sentence's `reverse` against its variants by the subject rules (language.yaml `drop`
     and `unmarked`; core-cli `find-heads`, then `phrase-variants`, through nabu.compose): what the
-    prompt does not decide, the learner may choose (ADR 0085). A variant the set does not take is
-    `grading.variant-missing`. Only for a language that states `phrase`."""
+    prompt does not decide, the learner may choose (ADR 0085), a demonstrative of another distance
+    than the prompt tells of with it (#601). A variant the set does not take is
+    `grading.variant-missing`."""
     report = compiled.tokens
-    if report is None or not ctx.lang.declared.phrase:
+    if report is None:
         return
     where: dict[tuple[str, str], tuple[str, Loc]] = {}
     for unit in units:
@@ -3017,39 +3097,106 @@ def _variant_accepts(ctx: Ctx, units: list[Unit], compiled: Compiled) -> None:
                 if form.reverse is not None:
                     loc = unit.doc.loc("sentences", si, "forms", orth, "reverse")
                     where[(str(s.id), orth)] = (form.reverse, loc)
+    key = support_key(ctx, course.support[0])
+    said = {
+        str(s.id): (key, s.translations[key])
+        for unit in units
+        for s in unit.source.sentences
+        if key in s.translations
+    }
     for orth in sorted({c.site.orth for c in report.checks}):
         heads = find_heads(report, orth, ctx.cli)
-        if orth == compiled.orthographies[0]:
+        if ctx.lang.declared.phrase and orth == compiled.orthographies[0]:
             compiled.heads = heads
-        found = [f for f in heads if f.error is None and f.found and (f.item, orth) in where]
+            for f, d in disagreements(report, heads, ctx.cli):
+                word = f.surfaces
+                ctx.diags.report(
+                    "phrase.disagrees",
+                    f"{f.item} ({orth}): {word[d.n - 1]!r} does not go between "
+                    f"{word[d.opens - 1]!r} and {word[d.head - 1]!r} ({d.error})",
+                    Loc(f.file, f.line),
+                )
+        found = [f for f in heads if f.error is None and (f.item, orth) in where]
         texts = {
             str(s.id): s.forms[orth].text
             for unit in units
             for s in unit.source.sentences
             if orth in s.forms
         }
-        phrases = [(texts[f.item], f.surfaces, phrase_words(f)) for f in found]
-        writes = course_writes(report, orth, texts)
-        made = phrase_variants(report, orth, ctx.cli, phrases, writes)
-        asks: list[tuple[str, str, Loc]] = []
+        body = body_of(report, orth, texts, heads, layer=pointed_layer(ctx, orth))
+        made = phrase_variants(ctx.cli, body, [f.item for f in found], said)
+        asks: list[tuple[str, str, Loc, list[str], dict[int, str | None]]] = []
         for f, others in zip(found, made, strict=True):
             _accept, loc = where[(f.item, orth)]
-            asks.extend((f.item, text, loc) for text in others)
+            asks.extend((f.item, text, loc, f.surfaces, put) for text, put in others)
         graded = ctx.cli.batch(
             [
                 {"op": "grade", "profile": orth, "accept": where[(item, orth)][0], "answer": text}
-                for item, text, _ in asks
+                for item, text, _, _, _ in asks
             ]
         )
-        for (item, text, loc), g in zip(asks, graded, strict=True):
-            if g["verdict"] not in CORRECT:
-                compiled.variants_missing.setdefault((item, orth), (loc, []))[1].append(text)
-                ctx.diags.report(
-                    "grading.variant-missing",
-                    f"{item} ({orth}): its reverse set does not take {text!r}, which the subject "
-                    f"rules allow ({g['verdict']})",
-                    loc,
-                )
+        missing = [
+            (a, str(g["verdict"]))
+            for a, g in zip(asks, graded, strict=True)
+            if g["verdict"] not in CORRECT
+        ]
+        lines = _variant_lines(ctx, orth, where, [a for a, _ in missing])
+        for ((item, text, loc, _, _), verdict), added in zip(missing, lines, strict=True):
+            have = compiled.variants_missing.setdefault((item, orth), (loc, []))[1]
+            # A line added for a variant before it may take this one too (es [Yo] las veo ahí).
+            taken = bool(have) and (
+                ctx.cli.result("grade", profile=orth, accept="\n".join(have), answer=text)[
+                    "verdict"
+                ]
+                in CORRECT
+            )
+            if not taken:
+                have.extend(x for x in added if x not in have)
+            ctx.diags.report(
+                "grading.variant-missing",
+                f"{item} ({orth}): its reverse set does not take {text!r}, which the subject "
+                f"rules allow ({verdict})",
+                loc,
+            )
+
+
+def _variant_lines(
+    ctx: Ctx,
+    orth: str,
+    where: Mapping[tuple[str, str], tuple[str, Loc]],
+    missing: Sequence[tuple[str, str, Loc, list[str], dict[int, str | None]]],
+) -> list[list[str]]:
+    """Each variant its reverse set does not take (item, text, where, the sentence's words, the
+    words it puts in their place): the lines that would take it, as
+    `nabu variants --write` adds them: each line of the set that writes the sentence's words one by
+    one with the variant's words put in (`reverse_lines`: the set's spellings and alternatives
+    kept, a word put in written as reverse sets write it: without the marks a pointed course's
+    text carries, hbo, #260), else the variant itself (in a pointed course, `plain_line`)."""
+    from nabu.compose import plain_line, reverse_lines
+
+    plain = pointed_layer(ctx, orth) is not None
+    made = reverse_lines(
+        ctx.cli,
+        orth,
+        [(where[(item, orth)][0], surfaces, put) for item, _, _, surfaces, put in missing],
+        plain=plain,
+    )
+    lines = [
+        found or [plain_line(ctx.cli, orth, text) if plain else text]
+        for (_, text, _, _, _), found in zip(missing, made, strict=True)
+    ]
+    verdicts = ctx.cli.batch(
+        [
+            {"op": "grade", "profile": orth, "accept": "\n".join(ls), "answer": text}
+            for (_, text, _, _, _), ls in zip(missing, lines, strict=True)
+        ]
+    )
+    # Lines that would not take it after all (a set's word the grader reads otherwise in the
+    # variant's place): the variant itself, as before.
+    return [
+        ls if v["verdict"] in CORRECT else [text]
+        for (_, text, _, _, _), ls, v in zip(missing, lines, verdicts, strict=True)
+    ]
 
 
 # ------------------------------------------------------------ stage 7: glossary
@@ -3575,17 +3722,18 @@ def _bundle_lexicon(
             }
             for feature, by_value in lang.declared.scopes.items()
         }
-    labels: list[dict[str, Any]] = []
-    for label in lang.declared.labels or []:
-        if not label.gloss:
-            continue
-        shown: dict[str, Any] = {"feats": lx.sorted_feats(label.feats)}
-        if label.pos is not None:
-            shown["pos"] = label.pos
-        shown["gloss"] = gloss_of(label.gloss)
-        labels.append(shown)
-    if labels:
-        out["labels"] = labels
+    for key, declared in (("labels", lang.declared.labels), ("ownLabels", lang.declared.ownLabels)):
+        labels: list[dict[str, Any]] = []
+        for label in declared or []:
+            if not label.gloss:
+                continue
+            shown: dict[str, Any] = {"feats": lx.sorted_feats(label.feats)}
+            if label.pos is not None:
+                shown["pos"] = label.pos
+            shown["gloss"] = gloss_of(label.gloss)
+            labels.append(shown)
+        if labels:
+            out[key] = labels
     rules: list[dict[str, Any]] = []
     for rule in lang.declared.rules or []:
         named: dict[str, Any] = {"id": str(rule.id)}

@@ -1159,12 +1159,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡠᠮᡝ ᠰᡝᡶᡠ ᡨᠠᡴᠠᡵᠠ᠉
-      tokens: [{surface: ᡠᠮᡝ, lexeme: ume, readings: {mollendorff: ume}}, {surface: ᠰᡝᡶᡠ, lexeme: sefu, readings: {mollendorff: sefu}}, {surface: ᡨᠠᡴᠠᡵᠠ, lexemes: [{lexeme: takambi, surface: ᡨᠠᡴᠠ, base: true},
+      tokens: [{surface: ᡠᠮᡝ, lexeme: ume, readings: {mollendorff: ume}}, {surface: ᠰᡝᡶᡠ, lexeme: sefu, n: 2, head: 3, rel: obj, readings: {mollendorff: sefu}}, {surface: ᡨᠠᡴᠠᡵᠠ, lexemes: [{lexeme: takambi, surface: ᡨᠠᡴᠠ, base: true, n: 3},
             {lexeme: ipt, surface: ᡵᠠ}], readings: {mollendorff: takara}}]
       reverse: ᡠᠮᡝ ᠰᡝᡶᡠ ᡨᠠᡴᠠᡵᠠ
     mnc-Latn/mollendorff:
       text: Ume sefu takara!
-      tokens: [{surface: Ume, lexeme: ume}, {surface: sefu, lexeme: sefu}, {surface: takara, lexemes: [{lexeme: takambi, surface: taka, base: true}, {lexeme: ipt, surface: ra}]}]
+      tokens: [{surface: Ume, lexeme: ume}, {surface: sefu, lexeme: sefu, n: 2, head: 3, rel: obj}, {surface: takara, lexemes: [{lexeme: takambi, surface: taka, base: true, n: 3}, {lexeme: ipt, surface: ra}]}]
       reverse: Ume sefu takara
   translations:
     en: (Don't|Do not) know the teacher!

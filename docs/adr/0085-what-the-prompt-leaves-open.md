@@ -2,8 +2,11 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-08
+- Amended by: [0092](0092-yue-matthews-yip.md) (Cantonese checked against Matthews and Yip),
+  [0127](0127-lzh-checked-against-references.md) (Classical Chinese checked against Baxter & Sagart, Kroll and Pulleyblank)
 - Generalizes: [0033](0033-fixture-courses.md) (pro-drop and optional words in the reverse set),
   [0056](0056-persons.md) and [0075](0075-persons-coverage.md) (untagged means every form)
+- Amended 2026-12-27 (#601, question 7): a demonstrative of another distance (below)
 - Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this:
   [0147](0147-underspecification.md) (what is tagged, and which alternatives an accept set keeps)
 
@@ -68,6 +71,27 @@ now adds:
     (וְאַתָּה תֹּאהַב, the contrastive וְיוֹנָה קָם).
 - **86 sentences gain 204 answers.** Every one was read against its English.
 
+## Amendment (2026-12-27): how far *this* and *that* point
+
+The owner ruled on [#601](https://github.com/iwsfutcmd/nabu/issues/601) after [a review of the references](../review-2026-12-27-reference.md),
+whose question 7 this settles. Languages divide distance differently from English, so an English *this*, *that* or *he* often
+leaves open which demonstrative to use. The set takes each one the English fits:
+
+- *that* takes jv *kuwi* and *kaé*; *this* takes uz *bu* and *shu*, grc οὗτος and ὅδε, lzh 此, 斯, 茲 and 是, sk *ten* and *tento*;
+  *he* takes mr तो and हा; *there* takes es *ahí* and *allá*.
+- Words in the prompt that say how far, "(near you)" or "(over there)", narrow it.
+- Katantra states each demonstrative's distance (UD `Deixis`, `DeixisRef`; REVIEW). Core's `phrase-variants` finds the others from
+  that, the glosses and the prompt (`said`), and `grading.variant-missing` lists what a set lacks. `nabu variants <course> --write` adds
+  it, never a hand.
+- Words that differ in more than distance never change places: motion (grc ἐνταῦθα and δεῦρο, hbo פה and הלם), gender, politeness, emphasis.
+- A demonstrative that stands for a person (mr तो) stays where the sentence may speak of the same one elsewhere: twice in it, or
+  after a noun or a name. जर हा आजारी असेल तर तो घरी असेल is "if this one is ill, that one will be at home", another meaning.
+- Two the sentence sets apart stay: "here or there" never becomes "there or there".
+- **1,015 answers in 809 accept sets** came of it: mr 354, lzh 321, uz 234, sk 71, es 22, grc 13; jv's sets took both already. A
+  model read them against their prompts; they are REVIEW like the courses' other drafts.
+- Not covered: chg شو and بو, which are tagged as different parts of speech
+  ([katantra#28](https://github.com/iwsfutcmd/katantra/issues/28)).
+
 ## Consequences
 
 - **Grading is unchanged.** Only the accept sets change. Another order or form is CORRECT_ALT,
@@ -77,7 +101,7 @@ now adds:
   - The answers it was sure of are in the sets: yue 184, uz 193, fa 344, es 616, apc 996,
     lzh 734, tok 300 (and 33 more on a second read, sentence by sentence: ADR 0086). Each was graded
     before and after.
-  - The 435 it was not sure of (434 now: tok's sina pilin ala pilin pona is accepted), and eight questions of policy, are in
+  - The 435 it was not sure of (427 now: tok's sina pilin ala pilin pona is accepted, and six with another *this* by the amendment below), and eight questions of policy, are in
     [courses/accept-doubts.md](../../courses/accept-doubts.md) for reviewers.
   - The check also found answers the sets wrongly accepted (*de el autobús*, أنا with a "you"
     verb, *He did not came*). Those were fixed.

@@ -25,14 +25,16 @@ import { lessonNodes, sentencesOf } from "../lesson/nodes.ts";
 import { seededRng } from "../lesson/rng.ts";
 import { scriptCandidates, scriptNodes } from "../lesson/script.ts";
 import { readingTradition, traditionKey } from "../lesson/traditions.ts";
-import { LEXEME_LISTENING, LEXEME_TEMPLATES, SENTENCE_TEMPLATES, skillOf, TEMPLATES, type MakeContext } from "../lesson/templates.ts";
-import { typedByProfile } from "../match/pronounce.ts";
+import { LEXEME_LISTENING, LEXEME_TEMPLATES, makeTellApart, makeWordBuild, SENTENCE_TEMPLATES, skillOf, TEMPLATES, type MakeContext } from "../lesson/templates.ts";
 import { askedParts, creditedParts, facetOf, readingOf } from "./credit.ts";
 import { PERFORMANCE_MODEL, predict } from "./performance.ts";
 import { runTest } from "../lesson/adaptive.ts";
 import { placementTest, type PlacementTest } from "./placement.ts";
-import { cardKey, meanRetrievability, parseCardKey, readingSkill, retrievability, sameQuestion, type LearnerState } from "./state.ts";
+import type { AtomMemories } from "./atoms.ts";
+import { sentencesToUse, wordsToBuild, wordsToTell } from "./builds.ts";
+import { cardKey, meanRetrievability, parseCardKey, readingSkill, retrievability, sameQuestion, shownBy, type LearnerState } from "./state.ts";
 import { gateCards, gateNeeds } from "./gate.ts";
+import { GATE } from "./gate-settings.ts";
 import { PACE, type PaceBand } from "./pacing.ts";
 import { NONE_OFF, skillsAsked } from "./words.ts";
 import { cardCrediting, creditedKeys, dueFacets, sentencesCarrying } from "./due.ts";
@@ -88,6 +90,12 @@ export interface PlanOptions {
    * turn it on (the ADR's step 4), and so does the simulation; tests of plans without gates leave it off.
    */
   readonly gates?: boolean | undefined;
+  /**
+   * What the learner has shown of each rule's atoms (`replayAtoms`, ADR 0172 §2): with it, a lesson or review of a
+   * course that has words to build (§4, `builds`) may ask one. The learner state holds no atoms, so a caller that
+   * gives none plans none.
+   */
+  readonly atoms?: AtomMemories | undefined;
 }
 
 export interface SessionPlan {
@@ -121,10 +129,11 @@ const CALIBRATION_WEIGHT = 90;
 const MAX_PER_TEMPLATE_DEFAULT = 3;
 /**
  * Cards that type part of a sentence and are given the rest: a word built from its parts (ADR 0152) and a
- * transformation (ADR 0171). They show that a word can be produced, never that a sentence can be typed, so they wait
- * while a sentence could still take a typing slot, and share one slot of their own a session.
+ * transformation (ADR 0171), a word the course never writes (ADR 0172 §4). They show that a word can be produced, never that a sentence can be typed, so they wait
+ * while a sentence could still take a typing slot, and share one slot of their own a session, but for a word the course
+ * never writes, which has its own: it is the only card that shows a rule.
  */
-const PART_TYPED: ReadonlySet<TemplateId> = new Set<TemplateId>(["parts-whole", "transform"]);
+const PART_TYPED: ReadonlySet<TemplateId> = new Set<TemplateId>(["parts-whole", "word-build", "transform"]);
 
 /** At most this many of a template a session (§9.4): its own cap (`TEMPLATES[t].perSession`), else three. */
 const capOf = (template: TemplateId): number => TEMPLATES[template].perSession ?? MAX_PER_TEMPLATE_DEFAULT;
@@ -185,6 +194,13 @@ const SKILL_EASY = 0.65;
  * evidence. Tuned against the simulation (REVIEW on real logs).
  */
 const SKILL_START = 3;
+
+/**
+ * How far below its target a session may come out to take a card that shows a rule or tells one apart (ADR 0172 §6): held
+ * to the target alone, a session in five had room for one, and what the learner knew of the rules went unasked. REVIEW:
+ * tuned on the simulated learner who learns rules (test/rules-simulation.test.ts).
+ */
+const RULE_SLACK = 0.05;
 const NO_PULL: ReadonlySet<string> = new Set();
 /** The skills that are shown by typing: a lexeme produced, a feature value chosen (ADR 0146). */
 const PRODUCED: ReadonlySet<Skill> = new Set<Skill>(["produce", "choose"]);
@@ -290,6 +306,36 @@ const reviewSentences = (
   return picked;
 };
 
+/**
+ * The earlier sentences a lesson also brings back for the gates nearest to opening (issue #160): for each
+ * skill they wait on (`pull`) whose word no sentence already brought back carries, the earlier sentence
+ * carrying the most such words, the shortest on a tie, so the session has a card that can show it.
+ */
+const gateSentencesFor = (
+  past: readonly BundleSentence[],
+  seen: ReadonlySet<string>,
+  taken: readonly BundleSentence[],
+  pull: ReadonlySet<string>,
+): readonly BundleSentence[] => {
+  const carried = new Set(taken.flatMap((s) => kept(s.parts)));
+  const left = new Set([...pull].map((k) => parseCardKey(k).part).filter((part) => !carried.has(part)));
+  const out: BundleSentence[] = [];
+  const pool = past.filter((s) => !taken.includes(s) && kept(s.parts).length > 0 && allSeen(s.parts, seen));
+  while (left.size > 0) {
+    let best: BundleSentence | undefined;
+    let most = 0;
+    for (const s of pool) {
+      if (out.includes(s)) continue;
+      const n = new Set(kept(s.parts).filter((part) => left.has(part))).size;
+      if (n > most || (n === most && n > 0 && best !== undefined && s.parts.length < best.parts.length)) [best, most] = [s, n];
+    }
+    if (best === undefined) break;
+    out.push(best);
+    for (const part of kept(best.parts)) left.delete(part);
+  }
+  return out;
+};
+
 /** Pronunciation cards (ADR 0054): a word's vowel marks or its reading. */
 const PRONOUNCE: ReadonlySet<TemplateId> = new Set<TemplateId>(["vocalize", "vocalize-build", "transcribe"]);
 
@@ -298,7 +344,11 @@ const PRONOUNCE: ReadonlySet<TemplateId> = new Set<TemplateId>(["vocalize", "voc
 const RECOGNITION: ReadonlySet<TemplateId> = new Set((Object.keys(TEMPLATES) as TemplateId[]).filter((t) => TEMPLATES[t].presents === true));
 
 /** What an answer to a card is credited to, each part with the skill the card exercises it by. */
-const creditedRefs = (ex: Exercise): readonly SkillRef[] => creditedParts(ex).map((part) => ({ part, skill: skillOf(ex.template, part) }));
+const creditedRefs = (ex: Exercise): readonly SkillRef[] => {
+  const credited = creditedParts(ex).map((part): SkillRef => ({ part, skill: skillOf(ex.template, part) }));
+  // A card credited to none of its parts (a word told apart) is predicted by those it shows, as the fold learns from it.
+  return credited.length > 0 ? credited : shownBy(ex.template, ex.parts);
+};
 
 /** p̂ for an exercise in this state, in the course's orthography, at `now`. */
 export const predictExercise = (state: LearnerState, ex: Exercise, orthography: string, now: string): number => {
@@ -325,13 +375,22 @@ const exclusionsOf = (course: CourseView, options: { readonly exclude?: Readonly
 const mistakeExercises = (ctx: MakeContext, state: LearnerState, exclude: ReadonlySet<TemplateId>, seen: ReadonlySet<string>): Exercise[] => {
   const byId = new Map(allSentences(ctx.course).map((s) => [s.id, s]));
   const lexemes = lexemesById(ctx.course);
+  const builds = new Map((ctx.course.builds === true ? ctx.course.units : []).flatMap((u) => u.builds ?? []).map((b) => [b.id, b]));
+  const contrasts = new Map((ctx.course.builds === true ? ctx.course.units : []).flatMap((u) => u.contrasts ?? []).map((c) => [c.id, c]));
+  const make = (m: LearnerState["mistakes"][number], at: MakeContext): Exercise | undefined => {
+    const build = m.template === "word-build" ? builds.get(m.item) : undefined;
+    if (build !== undefined) return makeWordBuild(ctx.course, build);
+    const contrast = m.template === "tell-apart" ? contrasts.get(m.item) : undefined;
+    if (contrast !== undefined) return makeTellApart(ctx.course, contrast, ctx.rng);
+    const s = byId.get(m.item);
+    if (s !== undefined) return SENTENCE_TEMPLATES[m.template]?.(at, s);
+    const lexeme = lexemes.get(m.item);
+    return lexeme === undefined ? undefined : LEXEME_TEMPLATES[m.template]?.(at, lexeme);
+  };
   const out: Exercise[] = [];
   for (const m of [...state.mistakes].reverse()) {
     if (exclude.has(m.template)) continue;
-    const s = byId.get(m.item);
-    const lexeme = lexemes.get(m.item);
-    const at = { ...ctx, ask: m.ask, asks: m.asks };
-    const ex = s !== undefined ? SENTENCE_TEMPLATES[m.template]?.(at, s) : lexeme !== undefined ? LEXEME_TEMPLATES[m.template]?.(at, lexeme) : undefined;
+    const ex = make(m, { ...ctx, ask: m.ask, asks: m.asks });
     if (ex === undefined || (m.ask !== undefined && !sameQuestion(m, askedWord(ex), questionOf(ex)))) continue;
     if (allSeen(ex.parts, seen) && !out.some((e) => e.id === ex.id)) out.push(ex);
   }
@@ -377,7 +436,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   const { now } = options;
   const orthography = course.orthography;
   if (request.mode === "placement") {
-    const placement = placementTest(course, options.seed, exclude);
+    const placement = placementTest(course, options.seed, exclude, state);
     const all = placement.test.blocks.flatMap((b) => [...b.exercises, ...b.steps.map((s) => s.exercise)]);
     const predictions: Record<string, number> = Object.fromEntries(all.map((ex) => [ex.id, predictExercise(state, ex, orthography, now)]));
     const exercises = runTest(placement.test, new Map()).next;
@@ -422,10 +481,9 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     // A word is built from its parts once each form asked was recognized right: read first, then
     // written, as a reading is typed after it was chosen (ADR 0131).
     if (ex.template === "parts-whole" && !(askedParts(ex) ?? []).every((part) => state.shown[key(part, readingSkill(part))] !== undefined)) return false;
-    // A reading typed as text (Schluessel, ADR 0131), or in one of several traditions (ADR 0138), is
-    // asked only once the word was read right by choice: its reading shown, as the fold witnesses it.
-    const typedAfterChoice = ex.template === "transcribe" && (typedByProfile(ex.scheme) || ex.tradition !== undefined);
-    if (typedAfterChoice && !wordOf(ex).every((part) => state.shown[cardKey(part, "read-script", orthography, readingOf(ex))] !== undefined)) return false;
+    // A reading is typed (ADR 0131; Jyutping too, #641) only once the word was read right by choice: its
+    // reading shown, as the fold witnesses it.
+    if (ex.template === "transcribe" && !wordOf(ex).every((part) => state.shown[cardKey(part, "read-script", orthography, readingOf(ex))] !== undefined)) return false;
     // So are marks put on a word's letters (ADR 0137): once a choice card has shown them.
     if (ex.template === "vocalize-build" && !wordOf(ex).every((part) => state.shown[key(part, "read-script")] !== undefined)) return false;
     return true;
@@ -454,7 +512,8 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     const lessons = lessonNodes(course);
     const past = lessons.slice(0, lessons.indexOf(found)).flatMap((n) => sentencesOf(course, n.unit, n.node));
     const picked = reviewSentences(past, seen, due, needs, desired, REVIEW_SENTENCES, pull);
-    const earlier = [...picked, ...wellKnownSentences(past, picked, seen, recall)];
+    const pulledBack = gateSentencesFor(past, seen, picked, pull);
+    const earlier = [...picked, ...pulledBack, ...wellKnownSentences(past, [...picked, ...pulledBack], seen, recall)];
     for (const s of earlier) reviewItems.add(s.id);
     // Earlier words to be heard (ADR 0101): a word's own clip is the gentlest way to show it.
     const unheard = lexemesInOrder(course).filter((k) => needs.has(key(k.id, "listen")) && !node.introduces.includes(k.id));
@@ -498,6 +557,20 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   } else {
     pool = mistakeExercises({ course, rng, introduced: [], reading }, state, exclude, seen);
     size = Math.min(options.size ?? 10, pool.length);
+  }
+
+  // Words the course never writes and composed sentences that use a rule on a new word, for the rules the learner has yet
+  // to show, and words to tell apart for those not met so either (ADR 0172 §4).
+  const using = new Set<string>();
+  if (script === undefined && options.atoms !== undefined && (request.mode === "lesson" || request.mode === "review")) {
+    const date = options.today ?? now.slice(0, 10);
+    if (!exclude.has("word-build")) pool = [...pool, ...wordsToBuild(course, state, options.atoms, date)];
+    if (!exclude.has("transform")) {
+      const aimed = sentencesToUse(course, state, options.atoms, date);
+      for (const ex of aimed) using.add(ex.id);
+      pool = [...pool.filter((ex) => !using.has(ex.id)), ...aimed];
+    }
+    if (!exclude.has("tell-apart")) pool = [...pool, ...wordsToTell(course, state, options.atoms, rng)];
   }
 
   // i+1 at runtime: every part that is not new in this lesson has been seen.
@@ -544,7 +617,8 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   const lacks = (c: Candidate, facet: Facet): boolean =>
     facetOf(c.ex.template) === facet && keysOf(c).some((k) => needs.has(k) && !covered.has(k));
   const shows = (c: Candidate, facet: Facet): boolean => !PART_TYPED.has(c.ex.template) && lacks(c, facet);
-  const builds = (c: Candidate): boolean => PART_TYPED.has(c.ex.template) && lacks(c, "produce");
+  const newWord = (c: Candidate): boolean => c.ex.template === "word-build" || using.has(c.ex.id);
+  const builds = (c: Candidate): boolean => PART_TYPED.has(c.ex.template) && !newWord(c) && lacks(c, "produce");
   // Whether SKILL_START words have shown this skill (the fold's `shown`): until they have, the skill's
   // first card a session need not be affordable (below).
   const started = (facet: Facet): boolean =>
@@ -568,8 +642,18 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   // pick, below. Then one built word a session has a slot of its own, where a form met before today
   // has yet to be produced and the session can afford the card, as it affords a typed sentence.
   let builtWordsWait = false;
-  const buildSlots = candidates.some(builds) ? 1 : 0;
-  let built = 0;
+  // The skills the gates nearest to opening wait on (issue #160) have slots of their own, after the skills' quotas
+  // and the built word's: `GATE.pullSlots` cards a session, each showing one not yet covered, taken while one can be.
+  // They stand outside a lesson's review cap (#563): the words a gate waits on are mostly earlier ones, and a cap the
+  // lesson's review had filled left every one of them without a card, a word's own clip above all.
+  const pulls = (c: Candidate): boolean => !selfRated(c) && keysOf(c).some((k) => pull.has(k) && !covered.has(k));
+  const pullSlots = pull.size > 0 ? GATE.pullSlots : 0;
+  let pulled = 0;
+  // The built word's slot, that of a word the course never writes, built or used in a composed sentence (ADR 0172 §4: the
+  // one card that shows a rule), and that of a word told apart, which credits no word and so gains nothing by the scores.
+  const toldApart = (c: Candidate): boolean => c.ex.template === "tell-apart";
+  const buildSlots = [builds, newWord, toldApart].filter((wanted) => candidates.some(wanted)).map((wanted) => ({ wanted, built: false }));
+  const pullable = (c: Candidate): boolean => pulls(c) && sameOf(c.ex.template) < capOf(c.ex.template) && gated(c);
   const allowed = (c: Candidate): boolean => {
     const same = sameOf(c.ex.template);
     if (same >= capOf(c.ex.template)) return false;
@@ -609,7 +693,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   // gentlest card would never be asked it at all (hbo, with no listening slot: no typed sentence in a
   // month). One card a session, while one can be taken.
   const takeable = (facet: Facet, remaining: readonly Candidate[]): boolean => remaining.some((c) => allowed(c) && !selfRated(c) && shows(c, facet));
-  const affordableOf = (wanted: (c: Candidate) => boolean, remaining: readonly Candidate[]): boolean => {
+  const affordableOf = (wanted: (c: Candidate) => boolean, remaining: readonly Candidate[], slack = 0): boolean => {
     const open = remaining.filter((c) => allowed(c) && !selfRated(c));
     const gentlest = open.filter(wanted).sort((a, b) => b.p - a.p)[0];
     if (gentlest === undefined) return false;
@@ -620,17 +704,48 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
       .sort((a, b) => b - a)
       .slice(0, Math.max(0, size - chosen.length - 1));
     const sum = counted.reduce((a, x) => a + x.p, 0) + gentlest.p + rest.reduce((a, p) => a + p, 0);
-    return sum / (counted.length + 1 + rest.length) >= target;
+    return sum / (counted.length + 1 + rest.length) >= target - slack;
   };
   // Every new part is presented in its lesson (a hard constraint): while a new part an allowed exercise
   // can present is not yet in the plan, only such exercises qualify (new words first, as ordered
   // below); the scores choose among them, and then fill the session. A card presents the words it
   // is credited to: a word that is only the context of a pronunciation card's word gets no card of
   // its own from it, so it is not presented there.
-  const presents = (c: Candidate): readonly string[] => creditedParts(c.ex);
+  const presentsOf = new Map<Candidate, readonly string[]>();
+  const presents = (c: Candidate): readonly string[] => presentsOf.get(c) ?? presentsOf.set(c, creditedParts(c.ex)).get(c) ?? [];
   const presentable = new Set(candidates.flatMap((c) => presents(c).filter((part) => targets.has(part))));
   const presented = new Set<string>();
   const remaining = [...candidates];
+  // Whether, once `pick` is taken, the new parts still missing can all be presented in the places left:
+  // the remaining cards that can present them now, taken greedily (most missing parts first), each
+  // template within its cap. The caps are shared by every new part's cards: picked by score alone, a
+  // lesson bringing in many words could spend the places of the templates that present them on some
+  // and leave others with no card it can still take (mr's colours lesson left out two once a word's
+  // clip, and with it the cards drawn, went). So a card presenting a missing part must keep the rest
+  // presentable, where one can.
+  const keepsPresentable = (pick: Candidate, missing: readonly string[]): boolean => {
+    const left = new Set(missing.filter((part) => !presents(pick).includes(part)));
+    const used = new Map<TemplateId, number>([[pick.ex.template, 1]]);
+    const room = (c: Candidate): boolean => sameOf(c.ex.template) + (used.get(c.ex.template) ?? 0) < capOf(c.ex.template);
+    const open = remaining.filter((c) => c !== pick && !reviewItems.has(c.ex.item) && presents(c).some((part) => left.has(part)) && gated(c));
+    for (let places = size - chosen.length - 1; left.size > 0; places--) {
+      if (places <= 0) return false;
+      let best: Candidate | undefined;
+      let most = 0;
+      for (const c of open) {
+        if (!room(c)) continue;
+        const n = presents(c).filter((part) => left.has(part)).length;
+        if (n > most) {
+          best = c;
+          most = n;
+        }
+      }
+      if (best === undefined) return false;
+      used.set(best.ex.template, (used.get(best.ex.template) ?? 0) + 1);
+      for (const part of presents(best)) left.delete(part);
+    }
+    return true;
+  };
   const showing = new Set<Candidate>();
   // A review aims at what is due (the owner's ruling of 2026-11-22): while a due facet is not yet
   // exercised and the session can take a card for it and still come near its target success, its
@@ -651,11 +766,18 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     const owed = slot
       ? quotas.filter((q) => q.picked < q.quota && (affordable(q.facet, remaining) || (q.first && q.picked === 0 && takeable(q.facet, remaining)))).sort((a, b) => a.picked / a.quota - b.picked / b.quota)[0]
       : undefined;
-    // The built word's own slot: once the sentences' slots are settled (filled, or none left to fill).
-    const building = !mustPresent && owed === undefined && built < buildSlots && !builtWordsWait && affordableOf(builds, remaining);
+    // The built words' own slots: once the sentences' slots are settled (filled, or none left to fill).
+    const building = !mustPresent && owed === undefined && !builtWordsWait ? buildSlots.find((x) => !x.built && affordableOf(x.wanted, remaining, x.wanted === builds ? 0 : RULE_SLACK)) : undefined;
+    // The nearest gate's skills come first (`pull` lists them so): a gate waiting on one skill is not passed over for
+    // the words of one waiting on many.
+    const pullKey =
+      !mustPresent && owed === undefined && building === undefined && pulled < pullSlots
+        ? [...pull].find((k) => !covered.has(k) && remaining.some((c) => pullable(c) && keysOf(c).includes(k)))
+        : undefined;
+    const pulling = pullKey !== undefined;
     // A review's next card is for a due facet not yet exercised, while one has a card the session
     // can take and still come near its target (as a typing slot is taken, `affordableOf`).
-    const unaimed = aiming && owed === undefined && !building ? new Set(dueKeys.filter((k) => !covered.has(k))) : undefined;
+    const unaimed = aiming && owed === undefined && building === undefined && !pulling ? new Set(dueKeys.filter((k) => !covered.has(k))) : undefined;
     const aims = (c: Candidate): boolean => unaimed !== undefined && keysOf(c).some((k) => unaimed.has(k));
     const aimNow = unaimed !== undefined && unaimed.size > 0 && affordableOf(aims, remaining);
     // Self-rated speaking moves no verdict (L6): it can always be afforded.
@@ -663,10 +785,10 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     let best = -1;
     let bestScore = Number.NEGATIVE_INFINITY;
     for (const [i, c] of remaining.entries()) {
-      if (!allowed(c)) continue;
+      if (pullKey === undefined ? !allowed(c) : !(pullable(c) && keysOf(c).includes(pullKey))) continue;
       if (mustPresent && !presents(c).some((part) => missing.includes(part))) continue;
       if (owed !== undefined && !shows(c, owed.facet)) continue;
-      if (building && !builds(c)) continue;
+      if (building !== undefined && !building.wanted(c)) continue;
       if (aimNow && !aims(c)) continue;
       if (aimSpoken && !(selfRated(c) && aims(c))) continue;
       const s = score(c);
@@ -674,6 +796,14 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
         best = i;
         bestScore = s;
       }
+    }
+    // Of the cards presenting a missing part, the best that leaves the rest presentable, where one does.
+    if (mustPresent && best >= 0 && !keepsPresentable(remaining[best] as Candidate, missing)) {
+      const ranked = remaining
+        .flatMap((c, i) => (i !== best && allowed(c) && presents(c).some((part) => missing.includes(part)) ? [{ i, s: score(c) }] : []))
+        .sort((a, b) => b.s - a.s || a.i - b.i);
+      const kept = ranked.find(({ i }) => keepsPresentable(remaining[i] as Candidate, missing));
+      if (kept !== undefined) best = kept.i;
     }
     if (best < 0) break;
     const [pick] = remaining.splice(best, 1);
@@ -683,10 +813,12 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
         q.picked += 1;
         showing.add(pick);
       }
-    if (builds(pick)) {
-      built += 1;
-      showing.add(pick);
-    }
+    if (pulling) pulled += 1;
+    for (const x of buildSlots)
+      if (x.wanted(pick)) {
+        x.built = true;
+        showing.add(pick);
+      }
     chosen.push(pick);
     for (const part of presents(pick)) presented.add(part);
     if (RECOGNITION.has(pick.ex.template)) for (const part of pick.ex.parts) if (targets.has(part)) recognized.add(part);

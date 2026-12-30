@@ -10,21 +10,26 @@ begin with).
 
 Targets, per track, from the atoms report (nabu.atoms):
 
-- **A rule's atoms**: an allomorph of a bound lexeme, a rule's branch, a spelling or reading
-  rule's atom, wherever the track can teach it. Its gate stands on a host the learner has never
-  seen it on: a *new host* is one the track's paradigms take it on (askable) that no lesson or
-  story of the track writes with it. An atom with none cannot be gated until the course gains a
-  word (ADR 0172 §1a); one with a single one has no other for a retry. A spelling or reading
-  atom's new host is a *new site* (the report's `fresh`): a form of a word the track teaches
-  that no text of the track writes (a new ending), in which the atom falls on a place none of
-  the word's written forms had it (REVIEW). A stem's own letters belong to its lexeme: an
-  atom no unseen form gives a site waits with the lexemes.
+- **A rule's atoms**: an allomorph of a bound lexeme, a rule's branch, a spelling or reading rule's
+  atom, wherever the track can teach it; an allomorph or branch only once the track's lessons or
+  stories write it on some word (one they never write is the rules' debt, issue #359). Its gate
+  stands on a host the learner has never seen it on: a *new host* is one the track's paradigms take
+  it on (askable) that no lesson or story of the track writes with it. An atom with none cannot be
+  gated until the course gains a word (ADR 0172 §1a); one with a single one has no other for a
+  retry. A spelling or reading atom's new host is a *new site* (the report's `fresh`): a form of a
+  word the track teaches that no text of the track writes (a new ending), in which the atom falls on
+  a place none of the word's written forms had it (REVIEW). A stem's own letters belong to its
+  lexeme: an atom no unseen form gives a site waits with the lexemes.
 - **A bound lexeme of one form** (`affix`: chg's ablative, uz's -chi): used productively, so
   gated as an atom is, on a new host (a word its paradigms merge it onto that no text of the
   track writes with it).
-- A rule's atom whose every host is one lexeme, or a derived word (a composite, ADR 0170), is
-  those lexemes' own: no new host can be found for it, since each is learned whole. So is a
-  rule, allomorph or bound lexeme whose every host is closed-class (yue's plural 哋).
+- A rule's atom whose every host is one lexeme, or a derived word (a composite with a word among
+  its parts, ADR 0170: never a verb, a root in its Form, #616), is those lexemes' own: no new
+  host can be found for it, since each is learned whole. So is a rule, allomorph or bound lexeme
+  whose every host is closed-class (yue's plural 哋); and an atom one word's entry states as its
+  own (`quirks`: hbo's divine name), or each of the words that take it (ben and shem).
+- An ending that writes nothing (core's `silent`), on words that never stand without it, is no
+  target: nothing shows it and nothing is chosen (hbo's plural of mayim, which has no singular).
 - **A lexeme's atoms** (ADR 0173 §5): each lexeme the track introduces, zeros left out (never
   asked alone, ADR 0159) and bound lexemes (above); and a base's own allomorphs (chg män's
   meṉ-). Its gate needs no new host, only a sentence never seen. The closed-class ones
@@ -36,11 +41,20 @@ Nothing here realises or spells: the atoms report asked core."""
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, cast
 
-from nabu.atoms import MAIN, Hosts, Report, base_of, step_id, token_base
+from nabu.atoms import (
+    MAIN,
+    Hosts,
+    Report,
+    base_of,
+    letter_of,
+    reading_atom,
+    step_id,
+    token_base,
+)
 from nabu.corecli import CoreCli
 from nabu.forms import TokenCheck, TokenReport
 from nabu.schema.models import BundleLexicon, BundleUnit
@@ -104,14 +118,24 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
         lexeme = atom.split("|", 1)[0]
         if lexeme in bound:
             with_atoms.add(lexeme)
-        else:
+        # A gap is written on no word here either (chg's ezafe on a noun not marked as taking it).
+        elif atom not in r.gaps:
             own_atoms[lexeme].append(atom)
+    # A lexeme with one form left where it has any is that form: the lexeme's own gate asks it.
+    for lexeme in {a.split("|", 1)[0] for a in r.gaps}:
+        if len(own_atoms.get(lexeme, [])) == 1:
+            del own_atoms[lexeme]
     # A rule whose every host in the course is closed-class, or one lexeme, is no rule a learner
     # can carry to a word never seen with it: it is those lexemes' own (the fleeting n of ul, bu,
     # män and sän; su's fleeting y), gated with a closed lexeme, set aside with an open one.
     # So is one taken only inside derived words (ADR 0170: composites, each learned whole as a
     # lexeme of its own, its form what its parts make): jv's suffix vowel (nukokaké, nunggoni).
-    derived = {str(lx.id) for lx in lexicon.lexemes if lx.madeOf}
+    # A root in a Form (hbo's verbs, apc's) is no derived word: none of its parts is a word, with a
+    # part of speech, so its rules are gated as any verb's (#616, the owner on #30).
+    word = {str(lx.id) for lx in lexicon.lexemes if lx.pos}
+    derived = {
+        str(lx.id) for lx in lexicon.lexemes if lx.madeOf and any(str(m) in word for m in lx.madeOf)
+    }
     # So is a bound lexeme's allomorph whose every host is closed-class (uz's -ni and -ning after
     # men and sen: meni, mening), gated with those lexemes.
     out: list[Track] = []
@@ -126,12 +150,40 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
                     continue
                 if not r.reachable(kind, atom, track):
                     continue
+                # An allomorph or rule branch the track's lessons and stories write on no word is
+                # the rules' debt (`nabu atoms`), never a gate's: a gate stands where the track
+                # has written every atom it takes (issue #359: grc's neuter nom/acc cells, the
+                # participle endings no lesson writes).
+                if kind in ("allomorph", "rule"):
+                    seen = by_atom[atom].get(track)
+                    if seen is None or not (seen.written or seen.stories):
+                        continue
                 every = r.hosts_of(kind, atom) if kind in ("rule", "allomorph") else set[str]()
                 if r.closed_own(kind, atom):
                     if every & r.introduced.get(track, set()):
                         t.closed_own.append(atom)
                     continue
+                # So is what a word's entry states as its own (`quirks`), a reading's or a
+                # spelling's too: it goes with that word, whatever forms of it are unwritten.
+                if r.quirk(kind, atom):
+                    if kind in ("spell", "reading"):
+                        written = len((by_atom[atom].get(track) or Hosts()).written)
+                        t.in_stems.append(RuleTarget(kind, atom, [], written))
+                    else:
+                        t.own.append(atom)
+                    continue
                 if kind == "rule" and (len(every) == 1 or (every and every <= derived)):
+                    t.own.append(atom)
+                    continue
+                # An ending that writes nothing, on words that never stand without it, asks nothing
+                # (hbo's plural of mayim and panim, which have no singular): no gate. Where one
+                # word taking it has a form without it (elohim, God or gods), it is that word's.
+                if kind == "allomorph" and every and not (every := r.choosers(atom)):
+                    continue
+                # So is a bound lexeme's allomorph that one lexeme alone takes (apc's -ki after
+                # the b of shu biki?, #247: the owner, 2026-12-19, an atom Lebanese writes on one
+                # word stays that word's own), set aside with it as a rule of one word is.
+                if kind == "allomorph" and len(every) == 1:
                     t.own.append(atom)
                     continue
                 h = by_atom[atom].get(track) or Hosts()
@@ -241,6 +293,8 @@ class GateSentence:
     involved: set[str]
     #: Each with the word it stands on (the base of its token): what the bundle ships as `atoms`.
     pairs: set[tuple[str, str]] = field(default_factory=lambda: set())
+    #: Where its node stands in its track's lesson order (ADR 0181: cycles read in course order).
+    position: int = 0
 
 
 @dataclass
@@ -285,6 +339,14 @@ def analyse(
         checks[c.site.item.split("#", 1)[0]].append(c)
     gates: list[GateSentence] = []
     asks: list[tuple[int, str, dict[str, Any]]] = []
+    # Each node's place in its track's lesson order (units in path order, nodes in unit order).
+    position: dict[str, int] = {}
+    placed: Counter[str] = Counter()
+    for u in units:
+        track = str(u.track) if u.track else MAIN
+        for node in u.nodes:
+            position[str(node.id)] = placed[track]
+            placed[track] += 1
     for u in units:
         track = str(u.track) if u.track else MAIN
         mine = targets.get(track, {})
@@ -342,7 +404,11 @@ def analyse(
                     take(m, None, True)
                 take(host, None, True)
             n = len(gates)
-            gates.append(GateSentence(s.id, track, bool(s.production), [], involved, pairs))
+            gates.append(
+                GateSentence(
+                    s.id, track, bool(s.production), [], involved, pairs, position.get(s.node, 0)
+                )
+            )
             gates[-1].tests = list(found.values())
             # Readings at new sites: the sentence's pinned readings against their spellings.
             for orth, form in s.forms.items():
@@ -370,11 +436,11 @@ def analyse(
         mine = targets.get(g.track, {})
         counts = Counter[str]()
         for site in cast(list[dict[str, Any]], sites or []):
-            written = str(site["written"])
-            if len(r.open_says.get((str(ask["scheme"]), written), set())) < 2:
+            scheme = str(ask["scheme"])
+            letter = letter_of(str(site["written"]), r.shapes.get(scheme, {}))
+            if len(r.open_says.get((scheme, letter), set())) < 2:
                 continue
-            free = "~free" if site.get("kind") == "free" else ""
-            counts[f"reading:{ask['scheme']}|{written}={site['says']}{free}"] += 1
+            counts[reading_atom(scheme, letter, site)] += 1
         for atom, k in counts.items():
             if atom not in mine:
                 continue
@@ -428,33 +494,49 @@ def _unmatched(
     return [(t, got[t], need) for t in targets if got[t] < need]
 
 
+def _learnable(
+    gates: Sequence[GateSentence], gated: set[str], start: set[str] | None = None
+) -> set[str]:
+    """The targets these gates can open, by a fixed point from `start` (what fewer of them
+    could open already): a gate opens its target once every other gated target its sentence
+    takes is learnable."""
+    testing: dict[str, list[GateSentence]] = defaultdict(list)
+    for g in gates:
+        for f in g.tests:
+            testing[f.target].append(g)
+    learnable: set[str] = set(start or ())
+    changed = True
+    while changed:
+        changed = False
+        for target in sorted(set(testing) - learnable):
+            if any((g.involved & gated) - {target} <= learnable for g in testing[target]):
+                learnable.add(target)
+                changed = True
+    return learnable
+
+
 def _settle(
     gates: list[GateSentence], needs: Needs, targets: Mapping[str, Mapping[str, str]]
 ) -> Analysis:
-    """The cycles (§6), then what the pool lacks (§7)."""
+    """The cycles (§6, read in course order: ADR 0181), then what the pool lacks (§7).
+
+    A target is stuck at a node when no gate on or before that node can open it; each test of a
+    gate there lists the stuck targets its sentence takes (`ready`), which may stand at ready.
+    The cycles reported (`gate.circular`) are the whole pool's: no gate anywhere opens them."""
     circular: list[tuple[str, str]] = []
     for track in targets:
         mine = [g for g in gates if g.track == track]
-        testing: dict[str, list[GateSentence]] = defaultdict(list)
+        gated = {f.target for g in mine for f in g.tests}
+        circular += [(track, t) for t in sorted(gated - _learnable(mine, gated))]
+        stuck_at: dict[int, set[str]] = {}
+        learnable: set[str] = set()
+        for at in sorted({g.position for g in mine}):
+            before = [g for g in mine if g.position <= at]
+            learnable = _learnable(before, gated, learnable)
+            stuck_at[at] = gated - learnable
         for g in mine:
             for f in g.tests:
-                testing[f.target].append(g)
-        gated = set(testing)
-        learnable: set[str] = set()
-        changed = True
-        while changed:
-            changed = False
-            for target in sorted(gated - learnable):
-                if any((g.involved & gated) - {target} <= learnable for g in testing[target]):
-                    learnable.add(target)
-                    changed = True
-        stuck = gated - learnable
-        for target in sorted(stuck):
-            circular.append((track, target))
-            for g in testing[target]:
-                for f in g.tests:
-                    if f.target == target:
-                        f.ready = sorted((g.involved & stuck) - {target})
+                f.ready = sorted((g.involved & stuck_at[g.position]) - {f.target})
     missing: list[tuple[str, str, int, int]] = []
     if gates:
         for track, mine in targets.items():

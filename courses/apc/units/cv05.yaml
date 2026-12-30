@@ -38,6 +38,7 @@ nodes:
   - lexeme:mabsout
   - lexeme:ta3ban
   - lexeme:shabeb
+  - lexeme:3azam
 - id: apc.cv05.story
   kind: story
 sentences:
@@ -246,12 +247,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الولاد عم يلعبوا برّى.
-      tokens: [{surface: الولاد, lexemes: [{lexeme: el, surface: ال}, {lexeme: wlad, surface: ولاد, base: true}, {lexeme: sg}]}, {surface: عم, lexeme: 3am}, {surface: يلعبوا, lexemes: [{lexeme: sub}, {
+      tokens: [{surface: الولاد, lexemes: [{lexeme: el, surface: ال}, {lexeme: wlad, surface: ولاد, base: true}, {lexeme: pl.noun}]}, {surface: عم, lexeme: 3am}, {surface: يلعبوا, lexemes: [{lexeme: sub}, {
               lexeme: impf-3}, {lexeme: le3eb, base: true}, {lexeme: pl.verb}]}, {surface: برّى, lexeme: barra}]
       reverse: الولاد عم يلعبوا برّى
     apc-Latn/arabizi:
       text: el wlad 3am yel3abo barra.
-      tokens: [{surface: el, lexeme: el}, {surface: wlad, lexemes: [{lexeme: wlad, base: true}, {lexeme: sg}]}, {surface: 3am, lexeme: 3am}, {surface: yel3abo, lexemes: [{lexeme: sub}, {lexeme: impf-3},
+      tokens: [{surface: el, lexeme: el}, {surface: wlad, lexemes: [{lexeme: wlad, base: true}, {lexeme: pl.noun}]}, {surface: 3am, lexeme: 3am}, {surface: yel3abo, lexemes: [{lexeme: sub}, {lexeme: impf-3},
             {lexeme: le3eb, base: true}, {lexeme: pl.verb}]}, {surface: barra, lexeme: barra}]
       reverse: el wlad 3am yel3abo barra
   translations:
@@ -458,12 +459,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الشباب كلّهن بالبحر.
-      tokens: [{surface: الشباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: shabeb, surface: شباب, base: true}, {lexeme: sg}]}, {surface: كلّهن, lexemes: [{lexeme: kell, surface: كلّ, base: true}, {
+      tokens: [{surface: الشباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: shabeb, surface: شباب, base: true}, {lexeme: pl.noun}]}, {surface: كلّهن, lexemes: [{lexeme: kell, surface: كلّ, base: true}, {
               lexeme: poss-3pl, surface: هن}], vocalized: كِلّْهُن}, {surface: بالبحر, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]}]
       reverse: الشباب كلّهن بالبحر
     apc-Latn/arabizi:
       text: el shabeb kellon bel ba7r.
-      tokens: [{surface: el, lexeme: el}, {surface: shabeb, lexemes: [{lexeme: shabeb, base: true}, {lexeme: sg}]}, {surface: kellon, lexemes: [{lexeme: kell, surface: kello, base: true}, {lexeme: poss-3pl,
+      tokens: [{surface: el, lexeme: el}, {surface: shabeb, lexemes: [{lexeme: shabeb, base: true}, {lexeme: pl.noun}]}, {surface: kellon, lexemes: [{lexeme: kell, surface: kello, base: true}, {lexeme: poss-3pl,
               surface: n}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true}, {lexeme: sg}]}]
       reverse: el shabeb kellon bel ba7r
   translations:
@@ -495,6 +496,252 @@ sentences:
       I sang yesterday.
   provenance:
     author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv05.294
+  node: apc.cv05.going-out
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بشوف رامي.
+      tokens: [{surface: بشوف, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shef, base: true}], vocalized: بْشوف}, {surface: رامي, lexeme: rami}]
+      reverse: بشوف رامي
+    apc-Latn/arabizi:
+      text: bshuf Rami.
+      tokens: [{surface: bshuf, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shef, base: true}]}, {surface: Rami, lexeme: rami}]
+      reverse: bshuf Rami
+  translations:
+    en: I see Rami.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv05.296
+  node: apc.cv05.going-out
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: لازم شوف رامي.
+      tokens: [{surface: لازم, lexeme: lezem}, {surface: شوف, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: shef, base: true}]}, {surface: رامي, lexeme: rami}]
+      reverse: لازم شوف رامي
+    apc-Latn/arabizi:
+      text: lezem shuf Rami.
+      tokens: [{surface: lezem, lexeme: lezem}, {surface: shuf, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: shef, base: true}]}, {surface: Rami, lexeme: rami}]
+      reverse: lezem shuf Rami
+  translations:
+    en: I (have to|must) see Rami.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv05.297
+  node: apc.cv05.going-out
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: رح شوف رامي.
+      tokens: [{surface: رح, lexeme: ra7.fut}, {surface: شوف, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: shef, base: true}]}, {surface: رامي, lexeme: rami}]
+      reverse: رح شوف رامي
+    apc-Latn/arabizi:
+      text: ra7 shuf Rami.
+      tokens: [{surface: ra7, lexeme: ra7.fut}, {surface: shuf, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: shef, base: true}]}, {surface: Rami, lexeme: rami}]
+      reverse: ra7 shuf Rami
+  translations:
+    en: (I will|I'm going to|I am going to) see Rami.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv05.300
+  node: apc.cv05.going-out
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: لازم تشوف رامي.
+      tokens: [{surface: لازم, lexeme: lezem}, {surface: تشوف, lexemes: [{lexeme: sub}, {lexeme: impf-2, surface: ت}, {lexeme: shef, surface: شوف, base: true}, {lexeme: ms.verb}], vocalized: تْشوف}, {surface: رامي,
+          lexeme: rami}]
+      reverse: لازم تشوف رامي
+    apc-Latn/arabizi:
+      text: lezem tshuf Rami.
+      tokens: [{surface: lezem, lexeme: lezem}, {surface: tshuf, lexemes: [{lexeme: sub}, {lexeme: impf-2, surface: t}, {lexeme: shef, surface: shuf, base: true}, {lexeme: ms.verb}]}, {surface: Rami, lexeme: rami}]
+      reverse: lezem tshuf Rami
+  translations:
+    en: You (have to|must) see Rami.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv05.301
+  node: apc.cv05.going-out
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: رح تشوف رامي.
+      tokens: [{surface: رح, lexeme: ra7.fut}, {surface: تشوف, lexemes: [{lexeme: sub}, {lexeme: impf-2, surface: ت}, {lexeme: shef, surface: شوف, base: true}, {lexeme: ms.verb}], vocalized: تْشوف}, {surface: رامي,
+          lexeme: rami}]
+      reverse: رح تشوف رامي
+    apc-Latn/arabizi:
+      text: ra7 tshuf Rami.
+      tokens: [{surface: ra7, lexeme: ra7.fut}, {surface: tshuf, lexemes: [{lexeme: sub}, {lexeme: impf-2, surface: t}, {lexeme: shef, surface: shuf, base: true}, {lexeme: ms.verb}]}, {surface: Rami, lexeme: rami}]
+      reverse: ra7 tshuf Rami
+  translations:
+    en: (You will|You're going to|You are going to) see Rami.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv05.308
+  node: apc.cv05.going-out
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: لازم يشوف رامي.
+      tokens: [{surface: لازم, lexeme: lezem}, {surface: يشوف, lexemes: [{lexeme: sub}, {lexeme: impf-3, surface: ي}, {lexeme: shef, surface: شوف, base: true}, {lexeme: ms.verb}], vocalized: يْشوف}, {surface: رامي,
+          lexeme: rami}]
+      reverse: لازم يشوف رامي
+    apc-Latn/arabizi:
+      text: lezem yshuf Rami.
+      tokens: [{surface: lezem, lexeme: lezem}, {surface: yshuf, lexemes: [{lexeme: sub}, {lexeme: impf-3, surface: y}, {lexeme: shef, surface: shuf, base: true}, {lexeme: ms.verb}]}, {surface: Rami, lexeme: rami}]
+      reverse: lezem yshuf Rami
+  translations:
+    en: He (has to|must) see Rami.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv05.309
+  node: apc.cv05.going-out
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: رح يشوف رامي.
+      tokens: [{surface: رح, lexeme: ra7.fut}, {surface: يشوف, lexemes: [{lexeme: sub}, {lexeme: impf-3, surface: ي}, {lexeme: shef, surface: شوف, base: true}, {lexeme: ms.verb}], vocalized: يْشوف}, {surface: رامي,
+          lexeme: rami}]
+      reverse: رح يشوف رامي
+    apc-Latn/arabizi:
+      text: ra7 yshuf Rami.
+      tokens: [{surface: ra7, lexeme: ra7.fut}, {surface: yshuf, lexemes: [{lexeme: sub}, {lexeme: impf-3, surface: y}, {lexeme: shef, surface: shuf, base: true}, {lexeme: ms.verb}]}, {surface: Rami, lexeme: rami}]
+      reverse: ra7 yshuf Rami
+  translations:
+    en: (He will|He's going to|He is going to) see Rami.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv05.327
+  node: apc.cv05.going-out
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: حبيت الدفتر.
+      tokens: [{surface: حبيت, lexemes: [{lexeme: 7abb, surface: حبي, base: true}, {lexeme: perf-1sg, surface: ت}], vocalized: حَبّيت}, {surface: الدفتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter,
+              surface: دفتر, base: true}, {lexeme: sg}]}]
+      reverse: حبيت الدفتر
+    apc-Latn/arabizi:
+      text: 7abbet el daftar.
+      tokens: [{surface: 7abbet, lexemes: [{lexeme: 7abb, surface: 7abbe, base: true}, {lexeme: perf-1sg, surface: t}]}, {surface: el, lexeme: el}, {surface: daftar, lexemes: [{lexeme: dafter, base: true},
+            {lexeme: sg}]}]
+      reverse: 7abbet el daftar
+  translations:
+    en: I liked the notebook.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv05.350
+  node: apc.cv05.going-out
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: شوفوا رامي!
+      tokens: [{surface: شوفوا, lexemes: [{lexeme: shef, surface: شوف, base: true}, {lexeme: imp}, {lexeme: pl.verb, surface: وا}]}, {surface: رامي, lexeme: rami}]
+      reverse: شوفوا رامي
+    apc-Latn/arabizi:
+      text: shufo Rami!
+      tokens: [{surface: shufo, lexemes: [{lexeme: shef, surface: shufo, base: true}, {lexeme: pl.verb}, {lexeme: imp}]}, {surface: Rami, lexeme: rami}]
+      reverse: shufo Rami
+  translations:
+    en: See Rami!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv05.351
+  node: apc.cv05.going-out
+  forms:
+    apc-Arab/standard:
+      text: رامي عزمني.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: عزمني, lexemes: [{lexeme: 3azam, surface: عزم, base: true}, {lexeme: perf-3ms}, {lexeme: obj-1sg, surface: ني}]}]
+      reverse: رامي عزمني
+    apc-Latn/arabizi:
+      text: Rami 3azamni.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: 3azamni, lexemes: [{lexeme: 3azam, surface: 3azam, base: true}, {lexeme: perf-3ms}, {lexeme: obj-1sg, surface: ni}]}]
+      reverse: Rami 3azamni
+  translations:
+    en: Rami invited me.
+  provenance:
+    author: llm:claude@apc-616-lessons-v1
+    status: draft
+- id: s.cv05.352
+  node: apc.cv05.going-out
+  forms:
+    apc-Arab/standard:
+      text: نور عزمني عالبيت.
+      tokens: [{surface: نور, lexeme: nour}, {surface: عزمني, lexemes: [{lexeme: 3azam, surface: عزم, base: true}, {lexeme: perf-3ms}, {lexeme: obj-1sg, surface: ني}]}, {surface: عالبيت, lexemes: [{lexeme: 3a,
+              surface: ع}, {lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true}, {lexeme: sg}]}]
+      reverse: نور عزمني عالبيت
+    apc-Latn/arabizi:
+      text: Nour 3azamni 3albet.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: 3azamni, lexemes: [{lexeme: 3azam, surface: 3azam, base: true}, {lexeme: perf-3ms}, {lexeme: obj-1sg, surface: ni}]}, {surface: 3albet, lexemes: [
+            {lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}, {lexeme: bet, surface: bet}, {lexeme: sg}]}]
+      reverse: Nour 3azamni 3albet
+  translations:
+    en: Nour invited me home.
+  provenance:
+    author: llm:claude@apc-616-lessons-v1
+    status: draft
+- id: s.cv05.353
+  node: apc.cv05.going-out
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بدّي اعزمك.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: اعزمك, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: 3azam, surface: اعزم,
+              base: true}, {lexeme: obj-2ms, surface: ك}]}]
+      reverse: بدّي اعزمك
+    apc-Latn/arabizi:
+      text: baddi a3zmak.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: a3zmak, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: 3azam, surface: a3zm,
+              base: true}, {lexeme: obj-2ms, surface: ak}]}]
+      reverse: baddi a3zmak
+  translations:
+    en: I (want to|would like to) invite you.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
+- id: s.cv05.354
+  node: apc.cv05.going-out
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بدّي اعزمك.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: اعزمك, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: 3azam, surface: اعزم,
+              base: true}, {lexeme: obj-2fs, surface: ك}], vocalized: اَعْزْمِك}]
+      reverse: بدّي اعزمك
+    apc-Latn/arabizi:
+      text: baddi a3zmik.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: a3zmik, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: 3azam, surface: a3zm,
+              base: true}, {lexeme: obj-2fs, surface: ik}]}]
+      reverse: baddi a3zmik
+  translations:
+    en: I (want to|would like to) invite you.
+  provenance:
+    author: llm:claude@apc-gates-v4
     status: draft
 stories:
 - id: apc.story.cv05
@@ -555,13 +802,13 @@ stories:
       forms:
         apc-Arab/standard:
           text: الشباب كلّهن بالبحر اليوم. بدّك تروحي؟
-          tokens: [{surface: الشباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: shabeb, surface: شباب, base: true}, {lexeme: sg}]}, {surface: كلّهن, lexemes: [{lexeme: kell, surface: كلّ, base: true},
+          tokens: [{surface: الشباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: shabeb, surface: شباب, base: true}, {lexeme: pl.noun}]}, {surface: كلّهن, lexemes: [{lexeme: kell, surface: كلّ, base: true},
                 {lexeme: poss-3pl, surface: هن}], vocalized: كِلّْهُن}, {surface: بالبحر, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]},
             {surface: اليوم, lexemes: [{lexeme: el, surface: ال}, {lexeme: yom, surface: يوم, base: true}, {lexeme: sg}]}, {surface: بدّك, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-2fs,
                   surface: ك}], vocalized: بَدِّك}, {surface: تروحي, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: ra7, base: true}, {lexeme: fs.verb}]}]
         apc-Latn/arabizi:
           text: el shabeb kellon bel ba7r el yom. baddik tru7i?
-          tokens: [{surface: el, lexeme: el}, {surface: shabeb, lexemes: [{lexeme: shabeb, base: true}, {lexeme: sg}]}, {surface: kellon, lexemes: [{lexeme: kell, surface: kello, base: true}, {lexeme: poss-3pl,
+          tokens: [{surface: el, lexeme: el}, {surface: shabeb, lexemes: [{lexeme: shabeb, base: true}, {lexeme: pl.noun}]}, {surface: kellon, lexemes: [{lexeme: kell, surface: kello, base: true}, {lexeme: poss-3pl,
                   surface: n}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true}, {lexeme: sg}]}, {surface: el,
               lexeme: el}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: baddik, lexemes: [{lexeme: badd, surface: baddi, base: true}, {lexeme: poss-2fs, surface: k}]}, {
               surface: tru7i, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: ra7, base: true}, {lexeme: fs.verb}]}]

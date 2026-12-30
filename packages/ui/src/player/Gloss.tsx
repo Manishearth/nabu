@@ -4,12 +4,12 @@
  * vocalized word finds its unvocalized entry. What it means opens in a dialog (ADR 0157, amending
  * ADR 0043's panel under the text): the word with its reading, each entry, and each entry's forms
  * (core `lexemeForms`: its paradigm's cells, or the forms the course writes), the tapped word's own
- * marked; where each entry is said, and the words said elsewhere for its meaning (ADR 0177: core `whereSaid`,
- * `counterparts`). Matching and forms are core's, never redone here. A meaning's row (GlossEntry) also says,
+ * marked; what each entry has of its own (a gender, an aspect), where it is said, and the words said elsewhere for
+ * its meaning, each opening its own entry (ADR 0177: core `ownValues`, `whereSaid`, `counterparts`). Matching and forms are core's, never redone here. A meaning's row (GlossEntry) also says,
  * in the feedback on a wrong answer, what a wrong word means (P3).
  */
-import { counterparts, formCellAt, leipzigLine, lexemeForms, madeOf, otherReadingsAt, whereSaid, type CourseView, type Counterpart, type LeipzigLine as Line, type LexemeForms, type WhereSaid, type WordPart } from "@nabu/core/lesson";
-import { courseGlossary, glossAt, glossLine, type Gloss } from "@nabu/core/story";
+import { counterparts, formCellAt, leipzigLine, lexemeForms, madeOf, otherReadingsAt, ownValues, whereSaid, type CourseView, type Counterpart, type LeipzigLine as Line, type LexemeForms, type WhereSaid, type WordPart } from "@nabu/core/lesson";
+import { courseGlossary, glossAt, glossLine, glossOfLexeme, type Gloss } from "@nabu/core/story";
 import { wordAt } from "@nabu/core/text";
 import { directionOf } from "@nabu/i18n";
 import type { SchemeId, TaggedText } from "@nabu/schema";
@@ -17,7 +17,7 @@ import { useId, useMemo, useState, type JSX, type ReactNode } from "react";
 import { Button, Dialog, Heading, Modal } from "react-aria-components";
 import { useTranslator } from "../context.tsx";
 import { Headword } from "../Headword.tsx";
-import { CloseIcon } from "../icons.tsx";
+import { ArrowBackIcon, CloseIcon } from "../icons.tsx";
 import { FadeReadings, type Marks } from "../marks.tsx";
 import { T } from "../T.tsx";
 import { LeipzigLine } from "./Leipzig.tsx";
@@ -117,18 +117,18 @@ export interface EntryForms {
 }
 
 /** The forms of what a tapped word writes, by entry (`lexemeForms`), each lexeme once. */
-export const useEntryForms = (course: CourseView, tap: Pick<WordTap, "text" | "token"> | undefined, glosses: readonly Gloss[]): readonly EntryForms[] =>
+export const useEntryForms = (course: CourseView, orthography: string | undefined, tap: Pick<WordTap, "text" | "token"> | undefined, glosses: readonly Gloss[]): readonly EntryForms[] =>
   useMemo(() => {
-    if (tap === undefined) return [];
+    if (orthography === undefined) return [];
     const seen = new Set<string>();
     return glosses.flatMap((gloss): EntryForms[] => {
       if (gloss.span === "phrase" || gloss.unwritten === true || seen.has(gloss.id)) return [];
       seen.add(gloss.id);
-      const forms = lexemeForms(course, gloss.id, tap.text.orthography);
+      const forms = lexemeForms(course, gloss.id, orthography);
       if (forms === undefined || forms.rows.length < 2) return [];
-      return [{ gloss, forms, current: formCellAt(course, tap.text, tap.token, gloss.id) }];
+      return [{ gloss, forms, current: tap === undefined ? undefined : formCellAt(course, tap.text, tap.token, gloss.id) }];
     });
-  }, [course, tap, glosses]);
+  }, [course, orthography, tap, glosses]);
 
 /** One entry's forms, as a table: each form (the ways it is written), and what the language calls it. */
 const FormsTable = ({ entry, named, ruby, marks }: { readonly entry: EntryForms; readonly named: boolean; readonly ruby: SchemeId | false; readonly marks: Marks }): JSX.Element => {
@@ -181,25 +181,38 @@ const FormsTable = ({ entry, named, ruby, marks }: { readonly entry: EntryForms;
   );
 };
 
-/** Where each entry is said, and the words said elsewhere for its meaning (ADR 0177), each lexeme once. */
+/** What each entry has of its own, where it is said, and the words said elsewhere for its meaning (ADR 0177), each lexeme once. */
 export interface EntryWhere {
   readonly gloss: Gloss;
+  /** Its own values, as its language names them ("feminine"): core `ownValues`. */
+  readonly own: readonly TaggedText[];
   readonly where: WhereSaid;
   readonly others: readonly Counterpart[];
 }
 
-export const useEntryWhere = (course: CourseView, tap: Pick<WordTap, "text" | "token"> | undefined, glosses: readonly Gloss[]): ReadonlyMap<string, EntryWhere> =>
+export const useEntryWhere = (course: CourseView, orthography: string | undefined, glosses: readonly Gloss[]): ReadonlyMap<string, EntryWhere> =>
   useMemo(() => {
     const out = new Map<string, EntryWhere>();
-    if (tap === undefined) return out;
+    if (orthography === undefined) return out;
     for (const gloss of glosses) {
       if (gloss.span === "phrase" || out.has(gloss.id)) continue;
       const where = whereSaid(course, gloss.id);
       if (where === undefined) continue;
-      out.set(gloss.id, { gloss, where, others: counterparts(course, gloss.id, tap.text.orthography) });
+      out.set(gloss.id, { gloss, own: ownValues(course, gloss.id), where, others: counterparts(course, gloss.id, orthography) });
     }
     return out;
-  }, [course, tap, glosses]);
+  }, [course, orthography, glosses]);
+
+/** What a word has of its own, as its language names it ("feminine", "perfective"). */
+const OwnNote = ({ values }: { readonly values: readonly TaggedText[] }): JSX.Element => (
+  <>
+    {values.map((value, i) => (
+      <span key={i} className={styles.glossNote} data-gloss-own="">
+        <T text={value} />
+      </span>
+    ))}
+  </>
+);
 
 /** Where a word is said, as its language names it ("krama inggil"), or by its registers and varieties ("said in ngoko lugu and ngoko alus"). */
 const WhereNote = ({ where }: { readonly where: WhereSaid }): JSX.Element => {
@@ -230,8 +243,22 @@ const WhereNote = ({ where }: { readonly where: WhereSaid }): JSX.Element => {
 /** Whether an entry says where it is said: where that is limited or named, or beside words said elsewhere (adhi beside rayi). */
 const showsWhere = (entry: EntryWhere | undefined): entry is EntryWhere => entry !== undefined && (entry.where.kind !== "anywhere" || entry.others.length > 0);
 
-/** The words said elsewhere for an entry's meaning (ADR 0177): each as the course writes it, where it is said and what it means. */
-const Counterparts = ({ entry, named, ruby, marks }: { readonly entry: EntryWhere; readonly named: boolean; readonly ruby: SchemeId | false; readonly marks: Marks }): JSX.Element => {
+interface CounterpartsProps {
+  readonly entry: EntryWhere;
+  readonly named: boolean;
+  readonly ruby: SchemeId | false;
+  readonly marks: Marks;
+  /** Opens a word's own entry in the dialog. */
+  readonly onOpen: (id: string) => void;
+  /** The word whose entry was just closed: its button has the focus again. */
+  readonly returned: string | undefined;
+}
+
+/**
+ * The words said elsewhere for an entry's meaning (ADR 0177): each as the course writes it, a button that opens its
+ * own entry, where it is said and what it means.
+ */
+const Counterparts = ({ entry, named, ruby, marks, onOpen, returned }: CounterpartsProps): JSX.Element => {
   const t = useTranslator();
   const heading = useId();
   return (
@@ -243,8 +270,16 @@ const Counterparts = ({ entry, named, ruby, marks }: { readonly entry: EntryWher
       <GlossList>
         {entry.others.map((other) => (
           <div key={other.id} className={styles.glossEntry} data-gloss-counterpart={other.id}>
-            {/* A bound lexeme that writes nothing alone (-ipun) is shown by its meaning, which names it. */}
-            <dt>{other.text !== undefined ? <T text={other.text} ruby={ruby} marks={marks} /> : other.meaning !== undefined && <T text={other.meaning} />}</dt>
+            {/* A bound lexeme that writes nothing alone (-ipun) is shown by its meaning, which names it: it has no entry to open. */}
+            <dt>
+              {other.text !== undefined ? (
+                <Button className={playerStyles.textButton} autoFocus={returned === other.id} onPress={() => onOpen(other.id)} data-action="open-counterpart">
+                  <T text={other.text} ruby={ruby} marks={marks} />
+                </Button>
+              ) : (
+                other.meaning !== undefined && <T text={other.meaning} />
+              )}
+            </dt>
             <dd>
               {other.text !== undefined && other.meaning !== undefined && <T text={other.meaning} />}
               <WhereNote where={other.where} />
@@ -368,26 +403,55 @@ const EntryLink = ({ id, link }: { readonly id: string; readonly link: (id: stri
  * tapped, with its reading even where readings fade (ADR 0131: this is where a word is looked up);
  * then each entry (with where it is said, ADR 0177), the lexemes the word is made of by merging (ADR 0159), what the
  * entries are made of (ADR 0163), the words said elsewhere for each entry's meaning (ADR 0177), the entries' forms, and
- * the spelling's other readings.
+ * the spelling's other readings. A word said elsewhere opens its own entry in the same dialog (ADR 0177): the word's
+ * dictionary form is then the title, and what is of the tapped word alone (its pieces, which form it is, its spelling's
+ * other readings) is not shown. Back returns to the entry before.
  */
-export const GlossContent = ({ course, tap, glosses, ruby, marks, also = [], onClose, entryLink }: GlossContentProps): JSX.Element => {
+export const GlossContent = ({ course, tap: tapped, glosses: tappedGlosses, ruby, marks, also: tappedAlso = [], onClose, entryLink }: GlossContentProps): JSX.Element => {
   const t = useTranslator();
   const chrome = useChrome();
-  const word = wordOf(tap);
-  const forms = useEntryForms(course, tap, glosses);
+  const title = useId();
+  // The entries opened from the tapped word's, the last shown, and the one Back just left.
+  const [opened, setOpened] = useState<readonly Gloss[]>([]);
+  const [returned, setReturned] = useState<string>();
+  const orthography = tapped?.text.orthography;
+  const at = opened.at(-1);
+  const tap = at === undefined ? tapped : undefined;
+  const glosses = useMemo(() => (at === undefined ? tappedGlosses : [at]), [at, tappedGlosses]);
+  const also = at === undefined ? tappedAlso : [];
+  const word = at === undefined ? wordOf(tapped) : at.form;
+  const open = (id: string): void => {
+    const gloss = orthography === undefined ? undefined : glossOfLexeme(course, id, orthography);
+    if (gloss === undefined) return;
+    setOpened([...opened, gloss]);
+    setReturned(undefined);
+  };
+  const back = (): void => {
+    setOpened(opened.slice(0, -1));
+    setReturned(at?.id);
+  };
+  const forms = useEntryForms(course, orthography, tap, glosses);
   const made = useMadeOf(course, glosses);
   const line = useLeipzigLine(course, tap);
-  const where = useEntryWhere(course, tap, glosses);
+  const where = useEntryWhere(course, orthography, glosses);
   const others = [...where.values()].filter((e) => e.others.length > 0);
   return (
     <div className={styles.dialogBody} lang={chrome.lang} dir={chrome.dir}>
       <div className={styles.dialogHeader}>
+        {at !== undefined && (
+          // Described by the title, so that opening an entry says which word it is.
+          <Button key={opened.length} className={playerStyles.iconButton} autoFocus={returned === undefined} onPress={back} aria-label={t.format("story.gloss.back")} aria-describedby={title} data-action="gloss-back">
+            <ArrowBackIcon />
+          </Button>
+        )}
         <Heading slot="title" className={styles.glossWord} data-gloss-word="">
           {word === undefined ? (
             t.format("story.gloss.label")
           ) : (
             <FadeReadings on={false}>
-              <T text={word} ruby={ruby} marks={marks} />
+              <span id={title}>
+                <T text={word} ruby={ruby} marks={marks} />
+              </span>
             </FadeReadings>
           )}
         </Heading>
@@ -402,10 +466,11 @@ export const GlossContent = ({ course, tap, glosses, ruby, marks, also = [], onC
         <FadeReadings on={false}>
           <GlossList>
             {glosses.map((g, i) => {
-              const at = g.span === "phrase" ? undefined : where.get(g.id);
+              const its = g.span === "phrase" ? undefined : where.get(g.id);
               const note = (
                 <>
-                  {showsWhere(at) && <WhereNote where={at.where} />}
+                  {its !== undefined && <OwnNote values={its.own} />}
+                  {showsWhere(its) && <WhereNote where={its.where} />}
                   {entryLink !== undefined && <EntryLink id={g.id} link={entryLink} />}
                 </>
               );
@@ -414,10 +479,10 @@ export const GlossContent = ({ course, tap, glosses, ruby, marks, also = [], onC
           </GlossList>
           {line !== undefined && tap !== undefined && <WordLine line={line} lang={tap.text.lang} ruby={ruby} marks={marks} />}
           {made.map((m) => (
-            <MadeOf key={m.gloss.id} gloss={m.gloss} parts={m.parts} lang={tap?.text.lang ?? m.gloss.form.lang} named={made.length > 1} ruby={ruby} marks={marks} />
+            <MadeOf key={m.gloss.id} gloss={m.gloss} parts={m.parts} lang={tapped?.text.lang ?? m.gloss.form.lang} named={made.length > 1} ruby={ruby} marks={marks} />
           ))}
           {others.map((entry) => (
-            <Counterparts key={entry.gloss.id} entry={entry} named={others.length > 1} ruby={ruby} marks={marks} />
+            <Counterparts key={entry.gloss.id} entry={entry} named={others.length > 1} ruby={ruby} marks={marks} onOpen={open} returned={returned} />
           ))}
           {forms.map((entry) => (
             <FormsTable key={entry.gloss.id} entry={entry} named={forms.length > 1} ruby={ruby} marks={marks} />

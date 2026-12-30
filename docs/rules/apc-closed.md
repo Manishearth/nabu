@@ -7,7 +7,7 @@
 
 ## What counts as closed
 
-`lexicons/apc/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/apc/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
 - every bound lexeme (the person prefixes and endings, the mood and aspect zeros, the number and agreement endings,
@@ -41,7 +41,7 @@ with its proclitics, Arabizi with them apart (el, w, b, la, hal, 3a; 3al and bel
 | cf12 | kell, ba3d, nafs, wala; ktir, shway, kamen, aktar … men; hala2, ba3dein, dayman, abadan, mumken, hek, la7al-; ya; -lna, -lik, -lkon | p. 28-38, 43, 167-170, 188 |
 | cf13 | sar, dall, ba3d- (still), ma 3ad; the participle; the passive participle | p. 35-36, 60-73, 122-145 |
 
-Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units of its own, 36 lessons and 190 new
+Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units of its own, 36 lessons of new
 sentences over the course's vocabulary (the main track's words, shared through the lexicon), each with a story:
 greetings and the family, food and drink, the home and the street, the day and the time, likes and free time,
 shopping, the weather and travel, health, the phone and work.
@@ -60,8 +60,8 @@ a Form II verb), two names (Rami, Nour) and bukra.
 - tlete to 3ashra have their short form before a noun (tlet, arba3, khams, sett, sabe3, tmen, tese3, 3ashr: p. 171)
   as a free allomorph: the main track says the long one before a noun too (khamse w nos, 3ashra dollar), and an
   allomorph cannot yet ask whether the noun after it is plural.
-- The lemma of rattab takes its marks from vocalization.yaml's `lexemes` (beside the command's رَتِّب).
-- No word the main track writes gets new marks in vocalization.yaml: the track's tokens pin their own where they
+- The lemma of rattab takes its marks from the vocalization's `lexemes` (beside the command's رَتِّب).
+- No word the main track writes gets new marks in the vocalization: the track's tokens pin their own where they
   differ, so no clip of the main track goes stale.
 
 ## Not taught yet
@@ -263,9 +263,10 @@ a Form II verb), two names (Rami, Nour) and bukra.
 | bound | perf-3fs | (unwritten) | -et: she (past) | cf08 | apc.cf08.he-she |
 | bound | perf-3pl | (unwritten) | -o: they (past) | cf08 | apc.cf08.we-they |
 | bound | dual | ين en | -en: two (on a noun) | cf11 | apc.cf11.one-to-ten |
+| bound | ta3sh | (unwritten) | -3sh: -teen (eleven to nineteen) | cf11 | apc.cf11.eleven-up |
 | bound | pass | (unwritten) | the passive participle (Kline p. 139-142), a zero: maktoub, msakkar | cf13 | apc.cf13.written |
 | bound | ptcp | (unwritten) | the participle (Kline p. 122-124, 130), a zero: keteb, raye7 | cf13 | apc.cf13.walking |
 | INTJ | eh | إيه eh | yes | cf02 | apc.cf02.this |
 | INTJ | la2 | لأ la2 | no | cf02 | apc.cf02.this |
 
-188 closed lexemes.
+189 closed lexemes.

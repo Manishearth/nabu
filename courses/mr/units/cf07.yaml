@@ -70,7 +70,9 @@ sentences:
       tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
         {surface: तीन, lexeme: tin, readings: {marathi-transcription: tīn}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mitra}}, {surface: आहेत,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
-      reverse: त्याला तीन मित्र आहेत.
+      reverse: |-
+        त्याला तीन मित्र आहेत.
+        याला तीन मित्र आहेत.
   translations:
     en: (He has|He's got) three friends.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -79,8 +81,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आमच्या शाळेत चार शिक्षक आहेत.
-      tokens: [{surface: आमच्या, lexemes: [{lexeme: amca, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: āmcyā}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे,
-              base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: चार, lexeme: car, readings: {marathi-transcription: cār}}, {surface: शिक्षक,
+      tokens: [{surface: आमच्या, lexemes: [{lexeme: amca, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: āmčyā}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे,
+              base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: चार, lexeme: car, readings: {marathi-transcription: čār}}, {surface: शिक्षक,
           lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: śikṣak}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {
             marathi-transcription: āhet}}]
       reverse: |-
@@ -121,7 +123,9 @@ sentences:
       tokens: [{surface: तिला, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tilā}}, {surface: सात,
           lexeme: sat, readings: {marathi-transcription: sāt}}, {surface: मैत्रिणी, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: maitriṇī}}, {surface: आहेत,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
-      reverse: तिला सात मैत्रिणी आहेत.
+      reverse: |-
+        तिला सात मैत्रिणी आहेत.
+        हिला सात मैत्रिणी आहेत.
   translations:
     en: (She has|She's got) seven friends.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -152,7 +156,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझ्याकडे दहा पुस्तके आहेत.
-      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {
+      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: māǰhyākaḍe}}, {
           surface: दहा, lexeme: daha, readings: {marathi-transcription: dahā}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}},
         {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: माझ्याकडे दहा पुस्तके आहेत.
@@ -176,7 +180,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझ्याकडे शंभर रुपये आहेत.
-      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {
+      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: māǰhyākaḍe}}, {
           surface: शंभर, lexeme: shambhar, readings: {marathi-transcription: śaṁbhar}}, {surface: रुपये, lexemes: [{lexeme: rupaya, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: rupaye}},
         {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: माझ्याकडे शंभर रुपये आहेत.
@@ -204,7 +208,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तुमच्याकडे किती रुपये आहेत?
-      tokens: [{surface: तुमच्याकडे, lexemes: [{lexeme: tumca, surface: तुमच्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: tumcyākaḍe}},
+      tokens: [{surface: तुमच्याकडे, lexemes: [{lexeme: tumca, surface: तुमच्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: tumčyākaḍe}},
         {surface: किती, lexeme: kiti, readings: {marathi-transcription: kitī}}, {surface: रुपये, lexemes: [{lexeme: rupaya, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: rupaye}}, {
           surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: तुमच्याकडे किती रुपये आहेत?
@@ -241,7 +245,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझ्याकडे थोडे पाणी आहे.
-      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {
+      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: māǰhyākaḍe}}, {
           surface: थोडे, lexemes: [{lexeme: thoda, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: thoḍe}}, {surface: पाणी, lexemes: [{lexeme: pani, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: pāṇī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: माझ्याकडे थोडे पाणी आहे.
@@ -268,7 +272,9 @@ sentences:
       tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: दुसरा, lexemes: [{lexeme: dusra, base: true}, {lexeme: m}, {lexeme: dir.sg}],
           readings: {marathi-transcription: dusrā}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: mitra}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: हा दुसरा मित्र आहे.
+      reverse: |-
+        हा दुसरा मित्र आहे.
+        तो दुसरा मित्र आहे.
   translations:
     en: (This is|This's|He is|He's) (another|the other) friend.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -277,10 +283,99 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझ्याकडे ऐंशी रुपये आहेत.
-      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {
+      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: māǰhyākaḍe}}, {
           surface: ऐंशी, lexeme: ainshi, readings: {marathi-transcription: aiṁśī}}, {surface: रुपये, lexemes: [{lexeme: rupaya, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: rupaye}},
         {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: माझ्याकडे ऐंशी रुपये आहेत.
   translations:
     en: I have eighty rupees.
   provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.cf07.21
+  node: mr.cf07.all-some
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: तिथे चार विद्यार्थी आहेत.
+      tokens: [{surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: चार, lexeme: car, readings: {marathi-transcription: čār}}, {surface: विद्यार्थी, lexemes: [{lexeme: vidyarthi,
+              base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: vidyārthī}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: तिथे चार विद्यार्थी आहेत.
+  translations:
+    en: (There are four students there|Four students are there).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf07.22
+  node: mr.cf07.all-some
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: तिथे चार शिक्षक आहेत.
+      tokens: [{surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: चार, lexeme: car, readings: {marathi-transcription: čār}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak,
+              base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: śikṣak}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: तिथे चार शिक्षक आहेत.
+  translations:
+    en: (There are four teachers there|Four teachers are there).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf07.23
+  node: mr.cf07.all-some
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: तीन पुस्तके तिथे आहेत.
+      tokens: [{surface: तीन, lexeme: tin, readings: {marathi-transcription: tīn}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}},
+        {surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: तीन पुस्तके तिथे आहेत.
+  translations:
+    en: (There are three books there|Three books are there).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf07.24
+  node: mr.cf07.all-some
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: इथे दोन घरे आहेत.
+      tokens: [{surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: दोन, lexeme: don, readings: {marathi-transcription: don}}, {surface: घरे, lexemes: [{lexeme: ghar, surface: घर,
+              base: true}, {lexeme: dir.pl, surface: े}], readings: {marathi-transcription: ghare}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: इथे दोन घरे आहेत.
+  translations:
+    en: (There are two houses here|Two houses are here).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf07.25
+  node: mr.cf07.all-some
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: त्याला किती मित्र आहेत?
+      tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
+        {surface: किती, lexeme: kiti, readings: {marathi-transcription: kitī}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mitra}}, {surface: आहेत,
+          lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: |-
+        त्याला किती मित्र आहेत?
+        याला किती मित्र आहेत?
+  translations:
+    en: How many friends (does he have|has he got)?
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf07.26
+  node: mr.cf07.all-some
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: दुसरे घर कुठे आहे?
+      tokens: [{surface: दुसरे, lexemes: [{lexeme: dusra, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: dusre}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: ghar}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āhe}}]
+      reverse: दुसरे घर कुठे आहे?
+  translations:
+    en: (Where is|Where's) the other house?
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf07.27
+  node: mr.cf07.all-some
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: ही दुसरी शाळा आहे.
+      tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: दुसरी, lexemes: [{lexeme: dusra, surface: दुसर,
+              base: true}, {lexeme: dir.sg, surface: ी}, {lexeme: f}], readings: {marathi-transcription: dusrī}}, {surface: शाळा, lexemes: [{lexeme: shala, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śāḷā}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: ही दुसरी शाळा आहे.
+  translations:
+    en: This is the other school
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

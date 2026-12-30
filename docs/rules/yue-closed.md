@@ -7,7 +7,7 @@
 
 ## What counts as closed
 
-`lexicons/yue/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/yue/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ, and the bound plural -哋;
 - what M&Y treat as closed sets beside them: the classifiers (6.1.4, pp. 113–125: 個 隻 本 杯 張 件 條 對 碗 架 間 位,
@@ -59,8 +59,8 @@ The open words the closed phase needs (the compiler's `track.open-lexeme` list):
   就, 先, 再, 只係, 最, 成日, 有時, 真係, 點解; 但係, 所以, 因為, 如果, 或者, 然後, 時候; 每, 所有; 多, 少; 千, 萬, 零, 第.
 - 唔 has a note for 唔好 + verb (don't): 唔好 is written as 唔 and 好, not a lexeme of its own, since the glossary would
   then read the 唔 of 好唔好 as "don't". 鍾意 has an allomorph 鍾 before 唔 in its token (鍾唔鍾意), as 得閒 has.
-- The profile's `exemplarsExtra` gains 籬 and 吓, and the Simplified-only table (`pnpm tables`) now leaves out the
-  profile's `exemplarsExtra` as it leaves out CLDR's exemplars: 吓 (haa5, M&Y's spelling) is also the Simplified form of
+- The orthography's `exemplarsExtra` gains 籬 and 吓, and the Simplified-only table (now Katantra's `npm run characters`) now leaves out the
+  orthography's `exemplarsExtra` as it leaves out CLDR's exemplars: 吓 (haa5, M&Y's spelling) is also the Simplified form of
   嚇, so OpenCC counted it Simplified-only.
 - `nabu jyutping` reads 見到 as gin3 dou2 (`COURSE_WORDS`) in accept sets: with 到 dou3 a word of the course, the
   main track's 見(到|) would have been read dou3. It now reads the demonstrative 呢 in the main track's accept sets as

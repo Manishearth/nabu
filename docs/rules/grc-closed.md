@@ -8,10 +8,10 @@
 
 ## What counts as closed
 
-`lexicons/grc/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/grc/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
-- every bound lexeme (the person endings, the case-and-number endings, the gender zeros, the tenses and moods,
+- every bound lexeme (the person endings, a noun's case-and-number endings, an agreeing word's endings for gender, number and case, the tenses and moods,
   the command, the infinitive, the participle, the middle, the comparative: `realises`);
 - the words counted with them (`also`), as fa's are (the owner's ruling for fa, 2026-11-29: have, want, can,
   must; the pronominal adverbs): ἔχω (have); ἄλλος (CGCG counts it among the quantifiers, §29.48); the
@@ -21,7 +21,7 @@
 - Left open: οἴκαδε and οἴκοι (made from οἶκος, §6.9), πρῴ (early), the ordinals and every other noun, verb and
   adjective.
 
-106 lexemes in all.
+125 lexemes in all.
 
 | Class | Lexemes | CGCG |
 |---|---|---|
@@ -36,7 +36,7 @@
 | AUX and have | εἰμί; ἔχω | εἰμί §12.36 p. 141, its accent §24.34 p. 290; ἔχω's aorist §13.31 p. 157 |
 | Adverbs counted with them | ποῦ, ποῖ, πόθεν, πηνίκα, ἐνταῦθα, ἔνθα, δεῦρο, τηνικάδε, νῦν; ἄνω, κάτω; χθές, πάνυ, σφόδρα; μάλιστα; ἤδη, ἔτι, τάχα | §8.2 p. 100; ἄνω, κάτω §6.10 p. 86; χθές, πάνυ §6.6 p. 85; σφόδρα §6.1 p. 83; μάλιστα §6.13 p. 87; ἤδη §52.37 p. 627; ἔτι, τάχα none |
 | Others | ἄλλος; ναί; ὦ | ἄλλος §29.48 p. 359; ὦ with a vocative §30.55 p. 380; ναί none |
-| Bound lexemes | 1sg … 3pl; pres, impf, aor, aor.stem, aor.sub, fut, perf; imp.2sg, imp.2pl, inf, ptcp, mid; nom.sg … dat.pl, voc.sg, dir.sg, dir.pl; nom, acc, gen, dat, voc (the personal pronouns'); masc, fem, neut; cmp | docs/rules/grc.md (the rules) |
+| Bound lexemes | 1sg … 3pl, each also .mid, all but we and you (several) also .past and .mid.past; pres, impf, aor, aor.stem, aor.sub, fut, perf; imp.2sg, imp.2pl, inf, each also .mid; ptcp; nom.sg … dat.pl, voc.sg, dir.sg, dir.pl; nom, acc, gen, dat, voc (the personal pronouns'); ms.nom, ms.voc, ms.acc, fs.nom, fs.voc, fs.acc, fs.gen, fs.dat, ns.dir, mn.gen, mn.dat, mp.nom, mp.acc, fp.nom, fp.acc, fp.gen, fp.dat, np.dir, mnp.gen, mnp.dat (an agreeing word's); masc, fem (παῖς's); cmp | packages/katantra/languages/grc/notes/rules.md (the rules) |
 
 The track writes ἐγώ's and σύ's genitive (μου, σου) and ὑμεῖς's dative (ὑμῖν), which the main track never needed:
 they are now listed forms in the lexicon (§7.1). σύ called (`sy+voc`) is the nominative's form (§7.1: "also voc.").
@@ -53,10 +53,14 @@ The generator writes the sentence's accents as editions do (CGCG §24.33-24.39):
 word; an enclitic (εἰμί's and φημί's present but εἶ, με, μου, μοι, σε, σου, σοι, τις, γε) unaccented after an
 oxytone, a perispomenon or a paroxytone (a two-syllable enclitic after a paroxytone keeps its accent), adding an
 acute to a proparoxytone or properispomenon host or to a proclitic; ἔστι(ν) first in its clause and after οὐκ, μή,
-καί, ἀλλά, εἰ (§24.34 n. 1; the existential ἔστι μοι is written so in its spec); the movable ν before a vowel or a
+καί, ἀλλά, εἰ (§24.34 n. 1), and the existential ἔστι wherever it stands (§26.10: a token's `context: existential`, #339); the movable ν before a vowel or a
 pause, and both ways in the accept set; οὐ, οὐκ, οὐχ, οὔ and ἐκ, ἐξ by the next word.
+These are the choices the polytonic profile's `writing.beside` makes for the gate builder, and authored lines
+follow them too (#310, 2026-12-20; REVIEW): a two-syllable enclitic is cited as core spells it (ἐσμέν, ἐστέ) and
+written in a sentence as the word before it decides (σοφοί ἐσμεν, φίλοι ἐσμέν; §24.38). pipeline/tests/
+test_gate_builder.py checks cf01's and cf02's lines with εἰμί's plural against the builder.
 
-The closed phase, seven units, 28 lessons, 160 sentences, no stories:
+The closed phase, seven units, 28 lessons, 167 sentences, no stories:
 
 | Unit | What it teaches |
 |---|---|
@@ -72,12 +76,18 @@ Its open budget (`track.open-lexeme`, 22 lexemes): χαίρω, Σωκράτης,
 πατήρ, μήτηρ, τέκνον, φίλος, λέγω, ἀκούω, ὁράω, οἰκία, ἀγορά, πορεύομαι, ὁδός, μένω, κελεύω, ἦ (said), οἶδα.
 
 Then the vocabulary phase (`phase: vocabulary`), cv01-cv10: the main track's u01-u10, lessons and stories, ids
-renamed, each node introducing only what the track has not met by then (49 lessons, 411 sentences, ten stories).
+renamed, each node introducing only what the track has not met by then (ten stories).
 Every closed lexeme is introduced in the closed phase (`track.closed-late`, `track.closed-untaught` clean).
 
-## Open questions (REVIEW, #266)
+## Rulings (2026-12-20, #266; REVIEW)
 
-- Which adverbs count as closed, and ἔχω and ἄλλος with them.
-- The main track writes οὐκ εἰμὶ and Ἀθηναῖος εἰμί where CGCG §24.38-24.39 gives οὔκ εἰμι and Ἀθηναῖός εἰμι; the
-  track follows the grammar.
-- οἶδα is tagged present in its first person and perfect in its second (οἶσθα), as the main track has it.
+The owner does not read Greek: questions 1 and 2 are Claude's calls from the references, question 3 the owner's.
+
+- **The closed list stays as drafted** (`closed.also`): ἔχω (the owner's fa ruling of 2026-11-29: have, want, can,
+  must), ἄλλος (CGCG §29.48), the correlative adverbs (§8.2), ἄνω, κάτω, ὄπισθεν, the time and degree adverbs and the
+  particles (μέν, δή, γε, οὖν, ναί, ὦ) as function words. οἴκαδε, οἴκοι, πρῴ and the ordinals stay open.
+- **A proclitic or properispomenon before an enclitic, in every track:** a proclitic takes an acute (οὔκ εἰμι), a
+  properispomenon adds one on its last syllable (Ἀθηναῖός εἰμι): CGCG §24.38-24.39; Smyth, *Greek Grammar* (1920)
+  §§180, 183. The main track's u04 lines and u10's οὐκ before εἰμί's enclitic forms are written so, as
+  `writing.beside` writes them (test_gate_builder.py pins u04's against the builder).
+- **οἶδα is a perfect** (the owner): tagged by form, `oida+perf+1sg` beside οἶσθα's `oida+perf+2sg`.

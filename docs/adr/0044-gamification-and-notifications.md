@@ -2,7 +2,9 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
-- Amended by: [0107](0107-practice-over-points.md) (XP for practice, quests the learner can do)
+- Amended by: [0107](0107-practice-over-points.md) (XP for practice, quests the learner can do),
+  [0103](0103-reminder-timing.md) (Reminders come after the usual window, or at a time the learner chooses),
+  [0122](0122-gate-leagues-and-ai-help.md) (The gate spares placement and claims and says when it opens; leagues say how the week ended and can be declined; AI help says it is a model's and stays)
 
 ## Context
 

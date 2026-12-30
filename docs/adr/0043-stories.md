@@ -3,7 +3,11 @@
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
 - Amended by: [0157](0157-tapped-words-in-a-dialog-with-their-forms.md) (a tapped word opens in a dialog, with its
-  forms; accepted 2026-12-01)
+  forms; accepted 2026-12-01),
+  [0061](0061-lemmas-and-morphs.md) (Lemmas on word cards, morphs on taps),
+  [0118](0118-the-player-on-a-phone.md) (The player on a phone: vertical text, and Check while a keyboard composes),
+  [0132](0132-a-choice-asks-one-thing.md) (A choice asks one thing: which word, or which form),
+  [0144](0144-read-first-then-write.md) (Words met in passages: read first, then written)
 
 ## Context
 

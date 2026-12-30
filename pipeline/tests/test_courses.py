@@ -9,13 +9,14 @@ from typing import Any, cast
 
 import pytest
 import regex
-import yaml
 
+from nabu import yamlio
 from nabu.analyzers import analyzers_by_tool
 from nabu.compiler import Diagnostics, load_profiles, write_bundle
 from nabu.compiler.build import Compiled
 from nabu.drills.rbnf import icu_version
 from nabu.items import lexicon_json, unit_json
+from nabu.paths import LANGUAGES
 
 from .conftest import REQUIRE_TOOLS, ROOT, CoreCli, compiled_course
 
@@ -23,6 +24,11 @@ COURSES = ROOT / "courses"
 PROFILES = load_profiles()
 ANALYZERS = analyzers_by_tool()
 ZWNJ = "\u200c"
+
+#: Warnings that list a course's open work (ADR 0172 §1a), some of them in dozens: how many each
+#: track has is pinned in docs/parity/record.json (`atomsOnFewerThanTwoWords`), which
+#: test_parity.py holds to.
+COUNTED = {"rule.unexercised", "rule.single-host"}
 
 # Warnings a course is known to raise, by (lint, surface). Anything else is a regression.
 # PyCantonese reads the sentence-final particles 呀 and 嗎 as aa4 and maa5;
@@ -88,52 +94,18 @@ EXPECTED_WARNINGS = {
         # ḥaqqgä (s.18.30): Schluessel reads the dative after qq voiced; the rules give ḥaqqkä.
         ("form.reading", "lexeme:dargah-haqq+lexeme:dat chg-Latn/schluessel"),
     },
-    "bar": {
-        # An adjective's weak endings after der and 's and its feminine dative (#179): the
-        # lexicon has them, but no lesson writes an adjective after der or in the dative yet, so
-        # no gate can test them; nor does any sentence use def, the zero that brings der's
-        # definiteness onto an adjective.
-        ("gate.missing", "lexeme:fs|after.feats.Case=Dat;after.pos=ADJ (main)"),
-        ("gate.missing", "lexeme:fs|after.feats.Case=Dat;after.pos=ADJ (closed-first)"),
-        (
-            "gate.missing",
-            "lexeme:ms|after.feats.Case=Nom;after.feats.Definite=Def;after.pos=ADJ (main)",
-        ),
-        (
-            "gate.missing",
-            "lexeme:ms|after.feats.Case=Nom;after.feats.Definite=Def;after.pos=ADJ (closed-first)",
-        ),
-        (
-            "gate.missing",
-            "lexeme:ns|after.feats.Case=Acc,Nom;after.feats.Definite=Def;after.pos=ADJ (main)",
-        ),
-        (
-            "gate.missing",
-            "lexeme:ns|after.feats.Case=Acc,Nom;after.feats.Definite=Def;after.pos=ADJ"
-            " (closed-first)",
-        ),
-        # The feminine dative of koan and the possessives (koaner, meiner) and the possessive's n
-        # before an ending (meine, #252): no lesson writes either, and only one gate sentence a
-        # track (Meine Kinder) writes the rule.
-        ("gate.missing", "lexeme:fs|after.class=ein;after.feats.Case=Dat (main)"),
-        ("gate.missing", "lexeme:fs|after.class=ein;after.feats.Case=Dat (closed-first)"),
-        ("gate.missing", "rule:bar-poss-n|n (main)"),
-        ("gate.missing", "rule:bar-poss-n|n (closed-first)"),
-        ("track.closed-untaught", "closed-first never introduces the closed lexeme lexeme:def"),
+    "hbo": {
+        # The -î of father and brother before an owner: both words are in the lessons and no other
+        # has it, so no gate can ask it (#738, for the owner).
+        ("gate.missing", "lexeme:sg.cons|after.class=construct-i (closed-first)"),
+        ("gate.missing", "lexeme:sg.cons|after.class=construct-i (main)"),
     },
-    "mnc": {
-        # Gate targets no gate can test yet (ADR 0173): no noun takes -se, and -si only on the
-        # two nouns the lessons write; -ke is one verb's (jeke) and -ko none; the closed-first
-        # lessons write the -ro of ombi nowhere. They wait for lexicon entries or lessons.
-        ("gate.missing", "lexeme:pl|after.class=pl-se (main)"),
-        ("gate.missing", "lexeme:pl|after.class=pl-si (main)"),
-        ("gate.missing", "lexeme:prf|after.class=ke (main)"),
-        ("gate.missing", "lexeme:prf|after.class=ko (main)"),
-        ("gate.missing", "lexeme:ipt|after.class=o (closed-first)"),
-        ("gate.missing", "lexeme:pl|after.class=pl-se (closed-first)"),
-        ("gate.missing", "lexeme:pl|after.class=pl-si (closed-first)"),
-        ("gate.missing", "lexeme:prf|after.class=ke (closed-first)"),
-        ("gate.missing", "lexeme:prf|after.class=ko (closed-first)"),
+    "mr": {
+        # The polite "you" said as "we" is: known of the language, not yet taught (#776).
+        (
+            "track.closed-untaught",
+            "closed-first never introduces the closed lexeme lexeme:apan.formal",
+        ),
     },
 }
 TOOLS = {
@@ -206,11 +178,19 @@ def surface(diag_message: str) -> str:
 def test_course_builds_clean(core_cli: CoreCli, course: str) -> None:
     diags, compiled = build(core_cli, course)
     assert diags.errors == []
-    warnings = {(d.lint, surface(d.message)) for d in diags.items if d.severity == "warning"}
+    warnings = {
+        (d.lint, surface(d.message))
+        for d in diags.items
+        if d.severity == "warning" and d.lint not in COUNTED
+    }
     expected = EXPECTED_WARNINGS.get(course, set())
     assert warnings <= expected, [d.format() for d in diags.items if d.severity == "warning"]
     # An expected warning that no longer fires is stale: take it out.
     assert not expected - warnings, sorted(expected - warnings)
+    # An atom its words' entries state as their own (`quirks`, ADR 0172) is taken by no other word.
+    assert compiled is not None
+    if compiled.atoms is not None:
+        assert [n for n in compiled.atoms.notes if "as their own" in n] == []
     taught = [s for s in sentences(compiled) if not s["id"].startswith("drill.")]
     words = lexemes(compiled)
     assert len(taught) >= 20 and len(words) >= 20, (len(taught), len(words))
@@ -410,7 +390,9 @@ def test_every_word_the_vocalization_knows_is_marked(core_cli: CoreCli, course: 
     assert profile.match and profile.match.marks
     marks = regex.compile(profile.match.marks.set)
     root = COURSES / course
-    source = yaml.safe_load((root / "vocalization.yaml").read_text(encoding="utf-8"))
+    source = yamlio.load(
+        (LANGUAGES / course / "vocalizations" / f"{orth.replace('/', '.')}.yaml").read_text("utf-8")
+    )
     words = {
         marks.sub("", unicodedata.normalize("NFC", k)): unicodedata.normalize("NFC", v)
         for k, v in source["words"].items()
@@ -559,10 +541,10 @@ def test_the_manifest_says_where_words_are_asked_by_their_parts(
 # fut, subj, subj-past): the lexemes that make them (ADR 0159: es merges lexemes).
 ES_TENSES = [
     "lexeme:pres",
-    "lexeme:pret",
+    "lexeme:pret.1sg",
     "lexeme:impf",
     "lexeme:fut",
-    "lexeme:imp",
+    "lexeme:imp.2sg",
     "lexeme:cond",
     "lexeme:subj",
     "lexeme:subj.impf",
@@ -602,7 +584,6 @@ def test_biblical_hebrew_is_never_read_as_modern_hebrew(core_cli: CoreCli) -> No
     """hbo (ADR 0082, 0089): every voice says the pinned Tiberian reading as phonemes (IPA for its
     Piper voice), never Hebrew text, and no voice is a Hebrew (Modern Hebrew) one; every clip's
     input is phonemes."""
-    from nabu.audio import tiberian
     from nabu.audio.course import read_index
     from nabu.schemes import plugins
 
@@ -610,8 +591,8 @@ def test_biblical_hebrew_is_never_read_as_modern_hebrew(core_cli: CoreCli) -> No
     audio = compiled.course.audio
     assert audio is not None and audio.voices
     for voice in audio.voices:
-        assert voice.reading == "tiberian" and plugins(voice.reading).espeak is not None
-        assert plugins(voice.reading).piper is not None or voice.provider != "piper"
+        assert voice.reading == "tiberian" and plugins(voice.reading).piper is not None
+        assert voice.provider == "piper"
         assert not voice.voice.startswith("he")
     index = read_index(COURSES / "hbo" / "audio")
     assert len(index.clips) > 300
@@ -624,7 +605,8 @@ def test_biblical_hebrew_is_never_read_as_modern_hebrew(core_cli: CoreCli) -> No
         )
         # Word cards too end like a sentence (finalStop, ADR 0089).
         assert clip.synthesis.input.endswith((".", "?")), clip.item
-    assert tiberian.piper("wayyṓʾmer") in {
+    piper = plugins("tiberian").piper
+    assert piper is not None and piper("wayyṓʾmer") in {
         c.synthesis.input.split(" ")[0] for c in index.clips if c.synthesis
     }
 
@@ -632,7 +614,7 @@ def test_biblical_hebrew_is_never_read_as_modern_hebrew(core_cli: CoreCli) -> No
 def test_biblical_hebrew_pins_a_tiberian_reading_on_every_word(core_cli: CoreCli) -> None:
     """Every word of every sentence and story line carries its Tiberian reading, which the audio
     module can say (ADR 0082); the divine name is read with its qere, ʾăḏōnāy."""
-    from nabu.audio import tiberian
+    from nabu.rewriting import IPA, rewrite
 
     _, compiled = build(core_cli, "hbo")
     words = 0
@@ -650,7 +632,7 @@ def test_biblical_hebrew_pins_a_tiberian_reading_on_every_word(core_cli: CoreCli
                     continue
                 words += 1
                 reading = t["readings"]["tiberian"]
-                assert tiberian.ipa(reading), (unit["id"], t["surface"])
+                assert rewrite("tiberian", IPA, reading), (unit["id"], t["surface"])
                 if regex.sub(r"\p{M}", "", t["surface"]) == "יהוה":
                     assert reading == "ʾăḏōnāy"
     assert words > 1000
@@ -709,7 +691,7 @@ def test_toki_pona_pins_every_sentence_in_sitelen_lasina_and_sitelen_pona(
 
 def test_toki_pona_is_said_as_phonemes(core_cli: CoreCli) -> None:
     """No synthesizer speaks Toki Pona: every voice says the pinned sitelen Lasina as eSpeak NG
-    phonemes (nabu.audio.toki_pona), and every clip's input is phonemes of Toki Pona's sounds."""
+    phonemes (nabu/audio/phonemes.yaml), and every clip's input is of Toki Pona's sounds."""
     from nabu.audio.course import read_index
     from nabu.schemes import plugins
 
@@ -742,8 +724,8 @@ def test_attic_greek_is_never_read_as_modern_greek(core_cli: CoreCli) -> None:
     audio = compiled.course.audio
     assert audio is not None and audio.voices
     for voice in audio.voices:
-        assert voice.reading == "attic" and plugins(voice.reading).espeak is not None
-        assert plugins(voice.reading).piper is not None or voice.provider != "piper"
+        assert voice.reading == "attic" and plugins(voice.reading).piper is not None
+        assert voice.provider == "piper"
     index = read_index(COURSES / "grc" / "audio")
     assert len(index.clips) > 400
     for clip in index.clips:
@@ -758,7 +740,7 @@ def test_attic_greek_is_never_read_as_modern_greek(core_cli: CoreCli) -> None:
 def test_attic_greek_pins_every_vowel_length(core_cli: CoreCli) -> None:
     """Every word of every sentence and story line pins its `attic` reading: its own spelling with
     every α, ι, υ outside a diphthong marked long or short, so the audio can say it (ADR 0087)."""
-    from nabu.audio import attic
+    from nabu.rewriting import CITATION, IPA, SPELLING, rewrite
 
     _, compiled = build(core_cli, "grc")
     words = 0
@@ -776,8 +758,9 @@ def test_attic_greek_pins_every_vowel_length(core_cli: CoreCli) -> None:
                     continue
                 words += 1
                 reading = t["readings"]["attic"]
-                assert attic.surface(reading) == t["surface"], (unit["id"], t["surface"], reading)
-                assert attic.unmarked(reading) == [], (unit["id"], reading)
+                spelled = rewrite("attic", SPELLING, reading)
+                assert spelled == t["surface"], (unit["id"], t["surface"], reading)
+                assert rewrite("attic", IPA, reading), unit["id"]
     # A lexeme's spelling takes its reading from these, or its entry gives one (ADR 0133): the
     # same holds of it, but for the citation's acute (καί for a sentence's καὶ).
     for k in lexemes(compiled):
@@ -786,8 +769,9 @@ def test_attic_greek_pins_every_vowel_length(core_cli: CoreCli) -> None:
                 reading = t.get("readings", {}).get("attic")
                 if t["kind"] != "lexical" or reading is None:
                     continue
-                assert attic.surface(reading) == attic.cited(t["surface"]), (k["id"], reading)
-                assert attic.unmarked(reading) == [], (k["id"], reading)
+                cited = rewrite("attic", CITATION, t["surface"])
+                assert rewrite("attic", SPELLING, reading) == cited, (k["id"], reading)
+                assert rewrite("attic", IPA, reading), k["id"]
     assert words > 1000
 
 
@@ -796,8 +780,8 @@ def test_greek_alphabet_track(core_cli: CoreCli) -> None:
     letters taught by then, every letter and word in the Attic scheme's Latin (grc-Latn/romanized),
     a lexeme's written from its pinned Attic reading, with the vowel lengths the spelling leaves
     out (ἀγορά, ᾰ̓γορᾱ́: agorā)."""
-    from nabu import greek_translit
     from nabu.compiler.script import Reader
+    from nabu.rewriting import LATIN, rewrite
 
     _, compiled = build(core_cli, "grc")
     read = Reader.of(core_cli, GRC, PROFILES[GRC])
@@ -823,7 +807,7 @@ def test_greek_alphabet_track(core_cli: CoreCli) -> None:
             assert word.letters, surface
             attic = (readings[str(word.id)] or {})["attic"]
             latin[str(word.id)] = "".join(t.surface for t in word.latin.tokens)
-            assert latin[str(word.id)] == greek_translit.word(attic), (word.id, attic)
+            assert latin[str(word.id)] == rewrite("attic", LATIN, attic), (word.id, attic)
     assert latin["lexeme:agora"] == "agorā" and latin["lexeme:nyn"] == "nȳn"
 
 
@@ -859,7 +843,7 @@ CHG_AR = "chg-Arab/standard"
 CHG_LA = "chg-Latn/schluessel"
 # Schluessel's letters (2018, xii-xxxii), decomposed: a reading of the Arabic, one letter a sound.
 # A hyphen joins the Persian ezafe (tārīḫ-i) to its word; a middle dot is where the Arabic has a
-# half-space (širin·dur, bē·iḫtiyār: docs/rules/chg.md).
+# half-space (širin·dur, bē·iḫtiyār: packages/katantra/languages/chg/notes/rules.md).
 _LETTER = r"[a-zŋʿʾ\u0300\u0301\u0304\u0307\u0308\u030c\u0323\u032e\u0331]"
 SCHLUESSEL = regex.compile(rf"{_LETTER}+(?:[-\u00b7]{_LETTER}+)*", regex.IGNORECASE)
 

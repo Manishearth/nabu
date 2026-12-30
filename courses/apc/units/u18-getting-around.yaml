@@ -72,7 +72,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: التاكسي غالي.
-      tokens: [{surface: التاكسي, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: taxi, surface: تاكسي, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: غالي, lexemes: [{lexeme: ghali, base: true, n: 3}, {lexeme: ms}]}]
+      tokens: [{surface: التاكسي, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: taxi, surface: تاكسي, base: true, n: 2}, {lexeme: sg}]}, {surface: غالي, lexemes: [{lexeme: ghali, base: true, n: 3}, {lexeme: ms}]}]
       reverse: التاكسي غالي
     apc-Latn/arabizi:
       text: el taxi ghali.
@@ -279,7 +279,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: أنا قاعدة بالسيّارة.
-      tokens: [{surface: أنا, lexeme: ana}, {surface: قاعدة, lexemes: [{lexeme: 2a3ed, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: بالسيّارة, lexemes: [{lexeme: b, surface: ب, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: siyyara, surface: سيّارة, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: أنا, lexeme: ana, n: 1, head: 2, rel: nsubj}, {surface: قاعدة, lexemes: [{lexeme: 2a3ed, base: true, n: 2}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: بالسيّارة, lexemes: [{lexeme: b, surface: ب, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: siyyara, surface: سيّارة, base: true, n: 5, head: 2, rel: obl}, {lexeme: sg}]}]
       reverse: '[أنا] قاعدة بالسيّارة'
     apc-Latn/arabizi:
       text: ana 2a3de bel siyyara.
@@ -513,6 +513,70 @@ sentences:
       reverse: (wa22fo|wa22efo|wa22fu|wa2fo)
   translations:
     en: Stop!
+- id: s.road.40
+  node: apc.road.directions
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بعد الإشارة، لفّي عاليمين.
+      tokens: [{surface: بعد, lexeme: ba3d}, {surface: الإشارة, lexemes: [{lexeme: el, surface: ال}, {lexeme: ishara, surface: إشارة, base: true}, {lexeme: sg}]}, {surface: لفّي, lexemes: [{lexeme: laff,
+              base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: عاليمين, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: yamin, surface: يمين, base: true}, {lexeme: sg}]}]
+      reverse: بعد الإشارة، لفّي عاليمين
+    apc-Latn/arabizi:
+      text: ba3d el ishara, liffi 3al yamin.
+      tokens: [{surface: ba3d, lexeme: ba3d}, {surface: el, lexeme: el}, {surface: ishara, lexemes: [{lexeme: ishara, base: true}, {lexeme: sg}]}, {surface: liffi, lexemes: [{lexeme: laff, base: true},
+            {lexeme: imp}, {lexeme: fs.verb}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: yamin, lexemes: [{lexeme: yamin, base: true}, {lexeme: sg}]}]
+      reverse: ba3d el ishara, liffi 3al yamin
+  translations:
+    en: After the (traffic light|traffic lights|lights), turn right.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.road.41
+  node: apc.road.directions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: هنّ بيقعدوا بالضيعة.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: بيقعدوا, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-3, surface: ي}, {lexeme: 2a3ed, surface: قعد, base: true}, {lexeme: pl.verb, surface: وا}],
+          vocalized: بْيِقْعْدوا}, {surface: بالضيعة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: day3a, surface: ضيعة, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        هنّ بيقعدوا بالضيعة
+        بيقعدوا بالضيعة
+    apc-Latn/arabizi:
+      text: henne bye23do bel day3a.
+      tokens: [{surface: henne, lexeme: henne}, {surface: bye23do, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-3, surface: ye}, {lexeme: 2a3ed, surface: 23do, base: true}, {lexeme: pl.verb}]}, {
+          surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: day3a, lexemes: [{lexeme: day3a, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        henne bye23do bel day3a
+        bye23do bel day3a
+  translations:
+    en: They (stay|are staying) in the village.
+  provenance:
+    author: llm:claude@apc-gates-373
+    status: draft
+- id: s.road.42
+  node: apc.road.directions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: مايا بتقعد بالبيت.
+      tokens: [{surface: مايا, lexeme: maya}, {surface: بتقعد, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-3fs, surface: ت}, {lexeme: 2a3ed, surface: قعد, base: true}], vocalized: بْتِقْعُد}, {surface: بالبيت,
+          lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true}, {lexeme: sg}]}]
+      reverse: مايا بتقعد بالبيت
+    apc-Latn/arabizi:
+      text: Maya bte23od bel bet.
+      tokens: [{surface: Maya, lexeme: maya}, {surface: bte23od, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-3fs, surface: te}, {lexeme: 2a3ed, surface: 23od, base: true}]}, {surface: bel, lexemes: [
+            {lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: bet, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}]
+      reverse: Maya bte23od bel bet
+  translations:
+    en: Maya (stays|is staying) (at home|home).
+  provenance:
+    author: llm:claude@apc-gates-373
+    status: draft
 stories:
 - id: apc.story.service
   node: apc.road.story

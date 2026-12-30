@@ -7,7 +7,9 @@
   ruby), [0109](0109-names-and-schemes-are-data.md) (reading schemes are data)
 - Amended: below (2026-11-12, the owner's D44: a KC's own reading)
 - Amended by: [0129](0129-chaghatay-arabic-with-word-ruby.md) (in a `ruby: word` scheme a KC may give a reading no
-  token gives)
+  token gives),
+  [0133](0133-script-tracks-ask-the-reading.md) (Script tracks ask the course's reading, in Latin),
+  [0135](0135-readings-fixed-by-their-words.md) (Readings fixed by their words)
 - Amended by ADRs 0145–0151 (accepted 2026-11-20): [0145](0145-lexical-model.md) (a reading is a projection of a lexical
   form): built where a scheme's Latin orthography spells the reading from the form (chg's Schluessel, fa's and mr's
   transcriptions, mnc's Möllendorff, jv's PUJL: still pinned on each token, and checked against the form,

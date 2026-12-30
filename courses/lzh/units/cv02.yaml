@@ -166,7 +166,7 @@ sentences:
     lzh-Hant/standard:
       text: 孟子對曰：「王好戰，請以戰喻。」
       tokens: [{surface: 孟子, lexeme: 孟子, readings: {pinyin: mèng zǐ, jyutping: maang6 zi2, baxter: maengH tsiX}}, {surface: 對, lexeme: 對, readings: {pinyin: duì, jyutping: deoi3, baxter: twojH}}, {surface: 曰,
-          lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6, baxter: hjwot}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 好, lexeme: 好, readings: {pinyin: hào,
+          lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6, baxter: hjwot}}, {surface: 王, lexeme: 王, n: 4, head: 5, rel: nsubj, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 好, lexeme: 好, n: 5, readings: {pinyin: hào,
             jyutping: hou3, baxter: xawH}}, {surface: 戰, lexeme: 戰, readings: {pinyin: zhàn, jyutping: zin3, baxter: tsyenH}}, {surface: 請, lexeme: 請, readings: {pinyin: qǐng, jyutping: cing2, baxter: tshjengX}},
         {surface: 以, lexeme: 以, readings: {pinyin: yǐ, jyutping: ji5, baxter: yiX}}, {surface: 戰, lexeme: 戰, readings: {pinyin: zhàn, jyutping: zin3, baxter: tsyenH}}, {surface: 喻, lexeme: 喻, readings: {
             pinyin: yù, jyutping: jyu6, baxter: yuH}}]
@@ -525,7 +525,11 @@ sentences:
       text: 是亦走也。
       tokens: [{surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6, baxter: yek}}, {surface: 走, lexeme: 走, readings: {
             pinyin: zǒu, jyutping: zau2, baxter: tsuwX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
-      reverse: (是|此)亦走也
+      reverse: |-
+        (是|此)亦走也
+        彼亦走也
+        斯亦走也
+        茲亦走也
   translations:
     en: |-
       This too is running away.
@@ -639,7 +643,9 @@ sentences:
       text: 彼人好戰。
       tokens: [{surface: 彼, lexeme: 彼, readings: {pinyin: bǐ, jyutping: bei2, baxter: pjeX}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 好, lexeme: 好, readings: {
             pinyin: hào, jyutping: hou3, baxter: xawH}}, {surface: 戰, lexeme: 戰, readings: {pinyin: zhàn, jyutping: zin3, baxter: tsyenH}}]
-      reverse: 彼人好戰
+      reverse: |-
+        彼人好戰
+        是人好戰
   translations:
     en: That man is fond of war.
   provenance:
@@ -1164,8 +1170,8 @@ stories:
           text: 直不百步耳，是亦走也。」
           tokens: [{surface: 直, lexeme: 直, readings: {pinyin: zhí, jyutping: zik6, baxter: drik}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 百, lexeme: 百,
               readings: {pinyin: bǎi, jyutping: baak3, baxter: paek}}, {surface: 步, lexeme: 步, readings: {pinyin: bù, jyutping: bou6, baxter: buH}}, {surface: 耳, lexeme: 耳.er, readings: {pinyin: ěr, jyutping: ji5,
-                baxter: nyiX}}, {surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6, baxter: yek}}, {surface: 走,
-              lexeme: 走, readings: {pinyin: zǒu, jyutping: zau2, baxter: tsuwX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+                baxter: nyiX}}, {surface: 是, lexeme: 是, n: 6, head: 8, rel: nsubj, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6, baxter: yek}}, {surface: 走,
+              lexeme: 走, n: 8, readings: {pinyin: zǒu, jyutping: zau2, baxter: tsuwX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
       translations:
         en: 'It was only not a hundred paces, that''s all: this too is running away.”'
   - choose:

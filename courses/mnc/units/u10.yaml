@@ -135,12 +135,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡠᡴᡡᡵᡳ ᠠᠯᡳᠨ ᡩᡝ ᡝᠮᡠ ᠣᠮᠣ ᠪᡳ᠉
-      tokens: [{surface: ᠪᡠᡴᡡᡵᡳ, lexeme: bukūri, readings: {mollendorff: Bukūri}}, {surface: ᠠᠯᡳᠨ, lexeme: alin, readings: {mollendorff: alin}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {
-          surface: ᡝᠮᡠ, lexeme: emu, readings: {mollendorff: emu}}, {surface: ᠣᠮᠣ, lexeme: omo, readings: {mollendorff: omo}}, {surface: ᠪᡳ, lexeme: bi.ex, readings: {mollendorff: bi}}]
+      tokens: [{surface: ᠪᡠᡴᡡᡵᡳ, lexeme: bukūri, n: 1, head: 2, rel: nmod, readings: {mollendorff: Bukūri}}, {surface: ᠠᠯᡳᠨ, lexeme: alin, n: 2, readings: {mollendorff: alin}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {
+          surface: ᡝᠮᡠ, lexeme: emu, readings: {mollendorff: emu}}, {surface: ᠣᠮᠣ, lexeme: omo, n: 5, head: 6, rel: nsubj, readings: {mollendorff: omo}}, {surface: ᠪᡳ, lexeme: bi.ex, n: 6, readings: {mollendorff: bi}}]
       reverse: ᠪᡠᡴᡡᡵᡳ ᠠᠯᡳᠨ ᡩᡝ ᡝᠮᡠ ᠣᠮᠣ ᠪᡳ
     mnc-Latn/mollendorff:
       text: Bukūri alin de emu omo bi.
-      tokens: [{surface: Bukūri, lexeme: bukūri}, {surface: alin, lexeme: alin}, {surface: de, lexeme: de}, {surface: emu, lexeme: emu}, {surface: omo, lexeme: omo}, {surface: bi, lexeme: bi.ex}]
+      tokens: [{surface: Bukūri, lexeme: bukūri, n: 1, head: 2, rel: nmod}, {surface: alin, lexeme: alin, n: 2}, {surface: de, lexeme: de}, {surface: emu, lexeme: emu}, {surface: omo, lexeme: omo, n: 5, head: 6, rel: nsubj}, {surface: bi, lexeme: bi.ex, n: 6}]
       reverse: Bukūri alin de emu omo bi
   translations:
     en: |-
@@ -731,13 +731,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠠᡥᡡᠨ ᠨᡳᠮᠠᡥᠠ ᠨᡠᠩᡤᡝᡴᡳ ᠰᡝᠮᠪᡳ᠉
-      tokens: [{surface: ᠠᡥᡡᠨ, lexeme: ahūn, readings: {mollendorff: ahūn}}, {surface: ᠨᡳᠮᠠᡥᠠ, lexeme: nimaha, readings: {mollendorff: nimaha}}, {surface: ᠨᡠᠩᡤᡝᡴᡳ, lexemes: [{lexeme: nunggembi, surface: ᠨᡠᠩᡤᡝ,
-              base: true}, {lexeme: opt, surface: ᡴᡳ}], readings: {mollendorff: nunggeki}}, {surface: ᠰᡝᠮᠪᡳ, lexemes: [{lexeme: sembi, surface: ᠰᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {
+      tokens: [{surface: ᠠᡥᡡᠨ, lexeme: ahūn, readings: {mollendorff: ahūn}}, {surface: ᠨᡳᠮᠠᡥᠠ, lexeme: nimaha, n: 2, head: 3, rel: obj, readings: {mollendorff: nimaha}}, {surface: ᠨᡠᠩᡤᡝᡴᡳ, lexemes: [{lexeme: nunggembi, surface: ᠨᡠᠩᡤᡝ,
+              base: true, n: 3}, {lexeme: opt, surface: ᡴᡳ}], readings: {mollendorff: nunggeki}}, {surface: ᠰᡝᠮᠪᡳ, lexemes: [{lexeme: sembi, surface: ᠰᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {
             mollendorff: sembi}}]
       reverse: ᠠᡥᡡᠨ ᠨᡳᠮᠠᡥᠠ ᠨᡠᠩᡤᡝᡴᡳ ᠰᡝᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: Ahūn nimaha nunggeki sembi.
-      tokens: [{surface: Ahūn, lexeme: ahūn}, {surface: nimaha, lexeme: nimaha}, {surface: nunggeki, lexemes: [{lexeme: nunggembi, surface: nungge, base: true}, {lexeme: opt, surface: ki}]}, {surface: sembi,
+      tokens: [{surface: Ahūn, lexeme: ahūn}, {surface: nimaha, lexeme: nimaha, n: 2, head: 3, rel: obj}, {surface: nunggeki, lexemes: [{lexeme: nunggembi, surface: nungge, base: true, n: 3}, {lexeme: opt, surface: ki}]}, {surface: sembi,
           lexemes: [{lexeme: sembi, surface: se, base: true}, {lexeme: impf, surface: mbi}]}]
       reverse: Ahūn nimaha nunggeki sembi
   translations:
@@ -803,13 +803,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠰᡳ ᠨᡳᠮᠠᡥᠠ ᠨᡠᠩᡤᡝᠮᡝ ᠮᡠᡨᡝᠮᠪᡳ᠉
-      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠨᡳᠮᠠᡥᠠ, lexeme: nimaha, readings: {mollendorff: nimaha}}, {surface: ᠨᡠᠩᡤᡝᠮᡝ, lexemes: [{lexeme: nunggembi, surface: ᠨᡠᠩᡤᡝ,
-              base: true}, {lexeme: cvb.impf, surface: ᠮᡝ}], readings: {mollendorff: nunggeme}}, {surface: ᠮᡠᡨᡝᠮᠪᡳ, lexemes: [{lexeme: mutembi, surface: ᠮᡠᡨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}],
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠨᡳᠮᠠᡥᠠ, lexeme: nimaha, n: 2, head: 3, rel: obj, readings: {mollendorff: nimaha}}, {surface: ᠨᡠᠩᡤᡝᠮᡝ, lexemes: [{lexeme: nunggembi, surface: ᠨᡠᠩᡤᡝ,
+              base: true, n: 3}, {lexeme: cvb.impf, surface: ᠮᡝ}], readings: {mollendorff: nunggeme}}, {surface: ᠮᡠᡨᡝᠮᠪᡳ, lexemes: [{lexeme: mutembi, surface: ᠮᡠᡨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}],
           readings: {mollendorff: mutembi}}]
       reverse: ᠰᡳ ᠨᡳᠮᠠᡥᠠ ᠨᡠᠩᡤᡝᠮᡝ ᠮᡠᡨᡝᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: Si nimaha nunggeme mutembi.
-      tokens: [{surface: Si, lexeme: si}, {surface: nimaha, lexeme: nimaha}, {surface: nunggeme, lexemes: [{lexeme: nunggembi, surface: nungge, base: true}, {lexeme: cvb.impf, surface: me}]}, {surface: mutembi,
+      tokens: [{surface: Si, lexeme: si}, {surface: nimaha, lexeme: nimaha, n: 2, head: 3, rel: obj}, {surface: nunggeme, lexemes: [{lexeme: nunggembi, surface: nungge, base: true, n: 3}, {lexeme: cvb.impf, surface: me}]}, {surface: mutembi,
           lexemes: [{lexeme: mutembi, surface: mute, base: true}, {lexeme: impf, surface: mbi}]}]
       reverse: Si nimaha nunggeme mutembi
   translations:
@@ -868,11 +868,11 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠨᡳᠮᠠᡥᠠ ᠨᡠᠩᡤᡝ᠉
-      tokens: [{surface: ᠨᡳᠮᠠᡥᠠ, lexeme: nimaha, readings: {mollendorff: nimaha}}, {surface: ᠨᡠᠩᡤᡝ, lexemes: [{lexeme: nunggembi, base: true}, {lexeme: imp}], readings: {mollendorff: nungge}}]
+      tokens: [{surface: ᠨᡳᠮᠠᡥᠠ, lexeme: nimaha, n: 1, head: 2, rel: obj, readings: {mollendorff: nimaha}}, {surface: ᠨᡠᠩᡤᡝ, lexemes: [{lexeme: nunggembi, base: true, n: 2}, {lexeme: imp}], readings: {mollendorff: nungge}}]
       reverse: ᠨᡳᠮᠠᡥᠠ ᠨᡠᠩᡤᡝ
     mnc-Latn/mollendorff:
       text: Nimaha nungge!
-      tokens: [{surface: Nimaha, lexeme: nimaha}, {surface: nungge, lexemes: [{lexeme: nunggembi, base: true}, {lexeme: imp}]}]
+      tokens: [{surface: Nimaha, lexeme: nimaha, n: 1, head: 2, rel: obj}, {surface: nungge, lexemes: [{lexeme: nunggembi, base: true, n: 2}, {lexeme: imp}]}]
       reverse: Nimaha nungge
   translations:
     en: Swallow (a|the) fish!
@@ -929,12 +929,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡠᠮᡝ ᠨᡳᠮᠠᡥᠠ ᠨᡠᠩᡤᡝᡵᡝ᠉
-      tokens: [{surface: ᡠᠮᡝ, lexeme: ume, readings: {mollendorff: ume}}, {surface: ᠨᡳᠮᠠᡥᠠ, lexeme: nimaha, readings: {mollendorff: nimaha}}, {surface: ᠨᡠᠩᡤᡝᡵᡝ, lexemes: [{lexeme: nunggembi, surface: ᠨᡠᠩᡤᡝ,
-              base: true}, {lexeme: ipt, surface: ᡵᡝ}], readings: {mollendorff: nunggere}}]
+      tokens: [{surface: ᡠᠮᡝ, lexeme: ume, readings: {mollendorff: ume}}, {surface: ᠨᡳᠮᠠᡥᠠ, lexeme: nimaha, n: 2, head: 3, rel: obj, readings: {mollendorff: nimaha}}, {surface: ᠨᡠᠩᡤᡝᡵᡝ, lexemes: [{lexeme: nunggembi, surface: ᠨᡠᠩᡤᡝ,
+              base: true, n: 3}, {lexeme: ipt, surface: ᡵᡝ}], readings: {mollendorff: nunggere}}]
       reverse: ᡠᠮᡝ ᠨᡳᠮᠠᡥᠠ ᠨᡠᠩᡤᡝᡵᡝ
     mnc-Latn/mollendorff:
       text: Ume nimaha nunggere!
-      tokens: [{surface: Ume, lexeme: ume}, {surface: nimaha, lexeme: nimaha}, {surface: nunggere, lexemes: [{lexeme: nunggembi, surface: nungge, base: true}, {lexeme: ipt, surface: re}]}]
+      tokens: [{surface: Ume, lexeme: ume}, {surface: nimaha, lexeme: nimaha, n: 2, head: 3, rel: obj}, {surface: nunggere, lexemes: [{lexeme: nunggembi, surface: nungge, base: true, n: 3}, {lexeme: ipt, surface: re}]}]
       reverse: Ume nimaha nunggere
   translations:
     en: (Don't|Do not) swallow (a|the) fish!
@@ -1643,12 +1643,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡳ ᠨᡳᠮᠠᡥᠠ ᠨᡠᠩᡤᡝᡶᡳ ᠮᠠᡵᡳᡥᠠ᠉
-      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠨᡳᠮᠠᡥᠠ, lexeme: nimaha, readings: {mollendorff: nimaha}}, {surface: ᠨᡠᠩᡤᡝᡶᡳ, lexemes: [{lexeme: nunggembi, surface: ᠨᡠᠩᡤᡝ, base: true},
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠨᡳᠮᠠᡥᠠ, lexeme: nimaha, n: 2, head: 3, rel: obj, readings: {mollendorff: nimaha}}, {surface: ᠨᡠᠩᡤᡝᡶᡳ, lexemes: [{lexeme: nunggembi, surface: ᠨᡠᠩᡤᡝ, base: true, n: 3},
             {lexeme: cvb.prf, surface: ᡶᡳ}], readings: {mollendorff: nunggefi}}, {surface: ᠮᠠᡵᡳᡥᠠ, lexemes: [{lexeme: marimbi, surface: ᠮᠠᡵᡳ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: mariha}}]
       reverse: ᡳ ᠨᡳᠮᠠᡥᠠ ᠨᡠᠩᡤᡝᡶᡳ ᠮᠠᡵᡳᡥᠠ
     mnc-Latn/mollendorff:
       text: I nimaha nunggefi mariha.
-      tokens: [{surface: I, lexeme: i}, {surface: nimaha, lexeme: nimaha}, {surface: nunggefi, lexemes: [{lexeme: nunggembi, surface: nungge, base: true}, {lexeme: cvb.prf, surface: fi}]}, {surface: mariha,
+      tokens: [{surface: I, lexeme: i}, {surface: nimaha, lexeme: nimaha, n: 2, head: 3, rel: obj}, {surface: nunggefi, lexemes: [{lexeme: nunggembi, surface: nungge, base: true, n: 3}, {lexeme: cvb.prf, surface: fi}]}, {surface: mariha,
           lexemes: [{lexeme: marimbi, surface: mari, base: true}, {lexeme: prf, surface: ha}]}]
       reverse: I nimaha nunggefi mariha
   translations:

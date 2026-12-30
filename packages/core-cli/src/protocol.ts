@@ -6,13 +6,20 @@
  *
  * Request: { id, op, ...args }. Response: { id, ok: true, result } or { id, ok: false, error }.
  */
-import { caseFold, checkTaggedText, glossLabel, segmentSpelling, type Realisation, type RealiseError, type Result, compileProfile, compileSpeller, spell, spelledAs, spellingKey, type Speller, readingProjection, readingScheme, type ReadingProjection, type SpellingProjection, compileAcceptSet, compileGlossary, glossText, glossTokens, glossUnits, gradeReading, gradeVowels, graphemes, grade, lexiconKey, parseExemplarSet, readingSyllables, type CompiledAcceptSet, type CompiledGlossary, type CompiledProfile, type GlossEntry, type LexemeForm, type WordForm } from "@nabu/core";
+import { caseFold, joinProfile, checkTaggedText, glossLabel, segmentSpelling, type Realisation, type RealiseError, type Result, compileProfile, compileSpeller, spell, spelledAs, spellingKey, type Speller, readingProjection, readingScheme, type ReadingProjection, type SpellingProjection, compileAcceptSet, compileGlossary, glossText, glossTokens, glossUnits, gradeReading, gradeVowels, graphemes, grade, lexiconKey, parseExemplarSet, readingSyllables, type CompiledAcceptSet, type CompiledGlossary, type CompiledProfile, type GlossEntry, type LexemeForm, type WordForm } from "@nabu/core";
 import { TONE_SYSTEMS } from "@nabu/core/speech";
-import { directionOf, scriptOf } from "@nabu/i18n";
+// The modules themselves, not the package's index: the index brings the UI catalogs into core-cli's import
+// graph, which the bundle stamp digests (packages/core-cli/scripts/inputs.ts), so a UI string edit rebuilt
+// every course.
+import { scriptOf } from "@nabu/i18n/locale";
+import { directionOf } from "@nabu/i18n/script";
 import { formKey, homophoneScheme, homophoneTable, otherSpellings, paradigmWords, parseFormKey } from "@nabu/core/lesson";
 import type { BundleLexicon, GlossLabels, Notation, OrthographyProfile, TaggedText, Token } from "@nabu/schema";
 import { loadGlossLabels, loadLanguage, loadProfileData, loadProfiles } from "./load.ts";
 import { REALISE_OPS } from "./realise.ts";
+import { REWRITE_OPS } from "./rewrite.ts";
+import { sentenceOps } from "./sentence.ts";
+import { writeOps } from "./write.ts";
 
 type Id = number | string | null;
 export type Response = { readonly id: Id; readonly ok: true; readonly result: unknown } | { readonly id: Id; readonly ok: false; readonly error: string };
@@ -24,8 +31,10 @@ let labels: GlossLabels | undefined;
 const glossLabels = (): GlossLabels => (labels ??= loadGlossLabels());
 const profile = (args: Args): CompiledProfile => {
   profiles ??= loadProfiles();
-  const p = profiles.get(String(args["profile"]));
-  if (p === undefined) throw new Error(`unknown profile "${String(args["profile"])}"`);
+  const id = args["profile"];
+  const orthography = args["orthography"];
+  const p = profiles.get(String(id ?? orthography));
+  if (p === undefined) throw new Error(id === undefined && typeof orthography === "string" ? `no open grammar has the orthography ${orthography}` : `unknown profile "${String(id)}"`);
   return p;
 };
 
@@ -92,6 +101,14 @@ const wordForm = (given: unknown): WordForm => {
 };
 
 /** A profile's writing side (ADR 0148): only where its sound is read off its spelling. */
+/** A word's forms (`forms`: each a part of speech and feature values), where given. */
+const wordForms = (args: Args, key = "forms"): readonly WordForm[] | undefined => {
+  const forms = args[key];
+  if (forms === undefined) return undefined;
+  if (!Array.isArray(forms)) throw new Error(`"${key}" must be an array of forms`);
+  return forms as WordForm[];
+};
+
 const spellingProjection = (args: Args): SpellingProjection => {
   const p = profile(args);
   const projection = p.projection;
@@ -110,8 +127,8 @@ const schemeProjection = (args: Args): ReadingProjection => {
 
 /**
  * A profile's `spell` statement (docs/rules-design.md, section 4), compiled with its language's
- * notation (lexicons/<language>/language.yaml): `profile` an id, or a profile object of the vector's
- * own; `notation` the vector's own in place of the language's; `layer` an annotation's statement.
+ * notation (packages/katantra/languages/<language>/language.yaml): `profile` an id, or a profile object of the vector's
+ * own (`orthography`, as Katantra's vectors name it, is the same); `notation` the vector's own in place of the language's; `layer` an annotation's statement.
  * With `scheme` (an id) in place of `profile`: a reading scheme's own `spell` (attic: the spelling
  * with its vowel lengths), its readings compared exactly.
  */
@@ -123,9 +140,16 @@ const schemeSource = (id: string): OrthographyProfile => {
   if (scheme.spell === undefined) throw new Error(`the scheme ${id} states no spell`);
   return { id: `scheme:${id}`, lang: scheme.lang ?? scheme.language, spell: scheme.spell } as unknown as OrthographyProfile;
 };
+/** An orthography of a vector's own as a profile: the half that is Katantra's, with nothing of Nabu's (ADR 0193). */
+const ownOrthography = (given: unknown): unknown => {
+  if (typeof given !== "object" || given === null) return given;
+  const joined = joinProfile(given as Parameters<typeof joinProfile>[0], { id: (given as { id: string }).id });
+  if (!joined.ok) throw new Error(joined.error);
+  return joined.value;
+};
 const spellerFor = (args: Args): { readonly speller: Speller; readonly key: (text: string) => string } => {
   const scheme = optionalText(args, "scheme");
-  const given = scheme === undefined ? args["profile"] : schemeSource(scheme);
+  const given = scheme === undefined ? (args["profile"] ?? ownOrthography(args["orthography"])) : schemeSource(scheme);
   const layer = optionalText(args, "layer");
   const cacheKey = JSON.stringify([scheme ?? given, args["notation"] ?? null, layer ?? null]);
   let found = spellers.get(cacheKey);
@@ -162,14 +186,14 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   ping: () => "pong",
   /**
    * A bound lexeme's gloss label (ADR 0164; core `glossLabel`): from its values (`realises`) or its own features
-   * (`feats`) and its own `label`, by lexicons/gloss-labels.yaml and the language's `glossLabels` (`lang`). Null where
+   * (`feats`) and its own `label`, by packages/katantra/languages/gloss-labels.yaml and the language's `glossLabels` (`lang`). Null where
    * it is glossed by its meaning; an error names a value no row labels.
    */
   "gloss-label": (a) => {
     const lang = text(a, "lang");
     const overrides = loadLanguage(lang)?.glossLabels ?? {};
     const made = glossLabel(glossLabels(), { realises: a["realises"] as Readonly<Record<string, string>> | undefined, feats: a["feats"] as Readonly<Record<string, string>> | undefined, label: optionalText(a, "label") }, overrides);
-    if (!made.ok) throw new Error(`no gloss label for ${made.error.value} (lexicons/gloss-labels.yaml, or ${lang}'s glossLabels)`);
+    if (!made.ok) throw new Error(`no gloss label for ${made.error.value} (packages/katantra/languages/gloss-labels.yaml, or ${lang}'s glossLabels)`);
     return made.value ?? null;
   },
   /**
@@ -205,6 +229,12 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
       return parted(one);
     }
     return null;
+  },
+  /** The two halves of an orthography profile as one (ADR 0193). */
+  "join-profile": (a) => {
+    const joined = joinProfile(a["orthography"] as Parameters<typeof joinProfile>[0], a["own"] as Parameters<typeof joinProfile>[1]);
+    if (!joined.ok) throw new Error(joined.error);
+    return joined.value;
   },
   graphemes: (a) => graphemes(text(a), typeof a["locale"] === "string" ? a["locale"] : undefined),
   normalize: (a) => profile(a).normalize(text(a)),
@@ -323,13 +353,13 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   "unicode-set": (a) => parseExemplarSet(text(a, "set")),
   /** What a word's spelling says, site by site, with its syllables and stress where the profile states them (ADR 0148). */
   "sound-read": (a) => spellingProjection(a).read(text(a)),
-  /** Two spellings compared by what they say, and where they differ. */
-  "sound-compare": (a) => spellingProjection(a).compare(text(a, "expected"), text(a, "typed")),
-  /** A word's other spellings of its sound, one place traded for another fixed way of writing it. */
-  "sound-spellings": (a) => spellingProjection(a).spellings(text(a)),
+  /** Two spellings compared by what they say, and where they differ; `forms`, the expected word's (a correspondence's `freeIn`). */
+  "sound-compare": (a) => spellingProjection(a).compare(text(a, "expected"), text(a, "typed"), wordForms(a)),
+  /** A word's other spellings of its sound, one place traded for another fixed way of writing it; `forms`, the word's. */
+  "sound-spellings": (a) => spellingProjection(a).spellings(text(a), wordForms(a)),
   /**
    * Each word's other spellings a spelling card may offer (ADR 0142, 0148: `otherSpellings`), as the
-   * card finds them: `words` are tokens (surface, variants, ruby); `tokens` the course's tokens in the
+   * card finds them: `words` are tokens (surface, variants, ruby), `forms` (optional) each word's forms; `tokens` the course's tokens in the
    * orthography, whose ruby gives the homophone characters where the profile knows them.
    */
   "spelling-others": (a) => {
@@ -340,7 +370,10 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
     const tokens = a["tokens"];
     if (scheme !== undefined && !Array.isArray(tokens)) throw new Error(`"tokens" must be the course's tokens: ${p.id} knows homophones`);
     const homophones = scheme === undefined ? undefined : homophoneTable(tokens as Token[], scheme);
-    return (words as Token[]).map((w) => otherSpellings(p, w, homophones));
+    // `forms`, where given: each word's forms, in order (a correspondence's `freeIn`: names).
+    const forms = a["forms"];
+    if (forms !== undefined && (!Array.isArray(forms) || forms.length !== words.length)) throw new Error('"forms" must give each word its forms');
+    return (words as Token[]).map((w, i) => otherSpellings(p, w, homophones, (forms as (readonly WordForm[])[] | undefined)?.[i]));
   },
   /**
    * A lexical form spelled by an orthography's `spell` statement (or its layer's): the spelling and
@@ -361,6 +394,9 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   "reading-open": (a) => schemeProjection(a).open(text(a, "reading"), optionalText(a, "spelling")),
   /** Realisation (docs/rules-design.md): realise, realise-token, paradigm. */
   ...REALISE_OPS,
+  ...REWRITE_OPS,
+  ...writeOps((a, form) => spell(spellerFor(a).speller, form)),
+  ...sentenceOps((a) => spellerFor(a).speller),
 };
 
 /**

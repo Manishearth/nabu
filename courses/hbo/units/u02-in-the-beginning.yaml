@@ -8,10 +8,10 @@ title:
   en: In the beginning
 cefr: A1
 nodes:
-- {id: hbo.u02.heaven-and-earth, kind: lesson, introduces: ['lexeme:shamayim', 'lexeme:erets', 'lexeme:bara', 'lexeme:be', 'lexeme:reshit']}
+- {id: hbo.u02.heaven-and-earth, kind: lesson, introduces: ['lexeme:shamayim', 'lexeme:erets', 'lexeme:bara', 'lexeme:be', 'lexeme:reshit', 'lexeme:pl']}
 - {id: hbo.u02.the-earth-was, kind: lesson, introduces: ['lexeme:tohu', 'lexeme:bohu', 'lexeme:fs', 'lexeme:perf-3fs']}
-- {id: hbo.u02.the-deep, kind: lesson, introduces: ['lexeme:al', 'lexeme:panim', 'lexeme:tehom', 'lexeme:pl']}
-- {id: hbo.u02.the-spirit, kind: lesson, introduces: ['lexeme:mayim', 'lexeme:ruach', 'lexeme:rachaf', 'lexeme:mp', 'lexeme:ptc']}
+- {id: hbo.u02.the-deep, kind: lesson, introduces: ['lexeme:al', 'lexeme:panim', 'lexeme:tehom', 'lexeme:pl.cons']}
+- {id: hbo.u02.the-spirit, kind: lesson, introduces: ['lexeme:mayim', 'lexeme:ruach', 'lexeme:rachaf', 'lexeme:mp', 'lexeme:ptc', 'lexeme:sg.cons']}
 - {id: hbo.u02.story, kind: story}
 sentences:
 - id: s.02.1
@@ -251,7 +251,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: פְּנֵי הָאָרֶץ
-      tokens: [{surface: פְּנֵי, lexemes: [{lexeme: panim, base: true}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: pənê}}, {surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ, n: 2, head: 3, rel: det}, {lexeme: erets, surface: אָרֶץ, base: true, n: 3}, {lexeme: sg}], readings: {tiberian: hāʾā́reṣ}}]
+      tokens: [{surface: פְּנֵי, lexemes: [{lexeme: panim, base: true}, {lexeme: pl.cons}], readings: {tiberian: pənê}}, {surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ, n: 2, head: 3, rel: det}, {lexeme: erets, surface: אָרֶץ, base: true, n: 3}, {lexeme: sg}], readings: {tiberian: hāʾā́reṣ}}]
       reverse: פני הארץ
   translations:
     en: the (face|surface) of the (earth|land|ground)
@@ -260,7 +260,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: עַל־פְּנֵי הָאָרֶץ
-      tokens: [{surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: פְּנֵי, lexemes: [{lexeme: panim, base: true}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: pənê}}, {surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ, n: 3, head: 4, rel: det}, {lexeme: erets, surface: אָרֶץ, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: hāʾā́reṣ}}]
+      tokens: [{surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: פְּנֵי, lexemes: [{lexeme: panim, base: true}, {lexeme: pl.cons}], readings: {tiberian: pənê}}, {surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ, n: 3, head: 4, rel: det}, {lexeme: erets, surface: אָרֶץ, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: hāʾā́reṣ}}]
       reverse: על פני הארץ
   translations:
     en: (on|upon|over) the (face|surface) of the (earth|land|ground)
@@ -281,7 +281,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם׃
-      tokens: [{surface: וְחֹשֶׁךְ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: hoshekh, surface: חֹשֶׁךְ, base: true}, {lexeme: sg}], readings: {tiberian: wəḥṓšeḵ}}, {surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: פְּנֵי, lexemes: [{lexeme: panim, base: true}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: pənê}}, {surface: תְהוֹם, lexemes: [{lexeme: tehom, base: true}, {lexeme: sg}], readings: {tiberian: ṯəhôm}}]
+      tokens: [{surface: וְחֹשֶׁךְ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: hoshekh, surface: חֹשֶׁךְ, base: true}, {lexeme: sg}], readings: {tiberian: wəḥṓšeḵ}}, {surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: פְּנֵי, lexemes: [{lexeme: panim, base: true}, {lexeme: pl.cons}], readings: {tiberian: pənê}}, {surface: תְהוֹם, lexemes: [{lexeme: tehom, base: true}, {lexeme: sg}], readings: {tiberian: ṯəhôm}}]
       reverse: (וחשך|וחושך) על פני תהום
   translations:
     en: And darkness was (over|on|upon) the (face|surface) of the (deep|abyss|ocean).
@@ -353,7 +353,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: רוּחַ אֱלֹהִים
-      tokens: [{surface: רוּחַ, lexemes: [{lexeme: ruach, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: rûaḥ}}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}]
+      tokens: [{surface: רוּחַ, lexemes: [{lexeme: ruach, base: true}, {lexeme: sg.cons}], readings: {tiberian: rûaḥ}}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}]
       reverse: רוח (אלהים|אלוהים)
   translations:
     en: |-
@@ -375,7 +375,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: רוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם׃
-      tokens: [{surface: רוּחַ, lexemes: [{lexeme: ruach, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: rûaḥ}}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: מְרַחֶפֶת, lexemes: [{lexeme: rachaf, base: true}, {lexeme: ptc}, {lexeme: fs}], readings: {tiberian: məraḥép̄eṯ}}, {surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: פְּנֵי, lexemes: [{lexeme: panim, base: true}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: pənê}}, {surface: הַמָּיִם, lexemes: [{lexeme: ha, surface: הַ, n: 6, head: 7, rel: det}, {lexeme: mayim, surface: מָּיִם, base: true, n: 7}, {lexeme: pl}], readings: {tiberian: hammā́yim}, context: pause}]
+      tokens: [{surface: רוּחַ, lexemes: [{lexeme: ruach, base: true}, {lexeme: sg.cons}], readings: {tiberian: rûaḥ}}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: מְרַחֶפֶת, lexemes: [{lexeme: rachaf, base: true}, {lexeme: ptc}, {lexeme: fs}], readings: {tiberian: məraḥép̄eṯ}}, {surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: פְּנֵי, lexemes: [{lexeme: panim, base: true}, {lexeme: pl.cons}], readings: {tiberian: pənê}}, {surface: הַמָּיִם, lexemes: [{lexeme: ha, surface: הַ, n: 6, head: 7, rel: det}, {lexeme: mayim, surface: מָּיִם, base: true, n: 7}, {lexeme: pl}], readings: {tiberian: hammā́yim}, context: pause}]
       reverse: |-
         רוח (אלהים|אלוהים) מרחפת על פני המים
         מרחפת רוח (אלהים|אלוהים) על פני המים
@@ -406,6 +406,19 @@ sentences:
     en: |-
       [(And|Then)] God separated the water from the land.
       [(And|Then)] God (separated|divided|made a division) between the (water|waters) and the (land|earth).
+- id: s.02.35
+  node: hbo.u02.the-spirit
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאָרֶץ הַטּוֹבָה׃
+      tokens: [{surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: erets, surface: אָרֶץ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾā́reṣ}}, {surface: הַטּוֹבָה, lexemes: [{lexeme: ha,
+              surface: הַ}, {lexeme: tov, surface: טּוֹבָ, base: true}, {lexeme: fs, surface: ה}], readings: {tiberian: haṭṭôḇâ}}]
+      reverse: הארץ הטובה
+  translations:
+    en: the good (land|earth)
+  provenance:
+    author: llm:claude@hbo-second-words-v4
+    status: draft
 stories:
 - id: hbo.story.in-the-beginning
   node: hbo.u02.story
@@ -458,14 +471,14 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם
-          tokens: [{surface: וְחֹשֶׁךְ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: hoshekh, surface: חֹשֶׁךְ, base: true}, {lexeme: sg}], readings: {tiberian: wəḥṓšeḵ}}, {surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: פְּנֵי, lexemes: [{lexeme: panim, base: true}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: pənê}}, {surface: תְהוֹם, lexemes: [{lexeme: tehom, base: true}, {lexeme: sg}], readings: {tiberian: ṯəhôm}}]
+          tokens: [{surface: וְחֹשֶׁךְ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: hoshekh, surface: חֹשֶׁךְ, base: true}, {lexeme: sg}], readings: {tiberian: wəḥṓšeḵ}}, {surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: פְּנֵי, lexemes: [{lexeme: panim, base: true}, {lexeme: pl.cons}], readings: {tiberian: pənê}}, {surface: תְהוֹם, lexemes: [{lexeme: tehom, base: true}, {lexeme: sg}], readings: {tiberian: ṯəhôm}}]
       translations:
         en: and darkness was over the face of the deep,
   - line:
       forms:
         hbo-Hebr/tiberian:
           text: וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם׃
-          tokens: [{surface: וְרוּחַ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: ruach, surface: רוּחַ, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: wərûaḥ}}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: מְרַחֶפֶת, lexemes: [{lexeme: rachaf, base: true}, {lexeme: ptc}, {lexeme: fs}], readings: {tiberian: məraḥép̄eṯ}}, {surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: פְּנֵי, lexemes: [{lexeme: panim, base: true}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: pənê}}, {surface: הַמָּיִם, lexemes: [{lexeme: ha, surface: הַ, n: 7, head: 8, rel: det}, {lexeme: mayim, surface: מָּיִם, base: true, n: 8}, {lexeme: pl}], readings: {tiberian: hammā́yim}, context: pause}]
+          tokens: [{surface: וְרוּחַ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: ruach, surface: רוּחַ, base: true}, {lexeme: sg.cons}], readings: {tiberian: wərûaḥ}}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: מְרַחֶפֶת, lexemes: [{lexeme: rachaf, base: true}, {lexeme: ptc}, {lexeme: fs}], readings: {tiberian: məraḥép̄eṯ}}, {surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: פְּנֵי, lexemes: [{lexeme: panim, base: true}, {lexeme: pl.cons}], readings: {tiberian: pənê}}, {surface: הַמָּיִם, lexemes: [{lexeme: ha, surface: הַ, n: 7, head: 8, rel: det}, {lexeme: mayim, surface: מָּיִם, base: true, n: 8}, {lexeme: pl}], readings: {tiberian: hammā́yim}, context: pause}]
       translations:
         en: and the spirit of God was hovering over the face of the waters.
   - choose:

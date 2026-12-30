@@ -10,7 +10,7 @@ list a composed sentence (a subject swapped) will stand on. Never matched or rea
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Iterator, Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -41,10 +41,13 @@ class FormHeads:
     surfaces: list[str]
     found: list[Relation] = field(default_factory=lambda: [])
     unsettled: list[tuple[int, list[Relation]]] = field(default_factory=lambda: [])
+    #: Words a conjunction joins under one head (sk Tu je stôl a stolička), which have none of their
+    #: own to state: not among `unsettled` (#30, the owner's ruling of 2026-12-24).
+    joined: list[tuple[int, list[Relation]]] = field(default_factory=lambda: [])
     error: str | None = None
-    #: Words whose head the source states, that could also take another head with no word of
-    #: theirs by that relation: one subject of two verbs (bar Mir essn Brot und trinkn Milch). A
-    #: swap of such a word would remake one head and leave the other as it was, so none is made.
+    #: Words, their head stated or found, that another head could take too (core
+    #: `HeadSearch.shared`): one subject of two verbs (bar Mir essn Brot und trinkn Milch). A swap
+    #: of such a word would remake one head and leave the other as it was, so none is made.
     shared: frozenset[int] = frozenset()
     #: Its tokens, word by word (word n is `sites[n - 1]`).
     sites: list[Site] = field(default_factory=lambda: [], compare=False, repr=False)
@@ -90,7 +93,14 @@ def stated_heads(sites: list[Site]) -> dict[int, tuple[int, str]]:
     out: dict[int, tuple[int, str]] = {}
     for w, site in enumerate(sites, 1):
         for _, head, rel in site.relations:
-            if head is not None and rel is not None and head in word_of_lexeme:
+            # A relation between two lexemes of one word (apc's article on its noun, written as one
+            # token in Arabic script) joins no words: the word states no head by it.
+            if (
+                head is not None
+                and rel is not None
+                and head in word_of_lexeme
+                and word_of_lexeme[head] != w
+            ):
                 out[w] = (word_of_lexeme[head], rel)
     return out
 
@@ -126,22 +136,8 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
         }
         for sites in forms
     ]
-    # Where the source states a head, the heads core would find without it: a stated word another
-    # head could take as well, which has no word of its own by that relation, is shared.
-    unstated = [
-        {
-            "op": "find-heads",
-            **source,
-            "words": [word_of(n, s) for n, s in enumerate(sites, 1)],
-            "spellings": False,
-        }
-        for sites in forms
-        if stated_heads(sites)
-    ]
-    alone: Iterator[dict[str, Any]] = iter(cli.batch(unstated) if unstated else [])
     out: list[FormHeads] = []
     for sites, result in zip(forms, cli.batch(requests), strict=True):
-        without: dict[str, Any] | None = next(alone) if stated_heads(sites) else None
         first = sites[0]
         where = (first.item, first.orth, first.file, first.line, [s.surface for s in sites])
         if not result["ok"]:
@@ -159,28 +155,74 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
                 [Relation(int(u["n"]), int(h["head"]), str(h["rel"])) for h in u["heads"]],
             )
             for u in heads["unsettled"]
+            if not u.get("joined")
         ]
-        stated = stated_heads(sites)
-        shared: set[int] = set()
-        if without is not None and without["ok"]:
-            for u in without["value"]["unsettled"]:
-                n = int(u["n"])
-                if n not in stated:
-                    continue
-                own, rel = stated[n]
-                others = [
-                    int(h["head"])
-                    for h in u["heads"]
-                    if str(h["rel"]) == rel and int(h["head"]) != own
-                ]
-                if any(not any(r.head == h and r.rel == rel for r in found) for h in others):
-                    shared.add(n)
+        joined = [
+            (
+                int(u["n"]),
+                [Relation(int(u["n"]), int(h["head"]), str(h["rel"])) for h in u["heads"]],
+            )
+            for u in heads["unsettled"]
+            if u.get("joined")
+        ]
         out.append(
             FormHeads(
-                *where, found=found, unsettled=unsettled, shared=frozenset(shared), sites=sites
+                *where,
+                found=found,
+                unsettled=unsettled,
+                joined=joined,
+                shared=frozenset(int(n) for n in heads.get("shared", [])),
+                sites=sites,
             )
         )
     return out
+
+
+@dataclass(frozen=True)
+class Disagreement:
+    """Adjective `n` of a form stands between word `opens` (an article, a preposition) and its noun
+    `head`, and they refuse it as it is written, `error` being core's reason (#770)."""
+
+    n: int
+    head: int
+    opens: int
+    error: str
+
+
+def disagreements(
+    report: TokenReport, forms: Sequence[FormHeads], cli: CoreCli
+) -> list[tuple[FormHeads, Disagreement]]:
+    """The adjectives of `forms` their own phrase refuses (core `disagreements`): bar *'s kloans
+    Haus*, a strong ending after the definite article. Agreement finds no head, so `find`
+    says nothing of them. Nothing for a language that states no `phrase`."""
+    if not report.lang.declared.phrase:
+        return []
+    source = language_args(report.lang)
+    results = cli.batch(
+        [
+            {
+                "op": "disagreements",
+                **source,
+                "words": [
+                    word_of(n, s, stated_heads(f.sites).get(n)) for n, s in enumerate(f.sites, 1)
+                ],
+                "spellings": False,
+            }
+            for f in forms
+        ]
+    )
+    return [
+        (f, Disagreement(int(d["n"]), int(d["head"]), int(d["from"]), _reason(d["error"])))
+        for f, found in zip(forms, results, strict=True)
+        for d in found
+    ]
+
+
+def _reason(error: dict[str, Any]) -> str:
+    """Core's error in a few words: its kind, and the feature and lexemes it names."""
+    inner: dict[str, Any] = error.get("error", error)
+    named = [str(inner["kind"]), str(inner.get("feature", ""))]
+    return " ".join(x for x in [*named, *map(str, inner.get("lexemes", []))] if x)
 
 
 def format_report(forms: Sequence[FormHeads]) -> list[str]:
@@ -188,10 +230,12 @@ def format_report(forms: Sequence[FormHeads]) -> list[str]:
     error (`✗`), as file:line."""
     found = sum(len(f.found) for f in forms)
     unsettled = sum(len(f.unsettled) for f in forms)
+    joined = sum(len(f.joined) for f in forms)
     errors = sum(1 for f in forms if f.error is not None)
     lines = [
         f"{len(forms)} forms: {sum(1 for f in forms if f.found)} with a head found, "
-        f"{found} relations found, {unsettled} words unsettled, {errors} errors"
+        f"{found} relations found, {unsettled} words unsettled, "
+        f"{joined} joined by a conjunction, {errors} errors"
     ]
     for f in forms:
         word = f.surfaces
@@ -203,4 +247,7 @@ def format_report(forms: Sequence[FormHeads]) -> list[str]:
         for n, heads in f.unsettled:
             could = " or ".join(f"-{h.rel}-> {word[h.head - 1]}" for h in heads)
             lines.append(f"{where}: ? {word[n - 1]} {could}")
+        for n, heads in f.joined:
+            could = " or ".join(f"-{h.rel}-> {word[h.head - 1]}" for h in heads)
+            lines.append(f"{where}: & {word[n - 1]} {could}")
     return lines

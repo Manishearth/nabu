@@ -1,5 +1,5 @@
 /**
- * Writes conformance/realise-chg.json's and spell-chg.json's chg vectors from the course (docs/rules/chg.md): one
+ * Writes packages/katantra/vectors/realise-chg.json's and spell-chg.json's chg vectors from the course (packages/katantra/languages/chg/notes/rules.md): one
  * realise vector per allomorph a course token needs (the first token whose realisation changes without it; a free
  * one, whose alternatives do), one per phonology rule a token takes; one spell vector per rule of chg-Arab/standard's
  * and chg-Latn/schluessel's statements (the first course form whose spelling changes without the rule, else the
@@ -8,10 +8,13 @@
  * invented languages (realise/free/*, spell/fixture/*) are kept as they are. After a change to chg's lexicon,
  * language or profiles, run from packages/core-cli and look at the diff:
  *   node scripts/chg-vectors.ts
+ * then commit them in packages/katantra with the language: they are Katantra's vectors, made here because the course's
+ * words are here (ADR 0194).
  */
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { compileLanguage, compileSpeller, realiseToken, spell, type Realisation, type Speller } from "@nabu/core";
+import { readProfile } from "@nabu/core/read-profile";
 import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
 import { parse } from "yaml";
 import { handleRequest } from "../src/protocol.ts";
@@ -19,8 +22,8 @@ import { handleRequest } from "../src/protocol.ts";
 const ROOT = resolve(import.meta.dirname, "../../..");
 const nfc = (s: string): string => s.normalize("NFC");
 const read = (path: string): unknown => parse(readFileSync(`${ROOT}/${path}`, "utf8"));
-const declared = read("lexicons/chg/language.yaml") as LanguageDeclaration;
-const lexicon = read("lexicons/chg/lexemes.yaml") as Lexicon;
+const declared = read("packages/katantra/languages/chg/language.yaml") as LanguageDeclaration;
+const lexicon = read("packages/katantra/languages/chg/lexemes.yaml") as Lexicon;
 const notation = declared.notation ?? { sets: {} };
 const full = compileLanguage(declared, lexicon);
 if (!full.ok) throw new Error(`chg: ${JSON.stringify(full.error)}`);
@@ -68,8 +71,8 @@ const pinned = (r: unknown): unknown => {
 };
 
 // Schluessel's references, kept from the file's own notes: what follows the sentence, per lexeme.
-const REALISE = `${ROOT}/conformance/realise-chg.json`;
-const SPELL = `${ROOT}/conformance/spell-chg.json`;
+const REALISE = `${ROOT}/packages/katantra/vectors/realise-chg.json`;
+const SPELL = `${ROOT}/packages/katantra/vectors/spell-chg.json`;
 const before = JSON.parse(readFileSync(REALISE, "utf8")) as { vectors: Vector[] };
 const refs = new Map<string, string[]>();
 for (const v of before.vectors) {
@@ -135,17 +138,25 @@ const speller = (p: OrthographyProfile): Speller => {
   return s.value;
 };
 const profileAt = (file: string): { readonly profile: OrthographyProfile; readonly text: string } => {
-  const text = readFileSync(`${ROOT}/profiles/${file}`, "utf8");
-  return { profile: parse(text) as OrthographyProfile, text };
+  const text = readFileSync(`${ROOT}/packages/katantra/languages/chg/orthographies/${file}`, "utf8");
+  return { profile: readProfile(file.replace(".yaml", "").replace(".", "/")), text };
 };
 const arabic = speller(profileAt("chg-Arab.standard.yaml").profile);
 const latin = speller(profileAt("chg-Latn.schluessel.yaml").profile);
+/** A course writes most forms many times over: each statement spells each once. */
+const spelledBy = new WeakMap<Speller, Map<string, string[]>>();
 const spellings = (s: Speller, form: string): string[] => {
+  const known = spelledBy.get(s) ?? new Map<string, string[]>();
+  spelledBy.set(s, known);
+  const before = known.get(form);
+  if (before !== undefined) return before;
   const r = spell(s, form);
-  return [r.spelling, ...r.alternatives.map((x) => x.spelling)].map(nfc);
+  const all = [r.spelling, ...r.alternatives.map((x) => x.spelling)].map(nfc);
+  known.set(form, all);
+  return all;
 };
 /** Whether a form is the token's own: the Arabic among its spellings and the Latin its reading (a constructed word is). */
-const own = (form: string, t: Token): boolean => t.surface === "" || (spellings(arabic, form).includes(t.surface) && nfc(spell(latin, form).spelling).toLocaleLowerCase("und") === t.reading.toLocaleLowerCase("und"));
+const own = (form: string, t: Token): boolean => t.surface === "" || (spellings(arabic, form).includes(t.surface) && spellings(latin, form)[0]?.toLocaleLowerCase("und") === t.reading.toLocaleLowerCase("und"));
 
 const forms: { readonly form: string; readonly t: Token }[] = [];
 tokens.forEach((t, n) => {
@@ -165,7 +176,7 @@ for (const [form, gloss] of [["bäk+GA", "bäkkä, to the bey"], ["yol+lAr", "yo
   forms.push({ form: nfc(form), t: { surface: "", reading: gloss, lexemes: [], sentence: "constructed: no course word" } });
 
 const spelled: Vector[] = [];
-for (const [id, file, short, want] of [["chg-Arab/standard", "chg-Arab.standard.yaml", "arab", "surface"], ["chg-Latn/schluessel", "chg-Latn.schluessel.yaml", "latn", "reading"]] as const) {
+for (const [id, file, short] of [["chg-Arab/standard", "chg-Arab.standard.yaml", "arab"], ["chg-Latn/schluessel", "chg-Latn.schluessel.yaml", "latn"]] as const) {
   const { profile, text } = profileAt(file);
   const statement = profile.spell;
   if (statement === undefined) throw new Error(`${id} states no spell`);
@@ -202,8 +213,7 @@ for (const [id, file, short, want] of [["chg-Arab/standard", "chg-Arab.standard.
     }
     used.add(hit.form);
     const mine = own(hit.form, hit.t) && hit.t.surface !== "";
-    const expected = want === "surface" && mine ? hit.t.surface : spell(whole, hit.form).spelling;
-    const args = { profile: id, form: hit.form, expected };
+    const args = { orthography: id, form: hit.form };
     const said = mine || hit.t.surface === "" ? hit.t.reading : `${spell(latin, hit.form).spelling} (a free spelling of ${hit.t.reading})`;
     const note = notes[k] ?? "";
     spelled.push({ id: `spell/chg/${short}/rule-${String(k + 1).padStart(2, "0")}`, op: "spell", args, expected: ask("spell", args), note: `Rule ${k + 1}${note !== "" ? ` (${note})` : ""}: ${said} ${mine ? hit.t.surface : spell(arabic, hit.form).spelling} (${hit.t.sentence}).` });
@@ -212,14 +222,14 @@ for (const [id, file, short, want] of [["chg-Arab/standard", "chg-Arab.standard.
 
 // ---------------------------------------------------------------- write
 const REALISE_COMMENT =
-  "Realising chg's tokens (docs/rules/chg.md): a token's lexemes merged (ADR 0158), the base in its citation cell, the others in their allomorphs, joined and rewritten by chg's rules (lexicons/chg/language.yaml, lexemes.yaml). The forms are Schluessel's reading with signs for what only the Arabic writes (a vowel written or not where the default says otherwise, a twin letter, a letter written and not said, the half-space as ·; the notation's `sets` and docs/rules/chg.md say which), suffixes in archiphonemes (A U D G K, Ğ for the dative) that each orthography's `spell` resolves. An allomorph marked `free` (a scribe's other spelling) is never chosen: each that holds gives the token an alternative. realise/free/* run a language of their own; realise/chg/<lexeme>/<n> is the first course token whose realisation changes without allomorph n (a free one: whose alternatives do), realise/chg/rule-* a phonology rule a token takes. Written by packages/core-cli/scripts/chg-vectors.ts from the course: regenerate them, never edit by hand.";
+  "Realising chg's tokens (languages/chg/notes/rules.md): a token's lexemes merged (ADR 0158), the base in its citation cell, the others in their allomorphs, joined and rewritten by chg's rules (languages/chg/language.yaml, lexemes.yaml). The forms are Schluessel's reading with signs for what only the Arabic writes (a vowel written or not where the default says otherwise, a twin letter, a letter written and not said, the half-space as ·; the notation's `sets` and languages/chg/notes/rules.md say which), suffixes in archiphonemes (A U D G K, Ğ for the dative) that each orthography's `spell` resolves. An allomorph marked `free` (a scribe's other spelling) is never chosen: each that holds gives the token an alternative. realise/free/* run a language of their own; realise/chg/<lexeme>/<n> is the first course token whose realisation changes without allomorph n (a free one: whose alternatives do), realise/chg/rule-* a phonology rule a token takes. Written by Nabu's packages/core-cli/scripts/chg-vectors.ts from its course: regenerate them, never edit by hand.";
 const SPELL_COMMENT =
-  "Spelling chg's lexical forms (docs/rules/chg.md) both ways: chg-Arab/standard's and chg-Latn/schluessel's `spell` statements (profiles/), run by @nabu/core over forms in chg's notation (lexicons/chg/language.yaml), realised ones with their boundaries (+), which the statements keep for their rules (`boundaries: true`). spell/fixture/boundaries/* run a statement and notation of their own; spell/chg/arab/rule-<n> and spell/chg/latn/rule-<n> one vector per rule of each statement, the first course form whose spelling changes without it (else the first it fires on), its `expected` the course's own spelling (Arabic: the token's surface; Latin: Schluessel's reading) unless the note says the form is a free spelling or a constructed word for a rule no course word needs. Written by packages/core-cli/scripts/chg-vectors.ts from the course: regenerate them, never edit by hand.";
+  "Spelling chg's lexical forms (languages/chg/notes/rules.md) both ways: chg-Arab/standard's and chg-Latn/schluessel's `spell` statements (languages/chg/orthographies/), run by @nabu/core over forms in chg's notation (languages/chg/language.yaml), realised ones with their boundaries (+), which the statements keep for their rules (`boundaries: true`). spell/fixture/boundaries/* run a statement and notation of their own; spell/chg/arab/rule-<n> and spell/chg/latn/rule-<n> one vector per rule of each statement, the first course form whose spelling changes without it (else the first it fires on). The note says where a form is a free spelling or a constructed word for a rule no course word needs. Written by Nabu's packages/core-cli/scripts/chg-vectors.ts from its course: regenerate them, never edit by hand.";
 /** Format characters (the ZWNJ) as \u escapes, as the repository writes invisibles. */
 const escaped = (json: string): string => json.replace(/\p{Cf}/gu, (c) => `\\u${(c.codePointAt(0) as number).toString(16).padStart(4, "0")}`);
 for (const [path, keep, vectors, comment] of [[REALISE, "realise/free/", realise, REALISE_COMMENT], [SPELL, "spell/fixture/", spelled, SPELL_COMMENT]] as const) {
   const old = JSON.parse(readFileSync(path, "utf8")) as { vectors: Vector[] };
   const kept = old.vectors.filter((v) => v.id.startsWith(keep));
-  writeFileSync(path, `${escaped(JSON.stringify({ $comment: comment, vectors: [...kept, ...vectors] }, null, 2))}\n`);
+  writeFileSync(path, `${escaped(JSON.stringify({ $comment: comment, vectors: [...kept, ...vectors] }, null, 1))}\n`);
   console.log(`${path.slice(ROOT.length + 1)}: ${kept.length} kept, ${vectors.length} written`);
 }

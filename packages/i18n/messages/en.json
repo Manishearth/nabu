@@ -938,6 +938,18 @@
       "message": "Your progress is saved in this browser on this device. The browser may clear it to free up space, or after a few weeks without a visit, so download a copy from time to time.",
       "description": "Where progress is kept: in the browser, which has not promised to keep it (persistent storage not granted; Safari clears site data after about a week unused). The download button follows."
     },
+    "app.progress.copied": {
+      "message": "Backup copied. Paste it in Nabu on another browser or home-screen app to restore.",
+      "description": "Shown after Copy backup succeeds."
+    },
+    "app.progress.copy": {
+      "message": "Copy backup",
+      "description": "Button that copies the learner's progress and device preferences to the clipboard so they can paste it into another browser or installed home-screen app."
+    },
+    "app.progress.copy-failed": {
+      "message": "Could not copy to the clipboard. Download the file instead.",
+      "description": "Shown when copying the backup to the clipboard fails."
+    },
     "app.progress.export": {
       "message": "Download my learning data",
       "description": "Button that downloads every learning event recorded on this device."
@@ -945,6 +957,10 @@
     "app.progress.kept": {
       "message": "Your progress is saved in this browser on this device, and the browser has agreed to keep it. It stays until you clear this site's data.",
       "description": "Where progress is kept: in the browser, which granted persistent storage (it will not clear the site's data on its own)."
+    },
+    "app.progress.paste": {
+      "message": "Paste backup",
+      "description": "Button that opens a text field to paste a backup copied from another browser or device."
     },
     "app.progress.restore": {
       "message": "Restore from a download",
@@ -1014,9 +1030,17 @@
       "message": "To confirm, type {$language}",
       "description": "Label of the field where the learner types the course's name to confirm starting over. $language is the course's name, already in the UI language."
     },
+    "app.restore.apply": {
+      "message": "Import selected",
+      "description": "Button that applies the learner's per-section import and overwrite choices."
+    },
     "app.restore.cancel": {
       "message": "Cancel",
       "description": "Button that closes the restore summary without adding anything."
+    },
+    "app.restore.choose": {
+      "message": "Choose what to import for each section:",
+      "description": "Heading above the per-section import, merge, overwrite and skip controls when restoring a backup."
     },
     "app.restore.close": {
       "message": "Close",
@@ -1030,6 +1054,10 @@
       "message": ".input {$count :number}\n.match $count\none {{Added {$count} record to this device.}}\n* {{Added {$count} records to this device.}}",
       "description": "After restoring: how many records were added to this device. $count is a number. Select plural forms as your language needs; drop the .match if it needs none."
     },
+    "app.restore.done-preferences": {
+      "message": "Updated preferences on this device.",
+      "description": "Shown after restoring when device preferences were imported or overwritten."
+    },
     "app.restore.empty": {
       "message": "This file has no Nabu records in it. Choose a file saved with Download my learning data, or your account's download.",
       "description": "The chosen file holds no valid learning records (another kind of file). Download my learning data is app.progress.export."
@@ -1038,9 +1066,49 @@
       "message": ".input {$count :number}\n.match $count\none {{This file holds {$count} record of learning, in {$courses}.}}\n* {{This file holds {$count} records of learning, in {$courses}.}}",
       "description": "After choosing a file to restore: how many learning records (answers, sessions) it holds. $count is a number; $courses is a list of course names (Persian, Cantonese and Uzbek). Select plural forms as your language needs; drop the .match if it needs none."
     },
+    "app.restore.found-goal": {
+      "message": ".input {$count :number}\n.match $count\none {{This backup holds {$count} weekly goal record.}}\n* {{This backup holds {$count} weekly goal records.}}",
+      "description": "After reading a backup that contains only weekly goal records (no course progress). $count is a number."
+    },
+    "app.restore.found-preferences": {
+      "message": ".input {$count :number}\n.match $count\none {{This backup holds {$count} saved preference.}}\n* {{This backup holds {$count} saved preferences.}}",
+      "description": "After reading a backup that contains only device preferences (no learning records). $count is a number."
+    },
+    "app.restore.goal-title": {
+      "message": "Weekly goal",
+      "description": "Section title for weekly goal history in the backup import selector."
+    },
     "app.restore.invalid": {
       "message": ".input {$count :number}\n.match $count\none {{{$count} entry in it is not a Nabu record and will be left out.}}\n* {{{$count} entries in it are not Nabu records and will be left out.}}",
       "description": "After choosing a file to restore: how many of its lines are not valid learning records. $count is a number. Select plural forms as your language needs; drop the .match if it needs none."
+    },
+    "app.restore.item-fresh": {
+      "message": ".input {$incoming :number}\n.match $incoming\none {{{$incoming} record (not on this device yet)}}\n* {{{$incoming} records (not on this device yet)}}",
+      "description": "Summary for a course or goal section in a backup that has no local data on this device yet. $incoming is a number."
+    },
+    "app.restore.item-mixed": {
+      "message": ".input {$incoming :number}\n.input {$fresh :number}\n.input {$existing :number}\n{{{$incoming} in backup ({$fresh} new) · {$existing} on this device}}",
+      "description": "Summary for a course or goal section when this device already has local records. $incoming, $fresh and $existing are numbers."
+    },
+    "app.restore.item-same": {
+      "message": ".input {$incoming :number}\n.match $incoming\none {{{$incoming} record · already on this device}}\n* {{{$incoming} records · already on this device}}",
+      "description": "Summary for a course or goal section whose records match this device exactly. $incoming is a number."
+    },
+    "app.restore.mode-import": {
+      "message": "Import",
+      "description": "Radio option to import a section from a backup when this device has no conflicting local data."
+    },
+    "app.restore.mode-merge": {
+      "message": "Merge",
+      "description": "Radio option to add new records or unset preferences from a backup while keeping existing local data."
+    },
+    "app.restore.mode-overwrite": {
+      "message": "Overwrite",
+      "description": "Radio option to replace this device's local data for a section with the backup's data."
+    },
+    "app.restore.mode-skip": {
+      "message": "Skip",
+      "description": "Radio option to leave a section untouched during backup import."
     },
     "app.restore.new": {
       "message": ".input {$count :number}\n.match $count\none {{{$count} of them is not on this device yet.}}\n* {{{$count} of them are not on this device yet.}}",
@@ -1049,6 +1117,42 @@
     "app.restore.none-new": {
       "message": "This device has all of them already.",
       "description": "After app.restore.found, when the device already has every record in the file: restoring would change nothing."
+    },
+    "app.restore.overwrite-note": {
+      "message": "Overwrite replaces this device's preferences with the backup's, and resets the ones the backup leaves at their default.",
+      "description": "Warning shown when the preferences are set to Overwrite during backup import. Progress is only ever added, never replaced."
+    },
+    "app.restore.paste-hint": {
+      "message": "Paste the backup copied from another browser or home-screen app.",
+      "description": "Hint under the backup paste text area."
+    },
+    "app.restore.paste-label": {
+      "message": "Backup data",
+      "description": "Label of the text area for pasting a copied backup."
+    },
+    "app.restore.paste-read": {
+      "message": "Review backup",
+      "description": "Button that parses the pasted backup text and shows what can be imported."
+    },
+    "app.restore.preferences-diff": {
+      "message": ".input {$incoming :number}\n.input {$addable :number}\n.input {$conflicts :number}\n{{{$incoming} in backup ({$addable} unset here, {$conflicts} different)}}",
+      "description": "Summary for preferences when this device already has conflicting or partial settings. $incoming, $addable and $conflicts are numbers."
+    },
+    "app.restore.preferences-fresh": {
+      "message": ".input {$count :number}\n.match $count\none {{{$count} setting to import}}\n* {{{$count} settings to import}}",
+      "description": "Summary for preferences when none conflict with this device. $count is a number."
+    },
+    "app.restore.preferences-local-only": {
+      "message": ".input {$incoming :number}\n.input {$localOnly :number}\n.match $localOnly\none {{{$incoming} in backup · {$localOnly} extra setting on this device}}\n* {{{$incoming} in backup · {$localOnly} extra settings on this device}}",
+      "description": "Summary for preferences when this device has all of the backup's settings plus extra local settings that Overwrite would reset. $incoming and $localOnly are numbers."
+    },
+    "app.restore.preferences-same": {
+      "message": ".input {$count :number}\n.match $count\none {{{$count} setting · already matches this device}}\n* {{{$count} settings · already matches this device}}",
+      "description": "Summary for preferences when this device already matches the backup exactly. $count is a number."
+    },
+    "app.restore.preferences-title": {
+      "message": "Preferences and display settings",
+      "description": "Section title for device preferences in the backup import selector."
     },
     "app.restore.unreadable": {
       "message": "That file couldn't be read.",
@@ -1390,6 +1494,10 @@
       "message": "Which one is wrong?",
       "description": "Heading of the list of a match-the-pairs exercise's words, each with its meaning: the learner picks the one to correct."
     },
+    "corrections.composed.intro": {
+      "message": "The course made this sentence itself, by putting one word in place of another. If the change makes it wrong, say what it should be, or tell the reviewer why. A reviewer checks every report before it changes the course.",
+      "description": "Explanation at the top of the correction form for a sentence the course's rules composed from another by swapping a word (ADR 0171): it has no translation and no source a reviewer can edit, so the learner says what the swap broke."
+    },
     "corrections.edit": {
       "message": "Change your correction",
       "description": "In place of corrections.mark (an option of the report button, in the sentence list, on a story line) when the learner already suggested a correction for this sentence or line."
@@ -1417,6 +1525,10 @@
     "corrections.mark": {
       "message": "This sentence is wrong",
       "description": "An option of the report button beside an exercise's feedback, and a button in the sentence list and on a story line: open the form to say what is wrong with the sentence or line."
+    },
+    "corrections.mark.composed": {
+      "message": "The changed sentence is wrong",
+      "description": "An option of the report button beside the feedback of a card that asks the learner to change one word of a sentence (or asks a sentence the course composed that way, ADR 0171): open the form to say the sentence the change makes is wrong (ungrammatical, or not what it should be), apart from the sentence it was made from (corrections.mark)."
     },
     "corrections.mark.pairs": {
       "message": "One of these is wrong",
@@ -2646,6 +2758,10 @@
       "message": ".input {$xp :number}\n{{+{$xp} XP}}",
       "description": "Experience points the session just earned, on the summary screen."
     },
+    "player.composed.absurd": {
+      "message": "This sentence is silly on purpose: it was put together by the rules to practise the grammar.",
+      "description": "After answering a card on a sentence the app composed from a lesson sentence by swapping a word, when the new word makes the sentence absurd (drink a chicken): the silliness is known and deliberate, the grammar is right."
+    },
     "player.gate.comes-back": {
       "message": "It comes back later, with another new sentence.",
       "description": "After a checkpoint missed: it will be asked again in a later session, with a sentence the learner has not seen."
@@ -2874,9 +2990,33 @@
       "message": "Put the word together from its parts",
       "description": "Instruction above a card that shows a sentence with one word left out, what the sentence means, and that word's parts (its dictionary form, and the ending, prefix or form it takes here): the learner types the word as the sentence needs it (ADR 0152)."
     },
+    "player.instruction.word-build": {
+      "message": "Put these parts together into one word",
+      "description": "Instruction above a card that shows a word's parts and nothing else (its dictionary form with its meaning, and each ending, prefix or form it takes, by name): the learner types the whole word, one they know with an ending they have met only on other words (ADR 0172)."
+    },
+    "player.instruction.tell-apart": {
+      "message": "How is the whole word written?",
+      "description": "Instruction above a card that shows a word's parts (its dictionary form with its meaning, and each ending, prefix or form it takes, by name) and two to four ways to write the whole word, of which one is right and the others are what a learner who does not know the language's rule for that ending would write: the learner picks one (ADR 0172)."
+    },
     "player.instruction.whole-parts": {
       "message": "Choose the parts of the marked word",
       "description": "Instruction above a card that shows a sentence with one word marked and several parts to choose from (dictionary forms of words, and names of endings or forms): the learner picks every part the marked word is made of, in any order (ADR 0152)."
+    },
+    "player.word-build.label": {
+      "message": "The whole word",
+      "description": "Accessible name of the field where the learner types a word put together from the parts listed above it (ADR 0172)."
+    },
+    "player.met.label": {
+      "message": "Other words to compare",
+      "description": "Accessible name of the box on a card that asks how a word with endings is written (player.instruction.tell-apart). The box shows other words the lessons have used by then, each before and after its endings, so that they can see the language's rule at work before they apply it to another word."
+    },
+    "player.met.like": {
+      "message": ".input {$count :number}\n.match $count\none {{This one goes the same way}}\n* {{These go the same way}}",
+      "description": "Label in the box of other words to compare (player.met.label), over one or two words that follow the same rule as the word asked: $count is how many. Each is shown without its endings, then an arrow, then with them. Select plural forms as your language needs; drop the selection if it needs none."
+    },
+    "player.met.unlike": {
+      "message": "This one does not",
+      "description": "Label in the box of other words to compare (player.met.label), beside player.met.like, over one word that does not follow the rule the others do."
     },
     "player.parts.label": {
       "message": "The word's parts",
@@ -3358,6 +3498,10 @@
       "message": "Your answer",
       "description": "Accessible label of the row where the chosen tiles go."
     },
+    "player.wordbank.moved": {
+      "message": ".input {$position :integer}\n.input {$count :integer}\n{{Moved to place {$position} of {$count}.}}",
+      "description": "Said by screen readers (a status line) when a learner moves a placed word-bank tile with Shift and an arrow key. $position is its new place in the answer, counted from 1 in reading order; $count is how many tiles are placed."
+    },
     "player.wordbank.remove": {
       "message": "Press to take it back out of your answer.",
       "description": "Read by screen readers after the word of a tile already placed in the answer row: pressing the tile puts it back in the word bank."
@@ -3365,6 +3509,10 @@
     "player.wordbank.remove-last": {
       "message": "Press to take its last letter back out of your answer.",
       "description": "Read by screen readers after the word a learner is building from letter tiles (the letters placed so far, shown joined as one word): pressing it takes back the last letter placed."
+    },
+    "player.wordbank.reorder": {
+      "message": "Shift and an arrow key move it earlier or later.",
+      "description": "Read by screen readers after a tile placed in the answer row: holding Shift and pressing an arrow key moves the tile one place earlier or later in the answer (arrows follow the reading direction; up and down in vertical text)."
     },
     "preferences.back": {
       "message": "Back to your courses",
@@ -3401,6 +3549,66 @@
     "preferences.debug.on": {
       "message": "On",
       "description": "Debug mode choice: on, on this device."
+    },
+    "preferences.feedback.title": {
+      "message": "Send feedback",
+      "description": "Heading of the feedback form at the foot of Preferences: feedback about the app or a course as a whole, not about one exercise."
+    },
+    "preferences.feedback.hint": {
+      "message": "Something not working, an idea, or something about a course? Tell the people who make Nabu. To report one exercise, use the flag beside its answer instead.",
+      "description": "Explains the feedback form under its heading, and points to the flag beside an answer for reporting one exercise (report.problem)."
+    },
+    "preferences.feedback.topic.label": {
+      "message": "What is it about?",
+      "description": "Label of the choice of what the feedback is about."
+    },
+    "preferences.feedback.topic.bug": {
+      "message": "Something isn't working",
+      "description": "A choice of what feedback is about: a problem with the app (a bug)."
+    },
+    "preferences.feedback.topic.idea": {
+      "message": "An idea or a wish",
+      "description": "A choice of what feedback is about: something the learner would like the app to do."
+    },
+    "preferences.feedback.topic.content": {
+      "message": "A course's content",
+      "description": "A choice of what feedback is about: a course's sentences, words, stories or audio as a whole."
+    },
+    "preferences.feedback.topic.other": {
+      "message": "Something else",
+      "description": "A choice of what feedback is about: anything else."
+    },
+    "preferences.feedback.about.label": {
+      "message": "Is it about the course you came from?",
+      "description": "Label of a choice shown when the learner opened Preferences from a course: whether the feedback is about the app as a whole or that course."
+    },
+    "preferences.feedback.about.app": {
+      "message": "The app as a whole",
+      "description": "A choice: the feedback is about the app, not one course."
+    },
+    "preferences.feedback.about.course": {
+      "message": "The {$language} course",
+      "description": "A choice: the feedback is about the course the learner came from. $language is a course name (course.name.*, such as Persian)."
+    },
+    "preferences.feedback.text": {
+      "message": "Your feedback",
+      "description": "Label of the free-text field for feedback. The learner may write in any language."
+    },
+    "preferences.feedback.send": {
+      "message": "Send",
+      "description": "Button that sends the feedback."
+    },
+    "preferences.feedback.sent": {
+      "message": "Thank you: it's on its way, or will go as soon as you're online.",
+      "description": "Shown after feedback is sent: it goes now, or waits on the device until it is online."
+    },
+    "preferences.feedback.empty": {
+      "message": "Write something first.",
+      "description": "Error under the feedback field when it is empty."
+    },
+    "preferences.feedback.too-long": {
+      "message": ".input {$limit :number}\n{{That's too long: keep it under {$limit} characters.}}",
+      "description": "Error under the feedback field when the text is too long. $limit is the longest it may be, in characters as the learner sees them."
     },
     "preferences.listening.hint": {
       "message": "Off: no listening exercises in any course on this device, and nothing plays by itself; the play buttons still work. “Can't listen now” in a lesson puts them off for an hour only.",
@@ -3809,6 +4017,10 @@
     "story.gloss.also": {
       "message": "Also read",
       "description": "In a tapped word's gloss (ADR 0140): heads the other readings the course gives the same spelling, each with what it means (Chaghatay اوزوم: üzüm \"grape\", also read özüm \"myself\")."
+    },
+    "story.gloss.back": {
+      "message": "Back",
+      "description": "Accessible label of the arrow button in the dialog that explains a tapped word (ADR 0177), shown after another word was opened from the list under 'Said elsewhere': it returns to the word before."
     },
     "story.gloss.close": {
       "message": "Close",
@@ -4889,6 +5101,10 @@
     "rules.phrase.error.incomplete": {
       "message": "Not complete yet: the word, or the phrase it merges onto, still lacks a value.",
       "description": "Debug mode, the phrase explorer: a word or its host's phrase still needs a value some lexeme must bring (its missing features follow, as code)."
+    },
+    "rules.phrase.error.required": {
+      "message": "It needs another word that depends on it, by this relation.",
+      "description": "Debug mode, the phrase explorer: a word that must have a dependent of a certain kind has none, such as a Slovak past tense whose subject is I or you, without its auxiliary (the relation follows, as code)."
     },
     "rules.phrase.error.no-merge": {
       "message": "No set of lexemes brings the values this word must have.",

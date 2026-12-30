@@ -67,12 +67,16 @@ sentences:
       text: Men ochgan eshik bu.
       tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ochgan, lexemes: [{lexeme: ochmoq, surface: och, base: true}, {lexeme: pcp, surface: gan}]}, {surface: eshik,
           lexemes: [{lexeme: eshik, base: true}, {lexeme: nom}]}, {surface: bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}]
-      reverse: Men ochgan eshik bu
+      reverse: |-
+        Men ochgan eshik bu
+        Men ochgan eshik shu
     uz-Cyrl/standard:
       text: Мен очган эшик бу.
       tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: очган, lexemes: [{lexeme: ochmoq, surface: оч, base: true}, {lexeme: pcp, surface: ган}]}, {surface: эшик, lexemes: [
             {lexeme: eshik, base: true}, {lexeme: nom}]}, {surface: бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}]
-      reverse: Мен очган эшик бу
+      reverse: |-
+        Мен очган эшик бу
+        Мен очган эшик шу
   translations:
     en: |-
       This is the door I opened.
@@ -127,12 +131,16 @@ sentences:
       text: Bu quti kattaroq.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: kattaroq, lexemes: [{lexeme: katta, surface: katta,
               base: true}, {lexeme: comp, surface: roq}]}]
-      reverse: Bu quti kattaroq
+      reverse: |-
+        Bu quti kattaroq
+        Shu quti kattaroq
     uz-Cyrl/standard:
       text: Бу қути каттароқ.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: каттароқ, lexemes: [{lexeme: katta, surface: катта,
               base: true}, {lexeme: comp, surface: роқ}]}]
-      reverse: Бу қути каттароқ
+      reverse: |-
+        Бу қути каттароқ
+        Шу қути каттароқ
   translations:
     en: |-
       This box is bigger.
@@ -147,12 +155,16 @@ sentences:
       text: Bu quti undan kattaroq.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: undan, lexemes: [{lexeme: u, surface: un,
               base: true}, {lexeme: abl, surface: dan}]}, {surface: kattaroq, lexemes: [{lexeme: katta, surface: katta, base: true}, {lexeme: comp, surface: roq}]}]
-      reverse: Bu quti undan kattaroq
+      reverse: |-
+        Bu quti undan kattaroq
+        Shu quti undan kattaroq
     uz-Cyrl/standard:
       text: Бу қути ундан каттароқ.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: ундан, lexemes: [{lexeme: u, surface: ун,
               base: true}, {lexeme: abl, surface: дан}]}, {surface: каттароқ, lexemes: [{lexeme: katta, surface: катта, base: true}, {lexeme: comp, surface: роқ}]}]
-      reverse: Бу қути ундан каттароқ
+      reverse: |-
+        Бу қути ундан каттароқ
+        Шу қути ундан каттароқ
   translations:
     en: |-
       This box is bigger than that one.
@@ -203,12 +215,16 @@ sentences:
       text: Bu eng yaxshi qalam.
       tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: eng, lexeme: eng}, {surface: yaxshi, lexeme: yaxshi}, {surface: qalam, lexemes: [{lexeme: qalam, base: true},
             {lexeme: nom}]}]
-      reverse: Bu eng yaxshi qalam
+      reverse: |-
+        Bu eng yaxshi qalam
+        Shu eng yaxshi qalam
     uz-Cyrl/standard:
       text: Бу энг яхши қалам.
       tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: энг, lexeme: eng}, {surface: яхши, lexeme: yaxshi}, {surface: қалам, lexemes: [{lexeme: qalam, base: true}, {
               lexeme: nom}]}]
-      reverse: Бу энг яхши қалам
+      reverse: |-
+        Бу энг яхши қалам
+        Шу энг яхши қалам
   translations:
     en: This is the best pen.
   provenance:
@@ -363,4 +379,27 @@ sentences:
     en: Read the book.
   provenance:
     author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cf10.17
+  node: uz.cf10.bigger
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Biz unga kitob berdik.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: unga, lexemes: [{lexeme: u, surface: un, base: true}, {lexeme: dat, surface: ga}]}, {surface: kitob, lexemes: [
+            {lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: berdik, lexemes: [{lexeme: bermoq, surface: ber, base: true}, {lexeme: past, surface: di}, {lexeme: past-1pl, surface: k}]}]
+      reverse: |-
+        Biz unga kitob berdik
+        unga kitob berdik
+    uz-Cyrl/standard:
+      text: Биз унга китоб бердик.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: унга, lexemes: [{lexeme: u, surface: ун, base: true}, {lexeme: dat, surface: га}]}, {surface: китоб, lexemes: [
+            {lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: бердик, lexemes: [{lexeme: bermoq, surface: бер, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1pl, surface: к}]}]
+      reverse: |-
+        Биз унга китоб бердик
+        унга китоб бердик
+  translations:
+    en: We gave (him|her) a book.
+  provenance:
+    author: llm:claude@uz-gates-v2
     status: draft

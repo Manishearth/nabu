@@ -20,15 +20,14 @@ from importlib import metadata
 from pathlib import Path
 from typing import Any, cast
 
-import yaml
-
+from nabu import yamlio
 from nabu.analyzers import Analyzer, versions
 from nabu.compiler.build import Compiled
 from nabu.compiler.script import latin_orthographies
 from nabu.drills.rbnf import icu_version
 from nabu.formkey import form_key
 from nabu.items import Content, iter_items, lexicon_json, unit_json
-from nabu.paths import I18N_GENERATED, PROFILES
+from nabu.paths import CHARACTERS, I18N_GENERATED, KEYBOARDS
 from nabu.schema.models import (
     BundleAudio,
     BundleManifest,
@@ -37,6 +36,10 @@ from nabu.schema.models import (
     OrthographyProfile,
 )
 
+#: 25: 24 with the words a build card asks and those to tell apart (a unit's `builds` and
+#: `contrasts`, the manifest's `builds`; ADR 0172 §4).
+#: 24: 23 with the names of what lexemes have of their own (the lexicon's `ownLabels`, ADR 0177).
+#: 23: 22 with a composed sentence known to be absurd (its swap's `absurd`, ADR 0186).
 #: 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, ADR 0171: what a
 #: release keeps).
 #: 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a
@@ -59,7 +62,7 @@ from nabu.schema.models import (
 #: place of `soundAlike` and `variants`, and each lexeme's `leftovers` (ADR 0148). 3: 2 with the
 #: token kind `lexical` (it was `word`). 2: lexemes where a bundle had KCs (ADR 0145). 1 defined
 #: credits once (ADR 0110).
-FORMAT_VERSION = 22
+FORMAT_VERSION = 25
 
 
 def _composes(compiled: Compiled) -> bool:
@@ -101,7 +104,14 @@ def unit_license(unit: BundleUnit, default: str | None) -> str:
     """A unit file's license: the course's, and with it every other license an item of the unit
     states (a quoted story's or line's, issue #16), as one SPDX expression joined by AND."""
     first = default or "NOASSERTION"
-    items = [*unit.sentences, *(unit.gates or []), *(unit.composed or []), *(unit.stories or [])]
+    items = [
+        *unit.sentences,
+        *(unit.gates or []),
+        *(unit.composed or []),
+        *(unit.builds or []),
+        *(unit.contrasts or []),
+        *(unit.stories or []),
+    ]
     found = {item.license or first for item in [*items, *(unit.scenarios or [])]}
     for story in unit.stories or []:
         found |= {s.line.license for s in story.steps if s.line is not None and s.line.license}
@@ -144,6 +154,8 @@ def _shipped(profile: OrthographyProfile) -> dict[str, Any]:
     data.pop("spell", None)
     # How the pipeline writes new sentences (`nabu gates build`): no device reads it.
     data.pop("writing", None)
+    # Which letters are one letter in two shapes: only what names atoms reads it (nabu.atoms).
+    data.pop("shapes", None)
     for layer in data.get("annotations", []):
         layer.pop("spell", None)
     return data
@@ -160,16 +172,16 @@ def _profile_files(profile: OrthographyProfile) -> list[tuple[str, str, str]]:
             getattr(match.scriptMismatch, "table", None),
         ):
             if table is not None:
-                out.append(("table", table, str(PROFILES / "tables" / f"{table}.json")))
+                out.append(("table", table, str(CHARACTERS / f"{table}.json")))
         layout = getattr(match.typo, "layout", None)
         if layout is not None:
             kid = layout.removeprefix("cldr-kbd:").lower()
-            out.append(("keyboard", kid, str(PROFILES / "keyboards" / f"{kid}.yaml")))
+            out.append(("keyboard", kid, str(KEYBOARDS / f"{kid}.yaml")))
     keyboard = getattr(profile.input, "keyboard", None)
     if keyboard is not None:
         kid = str(getattr(keyboard, "root", keyboard)).removeprefix("cldr-kbd:").lower()
         if not any(role == "keyboard" and ident == kid for role, ident, _ in out):
-            out.append(("keyboard", kid, str(PROFILES / "keyboards" / f"{kid}.yaml")))
+            out.append(("keyboard", kid, str(KEYBOARDS / f"{kid}.yaml")))
     return out
 
 
@@ -325,9 +337,7 @@ def write_bundle(
                 continue
             seen.add(f"{role}:{ident}")
             raw = Path(path).read_text(encoding="utf-8")
-            data: dict[str, Any] = (
-                json.loads(raw) if path.endswith(".json") else yaml.safe_load(raw)
-            )
+            data: dict[str, Any] = json.loads(raw) if path.endswith(".json") else yamlio.load(raw)
             license_ = str(data.get("license", "MIT OR Apache-2.0"))
             put(role, ident, canonical(data), license_, str(data.get("source", "")) or None)
 
@@ -418,6 +428,8 @@ def write_bundle(
         **({"wordParts": True} if course.wordParts else {}),
         # Only where the course composes (ADR 0171): its composed sentences are asked.
         **({"composed": True} if course.composed and _composes(compiled) else {}),
+        # Only where the course asks words it never writes to be built (ADR 0172 §4).
+        **({"builds": True} if course.builds and any(u.builds for u in compiled.units) else {}),
         "versions": tool_versions(analyzers, *_used_tools(compiled, profiles)),
         "files": sorted(files, key=lambda f: f["path"]),
         "credits": dict(sorted(credit.texts.items())),

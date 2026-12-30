@@ -1,4 +1,5 @@
-"""Generate a course's audio on a Kaggle GPU: `nabu audio generate` on a T4, from main as pushed.
+"""Generate a course's audio on a Kaggle GPU: `nabu audio generate` on a T4, from main as pushed
+(or the branch REF names), then `nabu audio align` where ALIGN is set.
 
 Heavy compute runs on Kaggle, not on a session's CPU (the owner, 2026-11-24): OmniVoice takes
 about 30 s a clip on a cloud container's CPU, about 11 s on a T4. To run it, from a cloud session
@@ -11,12 +12,15 @@ about 30 s a clip on a cloud container's CPU, about 11 s on a T4. To run it, fro
     uvx --with six kaggle kernels output iwsfutcmd/nabu-audio-gpu -p out
 
 The run clones the public repo and installs what `nabu audio generate` needs: Node 22 for the
-compiler's core-cli, uv and the pipeline with the omnivoice, speech and tts groups. It swaps the
+compiler's core-cli, uv and the pipeline with the omnivoice, speech and tts groups, and the runtime
+of a voice that runs in one (RUNTIMES: uz's Navoiy in pipeline/runtimes/cosyvoice). It swaps the
 CPU PyTorch for a CUDA build (this run only), makes every clip main lacks (generation resumes), and
 leaves <course>-audio.tar (courses/<course>/audio: index.yaml, clips/, voices/) and the logs in
-/kaggle/working. Whatever happens, the audio made so far is packed: the index is saved after every
-batch. Bring it over by copying index.yaml and the clips it names into courses/<course>/audio, then
-`pnpm bundles`; commit the index with every clip it lists, never one without the other.
+/kaggle/working. With ALIGN, `nabu audio align` then gives every voice's clips that have none word
+timings, on the GPU (#334): run with nothing left to make, it only aligns. Whatever happens, the
+audio made so far is packed: the index is saved after every batch. Bring it over by copying
+index.yaml and the clips it names into courses/<course>/audio, then `pnpm bundles`; commit the
+index with every clip it lists, never one without the other.
 """
 
 import os
@@ -28,8 +32,16 @@ from pathlib import Path
 
 COURSE = "bar"
 # The Whisper round trip (ADR 0060): off where Whisper cannot read the language (bar: it writes
-# Standard German, ADR 0156).
+# Standard German, ADR 0156). Where Whisper has no such language at all (grc), generate skips the
+# check by itself and says so (#360).
 CHECK = False
+# Word timings for every clip without them, once generated (OmniVoice, Navoiy, Piper give none).
+ALIGN = True
+# The branch or tag to clone: main, or a pushed branch whose clips or code are not merged yet.
+REF = "main"
+# Voices whose model runs in a runtime of its own (pipeline/runtimes/<name>, its own uv project and
+# torch): the runtime, and the CUDA build of its pinned torch that stands in for the CPU one here.
+RUNTIMES = {"navoiy": ("cosyvoice", "torch==2.3.1 torchaudio==2.3.1", "cu121")}
 
 W = Path("/kaggle/working")
 REPO = Path("/tmp/nabu")
@@ -85,7 +97,8 @@ try:
     os.environ["PATH"] = "/opt/node/bin:" + os.environ["PATH"]
     sh("node --version && npm install -g --silent pnpm@10.28.0 && pnpm --version")
     sh(
-        f"git clone --depth 1 https://github.com/iwsfutcmd/nabu {REPO} && "
+        f"git clone --depth 1 --recurse-submodules --shallow-submodules --branch {REF} "
+        f"https://github.com/iwsfutcmd/nabu {REPO} && "
         f"git -C {REPO} rev-parse HEAD | tee {W}/commit.txt"
     )
     sh(
@@ -94,7 +107,8 @@ try:
     )
     # The pipeline, then CUDA PyTorch in place of the pinned CPU build.
     sh("pip install -q uv")
-    groups = "--group omnivoice --group speech --group tts"
+    # icu: PyICU, for a course's RBNF drills (fa); without it they are no items (#401).
+    groups = "--group omnivoice --group speech --group tts --group icu"
     sh(f"cd {REPO}/pipeline && uv sync {groups} > {W}/uv.log 2>&1")
     py = f"{REPO}/pipeline/.venv/bin/python"
     # The lock's torch has CUDA builds only for CUDA 13.2, newer than Kaggle's drivers; omnivoice
@@ -107,6 +121,36 @@ try:
         f"{py} -c \"import torch; print('cuda', torch.cuda.is_available(), "
         f"torch.cuda.get_device_name(0), 'bf16', torch.cuda.is_bf16_supported())\""
     )
+    # A runtime the course's voices need (uz's Navoiy: CosyVoice2), with CUDA torch in place of
+    # its pinned CPU build. UV_NO_SYNC keeps `uv run --project` from putting the CPU build back
+    # when the pipeline starts the worker (#289).
+    providers = subprocess.run(
+        [
+            py,
+            "-c",
+            "import sys, yaml; d = yaml.safe_load(open(sys.argv[1])); "
+            "print(*sorted({v['provider'] for v in d.get('audio', {}).get('voices', [])}))",
+            f"{REPO}/courses/{COURSE}/course.yaml",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.split()
+    for provider in providers:
+        if provider not in RUNTIMES:
+            continue
+        runtime, torch, cuda = RUNTIMES[provider]
+        project = f"{REPO}/pipeline/runtimes/{runtime}"
+        sh(f"cd {project} && uv sync > {W}/uv-{runtime}.log 2>&1")
+        sh(
+            f"uv pip install --python {project}/.venv/bin/python --reinstall {torch} "
+            f"--index-url https://download.pytorch.org/whl/{cuda} >> {W}/uv-{runtime}.log 2>&1"
+        )
+        sh(
+            f"{project}/.venv/bin/python -c "
+            f"\"import torch; print('cuda', torch.cuda.is_available())\""
+        )
+        os.environ["UV_NO_SYNC"] = "1"
     left = STOP_AFTER - (time.time() - start)
     check = "--check" if CHECK else "--no-check"
     sh(
@@ -115,6 +159,14 @@ try:
         check=False,
         timeout=left,
     )
+    if ALIGN:
+        left = STOP_AFTER - (time.time() - start)
+        sh(
+            f"cd {REPO}/pipeline && uv run --no-sync nabu audio align ../courses/{COURSE} "
+            f"2>&1 | tee {W}/align.log",
+            check=False,
+            timeout=left,
+        )
     sh(
         f"cd {REPO}/pipeline && uv run --no-sync nabu audio report ../courses/{COURSE} "
         f"> {W}/report.txt 2>&1",

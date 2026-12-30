@@ -52,7 +52,9 @@ sentences:
       text: بو ولایت مختصردور.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: ولایت, lexemes: [{lexeme: wilayat, base: true}, {lexeme: nom}], readings: {schluessel: wilāyat}}, {surface: مختصردور, lexemes: [
             {lexeme: mukhtasar, surface: مختصر, base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: muḫtaṣardur}}]
-      reverse: بو ولایت مختصردور
+      reverse: |-
+        بو ولایت مختصردور
+        شو ولایت مختصردور
   translations:
     en: |-
       This country is small.
@@ -80,9 +82,9 @@ sentences:
     chg-Arab/standard:
       text: بو ولایتته ایکی قصبه بار.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: ولایتته, lexemes: [{lexeme: wilayat, surface: ولایت, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: wilāyattä}},
-        {surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: قصبه, lexemes: [{lexeme: qasaba, base: true}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: بار, lexeme: bar,
+        {surface: ایکی, lexeme: ikki, n: 4, head: 5, rel: nummod, readings: {schluessel: ikki}}, {surface: قصبه, lexemes: [{lexeme: qasaba, base: true, n: 5}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: بار, lexeme: bar,
           readings: {schluessel: bar}}]
-      reverse: بو ولایتته ایکی قصبه بار
+      reverse: "بو ولایتته ایکی قصبه بار\nبو ولایتته ایکی قصبه\u200cلار بار\nشو ولایتته ایکی قصبه بار\nشو ولایتته ایکی قصبه\u200cلار بار"
   translations:
     en: |-
       There are two towns in this country.
@@ -245,7 +247,9 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: ولایتنینک, lexemes: [{lexeme: wilayat, surface: ولایت, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: wilāyatniŋ}},
         {surface: هواسی, lexemes: [{lexeme: hawa, surface: هوا, base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: hawāsi}}, {surface: خوب, lexeme: khub, readings: {schluessel: ḫūb}},
         {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
-      reverse: بو ولایتنینک هواسی خوب ایماس
+      reverse: |-
+        بو ولایتنینک هواسی خوب ایماس
+        شو ولایتنینک هواسی خوب ایماس
   translations:
     en: |-
       This country's air is not good.
@@ -276,7 +280,7 @@ sentences:
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: بنفشه, lexemes: [{lexeme: binafsha, base: true}, {lexeme: nom}], readings: {schluessel: binafša}}, {surface: اول, lexeme: ul.that,
           readings: {schluessel: ul}}, {surface: "بنفشه\u200cدین", lexemes: [{lexeme: binafsha, surface: "بنفشه\u200c", base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: binafša·din}}, {surface: لطیفراق,
           lexemes: [{lexeme: latif, surface: لطیف, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: laṭīfraq}}]
-      reverse: "بو بنفشه اول بنفشه\u200cدین لطیفراق"
+      reverse: "بو بنفشه اول بنفشه\u200cدین لطیفراق\nبو بنفشه شو بنفشه\u200cدین لطیفراق\nشو بنفشه اول بنفشه\u200cدین لطیفراق"
   translations:
     en: This violet is (lovelier|more beautiful) than that violet.
   provenance:
