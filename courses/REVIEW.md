@@ -145,7 +145,7 @@ With an account on a server, corrections also reach the review queue at `/admin/
 10. **The main track does not teach "nine".** The closed-first track does (cf10), with its vowel. نه "nine" is spelled like نه "no" and would collide with it in the
     glossary. The numbers drill still covers it.
 11. **Vowel marks** (`fa-Arab.standard.yaml` in its language's vocalizations/, [ADR 0053](../docs/adr/0053-vocalization.md)). The
-    draft uses formal written forms and no sukun. First check its `uncertain` list:
+    draft uses formal written forms and no sukun. First check these (also in its languages/fa/notes/rules.md):
     - و as *va* (speech often has *o*);
     - چطور as *chetor* (Tehran) rather than *chetowr*;
     - تومان as *toman*;
@@ -380,7 +380,7 @@ points below land, and its chapter is cited where it does.
    consonant gets a sukun.
    - **Left bare.** بيت and بيروت, rather than imply the mountain pronunciation *bayt*; also على,
      الله and والله. The stories, though, mark هَيدا and اللَّيْلِة with the diphthong.
-   - **The `uncertain` list:**
+   - **Check first** (also in languages/apc/notes/rules.md):
      - لأ;
      - بحكي (*ba7ki* or *bi7ki*) and بتحكي;
      - the bare alif of اسْتَنّى;

@@ -1085,6 +1085,19 @@ class ImageAsset(BaseModel):
     ] = None
 
 
+class BeforeWord(BaseModel):
+    """
+    In a phrase, what the word right after it is, by its base: its part of speech, its class (an allomorph's `before`, for a word that is written alike whatever follows). es al and del, which hold el, stand before a feminine noun where el does: del alma (class stressed-a), never del casa, nor del bella alma.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    pos: PartOfSpeech | None = None
+    class_: Annotated[Slug | None, Field(alias="class")] = None
+
+
 type Among = Annotated[
     list[LexemeId],
     Field(
@@ -2291,12 +2304,6 @@ class FeatureLabel(BaseModel):
     pos: PartOfSpeech | None = None
     gloss: Annotated[dict[str, GlossAdditionalProperty], Field(min_length=1)]
     notes: Annotated[dict[str, NotesAdditionalProperty] | None, Field(min_length=1)] = None
-    was: Annotated[
-        KcId | None,
-        Field(
-            description="The KC whose gloss and notes these were (Nabu's docs/migration-design.md): kept so a reviewer can trace it. It goes with the switch."
-        ),
-    ] = None
 
 
 type BranchesAdditionalProperty1AdditionalProperty = Annotated[str, Field(min_length=1)]
@@ -2343,12 +2350,6 @@ class NamedRule(BaseModel):
         ),
     ] = None
     notes: Annotated[dict[str, NotesAdditionalProperty] | None, Field(min_length=1)] = None
-    was: Annotated[
-        KcId | None,
-        Field(
-            description="The KC whose gloss and notes these were (Nabu's docs/migration-design.md): kept so a reviewer can trace it. It goes with the switch."
-        ),
-    ] = None
 
 
 type Lack1 = Annotated[str, Field(pattern="^(lexeme:\\S+|[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?)$")]
@@ -4978,9 +4979,6 @@ type AmbiguousAdditionalProperty = Annotated[
 ]
 
 
-type UncertainItem = Annotated[str, Field(min_length=1)]
-
-
 class Vocalization(BaseModel):
     """
     Words of an orthography that leaves marks out (the vowel signs of Arabic script), with their marks: each word's spelling as it is usually written, then in full. A spelling that several words share is `ambiguous`.
@@ -5010,10 +5008,6 @@ class Vocalization(BaseModel):
         Field(
             description="Spellings with more than one vocalization, each with all of them: only the sentence says which."
         ),
-    ] = None
-    uncertain: Annotated[
-        list[UncertainItem] | None,
-        Field(description="Spellings the drafter was unsure of: a reviewer checks these first."),
     ] = None
 
 
@@ -8183,6 +8177,7 @@ class OrItem(BaseModel):
         frozen=True,
     )
     pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
+    before: BeforeWord | None = None
     has: UdFeatures | None = None
     needs: Annotated[list[str] | None, Field(min_length=1)] = None
     lacks: Annotated[list[str] | None, Field(min_length=1)] = None
@@ -8222,6 +8217,7 @@ class MergeOn(BaseModel):
         frozen=True,
     )
     pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
+    before: BeforeWord | None = None
     has: Annotated[
         UdFeatures | None,
         Field(
@@ -8278,7 +8274,7 @@ class MergeOn(BaseModel):
     controller: Annotated[
         UdRelation | None,
         Field(
-            description="In a phrase, with `rel`: the relation of its head's dependent whose phrase its `has`, `lacks`, `needs` and `agrees` are read off, in place of its head's (ADR 0187, Proposed: UD's controlled subject, an `xcomp` said of its head's `nsubj`; sk's predicate noun takes its subject's number, never the verb's, so a polite vy, Polite=Form, takes a singular: vy ste brat). Where the head has no such dependent (a subject left out), they are read off its head, which marks the dependent's values."
+            description="In a phrase, with `rel`: the relation of its head's dependent whose phrase its `has`, `lacks`, `needs` and `agrees` are read off, in place of its head's (ADR 0187, Proposed: UD's controlled subject, an `xcomp` said of its head's `nsubj`; sk's predicate noun takes its subject's number, never the verb's, so a polite vy, Polite=Form, takes a singular: vy ste brat). Where the head has no such dependent (a subject left out), they are read off its head, which marks the dependent's values. A head that marks none of them, an infinitive, has the subject of the word it depends on, and so up: es yo estoy orgullosa de ser tu abuela."
         ),
     ] = None
     opens: Annotated[

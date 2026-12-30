@@ -132,7 +132,7 @@ Further back: Daniel's great-grandfather cut cane at a *central* in Matanzas (u2
   | `{VerbForm: Ger}` | gerund, -ando, -iendo (estoy trabajando: I'm working) |
   | `{Gender: Fem, Number: Sing}` | feminine: la, una, cubana |
 
-  A label also has `notes`, and `was`, the old id of the form it names.
+  A label also has `notes`.
 - **Nodes:** a node's `introduces` lists the lexemes it teaches, bound ones too: `lexeme:pres` and
   `lexeme:pres.1sg` in `es.u01.como-estas`, `lexeme:fem` in `es.u01.soy`, `lexeme:pl` in `es.u02.tengo`,
   `lexeme:ger` in `es.u07.estoy-trabajando`, `lexeme:pret.1sg` in `es.u09.ayer`.

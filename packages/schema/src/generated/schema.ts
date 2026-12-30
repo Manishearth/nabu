@@ -611,14 +611,6 @@ export type UdFeatures15 = Readonly<Record<string, string>>;
  */
 export type UdFeatures16 = Readonly<Record<string, string>>;
 /**
- * A knowledge-component id: its kind (§7.1), a colon, and an authored slug.
- */
-export type KcId1 = string & { readonly __brand: "KcId" };
-/**
- * A knowledge-component id: its kind (§7.1), a colon, and an authored slug.
- */
-export type KcId2 = string & { readonly __brand: "KcId" };
-/**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
 export type UdFeatures17 = Readonly<Record<string, string>>;
@@ -1112,7 +1104,7 @@ export type ReportSubmission = CorrectionSubmission | AnswerSubmission | Feedbac
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "KcRefLocalV1".
  */
-export type KcId3 = string & { readonly __brand: "KcId" };
+export type KcId1 = string & { readonly __brand: "KcId" };
 
 /**
  * Index of every Nabu schema type, so each is declared. Not a document type.
@@ -1220,6 +1212,7 @@ export interface NabuSchemaIndex {
   readonly Spdx: Spdx;
   readonly TextSource: TextSource;
   readonly ImageAsset: ImageAsset;
+  readonly BeforeWord: BeforeWord;
   readonly Among: Among;
   readonly ComposedReview: ComposedReview;
   readonly ComposedSignOff: ComposedSignOff;
@@ -3303,6 +3296,7 @@ export interface MergeOn {
    * @minItems 1
    */
   readonly pos?: readonly PartOfSpeech[];
+  readonly before?: BeforeWord;
   readonly has?: UdFeatures3;
   /**
    * Features the word ends up with some value for, from its base or its other lexemes, whatever the value (arb's mood with a number ending: needs Number). None yet, the word still needs it.
@@ -3340,6 +3334,7 @@ export interface MergeOn {
      * @minItems 1
      */
     readonly pos?: readonly PartOfSpeech[];
+    readonly before?: BeforeWord;
     readonly has?: UdFeatures1;
     /**
      * @minItems 1
@@ -3428,6 +3423,16 @@ export interface MergeOn {
    * Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error.
    */
   readonly at?: "before" | "after";
+}
+/**
+ * In a phrase, what the word right after it is, by its base: its part of speech, its class (an allomorph's `before`, for a word that is written alike whatever follows). es al and del, which hold el, stand before a feminine noun where el does: del alma (class stressed-a), never del casa, nor del bella alma.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "BeforeWord".
+ */
+export interface BeforeWord {
+  readonly pos?: PartOfSpeech;
+  readonly class?: Slug;
 }
 /**
  * A picture of a lexeme for select-image (gameplan §8.2). No text inside the image; licensed and attributed like any other asset.
@@ -4301,10 +4306,6 @@ export interface Vocalization {
      */
     readonly [k: string]: readonly string[];
   };
-  /**
-   * Spellings the drafter was unsure of: a reviewer checks these first.
-   */
-  readonly uncertain?: readonly string[];
 }
 /**
  * The lexicon of a course kept in one file (a test's fixture, an imported course, a draft): its language's lexicon and declaration written here, and its lexemes' pictures, which the compiler then reads instead of Katantra's (packages/katantra/languages/<lang>/) and courses/images/lexemes/<lang>.yaml. A course of the repo has none: a language's lexicon is its courses' together, never one course's.
@@ -5211,7 +5212,6 @@ export interface FeatureLabel {
   readonly notes?: {
     readonly [k: string]: string;
   };
-  readonly was?: KcId1;
 }
 /**
  * A rule by its name, with what a learner is shown for it. It says nothing of what the rule does: that is the rule's own file, once it is written.
@@ -5244,7 +5244,6 @@ export interface NamedRule {
   readonly notes?: {
     readonly [k: string]: string;
   };
-  readonly was?: KcId2;
 }
 /**
  * How the language writes a lexical form (ADR 0145; Nabu's docs/lexical-forms/<lang>.md): the signs for its vowels, its long vowels and no vowel, the marks a letter carries in the order the notation names them, and the named sets a profile's `spell` refers to as {name}. Read by the engine (`compileSpeller`); never shipped in a bundle.

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import unicodedata
 from collections.abc import Iterable
+from dataclasses import replace
 from typing import Any, cast
 
 import pytest
@@ -705,13 +706,16 @@ def test_the_lines_core_refuses_are_reported(core_cli: CoreCli) -> None:
     _diags, compiled = compiled_course(core_cli, "es")
     assert compiled is not None and compiled.tokens is not None
     forms = find(compiled.tokens, "es-Latn/standard", core_cli)
+    # Every line of the course is made (Yo canto como él since #586, De niña yo siempre le
+    # contestaba since katantra#13).
     lines = refusals(compiled.tokens, forms, core_cli)
-    assert "passed over: core refuses them" in lines[0]
-    # Why, with where one stands (De niña yo siempre le contestaba: `advcl` is no phrase role's).
-    assert any("attach advcl NOUN" in x and "es/units/" in x for x in lines[1:])
-    # Yo canto como él is refused no more: como stands before what is compared (#586).
-    assert not any("attach case SCONJ" in x for x in lines)
-    assert not any("attach case ADP" in x for x in lines)
+    assert lines == [f"0 of {len(forms)} sentences and story lines passed over: core refuses them"]
+    # Why one is not, with where it stands: a noun by a relation that is no phrase role's.
+    one = next(f for f in forms if f.found)
+    wrong = replace(one, found=[replace(r, rel="parataxis") for r in one.found])
+    lines = refusals(compiled.tokens, [wrong], core_cli)
+    assert lines[0].startswith("1 of 1 ")
+    assert any("attach parataxis" in x and "es/units/" in x for x in lines[1:])
 
 
 def test_a_composed_line_numbers_its_own_words(core_cli: CoreCli) -> None:

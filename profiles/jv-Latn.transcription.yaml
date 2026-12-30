@@ -1,0 +1,9 @@
+# What Nabu makes of jv-Latn/transcription: what a learner may write, how a slip is judged, how it is shown. What is true of the
+# orthography itself is Katantra's (packages/katantra/languages/jv/orthographies/jv-Latn.transcription.yaml).
+id: jv-Latn/transcription
+segmentation: { content: hand-pinned, runtime: grapheme }
+normalize:
+  - nfc
+  - whitespace: collapse
+match:
+layout: { vertical: none }
