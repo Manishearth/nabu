@@ -180,6 +180,9 @@ above (long-distance *öz*), which the merge does not join. chg states both (REV
 composes again, the eight bindings beside their subjects stay refused (packages/katantra/vectors/realise-chg-phrases.json, a
 vector across clauses and one with the pronoun in the second clause).
 
+Note (2026-12-30): the statements stand, but that example no longer composes: [0183](0183-binding-guard-first-person.md)'s third
+rule refuses a subject that another clause of the sentence already has. The chg line now gives *…, ammā biz anda·miz*.
+
 Note (2026-12-20, issue #442; the owner's way 1, an implementation note that changes no statement above): a conjunction
 whose token states `head` and `rel: cc` is read as UD reads it, whatever its role's `clause` says. A cc attaches to the
 conjunct after it, so it joins clauses where that conjunct is a predicate (a VERB or AUX, a word with a copula among
