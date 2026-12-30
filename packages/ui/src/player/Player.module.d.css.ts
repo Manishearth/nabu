@@ -86,6 +86,7 @@ declare const styles: {
   readonly partTile: string;
   readonly partWord: string;
   readonly parts: string;
+  readonly peekButton: string;
   readonly personTag: string;
   readonly persons: string;
   readonly picture: string;
