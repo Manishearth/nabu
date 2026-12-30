@@ -1,6 +1,6 @@
 /**
  * core-cli's realisation ops (docs/rules-design.md, section 4): `realise`, `realise-token`,
- * `paradigm` and `composites` (the lexicon with its composites derived, ADR 0170), and `realise-phrase` (words joined by their relations, each merged onto its head's phrase). The language is `lang` (packages/katantra/languages/<lang>/{language,lexemes}.yaml, or under the
+ * `paradigm`, `words` (every complete word of a lexeme) and `composites` (the lexicon with its composites derived, ADR 0170), and `realise-phrase` (words joined by their relations, each merged onto its head's phrase). The language is `lang` (packages/katantra/languages/<lang>/{language,lexemes}.yaml, or under the
  * folder `lexicons` names: a course's own, as the compiler passes it) or, as a
  * projection vector passes a `statement`, a `language` and a `lexicon` given whole, so a vector can
  * test blocking and each rewrite on a fixture; or `lang` with a `lexicon` given whole, so a vector runs
@@ -11,14 +11,16 @@
  */
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { atomInventory, compileLanguage, findHeads, frameRoles, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, registersOf, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type PhraseWord, type Said, type WrittenLexeme } from "@nabu/core/lexicon";
+import { atomInventory, compileLanguage, findHeads, FORMAT, openGrammar, frameRoles, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, registersOf, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type Grammar, type PhraseWord, type Said, type WrittenLexeme } from "@nabu/core/lexicon";
 import type { LanguageDeclaration, Lexicon, UdFeatures } from "@nabu/schema";
 import { parse } from "yaml";
-import { checked, LANGUAGES } from "./load.ts";
+import { checked, LANGUAGES, loadGlossLabels } from "./load.ts";
 
 type Args = Readonly<Record<string, unknown>>;
 
 const compiled = new Map<string, CompiledLanguage>();
+/** What each language was compiled from, which a grammar is opened with (`words`). */
+const sources = new WeakMap<CompiledLanguage, { readonly language: LanguageDeclaration; readonly lexicon: Lexicon }>();
 const compile = (key: string, declared: LanguageDeclaration, lexicon: Lexicon): CompiledLanguage => {
   let lang = compiled.get(key);
   if (lang === undefined) {
@@ -26,6 +28,7 @@ const compile = (key: string, declared: LanguageDeclaration, lexicon: Lexicon): 
     if (!made.ok) throw new Error(`language: ${made.error.join("; ")}`);
     lang = made.value;
     compiled.set(key, lang);
+    sources.set(lang, { language: declared, lexicon });
   }
   return lang;
 };
@@ -62,6 +65,18 @@ export const languageOf = (args: Args): CompiledLanguage => {
   if (cached !== undefined) return cached;
   const read = (name: string): unknown => parse(readFileSync(join(dir, code, name), "utf8"));
   return compile(key, checked<LanguageDeclaration>(read("language.yaml"), "language", `packages/katantra/languages/${code}/language.yaml`), checked<Lexicon>(read("lexemes.yaml"), "lexicon", `packages/katantra/languages/${code}/lexemes.yaml`));
+};
+
+const grammars = new WeakMap<CompiledLanguage, Grammar>();
+/** The language a request names, opened as the grammar Katantra builds, without its orthographies and schemes: what makes words needs none. */
+const grammarOf = (args: Args): Grammar => {
+  const lang = languageOf(args);
+  const had = grammars.get(lang);
+  if (had !== undefined) return had;
+  const made = openGrammar({ format: FORMAT, id: typeof args["lang"] === "string" ? args["lang"] : "given", ...sources.get(lang), orthographies: {}, schemes: {}, glossLabels: loadGlossLabels() });
+  if (!made.ok) throw new Error(`language: ${made.error.join("; ")}`);
+  grammars.set(lang, made.value);
+  return made.value;
 };
 
 const feats = (given: unknown, what: string): UdFeatures => {
@@ -189,6 +204,12 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   composites: (a) => {
     const lang = languageOf(a);
     return { lexemes: [...lang.lexemes.values()], composites: [...lang.composites.values()] };
+  },
+  /** Every complete word the rules make of a lexeme, the lexeme by itself first, each with the lexemes it is made of; `truncated`: there are more than the `budget` looks for. */
+  words: (a) => {
+    const budget = a["budget"];
+    if (budget !== undefined && typeof budget !== "number") throw new Error('"budget" must be a number');
+    return grammarOf(a).words(lexemeArg(a), budget);
   },
   /** The language's atoms as its rules state them (ADR 0172): allomorphs by lexeme, and realisation and rewrite branches. */
   atoms: (a) => atomInventory(languageOf(a)),

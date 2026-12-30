@@ -4,7 +4,7 @@ Runs every vector in /conformance and packages/katantra/vectors (ADR 0194) throu
 core-cli subprocess over JSON lines, exactly as the compiler will. The TypeScript harness
 (packages/core-cli/test/conformance.test.ts) runs the same files in-process; both must pass.
 Matching rules: objects match on the keys the vector lists, arrays element by element, everything
-else by equality; `error` expects a failure containing it.
+else by equality, a field left out as null; `error` expects a failure containing it.
 """
 
 from __future__ import annotations

@@ -3,7 +3,7 @@
  * packages/katantra/vectors, through the core-cli protocol in-process. pipeline/tests/test_conformance.py
  * runs the same files through the core-cli subprocess. Matching rules (both
  * harnesses): objects match on the keys the vector lists, arrays element by
- * element, everything else by equality; `error` expects a failure containing it.
+ * element, everything else by equality, a field left out as null; `error` expects a failure containing it.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -29,6 +29,8 @@ const suites = DIRS.flatMap((dir) =>
 
 /** Projects `actual` onto the shape of `expected`, so a failing diff shows only what the vector pins. */
 const project = (actual: unknown, expected: unknown): unknown => {
+  // Python reads a field that is not there as null: what a vector pins is what JSON would carry.
+  if (expected === null && actual === undefined) return null;
   if (expected !== null && typeof expected === "object" && !Array.isArray(expected)) {
     if (actual === null || typeof actual !== "object" || Array.isArray(actual)) return actual;
     return Object.fromEntries(Object.keys(expected).map((k) => [k, project((actual as Record<string, unknown>)[k], (expected as Record<string, unknown>)[k])]));
