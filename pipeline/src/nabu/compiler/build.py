@@ -40,6 +40,7 @@ from nabu.compose import body_of
 from nabu.compose import variants as phrase_variants
 from nabu.corecli import CoreCli
 from nabu.drills.rbnf import icu_version, spellout, transform
+from nabu.heads import disagreements
 from nabu.heads import find as find_heads
 from nabu.items import Content, line_item
 from nabu.lexicon import LEXEME
@@ -3107,6 +3108,14 @@ def _variant_accepts(ctx: Ctx, course: CourseSource, units: list[Unit], compiled
         heads = find_heads(report, orth, ctx.cli)
         if ctx.lang.declared.phrase and orth == compiled.orthographies[0]:
             compiled.heads = heads
+            for f, d in disagreements(report, heads, ctx.cli):
+                word = f.surfaces
+                ctx.diags.report(
+                    "phrase.disagrees",
+                    f"{f.item} ({orth}): {word[d.n - 1]!r} does not go between "
+                    f"{word[d.opens - 1]!r} and {word[d.head - 1]!r} ({d.error})",
+                    Loc(f.file, f.line),
+                )
         found = [f for f in heads if f.error is None and (f.item, orth) in where]
         texts = {
             str(s.id): s.forms[orth].text

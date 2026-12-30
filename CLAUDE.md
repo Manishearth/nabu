@@ -605,6 +605,9 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   A role's `controller` (ADR 0187) reads its `has`, `lacks`, `needs` and `agrees` off its head's dependent by that
   relation, else off the head (sk's predicate noun reads its subject: a polite vy, Polite=Form, takes a singular). With
   `required: true` a head its conditions hold of must have that dependent (ADR 0188: sk ja som bola, never ja bola).
+- Agreement finds no head, so `findHeads` says nothing of an adjective in the wrong form. One between an article or a preposition
+  and its noun can only be the noun's: core `disagreements` names it where those two refuse it, and the compiler stops
+  (`phrase.disagrees`, #770: bar 's kloans Haus). One after its noun is not checked. Correct the word, never the check.
 - Clitic slots (ADR 0166): a slot is a feature a clitic brings (UD layered: `Person[psor]`, `Person[obj]`), never a key
   of its own; a clitic may have `pos` and `realises` both, read by the merge alone. A clitic's join (=) is a word edge.
 
