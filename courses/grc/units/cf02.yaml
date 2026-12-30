@@ -9,10 +9,10 @@ title:
   en: 'Ὁ, ἡ, τό: the, my, this'
 cefr: A1
 nodes:
-- {id: grc.cf02.the, kind: lesson, introduces: ['lexeme:ho', 'lexeme:adelphos', 'lexeme:adelphe', 'lexeme:pater', 'lexeme:meter', 'lexeme:dir.sg', 'lexeme:teknon', 'lexeme:dir.pl', 'lexeme:np.dir', 'lexeme:ns.dir', 'lexeme:fp.nom']}
+- {id: grc.cf02.the, kind: lesson, introduces: ['lexeme:ho', 'lexeme:adelphos', 'lexeme:adelphe', 'lexeme:pater', 'lexeme:meter', 'lexeme:dir.sg', 'lexeme:teknon', 'lexeme:dir.pl', 'lexeme:np.dir', 'lexeme:ns.dir', 'lexeme:nom.pl']}
 - {id: grc.cf02.and-but, kind: lesson, introduces: ['lexeme:de', 'lexeme:men', 'lexeme:alla', 'lexeme:e']}
 - {id: grc.cf02.my, kind: lesson, introduces: ['lexeme:emos', 'lexeme:houtos', 'lexeme:hode', 'lexeme:philos']}
-- {id: grc.cf02.other, kind: lesson, introduces: ['lexeme:autos', 'lexeme:allos']}
+- {id: grc.cf02.other, kind: lesson, introduces: ['lexeme:autos', 'lexeme:allos', 'lexeme:fp.nom']}
 sentences:
 - id: s.cf02.1
   node: grc.cf02.the
@@ -159,18 +159,6 @@ sentences:
     en: The brothers.
   provenance:
     author: llm:claude@grc-closed-first-v1
-    status: draft
-- id: s.cf02.29
-  node: grc.cf02.the
-  forms:
-    grc-Grek/polytonic:
-      text: αἱ ἀδελφαί.
-      tokens: [{surface: αἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: fp.nom}], readings: {attic: αἱ}}, {surface: ἀδελφαί, lexemes: [{lexeme: adelphe, base: true}, {lexeme: nom.pl}], readings: {attic: ᾰ̓δελφαί}}]
-      reverse: αἱ ἀδελφαί
-  translations:
-    en: The sisters.
-  provenance:
-    author: llm:claude@grc-endings-katantra-9
     status: draft
 - id: s.cf02.10
   node: grc.cf02.and-but
@@ -425,6 +413,18 @@ sentences:
     en: The other child.
   provenance:
     author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.29
+  node: grc.cf02.other
+  forms:
+    grc-Grek/polytonic:
+      text: αἱ ἀδελφαί.
+      tokens: [{surface: αἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: fp.nom}], readings: {attic: αἱ}}, {surface: ἀδελφαί, lexemes: [{lexeme: adelphe, base: true}, {lexeme: nom.pl}], readings: {attic: ᾰ̓δελφαί}}]
+      reverse: αἱ ἀδελφαί
+  translations:
+    en: The sisters.
+  provenance:
+    author: llm:claude@grc-endings-katantra-9
     status: draft
 - id: s.cf02.25
   node: grc.cf02.other
