@@ -24,7 +24,7 @@
 
 103 lexemes in all. The neuter dative (`ns.dat`: *in mein Haus*) is introduced in cf05 (bar.cf05.fir). No sentence
 writes an adjective after der yet, so the track never introduces the five weak endings (`ms.nom.def` … `pl.def`;
-`track.closed-untaught`, expected).
+`track.closed-untaught`, expected; #763).
 
 | Class | Lexemes | Moser |
 |---|---|---|

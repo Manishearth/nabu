@@ -94,6 +94,29 @@ EXPECTED_WARNINGS = {
         # ḥaqqgä (s.18.30): Schluessel reads the dative after qq voiced; the rules give ḥaqqkä.
         ("form.reading", "lexeme:dargah-haqq+lexeme:dat chg-Latn/schluessel"),
     },
+    "bar": {
+        # An adjective's weak endings, after der, di and 's: no lesson writes one yet (#763).
+        (
+            "track.closed-untaught",
+            "closed-first never introduces the closed lexeme lexeme:ms.nom.def",
+        ),
+        (
+            "track.closed-untaught",
+            "closed-first never introduces the closed lexeme lexeme:ms.obl.def",
+        ),
+        (
+            "track.closed-untaught",
+            "closed-first never introduces the closed lexeme lexeme:fn.dir.def",
+        ),
+        (
+            "track.closed-untaught",
+            "closed-first never introduces the closed lexeme lexeme:fn.dat.def",
+        ),
+        (
+            "track.closed-untaught",
+            "closed-first never introduces the closed lexeme lexeme:pl.def",
+        ),
+    },
     "hbo": {
         # The -î of father and brother before an owner: both words are in the lessons and no other
         # has it, so no gate can ask it (#738, for the owner).
