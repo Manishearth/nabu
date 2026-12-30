@@ -12,7 +12,7 @@ nodes:
 - {id: grc.u10.i-know, kind: lesson, introduces: ['lexeme:oida', 'lexeme:oude']}
 - {id: grc.u10.i-think, kind: lesson, introduces: ['lexeme:oiomai']}
 - {id: grc.u10.just-as, kind: lesson, introduces: ['lexeme:hosper']}
-- {id: grc.u10.up-and-down, kind: lesson, introduces: ['lexeme:hippokrates', 'lexeme:anabaino', 'lexeme:meno', 'lexeme:phylax', 'lexeme:geiton', 'lexeme:polites', 'lexeme:gramma']}
+- {id: grc.u10.up-and-down, kind: lesson, introduces: ['lexeme:hippokrates', 'lexeme:anabaino', 'lexeme:meno', 'lexeme:phylax', 'lexeme:geiton', 'lexeme:polites', 'lexeme:gramma', 'lexeme:dir.pl', 'lexeme:dat.pl']}
 - {id: grc.u10.the-king, kind: lesson, introduces: ['lexeme:basileus', 'lexeme:pyr']}
 - {id: grc.u10.golden, kind: lesson, introduces: ['lexeme:chrysous', 'lexeme:alethes', 'lexeme:adikos']}
 - {id: grc.u10.i-received, kind: lesson, introduces: ['lexeme:dechomai', 'lexeme:mp.acc']}
@@ -1612,6 +1612,21 @@ sentences:
     en: I am (speaking|talking) to the sisters.
   provenance:
     author: llm:claude@grc-225-v1
+    status: draft
+- id: s.10.785
+  node: grc.u10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: ἐν ταῖς οἰκίαις εἰσίν.
+      tokens: [{surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: ταῖς, lexemes: [{lexeme: ho, base: true}, {lexeme: fp.dat}], readings: {attic: ταῖς}}, {surface: οἰκίαις, lexemes: [{lexeme: oikia, base: true}, {lexeme: dat.pl}], readings: {attic: οἰκῐ́αις}}, {surface: εἰσίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐ́ν}}]
+      reverse: |-
+        ἐν ταῖς οἰκίαις εἰσίν
+        εἰσὶν ἐν ταῖς οἰκίαις
+  translations:
+    en: |-
+      (They are|They're) in the houses.
+  provenance:
+    author: llm:claude@grc-endings-katantra-9
     status: draft
 - id: s.10.117
   node: grc.u10.more-forms
