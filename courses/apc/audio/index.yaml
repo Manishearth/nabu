@@ -53776,6 +53776,42 @@ clips:
     asrText: الخريف حلو بلبنان
     cer: 0.0
     status: pass
+- item: s.cv07.145
+  speed: normal
+  file: clips/0e0337ddbf1237dd.mp3
+  sha256: 7edb00cc46e0d057443a21198fc5224ff7115fd496720c8d21bbd8f5f4b273f2
+  durationMs: 1150
+  license: CC-BY-NC-4.0
+  provenance:
+    author: generated:omnivoice@oddadmix/lahgtna-omnivoice-v2#55c38a613e316499829eef60b006edc6da9499e2+omnivoice-0.2.1
+    status: draft
+  synthetic: true
+  synthesis:
+    provider: omnivoice
+    version: oddadmix/lahgtna-omnivoice-v2#55c38a613e316499829eef60b006edc6da9499e2+omnivoice-0.2.1
+    voice: beirut-m
+    input: عِنْدي شَمْسِيّْتين.
+    rate: 1.0
+    settings:
+      language: lb
+      numStep: 32
+      guidanceScale: 2.0
+      dtype: bfloat16
+      reference: 3345a725c70c4b239b3c23bed0b0da184d15080d93816cb778eae9bfaa9a07c8
+    inputHash: 0e0337ddbf1237ddb6f9ec4ca4e7f350c5be9098f36c66e234e43acff333af00
+  timings:
+  - token: 0
+    startMs: 81
+    endMs: 293
+  - token: 2
+    startMs: 293
+    endMs: 928
+  timingSource: alignment
+  qa:
+    asrModel: whisper-large-v3-turbo
+    asrText: أندشام سي تن.
+    cer: 0.364
+    status: review
 - item: s.cv07.15
   speed: normal
   file: clips/523a4d1883e70637.mp3
