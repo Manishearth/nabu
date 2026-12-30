@@ -12,7 +12,7 @@ nodes:
 - {id: sk.u02.jazyky, kind: lesson, introduces: ['lexeme:hovoriť', 'lexeme:po-slovensky', 'lexeme:po-anglicky', 'lexeme:trochu', 'lexeme:rozumieť', 'lexeme:po-poľsky', 'lexeme:po-maďarsky']}
 - {id: sk.u02.negacia, kind: lesson, introduces: ['lexeme:neg', 'lexeme:angličan', 'lexeme:po-nemecky', 'lexeme:len']}
 - {id: sk.u02.studovat, kind: lesson, introduces: ['lexeme:študovať', 'lexeme:v', 'lexeme:bratislava', 'lexeme:učiť-sa', 'lexeme:čo', 'lexeme:acc']}
-- {id: sk.u02.cisla, kind: lesson, introduces: ['lexeme:jeden', 'lexeme:dva', 'lexeme:tri', 'lexeme:štyri', 'lexeme:päť', 'lexeme:šesť', 'lexeme:sedem', 'lexeme:osem', 'lexeme:deväť', 'lexeme:desať', 'lexeme:koľko', 'lexeme:inan', 'lexeme:masc']}
+- {id: sk.u02.cisla, kind: lesson, introduces: ['lexeme:jeden', 'lexeme:dva', 'lexeme:tri', 'lexeme:štyri', 'lexeme:päť', 'lexeme:šesť', 'lexeme:sedem', 'lexeme:osem', 'lexeme:deväť', 'lexeme:desať', 'lexeme:koľko', 'lexeme:mp.dir.inan', 'lexeme:ms.nom', 'lexeme:fn.dir.pl']}
 - {id: sk.u02.story, kind: story}
 sentences:
 - id: s.u02.1
@@ -327,21 +327,47 @@ sentences:
       reverse: Marta sa učí po slovensky
   translations:
     en: Marta (is learning|is studying|learns|studies) Slovak.
+- id: s.u02.44
+  node: sk.u02.cisla
+  forms:
+    sk-Latn/standard:
+      text: Jeden.
+      tokens: [{surface: Jeden, lexemes: [{lexeme: jeden, base: true}, {lexeme: ms.nom}]}]
+      reverse: Jeden
+  translations:
+    en: |-
+      One.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
 - id: s.u02.33
   node: sk.u02.cisla
   forms:
     sk-Latn/standard:
       text: Jeden, dva.
-      tokens: [{surface: Jeden, lexemes: [{lexeme: jeden, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dva, lexemes: [{lexeme: dva, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Jeden, lexemes: [{lexeme: jeden, base: true}, {lexeme: ms.nom}]}, {surface: dva, lexemes: [{lexeme: dva, base: true}, {lexeme: mp.dir.inan}]}]
       reverse: Jeden dva
   translations:
     en: One, two.
+- id: s.u02.45
+  node: sk.u02.cisla
+  forms:
+    sk-Latn/standard:
+      text: Dva, tri.
+      tokens: [{surface: Dva, lexemes: [{lexeme: dva, base: true}, {lexeme: mp.dir.inan}]}, {surface: tri, lexemes: [{lexeme: tri, base: true}, {lexeme: fn.dir.pl}]}]
+      reverse: Dva tri
+  translations:
+    en: |-
+      Two, three.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
 - id: s.u02.34
   node: sk.u02.cisla
   forms:
     sk-Latn/standard:
       text: Tri, štyri.
-      tokens: [{surface: Tri, lexemes: [{lexeme: tri, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}, {surface: štyri, lexemes: [{lexeme: štyri, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Tri, lexemes: [{lexeme: tri, base: true}, {lexeme: fn.dir.pl}]}, {surface: štyri, lexemes: [{lexeme: štyri, base: true}, {lexeme: mp.dir.inan}]}]
       reverse: Tri štyri
   translations:
     en: Three, four.
@@ -377,7 +403,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Koľko je dva a tri? Päť.
-      tokens: [{surface: Koľko, lexeme: koľko}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dva, lexemes: [{lexeme: dva, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}, {surface: a, lexeme: a}, {surface: tri, lexemes: [{lexeme: tri, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}, {surface: Päť, lexeme: päť}]
+      tokens: [{surface: Koľko, lexeme: koľko}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dva, lexemes: [{lexeme: dva, base: true}, {lexeme: mp.dir.inan}]}, {surface: a, lexeme: a}, {surface: tri, lexemes: [{lexeme: tri, base: true}, {lexeme: fn.dir.pl}]}, {surface: Päť, lexeme: päť}]
       reverse: Koľko je dva a tri päť
   translations:
     en: (How much is|What's|What is) two (and|plus) three? Five.
@@ -386,7 +412,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Koľko je šesť a štyri? Desať.
-      tokens: [{surface: Koľko, lexeme: koľko}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: šesť, lexeme: šesť}, {surface: a, lexeme: a}, {surface: štyri, lexemes: [{lexeme: štyri, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}, {surface: Desať, lexeme: desať}]
+      tokens: [{surface: Koľko, lexeme: koľko}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: šesť, lexeme: šesť}, {surface: a, lexeme: a}, {surface: štyri, lexemes: [{lexeme: štyri, base: true}, {lexeme: mp.dir.inan}]}, {surface: Desať, lexeme: desať}]
       reverse: Koľko je šesť a štyri desať
   translations:
     en: (How much is|What's|What is) six (and|plus) four? Ten.

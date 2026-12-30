@@ -337,7 +337,7 @@ sentences:
     sk-Latn/standard:
       text: Neviem, kto je to.
       tokens: [{surface: Neviem, lexemes: [{lexeme: neg}, {lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť,
-              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}]
       reverse: Neviem kto je to
   translations:
     en: |-
@@ -352,8 +352,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem naše auto.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: naše, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: neut},
-            {lexeme: acc.sg, surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: naše, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: ns.dir, surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: Chcem naše auto
   translations:
     en: I want our car.
@@ -369,8 +368,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem tvoje auto.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: tvoje, lexemes: [{lexeme: tvoj, surface: tvoj, base: true},
-            {lexeme: neut}, {lexeme: acc.sg, surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: tvoje, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: ns.dir, surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: Chcem tvoje auto
   translations:
     en: I want your car.
@@ -386,8 +384,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem vaše auto.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: vaše, lexemes: [{lexeme: váš, surface: vaš, base: true}, {lexeme: neut},
-            {lexeme: acc.sg, surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: vaše, lexemes: [{lexeme: váš, surface: vaš, base: true}, {lexeme: ns.dir, surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: Chcem vaše auto
   translations:
     en: I want your car.
@@ -403,7 +400,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chceš moje auto?
-      tokens: [{surface: Chceš, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: moje, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+      tokens: [{surface: Chceš, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: moje, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: ns.dir,
               surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: Chceš moje auto
   translations:

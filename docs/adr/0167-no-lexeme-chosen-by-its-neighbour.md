@@ -266,8 +266,12 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   agreeing word has one ending for gender, number and case, six strong and four weak and the plural's weak -n, cut where
   Bavarian tells no cases apart (Weiß 1998, pp. 46-47). `ms`, `fs`, `ns` and the silent `def` and `ind` are gone; the old
   preterites' third person is `3sg.past`. 1,591 cells and every sentence are written as before.
-- **To build (katantra#9)**: sk's and grc's agreeing words the same way, and grc's persons as four sets, active or middle by
-  primary or secondary.
+- **sk's agreeing words built** (2026-12-30, katantra#9): 19 endings, each a gender, a number and a case, cut where no declension tells
+  two cells apart (Mistrík 1988, pp. 52-53, 58-63, 94), take the place of `masc`, `fem`, `neut`, `anim`, `inan` and of the case
+  endings that read them (141 allomorphs). Animacy is said only where it shows. Words are written as before, but *naším* and *vaším*,
+  which the rules had long. Five of the endings no lesson had taught: 37 lines teach them, on both tracks.
+- **To build (katantra#9)**: grc's agreeing words the same way, and its persons as four sets, active or middle by primary or
+  secondary.
 
 ## Consequences
 

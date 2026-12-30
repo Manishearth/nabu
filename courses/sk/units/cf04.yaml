@@ -456,7 +456,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čítam svoju knihu.
-      tokens: [{surface: Čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: svoju, lexemes: [{lexeme: svoj, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: svoju, lexemes: [{lexeme: svoj, base: true}, {lexeme: fs.acc}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: '[Ja] čítam svoju knihu'
   translations:
     en: |-
@@ -474,7 +474,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Píšeš svoju knihu?
-      tokens: [{surface: Píšeš, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: svoju, lexemes: [{lexeme: svoj, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Píšeš, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: svoju, lexemes: [{lexeme: svoj, base: true}, {lexeme: fs.acc}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Píšeš [ty] svoju knihu
   translations:
     en: (Are you writing|Do you write) your [own ]book?
@@ -486,7 +486,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On číta svoju knihu.
-      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: číta, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: svoju, lexemes: [{lexeme: svoj, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: číta, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: svoju, lexemes: [{lexeme: svoj, base: true}, {lexeme: fs.acc}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: '[On] číta (svoju|jeho) knihu'
   translations:
     en: |-
@@ -500,7 +500,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ona vidí svoje auto.
-      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: vidí, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: svoje, lexemes: [{lexeme: svoj, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: vidí, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: svoje, lexemes: [{lexeme: svoj, base: true}, {lexeme: ns.dir}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: '[Ona] vidí (svoje|jej) auto'
   translations:
     en: She (sees|can see) her [own ]car.
@@ -512,7 +512,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Máme svoje auto.
-      tokens: [{surface: Máme, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: svoje, lexemes: [{lexeme: svoj, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Máme, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: svoje, lexemes: [{lexeme: svoj, base: true}, {lexeme: ns.dir}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: '[My] máme svoje auto'
   translations:
     en: (We have|We've got|We have got) our own car.
@@ -524,7 +524,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nemám svoje auto.
-      tokens: [{surface: Nemám, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: svoje, lexemes: [{lexeme: svoj, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Nemám, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: svoje, lexemes: [{lexeme: svoj, base: true}, {lexeme: ns.dir}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: '[Ja] nemám svoje auto'
   translations:
     en: |-
@@ -541,7 +541,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidíte svoje mesto?
-      tokens: [{surface: Vidíte, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: svoje, lexemes: [{lexeme: svoj, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Vidíte, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: svoje, lexemes: [{lexeme: svoj, base: true}, {lexeme: ns.dir}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidíte [vy] svoje mesto
   translations:
     en: (Do|Can) you see your [own ](town|city)?
@@ -553,7 +553,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Oni vidia svoje mesto.
-      tokens: [{surface: Oni, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: nom}]}, {surface: vidia, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: svoje, lexemes: [{lexeme: svoj, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Oni, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: nom}]}, {surface: vidia, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: svoje, lexemes: [{lexeme: svoj, base: true}, {lexeme: ns.dir}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: acc.sg}]}]
       reverse: '[Oni] vidia (svoje|ich) mesto'
   translations:
     en: They (see|can see) their [own ](town|city).
@@ -565,7 +565,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Brat má svoju knihu.
-      tokens: [{surface: Brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: svoju, lexemes: [{lexeme: svoj, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: svoju, lexemes: [{lexeme: svoj, base: true}, {lexeme: fs.acc}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: '[Môj ]brat má (svoju|jeho) knihu'
   translations:
     en: (The|My) brother has his [own ]book.
@@ -578,7 +578,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím naše auto.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: naše, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: naše, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: ns.dir,
               surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím naše auto
   translations:
@@ -592,7 +592,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím naše mesto.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: naše, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: naše, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: ns.dir,
               surface: e}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím naše mesto
   translations:
@@ -609,7 +609,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím tvoje auto.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tvoje, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tvoje, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: ns.dir,
               surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím tvoje auto
   translations:
@@ -626,7 +626,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím tvoje mesto.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tvoje, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tvoje, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: ns.dir,
               surface: e}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím tvoje mesto
   translations:
@@ -643,7 +643,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím vaše auto.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: vaše, lexemes: [{lexeme: váš, surface: vaš, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: vaše, lexemes: [{lexeme: váš, surface: vaš, base: true}, {lexeme: ns.dir,
               surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím vaše auto
   translations:
@@ -660,7 +660,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím vaše mesto.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: vaše, lexemes: [{lexeme: váš, surface: vaš, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: vaše, lexemes: [{lexeme: váš, surface: vaš, base: true}, {lexeme: ns.dir,
               surface: e}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím vaše mesto
   translations:
@@ -677,7 +677,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidíš moje auto?
-      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: moje, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: moje, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: ns.dir,
               surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidíš moje auto
   translations:
@@ -694,7 +694,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidíš moje mesto?
-      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: moje, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: moje, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: ns.dir,
               surface: e}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidíš moje mesto
   translations:
@@ -709,7 +709,7 @@ sentences:
     sk-Latn/standard:
       text: Sestra vidí svoju knihu.
       tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres, surface: í}, {lexeme: 3sg}]},
-        {surface: svoju, lexemes: [{lexeme: svoj, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+        {surface: svoju, lexemes: [{lexeme: svoj, base: true}, {lexeme: fs.acc}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: "[Moja ]sestra vidí (svoju|jej) knihu"
   translations:
     en: (The|My) sister (sees|can see) her [own ]book.
@@ -722,8 +722,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Sestra má svoje auto.
-      tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: svoje, lexemes: [
-            {lexeme: svoj, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: svoje, lexemes: [{lexeme: svoj, base: true}, {lexeme: ns.dir}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: "[Moja ]sestra má svoje auto"
   translations:
     en: (The|My) sister has her own car.

@@ -7,7 +7,7 @@ title:
 cefr: A2
 nodes:
 - {id: sk.u10.vylet, kind: lesson, introduces: ['lexeme:výlet', 'lexeme:gen.sg', 'lexeme:gen.pl', 'lexeme:tatry', 'lexeme:vysoký', 'lexeme:hora', 'lexeme:chata', 'lexeme:vedľa', 'lexeme:jazero']}
-- {id: sk.u10.gen, kind: lesson, introduces: ['lexeme:u', 'lexeme:babka', 'lexeme:dedina', 'lexeme:od', 'lexeme:bez', 'lexeme:okolo', 'lexeme:hotel']}
+- {id: sk.u10.gen, kind: lesson, introduces: ['lexeme:u', 'lexeme:babka', 'lexeme:dedina', 'lexeme:od', 'lexeme:bez', 'lexeme:okolo', 'lexeme:hotel', 'lexeme:mn.gen', 'lexeme:pl.obl']}
 - {id: sk.u10.pocasie, kind: lesson, introduces: ['lexeme:počasie', 'lexeme:teplo', 'lexeme:zima', 'lexeme:svietiť', 'lexeme:slnko', 'lexeme:pršať', 'lexeme:snežiť', 'lexeme:pst.n']}
 - {id: sk.u10.rok, kind: lesson, introduces: ['lexeme:leto', 'lexeme:jar', 'lexeme:pekne', 'lexeme:jeseň', 'lexeme:šálka']}
 - {id: sk.u10.story, kind: story}
@@ -37,7 +37,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tatry sú vysoké hory.
-      tokens: [{surface: Tatry, lexemes: [{lexeme: tatry, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: vysoké, lexemes: [{lexeme: vysoký, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: hory, lexemes: [{lexeme: hora, base: true}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Tatry, lexemes: [{lexeme: tatry, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: vysoké, lexemes: [{lexeme: vysoký, base: true}, {lexeme: fn.dir.pl}]}, {surface: hory, lexemes: [{lexeme: hora, base: true}, {lexeme: nom.pl}]}]
       reverse: Tatry sú vysoké hory
   translations:
     en: The Tatras are high mountains.
@@ -148,12 +148,70 @@ sentences:
       reverse: Dom je vedľa hotela
   translations:
     en: The house is next to the hotel.
+- id: s.u10.76
+  node: sk.u10.gen
+  forms:
+    sk-Latn/standard:
+      text: Dom je vedľa veľkého hotela.
+      tokens: [{surface: Dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa}, {surface: veľkého, lexemes: [{lexeme: veľký, base: true}, {lexeme: mn.gen}]}, {surface: hotela, lexemes: [{lexeme: hotel, base: true}, {lexeme: gen.sg}]}]
+      reverse: Dom je vedľa veľkého hotela
+  translations:
+    en: |-
+      The house is next to a big hotel.
+      The house is next to the big hotel.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.u10.77
+  node: sk.u10.gen
+  forms:
+    sk-Latn/standard:
+      text: Darček je od môjho brata.
+      tokens: [{surface: Darček, lexemes: [{lexeme: darček, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: od, lexeme: od}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: mn.gen}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: gen.sg}]}]
+      reverse: Darček je od môjho brata
+  translations:
+    en: |-
+      The gift is from my brother.
+      The present is from my brother.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.u10.78
+  node: sk.u10.gen
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    sk-Latn/standard:
+      text: Darček je od tvojich bratov.
+      tokens: [{surface: Darček, lexemes: [{lexeme: darček, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: od, lexeme: od}, {surface: tvojich, lexemes: [{lexeme: tvoj, base: true}, {lexeme: pl.obl}]}, {surface: bratov, lexemes: [{lexeme: brat, base: true}, {lexeme: gen.pl}]}]
+      reverse: Darček je od tvojich bratov
+  translations:
+    en: |-
+      The gift is from your brothers.
+      The present is from your brothers.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.u10.79
+  node: sk.u10.gen
+  forms:
+    sk-Latn/standard:
+      text: Sme vo vysokých horách.
+      tokens: [{surface: Sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: vo, lexeme: v}, {surface: vysokých, lexemes: [{lexeme: vysoký, base: true}, {lexeme: pl.obl}]}, {surface: horách, lexemes: [{lexeme: hora, base: true}, {lexeme: loc.pl}]}]
+      reverse: Sme vo vysokých horách
+  translations:
+    en: |-
+      We are in the high mountains.
+      We're in high mountains.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
 - id: s.u10.15
   node: sk.u10.pocasie
   forms:
     sk-Latn/standard:
       text: Aké je počasie?
-      tokens: [{surface: Aké, lexemes: [{lexeme: aký, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: počasie, lexemes: [{lexeme: počasie, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Aké, lexemes: [{lexeme: aký, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: počasie, lexemes: [{lexeme: počasie, base: true}, {lexeme: nom.sg}]}]
       reverse: Aké je počasie
   translations:
     en: |-
@@ -276,7 +334,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám rada leto.
-      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: rada, lexemes: [{lexeme: rád, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: leto, lexemes: [{lexeme: leto, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: rada, lexemes: [{lexeme: rád, base: true}, {lexeme: fs.nom}]}, {surface: leto, lexemes: [{lexeme: leto, base: true}, {lexeme: acc.sg}]}]
       reverse: (Mám rada leto|Leto mám rada|Ja mám rada leto)
   translations:
     en: I like summer.
@@ -627,7 +685,7 @@ sentences:
     sk-Latn/standard:
       text: Lucka je doma bez štyroch kníh.
       tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
-        {surface: bez, lexeme: bez}, {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: fem}, {lexeme: gen.pl, surface: och}]}, {surface: kníh, lexemes: [{lexeme: kniha, base: true},
+        {surface: bez, lexeme: bez}, {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: kníh, lexemes: [{lexeme: kniha, base: true},
             {lexeme: gen.pl}]}]
       reverse: Lucka je doma bez štyroch kníh
   translations:
@@ -642,7 +700,7 @@ sentences:
     sk-Latn/standard:
       text: Samko je doma bez dvoch kníh.
       tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
-        {surface: bez, lexeme: bez}, {surface: dvoch, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: fem}, {lexeme: gen.pl, surface: och}]}, {surface: kníh, lexemes: [{lexeme: kniha, base: true},
+        {surface: bez, lexeme: bez}, {surface: dvoch, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: kníh, lexemes: [{lexeme: kniha, base: true},
             {lexeme: gen.pl}]}]
       reverse: Samko je doma bez dvoch kníh
   translations:
@@ -894,7 +952,7 @@ sentences:
     sk-Latn/standard:
       text: Dominik je doma bez štyroch kníh.
       tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
-        {surface: bez, lexeme: bez}, {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: fem}, {lexeme: gen.pl, surface: och}]}, {surface: kníh, lexemes: [{lexeme: kniha, base: true},
+        {surface: bez, lexeme: bez}, {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: kníh, lexemes: [{lexeme: kniha, base: true},
             {lexeme: gen.pl}]}]
       reverse: Dominik je doma bez štyroch kníh
   translations:
@@ -909,7 +967,7 @@ sentences:
     sk-Latn/standard:
       text: Hovoríme o bryndzových haluškách.
       tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: bryndzových, lexemes: [{lexeme: bryndzový,
-              surface: bryndzov, base: true}, {lexeme: fem}, {lexeme: loc.pl, surface: ých}]}, {surface: haluškách, lexemes: [{lexeme: halušky, surface: halušk, base: true}, {lexeme: loc.pl, surface: ách}]}]
+              surface: bryndzov, base: true}, {lexeme: pl.obl, surface: ých}]}, {surface: haluškách, lexemes: [{lexeme: halušky, surface: halušk, base: true}, {lexeme: loc.pl, surface: ách}]}]
       reverse: Hovoríme o bryndzových haluškách
   translations:
     en: (We're|We are) talking about the bryndza halušky.
@@ -929,6 +987,108 @@ sentences:
     en: (In October it rains|It rains in October).
   provenance:
     author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u10.80
+  node: sk.u10.rok
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Auto je vedľa nášho domu.
+      tokens: [{surface: Auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
+        {surface: nášho, lexemes: [{lexeme: náš, surface: náš, base: true}, {lexeme: mn.gen, surface: ho}]}, {surface: domu, lexemes: [{lexeme: dom, base: true}, {lexeme: gen.sg}]}]
+      reverse: Auto je vedľa nášho domu
+  translations:
+    en: The car is next to our house.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.u10.81
+  node: sk.u10.rok
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Ideme do tvojho mesta.
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: do, lexeme: do}, {surface: tvojho, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {
+              lexeme: mn.gen, surface: ho}]}, {surface: mesta, lexemes: [{lexeme: mesto, base: true}, {lexeme: gen.sg}]}]
+      reverse: Ideme do tvojho mesta
+  translations:
+    en: (We're|We are) going to your (city|town).
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.u10.82
+  node: sk.u10.rok
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ideme do pekného mesta.
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: do, lexeme: do}, {surface: pekného, lexemes: [{lexeme: pekný, surface: pekn, base: true},
+            {lexeme: mn.gen, surface: ého}]}, {surface: mesta, lexemes: [{lexeme: mesto, base: true}, {lexeme: gen.sg}]}]
+      reverse: Ideme do pekného mesta
+  translations:
+    en: (We're|We are) going to (the|a) (pretty|nice|beautiful) (city|town).
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.u10.83
+  node: sk.u10.rok
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Chata je vedľa malého jazera.
+      tokens: [{surface: Chata, lexemes: [{lexeme: chata, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
+        {surface: malého, lexemes: [{lexeme: malý, surface: mal, base: true}, {lexeme: mn.gen, surface: ého}]}, {surface: jazera, lexemes: [{lexeme: jazero, base: true}, {lexeme: gen.sg}]}]
+      reverse: Chata je vedľa malého jazera
+  translations:
+    en: The (cottage|chalet|cabin) is next to (the|a) small lake.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.u10.84
+  node: sk.u10.rok
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Park je za veľkým hotelom.
+      tokens: [{surface: Park, lexemes: [{lexeme: park, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: za, lexeme: za}, {
+          surface: veľkým, lexemes: [{lexeme: veľký, base: true}, {lexeme: mn.ins}]}, {surface: hotelom, lexemes: [{lexeme: hotel, surface: hotel, base: true}, {lexeme: ins.sg, surface: om}]}]
+      reverse: Park je za veľkým hotelom
+  translations:
+    en: The park is behind (the|a) (big|large) hotel.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.u10.85
+  node: sk.u10.rok
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Darček je od našich bratov.
+      tokens: [{surface: Darček, lexemes: [{lexeme: darček, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: od, lexeme: od},
+        {surface: našich, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: pl.obl, surface: ich}]}, {surface: bratov, lexemes: [{lexeme: brat, base: true}, {lexeme: gen.pl}]}]
+      reverse: Darček je od našich bratov
+  translations:
+    en: The (gift|present) is from our brothers.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.u10.86
+  node: sk.u10.rok
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka hovorí o mojich sestrách.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
+        {surface: mojich, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: pl.obl, surface: ich}]}, {surface: sestrách, lexemes: [{lexeme: sestra, base: true}, {lexeme: loc.pl}]}]
+      reverse: Lucka hovorí o mojich sestrách
+  translations:
+    en: Lucka is talking about my sisters.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
     status: draft
 stories:
 - id: sk.story.u10
@@ -962,7 +1122,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Aké je počasie?
-          tokens: [{surface: Aké, lexemes: [{lexeme: aký, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: počasie, lexemes: [{lexeme: počasie, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Aké, lexemes: [{lexeme: aký, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: počasie, lexemes: [{lexeme: počasie, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: What's the weather like?
   - line:

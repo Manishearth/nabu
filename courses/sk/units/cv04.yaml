@@ -93,8 +93,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Káva je výborná.
-      tokens: [{surface: Káva, lexemes: [{lexeme: káva, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: výborná, lexemes: [
-            {lexeme: výborný, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Káva, lexemes: [{lexeme: káva, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: výborná, lexemes: [{lexeme: výborný, base: true}, {lexeme: fs.nom}]}]
       reverse: Káva je výborná
   translations:
     en: |-
@@ -148,8 +147,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Polievka je dobrá.
-      tokens: [{surface: Polievka, lexemes: [{lexeme: polievka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dobrá, lexemes: [
-            {lexeme: dobrý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Polievka, lexemes: [{lexeme: polievka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dobrá, lexemes: [{lexeme: dobrý, base: true}, {lexeme: fs.nom}]}]
       reverse: Polievka je dobrá
   translations:
     en: The soup is good.
@@ -219,8 +217,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kde je jedálny lístok?
-      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jedálny, lexemes: [{lexeme: jedálny, base: true}, {lexeme: masc},
-            {lexeme: inan}, {lexeme: nom.sg}]}, {surface: lístok, lexemes: [{lexeme: lístok, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jedálny, lexemes: [{lexeme: jedálny, base: true}, {lexeme: ms.nom}]}, {surface: lístok, lexemes: [{lexeme: lístok, base: true}, {lexeme: nom.sg}]}]
       reverse: Kde je jedálny lístok
   translations:
     en: |-
@@ -235,7 +232,7 @@ sentences:
     sk-Latn/standard:
       text: Čašníčka je veľmi milá.
       tokens: [{surface: Čašníčka, lexemes: [{lexeme: čašníčka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi},
-        {surface: milá, lexemes: [{lexeme: milý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+        {surface: milá, lexemes: [{lexeme: milý, base: true}, {lexeme: fs.nom}]}]
       reverse: Čašníčka je veľmi milá
   translations:
     en: |-
@@ -280,8 +277,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Víno je lepšie než pivo.
-      tokens: [{surface: Víno, lexemes: [{lexeme: víno, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lepšie, lexemes: [
-            {lexeme: dobrý, base: true}, {lexeme: cmp}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Víno, lexemes: [{lexeme: víno, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lepšie, lexemes: [{lexeme: dobrý, base: true}, {lexeme: cmp}, {lexeme: ns.dir}]}, {surface: než, lexeme: než}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: nom.sg}]}]
       reverse: Víno je lepšie než pivo
   translations:
     en: |-
@@ -795,7 +791,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Milšia sestra je tu.
-      tokens: [{surface: Milšia, lexemes: [{lexeme: milý, surface: Mil, base: true}, {lexeme: cmp, surface: š}, {lexeme: fem}, {lexeme: nom.sg, surface: ia}]}, {surface: sestra, lexemes: [{lexeme: sestra,
+      tokens: [{surface: Milšia, lexemes: [{lexeme: milý, surface: Mil, base: true}, {lexeme: cmp, surface: š}, {lexeme: fs.nom, surface: ia}]}, {surface: sestra, lexemes: [{lexeme: sestra,
               base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: Milšia sestra je tu
   translations:
@@ -2107,7 +2103,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Všetci pijú pivo.
-      tokens: [{surface: Všetci, lexemes: [{lexeme: všetok, surface: Všetc, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: i}]}, {surface: pijú, lexemes: [{lexeme: piť, surface: pi,
+      tokens: [{surface: Všetci, lexemes: [{lexeme: všetok, surface: Všetc, base: true}, {lexeme: mp.nom.anim, surface: i}]}, {surface: pijú, lexemes: [{lexeme: piť, surface: pi,
               base: true}, {lexeme: pres, surface: j}, {lexeme: 3pl, surface: ú}]}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}]
       reverse: Všetci pijú pivo
   translations:
@@ -2121,7 +2117,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Všetci pijú víno.
-      tokens: [{surface: Všetci, lexemes: [{lexeme: všetok, surface: Všetc, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: i}]}, {surface: pijú, lexemes: [{lexeme: piť, surface: pi,
+      tokens: [{surface: Všetci, lexemes: [{lexeme: všetok, surface: Všetc, base: true}, {lexeme: mp.nom.anim, surface: i}]}, {surface: pijú, lexemes: [{lexeme: piť, surface: pi,
               base: true}, {lexeme: pres, surface: j}, {lexeme: 3pl, surface: ú}]}, {surface: víno, lexemes: [{lexeme: víno, base: true}, {lexeme: acc.sg}]}]
       reverse: Všetci pijú víno
   translations:
@@ -2135,7 +2131,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Všetci pijú kofolu.
-      tokens: [{surface: Všetci, lexemes: [{lexeme: všetok, surface: Všetc, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: i}]}, {surface: pijú, lexemes: [{lexeme: piť, surface: pi,
+      tokens: [{surface: Všetci, lexemes: [{lexeme: všetok, surface: Všetc, base: true}, {lexeme: mp.nom.anim, surface: i}]}, {surface: pijú, lexemes: [{lexeme: piť, surface: pi,
               base: true}, {lexeme: pres, surface: j}, {lexeme: 3pl, surface: ú}]}, {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
       reverse: Všetci pijú kofolu
   translations:

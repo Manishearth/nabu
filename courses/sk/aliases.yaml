@@ -2,3 +2,22 @@
 # after the lexical model (ADR 0145), so no log names an old id of it.
 course: sk
 aliases: {}
+# Lexemes cut otherwise since (ADR 0167, katantra#9): an agreeing word's ending says the gender, the number and the case.
+moved:
+  lexeme:acc.pl: {becomes: ['lexeme:mp.acc.anim', 'lexeme:mp.dir.inan', 'lexeme:fn.dir.pl']}
+  lexeme:acc.sg: {becomes: ['lexeme:ms.acc.anim', 'lexeme:ms.acc.inan', 'lexeme:ns.dir', 'lexeme:fs.acc']}
+  lexeme:anim: {becomes: ['lexeme:ms.nom', 'lexeme:ms.acc.anim', 'lexeme:mn.gen', 'lexeme:mn.dat', 'lexeme:mn.loc', 'lexeme:mn.ins', 'lexeme:mp.nom.anim', 'lexeme:mp.acc.anim', 'lexeme:pl.obl', 'lexeme:pl.dat', 'lexeme:pl.ins'], seeds: ['lexeme:ms.acc.anim', 'lexeme:mp.nom.anim']}
+  lexeme:dat.pl: {becomes: ['lexeme:pl.dat']}
+  lexeme:dat.sg: {becomes: ['lexeme:mn.dat', 'lexeme:fs.obl']}
+  lexeme:fem: {becomes: ['lexeme:fs.nom', 'lexeme:fs.acc', 'lexeme:fs.obl', 'lexeme:fs.ins', 'lexeme:fn.dir.pl', 'lexeme:pl.obl', 'lexeme:pl.dat', 'lexeme:pl.ins'], seeds: ['lexeme:fs.nom']}
+  lexeme:gen.pl: {becomes: ['lexeme:pl.obl']}
+  lexeme:gen.sg: {becomes: ['lexeme:mn.gen', 'lexeme:fs.obl']}
+  lexeme:inan: {becomes: ['lexeme:ms.nom', 'lexeme:ms.acc.inan', 'lexeme:mn.gen', 'lexeme:mn.dat', 'lexeme:mn.loc', 'lexeme:mn.ins', 'lexeme:mp.dir.inan', 'lexeme:pl.obl', 'lexeme:pl.dat', 'lexeme:pl.ins'], seeds: ['lexeme:mp.dir.inan']}
+  lexeme:ins.pl: {becomes: ['lexeme:pl.ins']}
+  lexeme:ins.sg: {becomes: ['lexeme:mn.ins', 'lexeme:fs.ins']}
+  lexeme:loc.pl: {becomes: ['lexeme:pl.obl']}
+  lexeme:loc.sg: {becomes: ['lexeme:mn.loc', 'lexeme:fs.obl']}
+  lexeme:masc: {becomes: ['lexeme:ms.nom', 'lexeme:ms.acc.anim', 'lexeme:ms.acc.inan', 'lexeme:mn.gen', 'lexeme:mn.dat', 'lexeme:mn.loc', 'lexeme:mn.ins', 'lexeme:mp.nom.anim', 'lexeme:mp.acc.anim', 'lexeme:mp.dir.inan', 'lexeme:pl.obl', 'lexeme:pl.dat', 'lexeme:pl.ins'], seeds: ['lexeme:ms.nom']}
+  lexeme:neut: {becomes: ['lexeme:ns.dir', 'lexeme:mn.gen', 'lexeme:mn.dat', 'lexeme:mn.loc', 'lexeme:mn.ins', 'lexeme:fn.dir.pl', 'lexeme:pl.obl', 'lexeme:pl.dat', 'lexeme:pl.ins'], seeds: ['lexeme:ns.dir']}
+  lexeme:nom.pl: {becomes: ['lexeme:mp.nom.anim', 'lexeme:mp.dir.inan', 'lexeme:fn.dir.pl']}
+  lexeme:nom.sg: {becomes: ['lexeme:ms.nom', 'lexeme:ns.dir', 'lexeme:fs.nom']}

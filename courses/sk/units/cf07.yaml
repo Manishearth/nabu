@@ -12,7 +12,7 @@ nodes:
   introduces: []
 - id: sk.cf07.to-me
   kind: lesson
-  introduces: ['lexeme:dat']
+  introduces: ['lexeme:dat', 'lexeme:mn.dat']
 - id: sk.cf07.long
   kind: lesson
   introduces: []
@@ -23,6 +23,8 @@ nodes:
   - lexeme:ins.sg
   - lexeme:pod
   - lexeme:ins
+  - lexeme:fs.ins
+  - lexeme:mn.ins
 - id: sk.cf07.before-behind
   kind: lesson
   introduces:
@@ -32,8 +34,8 @@ nodes:
   - lexeme:nad
   - lexeme:medzi
   - lexeme:park
-  - lexeme:anim
   - lexeme:loc
+  - lexeme:ms.acc.anim
 sentences:
 - id: s.cf07.1
   node: sk.cf07.me-you
@@ -189,6 +191,36 @@ sentences:
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft
+- id: s.cf07.41
+  node: sk.cf07.to-me
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    sk-Latn/standard:
+      text: Píšem tvojmu bratovi.
+      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tvojmu, lexemes: [{lexeme: tvoj, base: true}, {lexeme: mn.dat}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
+      reverse: Píšem tvojmu bratovi
+  translations:
+    en: |-
+      I'm writing to your brother.
+      I am writing to your brother.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.cf07.42
+  node: sk.cf07.to-me
+  forms:
+    sk-Latn/standard:
+      text: Idem k veľkému domu.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: veľkému, lexemes: [{lexeme: veľký, base: true}, {lexeme: mn.dat}]}, {surface: domu, lexemes: [{lexeme: dom, base: true}, {lexeme: dat.sg}]}]
+      reverse: Idem k veľkému domu
+  translations:
+    en: |-
+      I'm going to the big house.
+      I'm walking towards the big house.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
 - id: s.cf07.11
   node: sk.cf07.long
   forms:
@@ -340,6 +372,39 @@ sentences:
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft
+- id: s.cf07.43
+  node: sk.cf07.with
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    sk-Latn/standard:
+      text: Idem s tvojím bratom.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: s, lexeme: s}, {surface: tvojím, lexemes: [{lexeme: tvoj, base: true}, {lexeme: mn.ins}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: ins.sg}]}]
+      reverse: Idem s tvojím bratom
+  translations:
+    en: |-
+      I'm going with your brother.
+      I am going with your brother.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.cf07.44
+  node: sk.cf07.with
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    sk-Latn/standard:
+      text: Hovorím s tvojou sestrou.
+      tokens: [{surface: Hovorím, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: s, lexeme: s}, {surface: tvojou, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fs.ins}]}, {surface: sestrou, lexemes: [{lexeme: sestra, base: true}, {lexeme: ins.sg}]}]
+      reverse: Hovorím s tvojou sestrou
+  translations:
+    en: |-
+      I'm talking to your sister.
+      I'm talking with your sister.
+      I'm speaking with your sister.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
 - id: s.cf07.21
   node: sk.cf07.before-behind
   forms:
@@ -396,6 +461,34 @@ sentences:
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft
+- id: s.cf07.45
+  node: sk.cf07.before-behind
+  forms:
+    sk-Latn/standard:
+      text: Auto je pred veľkým domom.
+      tokens: [{surface: Auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pred, lexeme: pred}, {surface: veľkým, lexemes: [{lexeme: veľký, base: true}, {lexeme: mn.ins}]}, {surface: domom, lexemes: [{lexeme: dom, base: true}, {lexeme: ins.sg}]}]
+      reverse: Auto je pred veľkým domom
+  translations:
+    en: |-
+      The car is in front of the big house.
+      The car is in front of a big house.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.cf07.46
+  node: sk.cf07.before-behind
+  forms:
+    sk-Latn/standard:
+      text: Dom je za malou školou.
+      tokens: [{surface: Dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: za, lexeme: za}, {surface: malou, lexemes: [{lexeme: malý, base: true}, {lexeme: fs.ins}]}, {surface: školou, lexemes: [{lexeme: škola, base: true}, {lexeme: ins.sg}]}]
+      reverse: Dom je za malou školou
+  translations:
+    en: |-
+      The house is behind the small school.
+      The house is behind a small school.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
 - id: s.cf07.25
   node: sk.cf07.before-behind
   forms:
@@ -438,7 +531,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidíš môjho brata?
-      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg}]},
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: ms.acc.anim}]},
         {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidíš môjho brata
   translations:
@@ -500,7 +593,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nevidím svojho brata.
-      tokens: [{surface: Nevidím, lexemes: [{lexeme: neg}, {lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: svojho, lexemes: [{lexeme: svoj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Nevidím, lexemes: [{lexeme: neg}, {lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: svojho, lexemes: [{lexeme: svoj, base: true}, {lexeme: ms.acc.anim}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
       reverse: '[Ja] nevidím svojho brata'
   translations:
     en: I (don't|do not|can't|cannot) see my [own ]brother.
@@ -541,8 +634,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím nášho brata.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nášho, lexemes: [{lexeme: náš, surface: náš, base: true}, {lexeme: masc}, {lexeme: anim},
-            {lexeme: acc.sg, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nášho, lexemes: [{lexeme: náš, surface: náš, base: true}, {lexeme: ms.acc.anim, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím nášho brata
   translations:
     en: I (see|can see) our brother.
@@ -558,8 +650,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím tvojho brata.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tvojho, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: masc}, {lexeme: anim},
-            {lexeme: acc.sg, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tvojho, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: ms.acc.anim, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím tvojho brata
   translations:
     en: I (see|can see) your brother.
@@ -589,7 +680,7 @@ sentences:
     sk-Latn/standard:
       text: My vidíme svojho brata.
       tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: vidíme, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {
-          surface: svojho, lexemes: [{lexeme: svoj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+          surface: svojho, lexemes: [{lexeme: svoj, base: true}, {lexeme: ms.acc.anim}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
       reverse: |-
         My vidíme svojho brata
         vidíme svojho brata
@@ -604,8 +695,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Môj brat a tvoja sestra.
-      tokens: [{surface: Môj, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: a,
-          lexeme: a}, {surface: tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Môj, lexemes: [{lexeme: môj, base: true}, {lexeme: ms.nom}]}, {surface: brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: a,
+          lexeme: a}, {surface: tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fs.nom}]}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
       reverse: Môj brat a tvoja sestra
   translations:
     en: My brother and your sister.
@@ -618,11 +709,109 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tvoj brat a moja sestra.
-      tokens: [{surface: Tvoj, lexemes: [{lexeme: tvoj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: a,
-          lexeme: a}, {surface: moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Tvoj, lexemes: [{lexeme: tvoj, base: true}, {lexeme: ms.nom}]}, {surface: brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: a,
+          lexeme: a}, {surface: moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fs.nom}]}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
       reverse: Tvoj brat a moja sestra
   translations:
     en: Your brother and my sister.
   provenance:
     author: llm:claude@sk-one-ending-gates-v1
+    status: draft
+- id: s.cf07.47
+  node: sk.cf07.before-behind
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Idem k stolu.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: stolu, lexemes: [{lexeme: stôl, surface: stol, base: true}, {lexeme: dat.sg,
+              surface: u}]}]
+      reverse: Idem k stolu
+  translations:
+    en: (I'm|I am) going to the table.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.cf07.48
+  node: sk.cf07.before-behind
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Sestra ide k stolu.
+      tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: k, lexeme: k},
+        {surface: stolu, lexemes: [{lexeme: stôl, surface: stol, base: true}, {lexeme: dat.sg, surface: u}]}]
+      reverse: Sestra ide k stolu
+  translations:
+    en: The sister is going to the table.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.cf07.49
+  node: sk.cf07.before-behind
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Sestra ide k môjmu bratovi.
+      tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: k, lexeme: k},
+        {surface: môjmu, lexemes: [{lexeme: môj, surface: môj, base: true}, {lexeme: mn.dat, surface: mu}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
+      reverse: Sestra ide k môjmu bratovi
+  translations:
+    en: The sister is going to my brother.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.cf07.50
+  node: sk.cf07.before-behind
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Sestra píše nášmu bratovi.
+      tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: píše, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nášmu, lexemes: [
+            {lexeme: náš, surface: náš, base: true}, {lexeme: mn.dat, surface: mu}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
+      reverse: Sestra píše nášmu bratovi
+  translations:
+    en: The sister is writing to our brother.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.cf07.51
+  node: sk.cf07.before-behind
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Idem k malému domu.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: malému, lexemes: [{lexeme: malý, surface: mal, base: true}, {lexeme: mn.dat,
+              surface: ému}]}, {surface: domu, lexemes: [{lexeme: dom, base: true}, {lexeme: dat.sg}]}]
+      reverse: Idem k malému domu
+  translations:
+    en: (I'm|I am) going to (the|a) small house.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.cf07.53
+  node: sk.cf07.before-behind
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Sestra ide s mojím bratom.
+      tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: s, lexeme: s},
+        {surface: mojím, lexemes: [{lexeme: môj, base: true}, {lexeme: mn.ins}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: ins.sg}]}]
+      reverse: Sestra ide s mojím bratom
+  translations:
+    en: The sister is going with my brother.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.cf07.54
+  node: sk.cf07.before-behind
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Sestra ide s naším bratom.
+      tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: s, lexeme: s},
+        {surface: naším, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: mn.ins, surface: ím}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: ins.sg}]}]
+      reverse: Sestra ide s naším bratom
+  translations:
+    en: The sister is going with our brother.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
     status: draft
