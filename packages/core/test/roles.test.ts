@@ -85,9 +85,9 @@ describe("which of two nouns is the subject (ADR 0190, #472)", () => {
 
   it("reads bar's definite article, never a possessive or an indefinite, and hoaßn's predicate is a name", () => {
     const bar = language("bar");
-    expect(heads(bar, "*mei,ms,nom *bruader,sg,nom *sein,pres,3sg *der,ms,nom *hannes,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 xcomp", "5 nsubj"]);
-    expect(heads(bar, "*mei,ms,nom *bruader,sg,nom *sein,pres,3sg *der,ms,nom *freind,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 xcomp", "5 nsubj"]);
-    expect(heads(bar, "*mei,fs,nom *freindin,sg,nom *hoaßn,pres,3sg *giulia,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 nsubj", "4 xcomp"]);
+    expect(heads(bar, "*mei,ms.nom *bruader,sg,nom *sein,pres,3sg *der,ms.nom *hannes,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 xcomp", "5 nsubj"]);
+    expect(heads(bar, "*mei,ms.nom *bruader,sg,nom *sein,pres,3sg *der,ms.nom *freind,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 xcomp", "5 nsubj"]);
+    expect(heads(bar, "*mei,fs.dir *freindin,sg,nom *hoaßn,pres,3sg *giulia,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 nsubj", "4 xcomp"]);
   });
 
   it("is unsettled where both stand on one side, or a conjunction stands between", () => {
@@ -109,9 +109,9 @@ describe("which of two nouns is the subject (ADR 0190, #472)", () => {
 
   it("reads grc's names, then its article, in any order, and leaves two names alone", () => {
     const grc = language("grc");
-    expect(heads(grc, "*ho,masc,nom.sg *pais,masc,nom.sg *hellen,nom.sg *eimi,pres,3sg").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 nsubj", "3 xcomp"]);
-    expect(heads(grc, "*xanthippe,nom.sg *ho,fem,nom.sg *gyne,nom.sg *eimi,pres,3sg").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["1 nsubj", "3 xcomp"]);
-    expect(heads(grc, "*theos,nom.sg *eimi,pres,3sg *ho,masc,nom.sg *asklepios,nom.sg")).toEqual(["1 xcomp", "4 nsubj"]);
+    expect(heads(grc, "*ho,ms.nom *pais,masc,nom.sg *hellen,nom.sg *eimi,pres,3sg").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 nsubj", "3 xcomp"]);
+    expect(heads(grc, "*xanthippe,nom.sg *ho,fs.nom *gyne,nom.sg *eimi,pres,3sg").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["1 nsubj", "3 xcomp"]);
+    expect(heads(grc, "*theos,nom.sg *eimi,pres,3sg *ho,ms.nom *asklepios,nom.sg")).toEqual(["1 xcomp", "4 nsubj"]);
     expect(heads(grc, "*sokrates,nom.sg *eimi,pres,3sg *kriton,nom.sg")).toEqual(["1?", "3?"]);
   });
 });

@@ -8,10 +8,10 @@ title:
 cefr: A1
 nodes:
 - {id: grc.u01.hello, kind: lesson, introduces: ['lexeme:chairo', 'lexeme:imp.2pl', 'lexeme:imp.2sg', 'lexeme:nom.sg', 'lexeme:voc.sg', 'lexeme:o', 'lexeme:sokrates', 'lexeme:kriton', 'lexeme:xanthippe', 'lexeme:kai']}
-- {id: grc.u01.who-are-you, kind: lesson, introduces: ['lexeme:eimi', 'lexeme:1sg', 'lexeme:2sg', 'lexeme:3sg', 'lexeme:masc', 'lexeme:pres', 'lexeme:tis', 'lexeme:sy', 'lexeme:ego', 'lexeme:nom']}
+- {id: grc.u01.who-are-you, kind: lesson, introduces: ['lexeme:eimi', 'lexeme:1sg', 'lexeme:2sg', 'lexeme:3sg', 'lexeme:pres', 'lexeme:tis', 'lexeme:sy', 'lexeme:ego', 'lexeme:nom', 'lexeme:ms.nom']}
 - {id: grc.u01.night-and-day, kind: lesson, introduces: ['lexeme:nai', 'lexeme:ou', 'lexeme:nyx', 'lexeme:hemera', 'lexeme:nyn', 'lexeme:ede', 'lexeme:eti']}
 - {id: grc.u01.what-time, kind: lesson, introduces: ['lexeme:proi', 'lexeme:pany', 'lexeme:e', 'lexeme:penika', 'lexeme:malista', 'lexeme:orthros', 'lexeme:bathys']}
-- {id: grc.u01.why-so-early, kind: lesson, introduces: ['lexeme:aphikneomai', 'lexeme:perf', 'lexeme:tenikade', 'lexeme:men', 'lexeme:oun']}
+- {id: grc.u01.why-so-early, kind: lesson, introduces: ['lexeme:aphikneomai', 'lexeme:perf', 'lexeme:tenikade', 'lexeme:men', 'lexeme:oun', 'lexeme:ns.dir']}
 - {id: grc.u01.story, kind: story}
 sentences:
 - id: s.01.1
@@ -174,6 +174,42 @@ sentences:
         ἐγώ εἰμι Ξανθίππη
   translations:
     en: (I am|I'm) Xanthippe.
+- id: s.01.20
+  node: grc.u01.who-are-you
+  forms:
+    grc-Grek/polytonic:
+      text: Κρίτων ἐστίν.
+      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+      reverse: |-
+        Κρίτων ἐστίν
+        Κρίτων ἐστί
+  translations:
+    en: (It is|It's|That is|That's|This is|He is|He's) Crito.
+- id: s.01.21
+  node: grc.u01.who-are-you
+  forms:
+    grc-Grek/polytonic:
+      text: Ξανθίππη ἐστίν.
+      tokens: [{surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+      reverse: |-
+        Ξανθίππη ἐστίν
+        Ξανθίππη ἐστί
+  translations:
+    en: (It is|It's|That is|That's|This is|She is|She's) Xanthippe.
+- id: s.01.19
+  node: grc.u01.who-are-you
+  forms:
+    grc-Grek/polytonic:
+      text: τίς ἐστιν;
+      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: ms.nom}], readings: {attic: τῐ́ς}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        τίς ἐστιν
+        τίς ἐστι
+  translations:
+    en: |-
+      Who is it?
+      Who is (he|she|that|this)
+      Who's (it|he|she|that|this)
 - id: s.01.15
   node: grc.u01.who-are-you
   tags:
@@ -181,7 +217,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τίς εἶ;
-      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: ms.nom}], readings: {attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         τίς εἶ
         τίς εἶ σύ
@@ -196,7 +232,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τίς εἶ σύ;
-      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: σύ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ́}}]
+      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: ms.nom}], readings: {attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: σύ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ́}}]
       reverse: |-
         τίς εἶ σύ
         τίς εἶ
@@ -237,42 +273,6 @@ sentences:
         εἶ σὺ Σωκράτης
   translations:
     en: Are you Socrates?
-- id: s.01.19
-  node: grc.u01.who-are-you
-  forms:
-    grc-Grek/polytonic:
-      text: τίς ἐστιν;
-      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
-      reverse: |-
-        τίς ἐστιν
-        τίς ἐστι
-  translations:
-    en: |-
-      Who is it?
-      Who is (he|she|that|this)
-      Who's (it|he|she|that|this)
-- id: s.01.20
-  node: grc.u01.who-are-you
-  forms:
-    grc-Grek/polytonic:
-      text: Κρίτων ἐστίν.
-      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
-      reverse: |-
-        Κρίτων ἐστίν
-        Κρίτων ἐστί
-  translations:
-    en: (It is|It's|That is|That's|This is|He is|He's) Crito.
-- id: s.01.21
-  node: grc.u01.who-are-you
-  forms:
-    grc-Grek/polytonic:
-      text: Ξανθίππη ἐστίν.
-      tokens: [{surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
-      reverse: |-
-        Ξανθίππη ἐστίν
-        Ξανθίππη ἐστί
-  translations:
-    en: (It is|It's|That is|That's|This is|She is|She's) Xanthippe.
 - id: s.01.22
   node: grc.u01.who-are-you
   forms:
@@ -523,7 +523,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὄρθρος βαθύς.
-      tokens: [{surface: ὄρθρος, lexemes: [{lexeme: orthros, base: true, n: 1}, {lexeme: nom.sg}], readings: {attic: ὄρθρος}}, {surface: βαθύς, lexemes: [{lexeme: bathys, base: true, n: 2, head: 1, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: βᾰθῠ́ς}}]
+      tokens: [{surface: ὄρθρος, lexemes: [{lexeme: orthros, base: true, n: 1}, {lexeme: nom.sg}], readings: {attic: ὄρθρος}}, {surface: βαθύς, lexemes: [{lexeme: bathys, base: true, n: 2, head: 1, rel: amod}, {lexeme: ms.nom}], readings: {attic: βᾰθῠ́ς}}]
       reverse: ὄρθρος βαθύς
   translations:
     en: |-
@@ -567,7 +567,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί;
-      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}]
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}]
       reverse: τί
   translations:
     en: (What|Why)?
@@ -578,7 +578,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί ἀφῖξαι;
-      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}]
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}]
       reverse: τί ἀφῖξαι
   translations:
     en: (Why have you come|Why are you here|What have you come for|What are you here for)?
@@ -589,7 +589,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί τηνικάδε ἀφῖξαι;
-      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: τηνικάδε, lexeme: tenikade, readings: {attic: τηνῐκᾰ́δε}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}]
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}, {surface: τηνικάδε, lexeme: tenikade, readings: {attic: τηνῐκᾰ́δε}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}]
       reverse: |-
         τί τηνικάδε ἀφῖξαι
         τί ἀφῖξαι τηνικάδε
@@ -612,7 +612,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί ἀφῖξαι, ὦ Ξανθίππη;
-      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: voc.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: voc.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
       reverse: |-
         τί ἀφῖξαι ὦ Ξανθίππη
         τί ἀφῖξαι Ξανθίππη
@@ -635,7 +635,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί οὖν ἀφῖξαι;
-      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: οὖν, lexeme: oun, readings: {attic: οὖν}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}]
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}, {surface: οὖν, lexeme: oun, readings: {attic: οὖν}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}]
       reverse: τί οὖν ἀφῖξαι
   translations:
     en: |-
@@ -713,7 +713,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τίς οὖν ἐστιν;
-      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: οὖν, lexeme: oun, readings: {attic: οὖν}}, {surface: ἐστιν, lexemes: [
+      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: ms.nom}], readings: {attic: τῐ́ς}}, {surface: οὖν, lexeme: oun, readings: {attic: οὖν}}, {surface: ἐστιν, lexemes: [
             {lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: τίς οὖν ἐστιν
   translations:
@@ -748,7 +748,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: τί τηνικάδε ἀφῖξαι, ὦ Κρίτων;
-          tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: τηνικάδε, lexeme: tenikade, readings: {attic: τηνῐκᾰ́δε}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: voc.sg}], readings: {attic: Κρῐ́των}}]
+          tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}, {surface: τηνικάδε, lexeme: tenikade, readings: {attic: τηνῐκᾰ́δε}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: voc.sg}], readings: {attic: Κρῐ́των}}]
       translations:
         en: “Why have you come at this hour, Crito?
   - line:
@@ -794,7 +794,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ὄρθρος βαθύς.
-          tokens: [{surface: ὄρθρος, lexemes: [{lexeme: orthros, base: true, n: 1}, {lexeme: nom.sg}], readings: {attic: ὄρθρος}}, {surface: βαθύς, lexemes: [{lexeme: bathys, base: true, n: 2, head: 1, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: βᾰθῠ́ς}}]
+          tokens: [{surface: ὄρθρος, lexemes: [{lexeme: orthros, base: true, n: 1}, {lexeme: nom.sg}], readings: {attic: ὄρθρος}}, {surface: βαθύς, lexemes: [{lexeme: bathys, base: true, n: 2, head: 1, rel: amod}, {lexeme: ms.nom}], readings: {attic: βᾰθῠ́ς}}]
       translations:
         en: “First light, before dawn.”
   - choose:

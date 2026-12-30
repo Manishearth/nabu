@@ -16,9 +16,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   tokens show.
 - A noun's gender is its lexeme's (stored where language.yaml's `defaults` do not give it; παῖς `chooses: [Gender]`);
   its tokens list the lexeme that brings case and number (ADR 0158: `{lexeme: logos, base: true}, {lexeme: gen.sg}`).
-  Adjectives, pronouns and the article list a gender zero before it (ADR 0132 amendment): ὁ `[ho, masc, nom.sg]`,
-  τὴν `[ho, fem, acc.sg]`, τὸ `[ho, neut, dir.sg]` (a neuter is one form as subject, object or address: `dir.sg`,
-  Acc,Nom,Voc). A new sentence's tokens need them; ἐγώ, σύ, ἡμεῖς, ὑμεῖς choose case and number (their number is
+  Adjectives, pronouns, participles and the article have one ending for gender, number and case (ADR 0167, katantra#9; the
+  table in notes/rules.md): ὁ `[ho, ms.nom]`, τὴν `[ho, fs.acc]`, τὸ `[ho, ns.dir]` (a neuter is one form as subject, object or
+  address: `ns.dir`, a noun's `dir.sg`, Acc,Nom,Voc). A new sentence's tokens need them; ἐγώ, σύ, ἡμεῖς, ὑμεῖς choose case and number (their number is
   their own).
 
 ## Closed-first track (#57, docs/rules/grc-closed.md)
@@ -71,14 +71,18 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   length gets a reading without it: fix the form, not the reading. A length a circumflex hides in the lemma but an
   acute shows elsewhere is marked beside it (Κῡ͂ρος, Κῡ́ρου; -ῑ͂τῐς; νύξ's stem νῠ́κτ: #337).
 
+## An agreeing word's endings (katantra#9)
+- The lines that teach what no lesson had (`llm:claude@grc-endings-katantra-9`) and their gates (`llm:claude@grc-gates-katantra-9`)
+  are edited in the units; no spec in the library gives them, nor the new endings: convert the specs before they are run again.
+
 ## Merging
 - grc merges (2026-11-29, packages/katantra/languages/grc/notes/rules.md): its 35 realisation rules are affixes' allomorphs, written from them in
   the rules' order; the rules left only take a lemma's cited ending off (`strip`). An allomorph's `base` reads its
   token's base lexeme's own form, the lemma (`ends`, `endsIn`), with blocking off too (it is no class): the middle
   endings after a verb cited in -ομαι, a declension by -ος, -η/-ᾱ, -ᾰ, -ης, -ον. A verb takes `pres`, `impf`, `aor`,
   `aor.sub` (-σ-, or nothing by class), `fut` or `perf`, then `1sg` … `3pl`; or `imp.2sg`/`imp.2pl`, `inf`, `ptcp`;
-  `mid` for Voice=Mid. A nominal takes a case and number (`nom.sg` … `dat.pl`; a neuter's `dir.sg`, `dir.pl`), an
-  agreeing word (and παῖς) a gender zero first (`masc`, `fem`, `neut`), a comparable adjective `cmp`; the second
+  `mid` for Voice=Mid. A noun takes a case and number (`nom.sg` … `dat.pl`; a neuter's `dir.sg`, `dir.pl`; παῖς its gender
+  first, `masc` or `fem`), an agreeing word one of 20 endings (`ms.nom`, `mn.gen`, `fp.dat` …), a comparable adjective `cmp` before it; the second
   declension is a word's with a gender of its own, before the adjective's (else ὁδός declines as ὁδή). The personal
   pronouns ἐγώ, σύ, ἡμεῖς, ὑμεῖς merge their case (`nom`, `dat`, `acc`: case alone), their number their own (the owner,
   2026-12-08; REVIEW). A new grc token lists its lexemes, never `feats` on its base.

@@ -270,8 +270,10 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   two cells apart (Mistrík 1988, pp. 52-53, 58-63, 94), take the place of `masc`, `fem`, `neut`, `anim`, `inan` and of the case
   endings that read them (141 allomorphs). Animacy is said only where it shows. Words are written as before, but *naším* and *vaším*,
   which the rules had long. Five of the endings no lesson had taught: 37 lines teach them, on both tracks.
-- **To build (katantra#9)**: grc's agreeing words the same way, and its persons as four sets, active or middle by primary or
-  secondary.
+- **grc's agreeing words built** (2026-12-30, katantra#9): 20 endings, each a gender, a number and a case, cut where no declension
+  tells two cells apart (van Emde Boas et al. 2019, 5.1-5.8, 5.17-5.18, 5.28-5.29, 7.10). `neut` is gone, and `masc` and `fem` are
+  παῖς's alone. Words are written as before, but a neuter's τίνες, which is τίνα. Ten lines teach what no lesson had.
+- **To build (katantra#9)**: grc's persons as four sets, active or middle by primary or secondary.
 
 ## Consequences
 
