@@ -28,7 +28,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   adjective or article one ending for gender, number and case (ADR 0167, katantra#9: `ms.nom`, `ms.obl`, `fs.dir`, `fs.dat`,
   `ns.dir`, `ns.dat`; `.dir` is nominative and accusative, `.obl` accusative and dative), or `pl`, then the case; a pronoun
   the case. After der, di, 's an adjective takes the weak endings (`ms.nom.def`, `ms.obl.def`, `fn.dir.def`, `fn.dat.def`,
-  `pl.def`): Weiß (1998, p. 73, ex. 102) has all but the neuter dative, which no sentence writes (#763).
+  `pl.def`): Weiß (1998, p. 73, ex. 102) has them all; no sentence writes the neuter dative (#763).
   The possessives mei, dei, sei take their n back before an ending's vowel (`rule:bar-poss-n`: meine, meiner; #252),
   and the feminine dative after koan and the possessives is -er (koaner, meiner; REVIEW, Moser lists none).
   The participle's g- is not written before b, d, g, k, p, t, z (`rule:bar-ge|plosive`; REVIEW, #222). Moser (2015,
