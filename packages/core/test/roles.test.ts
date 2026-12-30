@@ -85,9 +85,9 @@ describe("which of two nouns is the subject (ADR 0190, #472)", () => {
 
   it("reads bar's definite article, never a possessive or an indefinite, and hoaßn's predicate is a name", () => {
     const bar = language("bar");
-    expect(heads(bar, "*mei,ms,nom *bruader,sg,nom *sein,pres,3sg *der,ms,nom *hannes,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 xcomp", "5 nsubj"]);
-    expect(heads(bar, "*mei,ms,nom *bruader,sg,nom *sein,pres,3sg *der,ms,nom *freind,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 xcomp", "5 nsubj"]);
-    expect(heads(bar, "*mei,fs,nom *freindin,sg,nom *hoaßn,pres,3sg *giulia,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 nsubj", "4 xcomp"]);
+    expect(heads(bar, "*mei,ms.nom *bruader,sg,nom *sein,pres,3sg *der,ms.nom *hannes,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 xcomp", "5 nsubj"]);
+    expect(heads(bar, "*mei,ms.nom *bruader,sg,nom *sein,pres,3sg *der,ms.nom *freind,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 xcomp", "5 nsubj"]);
+    expect(heads(bar, "*mei,fs.dir *freindin,sg,nom *hoaßn,pres,3sg *giulia,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 nsubj", "4 xcomp"]);
   });
 
   it("is unsettled where both stand on one side, or a conjunction stands between", () => {

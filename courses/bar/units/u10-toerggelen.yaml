@@ -61,7 +61,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: '''s Goschthaus isch olt.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Goschthaus, lexemes: [{lexeme: goschthaus, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: olt, lexeme: olt}]
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Goschthaus, lexemes: [{lexeme: goschthaus, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: olt, lexeme: olt}]
       reverse: '''s Goschthaus isch olt'
   translations:
     en: The inn is old.
@@ -70,7 +70,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Herbscht isch schian in Sidtirol.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Herbscht, lexemes: [{lexeme: herbscht, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: schian, lexeme: schian}, {surface: in, lexeme: in}, {surface: Sidtirol, lexemes: [{lexeme: sidtirol, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Herbscht, lexemes: [{lexeme: herbscht, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: schian, lexeme: schian}, {surface: in, lexeme: in}, {surface: Sidtirol, lexemes: [{lexeme: sidtirol, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: (Der Herbscht isch schian in Sidtirol|In Sidtirol isch der Herbscht schian)
   translations:
     en: |-
@@ -81,7 +81,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I hatt gearn a Wosser.
-      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hatt, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 1sg}]}, {surface: gearn, lexeme: gearn}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hatt, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 1sg}]}, {surface: gearn, lexeme: gearn}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: I hatt gearn a Wosser
   translations:
     en: |-
@@ -92,7 +92,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Hattsch du gearn an Krapfn?
-      tokens: [{surface: Hattsch, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gearn, lexeme: gearn}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Krapfn, lexemes: [{lexeme: krapfn, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Hattsch, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gearn, lexeme: gearn}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms.obl}]}, {surface: Krapfn, lexemes: [{lexeme: krapfn, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: |-
         (Hattsch du|Du hattsch) gearn an Krapfn
         Hattsch gearn an Krapfn
@@ -114,7 +114,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Wirt bringt Krapfn.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Wirt, lexemes: [{lexeme: wirt, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: bringt, lexemes: [{lexeme: bringen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Krapfn, lexemes: [{lexeme: krapfn, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Wirt, lexemes: [{lexeme: wirt, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: bringt, lexemes: [{lexeme: bringen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Krapfn, lexemes: [{lexeme: krapfn, base: true}, {lexeme: pl}, {lexeme: acc}]}]
       reverse: Der Wirt bringt Krapfn
   translations:
     en: |-
@@ -212,7 +212,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Des tat mir gfolln.
-      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: tat, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: gfolln, lexemes: [{lexeme: gfolln, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: tat, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 3sg.past}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: gfolln, lexemes: [{lexeme: gfolln, base: true}, {lexeme: inf}]}]
       reverse: Des tat mir gfolln
   translations:
     en: |-
@@ -243,7 +243,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Musig gfollt mir.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Musig, lexemes: [{lexeme: musig, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: gfollt, lexemes: [{lexeme: gfolln, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}]
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Musig, lexemes: [{lexeme: musig, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: gfollt, lexemes: [{lexeme: gfolln, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}]
       reverse: Di Musig gfollt mir
   translations:
     en: |-
@@ -254,7 +254,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Gfollt dir 's Goschthaus?
-      tokens: [{surface: Gfollt, lexemes: [{lexeme: gfolln, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Goschthaus, lexemes: [{lexeme: goschthaus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Gfollt, lexemes: [{lexeme: gfolln, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Goschthaus, lexemes: [{lexeme: goschthaus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Gfollt dir 's Goschthaus
   translations:
     en: Do you like the inn?
@@ -295,7 +295,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I nimm an Krapfn.
-      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: nimm, lexemes: [{lexeme: nemmen, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Krapfn, lexemes: [{lexeme: krapfn, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: nimm, lexemes: [{lexeme: nemmen, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms.obl}]}, {surface: Krapfn, lexemes: [{lexeme: krapfn, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: I nimm an Krapfn
   translations:
     en: I('ll| will)? (take|have) a (Krapfen|doughnut).
@@ -322,7 +322,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Konnsch du mir a Wosser gebm?
-      tokens: [{surface: Konnsch, lexemes: [{lexeme: kinnen, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gebm, lexemes: [{lexeme: gebm, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Konnsch, lexemes: [{lexeme: kinnen, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gebm, lexemes: [{lexeme: gebm, base: true}, {lexeme: inf}]}]
       reverse: |-
         Konnsch du mir a Wosser gebm
         Konnsch mir a Wosser gebm
@@ -335,7 +335,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Wirt tiwaggnet nit.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Wirt, lexemes: [{lexeme: wirt, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: tiwaggnet, lexemes: [{lexeme: tiwaggnen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit, lexeme: nit}]
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: Wirt, lexemes: [{lexeme: wirt, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: tiwaggnet, lexemes: [{lexeme: tiwaggnen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit, lexeme: nit}]
       reverse: Der Wirt tiwaggnet nit
   translations:
     en: The (innkeeper|landlord|host) (doesn't|does not) smoke.
@@ -542,7 +542,7 @@ sentences:
     bar-Latn/moser:
       text: Er nimp in Apfl.
       tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: nimp, lexemes: [{lexeme: nemmen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexemes: [{lexeme: der,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Apfl, lexemes: [{lexeme: apfl, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ms.obl}]}, {surface: Apfl, lexemes: [{lexeme: apfl, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Er nimp in Apfl
   translations:
     en: He takes the apple.
@@ -556,7 +556,7 @@ sentences:
     bar-Latn/moser:
       text: Sie nimp in Apfl.
       tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: nimp, lexemes: [{lexeme: nemmen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexemes: [{lexeme: der,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Apfl, lexemes: [{lexeme: apfl, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+              base: true}, {lexeme: ms.obl}]}, {surface: Apfl, lexemes: [{lexeme: apfl, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Sie nimp in Apfl
   translations:
     en: She takes the apple.
@@ -572,7 +572,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Nimm in Apfl!
-      tokens: [{surface: Nimm, lexemes: [{lexeme: nemmen, base: true}, {lexeme: imp.sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Apfl, lexemes: [{lexeme: apfl,
+      tokens: [{surface: Nimm, lexemes: [{lexeme: nemmen, base: true}, {lexeme: imp.sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms.obl}]}, {surface: Apfl, lexemes: [{lexeme: apfl,
               base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Nimm in Apfl
   translations:
@@ -776,7 +776,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: I hatt gearn a Wosser, bitte.
-          tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hatt, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 1sg}]}, {surface: gearn, lexeme: gearn}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: bitte, lexeme: bitte}]
+          tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hatt, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 1sg}]}, {surface: gearn, lexeme: gearn}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: bitte, lexeme: bitte}]
       translations:
         en: I'd like a water, please.
   - choose:
@@ -800,7 +800,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Di Musig gfollt mir.
-          tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Musig, lexemes: [{lexeme: musig, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: gfollt, lexemes: [{lexeme: gfolln, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}]
+          tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: Musig, lexemes: [{lexeme: musig, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: gfollt, lexemes: [{lexeme: gfolln, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}]
       translations:
         en: I like the music.
   - line:
@@ -808,7 +808,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Mir a! Des isch a schians Fescht.
-          tokens: [{surface: Mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: a, lexeme: a.auch}, {surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: schians, lexemes: [{lexeme: schian, base: true}, {lexeme: ns}, {lexeme: nom}, {lexeme: ind}]}, {surface: Fescht, lexemes: [{lexeme: fescht, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          tokens: [{surface: Mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: a, lexeme: a.auch}, {surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns.dir}]}, {surface: schians, lexemes: [{lexeme: schian, base: true}, {lexeme: ns.dir}]}, {surface: Fescht, lexemes: [{lexeme: fescht, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Me too! This is a lovely party.
   - line:

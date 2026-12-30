@@ -17,6 +17,7 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:past
+  - lexeme:3sg.past
 - id: bar.cf07.iatz
   kind: lesson
   introduces:
@@ -145,7 +146,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Es wor guat.
-      tokens: [{surface: Es, lexemes: [{lexeme: es.it, base: true}, {lexeme: nom}]}, {surface: wor, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3sg}]}, {surface: guat, lexeme: guat}]
+      tokens: [{surface: Es, lexemes: [{lexeme: es.it, base: true}, {lexeme: nom}]}, {surface: wor, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3sg.past}]}, {surface: guat, lexeme: guat}]
       reverse: Es wor guat
   translations:
     en: It was good.
@@ -283,7 +284,7 @@ sentences:
     bar-Latn/moser:
       text: Du hosch lei 's Brot gessn.
       tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: lei, lexeme: lei}, {surface: '''s',
-          lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gessn, lexemes: [{lexeme: essn,
+          lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gessn, lexemes: [{lexeme: essn,
               base: true}, {lexeme: ptcp}]}]
       reverse: Du hosch lei 's Brot gessn
   translations:
@@ -298,7 +299,7 @@ sentences:
     bar-Latn/moser:
       text: Mir hobm lei 's Brot gessn.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: lei, lexeme: lei}, {
-          surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gessn, lexemes: [
+          surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gessn, lexemes: [
             {lexeme: essn, base: true}, {lexeme: ptcp}]}]
       reverse: Mir hobm lei 's Brot gessn
   translations:
@@ -333,7 +334,7 @@ sentences:
     bar-Latn/moser:
       text: Du hosch 's Brot gessn.
       tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: '''s', lexemes: [{lexeme: der,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gessn, lexemes: [{lexeme: essn, base: true}, {lexeme: ptcp}]}]
+              base: true}, {lexeme: ns.dir}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gessn, lexemes: [{lexeme: essn, base: true}, {lexeme: ptcp}]}]
       reverse: Du hosch 's Brot gessn
   translations:
     en: You ate the bread.
@@ -380,7 +381,7 @@ sentences:
     bar-Latn/moser:
       text: I muaß iatz 's Brot essn.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: muaß, lexemes: [{lexeme: miassn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: iatz, lexeme: iatz}, {
-          surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [
+          surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [
             {lexeme: essn, base: true}, {lexeme: inf}]}]
       reverse: I muaß iatz 's Brot essn
   translations:
@@ -398,7 +399,7 @@ sentences:
     bar-Latn/moser:
       text: Du muasch iatz 's Brot essn.
       tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: muasch, lexemes: [{lexeme: miassn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: iatz, lexeme: iatz},
-        {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [
+        {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [
             {lexeme: essn, base: true}, {lexeme: inf}]}]
       reverse: Du muasch iatz 's Brot essn
   translations:
@@ -413,7 +414,7 @@ sentences:
     bar-Latn/moser:
       text: Er muaß iatz 's Brot essn.
       tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: muaß, lexemes: [{lexeme: miassn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: iatz, lexeme: iatz},
-        {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [
+        {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [
             {lexeme: essn, base: true}, {lexeme: inf}]}]
       reverse: Er muaß iatz 's Brot essn
   translations:
@@ -428,7 +429,7 @@ sentences:
     bar-Latn/moser:
       text: Mir miassn iatz 's Brot essn.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: miassn, lexemes: [{lexeme: miassn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: iatz, lexeme: iatz},
-        {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [
+        {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [
             {lexeme: essn, base: true}, {lexeme: inf}]}]
       reverse: Mir miassn iatz 's Brot essn
   translations:
@@ -446,7 +447,7 @@ sentences:
     bar-Latn/moser:
       text: Es miassts iatz 's Brot essn.
       tokens: [{surface: Es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: miassts, lexemes: [{lexeme: miassn, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: iatz, lexeme: iatz},
-        {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [
+        {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: essn, lexemes: [
             {lexeme: essn, base: true}, {lexeme: inf}]}]
       reverse: Es miassts iatz 's Brot essn
   translations:
@@ -461,7 +462,7 @@ sentences:
     bar-Latn/moser:
       text: I bin iatz afn Tisch.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: iatz, lexeme: iatz}, {surface: afn,
-          lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n}, {lexeme: ms}, {lexeme: dat}]}, {surface: Tisch, lexemes: [{lexeme: tisch, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+          lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n}, {lexeme: ms.obl}]}, {surface: Tisch, lexemes: [{lexeme: tisch, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: I bin iatz afn Tisch
   translations:
     en: I am on the table now.

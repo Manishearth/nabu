@@ -2,3 +2,13 @@
 # after the lexical model (ADR 0145), so no log names an old id of it.
 course: bar
 aliases: {}
+# Lexemes cut otherwise since (ADR 0167, katantra#9): an ending says the gender, the number and the case.
+moved:
+  lexeme:3sg: {becomes: ['lexeme:3sg.past']}
+  lexeme:acc: {becomes: ['lexeme:ms.obl', 'lexeme:fs.dir', 'lexeme:ns.dir']}
+  lexeme:dat: {becomes: ['lexeme:ms.obl', 'lexeme:fs.dat', 'lexeme:ns.dat']}
+  lexeme:fs: {becomes: ['lexeme:fs.dir', 'lexeme:fs.dat'], seeds: ['lexeme:fs.dir']}
+  lexeme:ind: {becomes: ['lexeme:ms.nom', 'lexeme:ms.obl', 'lexeme:fs.dir', 'lexeme:ns.dir']}
+  lexeme:ms: {becomes: ['lexeme:ms.nom', 'lexeme:ms.obl'], seeds: ['lexeme:ms.nom']}
+  lexeme:nom: {becomes: ['lexeme:ms.nom', 'lexeme:fs.dir', 'lexeme:ns.dir']}
+  lexeme:ns: {becomes: ['lexeme:ns.dir', 'lexeme:ns.dat'], seeds: ['lexeme:ns.dir']}

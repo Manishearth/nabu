@@ -14,16 +14,17 @@
 `packages/katantra/languages/bar/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
-- every bound lexeme (the person endings, the case, number and gender lexemes, an adjective's definiteness zeros (`def`,
-  `ind`, #179), the tense and mood zeros, the participle, the infinitive, the command: `realises`);
+- every bound lexeme (the person endings, the case and number lexemes, an adjective's and an article's endings,
+  each for a gender, number and case (ADR 0167), the tense and mood zeros, the participle, the infinitive, the command: `realises`);
 - the words counted with them, as fa's are (the owner's ruling for fa, 2026-11-29: have, want, can, must; the light
   verbs; the pronominal adverbs): the modals megn and welln (hobm, sein, derfn, kinnen and miassn are AUX already),
   tian (do, and the would of `rule:tian-would`), gearn and liaber (liking is said with them: i trink gearn …), and
   the pronominal and focus adverbs do, dert, wo, wia, wiaviel, iatz, nor, schun, nou, lei, a (also), sehr;
 - not bissl (`except`): it stands only inside the phrase a bissl (`lexeme:a-bissl`), which the track teaches.
 
-91 lexemes in all. `ind` is introduced in cf03 (bar.cf03.mei), with the first adjective after a; no sentence
-writes an adjective after der yet, so the track never introduces `def` (`track.closed-untaught`, expected).
+103 lexemes in all. The neuter dative (`ns.dat`: *in mein Haus*) is introduced in cf05 (bar.cf05.fir). No sentence
+writes an adjective after der yet, so the track never introduces the five weak endings (`ms.nom.def` … `pl.def`;
+`track.closed-untaught`, expected; #763).
 
 | Class | Lexemes | Moser |
 |---|---|---|
