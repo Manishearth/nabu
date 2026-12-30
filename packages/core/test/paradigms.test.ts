@@ -49,9 +49,9 @@ describe("apc's paradigms", () => {
     expect(lexemesById(arab).get("lexeme:kbir")?.paradigm).toBeDefined();
     // A noun's plural is shown where one is given (the sound plural of marra), never its singular in its place (bet).
     expect(principalParts(latn.lexicon, lexemesById(latn).get("lexeme:marra"), latn.orthography)).toEqual([]);
-    expect(latn.lexicon.cells?.NOUN).toEqual(["Number=Plur", "Number=Sing"]);
-    expect(lexemesById(latn).get("lexeme:marra")?.paradigm?.[latn.orthography]).toEqual(["marrat", "marra"]);
-    expect(lexemesById(latn).get("lexeme:bet")?.paradigm?.[latn.orthography]).toEqual([null, "bet"]);
+    expect(latn.lexicon.cells?.NOUN).toEqual(["Number=Dual", "Number=Plur", "Number=Sing"]);
+    expect(lexemesById(latn).get("lexeme:marra")?.paradigm?.[latn.orthography]).toEqual(["marrten", "marrat", "marra"]);
+    expect(lexemesById(latn).get("lexeme:bet")?.paradigm?.[latn.orthography]).toEqual(["beten", null, "bet"]);
   });
 
   it("let grading know a form no token writes as its lexeme's form in that cell", () => {

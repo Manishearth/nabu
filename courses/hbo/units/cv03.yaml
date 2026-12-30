@@ -828,6 +828,36 @@ sentences:
   provenance:
     author: llm:claude@hbo-second-words-v9
     status: draft
+- id: s.cv03.63
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאֲנָשִׁים עִבְרִים׃
+      tokens: [{surface: הָאֲנָשִׁים, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אֲנָשִׁים, base: true}, {lexeme: pl}], readings: {tiberian: hāʾănāšîm}}, {surface: עִבְרִים, lexemes: [
+            {lexeme: ivri, surface: עִבְרִי, base: true}, {lexeme: mp, surface: ם}], readings: {tiberian: ʿiḇrîm}}]
+      reverse: |-
+        האנשים (עברים|עבריים)
+        (עברים|עבריים) האנשים
+  translations:
+    en: The men are Hebrews.
+  provenance:
+    author: llm:claude@hbo-gentilics-v1
+    status: draft
+- id: s.cv03.64
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַנָּשִׁים עִבְרִיּוֹת׃
+      tokens: [{surface: הַנָּשִׁים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: ishah, surface: נָּשִׁים, base: true}, {lexeme: pl}], readings: {tiberian: hannāšîm}}, {surface: עִבְרִיּוֹת, lexemes: [
+            {lexeme: ivri, surface: עִבְרִיּ, base: true}, {lexeme: fp, surface: וֹת}], readings: {tiberian: ʿiḇriyyôṯ}}]
+      reverse: |-
+        הנשים עבריות
+        עבריות הנשים
+  translations:
+    en: The women are Hebrews.
+  provenance:
+    author: llm:claude@hbo-gentilics-v1
+    status: draft
 stories:
 - id: hbo.story.cv03
   node: hbo.cv03.story

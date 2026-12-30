@@ -106,6 +106,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   gates' new hosts: no lesson line may write them.
   אֱלֹהִים takes `sg` where it is God (אֱלֹהֵי אַבְרָהָם too) and `pl` where it is gods (אֱלֹהִים אֲחֵרִים); מַיִם, שָׁמַיִם, פָּנִים and
   רַחֲמִים have `cells: [{Number: Plur}]`, so their silent plural is no gate's (ADR 0172, amended 2026-12-25).
+  Gentilics in the plural (`llm:claude@hbo-gentilics-v1`, REVIEW): said of a subject they take `mp`, `fp` (עִבְרִים, עִבְרִיּוֹת), as
+  nouns `pl`; an accept set takes both written plurals (עברים, עבריים).
   Second words v9 (#242, `llm:claude@hbo-second-words-v9`; library: nabu/notes/hbo/second-words-v9/): the same letter
   written once (`rule:hbo-ending-once`, split from נתן's nun) on כָּרַתָּ (main) and נָתַנּוּ (closed-first) beside מַתִּי.
   Katantra#29's verb rules (lessons `llm:claude@hbo-undoubled-v1`, gates `llm:claude@hbo-gates-v13`): lessons write לָקַח for the
