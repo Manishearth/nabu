@@ -102,7 +102,10 @@ EXPECTED_WARNINGS = {
     },
     "mr": {
         # The polite "you" said as "we" is: known of the language, not yet taught (#776).
-        ("track.closed-untaught", "closed-first never introduces the closed lexeme lexeme:apan.formal"),
+        (
+            "track.closed-untaught",
+            "closed-first never introduces the closed lexeme lexeme:apan.formal",
+        ),
     },
 }
 TOOLS = {
