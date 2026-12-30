@@ -26,6 +26,8 @@ nodes:
   - lexeme:za
   - lexeme:noch
   - lexeme:kemmen
+  - lexeme:fn.dat.def
+  - lexeme:pl.def
 - id: bar.cf05.fir
   kind: lesson
   introduces:
@@ -202,6 +204,54 @@ sentences:
     en: The children are coming to (us|our place|our house).
   provenance:
     author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.39
+  node: bar.cf05.za
+  forms:
+    bar-Latn/moser:
+      text: I kimm mit der groaßn Kotz.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: kimm, lexemes: [{lexeme: kemmen, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mit, lexeme: mit}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: groaßn, lexemes: [{lexeme: groaß, base: true}, {lexeme: fn.dat.def}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: I kimm mit der groaßn Kotz
+  translations:
+    en: (I'm|I am) coming with the (big|large) cat.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cf05.40
+  node: bar.cf05.za
+  forms:
+    bar-Latn/moser:
+      text: I gea za der guatn Mamme.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: gea, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: za, lexeme: za}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: guatn, lexemes: [{lexeme: guat, base: true}, {lexeme: fn.dat.def}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: I gea za der guatn Mamme
+  translations:
+    en: (I'm|I am) going to the good (mother|mum|mom).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cf05.41
+  node: bar.cf05.za
+  forms:
+    bar-Latn/moser:
+      text: Di groaßn Kinder kemmen mit mir.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: groaßn, lexemes: [{lexeme: groaß, base: true}, {lexeme: pl.def}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: kemmen, lexemes: [{lexeme: kemmen, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mit, lexeme: mit}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}]
+      reverse: Di groaßn Kinder kemmen mit mir
+  translations:
+    en: The (big|older) children are coming with me.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cf05.42
+  node: bar.cf05.za
+  forms:
+    bar-Latn/moser:
+      text: Di guatn Kinder gian noch Meran.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: guatn, lexemes: [{lexeme: guat, base: true}, {lexeme: pl.def}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: gian, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: noch, lexeme: noch}, {surface: Meran, lexemes: [{lexeme: meran, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Di guatn Kinder gian noch Meran
+  translations:
+    en: The good children are going to (Meran|Merano).
+  provenance:
+    author: llm:claude@bar-weak-763
     status: draft
 - id: s.cf05.13
   node: bar.cf05.fir

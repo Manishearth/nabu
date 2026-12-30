@@ -6,12 +6,12 @@ title:
   en: Geschter Yesterday
 cefr: A2
 nodes:
-- {id: bar.u08.geschter, kind: lesson, introduces: ['lexeme:geschter', 'lexeme:ptcp']}
+- {id: bar.u08.geschter, kind: lesson, introduces: ['lexeme:geschter', 'lexeme:ptcp', 'lexeme:ms.obl.def']}
 - {id: bar.u08.gongen, kind: lesson, introduces: ['lexeme:freind', 'lexeme:freindin', 'lexeme:kronk', 'lexeme:wien']}
 - {id: bar.u08.wor, kind: lesson, introduces: ['lexeme:wochnend', 'lexeme:fescht', 'lexeme:zfriedn', 'lexeme:miad', 'lexeme:past', 'lexeme:3sg.past']}
 - {id: bar.u08.sechn, kind: lesson, introduces: ['lexeme:sechn', 'lexeme:schaugn', 'lexeme:film', 'lexeme:buach', 'lexeme:sogn', 'lexeme:frogn']}
 - {id: bar.u08.helfn, kind: lesson, introduces: ['lexeme:helfn', 'lexeme:huastn', 'lexeme:sterbm', 'lexeme:spieln', 'lexeme:ratschn', 'lexeme:bringen']}
-- {id: bar.u08.vergessn, kind: lesson, introduces: ['lexeme:vergessn']}
+- {id: bar.u08.vergessn, kind: lesson, introduces: ['lexeme:vergessn', 'lexeme:fn.dat.def']}
 - {id: bar.u08.story, kind: story}
 sentences:
 - id: s.u08.1
@@ -99,6 +99,34 @@ sentences:
       reverse: Mir hobm viel gredt
   translations:
     en: We talked a lot.
+- id: s.u08.292
+  node: bar.u08.geschter
+  forms:
+    bar-Latn/moser:
+      text: Er hot in oltn Wein trunkn.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms.obl}]}, {surface: oltn, lexemes: [{lexeme: olt, base: true}, {lexeme: ms.obl.def}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: trunkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: ptcp}]}]
+      reverse: Er hot in oltn Wein trunkn
+  translations:
+    en: |-
+      He drank the old wine.
+      He('s| has) drunk the old wine.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u08.293
+  node: bar.u08.geschter
+  forms:
+    bar-Latn/moser:
+      text: Mir hobm in groaßn Kas gessn.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms.obl}]}, {surface: groaßn, lexemes: [{lexeme: groaß, base: true}, {lexeme: ms.obl.def}]}, {surface: Kas, lexemes: [{lexeme: kas, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gessn, lexemes: [{lexeme: essn, base: true}, {lexeme: ptcp}]}]
+      reverse: Mir hobm in groaßn Kas gessn
+  translations:
+    en: |-
+      We ate the (big|large) cheese.
+      We('ve| have) eaten the (big|large) cheese.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
 - id: s.u08.9
   node: bar.u08.gongen
   forms:
@@ -441,6 +469,34 @@ sentences:
       reverse: Mir hobm nit kinnen
   translations:
     en: We (couldn't|could not|weren't able to|were not able to).
+- id: s.u08.294
+  node: bar.u08.vergessn
+  forms:
+    bar-Latn/moser:
+      text: I hon 's Buach in der oltn Kirch vergessn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Buach, lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: in, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: oltn, lexemes: [{lexeme: olt, base: true}, {lexeme: fn.dat.def}]}, {surface: Kirch, lexemes: [{lexeme: kirch, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: vergessn, lexemes: [{lexeme: vergessn, base: true}, {lexeme: ptcp}]}]
+      reverse: I hon 's Buach in der oltn Kirch vergessn
+  translations:
+    en: |-
+      I (forgot|left) the book in the old church.
+      I('ve| have) (forgotten|left) the book in the old church.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u08.295
+  node: bar.u08.vergessn
+  forms:
+    bar-Latn/moser:
+      text: Er hot 's Brot in der groaßn Kuchl vergessn.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: in, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: groaßn, lexemes: [{lexeme: groaß, base: true}, {lexeme: fn.dat.def}]}, {surface: Kuchl, lexemes: [{lexeme: kuchl, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: vergessn, lexemes: [{lexeme: vergessn, base: true}, {lexeme: ptcp}]}]
+      reverse: Er hot 's Brot in der groaßn Kuchl vergessn
+  translations:
+    en: |-
+      He (forgot|left) the bread in the (big|large) kitchen.
+      He('s| has) (forgotten|left) the bread in the (big|large) kitchen.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
 - id: s.u08.43
   node: bar.u08.vergessn
   gate: true
@@ -784,28 +840,28 @@ sentences:
   gate: true
   forms:
     bar-Latn/moser:
-      text: '''s billigs Buach isch do.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: billigs, lexemes: [{lexeme: billig, base: true}, {lexeme: ns.dir}]}, {surface: Buach,
+      text: '''s billige Buach isch do.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: billige, lexemes: [{lexeme: billig, base: true}, {lexeme: fn.dir.def}]}, {surface: Buach,
           lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
-      reverse: '''s billigs Buach isch do'
+      reverse: '''s billige Buach isch do'
   translations:
     en: The cheap book is here.
   provenance:
-    author: llm:claude@bar-gates-v1
+    author: llm:claude@bar-weak-763
     status: draft
 - id: s.u08.157
   node: bar.u08.vergessn
   gate: true
   forms:
     bar-Latn/moser:
-      text: '''s deitsches Buach isch do.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: deitsches, lexemes: [{lexeme: deitsch, base: true}, {lexeme: ns.dir}]}, {surface: Buach,
+      text: '''s deitsche Buach isch do.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: deitsche, lexemes: [{lexeme: deitsch, base: true}, {lexeme: fn.dir.def}]}, {surface: Buach,
           lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
-      reverse: '''s deitsches Buach isch do'
+      reverse: '''s deitsche Buach isch do'
   translations:
     en: The German book is here.
   provenance:
-    author: llm:claude@bar-gates-v1
+    author: llm:claude@bar-weak-763
     status: draft
 - id: s.u08.159
   node: bar.u08.vergessn
@@ -1452,6 +1508,109 @@ sentences:
     en: (Can't|Don't) you see (yourselves|each other|one another)?
   provenance:
     author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.u08.296
+  node: bar.u08.vergessn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I siach in liabm Hund.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: siach, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms.obl}]}, {surface: liabm, lexemes: [{lexeme: liab, surface: liab, base: true}, {lexeme: ms.obl.def, surface: m}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true},
+            {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I siach in liabm Hund
+  translations:
+    en: I (see|can see) the (kind|sweet|nice) dog.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u08.297
+  node: bar.u08.vergessn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I siach in jungn Bua.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: siach, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms.obl}]}, {surface: jungn, lexemes: [{lexeme: jung, surface: jung, base: true}, {lexeme: ms.obl.def, surface: n}]}, {surface: Bua, lexemes: [{lexeme: bua, base: true},
+            {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I siach in jungn Bua
+  translations:
+    en: I (see|can see) the young boy.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u08.298
+  node: bar.u08.vergessn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I siach in guatn Wein.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: siach, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms.obl}]}, {surface: guatn, lexemes: [{lexeme: guat, base: true}, {lexeme: ms.obl.def}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I siach in guatn Wein
+  translations:
+    en: I (see|can see) the good wine.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u08.299
+  node: bar.u08.vergessn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I bin bei der liabm Oma.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bei, lexeme: bei}, {surface: der,
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: liabm, lexemes: [{lexeme: liab, surface: liab, base: true}, {lexeme: fn.dat.def, surface: m}]}, {surface: Oma, lexemes: [{lexeme: oma,
+              base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: I bin bei der liabm Oma
+  translations:
+    en: (I am|I'm) (with|at) the (kind|sweet|nice) (grandmother|grandma|granny).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u08.300
+  node: bar.u08.vergessn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I bin bei der jungn Frau.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bei, lexeme: bei}, {surface: der,
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: jungn, lexemes: [{lexeme: jung, surface: jung, base: true}, {lexeme: fn.dat.def, surface: n}]}, {surface: Frau, lexemes: [{lexeme: frau,
+              base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: I bin bei der jungn Frau
+  translations:
+    en: (I am|I'm) with the young woman.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u08.301
+  node: bar.u08.vergessn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I bin in der guatn Bar.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexeme: in}, {surface: der,
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: guatn, lexemes: [{lexeme: guat, base: true}, {lexeme: fn.dat.def}]}, {surface: Bar, lexemes: [{lexeme: bar, base: true}, {lexeme: sg},
+            {lexeme: dat}]}]
+      reverse: I bin in der guatn Bar
+  translations:
+    en: (I am|I'm) in the good (bar|café|cafe).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u08.302
+  node: bar.u08.vergessn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mir hobm a deitsches Buach.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ns.dir}]}, {surface: deitsches, lexemes: [{lexeme: deitsch, base: true}, {lexeme: ns.dir}]}, {surface: Buach, lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Mir hobm a deitsches Buach
+  translations:
+    en: We have a German book.
+  provenance:
+    author: llm:claude@bar-weak-763
     status: draft
 stories:
 - id: bar.story.u08

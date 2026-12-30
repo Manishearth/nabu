@@ -551,13 +551,13 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di liabe Oma isch dert.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: liabe, lexemes: [{lexeme: liab, base: true}, {lexeme: fs.dir}]}, {surface: Oma, lexemes: [
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: liabe, lexemes: [{lexeme: liab, base: true}, {lexeme: fn.dir.def}]}, {surface: Oma, lexemes: [
             {lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
       reverse: Di liabe Oma isch dert
   translations:
     en: The (kind|sweet|nice) grandmother is (there|over there).
   provenance:
-    author: llm:claude@bar-gates-v1
+    author: llm:claude@bar-weak-763
     status: draft
 - id: s.cv02.46
   node: bar.cv02.liab
@@ -687,4 +687,163 @@ sentences:
     en: I am here with his child now.
   provenance:
     author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv02.59
+  node: bar.cv02.liab
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der olte Opa isch dert.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: olte, lexemes: [{lexeme: olt, surface: olt, base: true}, {lexeme: ms.nom.def, surface: e}]}, {surface: Opa,
+          lexemes: [{lexeme: opa, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
+      reverse: Der olte Opa isch dert
+  translations:
+    en: The old (grandfather|grandpa|granddad) is (there|over there).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cv02.60
+  node: bar.cv02.liab
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der liabe Hund isch dert.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: liabe, lexemes: [{lexeme: liab, surface: liab, base: true}, {lexeme: ms.nom.def, surface: e}]}, {surface: Hund,
+          lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
+      reverse: Der liabe Hund isch dert
+  translations:
+    en: The (kind|sweet|nice) dog is (there|over there).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cv02.61
+  node: bar.cv02.liab
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I siach in oltn Opa.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: siach, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms.obl}]}, {surface: oltn, lexemes: [{lexeme: olt, base: true}, {lexeme: ms.obl.def}]}, {surface: Opa, lexemes: [{lexeme: opa, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I siach in oltn Opa
+  translations:
+    en: I (see|can see) the old (grandfather|grandpa|granddad).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cv02.62
+  node: bar.cv02.liab
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mir sechn in liabm Hund.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sechn, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms.obl}]}, {surface: liabm, lexemes: [{lexeme: liab, surface: liab, base: true}, {lexeme: ms.obl.def, surface: m}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true},
+            {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Mir sechn in liabm Hund
+  translations:
+    en: We (see|can see) the (kind|sweet|nice) dog.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cv02.63
+  node: bar.cv02.liab
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mir sechn in jungn Bua.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sechn, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms.obl}]}, {surface: jungn, lexemes: [{lexeme: jung, surface: jung, base: true}, {lexeme: ms.obl.def, surface: n}]}, {surface: Bua, lexemes: [{lexeme: bua, base: true},
+            {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Mir sechn in jungn Bua
+  translations:
+    en: We (see|can see) the young boy.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cv02.64
+  node: bar.cv02.liab
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I bin bei der oltn Oma.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bei, lexeme: bei}, {surface: der,
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: oltn, lexemes: [{lexeme: olt, base: true}, {lexeme: fn.dat.def}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg},
+            {lexeme: dat}]}]
+      reverse: I bin bei der oltn Oma
+  translations:
+    en: (I am|I'm) (with|at) the old (grandmother|grandma|granny).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cv02.65
+  node: bar.cv02.liab
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Er isch bei der liabm Oma.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bei, lexeme: bei}, {surface: der,
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: liabm, lexemes: [{lexeme: liab, surface: liab, base: true}, {lexeme: fn.dat.def, surface: m}]}, {surface: Oma, lexemes: [{lexeme: oma,
+              base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Er isch bei der liabm Oma
+  translations:
+    en: (He is|He's) (with|at) the (kind|sweet|nice) (grandmother|grandma|granny).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cv02.66
+  node: bar.cv02.liab
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Er isch bei der jungn Frau.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bei, lexeme: bei}, {surface: der,
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs.dat}]}, {surface: jungn, lexemes: [{lexeme: jung, surface: jung, base: true}, {lexeme: fn.dat.def, surface: n}]}, {surface: Frau, lexemes: [{lexeme: frau,
+              base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Er isch bei der jungn Frau
+  translations:
+    en: (He is|He's) with the young woman.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cv02.67
+  node: bar.cv02.liab
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di oltn Leit sein dert.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: oltn, lexemes: [{lexeme: olt, base: true}, {lexeme: pl.def}, {lexeme: nom}]}, {surface: Leit, lexemes: [
+            {lexeme: leit, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dert, lexeme: dert}]
+      reverse: Di oltn Leit sein dert
+  translations:
+    en: The old people are (there|over there).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cv02.68
+  node: bar.cv02.liab
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di liabm Kinder sein dert.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: liabm, lexemes: [{lexeme: liab, surface: liab, base: true}, {lexeme: pl.def, surface: m}, {lexeme: nom}]},
+        {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dert, lexeme: dert}]
+      reverse: Di liabm Kinder sein dert
+  translations:
+    en: The (kind|sweet|nice) children are (there|over there).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cv02.69
+  node: bar.cv02.liab
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di jungn Leit sein dert.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: jungn, lexemes: [{lexeme: jung, surface: jung, base: true}, {lexeme: pl.def, surface: n}, {lexeme: nom}]},
+        {surface: Leit, lexemes: [{lexeme: leit, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dert, lexeme: dert}]
+      reverse: Di jungn Leit sein dert
+  translations:
+    en: The young people are (there|over there).
+  provenance:
+    author: llm:claude@bar-weak-763
     status: draft
