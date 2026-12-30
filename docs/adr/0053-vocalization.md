@@ -32,7 +32,8 @@ inline entry, is a `VocalizationSource` (`schemas/course-source.schema.json`):
 - `words`: each written word (the letters, and any marks the source writes) and its vocalized form;
 - `ambiguous`: words with several vocalizations (fa نه "no" and "nine"; apc كيفك *kifak* and
   *kifik*), with the candidates;
-- `uncertain`: words a reviewer should check first. These still have a best guess in `words`.
+- ~~`uncertain`: words a reviewer should check first.~~ Dropped 2026-12-30 (iwsfutcmd/katantra#22): nothing read it, and what is
+  only for a reviewer is in the language's notes/rules.md ("The vocalization: check first").
 
 **The compiler marks every word token (stage 2, `mark_vowels`).**
 - **Where the marks come from.** A token's own `vocalized` comes first; otherwise the

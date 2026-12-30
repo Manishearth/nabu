@@ -100,6 +100,10 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:sg.cons|after.class=construct-i (closed-first)"),
         ("gate.missing", "lexeme:sg.cons|after.class=construct-i (main)"),
     },
+    "mr": {
+        # The polite "you" said as "we" is: known of the language, not yet taught (#776).
+        ("track.closed-untaught", "closed-first never introduces the closed lexeme lexeme:apan.formal"),
+    },
 }
 TOOLS = {
     "fa": ["hazm", "icu"],

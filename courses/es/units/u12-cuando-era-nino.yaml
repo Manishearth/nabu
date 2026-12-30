@@ -212,7 +212,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: De niña, Abuela Cachita vivía en el campo, en Matanzas.
-      tokens: [{surface: De, lexeme: de, n: 1, head: 2, rel: case}, {surface: niña, lexemes: [{lexeme: niño, base: true, n: 2}, {lexeme: fem}, {lexeme: sg}]}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Cachita, lexeme: cachita}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 8}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 9, head: 10, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 10}]
+      tokens: [{surface: De, lexeme: de, n: 1, head: 2, rel: case}, {surface: niña, lexemes: [{lexeme: niño, base: true, n: 2, head: 5, rel: advcl}, {lexeme: fem}, {lexeme: sg}]}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Cachita, lexeme: cachita}, {surface: vivía, lexemes: [{lexeme: vivir, base: true, n: 5}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 8}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 9, head: 10, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 10}]
       reverse: |-
         De niña (Abuela|la abuela|mi abuela) Cachita vivía en el campo en Matanzas
         Cuando era niña (Abuela|la abuela|mi abuela) Cachita vivía en el campo en Matanzas
