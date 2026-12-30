@@ -7,6 +7,8 @@
   shapes are one letter, and one word's own quirk asks for no second word (#242).
 - Amended 2026-12-25 (last section, Proposed: the owner approved both points; how they are built is for review): two
   words may share a quirk, and an ending that writes nothing on words never without it has no gate (#242).
+- Amended 2026-12-30 (last section, Proposed; nothing of it is built): agreement, what a head marks, and order, as rules
+  with a memory of their own (§8's last step, #756).
 - Built (§8): step 1 (`nabu atoms`), steps 2 and 3 for chg (`rule:chg-linking-vowel`; every atom on two words of
   each track) and step 4 (atoms traced in core, `Realisation.allomorphs` and `Spelled.atoms`; each sentence's
   `atoms` in the bundles of the courses with gate sentences, then chg and jv, since every course, format 15); of §2, the fold's `supplied`,
@@ -470,3 +472,72 @@ slot whatever it costs would show more still on uz (7.2 and 6.0 before the new o
 much as the able one: some 30 words a month, most of them wrong.
 
 What is left of §8 is [#600](https://github.com/iwsfutcmd/nabu/issues/600).
+
+## Amendment of 2026-12-30 (Proposed; issue #756)
+
+§8's last step: the rules of phrases and of order. Drafted by a session and ruled on by nobody yet; the three questions at
+its end are the owner's. Nothing is built.
+
+**What is a rule here, and what is a word's own.** §1's line holds: what the data derives is a rule's, what an entry lists
+is the lexeme's. So
+
+| what a sentence needs | where it is stated | whose |
+|---|---|---|
+| the adjective takes its noun's gender | `phrase` role, `agrees` | a rule: `phrase:amod\|Gender` |
+| the verb takes its subject's person | `phrase` role, `marks` | a rule: `phrase:nsubj\|Person` |
+| a subject stands in the nominative | `phrase` role, `as` | a rule: `phrase:nsubj\|as` |
+| sk *s* takes the instrumental, bar *helfn* the dative | the entry's own case or `frame` | the word's: a part of the lexeme, as its gender is |
+| the case after the plural and the possessor (uz -lar-im-ga) | `on.outside` | a rule: `order:dat` |
+| the adjective before its noun | the role's `at` | a rule: `phrase:amod\|at` |
+| the verb second (bar), the verb last (uz) | nowhere | not taught as a rule until the merge states it (§4) |
+
+- **One atom a relation and a feature**, not a relation alone: a learner may have number right and gender wrong, and the
+  grade tells them apart already (`swappedValues`). Not one a value either: which ending says the feminine is the
+  ending's atom (`lexeme:fem`), and this one is that the noun decided it.
+- **No atom where nothing is at stake:** a role with no `at` (es *casa grande*, *gran casa*) teaches no order, and a feature
+  the dependent never shows differently teaches no agreement. `as` and `at` count only where a competitor would be
+  written otherwise (§4's "asked only where an orthography shows it").
+- **One language's clauses are one atom.** bar's two adjective clauses (the plural, which shows no gender, and the rest) both say the
+  adjective agrees; they are its range, as an ending's allomorphs are (the ruling of 2026-12-15).
+
+**What a new instance is** (the question #756 leaves to be settled). For an ending it is a word never seen with it. Here it is
+**a pair of words never seen together in that relation**: *a groaßer Hund* is new to one who has met *groaß* on *Haus* and
+*Hund* after *kloan*. Both words, and the ending itself, may be old: had they to be new too, a miss would not say
+which was missing.
+
+**Two instances establish it, of two different values.** Endings need only two hosts, for each ending is an atom of its own. A
+learner who always writes -a has two new feminine pairs right and knows nothing of agreement. So the second instance
+must take another value than the first: a feminine and a neuter, a *du* and a *sie*. One of the two may be the
+unmarked value, but not both. Each on a later date than the last, as ever.
+
+**Who gets the credit.** The dependent's or head's ending is credited as today. The phrase atom is credited beside it, on the
+same answer, where the learner supplied the ending and the pair was new. A miss is the phrase atom's only where the
+ending written is a real one of that feature with the wrong value (*kloans* for *kloaner* before *Hund*); an
+ending misspelled is the ending's miss. This changes no lexeme's credit.
+
+**Where it is asked.** In sentences only (§4): in gates, in composed sentences and in the typing of lessons. No build card and no
+card of its own.
+
+**What the gates hold already** (counted 2026-12-30 by a throwaway script in eleven courses, by track): of the 61 relations its tracks' lessons use, 42 have two new pairs of two endings in the gate
+sentences written for other targets. The 19 that do not are reflexive pronouns, predicates, auxiliaries, jv's honour (which the
+script does not read) and adjectives in es, hbo, apc and mr. The counts are rough, and low where a head cannot be found
+(next point), but they say that most of this costs
+no new sentence.
+
+**What stands in the way.** An instance is read off a sentence's heads, and agreement proves none: `findHeads` finds no
+`amod` in bar or mr and one in sk. Place proves those before their noun (`disagreements`, #770); an adjective after its
+noun (es, hbo, apc) must be stated in the source, or found by a rule not written yet. So the first step is heads,
+not cards.
+
+**Order of work**, once accepted: (1) an attributive adjective's and an article's head found by place in core, the rest
+stated, `nabu heads` listing every one that agrees and has none; (2) the atoms named in core and counted by `nabu atoms`;
+(3) the memory in `replayAtoms` and gates that test them, with sentences for what is short; (4) the planner's choice of
+composed sentences by them. The simulated learner of step 7 judges (3) and (4), as it did the endings.
+
+**For the owner:**
+
+1. Is an instance a new pair of words, the words and the ending themselves being old?
+2. Must the two instances take different values?
+3. Is the case a preposition or a verb asks for the word's own, learned with it, and no rule?
+
+The draft's answer to each is yes.
