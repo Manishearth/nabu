@@ -24,7 +24,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Každý deň chodím do práce.
-      tokens: [{surface: Každý, lexemes: [{lexeme: každý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg}]}, {surface: deň, lexemes: [{lexeme: deň, base: true}, {lexeme: acc.sg}]}, {surface: chodím, lexemes: [{lexeme: chodiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: práce, lexemes: [{lexeme: práca, base: true}, {lexeme: gen.sg}]}]
+      tokens: [{surface: Každý, lexemes: [{lexeme: každý, base: true}, {lexeme: ms.acc.inan}]}, {surface: deň, lexemes: [{lexeme: deň, base: true}, {lexeme: acc.sg}]}, {surface: chodím, lexemes: [{lexeme: chodiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: práce, lexemes: [{lexeme: práca, base: true}, {lexeme: gen.sg}]}]
       reverse: (Každý deň chodím do práce|Do práce chodím každý deň|Chodím do práce každý deň)
   translations:
     en: |-
@@ -75,7 +75,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Rád cestujem vlakom.
-      tokens: [{surface: Rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: cestujem, lexemes: [{lexeme: cestovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: vlakom, lexemes: [{lexeme: vlak, base: true}, {lexeme: ins.sg}]}]
+      tokens: [{surface: Rád, lexemes: [{lexeme: rád, base: true}, {lexeme: ms.nom}]}, {surface: cestujem, lexemes: [{lexeme: cestovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: vlakom, lexemes: [{lexeme: vlak, base: true}, {lexeme: ins.sg}]}]
       reverse: (Rád cestujem vlakom|Cestujem rád vlakom|Vlakom cestujem rád)
   translations:
     en: I like (travelling|traveling|to travel) by train.
@@ -104,7 +104,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vlak odíde o ôsmej.
-      tokens: [{surface: Vlak, lexemes: [{lexeme: vlak, base: true}, {lexeme: nom.sg}]}, {surface: odíde, lexemes: [{lexeme: odísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o}, {surface: ôsmej, lexemes: [{lexeme: ôsmy, base: true}, {lexeme: fem}, {lexeme: loc.sg}]}]
+      tokens: [{surface: Vlak, lexemes: [{lexeme: vlak, base: true}, {lexeme: nom.sg}]}, {surface: odíde, lexemes: [{lexeme: odísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o}, {surface: ôsmej, lexemes: [{lexeme: ôsmy, base: true}, {lexeme: fs.obl}]}]
       reverse: (Vlak odíde o ôsmej|O ôsmej odíde vlak)
   translations:
     en: The train (leaves|will leave|departs) at eight.
@@ -113,7 +113,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Cesta je dlhá.
-      tokens: [{surface: Cesta, lexemes: [{lexeme: cesta, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dlhá, lexemes: [{lexeme: dlhý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Cesta, lexemes: [{lexeme: cesta, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dlhá, lexemes: [{lexeme: dlhý, base: true}, {lexeme: fs.nom}]}]
       reverse: Cesta je dlhá
   translations:
     en: The (journey|way|trip) is long.
@@ -198,7 +198,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Veď je to len rozprávka.
-      tokens: [{surface: Veď, lexeme: veď}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: len, lexeme: len}, {surface: rozprávka, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Veď, lexeme: veď}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: len, lexeme: len}, {surface: rozprávka, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: nom.sg}]}]
       reverse: Veď je to len rozprávka
   translations:
     en: (But|After all) (it's|it is) only a (story|tale|fairy tale).
@@ -218,7 +218,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Počasie je zlé.
-      tokens: [{surface: Počasie, lexemes: [{lexeme: počasie, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zlé, lexemes: [{lexeme: zlý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Počasie, lexemes: [{lexeme: počasie, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zlé, lexemes: [{lexeme: zlý, base: true}, {lexeme: ns.dir}]}]
       reverse: Počasie je zlé
   translations:
     en: The weather is bad.
@@ -276,7 +276,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Všetko dobré do tretice!
-      tokens: [{surface: Všetko, lexemes: [{lexeme: všetok, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: dobré, lexemes: [{lexeme: dobrý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: do, lexeme: do}, {surface: tretice, lexemes: [{lexeme: tretica, base: true}, {lexeme: gen.sg}]}]
+      tokens: [{surface: Všetko, lexemes: [{lexeme: všetok, base: true}, {lexeme: ns.dir}]}, {surface: dobré, lexemes: [{lexeme: dobrý, base: true}, {lexeme: ns.dir}]}, {surface: do, lexeme: do}, {surface: tretice, lexemes: [{lexeme: tretica, base: true}, {lexeme: gen.sg}]}]
       reverse: Všetko dobré do tretice
   translations:
     en: |-
@@ -296,8 +296,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je dlhý tunel.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dlhý,
-          lexemes: [{lexeme: dlhý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: tunel, lexemes: [{lexeme: tunel, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dlhý,
+          lexemes: [{lexeme: dlhý, base: true}, {lexeme: ms.nom}]}, {surface: tunel, lexemes: [{lexeme: tunel, base: true}, {lexeme: nom.sg}]}]
       reverse: |-
         (To je dlhý tunel|Je to dlhý tunel)
         Toto je dlhý tunel
@@ -495,7 +495,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím dlhé cesty.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dlhé, lexemes: [{lexeme: dlhý, surface: dlh, base: true}, {lexeme: fem}, {lexeme: acc.pl,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dlhé, lexemes: [{lexeme: dlhý, surface: dlh, base: true}, {lexeme: fn.dir.pl,
               surface: é}]}, {surface: cesty, lexemes: [{lexeme: cesta, surface: cest, base: true}, {lexeme: acc.pl, surface: y}]}]
       reverse: Vidím dlhé cesty
   translations:
@@ -522,8 +522,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím dlhý tunel.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dlhý, lexemes: [{lexeme: dlhý, surface: dlh, base: true}, {lexeme: masc}, {lexeme: inan},
-            {lexeme: acc.sg, surface: ý}]}, {surface: tunel, lexemes: [{lexeme: tunel, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dlhý, lexemes: [{lexeme: dlhý, surface: dlh, base: true}, {lexeme: ms.acc.inan, surface: ý}]}, {surface: tunel, lexemes: [{lexeme: tunel, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím dlhý tunel
   translations:
     en: I (see|can see) the long tunnel.
@@ -963,7 +962,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím každú knihu.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: každú, lexemes: [{lexeme: každý, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: každú, lexemes: [{lexeme: každý, base: true}, {lexeme: fs.acc}]}, {surface: knihu,
           lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím každú knihu
   translations:
@@ -977,8 +976,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hľadám každú knihu.
-      tokens: [{surface: Hľadám, lexemes: [{lexeme: hľadať, surface: Hľad, base: true}, {lexeme: pres, surface: á}, {lexeme: 1sg, surface: m}]}, {surface: každú, lexemes: [{lexeme: každý, base: true}, {lexeme: fem},
-            {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Hľadám, lexemes: [{lexeme: hľadať, surface: Hľad, base: true}, {lexeme: pres, surface: á}, {lexeme: 1sg, surface: m}]}, {surface: každú, lexemes: [{lexeme: každý, base: true}, {lexeme: fs.acc}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Hľadám každú knihu
   translations:
     en: (I'm|I am) looking for every book.
@@ -991,8 +989,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem každú knihu.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: každú, lexemes: [{lexeme: každý, base: true}, {lexeme: fem},
-            {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: každú, lexemes: [{lexeme: každý, base: true}, {lexeme: fs.acc}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Chcem každú knihu
   translations:
     en: I want every book.
@@ -1005,7 +1002,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím každú izbu.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: každú, lexemes: [{lexeme: každý, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: izbu,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: každú, lexemes: [{lexeme: každý, base: true}, {lexeme: fs.acc}]}, {surface: izbu,
           lexemes: [{lexeme: izba, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím každú izbu
   translations:
@@ -1260,7 +1257,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Za starých časov išlo teda vajce na vandrovku a stretlo tam raka.
-          tokens: [{surface: Za, lexeme: za}, {surface: starých, lexemes: [{lexeme: starý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: gen.pl}]}, {surface: časov, lexemes: [{lexeme: čas, base: true}, {lexeme: gen.pl}]}, {surface: išlo, lexemes: [{lexeme: ísť, base: true, n: 4}, {lexeme: pst.n}]}, {surface: teda, lexeme: teda}, {surface: vajce, lexemes: [{lexeme: vajce, base: true, n: 6, head: 4, rel: nsubj}, {lexeme: nom.sg}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}, {surface: a, lexeme: a}, {surface: stretlo, lexemes: [{lexeme: stretnúť, base: true}, {lexeme: pst.n}]}, {surface: tam, lexeme: tam}, {surface: raka, lexemes: [{lexeme: rak, base: true}, {lexeme: acc.sg}]}]
+          tokens: [{surface: Za, lexeme: za}, {surface: starých, lexemes: [{lexeme: starý, base: true}, {lexeme: pl.obl}]}, {surface: časov, lexemes: [{lexeme: čas, base: true}, {lexeme: gen.pl}]}, {surface: išlo, lexemes: [{lexeme: ísť, base: true, n: 4}, {lexeme: pst.n}]}, {surface: teda, lexeme: teda}, {surface: vajce, lexemes: [{lexeme: vajce, base: true, n: 6, head: 4, rel: nsubj}, {lexeme: nom.sg}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}, {surface: a, lexeme: a}, {surface: stretlo, lexemes: [{lexeme: stretnúť, base: true}, {lexeme: pst.n}]}, {surface: tam, lexeme: tam}, {surface: raka, lexemes: [{lexeme: rak, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: In the old days an egg went off wandering, and there it met a crayfish.
   - line:
@@ -1288,7 +1285,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: „A veď ani ja nechcem byť horší od teba; pôjdem i ja!“
-          tokens: [{surface: A, lexeme: a}, {surface: veď, lexeme: veď}, {surface: ani, lexeme: ani, n: 3, head: 4, rel: advmod}, {surface: ja, lexemes: [{lexeme: ja, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true, n: 5}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: byť, lexemes: [{lexeme: byť, base: true}, {lexeme: inf}]}, {surface: horší, lexemes: [{lexeme: zlý, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: od, lexeme: od}, {surface: teba, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: gen}]}, {surface: pôjdem, lexemes: [{lexeme: ísť, base: true, n: 10}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: i, lexeme: i, n: 11, head: 12, rel: advmod}, {surface: ja, lexemes: [{lexeme: ja, base: true, n: 12, head: 10, rel: nsubj}, {lexeme: nom}]}]
+          tokens: [{surface: A, lexeme: a}, {surface: veď, lexeme: veď}, {surface: ani, lexeme: ani, n: 3, head: 4, rel: advmod}, {surface: ja, lexemes: [{lexeme: ja, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true, n: 5}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: byť, lexemes: [{lexeme: byť, base: true}, {lexeme: inf}]}, {surface: horší, lexemes: [{lexeme: zlý, base: true}, {lexeme: cmp}, {lexeme: ms.nom}]}, {surface: od, lexeme: od}, {surface: teba, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: gen}]}, {surface: pôjdem, lexemes: [{lexeme: ísť, base: true, n: 10}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: i, lexeme: i, n: 11, head: 12, rel: advmod}, {surface: ja, lexemes: [{lexeme: ja, base: true, n: 12, head: 10, rel: nsubj}, {lexeme: nom}]}]
       translations:
         en: '"Well, I don''t want to be worse than you either; I''ll come too!"'
   - choose:
@@ -1303,7 +1300,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Už teda boli dvaja a bolo im hneď smelšie.
-          tokens: [{surface: Už, lexeme: už}, {surface: teda, lexeme: teda}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: dvaja, lexemes: [{lexeme: dva, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}, {surface: a, lexeme: a}, {surface: bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: im, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Plur}}, {lexeme: dat}]}, {surface: hneď, lexeme: hneď}, {surface: smelšie, lexemes: [{lexeme: smelo, base: true}, {lexeme: cmp}]}]
+          tokens: [{surface: Už, lexeme: už}, {surface: teda, lexeme: teda}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: dvaja, lexemes: [{lexeme: dva, base: true}, {lexeme: mp.nom.anim}]}, {surface: a, lexeme: a}, {surface: bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: im, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Plur}}, {lexeme: dat}]}, {surface: hneď, lexeme: hneď}, {surface: smelšie, lexemes: [{lexeme: smelo, base: true}, {lexeme: cmp}]}]
       translations:
         en: So now there were two of them, and at once they felt braver.
   - line:
@@ -1329,14 +1326,14 @@ stories:
       forms:
         sk-Latn/standard:
           text: „A vy že kde?“ rečie táto.
-          tokens: [{surface: A, lexeme: a}, {surface: vy, lexemes: [{lexeme: vy, base: true}, {lexeme: nom}]}, {surface: že, lexeme: že.part}, {surface: kde, lexeme: kde}, {surface: rečie, lexemes: [{lexeme: riecť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+          tokens: [{surface: A, lexeme: a}, {surface: vy, lexemes: [{lexeme: vy, base: true}, {lexeme: nom}]}, {surface: že, lexeme: že.part}, {surface: kde, lexeme: kde}, {surface: rečie, lexemes: [{lexeme: riecť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fs.nom}]}]
       translations:
         en: '"And where are you going?" says she.'
   - line:
       forms:
         sk-Latn/standard:
           text: „My ideme na vandrovku; poď, budeme traja.“
-          tokens: [{surface: My, lexemes: [{lexeme: my, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: ideme, lexemes: [{lexeme: ísť, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}, {surface: poď, lexemes: [{lexeme: poď, base: true}, {lexeme: imp.2sg}]}, {surface: budeme, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: traja, lexemes: [{lexeme: tri, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}]
+          tokens: [{surface: My, lexemes: [{lexeme: my, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: ideme, lexemes: [{lexeme: ísť, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}, {surface: poď, lexemes: [{lexeme: poď, base: true}, {lexeme: imp.2sg}]}, {surface: budeme, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: traja, lexemes: [{lexeme: tri, base: true}, {lexeme: mp.nom.anim}]}]
       translations:
         en: '"We''re going off wandering; come, there''ll be three of us."'
   - line:
@@ -1344,7 +1341,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Kačica pristala; už boli traja.
-          tokens: [{surface: Kačica, lexemes: [{lexeme: kačica, base: true}, {lexeme: nom.sg}]}, {surface: pristala, lexemes: [{lexeme: pristať, base: true}, {lexeme: pst.f}]}, {surface: už, lexeme: už}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: traja, lexemes: [{lexeme: tri, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}]
+          tokens: [{surface: Kačica, lexemes: [{lexeme: kačica, base: true}, {lexeme: nom.sg}]}, {surface: pristala, lexemes: [{lexeme: pristať, base: true}, {lexeme: pst.f}]}, {surface: už, lexeme: už}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: traja, lexemes: [{lexeme: tri, base: true}, {lexeme: mp.nom.anim}]}]
       translations:
         en: The duck agreed; now there were three of them.
   - choose:
@@ -1359,7 +1356,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Všetko dobré do tretice!
-          tokens: [{surface: Všetko, lexemes: [{lexeme: všetok, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: dobré, lexemes: [{lexeme: dobrý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: do, lexeme: do}, {surface: tretice, lexemes: [{lexeme: tretica, base: true}, {lexeme: gen.sg}]}]
+          tokens: [{surface: Všetko, lexemes: [{lexeme: všetok, base: true}, {lexeme: ns.dir}]}, {surface: dobré, lexemes: [{lexeme: dobrý, base: true}, {lexeme: ns.dir}]}, {surface: do, lexeme: do}, {surface: tretice, lexemes: [{lexeme: tretica, base: true}, {lexeme: gen.sg}]}]
       translations:
         en: All good things come in threes!
 scenarios:

@@ -61,8 +61,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tatry sú vysoké.
-      tokens: [{surface: Tatry, lexemes: [{lexeme: tatry, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: vysoké, lexemes: [
-            {lexeme: vysoký, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Tatry, lexemes: [{lexeme: tatry, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: vysoké, lexemes: [{lexeme: vysoký, base: true}, {lexeme: fn.dir.pl}]}]
       reverse: Tatry sú vysoké
   translations:
     en: |-
@@ -92,7 +91,7 @@ sentences:
     sk-Latn/standard:
       text: Hora je veľmi vysoká.
       tokens: [{surface: Hora, lexemes: [{lexeme: hora, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi},
-        {surface: vysoká, lexemes: [{lexeme: vysoký, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+        {surface: vysoká, lexemes: [{lexeme: vysoký, base: true}, {lexeme: fs.nom}]}]
       reverse: Hora je veľmi vysoká
   translations:
     en: The mountain is very high.
@@ -118,7 +117,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Aké je počasie?
-      tokens: [{surface: Aké, lexemes: [{lexeme: aký, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: počasie,
+      tokens: [{surface: Aké, lexemes: [{lexeme: aký, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: počasie,
           lexemes: [{lexeme: počasie, base: true}, {lexeme: nom.sg}]}]
       reverse: Aké je počasie
   translations:
@@ -235,9 +234,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hotel je drahý, chata je lacnejšia.
-      tokens: [{surface: Hotel, lexemes: [{lexeme: hotel, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: drahý, lexemes: [
-            {lexeme: drahý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: chata, lexemes: [{lexeme: chata, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť,
-              base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacnejšia, lexemes: [{lexeme: lacný, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Hotel, lexemes: [{lexeme: hotel, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: drahý, lexemes: [{lexeme: drahý, base: true}, {lexeme: ms.nom}]}, {surface: chata, lexemes: [{lexeme: chata, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť,
+              base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacnejšia, lexemes: [{lexeme: lacný, base: true}, {lexeme: cmp}, {lexeme: fs.nom}]}]
       reverse: Hotel je drahý chata je lacnejšia
   translations:
     en: The hotel is expensive, the cabin is cheaper.
@@ -252,8 +250,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Som unavený, ale rád.
-      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]},
-        {surface: ale, lexeme: ale}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: ms.nom}]},
+        {surface: ale, lexeme: ale}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: ms.nom}]}]
       reverse: Som unavený ale rád
   translations:
     en: |-
@@ -267,8 +265,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Učitelia sú unavení.
-      tokens: [{surface: Učitelia, lexemes: [{lexeme: učiteľ, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: unavení, lexemes: [
-            {lexeme: unavený, surface: unaven, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: í}]}]
+      tokens: [{surface: Učitelia, lexemes: [{lexeme: učiteľ, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: unavení, lexemes: [{lexeme: unavený, surface: unaven, base: true}, {lexeme: mp.nom.anim, surface: í}]}]
       reverse: Učitelia sú unavení
   translations:
     en: The teachers are tired.
@@ -281,7 +278,7 @@ sentences:
     sk-Latn/standard:
       text: Lucka je dnes unavenejšia.
       tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dnes, lexeme: dnes},
-        {surface: unavenejšia, lexemes: [{lexeme: unavený, surface: unaven, base: true}, {lexeme: cmp, surface: ejš}, {lexeme: fem}, {lexeme: nom.sg, surface: ia}]}]
+        {surface: unavenejšia, lexemes: [{lexeme: unavený, surface: unaven, base: true}, {lexeme: cmp, surface: ejš}, {lexeme: fs.nom, surface: ia}]}]
       reverse: Lucka je dnes unavenejšia
   translations:
     en: Lucka is more tired today.
@@ -492,7 +489,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Modrejšie lopty sú tu.
-      tokens: [{surface: Modrejšie, lexemes: [{lexeme: modrý, surface: Modr, base: true}, {lexeme: cmp, surface: ejš}, {lexeme: fem}, {lexeme: nom.pl, surface: ie}]}, {surface: lopty, lexemes: [{lexeme: lopta,
+      tokens: [{surface: Modrejšie, lexemes: [{lexeme: modrý, surface: Modr, base: true}, {lexeme: cmp, surface: ejš}, {lexeme: fn.dir.pl, surface: ie}]}, {surface: lopty, lexemes: [{lexeme: lopta,
               surface: lopt, base: true}, {lexeme: nom.pl, surface: y}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Modrejšie lopty sú tu
   translations:
@@ -548,7 +545,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je päť liet.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
         {surface: liet, lexemes: [{lexeme: leto, base: true}, {lexeme: gen.pl}]}]
       reverse: To je päť liet
   translations:
@@ -645,7 +642,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dobrí bratia sú tu.
-      tokens: [{surface: Dobrí, lexemes: [{lexeme: dobrý, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}, {surface: bratia, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: nom.pl,
+      tokens: [{surface: Dobrí, lexemes: [{lexeme: dobrý, base: true}, {lexeme: mp.nom.anim}]}, {surface: bratia, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: nom.pl,
               surface: ia}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Dobrí bratia sú tu
   translations:
@@ -659,7 +656,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Iní bratia sú tu.
-      tokens: [{surface: Iní, lexemes: [{lexeme: iný, surface: In, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: í}]}, {surface: bratia, lexemes: [{lexeme: brat, surface: brat,
+      tokens: [{surface: Iní, lexemes: [{lexeme: iný, surface: In, base: true}, {lexeme: mp.nom.anim, surface: í}]}, {surface: bratia, lexemes: [{lexeme: brat, surface: brat,
               base: true}, {lexeme: nom.pl, surface: ia}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Iní bratia sú tu
   translations:
@@ -673,7 +670,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Milí bratia sú tu.
-      tokens: [{surface: Milí, lexemes: [{lexeme: milý, surface: Mil, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: í}]}, {surface: bratia, lexemes: [{lexeme: brat, surface: brat,
+      tokens: [{surface: Milí, lexemes: [{lexeme: milý, surface: Mil, base: true}, {lexeme: mp.nom.anim, surface: í}]}, {surface: bratia, lexemes: [{lexeme: brat, surface: brat,
               base: true}, {lexeme: nom.pl, surface: ia}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Milí bratia sú tu
   translations:
@@ -728,7 +725,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Modrejšia lopta je tu.
-      tokens: [{surface: Modrejšia, lexemes: [{lexeme: modrý, surface: Modr, base: true}, {lexeme: cmp, surface: ejš}, {lexeme: fem}, {lexeme: nom.sg, surface: ia}]}, {surface: lopta, lexemes: [{lexeme: lopta,
+      tokens: [{surface: Modrejšia, lexemes: [{lexeme: modrý, surface: Modr, base: true}, {lexeme: cmp, surface: ejš}, {lexeme: fs.nom, surface: ia}]}, {surface: lopta, lexemes: [{lexeme: lopta,
               surface: lopt, base: true}, {lexeme: nom.sg, surface: a}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: Modrejšia lopta je tu
   translations:
@@ -742,7 +739,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lacnejšie auto je tu.
-      tokens: [{surface: Lacnejšie, lexemes: [{lexeme: lacný, surface: Lacn, base: true}, {lexeme: cmp, surface: ejš}, {lexeme: neut}, {lexeme: nom.sg, surface: ie}]}, {surface: auto, lexemes: [{lexeme: auto,
+      tokens: [{surface: Lacnejšie, lexemes: [{lexeme: lacný, surface: Lacn, base: true}, {lexeme: cmp, surface: ejš}, {lexeme: ns.dir, surface: ie}]}, {surface: auto, lexemes: [{lexeme: auto,
               base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: Lacnejšie auto je tu
   translations:
@@ -756,7 +753,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lacnejší byt je tu.
-      tokens: [{surface: Lacnejší, lexemes: [{lexeme: lacný, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]},
+      tokens: [{surface: Lacnejší, lexemes: [{lexeme: lacný, base: true}, {lexeme: cmp}, {lexeme: ms.nom}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]},
         {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: Lacnejší byt je tu
   translations:
@@ -770,8 +767,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím najvýbornejšiu polievku.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: najvýbornejšiu, lexemes: [{lexeme: výborný, base: true}, {lexeme: sup}, {lexeme: fem},
-            {lexeme: acc.sg}]}, {surface: polievku, lexemes: [{lexeme: polievka, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: najvýbornejšiu, lexemes: [{lexeme: výborný, base: true}, {lexeme: sup}, {lexeme: fs.acc}]}, {surface: polievku, lexemes: [{lexeme: polievka, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím najvýbornejšiu polievku
   translations:
     en: I (see|can see) the most delicious soup.
@@ -784,8 +780,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím najútulnejšiu izbu.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: najútulnejšiu, lexemes: [{lexeme: útulný, base: true}, {lexeme: sup}, {lexeme: fem}, {
-              lexeme: acc.sg}]}, {surface: izbu, lexemes: [{lexeme: izba, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: najútulnejšiu, lexemes: [{lexeme: útulný, base: true}, {lexeme: sup}, {lexeme: fs.acc}]}, {surface: izbu, lexemes: [{lexeme: izba, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím najútulnejšiu izbu
   translations:
     en: I (see|can see) the cosiest room.
@@ -798,8 +793,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem najbielejšiu knihu.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: najbielejšiu, lexemes: [{lexeme: biely, base: true}, {lexeme: sup},
-            {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]}, {surface: najbielejšiu, lexemes: [{lexeme: biely, base: true}, {lexeme: sup}, {lexeme: fs.acc}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Chcem najbielejšiu knihu
   translations:
     en: I want the whitest book.
@@ -896,7 +890,7 @@ sentences:
     sk-Latn/standard:
       text: Lucka je tak unavená!
       tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tak, lexeme: tak},
-        {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+        {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fs.nom}]}]
       reverse: Lucka je tak unavená
   translations:
     en: Lucka is so tired!
@@ -1326,7 +1320,7 @@ sentences:
     sk-Latn/standard:
       text: Mama je trochu unavená.
       tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: trochu, lexeme: trochu},
-        {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+        {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fs.nom}]}]
       reverse: Mama je trochu unavená
   translations:
     en: (Mum|Mom) is a little tired.
@@ -1340,7 +1334,7 @@ sentences:
     sk-Latn/standard:
       text: Otec je trochu unavený.
       tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: trochu, lexeme: trochu},
-        {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}]
+        {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: ms.nom}]}]
       reverse: Otec je trochu unavený
   translations:
     en: Dad is a little tired.
@@ -1354,7 +1348,7 @@ sentences:
     sk-Latn/standard:
       text: Babka je trochu unavená.
       tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: trochu, lexeme: trochu},
-        {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+        {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fs.nom}]}]
       reverse: Babka je trochu unavená
   translations:
     en: Grandma is a little tired.
@@ -1368,7 +1362,7 @@ sentences:
     sk-Latn/standard:
       text: Dedko je trochu unavený.
       tokens: [{surface: Dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: trochu, lexeme: trochu},
-        {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}]
+        {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: ms.nom}]}]
       reverse: Dedko je trochu unavený
   translations:
     en: Grandpa is a little tired.
@@ -1396,7 +1390,7 @@ sentences:
     sk-Latn/standard:
       text: Mama je veľmi unavená.
       tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi},
-        {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+        {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fs.nom}]}]
       reverse: Mama je veľmi unavená
   translations:
     en: (Mum|Mom) is very tired.
@@ -1410,7 +1404,7 @@ sentences:
     sk-Latn/standard:
       text: Otec je veľmi unavený.
       tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi},
-        {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}]
+        {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: ms.nom}]}]
       reverse: Otec je veľmi unavený
   translations:
     en: Dad is very tired.
@@ -1424,7 +1418,7 @@ sentences:
     sk-Latn/standard:
       text: Babka je veľmi unavená.
       tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi},
-        {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+        {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fs.nom}]}]
       reverse: Babka je veľmi unavená
   translations:
     en: Grandma is very tired.
@@ -1438,7 +1432,7 @@ sentences:
     sk-Latn/standard:
       text: Dedko je veľmi unavený.
       tokens: [{surface: Dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi},
-        {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}]
+        {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: ms.nom}]}]
       reverse: Dedko je veľmi unavený
   translations:
     en: Grandpa is very tired.
@@ -1754,8 +1748,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Jeseň je krásna.
-      tokens: [{surface: Jeseň, lexemes: [{lexeme: jeseň, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: krásna, lexemes: [
-            {lexeme: krásny, surface: krásn, base: true}, {lexeme: fem}, {lexeme: nom.sg, surface: a}]}]
+      tokens: [{surface: Jeseň, lexemes: [{lexeme: jeseň, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: krásna, lexemes: [{lexeme: krásny, surface: krásn, base: true}, {lexeme: fs.nom, surface: a}]}]
       reverse: Jeseň je krásna
   translations:
     en: (The )?autumn is beautiful.
@@ -1810,7 +1803,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka rada cestuje.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: rada, lexemes: [{lexeme: rád, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: cestuje, lexemes: [
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: rada, lexemes: [{lexeme: rád, base: true}, {lexeme: fs.nom}]}, {surface: cestuje, lexemes: [
             {lexeme: cestovať, surface: cestuj, base: true}, {lexeme: pres, surface: e}, {lexeme: 3sg}]}]
       reverse: Lucka rada cestuje
   translations:
@@ -1976,7 +1969,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Aké bude počasie?
-          tokens: [{surface: Aké, lexemes: [{lexeme: aký, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: bude, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: počasie,
+          tokens: [{surface: Aké, lexemes: [{lexeme: aký, base: true}, {lexeme: ns.dir}]}, {surface: bude, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: počasie,
               lexemes: [{lexeme: počasie, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: What will the weather be like?
@@ -1986,7 +1979,7 @@ stories:
         sk-Latn/standard:
           text: Bude pršať, ale to nič.
           tokens: [{surface: Bude, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: pršať, lexemes: [{lexeme: pršať, base: true}, {lexeme: inf}]}, {surface: ale, lexeme: ale},
-            {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: nom}]}]
+            {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: nom}]}]
       translations:
         en: It will rain, but that's nothing.
   - choose:

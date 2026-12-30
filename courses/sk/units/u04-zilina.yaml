@@ -9,7 +9,7 @@ nodes:
 - {id: sk.u04.mesto, kind: lesson, introduces: ['lexeme:mesto', 'lexeme:žilina', 'lexeme:námestie', 'lexeme:ulica', 'lexeme:obchod', 'lexeme:kaviareň']}
 - {id: sk.u04.mnozne, kind: lesson, introduces: ['lexeme:nom.pl', 'lexeme:3pl']}
 - {id: sk.u04.praca, kind: lesson, introduces: ['lexeme:zdravotný', 'lexeme:sestra', 'lexeme:elektrikár', 'lexeme:vodič', 'lexeme:učiteľ', 'lexeme:učiteľka', 'lexeme:lekár', 'lexeme:lekárka', 'lexeme:2pl']}
-- {id: sk.u04.muzi, kind: lesson, introduces: ['lexeme:študent', 'lexeme:dobrý', 'lexeme:anim', 'lexeme:študentka', 'lexeme:kamarát', 'lexeme:kamarátka', 'lexeme:žiak']}
+- {id: sk.u04.muzi, kind: lesson, introduces: ['lexeme:študent', 'lexeme:dobrý', 'lexeme:študentka', 'lexeme:kamarát', 'lexeme:kamarátka', 'lexeme:žiak', 'lexeme:mp.nom.anim']}
 - {id: sk.u04.pocet, kind: lesson, introduces: ['lexeme:mať', 'lexeme:nemocnica', 'lexeme:park', 'lexeme:kostol', 'lexeme:škola', 'lexeme:univerzita']}
 - {id: sk.u04.story, kind: story}
 sentences:
@@ -18,7 +18,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Žilina je pekné mesto.
-      tokens: [{surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pekné, lexemes: [{lexeme: pekný, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pekné, lexemes: [{lexeme: pekný, base: true}, {lexeme: ns.dir}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: nom.sg}]}]
       reverse: Žilina je pekné mesto
   translations:
     en: Žilina is a (nice|lovely|pretty) (town|city).
@@ -38,7 +38,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je stará ulica.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stará, lexemes: [{lexeme: starý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: ulica, lexemes: [{lexeme: ulica, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stará, lexemes: [{lexeme: starý, base: true}, {lexeme: fs.nom}]}, {surface: ulica, lexemes: [{lexeme: ulica, base: true}, {lexeme: nom.sg}]}]
       reverse: |-
         (To je|Je to) stará ulica
         Toto je stará ulica
@@ -69,7 +69,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Námestie je veľké a krásne.
-      tokens: [{surface: Námestie, lexemes: [{lexeme: námestie, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľké, lexemes: [{lexeme: veľký, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: krásne, lexemes: [{lexeme: krásny, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Námestie, lexemes: [{lexeme: námestie, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľké, lexemes: [{lexeme: veľký, base: true}, {lexeme: ns.dir}]}, {surface: a, lexeme: a}, {surface: krásne, lexemes: [{lexeme: krásny, base: true}, {lexeme: ns.dir}]}]
       reverse: Námestie je veľké a krásne
   translations:
     en: The square is (big|large) and beautiful.
@@ -89,7 +89,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ulice sú staré.
-      tokens: [{surface: Ulice, lexemes: [{lexeme: ulica, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: staré, lexemes: [{lexeme: starý, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Ulice, lexemes: [{lexeme: ulica, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: staré, lexemes: [{lexeme: starý, base: true}, {lexeme: fn.dir.pl}]}]
       reverse: Ulice sú staré
   translations:
     en: The streets are old.
@@ -98,7 +98,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To sú nové domy.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: nové, lexemes: [{lexeme: nový, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: nové, lexemes: [{lexeme: nový, base: true}, {lexeme: mp.dir.inan}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]}]
       reverse: (To sú|Sú to) nové domy
   translations:
     en: (Those|These|They) are new houses.
@@ -118,7 +118,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mestá sú veľké.
-      tokens: [{surface: Mestá, lexemes: [{lexeme: mesto, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: veľké, lexemes: [{lexeme: veľký, base: true}, {lexeme: neut}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Mestá, lexemes: [{lexeme: mesto, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: veľké, lexemes: [{lexeme: veľký, base: true}, {lexeme: fn.dir.pl}]}]
       reverse: Mestá sú veľké
   translations:
     en: (The towns|The cities|Towns|Cities) are (big|large).
@@ -127,7 +127,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Izby sú malé, ale útulné.
-      tokens: [{surface: Izby, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: malé, lexemes: [{lexeme: malý, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: ale, lexeme: ale}, {surface: útulné, lexemes: [{lexeme: útulný, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Izby, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: malé, lexemes: [{lexeme: malý, base: true}, {lexeme: fn.dir.pl}]}, {surface: ale, lexeme: ale}, {surface: útulné, lexemes: [{lexeme: útulný, base: true}, {lexeme: fn.dir.pl}]}]
       reverse: Izby sú malé ale útulné
   translations:
     en: The rooms are (small|little) but (cosy|cozy).
@@ -136,7 +136,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka je zdravotná sestra.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zdravotná, lexemes: [{lexeme: zdravotný, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zdravotná, lexemes: [{lexeme: zdravotný, base: true}, {lexeme: fs.nom}]}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
       reverse: Lucka je zdravotná sestra
   translations:
     en: Lucka is a nurse.
@@ -216,7 +216,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To sú dobrí študenti.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dobrí, lexemes: [{lexeme: dobrý, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}, {surface: študenti, lexemes: [{lexeme: študent, base: true}, {lexeme: nom.pl}]}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dobrí, lexemes: [{lexeme: dobrý, base: true}, {lexeme: mp.nom.anim}]}, {surface: študenti, lexemes: [{lexeme: študent, base: true}, {lexeme: nom.pl}]}]
       reverse: (To sú|Sú to) dobrí študenti
   translations:
     en: (They're|They are|Those are|These are) good students.
@@ -252,7 +252,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka a Tereza sú dobré kamarátky.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dobré, lexemes: [{lexeme: dobrý, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: kamarátky, lexemes: [{lexeme: kamarátka, base: true}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dobré, lexemes: [{lexeme: dobrý, base: true}, {lexeme: fn.dir.pl}]}, {surface: kamarátky, lexemes: [{lexeme: kamarátka, base: true}, {lexeme: nom.pl}]}]
       reverse: Lucka a Tereza sú dobré kamarátky
   translations:
     en: Lucka and Tereza are good friends.
@@ -261,7 +261,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Žilina má dve nemocnice.
-      tokens: [{surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: nemocnice, lexemes: [{lexeme: nemocnica, base: true}, {lexeme: acc.pl}]}]
+      tokens: [{surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fn.dir.pl}]}, {surface: nemocnice, lexemes: [{lexeme: nemocnica, base: true}, {lexeme: acc.pl}]}]
       reverse: Žilina má dve nemocnice
   translations:
     en: Žilina has two hospitals.
@@ -270,7 +270,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám tri izby.
-      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tri, lexemes: [{lexeme: tri, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: izby, lexemes: [{lexeme: izba, base: true}, {lexeme: acc.pl}]}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tri, lexemes: [{lexeme: tri, base: true}, {lexeme: fn.dir.pl}]}, {surface: izby, lexemes: [{lexeme: izba, base: true}, {lexeme: acc.pl}]}]
       reverse: (Mám|Ja mám) tri izby
   translations:
     en: I have three rooms.
@@ -279,7 +279,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tu sú dva obchody.
-      tokens: [{surface: Tu, lexeme: tu}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dva, lexemes: [{lexeme: dva, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}, {surface: obchody, lexemes: [{lexeme: obchod, base: true}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Tu, lexeme: tu}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dva, lexemes: [{lexeme: dva, base: true}, {lexeme: mp.dir.inan}]}, {surface: obchody, lexemes: [{lexeme: obchod, base: true}, {lexeme: nom.pl}]}]
       reverse: (Tu sú dva obchody|Dva obchody sú tu)
   translations:
     en: (Here are|There are) two (shops|stores).
@@ -288,7 +288,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dvaja lekári sú tu.
-      tokens: [{surface: Dvaja, lexemes: [{lexeme: dva, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}, {surface: lekári, lexemes: [{lexeme: lekár, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
+      tokens: [{surface: Dvaja, lexemes: [{lexeme: dva, base: true}, {lexeme: mp.nom.anim}]}, {surface: lekári, lexemes: [{lexeme: lekár, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: (Dvaja lekári sú tu|Tu sú dvaja lekári)
   translations:
     en: |-
@@ -299,7 +299,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Štyria študenti sú z Poľska.
-      tokens: [{surface: Štyria, lexemes: [{lexeme: štyri, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}, {surface: študenti, lexemes: [{lexeme: študent, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: z, lexeme: z}, {surface: Poľska, lexemes: [{lexeme: poľsko, base: true}, {lexeme: gen.sg}]}]
+      tokens: [{surface: Štyria, lexemes: [{lexeme: štyri, base: true}, {lexeme: mp.nom.anim}]}, {surface: študenti, lexemes: [{lexeme: študent, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: z, lexeme: z}, {surface: Poľska, lexemes: [{lexeme: poľsko, base: true}, {lexeme: gen.sg}]}]
       reverse: Štyria študenti sú z Poľska
   translations:
     en: Four students are from Poland.
@@ -317,7 +317,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tu sú dve školy.
-      tokens: [{surface: Tu, lexeme: tu}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: školy, lexemes: [{lexeme: škola, base: true}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Tu, lexeme: tu}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fn.dir.pl}]}, {surface: školy, lexemes: [{lexeme: škola, base: true}, {lexeme: nom.pl}]}]
       reverse: (Tu sú dve školy|Dve školy sú tu)
   translations:
     en: (Here are|There are) two schools.
@@ -326,7 +326,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Univerzita je veľká.
-      tokens: [{surface: Univerzita, lexemes: [{lexeme: univerzita, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľká, lexemes: [{lexeme: veľký, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Univerzita, lexemes: [{lexeme: univerzita, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľká, lexemes: [{lexeme: veľký, base: true}, {lexeme: fs.nom}]}]
       reverse: Univerzita je veľká
   translations:
     en: The university is (big|large).
@@ -417,7 +417,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dva domy sú tu.
-      tokens: [{surface: Dva, lexemes: [{lexeme: dva, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]}, {surface: sú,
+      tokens: [{surface: Dva, lexemes: [{lexeme: dva, base: true}, {lexeme: mp.dir.inan}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]}, {surface: sú,
           lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Dva domy sú tu
   translations:
@@ -431,8 +431,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kde sú dva domy?
-      tokens: [{surface: Kde, lexeme: kde}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dva, lexemes: [{lexeme: dva, base: true}, {lexeme: masc}, {lexeme: inan},
-            {lexeme: nom.pl}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Kde, lexeme: kde}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dva, lexemes: [{lexeme: dva, base: true}, {lexeme: mp.dir.inan}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]}]
       reverse: Kde sú dva domy
   translations:
     en: Where are two houses?
@@ -445,7 +444,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dva byty sú tu.
-      tokens: [{surface: Dva, lexemes: [{lexeme: dva, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}, {surface: byty, lexemes: [{lexeme: byt, surface: byt, base: true}, {lexeme: nom.pl,
+      tokens: [{surface: Dva, lexemes: [{lexeme: dva, base: true}, {lexeme: mp.dir.inan}]}, {surface: byty, lexemes: [{lexeme: byt, surface: byt, base: true}, {lexeme: nom.pl,
               surface: y}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Dva byty sú tu
   translations:
@@ -459,7 +458,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Moje domy sú tu.
-      tokens: [{surface: Moje, lexemes: [{lexeme: môj, surface: Moj, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl, surface: e}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]},
+      tokens: [{surface: Moje, lexemes: [{lexeme: môj, surface: Moj, base: true}, {lexeme: mp.dir.inan, surface: e}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]},
         {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Moje domy sú tu
   translations:
@@ -473,7 +472,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Naše domy sú tu.
-      tokens: [{surface: Naše, lexemes: [{lexeme: náš, surface: Naš, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl, surface: e}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]},
+      tokens: [{surface: Naše, lexemes: [{lexeme: náš, surface: Naš, base: true}, {lexeme: mp.dir.inan, surface: e}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]},
         {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Naše domy sú tu
   translations:
@@ -533,6 +532,62 @@ sentences:
   provenance:
     author: llm:claude@sk-lessons-366
     status: draft
+- id: s.u04.49
+  node: sk.u04.pocet
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Domy sú pekné.
+      tokens: [{surface: Domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: pekné, lexemes: [{lexeme: pekný,
+              surface: pekn, base: true}, {lexeme: mp.dir.inan, surface: é}]}]
+      reverse: Domy sú pekné
+  translations:
+    en: The houses are (pretty|nice|beautiful).
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.u04.50
+  node: sk.u04.pocet
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Staré domy sú malé.
+      tokens: [{surface: Staré, lexemes: [{lexeme: starý, surface: Star, base: true}, {lexeme: mp.dir.inan, surface: é}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]}, {surface: sú,
+          lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: malé, lexemes: [{lexeme: malý, surface: mal, base: true}, {lexeme: mp.dir.inan, surface: é}]}]
+      reverse: Staré domy sú malé
+  translations:
+    en: (The old|Old) houses are small.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.u04.51
+  node: sk.u04.pocet
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kde je naša škola?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: naša, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: fs.nom,
+              surface: a}]}, {surface: škola, lexemes: [{lexeme: škola, surface: škol, base: true}, {lexeme: nom.sg, surface: a}]}]
+      reverse: Kde je naša škola
+  translations:
+    en: (Where is|Where's) our school?
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.u04.52
+  node: sk.u04.pocet
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Tri domy sú nové.
+      tokens: [{surface: Tri, lexemes: [{lexeme: tri, base: true}, {lexeme: mp.dir.inan}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť,
+              base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: nové, lexemes: [{lexeme: nový, base: true}, {lexeme: mp.dir.inan}]}]
+      reverse: Tri domy sú nové
+  translations:
+    en: Three houses are new.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
 stories:
 - id: sk.story.u04
   node: sk.u04.story
@@ -553,7 +608,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Žilina je pekné mesto!
-          tokens: [{surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pekné, lexemes: [{lexeme: pekný, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pekné, lexemes: [{lexeme: pekný, base: true}, {lexeme: ns.dir}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Žilina is a nice town!
   - line:
@@ -561,7 +616,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno. To je námestie. Je veľké a staré.
-          tokens: [{surface: Áno, lexeme: áno}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: námestie, lexemes: [{lexeme: námestie, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: nom.sg}]}, {surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľké, lexemes: [{lexeme: veľký, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: staré, lexemes: [{lexeme: starý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: námestie, lexemes: [{lexeme: námestie, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: nom.sg}]}, {surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľké, lexemes: [{lexeme: veľký, base: true}, {lexeme: ns.dir}]}, {surface: a, lexeme: a}, {surface: staré, lexemes: [{lexeme: starý, base: true}, {lexeme: ns.dir}]}]
       translations:
         en: Yes. This is the square. It's big and old.
   - line:
@@ -593,7 +648,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Kde je tvoja nemocnica?
-          tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: nemocnica, lexemes: [{lexeme: nemocnica, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fs.nom}]}, {surface: nemocnica, lexemes: [{lexeme: nemocnica, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Where's your hospital?
   - line:
@@ -610,7 +665,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Žilina má dve nemocnice?
-          tokens: [{surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: nemocnice, lexemes: [{lexeme: nemocnica, base: true}, {lexeme: acc.pl}]}]
+          tokens: [{surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fn.dir.pl}]}, {surface: nemocnice, lexemes: [{lexeme: nemocnica, base: true}, {lexeme: acc.pl}]}]
       translations:
         en: Does Žilina have two hospitals?
   - line:
@@ -647,7 +702,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Žilina je krásna!
-          tokens: [{surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: krásna, lexemes: [{lexeme: krásny, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: krásna, lexemes: [{lexeme: krásny, base: true}, {lexeme: fs.nom}]}]
       translations:
         en: Žilina is beautiful!
 scenarios:

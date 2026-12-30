@@ -49,7 +49,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Bolo by to pekné.
-      tokens: [{surface: Bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: pekné, lexemes: [{lexeme: pekný, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: pekné, lexemes: [{lexeme: pekný, base: true}, {lexeme: ns.dir}]}]
       reverse: (Bolo by to pekné|To by bolo pekné)
   translations:
     en: |-
@@ -62,7 +62,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Rád by som cestoval.
-      tokens: [{surface: Rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 3, head: 4, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cestoval, lexemes: [{lexeme: cestovať, base: true, n: 4}, {lexeme: pst.m}]}]
+      tokens: [{surface: Rád, lexemes: [{lexeme: rád, base: true}, {lexeme: ms.nom}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 3, head: 4, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cestoval, lexemes: [{lexeme: cestovať, base: true, n: 4}, {lexeme: pst.m}]}]
       reverse: (Rád by som cestoval|Ja by som rád cestoval)
   translations:
     en: |-
@@ -161,7 +161,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To by som určite chcel.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 3, head: 5, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: určite, lexeme: určite}, {surface: chcel, lexemes: [{lexeme: chcieť, base: true, n: 5}, {lexeme: pst.m}]}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 3, head: 5, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: určite, lexeme: určite}, {surface: chcel, lexemes: [{lexeme: chcieť, base: true, n: 5}, {lexeme: pst.m}]}]
       reverse: (To by som určite chcel|Určite by som to chcel)
   translations:
     en: (I'd|I would) (certainly|definitely) like that.
@@ -333,7 +333,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je päť lotérií.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
         {surface: lotérií, lexemes: [{lexeme: lotéria, base: true}, {lexeme: gen.pl}]}]
       reverse: To je päť lotérií
   translations:

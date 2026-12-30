@@ -10,7 +10,7 @@ nodes:
 - {id: sk.u01.dakujem, kind: lesson, introduces: ['lexeme:ďakovať', 'lexeme:prosiť', 'lexeme:áno', 'lexeme:nie', 'lexeme:1sg']}
 - {id: sk.u01.volam-sa, kind: lesson, introduces: ['lexeme:volať-sa', 'lexeme:sa', 'lexeme:ako', 'lexeme:ja', 'lexeme:ty', 'lexeme:dominik', 'lexeme:a', 'lexeme:2sg', 'lexeme:nom']}
 - {id: sk.u01.ako-sa-mas, kind: lesson, introduces: ['lexeme:mať-sa', 'lexeme:pres', 'lexeme:dobre', 'lexeme:veľmi', 'lexeme:aj']}
-- {id: sk.u01.som, kind: lesson, introduces: ['lexeme:byť', 'lexeme:kto', 'lexeme:ten', 'lexeme:tereza', 'lexeme:on', 'lexeme:ona', 'lexeme:3sg']}
+- {id: sk.u01.som, kind: lesson, introduces: ['lexeme:byť', 'lexeme:kto', 'lexeme:ten', 'lexeme:tereza', 'lexeme:on', 'lexeme:ona', 'lexeme:3sg', 'lexeme:ns.dir']}
 - {id: sk.u01.vy, kind: lesson, introduces: ['lexeme:vy.formal', 'lexeme:pani', 'lexeme:tóthová', 'lexeme:pán', 'lexeme:baláž', 'lexeme:simona', 'lexeme:rudo']}
 - {id: sk.u01.story, kind: story}
 sentences:
@@ -44,7 +44,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dobré ráno!
-      tokens: [{surface: Dobré, lexemes: [{lexeme: dobré-ráno, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: ráno, lexeme: dobré-ráno}]
+      tokens: [{surface: Dobré, lexemes: [{lexeme: dobré-ráno, base: true}, {lexeme: ns.dir}]}, {surface: ráno, lexeme: dobré-ráno}]
       reverse: Dobré ráno
   translations:
     en: |-
@@ -311,7 +311,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kto je to?
-      tokens: [{surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}]
       reverse: |-
         Kto (je to|to je)
         Kto je toto
@@ -327,7 +327,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je Tereza.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}]
       reverse: |-
         (To je|Je to) Tereza
         Toto je Tereza
@@ -415,7 +415,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je Simona a to je Rudo.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Rudo, lexemes: [{lexeme: rudo, base: true, n: 7, head: 6, rel: xcomp}, {lexeme: nom.sg}]}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Rudo, lexemes: [{lexeme: rudo, base: true, n: 7, head: 6, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: |-
         To je Simona a to je Rudo
         To je Simona a toto je Rudo
@@ -495,7 +495,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ja som Simona. A to je Rudo.
-          tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}, {surface: A, lexeme: a}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Rudo, lexemes: [{lexeme: rudo, base: true, n: 7, head: 6, rel: xcomp}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}, {surface: A, lexeme: a}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Rudo, lexemes: [{lexeme: rudo, base: true, n: 7, head: 6, rel: xcomp}, {lexeme: nom.sg}]}]
       translations:
         en: I'm Simona. And this is Rudo.
   - line:

@@ -80,8 +80,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Jablká sú sladké.
-      tokens: [{surface: Jablká, lexemes: [{lexeme: jablko, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: sladké, lexemes: [
-            {lexeme: sladký, base: true}, {lexeme: neut}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Jablká, lexemes: [{lexeme: jablko, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: sladké, lexemes: [{lexeme: sladký, base: true}, {lexeme: fn.dir.pl}]}]
       reverse: Jablká sú sladké
   translations:
     en: The apples are sweet.
@@ -93,8 +92,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hrušky sú zrelé.
-      tokens: [{surface: Hrušky, lexemes: [{lexeme: hruška, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: zrelé, lexemes: [
-            {lexeme: zrelý, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Hrušky, lexemes: [{lexeme: hruška, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: zrelé, lexemes: [{lexeme: zrelý, base: true}, {lexeme: fn.dir.pl}]}]
       reverse: Hrušky sú zrelé
   translations:
     en: The pears are ripe.
@@ -154,7 +152,7 @@ sentences:
     sk-Latn/standard:
       text: Paradajky sú červené.
       tokens: [{surface: Paradajky, lexemes: [{lexeme: paradajka, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: červené,
-          lexemes: [{lexeme: červený, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}]
+          lexemes: [{lexeme: červený, base: true}, {lexeme: fn.dir.pl}]}]
       reverse: Paradajky sú červené
   translations:
     en: The tomatoes are red.
@@ -180,8 +178,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Cibuľa je lacná.
-      tokens: [{surface: Cibuľa, lexemes: [{lexeme: cibuľa, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacná, lexemes: [
-            {lexeme: lacný, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Cibuľa, lexemes: [{lexeme: cibuľa, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacná, lexemes: [{lexeme: lacný, base: true}, {lexeme: fs.nom}]}]
       reverse: Cibuľa je lacná
   translations:
     en: |-
@@ -195,8 +192,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Zemiaky sú drahé.
-      tokens: [{surface: Zemiaky, lexemes: [{lexeme: zemiak, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: drahé, lexemes: [
-            {lexeme: drahý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Zemiaky, lexemes: [{lexeme: zemiak, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: drahé, lexemes: [{lexeme: drahý, base: true}, {lexeme: mp.dir.inan}]}]
       reverse: Zemiaky sú drahé
   translations:
     en: The potatoes are expensive.
@@ -208,8 +204,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kilo stojí dve eurá.
-      tokens: [{surface: Kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dve, lexemes: [
-            {lexeme: dva, base: true}, {lexeme: neut}, {lexeme: acc.pl}]}, {surface: eurá, lexemes: [{lexeme: euro, base: true}, {lexeme: acc.pl}]}]
+      tokens: [{surface: Kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fn.dir.pl}]}, {surface: eurá, lexemes: [{lexeme: euro, base: true}, {lexeme: acc.pl}]}]
       reverse: Kilo stojí dve eurá
   translations:
     en: |-
@@ -223,7 +218,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je päť eur.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
         {surface: eur, lexemes: [{lexeme: euro, base: true}, {lexeme: gen.pl}]}]
       reverse: To je päť eur
   translations:
@@ -239,7 +234,7 @@ sentences:
     sk-Latn/standard:
       text: Predavačka je veľmi milá.
       tokens: [{surface: Predavačka, lexemes: [{lexeme: predavačka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi,
-          lexeme: veľmi}, {surface: milá, lexemes: [{lexeme: milý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+          lexeme: veľmi}, {surface: milá, lexemes: [{lexeme: milý, base: true}, {lexeme: fs.nom}]}]
       reverse: Predavačka je veľmi milá
   translations:
     en: |-
@@ -307,8 +302,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kúpim dva lístky.
-      tokens: [{surface: Kúpim, lexemes: [{lexeme: kúpiť, surface: Kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 1sg, surface: m}]}, {surface: dva, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc},
-            {lexeme: inan}, {lexeme: acc.pl, surface: a}]}, {surface: lístky, lexemes: [{lexeme: lístok, surface: lístk, base: true}, {lexeme: acc.pl, surface: y}]}]
+      tokens: [{surface: Kúpim, lexemes: [{lexeme: kúpiť, surface: Kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 1sg, surface: m}]}, {surface: dva, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: mp.dir.inan, surface: a}]}, {surface: lístky, lexemes: [{lexeme: lístok, surface: lístk, base: true}, {lexeme: acc.pl, surface: y}]}]
       reverse: (Kúpim|Ja kúpim) dva lístky
   translations:
     en: (I'll|I will) buy two tickets.
@@ -320,8 +314,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kúpim dva chleby.
-      tokens: [{surface: Kúpim, lexemes: [{lexeme: kúpiť, surface: Kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 1sg, surface: m}]}, {surface: dva, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc},
-            {lexeme: inan}, {lexeme: acc.pl, surface: a}]}, {surface: chleby, lexemes: [{lexeme: chlieb, surface: chleb, base: true}, {lexeme: acc.pl, surface: y}]}]
+      tokens: [{surface: Kúpim, lexemes: [{lexeme: kúpiť, surface: Kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 1sg, surface: m}]}, {surface: dva, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: mp.dir.inan, surface: a}]}, {surface: chleby, lexemes: [{lexeme: chlieb, surface: chleb, base: true}, {lexeme: acc.pl, surface: y}]}]
       reverse: (Kúpim|Ja kúpim) dva chleby
   translations:
     en: (I'll|I will) buy two (loaves of bread|loaves).
@@ -346,8 +339,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hrušky sú sladšie.
-      tokens: [{surface: Hrušky, lexemes: [{lexeme: hruška, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: sladšie, lexemes: [
-            {lexeme: sladký, surface: slad, base: true}, {lexeme: cmp, surface: š}, {lexeme: fem}, {lexeme: nom.pl, surface: ie}]}]
+      tokens: [{surface: Hrušky, lexemes: [{lexeme: hruška, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: sladšie, lexemes: [{lexeme: sladký, surface: slad, base: true}, {lexeme: cmp, surface: š}, {lexeme: fn.dir.pl, surface: ie}]}]
       reverse: Hrušky sú sladšie
   translations:
     en: (The pears|Pears) are sweeter.
@@ -359,7 +351,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kúpim dve fľaše.
-      tokens: [{surface: Kúpim, lexemes: [{lexeme: kúpiť, surface: Kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 1sg, surface: m}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fem}, {lexeme: acc.pl}]},
+      tokens: [{surface: Kúpim, lexemes: [{lexeme: kúpiť, surface: Kúp, base: true}, {lexeme: pres, surface: i}, {lexeme: 1sg, surface: m}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fn.dir.pl}]},
         {surface: fľaše, lexemes: [{lexeme: fľaša, base: true}, {lexeme: acc.pl}]}]
       reverse: (Kúpim|Ja kúpim) dve fľaše
   translations:
@@ -372,7 +364,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám dobré jablká.
-      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dobré, lexemes: [{lexeme: dobrý, surface: dobr, base: true}, {lexeme: neut}, {lexeme: acc.pl,
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dobré, lexemes: [{lexeme: dobrý, surface: dobr, base: true}, {lexeme: fn.dir.pl,
               surface: é}]}, {surface: jablká, lexemes: [{lexeme: jablko, base: true}, {lexeme: acc.pl}]}]
       reverse: (Mám|Ja mám) dobré jablká
   translations:
@@ -385,7 +377,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tu sú dve fľaše.
-      tokens: [{surface: Tu, lexeme: tu}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fem}, {lexeme: nom.pl}]},
+      tokens: [{surface: Tu, lexeme: tu}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fn.dir.pl}]},
         {surface: fľaše, lexemes: [{lexeme: fľaša, surface: fľaš, base: true}, {lexeme: nom.pl, surface: e}]}]
       reverse: |-
         Tu sú dve fľaše
@@ -538,7 +530,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím malé knihy.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: malé, lexemes: [{lexeme: malý, surface: mal, base: true}, {lexeme: fem}, {lexeme: acc.pl,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: malé, lexemes: [{lexeme: malý, surface: mal, base: true}, {lexeme: fn.dir.pl,
               surface: é}]}, {surface: knihy, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.pl}]}]
       reverse: Vidím malé knihy
   translations:
@@ -552,7 +544,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím milé sestry.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: milé, lexemes: [{lexeme: milý, surface: mil, base: true}, {lexeme: fem}, {lexeme: acc.pl,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: milé, lexemes: [{lexeme: milý, surface: mil, base: true}, {lexeme: fn.dir.pl,
               surface: é}]}, {surface: sestry, lexemes: [{lexeme: sestra, surface: sestr, base: true}, {lexeme: acc.pl, surface: y}]}]
       reverse: Vidím milé sestry
   translations:
@@ -566,7 +558,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím modré lopty.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: modré, lexemes: [{lexeme: modrý, surface: modr, base: true}, {lexeme: fem}, {lexeme: acc.pl,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: modré, lexemes: [{lexeme: modrý, surface: modr, base: true}, {lexeme: fn.dir.pl,
               surface: é}]}, {surface: lopty, lexemes: [{lexeme: lopta, surface: lopt, base: true}, {lexeme: acc.pl, surface: y}]}]
       reverse: Vidím modré lopty
   translations:
@@ -606,7 +598,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím drahé auto.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: drahé, lexemes: [{lexeme: drahý, surface: drah, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: drahé, lexemes: [{lexeme: drahý, surface: drah, base: true}, {lexeme: ns.dir,
               surface: é}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím drahé auto
   translations:
@@ -620,7 +612,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím drahú knihu.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: drahú, lexemes: [{lexeme: drahý, surface: drah, base: true}, {lexeme: fem}, {lexeme: acc.sg,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: drahú, lexemes: [{lexeme: drahý, surface: drah, base: true}, {lexeme: fs.acc,
               surface: ú}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím drahú knihu
   translations:
@@ -634,8 +626,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím drahý byt.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: drahý, lexemes: [{lexeme: drahý, surface: drah, base: true}, {lexeme: masc}, {lexeme: inan},
-            {lexeme: acc.sg, surface: ý}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: drahý, lexemes: [{lexeme: drahý, surface: drah, base: true}, {lexeme: ms.acc.inan, surface: ý}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím drahý byt
   translations:
     en: I (see|can see) the expensive flat.
@@ -648,7 +639,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Milšie sestry sú tu.
-      tokens: [{surface: Milšie, lexemes: [{lexeme: milý, surface: Mil, base: true}, {lexeme: cmp, surface: š}, {lexeme: fem}, {lexeme: nom.pl, surface: ie}]}, {surface: sestry, lexemes: [{lexeme: sestra,
+      tokens: [{surface: Milšie, lexemes: [{lexeme: milý, surface: Mil, base: true}, {lexeme: cmp, surface: š}, {lexeme: fn.dir.pl, surface: ie}]}, {surface: sestry, lexemes: [{lexeme: sestra,
               surface: sestr, base: true}, {lexeme: nom.pl, surface: y}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Milšie sestry sú tu
   translations:
@@ -662,7 +653,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Novšie knihy sú tu.
-      tokens: [{surface: Novšie, lexemes: [{lexeme: nový, surface: Nov, base: true}, {lexeme: cmp, surface: š}, {lexeme: fem}, {lexeme: nom.pl, surface: ie}]}, {surface: knihy, lexemes: [{lexeme: kniha,
+      tokens: [{surface: Novšie, lexemes: [{lexeme: nový, surface: Nov, base: true}, {lexeme: cmp, surface: š}, {lexeme: fn.dir.pl, surface: ie}]}, {surface: knihy, lexemes: [{lexeme: kniha,
               surface: knih, base: true}, {lexeme: nom.pl, surface: y}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Novšie knihy sú tu
   translations:
@@ -941,7 +932,7 @@ sentences:
     sk-Latn/standard:
       text: Hovoríme o lacnom aute.
       tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: lacnom, lexemes: [{lexeme: lacný,
-              surface: lacn, base: true}, {lexeme: neut}, {lexeme: loc.sg, surface: om}]}, {surface: aute, lexemes: [{lexeme: auto, surface: aut, base: true}, {lexeme: loc.sg, surface: e}]}]
+              surface: lacn, base: true}, {lexeme: mn.loc, surface: om}]}, {surface: aute, lexemes: [{lexeme: auto, surface: aut, base: true}, {lexeme: loc.sg, surface: e}]}]
       reverse: Hovoríme o lacnom aute
   translations:
     en: (We're|We are) talking about the cheap car.
@@ -1010,7 +1001,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Menšie knihy sú tu.
-      tokens: [{surface: Menšie, lexemes: [{lexeme: malý, surface: Men, base: true}, {lexeme: cmp, surface: š}, {lexeme: fem}, {lexeme: nom.pl, surface: ie}]}, {surface: knihy, lexemes: [{lexeme: kniha,
+      tokens: [{surface: Menšie, lexemes: [{lexeme: malý, surface: Men, base: true}, {lexeme: cmp, surface: š}, {lexeme: fn.dir.pl, surface: ie}]}, {surface: knihy, lexemes: [{lexeme: kniha,
               surface: knih, base: true}, {lexeme: nom.pl, surface: y}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Menšie knihy sú tu
   translations:
@@ -1024,7 +1015,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Krajšie knihy sú tu.
-      tokens: [{surface: Krajšie, lexemes: [{lexeme: pekný, surface: Kraj, base: true}, {lexeme: cmp, surface: š}, {lexeme: fem}, {lexeme: nom.pl, surface: ie}]}, {surface: knihy, lexemes: [{lexeme: kniha,
+      tokens: [{surface: Krajšie, lexemes: [{lexeme: pekný, surface: Kraj, base: true}, {lexeme: cmp, surface: š}, {lexeme: fn.dir.pl, surface: ie}]}, {surface: knihy, lexemes: [{lexeme: kniha,
               surface: knih, base: true}, {lexeme: nom.pl, surface: y}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Krajšie knihy sú tu
   translations:
@@ -1038,7 +1029,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Staršie knihy sú tu.
-      tokens: [{surface: Staršie, lexemes: [{lexeme: starý, surface: Star, base: true}, {lexeme: cmp, surface: š}, {lexeme: fem}, {lexeme: nom.pl, surface: ie}]}, {surface: knihy, lexemes: [{lexeme: kniha,
+      tokens: [{surface: Staršie, lexemes: [{lexeme: starý, surface: Star, base: true}, {lexeme: cmp, surface: š}, {lexeme: fn.dir.pl, surface: ie}]}, {surface: knihy, lexemes: [{lexeme: kniha,
               surface: knih, base: true}, {lexeme: nom.pl, surface: y}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Staršie knihy sú tu
   translations:
@@ -1052,7 +1043,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Všetky mestá sú tu.
-      tokens: [{surface: Všetky, lexemes: [{lexeme: všetok, surface: Všetk, base: true}, {lexeme: neut}, {lexeme: nom.pl, surface: y}]}, {surface: mestá, lexemes: [{lexeme: mesto, surface: mest, base: true},
+      tokens: [{surface: Všetky, lexemes: [{lexeme: všetok, surface: Všetk, base: true}, {lexeme: fn.dir.pl, surface: y}]}, {surface: mestá, lexemes: [{lexeme: mesto, surface: mest, base: true},
             {lexeme: nom.pl, surface: á}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Všetky mestá sú tu
   translations:
@@ -1066,8 +1057,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kde sú všetky mestá?
-      tokens: [{surface: Kde, lexeme: kde}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: všetky, lexemes: [{lexeme: všetok, surface: všetk, base: true},
-            {lexeme: neut}, {lexeme: nom.pl, surface: y}]}, {surface: mestá, lexemes: [{lexeme: mesto, surface: mest, base: true}, {lexeme: nom.pl, surface: á}]}]
+      tokens: [{surface: Kde, lexeme: kde}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: všetky, lexemes: [{lexeme: všetok, surface: všetk, base: true}, {lexeme: fn.dir.pl, surface: y}]}, {surface: mestá, lexemes: [{lexeme: mesto, surface: mest, base: true}, {lexeme: nom.pl, surface: á}]}]
       reverse: Kde sú všetky mestá
   translations:
     en: Where are all the towns?
@@ -1080,7 +1070,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Všetky okná sú tu.
-      tokens: [{surface: Všetky, lexemes: [{lexeme: všetok, surface: Všetk, base: true}, {lexeme: neut}, {lexeme: nom.pl, surface: y}]}, {surface: okná, lexemes: [{lexeme: okno, surface: okn, base: true},
+      tokens: [{surface: Všetky, lexemes: [{lexeme: všetok, surface: Všetk, base: true}, {lexeme: fn.dir.pl, surface: y}]}, {surface: okná, lexemes: [{lexeme: okno, surface: okn, base: true},
             {lexeme: nom.pl, surface: á}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Všetky okná sú tu
   translations:
@@ -1094,7 +1084,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dobré knihy sú tu.
-      tokens: [{surface: Dobré, lexemes: [{lexeme: dobrý, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: knihy, lexemes: [{lexeme: kniha, surface: knih, base: true}, {lexeme: nom.pl, surface: y}]},
+      tokens: [{surface: Dobré, lexemes: [{lexeme: dobrý, base: true}, {lexeme: fn.dir.pl}]}, {surface: knihy, lexemes: [{lexeme: kniha, surface: knih, base: true}, {lexeme: nom.pl, surface: y}]},
         {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Dobré knihy sú tu
   translations:
@@ -1108,7 +1098,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Iné domy sú tu.
-      tokens: [{surface: Iné, lexemes: [{lexeme: iný, surface: In, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl, surface: é}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]},
+      tokens: [{surface: Iné, lexemes: [{lexeme: iný, surface: In, base: true}, {lexeme: mp.dir.inan, surface: é}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]},
         {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Iné domy sú tu
   translations:
@@ -1122,7 +1112,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Krásne knihy sú tu.
-      tokens: [{surface: Krásne, lexemes: [{lexeme: krásny, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: knihy, lexemes: [{lexeme: kniha, surface: knih, base: true}, {lexeme: nom.pl, surface: y}]},
+      tokens: [{surface: Krásne, lexemes: [{lexeme: krásny, base: true}, {lexeme: fn.dir.pl}]}, {surface: knihy, lexemes: [{lexeme: kniha, surface: knih, base: true}, {lexeme: nom.pl, surface: y}]},
         {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Krásne knihy sú tu
   translations:
@@ -1150,7 +1140,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Drahšie auto je tu.
-      tokens: [{surface: Drahšie, lexemes: [{lexeme: drahý, base: true}, {lexeme: cmp}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: je,
+      tokens: [{surface: Drahšie, lexemes: [{lexeme: drahý, base: true}, {lexeme: cmp}, {lexeme: ns.dir}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: je,
           lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: Drahšie auto je tu
   translations:
@@ -1164,7 +1154,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Drahší byt je tu.
-      tokens: [{surface: Drahší, lexemes: [{lexeme: drahý, surface: Drah, base: true}, {lexeme: cmp, surface: š}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg, surface: í}]}, {surface: byt, lexemes: [
+      tokens: [{surface: Drahší, lexemes: [{lexeme: drahý, surface: Drah, base: true}, {lexeme: cmp, surface: š}, {lexeme: ms.nom, surface: í}]}, {surface: byt, lexemes: [
             {lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: Drahší byt je tu
   translations:
@@ -1178,7 +1168,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím najsladšiu hrušku.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: najsladšiu, lexemes: [{lexeme: sladký, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: acc.sg}]},
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: najsladšiu, lexemes: [{lexeme: sladký, base: true}, {lexeme: sup}, {lexeme: fs.acc}]},
         {surface: hrušku, lexemes: [{lexeme: hruška, surface: hrušk, base: true}, {lexeme: acc.sg, surface: u}]}]
       reverse: Vidím najsladšiu hrušku
   translations:
@@ -1313,8 +1303,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím dva domy.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dva, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc}, {lexeme: inan},
-            {lexeme: acc.pl, surface: a}]}, {surface: domy, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: acc.pl, surface: y}]}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dva, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: mp.dir.inan, surface: a}]}, {surface: domy, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: acc.pl, surface: y}]}]
       reverse: Vidím dva domy
   translations:
     en: I (see|can see) two houses.
@@ -1327,8 +1316,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím dva byty.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dva, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc}, {lexeme: inan},
-            {lexeme: acc.pl, surface: a}]}, {surface: byty, lexemes: [{lexeme: byt, surface: byt, base: true}, {lexeme: acc.pl, surface: y}]}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dva, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: mp.dir.inan, surface: a}]}, {surface: byty, lexemes: [{lexeme: byt, surface: byt, base: true}, {lexeme: acc.pl, surface: y}]}]
       reverse: Vidím dva byty
   translations:
     en: I (see|can see) two flats.
@@ -1341,8 +1329,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím dva stoly.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dva, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc}, {lexeme: inan},
-            {lexeme: acc.pl, surface: a}]}, {surface: stoly, lexemes: [{lexeme: stôl, surface: stol, base: true}, {lexeme: acc.pl, surface: y}]}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dva, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: mp.dir.inan, surface: a}]}, {surface: stoly, lexemes: [{lexeme: stôl, surface: stol, base: true}, {lexeme: acc.pl, surface: y}]}]
       reverse: Vidím dva stoly
   translations:
     en: I (see|can see) two tables.
@@ -1358,8 +1345,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím tvoje domy.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tvoje, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: masc}, {lexeme: inan},
-            {lexeme: acc.pl, surface: e}]}, {surface: domy, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: acc.pl, surface: y}]}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tvoje, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: mp.dir.inan, surface: e}]}, {surface: domy, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: acc.pl, surface: y}]}]
       reverse: Vidím tvoje domy
   translations:
     en: I (see|can see) your houses.
@@ -1375,8 +1361,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím vaše domy.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: vaše, lexemes: [{lexeme: váš, surface: vaš, base: true}, {lexeme: masc}, {lexeme: inan},
-            {lexeme: acc.pl, surface: e}]}, {surface: domy, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: acc.pl, surface: y}]}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: vaše, lexemes: [{lexeme: váš, surface: vaš, base: true}, {lexeme: mp.dir.inan, surface: e}]}, {surface: domy, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: acc.pl, surface: y}]}]
       reverse: Vidím vaše domy
   translations:
     en: I (see|can see) your houses.
@@ -1390,7 +1375,7 @@ sentences:
     sk-Latn/standard:
       text: Stojím za troma autami.
       tokens: [{surface: Stojím, lexemes: [{lexeme: stáť, surface: Stoj, base: true}, {lexeme: pres, surface: í}, {lexeme: 1sg, surface: m}]}, {surface: za, lexeme: za}, {surface: troma, lexemes: [{lexeme: tri, surface: tr,
-              base: true}, {lexeme: neut}, {lexeme: ins.pl, surface: oma}]}, {surface: autami, lexemes: [{lexeme: auto, surface: aut, base: true}, {lexeme: ins.pl, surface: ami}]}]
+              base: true}, {lexeme: pl.ins, surface: oma}]}, {surface: autami, lexemes: [{lexeme: auto, surface: aut, base: true}, {lexeme: ins.pl, surface: ami}]}]
       reverse: Stojím za troma autami
   translations:
     en: (I'm|I am) standing behind three cars.
@@ -1404,7 +1389,7 @@ sentences:
     sk-Latn/standard:
       text: Stojím pred dvoma mestami.
       tokens: [{surface: Stojím, lexemes: [{lexeme: stáť, surface: Stoj, base: true}, {lexeme: pres, surface: í}, {lexeme: 1sg, surface: m}]}, {surface: pred, lexeme: pred}, {surface: dvoma, lexemes: [{lexeme: dva,
-              surface: dv, base: true}, {lexeme: neut}, {lexeme: ins.pl, surface: oma}]}, {surface: mestami, lexemes: [{lexeme: mesto, surface: mest, base: true}, {lexeme: ins.pl, surface: ami}]}]
+              surface: dv, base: true}, {lexeme: pl.ins, surface: oma}]}, {surface: mestami, lexemes: [{lexeme: mesto, surface: mest, base: true}, {lexeme: ins.pl, surface: ami}]}]
       reverse: Stojím pred dvoma mestami
   translations:
     en: (I'm|I am) standing in front of two towns.
@@ -1418,7 +1403,7 @@ sentences:
     sk-Latn/standard:
       text: Stojím pred troma mestami.
       tokens: [{surface: Stojím, lexemes: [{lexeme: stáť, surface: Stoj, base: true}, {lexeme: pres, surface: í}, {lexeme: 1sg, surface: m}]}, {surface: pred, lexeme: pred}, {surface: troma, lexemes: [{lexeme: tri,
-              surface: tr, base: true}, {lexeme: neut}, {lexeme: ins.pl, surface: oma}]}, {surface: mestami, lexemes: [{lexeme: mesto, surface: mest, base: true}, {lexeme: ins.pl, surface: ami}]}]
+              surface: tr, base: true}, {lexeme: pl.ins, surface: oma}]}, {surface: mestami, lexemes: [{lexeme: mesto, surface: mest, base: true}, {lexeme: ins.pl, surface: ami}]}]
       reverse: Stojím pred troma mestami
   translations:
     en: (I'm|I am) standing in front of three towns.
@@ -1447,7 +1432,7 @@ sentences:
     sk-Latn/standard:
       text: Dominik stojí vedľa dvoch domov.
       tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
-        {surface: dvoch, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: gen.pl, surface: och}]}, {surface: domov, lexemes: [{lexeme: dom, base: true}, {lexeme: gen.pl}]}]
+        {surface: dvoch, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: domov, lexemes: [{lexeme: dom, base: true}, {lexeme: gen.pl}]}]
       reverse: Dominik stojí vedľa dvoch domov
   translations:
     en: Dominik is standing next to two houses.
@@ -1461,7 +1446,7 @@ sentences:
     sk-Latn/standard:
       text: Liam stojí vedľa dvoch kníh.
       tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
-        {surface: dvoch, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: fem}, {lexeme: gen.pl, surface: och}]}, {surface: kníh, lexemes: [{lexeme: kniha, base: true}, {lexeme: gen.pl}]}]
+        {surface: dvoch, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: kníh, lexemes: [{lexeme: kniha, base: true}, {lexeme: gen.pl}]}]
       reverse: Liam stojí vedľa dvoch kníh
   translations:
     en: Liam is standing next to two books.
@@ -1475,7 +1460,7 @@ sentences:
     sk-Latn/standard:
       text: Mama stojí vedľa dvoch bratov.
       tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
-        {surface: dvoch, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: gen.pl, surface: och}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true},
+        {surface: dvoch, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true},
             {lexeme: gen.pl, surface: ov}]}]
       reverse: Mama stojí vedľa dvoch bratov
   translations:
@@ -1787,7 +1772,7 @@ sentences:
     sk-Latn/standard:
       text: Simona stojí vedľa troch kníh.
       tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
-        {surface: troch, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: fem}, {lexeme: gen.pl, surface: och}]}, {surface: kníh, lexemes: [{lexeme: kniha, base: true}, {lexeme: gen.pl}]}]
+        {surface: troch, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: kníh, lexemes: [{lexeme: kniha, base: true}, {lexeme: gen.pl}]}]
       reverse: Simona stojí vedľa troch kníh
   translations:
     en: Simona is standing next to three books.
@@ -1801,7 +1786,7 @@ sentences:
     sk-Latn/standard:
       text: Dominik stojí vedľa troch bratov.
       tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
-        {surface: troch, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: gen.pl, surface: och}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true},
+        {surface: troch, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true},
             {lexeme: gen.pl, surface: ov}]}]
       reverse: Dominik stojí vedľa troch bratov
   translations:
@@ -1816,7 +1801,7 @@ sentences:
     sk-Latn/standard:
       text: Dominik stojí vedľa troch áut.
       tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
-        {surface: troch, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: neut}, {lexeme: gen.pl, surface: och}]}, {surface: áut, lexemes: [{lexeme: auto, base: true}, {lexeme: gen.pl}]}]
+        {surface: troch, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: áut, lexemes: [{lexeme: auto, base: true}, {lexeme: gen.pl}]}]
       reverse: Dominik stojí vedľa troch áut
   translations:
     en: Dominik is standing next to three cars.
@@ -1844,7 +1829,7 @@ sentences:
     sk-Latn/standard:
       text: Liam stojí vedľa troch domov.
       tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
-        {surface: troch, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: gen.pl, surface: och}]}, {surface: domov, lexemes: [{lexeme: dom, base: true}, {lexeme: gen.pl}]}]
+        {surface: troch, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: domov, lexemes: [{lexeme: dom, base: true}, {lexeme: gen.pl}]}]
       reverse: Liam stojí vedľa troch domov
   translations:
     en: Liam is standing next to three houses.
@@ -1858,7 +1843,7 @@ sentences:
     sk-Latn/standard:
       text: Liam stojí vedľa štyroch bratov.
       tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
-        {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: gen.pl, surface: och}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat,
+        {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat,
               base: true}, {lexeme: gen.pl, surface: ov}]}]
       reverse: Liam stojí vedľa štyroch bratov
   translations:
@@ -1873,7 +1858,7 @@ sentences:
     sk-Latn/standard:
       text: Liam stojí vedľa štyroch áut.
       tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
-        {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: neut}, {lexeme: gen.pl, surface: och}]}, {surface: áut, lexemes: [{lexeme: auto, base: true}, {lexeme: gen.pl}]}]
+        {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: áut, lexemes: [{lexeme: auto, base: true}, {lexeme: gen.pl}]}]
       reverse: Liam stojí vedľa štyroch áut
   translations:
     en: Liam is standing next to four cars.
@@ -1887,7 +1872,7 @@ sentences:
     sk-Latn/standard:
       text: Mama stojí vedľa dvoch áut.
       tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
-        {surface: dvoch, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: neut}, {lexeme: gen.pl, surface: och}]}, {surface: áut, lexemes: [{lexeme: auto, base: true}, {lexeme: gen.pl}]}]
+        {surface: dvoch, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: áut, lexemes: [{lexeme: auto, base: true}, {lexeme: gen.pl}]}]
       reverse: Mama stojí vedľa dvoch áut
   translations:
     en: (Mum|Mom) is standing next to two cars.
@@ -1958,7 +1943,7 @@ sentences:
     sk-Latn/standard:
       text: Stojím za bielym domom.
       tokens: [{surface: Stojím, lexemes: [{lexeme: stáť, surface: Stoj, base: true}, {lexeme: pres, surface: í}, {lexeme: 1sg, surface: m}]}, {surface: za, lexeme: za}, {surface: bielym, lexemes: [{lexeme: biely,
-              surface: biel, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: ins.sg, surface: ym}]}, {surface: domom, lexemes: [{lexeme: dom, base: true}, {lexeme: ins.sg}]}]
+              surface: biel, base: true}, {lexeme: mn.ins, surface: ym}]}, {surface: domom, lexemes: [{lexeme: dom, base: true}, {lexeme: ins.sg}]}]
       reverse: Stojím za bielym domom
   translations:
     en: (I'm|I am) standing behind the white house.
@@ -1972,7 +1957,7 @@ sentences:
     sk-Latn/standard:
       text: Stojím za bielym stolom.
       tokens: [{surface: Stojím, lexemes: [{lexeme: stáť, surface: Stoj, base: true}, {lexeme: pres, surface: í}, {lexeme: 1sg, surface: m}]}, {surface: za, lexeme: za}, {surface: bielym, lexemes: [{lexeme: biely,
-              surface: biel, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: ins.sg, surface: ym}]}, {surface: stolom, lexemes: [{lexeme: stôl, base: true}, {lexeme: ins.sg}]}]
+              surface: biel, base: true}, {lexeme: mn.ins, surface: ym}]}, {surface: stolom, lexemes: [{lexeme: stôl, base: true}, {lexeme: ins.sg}]}]
       reverse: Stojím za bielym stolom
   translations:
     en: (I'm|I am) standing behind the white table.
@@ -1986,7 +1971,7 @@ sentences:
     sk-Latn/standard:
       text: Stojím za bielou knihou.
       tokens: [{surface: Stojím, lexemes: [{lexeme: stáť, surface: Stoj, base: true}, {lexeme: pres, surface: í}, {lexeme: 1sg, surface: m}]}, {surface: za, lexeme: za}, {surface: bielou, lexemes: [{lexeme: biely,
-              surface: biel, base: true}, {lexeme: fem}, {lexeme: ins.sg, surface: ou}]}, {surface: knihou, lexemes: [{lexeme: kniha, surface: knih, base: true}, {lexeme: ins.sg, surface: ou}]}]
+              surface: biel, base: true}, {lexeme: fs.ins, surface: ou}]}, {surface: knihou, lexemes: [{lexeme: kniha, surface: knih, base: true}, {lexeme: ins.sg, surface: ou}]}]
       reverse: Stojím za bielou knihou
   translations:
     en: (I'm|I am) standing behind the white book.
@@ -2000,7 +1985,7 @@ sentences:
     sk-Latn/standard:
       text: Stojím za bielou loptou.
       tokens: [{surface: Stojím, lexemes: [{lexeme: stáť, surface: Stoj, base: true}, {lexeme: pres, surface: í}, {lexeme: 1sg, surface: m}]}, {surface: za, lexeme: za}, {surface: bielou, lexemes: [{lexeme: biely,
-              surface: biel, base: true}, {lexeme: fem}, {lexeme: ins.sg, surface: ou}]}, {surface: loptou, lexemes: [{lexeme: lopta, surface: lopt, base: true}, {lexeme: ins.sg, surface: ou}]}]
+              surface: biel, base: true}, {lexeme: fs.ins, surface: ou}]}, {surface: loptou, lexemes: [{lexeme: lopta, surface: lopt, base: true}, {lexeme: ins.sg, surface: ou}]}]
       reverse: Stojím za bielou loptou
   translations:
     en: (I'm|I am) standing behind the white ball.
@@ -2028,7 +2013,7 @@ sentences:
     sk-Latn/standard:
       text: Mama stojí vedľa štyroch domov.
       tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
-        {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: gen.pl, surface: och}]}, {surface: domov, lexemes: [{lexeme: dom, base: true}, {
+        {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: domov, lexemes: [{lexeme: dom, base: true}, {
               lexeme: gen.pl}]}]
       reverse: Mama stojí vedľa štyroch domov
   translations:
@@ -2043,7 +2028,7 @@ sentences:
     sk-Latn/standard:
       text: Otec stojí vedľa štyroch kníh.
       tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
-        {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: fem}, {lexeme: gen.pl, surface: och}]}, {surface: kníh, lexemes: [{lexeme: kniha, base: true}, {lexeme: gen.pl}]}]
+        {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: pl.obl, surface: och}]}, {surface: kníh, lexemes: [{lexeme: kniha, base: true}, {lexeme: gen.pl}]}]
       reverse: Otec stojí vedľa štyroch kníh
   translations:
     en: Dad is standing next to four books.
@@ -2088,7 +2073,7 @@ sentences:
     sk-Latn/standard:
       text: Hovoríme o drahých bytoch.
       tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres, surface: í}, {lexeme: 1pl, surface: me}]}, {surface: o, lexeme: o}, {surface: drahých, lexemes: [{lexeme: drahý,
-              surface: drah, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: loc.pl, surface: ých}]}, {surface: bytoch, lexemes: [{lexeme: byt, surface: byt, base: true}, {lexeme: loc.pl, surface: och}]}]
+              surface: drah, base: true}, {lexeme: pl.obl, surface: ých}]}, {surface: bytoch, lexemes: [{lexeme: byt, surface: byt, base: true}, {lexeme: loc.pl, surface: och}]}]
       reverse: Hovoríme o drahých bytoch
   translations:
     en: (We're|We are) talking about the expensive flats.
@@ -2101,7 +2086,7 @@ sentences:
     sk-Latn/standard:
       text: Jablko je ľahké.
       tokens: [{surface: Jablko, lexemes: [{lexeme: jablko, surface: Jablk, base: true}, {lexeme: nom.sg, surface: o}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: ľahké, lexemes: [{lexeme: ľahký, surface: ľahk, base: true}, {lexeme: neut}, {lexeme: nom.sg, surface: é}]}]
+        {surface: ľahké, lexemes: [{lexeme: ľahký, surface: ľahk, base: true}, {lexeme: ns.dir, surface: é}]}]
       reverse: Jablko je ľahké
   translations:
     en: The apple is light.
@@ -2115,7 +2100,7 @@ sentences:
     sk-Latn/standard:
       text: Jablko je ľahšie.
       tokens: [{surface: Jablko, lexemes: [{lexeme: jablko, surface: Jablk, base: true}, {lexeme: nom.sg, surface: o}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: ľahšie, lexemes: [{lexeme: ľahký, surface: ľah, base: true}, {lexeme: cmp, surface: š}, {lexeme: neut}, {lexeme: nom.sg, surface: ie}]}]
+        {surface: ľahšie, lexemes: [{lexeme: ľahký, surface: ľah, base: true}, {lexeme: cmp, surface: š}, {lexeme: ns.dir, surface: ie}]}]
       reverse: Jablko je ľahšie
   translations:
     en: The apple is lighter.
@@ -2128,8 +2113,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kniha je ľahšia než auto.
-      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ľahšia, lexemes: [
-            {lexeme: ľahký, surface: ľah, base: true}, {lexeme: cmp, surface: š}, {lexeme: fem}, {lexeme: nom.sg, surface: ia}]}, {surface: než, lexeme: než}, {surface: auto, lexemes: [{lexeme: auto, base: true},
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ľahšia, lexemes: [{lexeme: ľahký, surface: ľah, base: true}, {lexeme: cmp, surface: š}, {lexeme: fs.nom, surface: ia}]}, {surface: než, lexeme: než}, {surface: auto, lexemes: [{lexeme: auto, base: true},
             {lexeme: nom.sg}]}]
       reverse: Kniha je ľahšia než auto
   translations:
@@ -2150,6 +2134,20 @@ sentences:
     en: The (pupils|schoolchildren) are (afraid|scared).
   provenance:
     author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv06.152
+  node: sk.cv06.price
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím štyri domy.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: štyri, lexemes: [{lexeme: štyri, base: true}, {lexeme: mp.dir.inan}]}, {surface: domy,
+          lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: acc.pl, surface: y}]}]
+      reverse: Vidím štyri domy
+  translations:
+    en: I (can see|see) four houses.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
     status: draft
 stories:
 - id: sk.story.cv06
@@ -2183,7 +2181,7 @@ stories:
         sk-Latn/standard:
           text: Áno. Jablká sú dnes veľmi sladké.
           tokens: [{surface: Áno, lexeme: áno}, {surface: Jablká, lexemes: [{lexeme: jablko, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
-            {surface: dnes, lexeme: dnes}, {surface: veľmi, lexeme: veľmi}, {surface: sladké, lexemes: [{lexeme: sladký, base: true}, {lexeme: neut}, {lexeme: nom.pl}]}]
+            {surface: dnes, lexeme: dnes}, {surface: veľmi, lexeme: veľmi}, {surface: sladké, lexemes: [{lexeme: sladký, base: true}, {lexeme: fn.dir.pl}]}]
       translations:
         en: Yes. The apples are very sweet today.
   - line:
@@ -2207,7 +2205,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dve eurá.
-          tokens: [{surface: Dve, lexemes: [{lexeme: dva, base: true}, {lexeme: neut}, {lexeme: nom.pl}]}, {surface: eurá, lexemes: [{lexeme: euro, base: true}, {lexeme: nom.pl}]}]
+          tokens: [{surface: Dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fn.dir.pl}]}, {surface: eurá, lexemes: [{lexeme: euro, base: true}, {lexeme: nom.pl}]}]
       translations:
         en: Two euros.
   - line:
@@ -2215,9 +2213,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dobre. Prosím si dve kilá. To je pre babku.
-          tokens: [{surface: Dobre, lexeme: dobre}, {surface: Prosím, lexemes: [{lexeme: prosiť-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: dve, lexemes: [
-                {lexeme: dva, base: true}, {lexeme: neut}, {lexeme: acc.pl}]}, {surface: kilá, lexemes: [{lexeme: kilo, base: true}, {lexeme: acc.pl}]}, {surface: To, lexemes: [{lexeme: ten, base: true},
-                {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pre, lexeme: pre}, {surface: babku, lexemes: [{lexeme: babka,
+          tokens: [{surface: Dobre, lexeme: dobre}, {surface: Prosím, lexemes: [{lexeme: prosiť-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fn.dir.pl}]}, {surface: kilá, lexemes: [{lexeme: kilo, base: true}, {lexeme: acc.pl}]}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pre, lexeme: pre}, {surface: babku, lexemes: [{lexeme: babka,
                   base: true}, {lexeme: acc.sg}]}]
       translations:
         en: Good. I'll take two kilos. They're for Grandma.

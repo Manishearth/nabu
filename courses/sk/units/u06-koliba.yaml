@@ -8,7 +8,7 @@ cefr: A1
 nodes:
 - {id: sk.u06.jedlo, kind: lesson, introduces: ['lexeme:koliba', 'lexeme:halušky', 'lexeme:bryndzový', 'lexeme:kapustnica', 'lexeme:výborný', 'lexeme:polievka', 'lexeme:chlieb', 'lexeme:mäso', 'lexeme:syr']}
 - {id: sk.u06.pitie, kind: lesson, introduces: ['lexeme:piť', 'lexeme:káva', 'lexeme:čaj', 'lexeme:voda', 'lexeme:pivo', 'lexeme:víno', 'lexeme:kofola']}
-- {id: sk.u06.instr, kind: lesson, introduces: ['lexeme:s', 'lexeme:ins.sg', 'lexeme:mlieko', 'lexeme:cukor', 'lexeme:ins']}
+- {id: sk.u06.instr, kind: lesson, introduces: ['lexeme:s', 'lexeme:ins.sg', 'lexeme:mlieko', 'lexeme:cukor', 'lexeme:ins', 'lexeme:fs.ins', 'lexeme:mn.ins']}
 - {id: sk.u06.dat-si, kind: lesson, introduces: ['lexeme:dať-si', 'lexeme:si.refl', 'lexeme:jesť', 'lexeme:jedálny', 'lexeme:lístok', 'lexeme:milý', 'lexeme:čašníčka', 'lexeme:čašník']}
 - {id: sk.u06.doprava, kind: lesson, introduces: ['lexeme:vlak', 'lexeme:autobus', 'lexeme:riadiť', 'lexeme:trolejbus', 'lexeme:do', 'lexeme:spolu']}
 - {id: sk.u06.pozvat, kind: lesson, introduces: ['lexeme:pozvať', 'lexeme:žiť', 'lexeme:niesť', 'lexeme:pred', 'lexeme:mačka', 'lexeme:pod', 'lexeme:nad', 'lexeme:za', 'lexeme:priniesť']}
@@ -19,7 +19,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je koliba.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: koliba, lexemes: [{lexeme: koliba, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: koliba, lexemes: [{lexeme: koliba, base: true}, {lexeme: nom.sg}]}]
       reverse: |-
         (To je|Je to) koliba
         Toto je koliba
@@ -30,7 +30,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Halušky sú dobré.
-      tokens: [{surface: Halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dobré, lexemes: [{lexeme: dobrý, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dobré, lexemes: [{lexeme: dobrý, base: true}, {lexeme: fn.dir.pl}]}]
       reverse: Halušky sú dobré
   translations:
     en: |-
@@ -41,7 +41,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem bryndzové halušky.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bryndzové, lexemes: [{lexeme: bryndzový, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}]
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bryndzové, lexemes: [{lexeme: bryndzový, base: true}, {lexeme: fn.dir.pl}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}]
       reverse: (Chcem|Ja chcem) bryndzové halušky
   translations:
     en: |-
@@ -52,7 +52,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kapustnica je výborná.
-      tokens: [{surface: Kapustnica, lexemes: [{lexeme: kapustnica, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: výborná, lexemes: [{lexeme: výborný, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Kapustnica, lexemes: [{lexeme: kapustnica, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: výborná, lexemes: [{lexeme: výborný, base: true}, {lexeme: fs.nom}]}]
       reverse: Kapustnica je výborná
   translations:
     en: The (sauerkraut|cabbage) soup is (excellent|delicious|great).
@@ -63,7 +63,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám rád polievku.
-      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: polievku, lexemes: [{lexeme: polievka, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: ms.nom}]}, {surface: polievku, lexemes: [{lexeme: polievka, base: true}, {lexeme: acc.sg}]}]
       reverse: |-
         (Mám rád|Ja mám rád) polievku
         Polievku mám rád
@@ -203,6 +203,37 @@ sentences:
     en: |-
       Are you (going|coming) with me?
       Will you (go|come) with me?
+- id: s.u06.138
+  node: sk.u06.instr
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    sk-Latn/standard:
+      text: Lucka je s tvojou mamou.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: s, lexeme: s}, {surface: tvojou, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fs.ins}]}, {surface: mamou, lexemes: [{lexeme: mama, base: true}, {lexeme: ins.sg}]}]
+      reverse: Lucka je s tvojou mamou
+  translations:
+    en: |-
+      Lucka is with your mom.
+      Lucka is with your mum.
+      Lucka is with your mother.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.u06.139
+  node: sk.u06.instr
+  forms:
+    sk-Latn/standard:
+      text: Samko je s mojím otcom.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: s, lexeme: s}, {surface: mojím, lexemes: [{lexeme: môj, base: true}, {lexeme: mn.ins}]}, {surface: otcom, lexemes: [{lexeme: otec, base: true}, {lexeme: ins.sg}]}]
+      reverse: Samko je s mojím otcom
+  translations:
+    en: |-
+      Samko is with my dad.
+      Samko is with my father.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
 - id: s.u06.20
   node: sk.u06.dat-si
   forms:
@@ -260,7 +291,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tu je jedálny lístok.
-      tokens: [{surface: Tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jedálny, lexemes: [{lexeme: jedálny, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: lístok, lexemes: [{lexeme: lístok, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jedálny, lexemes: [{lexeme: jedálny, base: true}, {lexeme: ms.nom}]}, {surface: lístok, lexemes: [{lexeme: lístok, base: true}, {lexeme: nom.sg}]}]
       reverse: (Tu je jedálny lístok|Jedálny lístok je tu)
   translations:
     en: (Here's|Here is) the menu.
@@ -269,7 +300,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čašníčka je veľmi milá.
-      tokens: [{surface: Čašníčka, lexemes: [{lexeme: čašníčka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi}, {surface: milá, lexemes: [{lexeme: milý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Čašníčka, lexemes: [{lexeme: čašníčka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi}, {surface: milá, lexemes: [{lexeme: milý, base: true}, {lexeme: fs.nom}]}]
       reverse: Čašníčka je veľmi milá
   translations:
     en: The waitress is very (nice|kind|friendly).
@@ -413,6 +444,34 @@ sentences:
     en: |-
       Behind the house (is|there's|there is) a park.
       (There's|There is) a park behind the house.
+- id: s.u06.140
+  node: sk.u06.pozvat
+  forms:
+    sk-Latn/standard:
+      text: Auto je pred novým domom.
+      tokens: [{surface: Auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pred, lexeme: pred}, {surface: novým, lexemes: [{lexeme: nový, base: true}, {lexeme: mn.ins}]}, {surface: domom, lexemes: [{lexeme: dom, base: true}, {lexeme: ins.sg}]}]
+      reverse: Auto je pred novým domom
+  translations:
+    en: |-
+      The car is in front of the new house.
+      The car is in front of a new house.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
+- id: s.u06.141
+  node: sk.u06.pozvat
+  forms:
+    sk-Latn/standard:
+      text: Dom je za novou školou.
+      tokens: [{surface: Dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: za, lexeme: za}, {surface: novou, lexemes: [{lexeme: nový, base: true}, {lexeme: fs.ins}]}, {surface: školou, lexemes: [{lexeme: škola, base: true}, {lexeme: ins.sg}]}]
+      reverse: Dom je za novou školou
+  translations:
+    en: |-
+      The house is behind the new school.
+      The house is behind a new school.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
 - id: s.u06.41
   node: sk.u06.pozvat
   forms:
@@ -591,7 +650,7 @@ sentences:
     sk-Latn/standard:
       text: Pijem čaj s bryndzovou haluškou.
       tokens: [{surface: Pijem, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}, {surface: s, lexeme: s}, {surface: bryndzovou,
-          lexemes: [{lexeme: bryndzový, surface: bryndzov, base: true}, {lexeme: fem}, {lexeme: ins.sg, surface: ou}]}, {surface: haluškou, lexemes: [{lexeme: halušky, surface: halušk, base: true}, {lexeme: ins.sg,
+          lexemes: [{lexeme: bryndzový, surface: bryndzov, base: true}, {lexeme: fs.ins, surface: ou}]}, {surface: haluškou, lexemes: [{lexeme: halušky, surface: halušk, base: true}, {lexeme: ins.sg,
               surface: ou}]}]
       reverse: Pijem čaj s bryndzovou haluškou
   translations:
@@ -633,7 +692,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Bryndzové halušky sú tu.
-      tokens: [{surface: Bryndzové, lexemes: [{lexeme: bryndzový, surface: Bryndzov, base: true}, {lexeme: fem}, {lexeme: nom.pl, surface: é}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true},
+      tokens: [{surface: Bryndzové, lexemes: [{lexeme: bryndzový, surface: Bryndzov, base: true}, {lexeme: fn.dir.pl, surface: é}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true},
             {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
       reverse: Bryndzové halušky sú tu
   translations:
@@ -673,7 +732,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Bryndzová haluška je tu.
-      tokens: [{surface: Bryndzová, lexemes: [{lexeme: bryndzový, surface: Bryndzov, base: true}, {lexeme: fem}, {lexeme: nom.sg, surface: á}]}, {surface: haluška, lexemes: [{lexeme: halušky, surface: halušk,
+      tokens: [{surface: Bryndzová, lexemes: [{lexeme: bryndzový, surface: Bryndzov, base: true}, {lexeme: fs.nom, surface: á}]}, {surface: haluška, lexemes: [{lexeme: halušky, surface: halušk,
               base: true}, {lexeme: nom.sg, surface: a}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: Bryndzová haluška je tu
   translations:
@@ -1761,6 +1820,52 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-vy
     status: draft
+- id: s.u06.142
+  node: sk.u06.pozvat
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Auto je pred naším domom.
+      tokens: [{surface: Auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pred, lexeme: pred},
+        {surface: naším, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: mn.ins, surface: ím}]}, {surface: domom, lexemes: [{lexeme: dom, base: true}, {lexeme: ins.sg}]}]
+      reverse: Auto je pred naším domom
+  translations:
+    en: The car is in front of our house.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.u06.143
+  node: sk.u06.pozvat
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Mačka je pod tvojím stolom.
+      tokens: [{surface: Mačka, lexemes: [{lexeme: mačka, surface: Mačk, base: true}, {lexeme: nom.sg, surface: a}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: pod, lexeme: pod}, {surface: tvojím, lexemes: [{lexeme: tvoj, base: true}, {lexeme: mn.ins}]}, {surface: stolom, lexemes: [{lexeme: stôl, base: true}, {lexeme: ins.sg}]}]
+      reverse: Mačka je pod tvojím stolom
+  translations:
+    en: The cat is under your table.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
+- id: s.u06.144
+  node: sk.u06.pozvat
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Auto je pred starým domom.
+      tokens: [{surface: Auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pred, lexeme: pred},
+        {surface: starým, lexemes: [{lexeme: starý, surface: star, base: true}, {lexeme: mn.ins, surface: ým}]}, {surface: domom, lexemes: [{lexeme: dom, base: true}, {lexeme: ins.sg}]}]
+      reverse: Auto je pred starým domom
+  translations:
+    en: The car is in front of (the|an) old house.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
+    status: draft
 stories:
 - id: sk.story.u06
   node: sk.u06.story
@@ -1785,7 +1890,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dobrý deň! Tu je jedálny lístok.
-          tokens: [{surface: Dobrý, lexeme: dobrý-deň}, {surface: deň, lexeme: dobrý-deň}, {surface: Tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jedálny, lexemes: [{lexeme: jedálny, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: lístok, lexemes: [{lexeme: lístok, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Dobrý, lexeme: dobrý-deň}, {surface: deň, lexeme: dobrý-deň}, {surface: Tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jedálny, lexemes: [{lexeme: jedálny, base: true}, {lexeme: ms.nom}]}, {surface: lístok, lexemes: [{lexeme: lístok, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Hello! Here's the menu.
   - line:
@@ -1809,7 +1914,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ja si dám bryndzové halušky.
-          tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: dám, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bryndzové, lexemes: [{lexeme: bryndzový, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}]
+          tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: dám, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bryndzové, lexemes: [{lexeme: bryndzový, base: true}, {lexeme: fn.dir.pl}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}]
       translations:
         en: I'll have bryndzové halušky.
   - choose:
@@ -1887,7 +1992,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Kapustnica je výborná!
-          tokens: [{surface: Kapustnica, lexemes: [{lexeme: kapustnica, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: výborná, lexemes: [{lexeme: výborný, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Kapustnica, lexemes: [{lexeme: kapustnica, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: výborná, lexemes: [{lexeme: výborný, base: true}, {lexeme: fs.nom}]}]
       translations:
         en: The sauerkraut soup is delicious!
 scenarios:

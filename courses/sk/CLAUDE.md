@@ -21,7 +21,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   (#251): its values are the copula's, which may open a clause (som doma). A new past sentence states it too. REVIEW.
   A masculine noun stores its animacy (no ending gives it); animals decline as things in the plural.
 - A token's values are as es's (brought by lexemes since sk merges: Merging lexemes notes): a noun's case and
-  number; an agreeing word's gender, case, number and, in the masculine, animacy. Comparatives and superlatives are the adjective's (or adverb's) forms (`Degree`); the passive
+  number; an agreeing word's gender, number and case, and a masculine's animacy where the ending shows it. Comparatives and superlatives are the adjective's (or adverb's) forms (`Degree`); the passive
   participle is its verb's, declined (`VerbForm: Part, Voice: Pass` with the agreement); `by` is AUX
   `{Mood: Cnd}`, the -l form beside it keeps `Tense: Past` (UD's way). Accept sets keep the clitics second.
 - The voice is Piper's `sk_SK-lili-medium` (CC-BY-4.0, one woman's voice for every line). After a sentence changes,
@@ -46,7 +46,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   unwrite ... --author llm:claude@sk-gates-v1` and then build again. The specs are the source, not the gate YAML.
   The subject's own thing is svoj, never môj or náš of the subject (#601), taught in sk.u05.own and sk.cf04.own (#697): a line about
   my thing has another subject (Vidíš moju knihu?), in lessons and specs alike.
-  Every gate target has its gates (#366). Lesson lines written for gates (`llm:claude@sk-lessons-366`, library
+  Every gate target has its gates (#366). The 19 endings' (`llm:claude@sk-gates-katantra-9`) and the lesson lines that teach them
+  (`llm:claude@sk-endings-katantra-9`) are edited in the units; no spec in the library. Lesson lines written for gates (`llm:claude@sk-lessons-366`, library
   `lessons366.txt`): an ending one track's lessons write, every track's lessons must write (the builder refuses the
   other track's gates as untaught), so a one-word ending goes on both tracks' lessons or neither. Pronouns after prepositions take `@PrepCase=Pre`
   in the specs.
@@ -57,9 +58,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 
 ## Merging
 - sk merges (packages/katantra/languages/sk/notes/rules.md): its endings are affixes' allomorphs, whose conditions may
-  read `own`; it has no realisation rules. A case and number is one ending
-  (`nom.sg` … `ins.pl`) by declension, or by an agreeing word's gender (`masc`, `fem`, `neut`) and a masculine's
-  animacy (`anim`, `inan`), zeros before it; `cmp` -š-, `sup` naj- … -š- (a circumfix). A verb takes `pres`, which
+  read `own`; it has no realisation rules. A noun's case and number is one
+  ending (`nom.sg` … `ins.pl`) by declension. An agreeing word's gender, number and case is one of 19 (`ms.nom`, `ns.dir`, `mn.gen`,
+  `fs.obl`, `mp.nom.anim`, `pl.obl` …; ADR 0167, katantra#9, the table in notes/rules.md), its animacy said only where it
+  shows. Counting aloud, *dva* and *štyri* are `mp.dir.inan`, *tri* is `fn.dir.pl` (one form for both). `cmp` -š-, `sup` naj- … -š- (a circumfix). A verb takes `pres`, which
   writes its vowel by paradigm (rob-í-m, nes-ie-m), or `fut` (byť, ísť: nothing, their stems are bude-, pôjde-), and a person
   ending, one in every paradigm (-m, -š, -, -me, -te; -ú, -jú, -ia by the vowel), or `imp.2sg`/`imp.2pl`/`imp.1pl`, `pst.m`/`f`/`n`/`pl`, `pass`, `inf`;
   `neg` ne- before it (no rewrite); by `cnd`. A defective class is `none` (plural-only, no-degree, no-imperative; poď

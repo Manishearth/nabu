@@ -143,8 +143,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To bolo dobré.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: dobré, lexemes: [
-            {lexeme: dobrý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: dobré, lexemes: [{lexeme: dobrý, base: true}, {lexeme: ns.dir}]}]
       reverse: To bolo dobré
   translations:
     en: |-
@@ -312,8 +311,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ona nečítala tú knihu.
-      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: nečítala, lexemes: [{lexeme: neg}, {lexeme: čítať, base: true}, {lexeme: pst.f}]}, {surface: tú, lexemes: [
-            {lexeme: ten, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: nečítala, lexemes: [{lexeme: neg}, {lexeme: čítať, base: true}, {lexeme: pst.f}]}, {surface: tú, lexemes: [{lexeme: ten, base: true}, {lexeme: fs.acc}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: |-
         Ona nečítala tú knihu
         Nečítala tú knihu
@@ -361,7 +359,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím dobrú knihu.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dobrú, lexemes: [{lexeme: dobrý, surface: dobr, base: true}, {lexeme: fem}, {lexeme: acc.sg,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dobrú, lexemes: [{lexeme: dobrý, surface: dobr, base: true}, {lexeme: fs.acc,
               surface: ú}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím dobrú knihu
   translations:
@@ -375,7 +373,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dobrý brat je tu.
-      tokens: [{surface: Dobrý, lexemes: [{lexeme: dobrý, surface: Dobr, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg, surface: ý}]}, {surface: brat, lexemes: [{lexeme: brat, base: true},
+      tokens: [{surface: Dobrý, lexemes: [{lexeme: dobrý, surface: Dobr, base: true}, {lexeme: ms.nom, surface: ý}]}, {surface: brat, lexemes: [{lexeme: brat, base: true},
             {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: Dobrý brat je tu
   translations:
@@ -389,7 +387,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím tú izbu.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tú, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: izbu,
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tú, lexemes: [{lexeme: ten, base: true}, {lexeme: fs.acc}]}, {surface: izbu,
           lexemes: [{lexeme: izba, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím tú izbu
   translations:
@@ -414,4 +412,18 @@ sentences:
     en: The sister is (at home|home) with you.
   provenance:
     author: llm:claude@sk-gates-vy
+    status: draft
+- id: s.cf08.25
+  node: sk.cf08.not
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Sestra píše dobrému bratovi.
+      tokens: [{surface: Sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: píše, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dobrému, lexemes: [
+            {lexeme: dobrý, surface: dobr, base: true}, {lexeme: mn.dat, surface: ému}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
+      reverse: Sestra píše dobrému bratovi
+  translations:
+    en: The sister is writing to (the|a) good brother.
+  provenance:
+    author: llm:claude@sk-gates-katantra-9
     status: draft

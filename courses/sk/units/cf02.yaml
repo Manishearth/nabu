@@ -10,12 +10,12 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:ten
-  - lexeme:neut
   - lexeme:dom
   - lexeme:kniha
-  - lexeme:masc
-  - lexeme:fem
   - lexeme:tento
+  - lexeme:fs.nom
+  - lexeme:ms.nom
+  - lexeme:ns.dir
 - id: sk.cf02.who-what
   kind: lesson
   introduces:
@@ -37,12 +37,29 @@ nodes:
   introduces:
   - lexeme:ale
 sentences:
+- id: s.cf02.26
+  node: sk.cf02.this
+  forms:
+    sk-Latn/standard:
+      text: To je sestra.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
+      reverse: |-
+        To je sestra
+        Toto je sestra
+  translations:
+    en: |-
+      That is a sister.
+      This is a sister.
+      It's a sister.
+  provenance:
+    author: llm:claude@sk-endings-katantra-9
+    status: draft
 - id: s.cf02.1
   node: sk.cf02.this
   forms:
     sk-Latn/standard:
       text: To je dom.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dom, lexemes: [
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dom, lexemes: [
             {lexeme: dom, base: true}, {lexeme: nom.sg}]}]
       reverse: |-
         To je dom
@@ -60,7 +77,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je kniha.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kniha,
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kniha,
           lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
       reverse: |-
         To je kniha
@@ -78,7 +95,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ten dom je tu.
-      tokens: [{surface: Ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je,
+      tokens: [{surface: Ten, lexemes: [{lexeme: ten, base: true}, {lexeme: ms.nom}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je,
           lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: Ten dom je tu
   translations:
@@ -93,7 +110,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tá kniha je tam.
-      tokens: [{surface: Tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+      tokens: [{surface: Tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fs.nom}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
             {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tam, lexeme: tam}]
       reverse: Tá kniha je tam
   translations:
@@ -108,7 +125,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Táto kniha je tu.
-      tokens: [{surface: Táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+      tokens: [{surface: Táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fs.nom}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
             {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: |-
         Táto kniha je tu
@@ -123,8 +140,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kto je to?
-      tokens: [{surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut},
-            {lexeme: nom.sg}]}]
+      tokens: [{surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}]
       reverse: Kto je to
   translations:
     en: |-
@@ -139,8 +155,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo je to?
-      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut},
-            {lexeme: nom.sg}]}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}]
       reverse: |-
         Čo je to
         Čo je toto
@@ -157,7 +172,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je brat.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: brat,
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: brat,
           lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}]
       reverse: To je brat
   translations:
@@ -273,7 +288,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Aký je dom?
-      tokens: [{surface: Aký, lexemes: [{lexeme: aký, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+      tokens: [{surface: Aký, lexemes: [{lexeme: aký, base: true}, {lexeme: ms.nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
         {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
       reverse: Aký je dom
   translations:
@@ -288,7 +303,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Aká je kniha?
-      tokens: [{surface: Aká, lexemes: [{lexeme: aký, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kniha,
+      tokens: [{surface: Aká, lexemes: [{lexeme: aký, base: true}, {lexeme: fs.nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kniha,
           lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
       reverse: Aká je kniha
   translations:
@@ -335,7 +350,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je kniha alebo dom?
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kniha,
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kniha,
           lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: alebo, lexeme: alebo}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
       reverse: To je kniha alebo dom
   translations:
@@ -394,7 +409,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tá kniha tu nie je.
-      tokens: [{surface: Tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: tu, lexeme: tu},
+      tokens: [{surface: Tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fs.nom}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: tu, lexeme: tu},
         {surface: nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: Tá kniha tu nie je
   translations:
@@ -409,8 +424,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo je toto?
-      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: toto, lexemes: [{lexeme: tento, base: true}, {
-              lexeme: neut}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: toto, lexemes: [{lexeme: tento, base: true}, {lexeme: ns.dir}]}]
       reverse: |-
         Čo je toto
         Čo je to

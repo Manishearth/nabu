@@ -10,7 +10,7 @@
 `packages/katantra/languages/sk/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
-- every bound lexeme (the case and number endings, gender and animacy, the tenses, persons, the -l forms, the
+- every bound lexeme (a noun's case and number endings, an agreeing word's endings for gender, number and case, the tenses, persons, the -l forms, the
   commands, the conditional, the passive, the comparative and superlative, ne-);
 - the words counted with them as the other courses' are: mať and the modals (chcieť, môcť, musieť, vedieť), treba,
   the pronominal adverbs (kde, kam, kedy, ako, prečo, odkiaľ, koľko, tu, tam, sem, tak, preto) and the words of time,
@@ -204,22 +204,30 @@ hovoriť, vidieť, ísť, učiť sa, dať si, napísať, poď; doma, domov, več
 | bound | nom | (unwritten) | the subject (nominative): a pronoun's case | cf01 | sk.cf01.i-you |
 | bound | nom.sg | (unwritten) | the subject (nominative), one: its ending | cf01 | sk.cf01.i-you |
 | bound | pres | (unwritten) | the present: no ending of its own (robím, robíš) | cf01 | sk.cf01.i-you |
-| bound | fem | (unwritten) | feminine: no ending of its own (pekná žena) | cf02 | sk.cf02.this |
-| bound | masc | (unwritten) | masculine: no ending of its own (pekný dom) | cf02 | sk.cf02.this |
-| bound | neut | (unwritten) | neuter: no ending of its own (pekné mesto) | cf02 | sk.cf02.this |
+| bound | fs.nom | -á | the subject, one, feminine (pekná žena) | cf02 | sk.cf02.this |
+| bound | ms.nom | -ý | the subject, one, masculine (pekný dom) | cf02 | sk.cf02.this |
+| bound | ns.dir | -é | neuter, the subject or the object (pekné mesto) | cf02 | sk.cf02.this |
 | bound | acc.sg | (unwritten) | the object (accusative), one: its ending | cf03 | sk.cf03.have |
 | bound | neg | (unwritten) | ne-: not (nerobím) | cf03 | sk.cf03.not-have |
+| bound | fs.acc | -ú | the object, feminine (peknú ženu) | cf03 | sk.cf03.not-have |
+| bound | ms.acc.inan | -ý | a masculine thing as the object (nový dom) | cf03 | sk.cf03.not-have |
 | bound | acc | (unwritten) | the object (accusative): a pronoun's case | cf04 | sk.cf04.write |
 | bound | inf | (unwritten) | the infinitive: to … (robiť), as the verb is cited | cf05 | sk.cf05.want |
 | bound | dat.sg | (unwritten) | to, for (dative), one: its ending | cf06 | sk.cf06.to |
 | bound | gen | (unwritten) | of (genitive): a pronoun's case | cf06 | sk.cf06.without |
 | bound | gen.sg | (unwritten) | of (genitive), one: its ending | cf06 | sk.cf06.to |
 | bound | loc.sg | (unwritten) | after v, na, o, po, pri (locative), one: its ending | cf06 | sk.cf06.in-on |
-| bound | anim | (unwritten) | of a man or a male animal: no ending of its own (dobrého brata) | cf07 | sk.cf07.before-behind |
+| bound | fs.obl | -ej | feminine: of, to, in (v novej izbe) | cf06 | sk.cf06.to |
+| bound | mn.gen | -ého | of (genitive), masculine and neuter (nového mesta) | cf06 | sk.cf06.to |
+| bound | mn.loc | -om | in, on, about (locative), masculine and neuter (v novom dome) | cf06 | sk.cf06.about |
 | bound | dat | (unwritten) | to, for (dative): a pronoun's case | cf07 | sk.cf07.to-me |
 | bound | ins | (unwritten) | with, by (instrumental): a pronoun's case | cf07 | sk.cf07.with |
 | bound | ins.sg | (unwritten) | with, by (instrumental), one: its ending | cf07 | sk.cf07.with |
 | bound | loc | (unwritten) | about, in, on (locative): a pronoun's case | cf07 | sk.cf07.before-behind |
+| bound | fs.ins | -ou | with (instrumental), feminine (s dobrou sestrou) | cf07 | sk.cf07.with |
+| bound | mn.dat | -ému | to, for (dative), masculine and neuter (dobrému bratovi) | cf07 | sk.cf07.to-me |
+| bound | mn.ins | -ým | with (instrumental), masculine and neuter (s dobrým bratom) | cf07 | sk.cf07.with |
+| bound | ms.acc.anim | -ého | a man or a male animal as the object (dobrého brata) | cf07 | sk.cf07.before-behind |
 | bound | pst.f | (unwritten) | the past (a woman, or a feminine word: -la) | cf08 | sk.cf08.i-was |
 | bound | pst.m | (unwritten) | the past (a man, or a masculine word: -l) | cf08 | sk.cf08.i-was |
 | bound | pst.n | (unwritten) | the past (a neuter word: -lo) | cf08 | sk.cf08.he-was |
@@ -233,11 +241,17 @@ hovoriť, vidieť, ísť, učiť sa, dať si, napísať, poď; doma, domov, več
 | bound | sup | (unwritten) | naj- … -ší: most, -est (the superlative) | cf10 | sk.cf10.best |
 | bound | acc.pl | (unwritten) | the object (accusative), more than one: its ending | cf11 | sk.cf11.one-two |
 | bound | gen.pl | (unwritten) | of (genitive), more than one: its ending | cf11 | sk.cf11.five |
-| bound | inan | (unwritten) | of a masculine thing: no ending of its own (dobrý dom) | cf11 | sk.cf11.one-two |
 | bound | nom.pl | (unwritten) | the subject (nominative), more than one: its ending | cf11 | sk.cf11.one-two |
+| bound | fn.dir.pl | -é | feminine and neuter, several, the subject or the object (nové knihy) | cf11 | sk.cf11.one-two |
+| bound | mp.acc.anim | -ých | men as the object (dobrých bratov) | cf11 | sk.cf11.which |
+| bound | mp.dir.inan | -é | masculine things, several, the subject or the object (nové domy) | cf11 | sk.cf11.one-two |
+| bound | mp.nom.anim | -í | men as the subject (dobrí bratia) | cf11 | sk.cf11.every |
 | bound | dat.pl | (unwritten) | to, for (dative), more than one: its ending | cf12 | sk.cf12.plural |
 | bound | ins.pl | (unwritten) | with, by (instrumental), more than one: its ending | cf12 | sk.cf12.plural |
 | bound | loc.pl | (unwritten) | after v, na, o, po, pri (locative), more than one: its ending | cf12 | sk.cf12.plural |
 | bound | pass | (unwritten) | -ný: the passive participle (napísaný) | cf12 | sk.cf12.si |
+| bound | pl.dat | -ým | to, for, several (dative), any gender | cf12 | sk.cf12.plural |
+| bound | pl.ins | -ými | with, several (instrumental), any gender | cf12 | sk.cf12.plural |
+| bound | pl.obl | -ých | of, in, about, several (genitive, locative), any gender | cf12 | sk.cf12.plural |
 
 168 closed lexemes.

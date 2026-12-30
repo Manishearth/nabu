@@ -46,7 +46,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Náš tím dal gól!
-      tokens: [{surface: Náš, lexemes: [{lexeme: náš, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: tím, lexemes: [{lexeme: tím, base: true}, {lexeme: nom.sg}]}, {surface: dal, lexemes: [{lexeme: dať, base: true}, {lexeme: pst.m}]}, {surface: gól, lexemes: [{lexeme: gól, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Náš, lexemes: [{lexeme: náš, base: true}, {lexeme: ms.nom}]}, {surface: tím, lexemes: [{lexeme: tím, base: true}, {lexeme: nom.sg}]}, {surface: dal, lexemes: [{lexeme: dať, base: true}, {lexeme: pst.m}]}, {surface: gól, lexemes: [{lexeme: gól, base: true}, {lexeme: acc.sg}]}]
       reverse: Náš tím dal gól
   translations:
     en: Our team scored (a goal|)!
@@ -86,7 +86,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Náš tím prehral.
-      tokens: [{surface: Náš, lexemes: [{lexeme: náš, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: tím, lexemes: [{lexeme: tím, base: true}, {lexeme: nom.sg}]}, {surface: prehral, lexemes: [{lexeme: prehrať, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Náš, lexemes: [{lexeme: náš, base: true}, {lexeme: ms.nom}]}, {surface: tím, lexemes: [{lexeme: tím, base: true}, {lexeme: nom.sg}]}, {surface: prehral, lexemes: [{lexeme: prehrať, base: true}, {lexeme: pst.m}]}]
       reverse: Náš tím prehral
   translations:
     en: Our team lost.
@@ -106,7 +106,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko má nové korčule.
-      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nové, lexemes: [{lexeme: nový, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: korčule, lexemes: [{lexeme: korčule, base: true}, {lexeme: acc.pl}]}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nové, lexemes: [{lexeme: nový, base: true}, {lexeme: fn.dir.pl}]}, {surface: korčule, lexemes: [{lexeme: korčule, base: true}, {lexeme: acc.pl}]}]
       reverse: Samko má nové korčule
   translations:
     en: Samko has new skates.
@@ -135,7 +135,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je pre mňa?
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pre, lexeme: pre}, {surface: mňa, lexemes: [{lexeme: ja, base: true, feats: {PrepCase: Pre}}, {lexeme: acc}]}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pre, lexeme: pre}, {surface: mňa, lexemes: [{lexeme: ja, base: true, feats: {PrepCase: Pre}}, {lexeme: acc}]}]
       reverse: |-
         (To je pre mňa|Je to pre mňa)
         Toto je pre mňa
@@ -213,7 +213,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám ťa rád.
-      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: acc}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: acc}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: ms.nom}]}]
       reverse: (Mám ťa rád|Ja ťa mám rád)
   translations:
     en: |-
@@ -226,7 +226,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám ťa rada.
-      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: acc}]}, {surface: rada, lexemes: [{lexeme: rád, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: acc}]}, {surface: rada, lexemes: [{lexeme: rád, base: true}, {lexeme: fs.nom}]}]
       reverse: (Mám ťa rada|Ja ťa mám rada)
   translations:
     en: |-
@@ -338,8 +338,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Poznáš môjho brata?
-      tokens: [{surface: Poznáš, lexemes: [{lexeme: poznať, surface: Pozn, base: true}, {lexeme: pres, surface: á}, {lexeme: 2sg, surface: š}]}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: acc.sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Poznáš, lexemes: [{lexeme: poznať, surface: Pozn, base: true}, {lexeme: pres, surface: á}, {lexeme: 2sg, surface: š}]}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: ms.acc.anim}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
       reverse: (Poznáš|Ty poznáš) môjho brata
   translations:
     en: Do you know my brother?
@@ -588,8 +587,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hľadám tvojho brata.
-      tokens: [{surface: Hľadám, lexemes: [{lexeme: hľadať, surface: Hľad, base: true}, {lexeme: pres, surface: á}, {lexeme: 1sg, surface: m}]}, {surface: tvojho, lexemes: [{lexeme: tvoj, surface: tvoj, base: true},
-            {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Hľadám, lexemes: [{lexeme: hľadať, surface: Hľad, base: true}, {lexeme: pres, surface: á}, {lexeme: 1sg, surface: m}]}, {surface: tvojho, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: ms.acc.anim, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
       reverse: Hľadám tvojho brata
   translations:
     en: (I'm|I am) looking for your brother.
@@ -605,8 +603,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hľadám vášho brata.
-      tokens: [{surface: Hľadám, lexemes: [{lexeme: hľadať, surface: Hľad, base: true}, {lexeme: pres, surface: á}, {lexeme: 1sg, surface: m}]}, {surface: vášho, lexemes: [{lexeme: váš, surface: váš, base: true},
-            {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Hľadám, lexemes: [{lexeme: hľadať, surface: Hľad, base: true}, {lexeme: pres, surface: á}, {lexeme: 1sg, surface: m}]}, {surface: vášho, lexemes: [{lexeme: váš, surface: váš, base: true}, {lexeme: ms.acc.anim, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
       reverse: Hľadám vášho brata
   translations:
     en: (I'm|I am) looking for your brother.
@@ -970,7 +967,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidíš môjho kamaráta?
-      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg}]},
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: ms.acc.anim}]},
         {surface: kamaráta, lexemes: [{lexeme: kamarát, surface: kamarát, base: true}, {lexeme: acc.sg, surface: a}]}]
       reverse: Vidíš môjho kamaráta
   translations:
@@ -1036,7 +1033,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno! Mám nové korčule.
-          tokens: [{surface: Áno, lexeme: áno}, {surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nové, lexemes: [{lexeme: nový, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: korčule, lexemes: [{lexeme: korčule, base: true}, {lexeme: acc.pl}]}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nové, lexemes: [{lexeme: nový, base: true}, {lexeme: fn.dir.pl}]}, {surface: korčule, lexemes: [{lexeme: korčule, base: true}, {lexeme: acc.pl}]}]
       translations:
         en: Yes! I have new skates.
   - line:
@@ -1069,7 +1066,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Náš tím dal gól!
-          tokens: [{surface: Náš, lexemes: [{lexeme: náš, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: tím, lexemes: [{lexeme: tím, base: true}, {lexeme: nom.sg}]}, {surface: dal, lexemes: [{lexeme: dať, base: true}, {lexeme: pst.m}]}, {surface: gól, lexemes: [{lexeme: gól, base: true}, {lexeme: acc.sg}]}]
+          tokens: [{surface: Náš, lexemes: [{lexeme: náš, base: true}, {lexeme: ms.nom}]}, {surface: tím, lexemes: [{lexeme: tím, base: true}, {lexeme: nom.sg}]}, {surface: dal, lexemes: [{lexeme: dať, base: true}, {lexeme: pst.m}]}, {surface: gól, lexemes: [{lexeme: gól, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: Our team scored!
   - line:
@@ -1077,7 +1074,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Vidíš ho? To je Liam, môj kamarát.
-          tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ho, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing, Variant: Short}}, {lexeme: acc}]}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Liam, lexemes: [{lexeme: liam, base: true, n: 5, head: 4, rel: xcomp}, {lexeme: nom.sg}]}, {surface: môj, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: kamarát, lexemes: [{lexeme: kamarát, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ho, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing, Variant: Short}}, {lexeme: acc}]}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: ns.dir}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Liam, lexemes: [{lexeme: liam, base: true, n: 5, head: 4, rel: xcomp}, {lexeme: nom.sg}]}, {surface: môj, lexemes: [{lexeme: môj, base: true}, {lexeme: ms.nom}]}, {surface: kamarát, lexemes: [{lexeme: kamarát, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Do you see him? That's Liam, my friend.
   - line:
@@ -1105,6 +1102,6 @@ stories:
       forms:
         sk-Latn/standard:
           text: Samko, si dobrý kamarát.
-          tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: dobrý, lexemes: [{lexeme: dobrý, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: kamarát, lexemes: [{lexeme: kamarát, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: dobrý, lexemes: [{lexeme: dobrý, base: true}, {lexeme: ms.nom}]}, {surface: kamarát, lexemes: [{lexeme: kamarát, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Samko, you're a good friend.
