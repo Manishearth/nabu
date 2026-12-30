@@ -706,8 +706,8 @@ def test_the_lines_core_refuses_are_reported(core_cli: CoreCli) -> None:
     _diags, compiled = compiled_course(core_cli, "es")
     assert compiled is not None and compiled.tokens is not None
     forms = find(compiled.tokens, "es-Latn/standard", core_cli)
-    # Every line of the course is made (Yo canto como él since #586, De niña yo siempre le contestaba
-    # since katantra#13).
+    # Every line of the course is made (Yo canto como él since #586, De niña yo siempre le
+    # contestaba since katantra#13).
     lines = refusals(compiled.tokens, forms, core_cli)
     assert lines == [f"0 of {len(forms)} sentences and story lines passed over: core refuses them"]
     # Why one is not, with where it stands: a noun by a relation that is no phrase role's.
