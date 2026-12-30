@@ -8,9 +8,9 @@
   [0117](0117-pinned-readings-on-kc-forms.md) (One pinned reading per word, pinned by the compiler on KC forms)
 - Amended by ADRs 0145–0151 (accepted 2026-11-20): [0148](0148-projections-and-misses.md) (options come from
   leftovers; built 2026-11-22, ADR 0153)
-- Amended 2026-11-21 (Proposed): a fatha before an alif may be written or not (below)
-- Amended 2026-11-25 (Proposed): so may a kasra before a bare ya and a damma before a bare waw (below)
-- Amended 2026-11-25 (Proposed): wrong options that are readings too, and the kasra under إ (below)
+- Amended 2026-11-21 (Accepted, the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)): a fatha before an alif may be written or not (below)
+- Amended 2026-11-25 (Accepted, the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)): so may a kasra before a bare ya and a damma before a bare waw (below)
+- Amended 2026-11-25 (Accepted, the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)): wrong options that are readings too, and the kasra under إ (below)
 
 ## Context
 
@@ -88,7 +88,7 @@ rebuilds a missed card from its KC.
   - a vocalize card for whole phrases;
   - accepting dialect variants of a Jyutping syllable.
 
-## Amendment (2026-11-21, Proposed): a fatha before an alif
+## Amendment (2026-11-21, Accepted): a fatha before an alif
 
 **Context.** A learner building مرحبا's marks on the buttons (`vocalize-build`, ADR 0137) put a
 fatha on the ب: مَرْحَبَا. apc's vocalization writes مَرْحَبا, so the card said the ب was off. Both
@@ -122,7 +122,7 @@ missing shadda, which still count; ar-Arab as apc.
 - **The pronunciation story's feedback baselines change** (apc-Arab, six cells): their wrong pick
   was مَرْحَبَا.
 
-## Amendment (2026-11-25, Proposed): a kasra before a bare ya, a damma before a bare waw
+## Amendment (2026-11-25, Accepted): a kasra before a bare ya, a damma before a bare waw
 
 **Context.** A vocalize card for فيلم offered فيلِم (right) and فِيلِم (wrong). The owner: both should
 be accepted. The kasra on ف spells the long i the ya writes anyway, as the fatha before an alif
@@ -154,7 +154,7 @@ carries the rules (`OptionalBeforeRule`), so the card link's format is 2.
   the script, as the course marks it, does not say the vowel's quality. To ask it, the vocalization
   would need a mark for ē and ō (a fatha, بَيت), which would change what the voices read.
 
-## Amendment (2026-11-25, Proposed): wrong options that are readings too
+## Amendment (2026-11-25, Accepted): wrong options that are readings too
 
 **Context.** The owner, on the vocalize card for كيفك؟ ("How are you?"): "a lot of answers that strike
 me as possible". Its wrong options were كِيفَك (the kasra before a bare ya, amended above), كيفِك and

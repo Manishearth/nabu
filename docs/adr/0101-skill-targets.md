@@ -4,7 +4,7 @@
 - Date: 2026-11-12
 - Amends: gameplan §9.4 (the planner), [0097](0097-review-in-lessons.md) (what review brings back),
   [0099](0099-self-rated-speaking.md)
-- Amended: 2026-12-15, a skill's first cards (issue #119; Proposed)
+- Amended: 2026-12-15, a skill's first cards (issue #119; Accepted, the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402))
 
 ## Context
 
@@ -73,7 +73,7 @@ shows it can be written.
 - **Adaptive pacing (L2) should build on this.** When a learner's skill cards stay unaffordable, new
   material should slow until their sessions run near the target, so typing and hearing can come in.
 
-## Amendment: a skill's first cards (2026-12-15, issue #119; Proposed)
+## Amendment: a skill's first cards (2026-12-15, issue #119; Accepted)
 
 **Context.** A skill card comes in only where the session can afford it. For a learner who has never
 typed, the gentlest typing card predicts about 0.25–0.3: the templates' priors, which only the

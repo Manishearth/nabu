@@ -5,7 +5,7 @@
   draft, the start of a longer project.
 - Amended 2026-12-22 (below, Proposed: the owner approved both points; how they are built is for review): a letter's
   shapes are one letter, and one word's own quirk asks for no second word (#242).
-- Amended 2026-12-25 (last section, Proposed: the owner approved both points; how they are built is for review): two
+- Amended 2026-12-25 (below; Accepted, the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)): two
   words may share a quirk, and an ending that writes nothing on words never without it has no gate (#242).
 - Amended 2026-12-30 (last section, Proposed; nothing of it is built): agreement, what a head marks, and order, as rules
   with a memory of their own (§8's last step, #756).
@@ -367,7 +367,7 @@ own says so yet): yes, state in the data that a final letter is a shape of its o
 - Every number here (two hosts, the priors, the planner's weights) is a guess until the simulation and real logs
   say otherwise.
 
-## Amendment of 2026-12-25 (Proposed; issue #242)
+## Amendment of 2026-12-25 (Accepted; issue #242)
 
 The owner's answers to two questions about Hebrew, as relayed by the session that asked them (no comment of the owner's
 own says so yet). The mechanism is the proposal.
