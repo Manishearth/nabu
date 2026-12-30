@@ -29,10 +29,13 @@ nodes:
   introduces:
   - lexeme:hobm
   - lexeme:ms.obl
+  - lexeme:ms.obl.def
 - id: bar.cf04.mi
   kind: lesson
   introduces:
   - lexeme:sechn
+  - lexeme:ms.nom.def
+  - lexeme:fn.dir.def
 - {id: bar.cf04.own, kind: lesson, introduces: ['lexeme:mi', 'lexeme:di', 'lexeme:si', 'lexeme:ins', 'lexeme:enk']}
 sentences:
 - id: s.cf04.1
@@ -345,6 +348,32 @@ sentences:
   provenance:
     author: llm:claude@bar-closed-first-v1
     status: draft
+- id: s.cf04.65
+  node: bar.cf04.hon
+  forms:
+    bar-Latn/moser:
+      text: Lena hot in groaßn Hund.
+      tokens: [{surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms.obl}]}, {surface: groaßn, lexemes: [{lexeme: groaß, base: true}, {lexeme: ms.obl.def}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Lena hot in groaßn Hund
+  translations:
+    en: Lena has the (big|large) dog.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cf04.66
+  node: bar.cf04.hon
+  forms:
+    bar-Latn/moser:
+      text: I trink in guatn Kaffee.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: trink, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms.obl}]}, {surface: guatn, lexemes: [{lexeme: guat, base: true}, {lexeme: ms.obl.def}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I trink in guatn Kaffee
+  translations:
+    en: |-
+      I('m| am) drinking the good coffee.
+      I drink the good coffee.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
 - id: s.cf04.23
   node: bar.cf04.mi
   tags:
@@ -449,6 +478,54 @@ sentences:
     en: What (do|can) you see?
   provenance:
     author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.67
+  node: bar.cf04.mi
+  forms:
+    bar-Latn/moser:
+      text: Der groaße Hund isch do.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: groaße, lexemes: [{lexeme: groaß, base: true}, {lexeme: ms.nom.def}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: Der groaße Hund isch do
+  translations:
+    en: The (big|large) dog is here.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cf04.68
+  node: bar.cf04.mi
+  forms:
+    bar-Latn/moser:
+      text: Der guate Kaffee isch dert.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: guate, lexemes: [{lexeme: guat, base: true}, {lexeme: ms.nom.def}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
+      reverse: Der guate Kaffee isch dert
+  translations:
+    en: The good coffee is (there|over there).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cf04.69
+  node: bar.cf04.mi
+  forms:
+    bar-Latn/moser:
+      text: I siach di groaße Kotz.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: siach, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: groaße, lexemes: [{lexeme: groaß, base: true}, {lexeme: fn.dir.def}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I siach di groaße Kotz
+  translations:
+    en: I (see|can see) the (big|large) cat.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.cf04.70
+  node: bar.cf04.mi
+  forms:
+    bar-Latn/moser:
+      text: '''s guate Brot isch do.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: guate, lexemes: [{lexeme: guat, base: true}, {lexeme: fn.dir.def}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: '''s guate Brot isch do'
+  translations:
+    en: The good bread is here.
+  provenance:
+    author: llm:claude@bar-weak-763
     status: draft
 - id: s.cf04.57
   node: bar.cf04.own
@@ -860,4 +937,18 @@ sentences:
     en: The dog (can't|cannot|doesn't|does not) see (itself|himself|herself).
   provenance:
     author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.cf04.71
+  node: bar.cf04.own
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der kloane Hund isch dert.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: kloane, lexemes: [{lexeme: kloan, base: true}, {lexeme: ms.nom.def}]}, {surface: Hund,
+          lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
+      reverse: Der kloane Hund isch dert
+  translations:
+    en: The (small|little) dog is (there|over there).
+  provenance:
+    author: llm:claude@bar-weak-763
     status: draft

@@ -436,28 +436,28 @@ sentences:
   gate: true
   forms:
     bar-Latn/moser:
-      text: '''s billigs Buach isch dert.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: billigs, lexemes: [{lexeme: billig, base: true}, {lexeme: ns.dir}]}, {surface: Buach,
+      text: '''s billige Buach isch dert.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: billige, lexemes: [{lexeme: billig, base: true}, {lexeme: fn.dir.def}]}, {surface: Buach,
           lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
-      reverse: '''s billigs Buach isch dert'
+      reverse: '''s billige Buach isch dert'
   translations:
     en: The cheap book is (there|over there).
   provenance:
-    author: llm:claude@bar-gates-v1
+    author: llm:claude@bar-weak-763
     status: draft
 - id: s.cv07.78
   node: bar.cv07.ratsch
   gate: true
   forms:
     bar-Latn/moser:
-      text: '''s deitsches Buach isch dert.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: deitsches, lexemes: [{lexeme: deitsch, base: true}, {lexeme: ns.dir}]}, {surface: Buach,
+      text: '''s deitsche Buach isch dert.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: deitsche, lexemes: [{lexeme: deitsch, base: true}, {lexeme: fn.dir.def}]}, {surface: Buach,
           lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
-      reverse: '''s deitsches Buach isch dert'
+      reverse: '''s deitsche Buach isch dert'
   translations:
     en: The German book is (there|over there).
   provenance:
-    author: llm:claude@bar-gates-v1
+    author: llm:claude@bar-weak-763
     status: draft
 - id: s.cv07.86
   node: bar.cv07.ratsch
@@ -762,4 +762,18 @@ sentences:
     en: My (grandma|granny|grandmother) (is coughing|coughs).
   provenance:
     author: llm:claude@bar-gates-30
+    status: draft
+- id: s.cv07.128
+  node: bar.cv07.ratsch
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I hon a deitsches Buach.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexemes: [{lexeme: a, base: true},
+            {lexeme: ns.dir}]}, {surface: deitsches, lexemes: [{lexeme: deitsch, base: true}, {lexeme: ns.dir}]}, {surface: Buach, lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I hon a deitsches Buach
+  translations:
+    en: I have a German book.
+  provenance:
+    author: llm:claude@bar-weak-763
     status: draft

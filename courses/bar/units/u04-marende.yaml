@@ -1256,34 +1256,6 @@ sentences:
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft
-- id: s.u04.124
-  node: bar.u04.fein
-  gate: true
-  forms:
-    bar-Latn/moser:
-      text: Der feiner Wein isch do.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: feiner, lexemes: [{lexeme: fein, base: true}, {lexeme: ms.nom}]}, {surface: Wein, lexemes: [
-            {lexeme: wein, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
-      reverse: Der feiner Wein isch do
-  translations:
-    en: The (delicious|tasty|fine) wine is here.
-  provenance:
-    author: llm:claude@bar-gates-v1
-    status: draft
-- id: s.u04.129
-  node: bar.u04.fein
-  gate: true
-  forms:
-    bar-Latn/moser:
-      text: Di feine Suppe isch do.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: feine, lexemes: [{lexeme: fein, base: true}, {lexeme: fs.dir}]}, {surface: Suppe, lexemes: [
-            {lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
-      reverse: Di feine Suppe isch do
-  translations:
-    en: The (delicious|tasty|fine) soup is here.
-  provenance:
-    author: llm:claude@bar-gates-v1
-    status: draft
 - id: s.u04.130
   node: bar.u04.fein
   gate: true
@@ -1296,20 +1268,6 @@ sentences:
       reverse: Mir hobm koane feine Suppe
   translations:
     en: We have no (delicious|tasty|fine) soup.
-  provenance:
-    author: llm:claude@bar-gates-v1
-    status: draft
-- id: s.u04.133
-  node: bar.u04.fein
-  gate: true
-  forms:
-    bar-Latn/moser:
-      text: '''s feins Brot isch do.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: feins, lexemes: [{lexeme: fein, base: true}, {lexeme: ns.dir}]}, {surface: Brot,
-          lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
-      reverse: '''s feins Brot isch do'
-  translations:
-    en: The (delicious|tasty|fine) bread is here.
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft
@@ -1355,34 +1313,6 @@ sentences:
       reverse: Mir hobm koan hoaßn Kaffee
   translations:
     en: We have no hot coffee.
-  provenance:
-    author: llm:claude@bar-gates-v1
-    status: draft
-- id: s.u04.147
-  node: bar.u04.fein
-  gate: true
-  forms:
-    bar-Latn/moser:
-      text: Di hoaße Suppe isch do.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: hoaße, lexemes: [{lexeme: hoaß, base: true}, {lexeme: fs.dir}]}, {surface: Suppe, lexemes: [
-            {lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
-      reverse: Di hoaße Suppe isch do
-  translations:
-    en: The hot soup is here.
-  provenance:
-    author: llm:claude@bar-gates-v1
-    status: draft
-- id: s.u04.151
-  node: bar.u04.fein
-  gate: true
-  forms:
-    bar-Latn/moser:
-      text: '''s hoaßes Wosser isch do.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: hoaßes, lexemes: [{lexeme: hoaß, base: true}, {lexeme: ns.dir}]}, {surface: Wosser,
-          lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
-      reverse: '''s hoaßes Wosser isch do'
-  translations:
-    en: The hot water is here.
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft
@@ -1453,6 +1383,63 @@ sentences:
     en: They like to learn.
   provenance:
     author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u04.167
+  node: bar.u04.fein
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I hon a hoaßes Wosser.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexemes: [{lexeme: a, base: true},
+            {lexeme: ns.dir}]}, {surface: hoaßes, lexemes: [{lexeme: hoaß, base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I hon a hoaßes Wosser
+  translations:
+    en: I have [a] hot water.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u04.168
+  node: bar.u04.fein
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I hon a feins Brot.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexemes: [{lexeme: a, base: true},
+            {lexeme: ns.dir}]}, {surface: feins, lexemes: [{lexeme: fein, base: true}, {lexeme: ns.dir}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I hon a feins Brot
+  translations:
+    en: I have [a] (delicious|tasty|fine) bread.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u04.169
+  node: bar.u04.fein
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mir hobm a feine Suppe.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: fs.dir}]}, {surface: feine, lexemes: [{lexeme: fein, base: true}, {lexeme: fs.dir}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Mir hobm a feine Suppe
+  translations:
+    en: We have a (delicious|tasty|fine) soup.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u04.170
+  node: bar.u04.fein
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I hon a hoaße Suppe.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexemes: [{lexeme: a, base: true},
+            {lexeme: fs.dir}]}, {surface: hoaße, lexemes: [{lexeme: hoaß, surface: hoaß, base: true}, {lexeme: fs.dir, surface: e}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg},
+            {lexeme: acc}]}]
+      reverse: I hon a hoaße Suppe
+  translations:
+    en: I have a hot soup.
+  provenance:
+    author: llm:claude@bar-weak-763
     status: draft
 stories:
 - id: bar.story.u04

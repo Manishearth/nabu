@@ -22,9 +22,9 @@
   the pronominal and focus adverbs do, dert, wo, wia, wiaviel, iatz, nor, schun, nou, lei, a (also), sehr;
 - not bissl (`except`): it stands only inside the phrase a bissl (`lexeme:a-bissl`), which the track teaches.
 
-103 lexemes in all. The neuter dative (`ns.dat`: *in mein Haus*) is introduced in cf05 (bar.cf05.fir). No sentence
-writes an adjective after der yet, so the track never introduces the five weak endings (`ms.nom.def` … `pl.def`;
-`track.closed-untaught`, expected; #763).
+103 lexemes in all. The neuter dative (`ns.dat`: *in mein Haus*) is introduced in cf05 (bar.cf05.fir). The weak
+endings after der, di, 's (Weiß 1998, p. 73) come in cf04 (`ms.obl.def` in bar.cf04.hon, `ms.nom.def` and `fn.dir.def`
+in bar.cf04.mi) and cf05 (`fn.dat.def` and `pl.def` in bar.cf05.za).
 
 | Class | Lexemes | Moser |
 |---|---|---|

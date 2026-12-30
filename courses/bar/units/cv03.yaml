@@ -1035,14 +1035,14 @@ sentences:
   gate: true
   forms:
     bar-Latn/moser:
-      text: '''s feins Brot isch dert.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: feins, lexemes: [{lexeme: fein, base: true}, {lexeme: ns.dir}]}, {surface: Brot,
+      text: '''s feine Brot isch dert.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: feine, lexemes: [{lexeme: fein, base: true}, {lexeme: fn.dir.def}]}, {surface: Brot,
           lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
-      reverse: '''s feins Brot isch dert'
+      reverse: '''s feine Brot isch dert'
   translations:
     en: The (delicious|tasty|fine) bread is (there|over there).
   provenance:
-    author: llm:claude@bar-gates-v1
+    author: llm:claude@bar-weak-763
     status: draft
 - id: s.cv03.105
   node: bar.cv03.epfl
@@ -1118,14 +1118,14 @@ sentences:
   gate: true
   forms:
     bar-Latn/moser:
-      text: '''s hoaßes Wosser isch dert.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: hoaßes, lexemes: [{lexeme: hoaß, base: true}, {lexeme: ns.dir}]}, {surface: Wosser,
+      text: '''s hoaße Wosser isch dert.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: hoaße, lexemes: [{lexeme: hoaß, base: true}, {lexeme: fn.dir.def}]}, {surface: Wosser,
           lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
-      reverse: '''s hoaßes Wosser isch dert'
+      reverse: '''s hoaße Wosser isch dert'
   translations:
     en: The hot water is (there|over there).
   provenance:
-    author: llm:claude@bar-gates-v1
+    author: llm:claude@bar-weak-763
     status: draft
 - id: s.cv03.127
   node: bar.cv03.epfl
@@ -1158,4 +1158,18 @@ sentences:
     en: It was cold now.
   provenance:
     author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv03.129
+  node: bar.cv03.epfl
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mir hobm a hoaßes Wosser.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ns.dir}]}, {surface: hoaßes, lexemes: [{lexeme: hoaß, base: true}, {lexeme: ns.dir}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Mir hobm a hoaßes Wosser
+  translations:
+    en: We have [a] hot water.
+  provenance:
+    author: llm:claude@bar-weak-763
     status: draft

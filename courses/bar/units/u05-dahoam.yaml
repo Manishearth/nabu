@@ -9,9 +9,9 @@ nodes:
 - {id: bar.u05.haus, kind: lesson, introduces: ['lexeme:haus', 'lexeme:kuchl', 'lexeme:stube', 'lexeme:zimmer', 'lexeme:gortn', 'lexeme:dahoam', 'lexeme:wiaviel', 'lexeme:fs.dat']}
 - {id: bar.u05.wo, kind: lesson, introduces: ['lexeme:obm', 'lexeme:untn', 'lexeme:tisch', 'lexeme:bett', 'lexeme:fenschter', 'lexeme:af']}
 - {id: bar.u05.gips, kind: lesson, introduces: ['lexeme:gebm', 'lexeme:hof', 'lexeme:kotz', 'lexeme:hund', 'lexeme:kondominium', 'lexeme:ritten', 'lexeme:imp.sg', 'lexeme:ns.dat']}
-- {id: bar.u05.schian, kind: lesson, introduces: ['lexeme:schian', 'lexeme:schiach', 'lexeme:nui']}
+- {id: bar.u05.schian, kind: lesson, introduces: ['lexeme:schian', 'lexeme:schiach', 'lexeme:nui', 'lexeme:fn.dir.def']}
 - {id: bar.u05.huckn, kind: lesson, introduces: ['lexeme:huckn', 'lexeme:schlofn', 'lexeme:bei', 'lexeme:za', 'lexeme:hoam', 'lexeme:her', 'lexeme:kemmen', 'lexeme:di']}
-- {id: bar.u05.woschn, kind: lesson, introduces: ['lexeme:woschn', 'lexeme:maus']}
+- {id: bar.u05.woschn, kind: lesson, introduces: ['lexeme:woschn', 'lexeme:maus', 'lexeme:ms.nom.def', 'lexeme:pl.def']}
 - {id: bar.u05.own, kind: lesson, introduces: ['lexeme:mi', 'lexeme:ins', 'lexeme:enk', 'lexeme:si']}
 - {id: bar.u05.story, kind: story}
 sentences:
@@ -347,6 +347,30 @@ sentences:
       reverse: Des isch a schians Fenschter
   translations:
     en: (That's|This is) a (beautiful|nice|lovely) window.
+- id: s.u05.138
+  node: bar.u05.schian
+  forms:
+    bar-Latn/moser:
+      text: Di schiane Stube isch untn.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: schiane, lexemes: [{lexeme: schian, base: true}, {lexeme: fn.dir.def}]}, {surface: Stube, lexemes: [{lexeme: stube, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: untn, lexeme: untn}]
+      reverse: Di schiane Stube isch untn
+  translations:
+    en: The (beautiful|nice|lovely) (living room|Stube) is (downstairs|down there).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u05.139
+  node: bar.u05.schian
+  forms:
+    bar-Latn/moser:
+      text: '''s nuie Haus isch groaß.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: nuie, lexemes: [{lexeme: nui, base: true}, {lexeme: fn.dir.def}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: groaß, lexeme: groaß}]
+      reverse: '''s nuie Haus isch groaß'
+  translations:
+    en: The new house is (big|large).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
 - id: s.u05.34
   node: bar.u05.huckn
   forms:
@@ -478,6 +502,54 @@ sentences:
       reverse: Di Heiser sein groaß
   translations:
     en: The houses are (big|large).
+- id: s.u05.140
+  node: bar.u05.woschn
+  forms:
+    bar-Latn/moser:
+      text: Der groaße Hund isch afn Hof.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: groaße, lexemes: [{lexeme: groaß, base: true}, {lexeme: ms.nom.def}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n}, {lexeme: ms.obl}]}, {surface: Hof, lexemes: [{lexeme: hof, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Der groaße Hund isch afn Hof
+  translations:
+    en: The (big|large) dog is on the farm.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u05.141
+  node: bar.u05.woschn
+  forms:
+    bar-Latn/moser:
+      text: Der nuie Tisch isch schian.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: nuie, lexemes: [{lexeme: nui, base: true}, {lexeme: ms.nom.def}]}, {surface: Tisch, lexemes: [{lexeme: tisch, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: schian, lexeme: schian}]
+      reverse: Der nuie Tisch isch schian
+  translations:
+    en: The new table is (beautiful|nice|lovely).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u05.142
+  node: bar.u05.woschn
+  forms:
+    bar-Latn/moser:
+      text: Di oltn Heiser sein schian.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: oltn, lexemes: [{lexeme: olt, base: true}, {lexeme: pl.def}, {lexeme: nom}]}, {surface: Heiser, lexemes: [{lexeme: haus, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: schian, lexeme: schian}]
+      reverse: Di oltn Heiser sein schian
+  translations:
+    en: The old houses are (beautiful|nice|lovely).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u05.143
+  node: bar.u05.woschn
+  forms:
+    bar-Latn/moser:
+      text: Di groaßn Kinder sein untn.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: groaßn, lexemes: [{lexeme: groaß, base: true}, {lexeme: pl.def}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: untn, lexeme: untn}]
+      reverse: Di groaßn Kinder sein untn
+  translations:
+    en: The (big|older) children are (downstairs|down there).
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
 - id: s.u05.126
   node: bar.u05.own
   forms:
@@ -915,14 +987,14 @@ sentences:
   gate: true
   forms:
     bar-Latn/moser:
-      text: '''s kloans Haus isch do.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: kloans, lexemes: [{lexeme: kloan, base: true}, {lexeme: ns.dir}]}, {surface: Haus,
+      text: '''s kloane Haus isch do.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: kloane, lexemes: [{lexeme: kloan, base: true}, {lexeme: fn.dir.def}]}, {surface: Haus,
           lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
-      reverse: '''s kloans Haus isch do'
+      reverse: '''s kloane Haus isch do'
   translations:
     en: The (small|little) house is here.
   provenance:
-    author: llm:claude@bar-gates-v1
+    author: llm:claude@bar-weak-763
     status: draft
 - id: s.u05.94
   node: bar.u05.woschn
@@ -1144,6 +1216,76 @@ sentences:
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft
+- id: s.u05.144
+  node: bar.u05.woschn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der feine Wein isch do.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: feine, lexemes: [{lexeme: fein, base: true}, {lexeme: ms.nom.def}]}, {surface: Wein, lexemes: [
+            {lexeme: wein, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: Der feine Wein isch do
+  translations:
+    en: The (delicious|tasty|fine) wine is here.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u05.145
+  node: bar.u05.woschn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di feine Suppe isch do.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: feine, lexemes: [{lexeme: fein, base: true}, {lexeme: fn.dir.def}]}, {surface: Suppe, lexemes: [
+            {lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: Di feine Suppe isch do
+  translations:
+    en: The (delicious|tasty|fine) soup is here.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u05.146
+  node: bar.u05.woschn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: '''s feine Brot isch do.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: feine, lexemes: [{lexeme: fein, base: true}, {lexeme: fn.dir.def}]}, {surface: Brot,
+          lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: '''s feine Brot isch do'
+  translations:
+    en: The (delicious|tasty|fine) bread is here.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u05.147
+  node: bar.u05.woschn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di hoaße Suppe isch do.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs.dir}]}, {surface: hoaße, lexemes: [{lexeme: hoaß, base: true}, {lexeme: fn.dir.def}]}, {surface: Suppe, lexemes: [
+            {lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: Di hoaße Suppe isch do
+  translations:
+    en: The hot soup is here.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u05.148
+  node: bar.u05.woschn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: '''s hoaße Wosser isch do.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns.dir}]}, {surface: hoaße, lexemes: [{lexeme: hoaß, base: true}, {lexeme: fn.dir.def}]}, {surface: Wosser,
+          lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: '''s hoaße Wosser isch do'
+  translations:
+    en: The hot water is here.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
 - id: s.u05.124
   node: bar.u05.haus
   forms:
@@ -1247,6 +1389,62 @@ sentences:
     en: (Grandma|Granny) is sitting down in the kitchen.
   provenance:
     author: llm:claude@bar-gates-reflexives
+    status: draft
+- id: s.u05.149
+  node: bar.u05.own
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der guate Kas isch do.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms.nom}]}, {surface: guate, lexemes: [{lexeme: guat, base: true}, {lexeme: ms.nom.def}]}, {surface: Kas, lexemes: [{lexeme: kas,
+              base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: Der guate Kas isch do
+  translations:
+    en: The good cheese is here.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u05.150
+  node: bar.u05.own
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di guatn Epfl sein do.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: guatn, lexemes: [{lexeme: guat, base: true}, {lexeme: pl.def}, {lexeme: nom}]}, {surface: Epfl,
+          lexemes: [{lexeme: apfl, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: do, lexeme: do}]
+      reverse: Di guatn Epfl sein do
+  translations:
+    en: The good apples are here.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u05.151
+  node: bar.u05.own
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di liabm Kinder sein do.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: liabm, lexemes: [{lexeme: liab, surface: liab, base: true}, {lexeme: pl.def, surface: m}, {lexeme: nom}]},
+        {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: do, lexeme: do}]
+      reverse: Di liabm Kinder sein do
+  translations:
+    en: The (kind|sweet|nice) children are here.
+  provenance:
+    author: llm:claude@bar-weak-763
+    status: draft
+- id: s.u05.152
+  node: bar.u05.own
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di jungn Leit sein do.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: jungn, lexemes: [{lexeme: jung, surface: jung, base: true}, {lexeme: pl.def, surface: n}, {lexeme: nom}]},
+        {surface: Leit, lexemes: [{lexeme: leit, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: do, lexeme: do}]
+      reverse: Di jungn Leit sein do
+  translations:
+    en: The young people are here.
+  provenance:
+    author: llm:claude@bar-weak-763
     status: draft
 stories:
 - id: bar.story.u05

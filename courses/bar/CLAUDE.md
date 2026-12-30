@@ -28,7 +28,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   adjective or article one ending for gender, number and case (ADR 0167, katantra#9: `ms.nom`, `ms.obl`, `fs.dir`, `fs.dat`,
   `ns.dir`, `ns.dat`; `.dir` is nominative and accusative, `.obl` accusative and dative), or `pl`, then the case; a pronoun
   the case. After der, di, 's an adjective takes the weak endings (`ms.nom.def`, `ms.obl.def`, `fn.dir.def`, `fn.dat.def`,
-  `pl.def`), which no sentence writes yet.
+  `pl.def`): Weiß (1998, p. 73, ex. 102) has them all; no sentence writes the neuter dative (#763).
   The possessives mei, dei, sei take their n back before an ending's vowel (`rule:bar-poss-n`: meine, meiner; #252),
   and the feminine dative after koan and the possessives is -er (koaner, meiner; REVIEW, Moser lists none).
   The participle's g- is not written before b, d, g, k, p, t, z (`rule:bar-ge|plosive`; REVIEW, #222). Moser (2015,
@@ -53,6 +53,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   s.cv08.15, are in the YAML only: put them in the library's specs before rerunning gen.py.
 - So are the endings of 2026-12-30 (ADR 0167) in every token, here and in the gates, and s.cf05.37 and s.cf05.38, which teach
   the neuter dative in the closed phase: the specs still write `ms` + `nom`.
+- So are the weak endings' lines (`llm:claude@bar-weak-763`, both tracks), and the gates of the same author, 14 of which wrote
+  a strong ending after der, di, 's (*'s kloans Haus*) or named one: the library's gate specs still do. The lessons write
+  the endings on groaß and guat (main: groaß, olt, nui, schian), which leaves liab, jung, kloan, fein, hoaß to the gates.
+  Never write singular *Apfl* in a lesson: main's gates of `sg` ask it.
 
 ## Gates (#45, ADR 0173)
 - Main's gate pool (`gate: true` in u01-u10) is written from specs in the library (`nabu/notes/bar/gates`:
