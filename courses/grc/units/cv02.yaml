@@ -299,7 +299,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: παῖδες γίγνονται.
-      tokens: [{surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: γῐ́γνονται}}]
+      tokens: [{surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl.mid}], readings: {attic: γῐ́γνονται}}]
       reverse: |-
         παῖδες γίγνονται
         γίγνονται παῖδες
@@ -310,7 +310,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: δύο παῖδες γίγνονται.
-      tokens: [{surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: γῐ́γνονται}}]
+      tokens: [{surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl.mid}], readings: {attic: γῐ́γνονται}}]
       reverse: |-
         δύο παῖδες γίγνονται
         γίγνονται παῖδες δύο
@@ -699,7 +699,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: εἶπον Ἀρταξέρξῃ.
-      tokens: [{surface: εἶπον, lexemes: [{lexeme: lego, surface: εἶπ, base: true}, {lexeme: aor}, {lexeme: 1sg, surface: ον}], readings: {attic: εἶπον}}, {surface: Ἀρταξέρξῃ, lexemes: [{lexeme: artaxerxes,
+      tokens: [{surface: εἶπον, lexemes: [{lexeme: lego, surface: εἶπ, base: true}, {lexeme: aor}, {lexeme: 1sg.past, surface: ον}], readings: {attic: εἶπον}}, {surface: Ἀρταξέρξῃ, lexemes: [{lexeme: artaxerxes,
               surface: Ἀρταξέρξ, base: true}, {lexeme: dat.sg, surface: ῃ}], readings: {attic: Ᾰ̓ρτᾰξέρξῃ}}]
       reverse: εἶπον Ἀρταξέρξῃ
   translations:
@@ -798,7 +798,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: εἶπον τῷ υἱῷ.
-      tokens: [{surface: εἶπον, lexemes: [{lexeme: lego, surface: εἶπ, base: true}, {lexeme: aor}, {lexeme: 1sg, surface: ον}], readings: {attic: εἶπον}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true}, {lexeme: mn.dat}], readings: {attic: τῷ}}, {surface: υἱῷ, lexemes: [{lexeme: hyios, surface: υἱ, base: true}, {lexeme: dat.sg, surface: ῷ}], readings: {attic: υἱῷ}}]
+      tokens: [{surface: εἶπον, lexemes: [{lexeme: lego, surface: εἶπ, base: true}, {lexeme: aor}, {lexeme: 1sg.past, surface: ον}], readings: {attic: εἶπον}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true}, {lexeme: mn.dat}], readings: {attic: τῷ}}, {surface: υἱῷ, lexemes: [{lexeme: hyios, surface: υἱ, base: true}, {lexeme: dat.sg, surface: ῷ}], readings: {attic: υἱῷ}}]
       reverse: εἶπον τῷ υἱῷ
   translations:
     en: I spoke to the son.
@@ -883,7 +883,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: Δαρείου καὶ Παρυσάτιδος γίγνονται παῖδες δύο,
-          tokens: [{surface: Δαρείου, lexemes: [{lexeme: dareios, base: true}, {lexeme: gen.sg}], readings: {attic: Δᾱρείου}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Παρυσάτιδος, lexemes: [{lexeme: parysatis, base: true}, {lexeme: gen.sg}], readings: {attic: Πᾰρῠσᾰ́τῐδος}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: γῐ́γνονται}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}]
+          tokens: [{surface: Δαρείου, lexemes: [{lexeme: dareios, base: true}, {lexeme: gen.sg}], readings: {attic: Δᾱρείου}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Παρυσάτιδος, lexemes: [{lexeme: parysatis, base: true}, {lexeme: gen.sg}], readings: {attic: Πᾰρῠσᾰ́τῐδος}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl.mid}], readings: {attic: γῐ́γνονται}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}]
       translations:
         en: Darius and Parysatis had two sons,
   - line:

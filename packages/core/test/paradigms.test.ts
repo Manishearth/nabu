@@ -23,6 +23,18 @@ const withoutParadigms = (course: CourseView): CourseView => {
   return { ...course, units: [...course.units], lexicon };
 };
 
+describe("a verb's principal parts", () => {
+  const grc = loadCourse("grc", "grc-Grek/polytonic");
+  const partsOf = (id: string): string[] => principalParts(grc.lexicon, lexemesById(grc).get(`lexeme:${id}`), grc.orthography).map(surfaceOf);
+
+  it("are its middle forms where it has no others (grc: the aorist, then the future)", () => {
+    expect(partsOf("dechomai")).toEqual(["ἐδεξάμην", "δέξομαι"]);
+    expect(partsOf("poreuomai")).toEqual(["ἐπορεύθην", "πορεύσομαι"]);
+    expect(partsOf("akouo")).toEqual(["ἤκουσα", "ἀκούσομαι"]);
+    expect(partsOf("grapho")).toEqual(["ἔγραψα", "γράψω"]);
+  });
+});
+
 describe("apc's paradigms", () => {
   const arab = loadCourse("apc", "apc-Arab/standard");
   const latn = loadCourse("apc", "apc-Latn/arabizi");
