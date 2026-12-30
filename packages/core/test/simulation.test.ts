@@ -63,10 +63,13 @@ describe("pacing: 30 simulated days following Continue", () => {
       const path = run(course, 2.5, 1.5, "path");
       const paced = run(course, 2.5, 1.5, "continue");
       expect(paced.lessons).toBeGreaterThanOrEqual(30);
-      expect(paced.rate).toBeLessThanOrEqual(0.92);
+      // Success on three seeds, averaged, as above: one seed swings about 1.5 points (hbo's seeds 31-35
+      // gave 92.0, 91.1, 90.2, 91.5, 88.9 on 2026-12-30, es's 31-33 89.0, 89.2, 87.5).
+      const others = [32, 33].map((seed) => run(course, 2.5, 1.5, "continue", seed).rate);
+      expect((paced.rate + others.reduce((a, x) => a + x, 0)) / (1 + others.length)).toBeLessThanOrEqual(0.92);
       expect(paced.known).toBeGreaterThanOrEqual(path.known);
       expect(paced.due).toBeLessThan(path.due);
-    }, 2 * SIMULATION_TIMEOUT_MS);
+    }, 4 * SIMULATION_TIMEOUT_MS);
   }
 });
 
