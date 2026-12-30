@@ -9,7 +9,7 @@ title:
 cefr: A2
 nodes:
 - {id: grc.u09.my-house, kind: lesson, introduces: ['lexeme:oikidion', 'rule:esti-moi', 'lexeme:diplous']}
-- {id: grc.u09.upstairs, kind: lesson, introduces: ['lexeme:ano', 'lexeme:kato', 'lexeme:isos', 'lexeme:dat.pl']}
+- {id: grc.u09.upstairs, kind: lesson, introduces: ['lexeme:ano', 'lexeme:kato', 'lexeme:isos', 'lexeme:mnp.dat']}
 - {id: grc.u09.the-rooms, kind: lesson, introduces: ['lexeme:gynaikonitis', 'lexeme:andronitis', 'lexeme:kata']}
 - {id: grc.u09.the-baby, kind: lesson, introduces: ['lexeme:paidion', 'lexeme:epeide', 'lexeme:autos', 'lexeme:thelazo']}
 - {id: grc.u09.i-lived, kind: lesson, introduces: ['lexeme:diaitaomai']}
@@ -29,7 +29,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὸ οἰκίδιον.
-      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: οἰκίδιον, lexemes: [{lexeme: oikidion, base: true, n: 2}, {lexeme: dir.sg}], readings: {attic: οἰκῐ́δῐον}}]
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: ns.dir}], readings: {attic: τὸ}}, {surface: οἰκίδιον, lexemes: [{lexeme: oikidion, base: true, n: 2}, {lexeme: dir.sg}], readings: {attic: οἰκῐ́δῐον}}]
       reverse: τὸ οἰκίδιον
   translations:
     en: The (little|small) house.
@@ -81,7 +81,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οἰκίδιον διπλοῦν.
-      tokens: [{surface: οἰκίδιον, lexemes: [{lexeme: oikidion, base: true, n: 1}, {lexeme: dir.sg}], readings: {attic: οἰκῐ́δῐον}}, {surface: διπλοῦν, lexemes: [{lexeme: diplous, base: true, n: 2, head: 1, rel: amod}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: δῐπλοῦν}}]
+      tokens: [{surface: οἰκίδιον, lexemes: [{lexeme: oikidion, base: true, n: 1}, {lexeme: dir.sg}], readings: {attic: οἰκῐ́δῐον}}, {surface: διπλοῦν, lexemes: [{lexeme: diplous, base: true, n: 2, head: 1, rel: amod}, {lexeme: ns.dir}], readings: {attic: δῐπλοῦν}}]
       reverse: οἰκίδιον διπλοῦν
   translations:
     en: A (little|small) (two-storey|two-story|two-floored) house.
@@ -90,7 +90,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ οἰκία διπλῆ ἐστιν.
-      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: οἰκῐ́ᾱ}}, {surface: διπλῆ, lexemes: [{lexeme: diplous, base: true, n: 3, head: 2, rel: amod}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: δῐπλῆ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: οἰκῐ́ᾱ}}, {surface: διπλῆ, lexemes: [{lexeme: diplous, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs.nom}], readings: {attic: δῐπλῆ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         ἡ οἰκία διπλῆ ἐστιν
         διπλῆ ἐστιν ἡ οἰκία
@@ -120,7 +120,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ πατὴρ ἄνω ἐστίν.
-      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: πᾰτὴρ}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: πᾰτὴρ}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: |-
         ὁ πατὴρ ἄνω ἐστίν
         ἄνω ἐστὶ[ν] ὁ πατήρ
@@ -132,7 +132,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: αἱ γυναῖκες κάτω εἰσίν.
-      tokens: [{surface: αἱ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.pl}], readings: {attic: αἱ}}, {surface: γυναῖκες, lexemes: [{lexeme: gyne, base: true, n: 2}, {lexeme: nom.pl}], readings: {attic: γῠναῖκες}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}, {surface: εἰσίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐ́ν}}]
+      tokens: [{surface: αἱ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fp.nom}], readings: {attic: αἱ}}, {surface: γυναῖκες, lexemes: [{lexeme: gyne, base: true, n: 2}, {lexeme: nom.pl}], readings: {attic: γῠναῖκες}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}, {surface: εἰσίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐ́ν}}]
       reverse: |-
         αἱ γυναῖκες κάτω εἰσίν
         κάτω εἰσὶ[ν] αἱ γυναῖκες
@@ -158,7 +158,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὰ ἄνω καὶ τὰ κάτω.
-      tokens: [{surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: τᾰ̀}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: τᾰ̀}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
+      tokens: [{surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: np.dir}], readings: {attic: τᾰ̀}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: np.dir}], readings: {attic: τᾰ̀}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
       reverse: τὰ ἄνω καὶ τὰ κάτω
   translations:
     en: (The upstairs|Upstairs) and (the downstairs|downstairs).
@@ -167,7 +167,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὰ ἄνω ἴσα ἐστὶ τοῖς κάτω.
-      tokens: [{surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: τᾰ̀}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: ἴσα, lexemes: [{lexeme: isos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ῐ̓́σᾰ}}, {surface: ἐστὶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ̀}}, {surface: τοῖς, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dat.pl}], readings: {attic: τοῖς}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
+      tokens: [{surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: np.dir}], readings: {attic: τᾰ̀}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: ἴσα, lexemes: [{lexeme: isos, base: true}, {lexeme: np.dir}], readings: {attic: ῐ̓́σᾰ}}, {surface: ἐστὶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ̀}}, {surface: τοῖς, lexemes: [{lexeme: ho, base: true}, {lexeme: mnp.dat}], readings: {attic: τοῖς}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
       reverse: |-
         τὰ ἄνω ἴσα ἐστὶ[ν] τοῖς κάτω
         τὰ ἄνω τοῖς κάτω ἴσα ἐστί[ν]
@@ -179,7 +179,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ γυναικωνῖτις.
-      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: γυναικωνῖτις, lexemes: [{lexeme: gynaikonitis, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: γῠναικωνῖτῐς}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: γυναικωνῖτις, lexemes: [{lexeme: gynaikonitis, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: γῠναικωνῖτῐς}}]
       reverse: ἡ γυναικωνῖτις
   translations:
     en: The women's (rooms|quarters).
@@ -188,7 +188,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ ἀνδρωνῖτις.
-      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ἀνδρωνῖτις, lexemes: [{lexeme: andronitis, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓νδρωνῖτῐς}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: ἀνδρωνῖτις, lexemes: [{lexeme: andronitis, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓νδρωνῖτῐς}}]
       reverse: ἡ ἀνδρωνῖτις
   translations:
     en: The men's (rooms|quarters).
@@ -197,7 +197,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐν τῇ γυναικωνίτιδι.
-      tokens: [{surface: ἐν, lexeme: en, n: 1, head: 3, rel: case, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: γυναικωνίτιδι, lexemes: [{lexeme: gynaikonitis, base: true, n: 3}, {lexeme: dat.sg}], readings: {attic: γῠναικωνῑ́τῐδῐ}}]
+      tokens: [{surface: ἐν, lexeme: en, n: 1, head: 3, rel: case, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: fs.dat}], readings: {attic: τῇ}}, {surface: γυναικωνίτιδι, lexemes: [{lexeme: gynaikonitis, base: true, n: 3}, {lexeme: dat.sg}], readings: {attic: γῠναικωνῑ́τῐδῐ}}]
       reverse: ἐν τῇ γυναικωνίτιδι
   translations:
     en: In the women's (rooms|quarters).
@@ -206,7 +206,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: κατὰ τὴν γυναικωνῖτιν.
-      tokens: [{surface: κατὰ, lexeme: kata, n: 1, head: 3, rel: case, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: γυναικωνῖτιν, lexemes: [{lexeme: gynaikonitis, base: true, n: 3}, {lexeme: acc.sg}], readings: {attic: γῠναικωνῖτῐν}}]
+      tokens: [{surface: κατὰ, lexeme: kata, n: 1, head: 3, rel: case, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: γυναικωνῖτιν, lexemes: [{lexeme: gynaikonitis, base: true, n: 3}, {lexeme: acc.sg}], readings: {attic: γῠναικωνῖτῐν}}]
       reverse: κατὰ τὴν γυναικωνῖτιν
   translations:
     en: (In|For) the women's (rooms|quarters).
@@ -215,7 +215,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ γυνὴ ἐν τῇ γυναικωνίτιδί ἐστιν.
-      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: γυνὴ, lexemes: [{lexeme: gyne, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: γῠνὴ}}, {surface: ἐν, lexeme: en, n: 3, head: 5, rel: case, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: γυναικωνίτιδί, lexemes: [{lexeme: gynaikonitis, base: true, n: 5}, {lexeme: dat.sg}], readings: {attic: γῠναικωνῑ́τῐδῐ́}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: γυνὴ, lexemes: [{lexeme: gyne, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: γῠνὴ}}, {surface: ἐν, lexeme: en, n: 3, head: 5, rel: case, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: fs.dat}], readings: {attic: τῇ}}, {surface: γυναικωνίτιδί, lexemes: [{lexeme: gynaikonitis, base: true, n: 5}, {lexeme: dat.sg}], readings: {attic: γῠναικωνῑ́τῐδῐ́}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         ἡ γυνὴ ἐν τῇ γυναικωνίτιδί ἐστιν
         ἡ γυνή ἐστιν ἐν τῇ γυναικωνίτιδι
@@ -228,7 +228,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὸ παιδίον.
-      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, base: true, n: 2}, {lexeme: dir.sg}], readings: {attic: παιδῐ́ον}}]
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: ns.dir}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, base: true, n: 2}, {lexeme: dir.sg}], readings: {attic: παιδῐ́ον}}]
       reverse: τὸ παιδίον
   translations:
     en: The (baby|little child).
@@ -248,7 +248,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὸ παιδίον ἐγένετο.
-      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, base: true, n: 2}, {lexeme: dir.sg}], readings: {attic: παιδῐ́ον}}, {surface: ἐγένετο, lexemes: [{lexeme: gignomai, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: ἐγένετο}}]
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: ns.dir}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, base: true, n: 2}, {lexeme: dir.sg}], readings: {attic: παιδῐ́ον}}, {surface: ἐγένετο, lexemes: [{lexeme: gignomai, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: ἐγένετο}}]
       reverse: |-
         τὸ παιδίον ἐγένετο
         ἐγένετο τὸ παιδίον
@@ -259,7 +259,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐπειδὴ τὸ παιδίον ἐγένετο ἡμῖν.
-      tokens: [{surface: ἐπειδὴ, lexeme: epeide, readings: {attic: ἐπειδὴ}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, base: true, n: 3}, {lexeme: dir.sg}], readings: {attic: παιδῐ́ον}}, {surface: ἐγένετο, lexemes: [{lexeme: gignomai, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: ἐγένετο}}, {surface: ἡμῖν, lexemes: [{lexeme: hemeis, base: true}, {lexeme: dat}], readings: {attic: ἡμῖν}}]
+      tokens: [{surface: ἐπειδὴ, lexeme: epeide, readings: {attic: ἐπειδὴ}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: ns.dir}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, base: true, n: 3}, {lexeme: dir.sg}], readings: {attic: παιδῐ́ον}}, {surface: ἐγένετο, lexemes: [{lexeme: gignomai, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: ἐγένετο}}, {surface: ἡμῖν, lexemes: [{lexeme: hemeis, base: true}, {lexeme: dat}], readings: {attic: ἡμῖν}}]
       reverse: ἐπειδὴ τὸ παιδίον ἐγένετο ἡμῖν
   translations:
     en: When (the|our) baby was born (to us|).
@@ -268,7 +268,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ μήτηρ αὐτὸ θηλάζει.
-      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: αὐτὸ, lexemes: [{lexeme: autos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: αὐτὸ}}, {surface: θηλάζει, lexemes: [{lexeme: thelazo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: θηλᾰ́ζει}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: αὐτὸ, lexemes: [{lexeme: autos, base: true}, {lexeme: ns.dir}], readings: {attic: αὐτὸ}}, {surface: θηλάζει, lexemes: [{lexeme: thelazo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: θηλᾰ́ζει}}]
       reverse: |-
         ἡ μήτηρ αὐτὸ θηλάζει
         ἡ μήτηρ θηλάζει αὐτό
@@ -280,7 +280,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ μήτηρ αὐτὸ ἐθήλαζεν.
-      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: αὐτὸ, lexemes: [{lexeme: autos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: αὐτὸ}}, {surface: ἐθήλαζεν, lexemes: [{lexeme: thelazo, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἐθήλᾰζεν}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: αὐτὸ, lexemes: [{lexeme: autos, base: true}, {lexeme: ns.dir}], readings: {attic: αὐτὸ}}, {surface: ἐθήλαζεν, lexemes: [{lexeme: thelazo, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἐθήλᾰζεν}}]
       reverse: |-
         ἡ μήτηρ αὐτὸ ἐθήλαζεν
         ἡ μήτηρ ἐθήλαζεν αὐτό
@@ -293,7 +293,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: αὐτὸν ὁρῶ.
-      tokens: [{surface: αὐτὸν, lexemes: [{lexeme: autos, base: true}, {lexeme: masc}, {lexeme: acc.sg}], readings: {attic: αὐτὸν}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      tokens: [{surface: αὐτὸν, lexemes: [{lexeme: autos, base: true}, {lexeme: ms.acc}], readings: {attic: αὐτὸν}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
       reverse: |-
         αὐτὸν ὁρῶ
         ὁρῶ αὐτόν
@@ -304,7 +304,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: αὐτὴν ὁρῶ.
-      tokens: [{surface: αὐτὴν, lexemes: [{lexeme: autos, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: αὐτὴν}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      tokens: [{surface: αὐτὴν, lexemes: [{lexeme: autos, base: true}, {lexeme: fs.acc}], readings: {attic: αὐτὴν}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
       reverse: |-
         αὐτὴν ὁρῶ
         ὁρῶ αὐτήν
@@ -335,7 +335,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐγὼ μὲν ἄνω διῃτώμην, αἱ δὲ γυναῖκες κάτω.
-      tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: διῃτώμην, lexemes: [{lexeme: diaitaomai, base: true}, {lexeme: impf}, {lexeme: 1sg}], readings: {attic: δῐῃτώμην}}, {surface: αἱ, lexemes: [{lexeme: ho, base: true, n: 5, head: 7, rel: det}, {lexeme: fem}, {lexeme: nom.pl}], readings: {attic: αἱ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: γυναῖκες, lexemes: [{lexeme: gyne, base: true, n: 7}, {lexeme: nom.pl}], readings: {attic: γῠναῖκες}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
+      tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: διῃτώμην, lexemes: [{lexeme: diaitaomai, base: true}, {lexeme: impf}, {lexeme: 1sg}], readings: {attic: δῐῃτώμην}}, {surface: αἱ, lexemes: [{lexeme: ho, base: true, n: 5, head: 7, rel: det}, {lexeme: fp.nom}], readings: {attic: αἱ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: γυναῖκες, lexemes: [{lexeme: gyne, base: true, n: 7}, {lexeme: nom.pl}], readings: {attic: γῠναῖκες}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
       reverse: |-
         ἐγὼ μὲν ἄνω διῃτώμην αἱ δὲ γυναῖκες κάτω
         ἄνω μὲν ἐγὼ διῃτώμην αἱ δὲ γυναῖκες κάτω
@@ -346,7 +346,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐν τῷ ἄστει διῃτώμην.
-      tokens: [{surface: ἐν, lexeme: en, n: 1, head: 3, rel: case, readings: {attic: ἐν}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: neut}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: ἄστει, lexemes: [{lexeme: astu, base: true, n: 3}, {lexeme: dat.sg}], readings: {attic: ᾰ̓́στει}}, {surface: διῃτώμην, lexemes: [{lexeme: diaitaomai, base: true}, {lexeme: impf}, {lexeme: 1sg}], readings: {attic: δῐῃτώμην}}]
+      tokens: [{surface: ἐν, lexeme: en, n: 1, head: 3, rel: case, readings: {attic: ἐν}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: mn.dat}], readings: {attic: τῷ}}, {surface: ἄστει, lexemes: [{lexeme: astu, base: true, n: 3}, {lexeme: dat.sg}], readings: {attic: ᾰ̓́στει}}, {surface: διῃτώμην, lexemes: [{lexeme: diaitaomai, base: true}, {lexeme: impf}, {lexeme: 1sg}], readings: {attic: δῐῃτώμην}}]
       reverse: |-
         ἐν τῷ ἄστει διῃτώμην
         διῃτώμην ἐν τῷ ἄστει
@@ -410,8 +410,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁρῶ τὰ παιδία.
-      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὰ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: neut},
-            {lexeme: acc.pl, surface: ὰ}], readings: {attic: τᾰ̀}}, {surface: παιδία, lexemes: [{lexeme: paidion, surface: παιδί, base: true}, {lexeme: acc.pl, surface: α}], readings: {attic: παιδῐ́ᾰ}}]
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὰ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: np.dir, surface: ὰ}], readings: {attic: τᾰ̀}}, {surface: παιδία, lexemes: [{lexeme: paidion, surface: παιδί, base: true}, {lexeme: acc.pl, surface: α}], readings: {attic: παιδῐ́ᾰ}}]
       reverse: ὁρῶ τὰ παιδία
   translations:
     en: I see the babies.
@@ -424,7 +423,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁρῶ τὴν κωμῆτιν.
-      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}],
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}],
           readings: {attic: τὴν}}, {surface: κωμῆτιν, lexemes: [{lexeme: kometis, surface: κωμῆτι, base: true}, {lexeme: acc.sg, surface: ν}], readings: {attic: κωμῆτῐν}}]
       reverse: ὁρῶ τὴν κωμῆτιν
   translations:
@@ -438,8 +437,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: εἴδομεν τὴν κωμῆτιν.
-      tokens: [{surface: εἴδομεν, lexemes: [{lexeme: horao, surface: εἴδ, base: true}, {lexeme: aor}, {lexeme: 1pl, surface: ομεν}], readings: {attic: εἴδομεν}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true},
-            {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: κωμῆτιν, lexemes: [{lexeme: kometis, surface: κωμῆτι, base: true}, {lexeme: acc.sg, surface: ν}], readings: {attic: κωμῆτῐν}}]
+      tokens: [{surface: εἴδομεν, lexemes: [{lexeme: horao, surface: εἴδ, base: true}, {lexeme: aor}, {lexeme: 1pl, surface: ομεν}], readings: {attic: εἴδομεν}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: κωμῆτιν, lexemes: [{lexeme: kometis, surface: κωμῆτι, base: true}, {lexeme: acc.sg, surface: ν}], readings: {attic: κωμῆτῐν}}]
       reverse: εἴδομεν τὴν κωμῆτιν
   translations:
     en: We saw the neighbour.
@@ -452,8 +450,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: εἶδε τὴν κωμῆτιν.
-      tokens: [{surface: εἶδε, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 3sg, surface: ε}], readings: {attic: εἶδε}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true},
-            {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: κωμῆτιν, lexemes: [{lexeme: kometis, surface: κωμῆτι, base: true}, {lexeme: acc.sg, surface: ν}], readings: {attic: κωμῆτῐν}}]
+      tokens: [{surface: εἶδε, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 3sg, surface: ε}], readings: {attic: εἶδε}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: κωμῆτιν, lexemes: [{lexeme: kometis, surface: κωμῆτι, base: true}, {lexeme: acc.sg, surface: ν}], readings: {attic: κωμῆτῐν}}]
       reverse: εἶδε[ν] τὴν κωμῆτιν
   translations:
     en: (He|She) saw the neighbour.
@@ -466,8 +463,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁρῶ τὸ οἰκίδιον.
-      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὸ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: neut},
-            {lexeme: acc.sg, surface: ὸ}], readings: {attic: τὸ}}, {surface: οἰκίδιον, lexemes: [{lexeme: oikidion, surface: οἰκίδι, base: true}, {lexeme: acc.sg, surface: ον}], readings: {attic: οἰκῐ́δῐον}}]
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὸ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: ns.dir, surface: ὸ}], readings: {attic: τὸ}}, {surface: οἰκίδιον, lexemes: [{lexeme: oikidion, surface: οἰκίδι, base: true}, {lexeme: acc.sg, surface: ον}], readings: {attic: οἰκῐ́δῐον}}]
       reverse: ὁρῶ τὸ οἰκίδιον
   translations:
     en: I see the little house.
@@ -480,8 +476,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐχ ὁρῶ τὸ παιδίον.
-      tokens: [{surface: οὐχ, lexeme: ou, readings: {attic: οὐχ}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὸ, lexemes: [
-            {lexeme: ho, surface: τ, base: true}, {lexeme: neut}, {lexeme: acc.sg, surface: ὸ}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, surface: παιδί, base: true}, {lexeme: acc.sg,
+      tokens: [{surface: οὐχ, lexeme: ou, readings: {attic: οὐχ}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὸ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: ns.dir, surface: ὸ}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, surface: παιδί, base: true}, {lexeme: acc.sg,
               surface: ον}], readings: {attic: παιδῐ́ον}}]
       reverse: οὐχ ὁρῶ τὸ παιδίον
   translations:
@@ -508,8 +503,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ οἰκία τοῦ παιδίου.
-      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true}, {lexeme: nom.sg}], readings: {
-            attic: οἰκῐ́ᾱ}}, {surface: τοῦ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: neut}, {lexeme: gen.sg, surface: οῦ}], readings: {attic: τοῦ}}, {surface: παιδίου, lexemes: [{lexeme: paidion,
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true}, {lexeme: nom.sg}], readings: {
+            attic: οἰκῐ́ᾱ}}, {surface: τοῦ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: mn.gen, surface: οῦ}], readings: {attic: τοῦ}}, {surface: παιδίου, lexemes: [{lexeme: paidion,
               surface: παιδί, base: true}, {lexeme: gen.sg, surface: ου}], readings: {attic: παιδῐ́ου}}]
       reverse: ἡ οἰκία τοῦ παιδίου
   translations:
@@ -523,8 +518,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: αἱ ἴσαι ἡμέραι ἐνταῦθά εἰσιν.
-      tokens: [{surface: αἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.pl}], readings: {attic: αἱ}}, {surface: ἴσαι, lexemes: [{lexeme: isos, surface: ἴσ, base: true}, {lexeme: fem},
-            {lexeme: nom.pl, surface: αι}], readings: {attic: ῐ̓́σαι}}, {surface: ἡμέραι, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.pl}], readings: {attic: ἡμέραι}}, {surface: ἐνταῦθά, lexeme: entautha,
+      tokens: [{surface: αἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: fp.nom}], readings: {attic: αἱ}}, {surface: ἴσαι, lexemes: [{lexeme: isos, surface: ἴσ, base: true}, {lexeme: fp.nom, surface: αι}], readings: {attic: ῐ̓́σαι}}, {surface: ἡμέραι, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.pl}], readings: {attic: ἡμέραι}}, {surface: ἐνταῦθά, lexeme: entautha,
           readings: {attic: ἐνταῦθᾰ́}}, {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
       reverse: αἱ ἴσαι ἡμέραι ἐνταῦθά εἰσιν
   translations:
@@ -538,7 +532,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὰ παιδία πάρεισιν.
-      tokens: [{surface: τὰ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: neut}, {lexeme: nom.pl, surface: ὰ}], readings: {attic: τᾰ̀}}, {surface: παιδία, lexemes: [{lexeme: paidion, surface: παιδί,
+      tokens: [{surface: τὰ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: np.dir, surface: ὰ}], readings: {attic: τᾰ̀}}, {surface: παιδία, lexemes: [{lexeme: paidion, surface: παιδί,
               base: true}, {lexeme: nom.pl, surface: α}], readings: {attic: παιδῐ́ᾰ}}, {surface: πάρεισιν, lexemes: [{lexeme: pareimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: πᾰ́ρεισῐν}}]
       reverse: |-
         τὰ παιδία πάρεισιν
@@ -554,7 +548,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὸ οἰκίδιον ἐνταῦθά ἐστιν.
-      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: neut}, {lexeme: nom.sg, surface: ὸ}], readings: {attic: τὸ}}, {surface: οἰκίδιον, lexemes: [{lexeme: oikidion, surface: οἰκίδι,
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: ns.dir, surface: ὸ}], readings: {attic: τὸ}}, {surface: οἰκίδιον, lexemes: [{lexeme: oikidion, surface: οἰκίδι,
               base: true}, {lexeme: nom.sg, surface: ον}], readings: {attic: οἰκῐ́δῐον}}, {surface: ἐνταῦθά, lexeme: entautha, readings: {attic: ἐνταῦθᾰ́}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true},
             {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: τὸ οἰκίδιον ἐνταῦθά ἐστιν
@@ -569,7 +563,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὸ παιδίον οὐ πάρεστιν.
-      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: neut}, {lexeme: nom.sg, surface: ὸ}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, surface: παιδί,
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: ns.dir, surface: ὸ}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, surface: παιδί,
               base: true}, {lexeme: nom.sg, surface: ον}], readings: {attic: παιδῐ́ον}}, {surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: πάρεστιν, lexemes: [{lexeme: pareimi, base: true}, {
               lexeme: pres}, {lexeme: 3sg}], readings: {attic: πᾰ́ρεστῐν}}]
       reverse: τὸ παιδίον οὐ πάρεστιν
@@ -719,8 +713,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐκ εἶπε τῇ θυγατρί.
-      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἶπε, lexemes: [{lexeme: lego, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: εἶπε}}, {surface: τῇ, lexemes: [
-            {lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: θυγατρί, lexemes: [{lexeme: thygater, surface: θυγατρ, base: true}, {lexeme: dat.sg, surface: ί}],
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἶπε, lexemes: [{lexeme: lego, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: εἶπε}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.dat}], readings: {attic: τῇ}}, {surface: θυγατρί, lexemes: [{lexeme: thygater, surface: θυγατρ, base: true}, {lexeme: dat.sg, surface: ί}],
           readings: {attic: θῠγᾰτρῐ́}}]
       reverse: οὐκ εἶπε[ν] τῇ θυγατρί
   translations:
@@ -801,8 +794,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐχ ὁρῶ τὰ οἰκίδια.
-      tokens: [{surface: οὐχ, lexeme: ou, readings: {attic: οὐχ}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὰ, lexemes: [
-            {lexeme: ho, surface: τ, base: true}, {lexeme: neut}, {lexeme: acc.pl, surface: ὰ}], readings: {attic: τᾰ̀}}, {surface: οἰκίδια, lexemes: [{lexeme: oikidion, surface: οἰκίδι, base: true}, {
+      tokens: [{surface: οὐχ, lexeme: ou, readings: {attic: οὐχ}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τὰ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: np.dir, surface: ὰ}], readings: {attic: τᾰ̀}}, {surface: οἰκίδια, lexemes: [{lexeme: oikidion, surface: οἰκίδι, base: true}, {
               lexeme: acc.pl, surface: α}], readings: {attic: οἰκῐ́δῐᾰ}}]
       reverse: οὐχ ὁρῶ τὰ οἰκίδια
   translations:
@@ -817,7 +809,7 @@ sentences:
     grc-Grek/polytonic:
       text: εἴδομεν τὸ οἰκίδιον.
       tokens: [{surface: εἴδομεν, lexemes: [{lexeme: horao, surface: εἴδ, base: true}, {lexeme: aor}, {lexeme: 1pl, surface: ομεν}], readings: {attic: εἴδομεν}}, {surface: τὸ, lexemes: [{lexeme: ho, surface: τ,
-              base: true}, {lexeme: neut}, {lexeme: acc.sg, surface: ὸ}], readings: {attic: τὸ}}, {surface: οἰκίδιον, lexemes: [{lexeme: oikidion, surface: οἰκίδι, base: true}, {lexeme: acc.sg, surface: ον}],
+              base: true}, {lexeme: ns.dir, surface: ὸ}], readings: {attic: τὸ}}, {surface: οἰκίδιον, lexemes: [{lexeme: oikidion, surface: οἰκίδι, base: true}, {lexeme: acc.sg, surface: ον}],
           readings: {attic: οἰκῐ́δῐον}}]
       reverse: εἴδομεν τὸ οἰκίδιον
   translations:
@@ -844,8 +836,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐν τῷ ἴσῳ περιπάτῳ ἐσμέν.
-      tokens: [{surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: ἴσῳ, lexemes: [{lexeme: isos,
-              surface: ἴσ, base: true}, {lexeme: masc}, {lexeme: dat.sg, surface: ῳ}], readings: {attic: ῐ̓́σῳ}}, {surface: περιπάτῳ, lexemes: [{lexeme: peripatos, surface: περιπάτ, base: true}, {lexeme: dat.sg,
+      tokens: [{surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true}, {lexeme: mn.dat}], readings: {attic: τῷ}}, {surface: ἴσῳ, lexemes: [{lexeme: isos,
+              surface: ἴσ, base: true}, {lexeme: mn.dat, surface: ῳ}], readings: {attic: ῐ̓́σῳ}}, {surface: περιπάτῳ, lexemes: [{lexeme: peripatos, surface: περιπάτ, base: true}, {lexeme: dat.sg,
               surface: ῳ}], readings: {attic: περῐπᾰ́τῳ}}, {surface: ἐσμέν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμέν}}]
       reverse: ἐν τῷ ἴσῳ περιπάτῳ ἐσμέν
   translations:
@@ -859,7 +851,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐκ τῶν οἰκιδίων ἐξέρχεται.
-      tokens: [{surface: ἐκ, lexeme: ek, readings: {attic: ἐκ}}, {surface: τῶν, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: neut}, {lexeme: gen.pl, surface: ῶν}], readings: {attic: τῶν}}, {
+      tokens: [{surface: ἐκ, lexeme: ek, readings: {attic: ἐκ}}, {surface: τῶν, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: mnp.gen, surface: ῶν}], readings: {attic: τῶν}}, {
           surface: οἰκιδίων, lexemes: [{lexeme: oikidion, surface: οἰκιδί, base: true}, {lexeme: gen.pl, surface: ων}], readings: {attic: οἰκῐδῐ́ων}}, {surface: ἐξέρχεται, lexemes: [{lexeme: exerchomai,
               base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐξέρχεται}}]
       reverse: ἐκ τῶν οἰκιδίων ἐξέρχεται
@@ -874,8 +866,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ τοῦ παιδίου οἰκία.
-      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: τοῦ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: neut}, {
-              lexeme: gen.sg, surface: οῦ}], readings: {attic: τοῦ}}, {surface: παιδίου, lexemes: [{lexeme: paidion, surface: παιδί, base: true}, {lexeme: gen.sg, surface: ου}], readings: {attic: παιδῐ́ου}},
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: τοῦ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: mn.gen, surface: οῦ}], readings: {attic: τοῦ}}, {surface: παιδίου, lexemes: [{lexeme: paidion, surface: παιδί, base: true}, {lexeme: gen.sg, surface: ου}], readings: {attic: παιδῐ́ου}},
         {surface: οἰκία, lexemes: [{lexeme: oikia, base: true}, {lexeme: nom.sg}], readings: {attic: οἰκῐ́ᾱ}}]
       reverse: ἡ τοῦ παιδίου οἰκία
   translations:
@@ -889,7 +880,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὰ οἰκίδια οὐκ ἐνταῦθά εἰσιν.
-      tokens: [{surface: τὰ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: neut}, {lexeme: nom.pl, surface: ὰ}], readings: {attic: τᾰ̀}}, {surface: οἰκίδια, lexemes: [{lexeme: oikidion, surface: οἰκίδι,
+      tokens: [{surface: τὰ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: np.dir, surface: ὰ}], readings: {attic: τᾰ̀}}, {surface: οἰκίδια, lexemes: [{lexeme: oikidion, surface: οἰκίδι,
               base: true}, {lexeme: nom.pl, surface: α}], readings: {attic: οἰκῐ́δῐᾰ}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: ἐνταῦθά, lexeme: entautha, readings: {attic: ἐνταῦθᾰ́}},
         {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
       reverse: |-
@@ -906,7 +897,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὸ οἰκίδιον νῦν ἐνταῦθά ἐστιν.
-      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: neut}, {lexeme: nom.sg, surface: ὸ}], readings: {attic: τὸ}}, {surface: οἰκίδιον, lexemes: [{lexeme: oikidion, surface: οἰκίδι,
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: ns.dir, surface: ὸ}], readings: {attic: τὸ}}, {surface: οἰκίδιον, lexemes: [{lexeme: oikidion, surface: οἰκίδι,
               base: true}, {lexeme: nom.sg, surface: ον}], readings: {attic: οἰκῐ́δῐον}}, {surface: νῦν, lexeme: nyn, readings: {attic: νῦν}}, {surface: ἐνταῦθά, lexeme: entautha, readings: {attic: ἐνταῦθᾰ́}},
         {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: τὸ οἰκίδιον νῦν ἐνταῦθά ἐστιν
@@ -921,8 +912,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ ἴσος περίπατος οὐκ ἐνταῦθά ἐστιν.
-      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἴσος, lexemes: [{lexeme: isos, surface: ἴσ, base: true}, {lexeme: masc},
-            {lexeme: nom.sg, surface: ος}], readings: {attic: ῐ̓́σος}}, {surface: περίπατος, lexemes: [{lexeme: peripatos, surface: περίπατ, base: true}, {lexeme: nom.sg, surface: ος}], readings: {attic: περῐ́πᾰτος}},
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: ἴσος, lexemes: [{lexeme: isos, surface: ἴσ, base: true}, {lexeme: ms.nom, surface: ος}], readings: {attic: ῐ̓́σος}}, {surface: περίπατος, lexemes: [{lexeme: peripatos, surface: περίπατ, base: true}, {lexeme: nom.sg, surface: ος}], readings: {attic: περῐ́πᾰτος}},
         {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: ἐνταῦθά, lexeme: entautha, readings: {attic: ἐνταῦθᾰ́}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}],
           readings: {attic: ἐστῐν}}]
       reverse: ὁ ἴσος περίπατος οὐκ ἐνταῦθά ἐστιν
@@ -937,8 +927,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ περίπατος ἴσος ἐστίν.
-      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: περίπατος, lexemes: [{lexeme: peripatos, surface: περίπατ, base: true},
-            {lexeme: nom.sg, surface: ος}], readings: {attic: περῐ́πᾰτος}}, {surface: ἴσος, lexemes: [{lexeme: isos, surface: ἴσ, base: true}, {lexeme: masc}, {lexeme: nom.sg, surface: ος}], readings: {
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: περίπατος, lexemes: [{lexeme: peripatos, surface: περίπατ, base: true},
+            {lexeme: nom.sg, surface: ος}], readings: {attic: περῐ́πᾰτος}}, {surface: ἴσος, lexemes: [{lexeme: isos, surface: ἴσ, base: true}, {lexeme: ms.nom, surface: ος}], readings: {
             attic: ῐ̓́σος}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: ὁ περίπατος ἴσος ἐστίν
   translations:
@@ -1059,7 +1049,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ μήτηρ ἄνω ἐστίν.
-      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {
             attic: μήτηρ}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: ἡ μήτηρ ἄνω ἐστίν
   translations:
@@ -1073,7 +1063,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ ἀδελφὸς ἄνω ἐστίν.
-      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀδελφὸς, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.sg}],
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: ἀδελφὸς, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.sg}],
           readings: {attic: ᾰ̓δελφὸς}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: ὁ ἀδελφὸς ἄνω ἐστίν
   translations:
@@ -1087,8 +1077,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁρῶ αὐτόν.
-      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: αὐτόν, lexemes: [{lexeme: autos, surface: αὐτ, base: true}, {lexeme: masc},
-            {lexeme: acc.sg, surface: όν}], readings: {attic: αὐτόν}}]
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: αὐτόν, lexemes: [{lexeme: autos, surface: αὐτ, base: true}, {lexeme: ms.acc, surface: όν}], readings: {attic: αὐτόν}}]
       reverse: ὁρῶ αὐτόν
   translations:
     en: I see him.
@@ -1101,8 +1090,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: λέγω αὐτῷ.
-      tokens: [{surface: λέγω, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: λέγω}}, {surface: αὐτῷ, lexemes: [{lexeme: autos, surface: αὐτ, base: true}, {lexeme: masc},
-            {lexeme: dat.sg, surface: ῷ}], readings: {attic: αὐτῷ}}]
+      tokens: [{surface: λέγω, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: λέγω}}, {surface: αὐτῷ, lexemes: [{lexeme: autos, surface: αὐτ, base: true}, {lexeme: mn.dat, surface: ῷ}], readings: {attic: αὐτῷ}}]
       reverse: λέγω αὐτῷ
   translations:
     en: I (speak|am speaking) to him.
@@ -1115,7 +1103,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: αὐτὸς πάρεστιν.
-      tokens: [{surface: αὐτὸς, lexemes: [{lexeme: autos, surface: αὐτ, base: true}, {lexeme: masc}, {lexeme: nom.sg, surface: ὸς}], readings: {attic: αὐτὸς}}, {surface: πάρεστιν, lexemes: [{lexeme: pareimi,
+      tokens: [{surface: αὐτὸς, lexemes: [{lexeme: autos, surface: αὐτ, base: true}, {lexeme: ms.nom, surface: ὸς}], readings: {attic: αὐτὸς}}, {surface: πάρεστιν, lexemes: [{lexeme: pareimi,
               base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πᾰ́ρεστῐν}}]
       reverse: αὐτὸς πάρεστιν
   translations:
@@ -1157,7 +1145,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: κατὰ τὴν ὁδὸν βαδίζω.
-      tokens: [{surface: κατὰ, lexeme: kata, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: ὁδὸν, lexemes: [
+      tokens: [{surface: κατὰ, lexeme: kata, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ὁδὸν, lexemes: [
             {lexeme: hodos, base: true}, {lexeme: acc.sg}], readings: {attic: ὁδὸν}}, {surface: βαδίζω, lexemes: [{lexeme: badizo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: βᾰδῐ́ζω}}]
       reverse: κατὰ τὴν ὁδὸν βαδίζω
   translations:
@@ -1171,7 +1159,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: κατὰ τὴν ὁδὸν βαδίζει.
-      tokens: [{surface: κατὰ, lexeme: kata, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: ὁδὸν, lexemes: [
+      tokens: [{surface: κατὰ, lexeme: kata, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ὁδὸν, lexemes: [
             {lexeme: hodos, base: true}, {lexeme: acc.sg}], readings: {attic: ὁδὸν}}, {surface: βαδίζει, lexemes: [{lexeme: badizo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: βᾰδῐ́ζει}}]
       reverse: κατὰ τὴν ὁδὸν βαδίζει
   translations:
@@ -1185,7 +1173,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: κατὰ τὴν ὁδὸν βαδίζομεν.
-      tokens: [{surface: κατὰ, lexeme: kata, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: ὁδὸν, lexemes: [
+      tokens: [{surface: κατὰ, lexeme: kata, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ὁδὸν, lexemes: [
             {lexeme: hodos, base: true}, {lexeme: acc.sg}], readings: {attic: ὁδὸν}}, {surface: βαδίζομεν, lexemes: [{lexeme: badizo, surface: βαδίζ, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: ομεν}],
           readings: {attic: βᾰδῐ́ζομεν}}]
       reverse: κατὰ τὴν ὁδὸν βαδίζομεν
@@ -1200,7 +1188,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ μήτηρ κάτω ἐστίν.
-      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {
             attic: μήτηρ}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: ἡ μήτηρ κάτω ἐστίν
   translations:
@@ -1214,7 +1202,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ πατὴρ κάτω ἐστίν.
-      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true}, {lexeme: nom.sg}], readings: {
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true}, {lexeme: nom.sg}], readings: {
             attic: πᾰτὴρ}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: ὁ πατὴρ κάτω ἐστίν
   translations:
@@ -1228,8 +1216,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: εἶδε τὴν ἀγοράν.
-      tokens: [{surface: εἶδε, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 3sg, surface: ε}], readings: {attic: εἶδε}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true},
-            {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: ἀγοράν, lexemes: [{lexeme: agora, surface: ἀγορ, base: true}, {lexeme: acc.sg, surface: άν}], readings: {attic: ᾰ̓γορᾱ́ν}}]
+      tokens: [{surface: εἶδε, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 3sg, surface: ε}], readings: {attic: εἶδε}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ἀγοράν, lexemes: [{lexeme: agora, surface: ἀγορ, base: true}, {lexeme: acc.sg, surface: άν}], readings: {attic: ᾰ̓γορᾱ́ν}}]
       reverse: εἶδε[ν] τὴν ἀγοράν
   translations:
     en: (He|She) saw the (agora|market|marketplace).
@@ -1242,8 +1229,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: περιμένω αὐτήν.
-      tokens: [{surface: περιμένω, lexemes: [{lexeme: perimeno, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: περῐμένω}}, {surface: αὐτήν, lexemes: [{lexeme: autos, surface: αὐτ, base: true},
-            {lexeme: fem}, {lexeme: acc.sg, surface: ήν}], readings: {attic: αὐτήν}}]
+      tokens: [{surface: περιμένω, lexemes: [{lexeme: perimeno, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: περῐμένω}}, {surface: αὐτήν, lexemes: [{lexeme: autos, surface: αὐτ, base: true}, {lexeme: fs.acc, surface: ήν}], readings: {attic: αὐτήν}}]
       reverse: περιμένω αὐτήν
   translations:
     en: I am waiting for her.
@@ -1257,7 +1243,7 @@ sentences:
     grc-Grek/polytonic:
       text: εἶδον αὐτήν.
       tokens: [{surface: εἶδον, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 3pl, surface: ον}], readings: {attic: εἶδον}}, {surface: αὐτήν, lexemes: [{lexeme: autos, surface: αὐτ,
-              base: true}, {lexeme: fem}, {lexeme: acc.sg, surface: ήν}], readings: {attic: αὐτήν}}]
+              base: true}, {lexeme: fs.acc, surface: ήν}], readings: {attic: αὐτήν}}]
       reverse: εἶδον αὐτήν
   translations:
     en: They saw her.
@@ -1270,8 +1256,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οἱ φίλοι ἐν τῇ ἀνδρωνίτιδί εἰσιν.
-      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: φίλοι, lexemes: [{lexeme: philos, base: true}, {lexeme: nom.pl}], readings: {
-            attic: φῐ́λοι}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: ἀνδρωνίτιδί,
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: mp.nom}], readings: {attic: οἱ}}, {surface: φίλοι, lexemes: [{lexeme: philos, base: true}, {lexeme: nom.pl}], readings: {
+            attic: φῐ́λοι}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.dat}], readings: {attic: τῇ}}, {surface: ἀνδρωνίτιδί,
           lexemes: [{lexeme: andronitis, surface: ἀνδρωνίτιδ, base: true}, {lexeme: dat.sg, surface: ί}], readings: {attic: ᾰ̓νδρωνῑ́τῐδῐ́}}, {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres},
             {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
       reverse: οἱ φίλοι ἐν τῇ ἀνδρωνίτιδί εἰσιν
@@ -1286,8 +1272,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ πατὴρ ἐν τῇ ἀνδρωνίτιδί ἐστιν.
-      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true}, {lexeme: nom.sg}], readings: {
-            attic: πᾰτὴρ}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: ἀνδρωνίτιδί,
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true}, {lexeme: nom.sg}], readings: {
+            attic: πᾰτὴρ}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.dat}], readings: {attic: τῇ}}, {surface: ἀνδρωνίτιδί,
           lexemes: [{lexeme: andronitis, surface: ἀνδρωνίτιδ, base: true}, {lexeme: dat.sg, surface: ί}], readings: {attic: ᾰ̓νδρωνῑ́τῐδῐ́}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres},
             {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: ὁ πατὴρ ἐν τῇ ἀνδρωνίτιδί ἐστιν
@@ -1325,7 +1311,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: οἰκίδιον ἔστι μοι διπλοῦν,
-          tokens: [{surface: οἰκίδιον, lexemes: [{lexeme: oikidion, base: true}, {lexeme: dir.sg}], readings: {attic: οἰκῐ́δῐον}}, {surface: ἔστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐ}}, {surface: μοι, lexemes: [{lexeme: ego, base: true}, {lexeme: dat}], readings: {attic: μοι}}, {surface: διπλοῦν, lexemes: [{lexeme: diplous, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: δῐπλοῦν}}]
+          tokens: [{surface: οἰκίδιον, lexemes: [{lexeme: oikidion, base: true}, {lexeme: dir.sg}], readings: {attic: οἰκῐ́δῐον}}, {surface: ἔστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐ}}, {surface: μοι, lexemes: [{lexeme: ego, base: true}, {lexeme: dat}], readings: {attic: μοι}}, {surface: διπλοῦν, lexemes: [{lexeme: diplous, base: true}, {lexeme: ns.dir}], readings: {attic: δῐπλοῦν}}]
       translations:
         en: I have a little house on two floors,
   - line:
@@ -1333,7 +1319,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ἴσα ἔχον τὰ ἄνω τοῖς κάτω κατὰ τὴν γυναικωνῖτιν καὶ κατὰ τὴν ἀνδρωνῖτιν.
-          tokens: [{surface: ἴσα, lexemes: [{lexeme: isos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ῐ̓́σᾰ}}, {surface: ἔχον, lexemes: [{lexeme: echo, base: true}, {lexeme: ptcp}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: ἔχον}}, {surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: τᾰ̀}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: τοῖς, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dat.pl}], readings: {attic: τοῖς}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}, {surface: κατὰ, lexeme: kata, n: 7, head: 9, rel: case, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: γυναικωνῖτιν, lexemes: [{lexeme: gynaikonitis, base: true, n: 9}, {lexeme: acc.sg}], readings: {attic: γῠναικωνῖτῐν}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: κατὰ, lexeme: kata, n: 11, head: 13, rel: case, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 12, head: 13, rel: det}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: ἀνδρωνῖτιν, lexemes: [{lexeme: andronitis, base: true, n: 13}, {lexeme: acc.sg}], readings: {attic: ᾰ̓νδρωνῖτῐν}}]
+          tokens: [{surface: ἴσα, lexemes: [{lexeme: isos, base: true}, {lexeme: np.dir}], readings: {attic: ῐ̓́σᾰ}}, {surface: ἔχον, lexemes: [{lexeme: echo, base: true}, {lexeme: ptcp}, {lexeme: ns.dir}], readings: {attic: ἔχον}}, {surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: np.dir}], readings: {attic: τᾰ̀}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: τοῖς, lexemes: [{lexeme: ho, base: true}, {lexeme: mnp.dat}], readings: {attic: τοῖς}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}, {surface: κατὰ, lexeme: kata, n: 7, head: 9, rel: case, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 8, head: 9, rel: det}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: γυναικωνῖτιν, lexemes: [{lexeme: gynaikonitis, base: true, n: 9}, {lexeme: acc.sg}], readings: {attic: γῠναικωνῖτῐν}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: κατὰ, lexeme: kata, n: 11, head: 13, rel: case, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 12, head: 13, rel: det}, {lexeme: fs.acc}], readings: {attic: τὴν}}, {surface: ἀνδρωνῖτιν, lexemes: [{lexeme: andronitis, base: true, n: 13}, {lexeme: acc.sg}], readings: {attic: ᾰ̓νδρωνῖτῐν}}]
       translations:
         en: the upstairs the same as the downstairs, for the women's rooms and for the men's.
   - choose:
@@ -1350,7 +1336,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ἐπειδὴ δὲ τὸ παιδίον ἐγένετο ἡμῖν,
-          tokens: [{surface: ἐπειδὴ, lexeme: epeide, readings: {attic: ἐπειδὴ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, base: true, n: 4}, {lexeme: dir.sg}], readings: {attic: παιδῐ́ον}}, {surface: ἐγένετο, lexemes: [{lexeme: gignomai, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: ἐγένετο}}, {surface: ἡμῖν, lexemes: [{lexeme: hemeis, base: true}, {lexeme: dat}], readings: {attic: ἡμῖν}}]
+          tokens: [{surface: ἐπειδὴ, lexeme: epeide, readings: {attic: ἐπειδὴ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: ns.dir}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, base: true, n: 4}, {lexeme: dir.sg}], readings: {attic: παιδῐ́ον}}, {surface: ἐγένετο, lexemes: [{lexeme: gignomai, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: ἐγένετο}}, {surface: ἡμῖν, lexemes: [{lexeme: hemeis, base: true}, {lexeme: dat}], readings: {attic: ἡμῖν}}]
       translations:
         en: When our baby was born,
   - line:
@@ -1358,7 +1344,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ἡ μήτηρ αὐτὸ ἐθήλαζεν·
-          tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: αὐτὸ, lexemes: [{lexeme: autos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: αὐτὸ}}, {surface: ἐθήλαζεν, lexemes: [{lexeme: thelazo, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἐθήλᾰζεν}}]
+          tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: αὐτὸ, lexemes: [{lexeme: autos, base: true}, {lexeme: ns.dir}], readings: {attic: αὐτὸ}}, {surface: ἐθήλαζεν, lexemes: [{lexeme: thelazo, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἐθήλᾰζεν}}]
       translations:
         en: its mother nursed it;
   - line:
@@ -1366,7 +1352,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ἐγὼ μὲν ἄνω διῃτώμην, αἱ δὲ γυναῖκες κάτω.
-          tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: διῃτώμην, lexemes: [{lexeme: diaitaomai, base: true}, {lexeme: impf}, {lexeme: 1sg}], readings: {attic: δῐῃτώμην}}, {surface: αἱ, lexemes: [{lexeme: ho, base: true, n: 5, head: 7, rel: det}, {lexeme: fem}, {lexeme: nom.pl}], readings: {attic: αἱ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: γυναῖκες, lexemes: [{lexeme: gyne, base: true, n: 7}, {lexeme: nom.pl}], readings: {attic: γῠναῖκες}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
+          tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: διῃτώμην, lexemes: [{lexeme: diaitaomai, base: true}, {lexeme: impf}, {lexeme: 1sg}], readings: {attic: δῐῃτώμην}}, {surface: αἱ, lexemes: [{lexeme: ho, base: true, n: 5, head: 7, rel: det}, {lexeme: fp.nom}], readings: {attic: αἱ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: γυναῖκες, lexemes: [{lexeme: gyne, base: true, n: 7}, {lexeme: nom.pl}], readings: {attic: γῠναῖκες}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
       translations:
         en: I lived upstairs, and the women downstairs.
   - choose:

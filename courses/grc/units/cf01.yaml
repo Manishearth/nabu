@@ -10,8 +10,8 @@ cefr: A1
 nodes:
 - {id: grc.cf01.hello, kind: lesson, introduces: ['lexeme:nai', 'lexeme:ou', 'lexeme:chairo', 'lexeme:imp.2sg', 'lexeme:sokrates', 'lexeme:nom.sg', 'lexeme:o', 'lexeme:voc.sg', 'lexeme:kai', 'lexeme:kriton',
     'lexeme:imp.2pl', 'lexeme:xanthippe']}
-- {id: grc.cf01.i-am, kind: lesson, introduces: ['lexeme:eimi', 'lexeme:pres', 'lexeme:1sg', 'lexeme:ego', 'lexeme:nom', 'lexeme:sy', 'lexeme:2sg', 'lexeme:3sg', 'lexeme:tis', 'lexeme:masc', 'lexeme:ara']}
-- {id: grc.cf01.we-are, kind: lesson, introduces: ['lexeme:sophos', 'lexeme:nom.pl', 'lexeme:1pl', 'lexeme:hemeis', 'lexeme:hymeis', 'lexeme:2pl', 'lexeme:3pl', 'lexeme:fem']}
+- {id: grc.cf01.i-am, kind: lesson, introduces: ['lexeme:eimi', 'lexeme:pres', 'lexeme:1sg', 'lexeme:ego', 'lexeme:nom', 'lexeme:sy', 'lexeme:2sg', 'lexeme:3sg', 'lexeme:tis', 'lexeme:ara', 'lexeme:ms.nom']}
+- {id: grc.cf01.we-are, kind: lesson, introduces: ['lexeme:sophos', 'lexeme:1pl', 'lexeme:hemeis', 'lexeme:hymeis', 'lexeme:2pl', 'lexeme:3pl', 'lexeme:fs.nom', 'lexeme:mp.nom', 'lexeme:ms.voc', 'lexeme:fs.voc']}
 sentences:
 - id: s.cf01.1
   node: grc.cf01.hello
@@ -274,7 +274,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τίς ἐστιν;
-      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}],
+      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: ms.nom}], readings: {attic: τῐ́ς}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}],
           readings: {attic: ἐστῐν}}]
       reverse: |-
         τίς ἐστιν
@@ -293,7 +293,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τίς εἶ σύ;
-      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}],
+      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: ms.nom}], readings: {attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}],
           readings: {attic: εἶ}}, {surface: σύ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ́}}]
       reverse: |-
         τίς εἶ σύ
@@ -329,8 +329,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Σωκράτης σοφός ἐστιν.
-      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {
-              lexeme: nom.sg}], readings: {attic: σοφός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: ms.nom}], readings: {attic: σοφός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         Σωκράτης σοφός ἐστιν
         Σωκράτης σοφός ἐστι
@@ -348,7 +347,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: σοφοί ἐσμεν.
-      tokens: [{surface: σοφοί, lexemes: [{lexeme: sophos, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: σοφοί}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres},
+      tokens: [{surface: σοφοί, lexemes: [{lexeme: sophos, base: true, n: 1, head: 2, rel: xcomp}, {lexeme: mp.nom}], readings: {attic: σοφοί}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true, n: 2}, {lexeme: pres},
             {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
       reverse: σοφοί ἐσμεν
   translations:
@@ -363,7 +362,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡμεῖς σοφοί ἐσμεν.
-      tokens: [{surface: ἡμεῖς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: nom}], readings: {attic: ἡμεῖς}}, {surface: σοφοί, lexemes: [{lexeme: sophos, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: nom.pl}],
+      tokens: [{surface: ἡμεῖς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: nom}], readings: {attic: ἡμεῖς}}, {surface: σοφοί, lexemes: [{lexeme: sophos, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: mp.nom}],
           readings: {attic: σοφοί}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
       reverse: |-
         ἡμεῖς σοφοί ἐσμεν
@@ -383,7 +382,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὑμεῖς σοφοί ἐστε.
-      tokens: [{surface: ὑμεῖς, lexemes: [{lexeme: hymeis, base: true}, {lexeme: nom}], readings: {attic: ῡ̔μεῖς}}, {surface: σοφοί, lexemes: [{lexeme: sophos, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: nom.pl}],
+      tokens: [{surface: ὑμεῖς, lexemes: [{lexeme: hymeis, base: true}, {lexeme: nom}], readings: {attic: ῡ̔μεῖς}}, {surface: σοφοί, lexemes: [{lexeme: sophos, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: mp.nom}],
           readings: {attic: σοφοί}}, {surface: ἐστε, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: ἐστε}}]
       reverse: |-
         ὑμεῖς σοφοί ἐστε
@@ -402,7 +401,7 @@ sentences:
     grc-Grek/polytonic:
       text: Σωκράτης καὶ Κρίτων σοφοί εἰσιν.
       tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Κρίτων, lexemes: [
-            {lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: σοφοί, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: σοφοί}},
+            {lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: σοφοί, lexemes: [{lexeme: sophos, base: true}, {lexeme: mp.nom}], readings: {attic: σοφοί}},
         {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
       reverse: |-
         Σωκράτης καὶ Κρίτων σοφοί εἰσιν
@@ -421,7 +420,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἆρα σοφὸς εἶ, ὦ Κρίτων;
-      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφὸς}}, {surface: εἶ, lexemes: [
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: ms.nom}], readings: {attic: σοφὸς}}, {surface: εἶ, lexemes: [
             {lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {
               lexeme: voc.sg}], readings: {attic: Κρῐ́των}}]
       reverse: |-
@@ -432,12 +431,25 @@ sentences:
   provenance:
     author: llm:claude@grc-closed-first-v1
     status: draft
+- id: s.cf01.27
+  node: grc.cf01.we-are
+  forms:
+    grc-Grek/polytonic:
+      text: ὦ σοφὲ Κρίτων.
+      tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: σοφὲ, lexemes: [{lexeme: sophos, base: true}, {lexeme: ms.voc}], readings: {attic: σοφὲ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: voc.sg}], readings: {attic: Κρῐ́των}}]
+      reverse: ὦ σοφὲ Κρίτων
+  translations:
+    en: |-
+      (O|) wise Crito!
+  provenance:
+    author: llm:claude@grc-endings-katantra-9
+    status: draft
 - id: s.cf01.26
   node: grc.cf01.we-are
   forms:
     grc-Grek/polytonic:
       text: Ξανθίππη σοφή ἐστιν.
-      tokens: [{surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}}, {surface: σοφή, lexemes: [{lexeme: sophos, base: true}, {lexeme: fem}, {lexeme: nom.sg}],
+      tokens: [{surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}}, {surface: σοφή, lexemes: [{lexeme: sophos, base: true}, {lexeme: fs.nom}],
           readings: {attic: σοφή}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         Ξανθίππη σοφή ἐστιν
@@ -448,4 +460,17 @@ sentences:
     en: Xanthippe is wise.
   provenance:
     author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.28
+  node: grc.cf01.we-are
+  forms:
+    grc-Grek/polytonic:
+      text: ὦ σοφὴ Ξανθίππη.
+      tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: σοφὴ, lexemes: [{lexeme: sophos, base: true}, {lexeme: fs.voc}], readings: {attic: σοφὴ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: voc.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
+      reverse: ὦ σοφὴ Ξανθίππη
+  translations:
+    en: |-
+      (O|) wise Xanthippe!
+  provenance:
+    author: llm:claude@grc-endings-katantra-9
     status: draft

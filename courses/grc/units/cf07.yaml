@@ -21,7 +21,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: χθὲς ἐν τῇ ἀγορᾷ ἦν.
-      tokens: [{surface: χθὲς, lexeme: chthes, readings: {attic: χθὲς}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}],
+      tokens: [{surface: χθὲς, lexeme: chthes, readings: {attic: χθὲς}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.dat}],
           readings: {attic: τῇ}}, {surface: ἀγορᾷ, lexemes: [{lexeme: agora, base: true}, {lexeme: dat.sg}], readings: {attic: ᾰ̓γορᾷ}}, {surface: ἦν, lexemes: [{lexeme: eimi, base: true}, {lexeme: impf},
             {lexeme: 3sg}], readings: {attic: ἦν}}]
       reverse: |-
@@ -40,8 +40,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἔλεγέ τι.
-      tokens: [{surface: ἔλεγέ, lexemes: [{lexeme: lego, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔλεγέ}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut},
-            {lexeme: dir.sg}], readings: {attic: τῐ}}]
+      tokens: [{surface: ἔλεγέ, lexemes: [{lexeme: lego, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔλεγέ}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ}}]
       reverse: |-
         ἔλεγέ τι
         ἔλεγέν τι
@@ -67,7 +66,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: εἶπε τοῦτο.
-      tokens: [{surface: εἶπε, lexemes: [{lexeme: lego, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: εἶπε}}, {surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.sg}],
+      tokens: [{surface: εἶπε, lexemes: [{lexeme: lego, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: εἶπε}}, {surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: ns.dir}],
           readings: {attic: τοῦτο}}]
       reverse: |-
         εἶπε τοῦτο
@@ -86,7 +85,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί εἶπες;
-      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: εἶπες, lexemes: [{lexeme: lego, base: true}, {lexeme: aor}, {lexeme: 2sg}],
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: ns.dir}], readings: {attic: τῐ́}}, {surface: εἶπες, lexemes: [{lexeme: lego, base: true}, {lexeme: aor}, {lexeme: 2sg}],
           readings: {attic: εἶπες}}]
       reverse: τί εἶπες
   translations:
@@ -114,7 +113,7 @@ sentences:
     grc-Grek/polytonic:
       text: ἔνθα δὴ εἶπε τοῦτο.
       tokens: [{surface: ἔνθα, lexeme: entha, readings: {attic: ἔνθᾰ}}, {surface: δὴ, lexeme: de-indeed, readings: {attic: δὴ}}, {surface: εἶπε, lexemes: [{lexeme: lego, base: true}, {lexeme: aor}, {lexeme: 3sg}],
-          readings: {attic: εἶπε}}, {surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τοῦτο}}]
+          readings: {attic: εἶπε}}, {surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: ns.dir}], readings: {attic: τοῦτο}}]
       reverse: |-
         ἔνθα δὴ εἶπε τοῦτο
         ἔνθα δὴ εἶπεν τοῦτο
@@ -236,7 +235,7 @@ sentences:
     grc-Grek/polytonic:
       text: ναί, ἦ δ’ ὅς.
       tokens: [{surface: ναί, lexeme: nai, readings: {attic: ναί}}, {surface: ἦ, lexemes: [{lexeme: emi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἦ}}, {surface: δ’, lexeme: de, readings: {
-            attic: δ’}}, {surface: ὅς, lexemes: [{lexeme: hos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὅς}}]
+            attic: δ’}}, {surface: ὅς, lexemes: [{lexeme: hos, base: true}, {lexeme: ms.nom}], readings: {attic: ὅς}}]
       reverse: |-
         ναί ἦ δ’ ὅς
         ναί ἦ δὲ ὅς
@@ -250,9 +249,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Κρίτων σοφώτερός ἐστι τοῦ φίλου.
-      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: masc},
-            {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: τοῦ, lexemes: [{lexeme: ho,
-              base: true}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: φίλου, lexemes: [{lexeme: philos, base: true}, {lexeme: gen.sg}], readings: {attic: φῐ́λου}}]
+      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: ms.nom}], readings: {attic: σοφώτερός}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: τοῦ, lexemes: [{lexeme: ho,
+              base: true}, {lexeme: mn.gen}], readings: {attic: τοῦ}}, {surface: φίλου, lexemes: [{lexeme: philos, base: true}, {lexeme: gen.sg}], readings: {attic: φῐ́λου}}]
       reverse: |-
         Κρίτων σοφώτερός ἐστι τοῦ φίλου
         Κρίτων σοφώτερός ἐστιν τοῦ φίλου
@@ -266,7 +264,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: λέγων πορεύεται.
-      tokens: [{surface: λέγων, lexemes: [{lexeme: lego, base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: λέγων}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true},
+      tokens: [{surface: λέγων, lexemes: [{lexeme: lego, base: true}, {lexeme: ptcp}, {lexeme: ms.nom}], readings: {attic: λέγων}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true},
             {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πορεύεται}}]
       reverse: λέγων πορεύεται
   translations:
@@ -282,7 +280,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τοῦτο λέγεται.
-      tokens: [{surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τοῦτο}}, {surface: λέγεται, lexemes: [{lexeme: lego, base: true}, {lexeme: pres},
+      tokens: [{surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: ns.dir}], readings: {attic: τοῦτο}}, {surface: λέγεται, lexemes: [{lexeme: lego, base: true}, {lexeme: pres},
             {lexeme: mid}, {lexeme: 3sg}], readings: {attic: λέγεται}}]
       reverse: τοῦτο λέγεται
   translations:
@@ -300,7 +298,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: σύ, τίς εἶ;
-      tokens: [{surface: σύ, lexemes: [{lexeme: sy, base: true}, {lexeme: voc}], readings: {attic: σῠ́}}, {surface: τίς, lexemes: [{lexeme: tis, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {
+      tokens: [{surface: σύ, lexemes: [{lexeme: sy, base: true}, {lexeme: voc}], readings: {attic: σῠ́}}, {surface: τίς, lexemes: [{lexeme: tis, base: true, n: 2, head: 3, rel: xcomp}, {lexeme: ms.nom}], readings: {
             attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: σύ τίς εἶ
   translations:
@@ -572,7 +570,7 @@ sentences:
     grc-Grek/polytonic:
       text: μένω, ἦ δὲ ὅς.
       tokens: [{surface: μένω, lexemes: [{lexeme: meno, surface: μέν, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ω}], readings: {attic: μένω}}, {surface: ἦ, lexemes: [{lexeme: emi, base: true},
-            {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἦ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: ὅς, lexemes: [{lexeme: hos, base: true}, {lexeme: masc}, {lexeme: nom.sg}],
+            {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἦ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: ὅς, lexemes: [{lexeme: hos, base: true}, {lexeme: ms.nom}],
           readings: {attic: ὅς}}]
       reverse: μένω, ἦ δὲ ὅς
   translations:
@@ -587,7 +585,7 @@ sentences:
     grc-Grek/polytonic:
       text: πάνυ γε, ἦ δὲ ὅς.
       tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: ἦ, lexemes: [{lexeme: emi, base: true}, {lexeme: impf}, {lexeme: 3sg}],
-          readings: {attic: ἦ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: ὅς, lexemes: [{lexeme: hos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὅς}}]
+          readings: {attic: ἦ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: ὅς, lexemes: [{lexeme: hos, base: true}, {lexeme: ms.nom}], readings: {attic: ὅς}}]
       reverse: πάνυ γε, ἦ δὲ ὅς
   translations:
     en: “Certainly,” (he said|said he).
@@ -601,7 +599,7 @@ sentences:
     grc-Grek/polytonic:
       text: πορευόμεθα, ἦ δὲ ὅς.
       tokens: [{surface: πορευόμεθα, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: πορευόμεθᾰ}}, {surface: ἦ, lexemes: [{lexeme: emi, base: true}, {lexeme: impf},
-            {lexeme: 3sg}], readings: {attic: ἦ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: ὅς, lexemes: [{lexeme: hos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὅς}}]
+            {lexeme: 3sg}], readings: {attic: ἦ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: ὅς, lexemes: [{lexeme: hos, base: true}, {lexeme: ms.nom}], readings: {attic: ὅς}}]
       reverse: πορευόμεθα, ἦ δὲ ὅς
   translations:
     en: “We are going,” (he said|said he).
@@ -615,7 +613,7 @@ sentences:
     grc-Grek/polytonic:
       text: εἶδον αὐτόν.
       tokens: [{surface: εἶδον, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 1sg, surface: ον}], readings: {attic: εἶδον}}, {surface: αὐτόν, lexemes: [{lexeme: autos, surface: αὐτ,
-              base: true}, {lexeme: masc}, {lexeme: acc.sg, surface: όν}], readings: {attic: αὐτόν}}]
+              base: true}, {lexeme: ms.acc, surface: όν}], readings: {attic: αὐτόν}}]
       reverse: εἶδον αὐτόν
   translations:
     en: I saw him.
@@ -629,7 +627,7 @@ sentences:
     grc-Grek/polytonic:
       text: εἴδομεν τοῦτον.
       tokens: [{surface: εἴδομεν, lexemes: [{lexeme: horao, surface: εἴδ, base: true}, {lexeme: aor}, {lexeme: 1pl, surface: ομεν}], readings: {attic: εἴδομεν}}, {surface: τοῦτον, lexemes: [{lexeme: houtos,
-              base: true}, {lexeme: masc}, {lexeme: acc.sg}], readings: {attic: τοῦτον}}]
+              base: true}, {lexeme: ms.acc}], readings: {attic: τοῦτον}}]
       reverse: εἴδομεν τοῦτον
   translations:
     en: We saw (this man|him).
@@ -642,8 +640,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: εἶδε τὸν ἐμὸν φίλον.
-      tokens: [{surface: εἶδε, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 3sg, surface: ε}], readings: {attic: εἶδε}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true},
-            {lexeme: masc}, {lexeme: acc.sg}], readings: {attic: τὸν}}, {surface: ἐμὸν, lexemes: [{lexeme: emos, surface: ἐμ, base: true}, {lexeme: masc}, {lexeme: acc.sg, surface: ὸν}], readings: {attic: ἐμὸν}},
+      tokens: [{surface: εἶδε, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 3sg, surface: ε}], readings: {attic: εἶδε}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.acc}], readings: {attic: τὸν}}, {surface: ἐμὸν, lexemes: [{lexeme: emos, surface: ἐμ, base: true}, {lexeme: ms.acc, surface: ὸν}], readings: {attic: ἐμὸν}},
         {surface: φίλον, lexemes: [{lexeme: philos, base: true}, {lexeme: acc.sg}], readings: {attic: φῐ́λον}}]
       reverse: εἶδε[ν] τὸν ἐμὸν φίλον
   translations:

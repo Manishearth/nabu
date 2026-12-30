@@ -691,12 +691,12 @@ GRC_ENCLITIC_UNITS = ["units/cf01.yaml", "units/cf02.yaml"]
 #: course does not write, which take each of its other accents.
 GRC_ENCLITIC_SPEC = """\
 author: llm:test@gate-builder
-hemeis+nom sophos+masc+nom.pl eimi+pres+1pl . | We are wise.
-hymeis+nom sophos+masc+nom.pl eimi+pres+2pl . | You are wise. | addressee=pl
+hemeis+nom sophos+mp.nom eimi+pres+1pl . | We are wise.
+hymeis+nom sophos+mp.nom eimi+pres+2pl . | You are wise. | addressee=pl
 philos+nom.pl eimi+pres+1pl . | We are friends.
 ara philos+nom.pl eimi+pres+2pl ? | Are you friends? | addressee=pl
-eimi+pres+1pl sophos+masc+nom.pl . | We are wise.
-sophos+masc+nom.pl eimi+pres+2pl hymeis+nom . | You are wise. | addressee=pl
+eimi+pres+1pl sophos+mp.nom . | We are wise.
+sophos+mp.nom eimi+pres+2pl hymeis+nom . | You are wise. | addressee=pl
 """
 
 
@@ -758,8 +758,8 @@ GRC_PROCLITIC_UNITS = [
 #: u04's lines with εἰμί's first person enclitic after a properispomenon and after οὐκ, as specs.
 GRC_PROCLITIC_SPEC = """\
 author: llm:test@gate-builder
-athenaios+masc+nom.sg eimi+pres+1sg . | I am an Athenian. | speaker=m
-ou eimi+pres+1sg barbaros+masc+nom.sg . | I am not a foreigner. | speaker=m
+athenaios+ms.nom eimi+pres+1sg . | I am an Athenian. | speaker=m
+ou eimi+pres+1sg barbaros+ms.nom . | I am not a foreigner. | speaker=m
 """
 
 

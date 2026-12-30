@@ -11,7 +11,7 @@
 `packages/katantra/languages/grc/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
-- every bound lexeme (the person endings, the case-and-number endings, the gender zeros, the tenses and moods,
+- every bound lexeme (the person endings, a noun's case-and-number endings, an agreeing word's endings for gender, number and case, the tenses and moods,
   the command, the infinitive, the participle, the middle, the comparative: `realises`);
 - the words counted with them (`also`), as fa's are (the owner's ruling for fa, 2026-11-29: have, want, can,
   must; the pronominal adverbs): ἔχω (have); ἄλλος (CGCG counts it among the quantifiers, §29.48); the
@@ -21,7 +21,7 @@
 - Left open: οἴκαδε and οἴκοι (made from οἶκος, §6.9), πρῴ (early), the ordinals and every other noun, verb and
   adjective.
 
-106 lexemes in all.
+125 lexemes in all.
 
 | Class | Lexemes | CGCG |
 |---|---|---|
@@ -36,7 +36,7 @@
 | AUX and have | εἰμί; ἔχω | εἰμί §12.36 p. 141, its accent §24.34 p. 290; ἔχω's aorist §13.31 p. 157 |
 | Adverbs counted with them | ποῦ, ποῖ, πόθεν, πηνίκα, ἐνταῦθα, ἔνθα, δεῦρο, τηνικάδε, νῦν; ἄνω, κάτω; χθές, πάνυ, σφόδρα; μάλιστα; ἤδη, ἔτι, τάχα | §8.2 p. 100; ἄνω, κάτω §6.10 p. 86; χθές, πάνυ §6.6 p. 85; σφόδρα §6.1 p. 83; μάλιστα §6.13 p. 87; ἤδη §52.37 p. 627; ἔτι, τάχα none |
 | Others | ἄλλος; ναί; ὦ | ἄλλος §29.48 p. 359; ὦ with a vocative §30.55 p. 380; ναί none |
-| Bound lexemes | 1sg … 3pl; pres, impf, aor, aor.stem, aor.sub, fut, perf; imp.2sg, imp.2pl, inf, ptcp, mid; nom.sg … dat.pl, voc.sg, dir.sg, dir.pl; nom, acc, gen, dat, voc (the personal pronouns'); masc, fem, neut; cmp | packages/katantra/languages/grc/notes/rules.md (the rules) |
+| Bound lexemes | 1sg … 3pl; pres, impf, aor, aor.stem, aor.sub, fut, perf; imp.2sg, imp.2pl, inf, ptcp, mid; nom.sg … dat.pl, voc.sg, dir.sg, dir.pl; nom, acc, gen, dat, voc (the personal pronouns'); ms.nom, ms.voc, ms.acc, fs.nom, fs.voc, fs.acc, fs.gen, fs.dat, ns.dir, mn.gen, mn.dat, mp.nom, mp.acc, fp.nom, fp.acc, fp.gen, fp.dat, np.dir, mnp.gen, mnp.dat (an agreeing word's); masc, fem (παῖς's); cmp | packages/katantra/languages/grc/notes/rules.md (the rules) |
 
 The track writes ἐγώ's and σύ's genitive (μου, σου) and ὑμεῖς's dative (ὑμῖν), which the main track never needed:
 they are now listed forms in the lexicon (§7.1). σύ called (`sy+voc`) is the nominative's form (§7.1: "also voc.").
@@ -60,7 +60,7 @@ follow them too (#310, 2026-12-20; REVIEW): a two-syllable enclitic is cited as 
 written in a sentence as the word before it decides (σοφοί ἐσμεν, φίλοι ἐσμέν; §24.38). pipeline/tests/
 test_gate_builder.py checks cf01's and cf02's lines with εἰμί's plural against the builder.
 
-The closed phase, seven units, 28 lessons, 160 sentences, no stories:
+The closed phase, seven units, 28 lessons, 167 sentences, no stories:
 
 | Unit | What it teaches |
 |---|---|

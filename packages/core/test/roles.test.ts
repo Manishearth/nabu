@@ -109,9 +109,9 @@ describe("which of two nouns is the subject (ADR 0190, #472)", () => {
 
   it("reads grc's names, then its article, in any order, and leaves two names alone", () => {
     const grc = language("grc");
-    expect(heads(grc, "*ho,masc,nom.sg *pais,masc,nom.sg *hellen,nom.sg *eimi,pres,3sg").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 nsubj", "3 xcomp"]);
-    expect(heads(grc, "*xanthippe,nom.sg *ho,fem,nom.sg *gyne,nom.sg *eimi,pres,3sg").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["1 nsubj", "3 xcomp"]);
-    expect(heads(grc, "*theos,nom.sg *eimi,pres,3sg *ho,masc,nom.sg *asklepios,nom.sg")).toEqual(["1 xcomp", "4 nsubj"]);
+    expect(heads(grc, "*ho,ms.nom *pais,masc,nom.sg *hellen,nom.sg *eimi,pres,3sg").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 nsubj", "3 xcomp"]);
+    expect(heads(grc, "*xanthippe,nom.sg *ho,fs.nom *gyne,nom.sg *eimi,pres,3sg").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["1 nsubj", "3 xcomp"]);
+    expect(heads(grc, "*theos,nom.sg *eimi,pres,3sg *ho,ms.nom *asklepios,nom.sg")).toEqual(["1 xcomp", "4 nsubj"]);
     expect(heads(grc, "*sokrates,nom.sg *eimi,pres,3sg *kriton,nom.sg")).toEqual(["1?", "3?"]);
   });
 });
