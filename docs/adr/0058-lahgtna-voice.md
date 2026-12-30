@@ -5,7 +5,7 @@
 - Amended by: [0059](0059-navoiy-voice.md) (An Uzbek voice: Navoiy on CosyVoice2, in its own environment),
   [0078](0078-random-voices.md) (A course's voices read its items at random, except where grammar says who speaks)
 - Amends: [0040](0040-audio-pipeline.md), [0042](0042-hosted-tts-providers.md), [0053](0053-vocalization.md)
-- Amended 2026-11-24 (Proposed): time for pauses (below)
+- Amended 2026-11-24 (Accepted, the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)): time for pauses (below)
 
 ## Context
 

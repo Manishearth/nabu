@@ -5,7 +5,7 @@
 - Amended by: [0141](0141-minimal-ruby.md) (a third choice: what the script leaves unwritten over words read before),
   [0134](0134-required-marks.md) (Marks an answer must write: a transliteration's vowels)
 - Amended by: [ADR 0132](0132-a-choice-asks-one-thing.md)'s amendment of 2026-11-21 (a choice's words keep or lose their readings together)
-- Amended 2026-12-27 (Proposed): Jyutping too is typed only once read right by choice (below)
+- Amended 2026-12-27 (Accepted, the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)): Jyutping too is typed only once read right by choice (below)
 - Amended by ADRs 0145–0151 (accepted 2026-11-20): [0148](0148-projections-and-misses.md) (a scheme's `variants`
   become stated correspondences; built 2026-11-22, ADR 0153: `variants` are gone)
 
@@ -212,7 +212,7 @@ asked word's would not give the answer, and showed the sentence with readings of
 - vocalize and vocalize-build still show their sentence bare: they take the marks off its letters, which the
   readings' bases spell.
 
-## Amendment: Jyutping too is typed only once read right by choice (2026-12-27, Proposed)
+## Amendment: Jyutping too is typed only once read right by choice (2026-12-27, Accepted)
 
 "Typed once read right by choice" left Jyutping's typed cards as they were: a word's Jyutping could be asked typed in
 the lesson that introduced it. On yue's closed-first track simulated learners got 79.3% of all cards right, below the

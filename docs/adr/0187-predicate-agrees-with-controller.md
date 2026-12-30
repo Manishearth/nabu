@@ -1,6 +1,7 @@
 # 0187. A predicate agrees with its head's subject (`controller`)
 
-- Status: Proposed. Rewritten 2026-12-28 as the owner asked (2026-12-22, #552: "I think we should actually separate these
+- Status: Accepted (the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402): "Accept: … 0187: Polite and plural “you” as two words").
+  Rewritten 2026-12-28 as the owner asked (2026-12-22, #552: "I think we should actually separate these
   (and other things like it) into two lexemes. They're (sychronically) semantically distinct enough, and they also
   demonstrate a difference in grammar, which implies they should actually be considered basically homophones"): *vy* to
   several people and *vy* to one person politely are two lexemes, where the first version had one that chose `Polite`

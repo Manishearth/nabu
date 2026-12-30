@@ -2,7 +2,7 @@
 
 - Status: Accepted (the owner, 2026-12-14); its amendment of 2026-12-14 (another lexeme in a noun's place) accepted for
   every course on 2026-12-15 (issue #34; Rulings of 2026-12-15, at the end)
-- Amended by [0183](0183-binding-guard-first-person.md) (Proposed, 2026-12-20, rewritten 2026-12-27, #601): whom a
+- Amended by [0183](0183-binding-guard-first-person.md) (Accepted, 2026-12-30; written 2026-12-20, rewritten 2026-12-27, #601): whom a
   swapped subject may be, in place of the binding guard of #104
 - Amended by [0197](0197-composing-in-katantra.md) (Accepted, 2026-12-27): Katantra's engine writes the composed
   sentence whole; the pipeline says which words and lexemes to try
@@ -10,11 +10,12 @@
   swaps with at least 20 read as still composed, stale entries dropped, rejections kept and blocking
 - Amended by [0186](0186-valency-frames.md) (2026-12-20, issue #161): a lexeme's valency frame blocks a swap
   that breaks its grammar and marks one that breaks only its sense (`absurd`, shipped with a note)
-- Amendment of 2026-12-22 (Proposed, issue #560): lines with a preposition compose in es and apc; what the composer
+- Amendment of 2026-12-22 (Accepted, issue #560): lines with a preposition compose in es and apc; what the composer
   passes over is reported (at the end)
-- Amendment of 2026-12-28 (Proposed, issues #691 and #693): each value a swap chooses is a line of its own.
-- Amendment of 2026-12-23 (Proposed, issue #588): a noun that nothing determines is swapped only within its class
+- Amendment of 2026-12-28 (Accepted, issues #691 and #693): each value a swap chooses is a line of its own.
+- Amendment of 2026-12-23 (Accepted, issue #588): a noun that nothing determines is swapped only within its class
   (at the end)
+- Its amendments of 2026-12-17, 2026-12-22, 2026-12-23, 2026-12-24 (both) and 2026-12-28 (both): Accepted, the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)
 - Date: 2026-12-08
 - Amended by: [0189](0189-opened-values.md) (A value a dependent opens on its head (`opens`))
 - The owner asked for recombination: cards on sentences no one wrote, made by the rules, "chg first". Their rulings
@@ -152,7 +153,7 @@ and made again by the merge on the new stem.
   dropped (8 bindings, every one beside its subject: the course has none apart, which a vector pins; and the one
   across clauses); jv unchanged (packages/katantra/vectors/realise-chg-phrases.json).
 
-## Amendment: clauses and binding in the phrase statement (2026-12-17, Proposed; issue #118)
+## Amendment: clauses and binding in the phrase statement (2026-12-17, Accepted; issue #118)
 
 The fix of #104 let the phrase stand for the clause, so a first or second person was refused wherever a personal pronoun
 of its person and number stood unmarked anywhere in the sentence, other clauses included (*män munda, ammā ul anda·dur*
@@ -178,6 +179,9 @@ A phrase with a reflexive anywhere is still not swapped: a Turkic reflexive may 
 above (long-distance *öz*), which the merge does not join. chg states both (REVIEW): *män munda, ammā män anda·män*
 composes again, the eight bindings beside their subjects stay refused (packages/katantra/vectors/realise-chg-phrases.json, a
 vector across clauses and one with the pronoun in the second clause).
+
+Note (2026-12-30): the statements stand, but that example no longer composes: [0183](0183-binding-guard-first-person.md)'s third
+rule refuses a subject that another clause of the sentence already has. The chg line now gives *…, ammā biz anda·miz*.
 
 Note (2026-12-20, issue #442; the owner's way 1, an implementation note that changes no statement above): a conjunction
 whose token states `head` and `rel: cc` is read as UD reads it, whatever its role's `clause` says. A cc attaches to the
@@ -207,7 +211,7 @@ where a pronoun subject says who. Every class, marking and role is REVIEW. es's 
 gender (#465). The other composing courses whose predicates do not depend on the copula (apc and hbo, where the
 predicate heads its clause; grc's `amod` on the subject) take `remake` with no change of statement.
 
-## Amendment of 2026-12-22 (Proposed): lines with a preposition, and what is passed over (issue #560)
+## Amendment of 2026-12-22 (Accepted): lines with a preposition, and what is passed over (issue #560)
 
 The composer swaps nothing in a line core cannot realise as it is written, and said nothing of the lines it left. es and
 apc stated `case` on their prepositions with no phrase role for it, so every such line was left. Both now have an `ADP`
@@ -232,7 +236,7 @@ Reading the new sentences showed five ways a line with a preposition went wrong,
 A lexeme written as a word of its own brings what it `realises` (Arabizi *el* its Definite=Def), and an agreeing word has
 a value that a word of its own brings (*el bet el kbir*).
 
-## Amendment: a noun with nothing that determines it (2026-12-23; Proposed)
+## Amendment: a noun with nothing that determines it (2026-12-23; Accepted)
 
 Spanish writes *Abuela tendrá regalos* with no article, and *Mata tendrá regalos* is no Spanish. The composer put any
 noun of the same gender in either (#588): of the 336 or so es lines with a bare noun put in a bare noun's place, about 250
@@ -264,7 +268,7 @@ café*), a language (*hablo español*), a day (*hoy es lunes*).
 Every class and mark is REVIEW. No Spanish grammar is in the reference library, so no page is cited: the marks rest on
 the course's own lines. Vectors: packages/katantra/vectors/realise-es-phrases.json `phrase-puts/…`.
 
-## Amendment of 2026-12-24 (Proposed): clauses settle heads, and guard what may be left out (issue #472, epic #30)
+## Amendment of 2026-12-24 (Accepted): clauses settle heads, and guard what may be left out (issue #472, epic #30)
 
 `clause` (the amendment of 2026-12-17) was read only by a swap's binding. Core `findHeads` did not read it, so in *Lucka
 je doma, lebo prší* the name was left unsettled between *je* and *prší*, and most of the words es and sk left unsettled
@@ -289,7 +293,7 @@ Every relation this adds was read (2026-12-24): 29 in es, two of them objects ta
 and 4 in chg, all right. None found before is lost. Every `clause` is REVIEW. Not reached: a clause that opens with its
 subordinator (*Ak prší, Lucka je doma*) is not told apart from the next, since the merge does not see the comma.
 
-## Amendment of 2026-12-24 (Proposed): no word left unsettled (epic #30)
+## Amendment of 2026-12-24 (Accepted): no word left unsettled (epic #30)
 
 The owner ruled on #30 (2026-12-24) that unsettled heads go to zero, but for kinds with no single right head.
 
@@ -302,7 +306,7 @@ The owner ruled on #30 (2026-12-24) that unsettled heads go to zero, but for kin
   Each is REVIEW. A noun said of the subject (bar, grc) is stated `xcomp`, the copula's own frame having the slot.
 - The compiler checks the numbers of story lines' tokens as it does sentences' (`parse.token-relation`).
 
-## Amendment of 2026-12-28 (Proposed): each value a swap chooses is a line of its own (issues #691 and #693)
+## Amendment of 2026-12-28 (Accepted): each value a swap chooses is a line of its own (issues #691 and #693)
 
 - A lexeme that leaves a value open which its head marks is put in once for each (sk *on*: *On tam nie je*, *Oni tam nie
   sú*), and each ships. The value is in the second one's id (`s.cf01.20.c1-on~Plur`). The line made before this keeps the
@@ -310,7 +314,7 @@ The owner ruled on #30 (2026-12-24) that unsettled heads go to zero, but for kin
 - A composed line's relations are its source's, numbered as the line writes its own lexemes. A word copied from another
   sentence no longer brings that one's numbers. The compiler checks them as it checks an authored form's.
 
-## Amendment of 2026-12-28 (Proposed): no composed sentence shows the word a gate asks (issue #600)
+## Amendment of 2026-12-28 (Accepted): no composed sentence shows the word a gate asks (issue #600)
 
 A gate asks a rule on a word its track never writes with it (ADR 0172 §2), but the composer could write that word first: a
 card then showed the learner the answer, and the gate asked what had been seen. In nine courses counted, over both tracks,

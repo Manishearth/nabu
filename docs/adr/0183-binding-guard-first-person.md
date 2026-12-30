@@ -1,6 +1,7 @@
 # 0183. Whom a swapped subject may be
 
-- Status: Proposed. Rewritten 2026-12-27 with the owner's rulings of that day on the reference page
+- Status: Accepted (the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402): "Accept: … 0183: Whom a swapped subject may be").
+  Rewritten 2026-12-27 with the owner's rulings of that day on the reference page
   ([docs/review-2026-12-27-reference.md](../review-2026-12-27-reference.md), [#601](https://github.com/iwsfutcmd/nabu/issues/601)), asked
   for before accepting it (2026-12-22, #552)
 - Date: 2026-12-20, rewritten 2026-12-27
