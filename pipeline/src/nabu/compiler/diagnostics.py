@@ -561,6 +561,13 @@ _LINTS = [
         " left out, an ending left unmarked (language.yaml `drop`, `unmarked`; ADR 0085).",
     ),
     Lint(
+        "phrase.disagrees",
+        "error",
+        6,
+        "An adjective between an article or a preposition and its noun is in a form the two refuse"
+        " (core `disagreements`, by language.yaml `phrase`): bar 's kloans Haus.",
+    ),
+    Lint(
         "grading.missing-reverse",
         "error",
         6,

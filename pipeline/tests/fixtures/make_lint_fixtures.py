@@ -938,6 +938,35 @@ def _chg_variant_missing(c: Course) -> None:
     }
 
 
+def _es_disagrees(c: Course) -> None:
+    """La bueno casa. (for La buena casa.) with es's own language and the six lexemes it writes: the
+    adjective stands between the article and the noun and has neither's gender."""
+    root = LANGUAGES / "es"
+    declared = yamlio.load((root / "language.yaml").read_text("utf-8"))
+    entries = yamlio.load((root / "lexemes.yaml").read_text("utf-8"))["lexemes"]
+    keep = {f"lexeme:{x}" for x in ("el", "bueno", "casa", "fem", "masc", "sg")}
+    c["own"]["language"] = {**c["own"]["language"], **declared}
+    c["own"]["lexicon"]["lexemes"] = [e for e in entries if e["id"] in keep]
+    c["iPlusOne"] = 6
+    unit(c)["nodes"] = [{"id": "basics.1", "kind": "lesson", "introduces": sorted(keep)}]
+    unit(c)["sentences"] = [
+        es_sentence(
+            "s.1",
+            "basics.1",
+            "La bueno casa.",
+            [
+                {"surface": surface, "lexemes": [{"lexeme": base, "base": True}, *bound]}
+                for surface, base, bound in (
+                    ("La", "el", [{"lexeme": "fem"}, {"lexeme": "sg"}]),
+                    ("bueno", "bueno", [{"lexeme": "masc"}, {"lexeme": "sg"}]),
+                    ("casa", "casa", [{"lexeme": "sg"}]),
+                )
+            ],
+            "The good house.",
+        )
+    ]
+
+
 def _apc_form_otherwise(c: Course) -> None:
     """bet's form written with a diphthong (\u0628\u064e\u064a\u0652\u062a), which Arabizi's
     statement spells bayt, not the lexicon's bet."""
@@ -1770,6 +1799,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
         "\u0645\u0646 \u06a9\u062a\u062a\u06cc\u0645 (I left): its reverse set lacks"
         " \u06a9\u062a\u062a\u06cc\u0645, its subject left out (chg's `drop`).",
         m(_chg_variant_missing, CHG),
+    ),
+    "phrase.disagrees": (
+        "La bueno casa: a masculine adjective between a feminine article and its noun.",
+        m(_es_disagrees, ES),
     ),
     "grading.missing-reverse": (
         "A production sentence with no reverse set.",

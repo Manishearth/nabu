@@ -178,6 +178,53 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
     return out
 
 
+@dataclass(frozen=True)
+class Disagreement:
+    """Adjective `n` of a form stands between word `opens` (an article, a preposition) and its noun
+    `head`, and they refuse it as it is written, `error` being core's reason (#770)."""
+
+    n: int
+    head: int
+    opens: int
+    error: str
+
+
+def disagreements(
+    report: TokenReport, forms: Sequence[FormHeads], cli: CoreCli
+) -> list[tuple[FormHeads, Disagreement]]:
+    """The adjectives of `forms` their own phrase refuses (core `disagreements`): bar *'s kloans
+    Haus*, a strong ending after the definite article. Agreement finds no head, so `find`
+    says nothing of them. Nothing for a language that states no `phrase`."""
+    if not report.lang.declared.phrase:
+        return []
+    source = language_args(report.lang)
+    results = cli.batch(
+        [
+            {
+                "op": "disagreements",
+                **source,
+                "words": [
+                    word_of(n, s, stated_heads(f.sites).get(n)) for n, s in enumerate(f.sites, 1)
+                ],
+                "spellings": False,
+            }
+            for f in forms
+        ]
+    )
+    return [
+        (f, Disagreement(int(d["n"]), int(d["head"]), int(d["from"]), _reason(d["error"])))
+        for f, found in zip(forms, results, strict=True)
+        for d in found
+    ]
+
+
+def _reason(error: dict[str, Any]) -> str:
+    """Core's error in a few words: its kind, and the feature and lexemes it names."""
+    inner: dict[str, Any] = error.get("error", error)
+    named = [str(inner["kind"]), str(inner.get("feature", ""))]
+    return " ".join(x for x in [*named, *map(str, inner.get("lexemes", []))] if x)
+
+
 def format_report(forms: Sequence[FormHeads]) -> list[str]:
     """Counts, then each form with what was found (`word -rel-> head`), unsettled (`?`) or an
     error (`✗`), as file:line."""

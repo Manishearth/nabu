@@ -11,7 +11,7 @@
  */
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { atomInventory, compileLanguage, findHeads, FORMAT, openGrammar, frameRoles, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, registersOf, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type Grammar, type PhraseWord, type Said, type WrittenLexeme } from "@nabu/core/lexicon";
+import { atomInventory, compileLanguage, disagreements, findHeads, FORMAT, openGrammar, frameRoles, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, registersOf, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type Grammar, type PhraseWord, type Said, type WrittenLexeme } from "@nabu/core/lexicon";
 import type { LanguageDeclaration, Lexicon, UdFeatures } from "@nabu/schema";
 import { parse } from "yaml";
 import { checked, LANGUAGES, loadGlossLabels } from "./load.ts";
@@ -172,6 +172,8 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   },
   /** The heads of a phrase's words that state none (`words` as realise-phrase's), found by the merge: each word attached where the two merged are what is written and the head marks it; the rest unsettled, and those two heads share (`shared`). `spellings: false` as realise-token's. */
   "find-heads": (a) => findHeads(languageOf(a), phraseWords(a), options(a)),
+  /** The adjectives of a phrase (`words` as realise-phrase's) that stand between an article or a preposition and its noun in a form those two refuse (#770). */
+  disagreements: (a) => disagreements(languageOf(a), phraseWords(a), options(a)),
   /** The role each slot of a lexeme's frame plays (`lexeme`; ADR 0190), by the language's `roles` or the slot's own, in the frame's order. */
   "frame-roles": (a) => {
     const lang = languageOf(a);
